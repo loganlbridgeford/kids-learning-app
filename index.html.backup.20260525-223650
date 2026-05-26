@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Quest • Kids Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Real cursive handwriting fonts for authentic practice -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Dancing+Script:wght@500;700&amp;family=Cedarville+Cursive&amp;display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&amp;family=Fredoka:wght@400;600&amp;display=swap');
+        
+        :root {
+            --primary: #4F46E5;
+        }
+        
+        body {
+            font-family: 'Fredoka', 'Comic Neue', system-ui, sans-serif;
+        }
+        
+        .kid-title {
+            font-family: 'Fredoka', 'Comic Neue', system-ui, sans-serif;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .section-card {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+                        box-shadow 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .section-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .nav-btn {
+            transition: all 0.15s ease;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .learning-card {
+            transition: all 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        .big-button {
+            font-size: 1.1rem;
+            padding: 14px 28px;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+        
+        .big-button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .big-button:active {
+            transform: scale(0.985);
+        }
+
+        .subject-header {
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+        }
+
+        .cursive-text {
+            font-family: "Cedarville Cursive", 'Caveat', 'Dancing Script', cursive;
+            font-size: 3.1rem;
+            line-height: 1.1;
+            letter-spacing: 2.5px;
+            font-weight: 400;
+        }
+
+        .cursive-small {
+            font-family: "Cedarville Cursive", 'Caveat', 'Dancing Script', cursive;
+            font-size: 2.35rem;
+            letter-spacing: 1.5px;
+            font-weight: 400;
+        }
+
+        .progress-bar {
+            transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .fun-button {
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        
+        .fun-button:active {
+            transform: scale(0.94);
+        }
+
+        .stat-badge {
+            background: linear-gradient(145deg, #FEF3C7, #FDE68A);
+            box-shadow: 0 4px 6px -1px rgb(245 158 11 / 0.2);
+        }
+
+        .option-btn {
+            transition: all 0.15s ease;
+        }
+        
+        .option-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        .option-btn.selected {
+            transform: scale(1.03);
+            box-shadow: 0 0 0 3px #6366F1;
+        }
+
+        .correct {
+            animation: popCorrect 0.4s ease;
+        }
+
+        .incorrect {
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes popCorrect {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .star {
+            animation: twinkle 1.2s ease forwards;
+        }
+
+        .mastery-star {
+            filter: drop-shadow(0 0 6px rgb(251 191 36));
+        }
+
+        .kid-shadow {
+            box-shadow: 0 15px 25px -8px rgb(0 0 0 / 0.15), 
+                       0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .lesson-card {
+            border: 3px solid #E0E7FF;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-indigo-50 min-h-screen">
+    <!-- Top Navigation -->
+    <div class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-11 h-11 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-inner">
+                    <i class="fa-solid fa-graduation-cap text-white text-3xl"></i>
+                </div>
+                <div>
+                    <span class="kid-title text-3xl font-bold text-slate-800 tracking-tighter">Learning Quest</span>
+                    <span class="text-xs font-semibold tracking-[3px] text-indigo-500 block -mt-1">KIDS ACADEMY</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-x-4">
+                <!-- Overall Stars -->
+                <div onclick="showOverallStats()" 
+                     class="flex items-center gap-x-2 bg-amber-100 hover:bg-amber-200 transition-colors px-4 py-1.5 rounded-3xl cursor-pointer">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-star text-amber-500 mr-1.5"></i>
+                        <span id="total-stars" class="font-bold text-amber-600 text-xl tabular-nums">0</span>
+                    </div>
+                    <span class="text-xs font-semibold text-amber-600 tracking-wider">STARS</span>
+                </div>
+                
+                <button onclick="resetAllProgress()" 
+                        class="text-xs flex items-center gap-x-1.5 text-slate-400 hover:text-red-500 transition-colors px-3 py-2 rounded-2xl hover:bg-red-50">
+                    <i class="fa-solid fa-undo text-sm"></i>
+                    <span class="hidden sm:inline font-medium">Reset</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOME SCREEN -->
+    <div id="home-screen" class="max-w-5xl mx-auto px-6 py-8">
+        <div class="text-center mb-10">
+            <div class="inline-flex items-center gap-x-2 bg-white px-5 py-2 rounded-3xl shadow-sm border border-slate-100 mb-3">
+                <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                <span class="text-emerald-600 text-sm font-semibold tracking-wider">PERFECT FOR 2ND - 4TH GRADE</span>
+            </div>
+            <h1 class="kid-title text-6xl font-bold text-slate-800 tracking-tighter">Let's Learn Together!</h1>
+            <p class="mt-3 text-xl text-slate-600 max-w-md mx-auto">Pick a subject and earn stars as you get better.</p>
+        </div>
+
+        <!-- Quick Tips -->
+        <div class="max-w-2xl mx-auto mb-8 px-5">
+            <div class="bg-white/80 border border-slate-200 rounded-3xl px-6 py-4 text-sm flex flex-wrap gap-x-8 gap-y-2 text-slate-600">
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-check-circle text-emerald-500"></i>
+                    <span class="font-medium">Wrong answers show the right one — no stress!</span>
+                </div>
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-check-circle text-emerald-500"></i>
+                    <span class="font-medium">Math levels up automatically with 8 in a row</span>
+                </div>
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-check-circle text-emerald-500"></i>
+                    <span class="font-medium">Progress saves automatically on this device</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Cursive Card -->
+            <div onclick="showSection('cursive')" 
+                 class="section-card bg-white border border-violet-100 rounded-3xl p-6 cursor-pointer hover:border-violet-200 kid-shadow">
+                <div class="w-14 h-14 bg-violet-100 text-violet-600 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-pen-nib text-3xl"></i>
+                </div>
+                <div class="font-bold text-3xl text-slate-800 tracking-tight">Cursive</div>
+                <div class="text-violet-600 font-semibold mt-0.5">Handwriting Fun</div>
+                
+                <div class="mt-6 flex items-center justify-between">
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium tracking-wider">MASTERY</div>
+                        <div id="cursive-mastery" class="text-3xl font-bold text-violet-600 tabular-nums">0%</div>
+                    </div>
+                    <div class="flex -space-x-1">
+                        <i class="fa-solid fa-star text-amber-400 text-xl"></i>
+                        <i class="fa-solid fa-star text-amber-400 text-xl" id="cursive-star1"></i>
+                        <i class="fa-solid fa-star text-amber-400 text-xl" id="cursive-star2"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Math Card -->
+            <div onclick="showSection('math')" 
+                 class="section-card bg-white border border-emerald-100 rounded-3xl p-6 cursor-pointer hover:border-emerald-200 kid-shadow">
+                <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-calculator text-3xl"></i>
+                </div>
+                <div class="font-bold text-3xl text-slate-800 tracking-tight">Math Quest</div>
+                <div class="text-emerald-600 font-semibold mt-0.5">Grades 2–4</div>
+                
+                <div class="mt-6 flex items-center justify-between">
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium tracking-wider">LEVEL</div>
+                        <div id="math-level" class="text-3xl font-bold text-emerald-600 tabular-nums">1 / 12</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="flex items-center justify-end gap-x-1 text-emerald-500">
+                            <i class="fa-solid fa-tachometer-alt"></i>
+                        </div>
+                        <div id="math-accuracy" class="font-bold text-emerald-600">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Presidents Card -->
+            <div onclick="showSection('presidents')" 
+                 class="section-card bg-white border border-amber-100 rounded-3xl p-6 cursor-pointer hover:border-amber-200 kid-shadow">
+                <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-landmark text-3xl"></i>
+                </div>
+                <div class="font-bold text-3xl text-slate-800 tracking-tight">Presidents</div>
+                <div class="text-amber-600 font-semibold mt-0.5">U.S. History</div>
+                
+                <div class="mt-6 flex items-center justify-between">
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium tracking-wider">MASTERED</div>
+                        <div id="presidents-mastery" class="text-3xl font-bold text-amber-600 tabular-nums">0 / 47</div>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-flag-usa text-4xl text-amber-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- States Card -->
+            <div onclick="showSection('states')" 
+                 class="section-card bg-white border border-sky-100 rounded-3xl p-6 cursor-pointer hover:border-sky-200 kid-shadow">
+                <div class="w-14 h-14 bg-sky-100 text-sky-600 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-map text-3xl"></i>
+                </div>
+                <div class="font-bold text-3xl text-slate-800 tracking-tight">States &amp; Capitals</div>
+                <div class="text-sky-600 font-semibold mt-0.5">Geography Fun</div>
+                
+                <div class="mt-6 flex items-center justify-between">
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium tracking-wider">MASTERED</div>
+                        <div id="states-mastery" class="text-3xl font-bold text-sky-600 tabular-nums">0 / 50</div>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-globe-americas text-4xl text-sky-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-10 text-center">
+            <div class="inline-flex items-center text-sm bg-white px-5 py-3 rounded-3xl shadow-sm border border-slate-100 text-slate-500">
+                <i class="fa-solid fa-info-circle mr-2 text-indigo-400"></i>
+                <span>Progress is saved automatically on this device</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CURSIVE SECTION -->
+    <div id="cursive-screen" class="max-w-4xl mx-auto px-6 py-8 hidden">
+        <div class="flex items-center justify-between mb-6">
+            <button onclick="showHome()" class="flex items-center text-slate-500 hover:text-slate-700 font-medium">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Back to Home
+            </button>
+            <div class="flex items-center gap-x-3">
+                <div class="bg-violet-100 text-violet-700 px-4 py-1 rounded-3xl text-sm font-semibold flex items-center">
+                    <i class="fa-solid fa-star mr-1.5 text-violet-500"></i> 
+                    <span id="cursive-stars">0</span> stars earned
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-3xl kid-shadow border border-violet-100 overflow-hidden">
+            <!-- Cursive Header -->
+            <div class="bg-gradient-to-r from-violet-600 to-fuchsia-600 px-8 py-6 text-white">
+                <div class="flex items-center gap-x-4">
+                    <div class="text-5xl"><i class="fa-solid fa-pen-nib"></i></div>
+                    <div>
+                        <div class="font-bold text-4xl tracking-tighter">Cursive Practice</div>
+                        <div class="opacity-90">Letters → Words → Sentences</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8">
+                <!-- Progress -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-2 text-sm">
+                        <div class="font-semibold text-violet-700">Overall Mastery</div>
+                        <div id="cursive-mastery-text" class="font-bold tabular-nums">0%</div>
+                    </div>
+                    <div class="h-3 bg-violet-100 rounded-full overflow-hidden">
+                        <div id="cursive-progress-bar" class="h-3 bg-violet-600 rounded-full progress-bar w-0" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Mode Selector -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button onclick="startCursivePractice('letters')" 
+                            class="flex-1 min-w-[140px] px-5 py-3 bg-violet-600 hover:bg-violet-700 text-white rounded-2xl font-semibold flex items-center justify-center gap-x-2 fun-button">
+                        <i class="fa-solid fa-font"></i>
+                        <span>Letters</span>
+                    </button>
+                    <button onclick="startCursivePractice('words')" 
+                            class="flex-1 min-w-[140px] px-5 py-3 bg-violet-500 hover:bg-violet-600 text-white rounded-2xl font-semibold flex items-center justify-center gap-x-2 fun-button">
+                        <i class="fa-solid fa-align-left"></i>
+                        <span>Words</span>
+                    </button>
+                    <button onclick="startCursivePractice('sentences')" 
+                            class="flex-1 min-w-[140px] px-5 py-3 bg-violet-400 hover:bg-violet-500 text-white rounded-2xl font-semibold flex items-center justify-center gap-x-2 fun-button">
+                        <i class="fa-solid fa-quote-left"></i>
+                        <span>Sentences</span>
+                    </button>
+                </div>
+
+                <!-- Practice Area -->
+                <div id="cursive-practice-area" class="hidden">
+                    <div class="bg-violet-50 border border-violet-100 rounded-3xl p-8 text-center">
+                        <div class="text-xs font-bold tracking-[2px] text-violet-500 mb-1">WHAT DOES THIS SAY?</div>
+                        
+                        <div id="cursive-question" 
+                             class="cursive-text text-violet-900 my-6 min-h-[80px] leading-none select-none"></div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6 max-w-md mx-auto" id="cursive-options">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <div id="cursive-feedback" class="mt-5 text-lg font-semibold min-h-[28px]"></div>
+                        
+                        <div class="mt-6">
+                            <button onclick="nextCursiveQuestion()" 
+                                    class="px-8 py-3 bg-white border border-violet-200 text-violet-700 hover:bg-violet-50 font-semibold rounded-2xl text-sm hidden"
+                                    id="cursive-next-btn">
+                                NEXT QUESTION <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+
+                        <!-- New: Stroke guide + Practice buttons -->
+                        <div id="cursive-action-buttons" class="mt-6 flex flex-wrap justify-center gap-3 hidden">
+                            <button onclick="showStrokeGuide()" 
+                                    class="px-6 py-3 bg-violet-600 hover:bg-violet-700 text-white font-semibold rounded-2xl text-sm flex items-center gap-x-2 shadow-sm">
+                                <i class="fa-solid fa-play"></i>
+                                <span><strong>Watch real writing animation</strong></span>
+                            </button>
+                            <button onclick="startWritingPractice()" 
+                                    class="px-5 py-3 bg-violet-100 hover:bg-violet-200 text-violet-700 font-semibold rounded-2xl text-sm flex items-center gap-x-2">
+                                <i class="fa-solid fa-pencil-alt"></i>
+                                <span>Practice on screen (Apple Pencil)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEW: Interactive Writing Practice Canvas -->
+                <div id="cursive-writing-practice" class="hidden mt-6 bg-white border border-violet-200 rounded-3xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <div class="text-sm font-bold text-violet-600">PRACTICE WRITING</div>
+                            <div id="writing-practice-label" class="text-2xl font-bold text-violet-900"></div>
+                        </div>
+                        <button onclick="endWritingPractice()" 
+                                class="text-sm px-4 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-2xl font-medium">
+                            Done Practicing
+                        </button>
+                    </div>
+
+                    <div class="relative mx-auto" style="max-width: 520px;">
+                        <!-- Canvas for drawing -->
+                        <canvas id="cursive-canvas" width="520" height="220" 
+                                class="border-2 border-violet-300 rounded-2xl bg-[#fdfaf5] touch-none w-full"
+                                style="touch-action: none;"></canvas>
+                        
+                        <!-- Overlay guide (faint) - now matches the beautiful Cedarville Cursive font -->
+                        <div id="canvas-guide" 
+                             class="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none text-violet-400 text-[118px]"
+                             style="font-family: 'Cedarville Cursive', cursive; opacity: 0.24; letter-spacing: 1.5px; font-weight: 400;"></div>
+                    </div>
+
+                    <div class="flex justify-center gap-3 mt-4">
+                        <button onclick="clearCanvas()" 
+                                class="px-6 py-2 bg-white border border-violet-200 text-violet-700 hover:bg-violet-50 rounded-2xl text-sm font-semibold flex items-center gap-x-2">
+                            <i class="fa-solid fa-eraser"></i> <span>Clear</span>
+                        </button>
+                        <button onclick="showStrokeGuide()" 
+                                class="px-6 py-2 bg-violet-100 hover:bg-violet-200 text-violet-700 rounded-2xl text-sm font-semibold flex items-center gap-x-2">
+                            <i class="fa-solid fa-eye"></i> <span>Show me again</span>
+                        </button>
+                    </div>
+
+                    <div class="text-center mt-3 text-xs text-violet-500">
+                        Use your finger or Apple Pencil. Draw the letter or word above.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MATH SECTION -->
+    <div id="math-screen" class="max-w-4xl mx-auto px-6 py-8 hidden">
+        <div class="flex items-center justify-between mb-6">
+            <button onclick="showHome()" class="flex items-center text-slate-500 hover:text-slate-700 font-medium">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Back to Home
+            </button>
+            <div class="flex items-center gap-x-3">
+                <div class="bg-emerald-100 text-emerald-700 px-4 py-1 rounded-3xl text-sm font-semibold flex items-center">
+                    <i class="fa-solid fa-tachometer-alt mr-1.5"></i> 
+                    Level <span id="math-current-level">1</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-3xl kid-shadow border border-emerald-100 overflow-hidden">
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-8 py-6 text-white">
+                <div class="flex items-center gap-x-4">
+                    <div class="text-5xl"><i class="fa-solid fa-calculator"></i></div>
+                    <div>
+                        <div class="font-bold text-4xl tracking-tighter">Math Quest</div>
+                        <div class="opacity-90">Get 8 in a row correct to level up!</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8">
+                <div class="flex flex-wrap gap-4 mb-8">
+                    <div class="flex-1 min-w-[160px] bg-emerald-50 rounded-2xl p-4">
+                        <div class="text-xs font-medium text-emerald-600 tracking-wider">CURRENT STREAK</div>
+                        <div class="text-4xl font-bold text-emerald-700 tabular-nums" id="math-streak">0</div>
+                    </div>
+                    <div class="flex-1 min-w-[160px] bg-emerald-50 rounded-2xl p-4">
+                        <div class="text-xs font-medium text-emerald-600 tracking-wider">ACCURACY</div>
+                        <div class="text-4xl font-bold text-emerald-700 tabular-nums" id="math-accuracy-big">—</div>
+                    </div>
+                    <div class="flex-1 min-w-[160px] bg-emerald-50 rounded-2xl p-4">
+                        <div class="text-xs font-medium text-emerald-600 tracking-wider">TOTAL CORRECT</div>
+                        <div class="text-4xl font-bold text-emerald-700 tabular-nums" id="math-total-correct">0</div>
+                    </div>
+                </div>
+
+                <div id="math-practice-area">
+                    <div class="text-center mb-4">
+                        <div id="math-difficulty-label" 
+                             class="inline-block px-4 py-1 rounded-3xl text-xs font-bold tracking-widest bg-emerald-100 text-emerald-700"></div>
+                    </div>
+
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-3xl p-9 text-center">
+                        <div id="math-question" class="text-5xl font-bold text-emerald-900 min-h-[70px] flex items-center justify-center"></div>
+                        
+                        <div class="mt-7 max-w-xs mx-auto">
+                            <input id="math-answer-input" type="text" inputmode="numeric"
+                                   class="w-full text-center text-4xl font-bold py-4 border-2 border-emerald-300 focus:border-emerald-500 outline-none rounded-2xl"
+                                   placeholder="Your answer" 
+                                   onkeypress="if (event.key === 'Enter') checkMathAnswer()">
+                        </div>
+
+                        <div class="mt-5 flex justify-center gap-3">
+                            <button onclick="checkMathAnswer()" 
+                                    class="px-9 py-3.5 bg-emerald-600 hover:bg-emerald-700 transition-colors text-white font-bold rounded-2xl flex items-center gap-x-2 text-lg">
+                                <span>CHECK</span>
+                            </button>
+                            <button onclick="skipMathQuestion()" 
+                                    class="px-6 py-3.5 bg-white text-emerald-600 font-semibold border border-emerald-200 hover:bg-emerald-50 rounded-2xl">
+                                Skip
+                            </button>
+                        </div>
+
+                        <div id="math-feedback" class="mt-5 min-h-[32px] text-lg font-semibold"></div>
+
+                        <!-- How to Solve Button -->
+                        <div id="math-explain-container" class="mt-3 hidden">
+                            <button onclick="showMathExplanation()" 
+                                    class="px-6 py-2 text-sm bg-emerald-100 hover:bg-emerald-200 text-emerald-700 font-semibold rounded-2xl flex items-center gap-x-2 mx-auto">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <span>How do we solve this?</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRESIDENTS SECTION -->
+    <div id="presidents-screen" class="max-w-4xl mx-auto px-6 py-8 hidden">
+        <div class="flex items-center justify-between mb-6">
+            <button onclick="showHome()" class="flex items-center text-slate-500 hover:text-slate-700 font-medium">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Back to Home
+            </button>
+            <div>
+                <span class="bg-amber-100 text-amber-700 px-4 py-1 rounded-3xl text-sm font-semibold">
+                    <span id="presidents-mastered-count">0</span> / 47 mastered
+                </span>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-3xl kid-shadow border border-amber-100 overflow-hidden">
+            <div class="bg-gradient-to-r from-amber-600 to-orange-600 px-8 py-6 text-white">
+                <div class="flex items-center gap-x-4">
+                    <div class="text-5xl"><i class="fa-solid fa-landmark"></i></div>
+                    <div>
+                        <div class="font-bold text-4xl tracking-tighter">U.S. Presidents</div>
+                        <div class="opacity-90">Number • Years • Cool Facts</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8">
+                <div class="mb-6">
+                    <div class="flex gap-2 flex-wrap">
+                        <button onclick="startPresidentsQuiz('number')" 
+                                class="flex-1 px-5 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-2xl font-semibold flex items-center justify-center gap-x-2 fun-button">
+                            <i class="fa-solid fa-hashtag"></i> <span>Who was #__ ?</span>
+                        </button>
+                        <button onclick="startPresidentsQuiz('facts')" 
+                                class="flex-1 px-5 py-3 bg-amber-500 hover:bg-amber-600 text-white rounded-2xl font-semibold flex items-center justify-center gap-x-2 fun-button">
+                            <i class="fa-solid fa-lightbulb"></i> <span>Match the Fact</span>
+                        </button>
+                        <button onclick="startPresidentsQuiz('years')" 
+                                class="flex-1 px-5 py-3 bg-amber-400 hover:bg-amber-500 text-white rounded-2xl font-semibold flex items-center justify-center gap-x-2 fun-button">
+                            <i class="fa-solid fa-calendar-alt"></i> <span>When did they serve?</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="presidents-practice-area" class="hidden">
+                    <div class="bg-amber-50 border border-amber-100 rounded-3xl p-8">
+                        <div id="presidents-question" class="text-2xl font-bold text-amber-900 mb-6 min-h-[52px]"></div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="presidents-options">
+                            <!-- JS populated -->
+                        </div>
+
+                        <div id="presidents-feedback" class="mt-6 text-lg font-semibold min-h-[28px]"></div>
+                        
+                        <button onclick="nextPresidentsQuestion()" 
+                                class="mt-3 px-8 py-3 bg-white border border-amber-200 text-amber-700 hover:bg-amber-50 font-semibold rounded-2xl text-sm hidden"
+                                id="presidents-next-btn">
+                            CONTINUE <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Presidents Quick Reference -->
+        <div class="mt-6">
+            <details class="bg-white border border-amber-100 rounded-3xl px-6 py-4">
+                <summary class="cursor-pointer font-semibold text-amber-700 flex items-center">
+                    <i class="fa-solid fa-list mr-2"></i> Quick Reference: All Presidents in this app
+                </summary>
+                <div id="presidents-reference" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 text-sm text-slate-600"></div>
+            </details>
+        </div>
+    </div>
+
+    <!-- STATES SECTION -->
+    <div id="states-screen" class="max-w-4xl mx-auto px-6 py-8 hidden">
+        <div class="flex items-center justify-between mb-6">
+            <button onclick="showHome()" class="flex items-center text-slate-500 hover:text-slate-700 font-medium">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Back to Home
+            </button>
+            <div>
+                <span class="bg-sky-100 text-sky-700 px-4 py-1 rounded-3xl text-sm font-semibold">
+                    <span id="states-mastered-count">0</span> / 50 mastered
+                </span>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-3xl kid-shadow border border-sky-100 overflow-hidden">
+            <div class="bg-gradient-to-r from-sky-600 to-cyan-600 px-8 py-6 text-white">
+                <div class="flex items-center gap-x-4">
+                    <div class="text-5xl"><i class="fa-solid fa-map"></i></div>
+                    <div>
+                        <div class="font-bold text-4xl tracking-tighter">States &amp; Capitals</div>
+                        <div class="opacity-90">Capitals • Nicknames • What They're Famous For</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8">
+                <div class="flex gap-2 flex-wrap mb-6">
+                    <button onclick="startStatesQuiz('capital')" 
+                            class="flex-1 px-5 py-3 bg-sky-600 hover:bg-sky-700 text-white rounded-2xl font-semibold flex items-center justify-center gap-x-2 fun-button">
+                        <i class="fa-solid fa-city"></i> <span>What's the capital?</span>
+                    </button>
+                    <button onclick="startStatesQuiz('nickname')" 
+                            class="flex-1 px-5 py-3 bg-sky-500 hover:bg-sky-600 text-white rounded-2xl font-semibold flex items-center justify-center gap-x-2 fun-button">
+                        <i class="fa-solid fa-tag"></i> <span>Nickname match</span>
+                    </button>
+                    <button onclick="startStatesQuiz('knownfor')" 
+                            class="flex-1 px-5 py-3 bg-sky-400 hover:bg-sky-500 text-white rounded-2xl font-semibold flex items-center justify-center gap-x-2 fun-button">
+                        <i class="fa-solid fa-star"></i> <span>Known for...</span>
+                    </button>
+                </div>
+
+                <div id="states-practice-area" class="hidden">
+                    <div class="bg-sky-50 border border-sky-100 rounded-3xl p-8">
+                        <div id="states-question" class="text-2xl font-bold text-sky-900 mb-6 min-h-[52px]"></div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="states-options">
+                            <!-- JS populated -->
+                        </div>
+
+                        <div id="states-feedback" class="mt-6 text-lg font-semibold min-h-[28px]"></div>
+                        
+                        <button onclick="nextStatesQuestion()" 
+                                class="mt-3 px-8 py-3 bg-white border border-sky-200 text-sky-700 hover:bg-sky-50 font-semibold rounded-2xl text-sm hidden"
+                                id="states-next-btn">
+                            CONTINUE <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success / Encouragement Modal -->
+    <div id="success-modal" onclick="hideSuccessModal()" 
+         class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-[100]">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="bg-white rounded-3xl max-w-sm w-full mx-4 p-8 text-center">
+            <div class="mx-auto w-20 h-20 flex items-center justify-center">
+                <i id="success-icon" class="fa-solid text-6xl"></i>
+            </div>
+            <div id="success-title" class="font-bold text-3xl mt-3 text-slate-800"></div>
+            <div id="success-message" class="text-slate-600 mt-2"></div>
+            
+            <div class="mt-6" id="success-stars-container">
+                <!-- Stars added dynamically -->
+            </div>
+            
+            <button onclick="hideSuccessModal()" 
+                    class="mt-7 w-full py-3.5 font-bold bg-slate-800 hover:bg-black text-white rounded-2xl">
+                Keep Going!
+            </button>
+        </div>
+    </div>
+
+    <!-- Math Explanation Modal -->
+    <div id="math-explain-modal" onclick="hideMathExplanation()" 
+         class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-[110]">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="bg-white rounded-3xl max-w-lg w-full mx-4 p-7">
+            <div class="flex items-center gap-x-3 mb-4">
+                <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center">
+                    <i class="fa-solid fa-lightbulb text-xl"></i>
+                </div>
+                <div class="font-bold text-2xl text-emerald-800">How to Solve This</div>
+            </div>
+            
+            <div id="math-explain-question" class="font-bold text-xl text-emerald-900 bg-emerald-50 p-4 rounded-2xl mb-4"></div>
+            
+            <div class="text-sm text-slate-600 mb-1 font-semibold">STEP BY STEP:</div>
+            <div id="math-explain-steps" class="space-y-2 text-[15px] text-slate-700"></div>
+            
+            <div class="mt-6 text-right">
+                <button onclick="hideMathExplanation()" 
+                        class="px-8 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-2xl">
+                    Got it!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // LEARNING QUEST - KIDS ACADEMY
+        // Main Application Logic
+        // ============================================
+
+        // ---------- PROGRESS STORAGE ----------
+        let progress = {
+            cursive: {
+                lettersCorrect: 0,
+                wordsCorrect: 0,
+                sentencesCorrect: 0,
+                totalAttempts: 0,
+                stars: 0
+            },
+            math: {
+                level: 1,
+                streak: 0,
+                totalCorrect: 0,
+                totalAttempts: 0,
+                lastDifficulty: 1
+            },
+            presidents: {
+                mastered: [],        // array of president ids
+                correctAnswers: 0,
+                stars: 0
+            },
+            states: {
+                mastered: [],        // array of state codes
+                correctAnswers: 0,
+                stars: 0
+            },
+            totalStars: 0
+        };
+
+        function loadProgress() {
+            const saved = localStorage.getItem('learningQuestProgress');
+            if (saved) {
+                progress = JSON.parse(saved);
+            }
+            updateHomeStats();
+        }
+
+        function saveProgress() {
+            localStorage.setItem('learningQuestProgress', JSON.stringify(progress));
+            updateHomeStats();
+        }
+
+        function updateHomeStats() {
+            // Cursive mastery
+            const cursiveTotal = progress.cursive.lettersCorrect + progress.cursive.wordsCorrect + progress.cursive.sentencesCorrect;
+            const cursiveMastery = Math.min(100, Math.round((cursiveTotal / 45) * 100));
+            document.getElementById('cursive-mastery').textContent = cursiveMastery + '%';
+            document.getElementById('cursive-star1').classList.toggle('text-amber-300', cursiveTotal < 12);
+            document.getElementById('cursive-star1').classList.toggle('text-amber-400', cursiveTotal >= 12);
+            document.getElementById('cursive-star2').classList.toggle('text-amber-300', cursiveTotal < 28);
+            document.getElementById('cursive-star2').classList.toggle('text-amber-400', cursiveTotal >= 28);
+
+            // Math
+            document.getElementById('math-level').textContent = `${progress.math.level} / 12`;
+            const mathAcc = progress.math.totalAttempts > 0 
+                ? Math.round((progress.math.totalCorrect / progress.math.totalAttempts) * 100) + '%'
+                : '—';
+            document.getElementById('math-accuracy').textContent = mathAcc;
+
+            // Presidents
+            const presCount = progress.presidents.mastered.length;
+            document.getElementById('presidents-mastery').textContent = `${presCount} / ${presidents.length}`;
+
+            // States
+            const statesCount = progress.states.mastered.length;
+            document.getElementById('states-mastery').textContent = `${statesCount} / ${statesData.length}`;
+
+            // Total stars
+            const total = (progress.cursive.stars || 0) + 
+                          (progress.presidents.stars || 0) + 
+                          (progress.states.stars || 0) + 
+                          Math.floor(progress.math.totalCorrect / 4);
+            progress.totalStars = total;
+            document.getElementById('total-stars').textContent = total;
+        }
+
+        function addStars(amount, subject) {
+            if (subject === 'cursive') progress.cursive.stars = (progress.cursive.stars || 0) + amount;
+            if (subject === 'presidents') progress.presidents.stars = (progress.presidents.stars || 0) + amount;
+            if (subject === 'states') progress.states.stars = (progress.states.stars || 0) + amount;
+            
+            progress.totalStars = (progress.totalStars || 0) + amount;
+            saveProgress();
+        }
+
+        function resetAllProgress() {
+            if (!confirm("Reset all progress? This cannot be undone.")) return;
+            localStorage.removeItem('learningQuestProgress');
+            location.reload();
+        }
+
+        function showOverallStats() {
+            const total = progress.totalStars || 0;
+            const msg = `You've earned ${total} stars so far!\n\n` +
+                        `Cursive: ${progress.cursive.stars || 0} stars\n` +
+                        `Math correct answers: ${progress.math.totalCorrect}\n` +
+                        `Presidents mastered: ${progress.presidents.mastered.length}\n` +
+                        `States mastered: ${progress.states.mastered.length}`;
+            alert(msg);
+        }
+
+        // ---------- NAVIGATION ----------
+        function showHome() {
+            document.querySelectorAll('[id$="-screen"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById('home-screen').classList.remove('hidden');
+            updateHomeStats();
+        }
+
+        function showSection(section) {
+            document.querySelectorAll('[id$="-screen"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById(section + '-screen').classList.remove('hidden');
+            
+            // Section-specific init
+            if (section === 'cursive') updateCursiveUI();
+            if (section === 'math') updateMathUI();
+            if (section === 'presidents') renderPresidentsReference();
+            if (section === 'states') updateStatesUI();
+        }
+
+        // ---------- CURSIVE ----------
+        let currentCursive = { mode: null, question: null, answer: null, options: [] };
+        let cursiveQuestionCount = 0;
+
+        // Proper lower + upper case cursive letters data
+        const cursiveLetters = [
+            { lower: 'a', upper: 'A' },
+            { lower: 'b', upper: 'B' },
+            { lower: 'c', upper: 'C' },
+            { lower: 'd', upper: 'D' },
+            { lower: 'e', upper: 'E' },
+            { lower: 'f', upper: 'F' },
+            { lower: 'g', upper: 'G' },
+            { lower: 'h', upper: 'H' },
+            { lower: 'i', upper: 'I' },
+            { lower: 'j', upper: 'J' },
+            { lower: 'k', upper: 'K' },
+            { lower: 'l', upper: 'L' },
+            { lower: 'm', upper: 'M' },
+            { lower: 'n', upper: 'N' },
+            { lower: 'o', upper: 'O' },
+            { lower: 'p', upper: 'P' },
+            { lower: 'q', upper: 'Q' },
+            { lower: 'r', upper: 'R' },
+            { lower: 's', upper: 'S' },
+            { lower: 't', upper: 'T' },
+            { lower: 'u', upper: 'U' },
+            { lower: 'v', upper: 'V' },
+            { lower: 'w', upper: 'W' },
+            { lower: 'x', upper: 'X' },
+            { lower: 'y', upper: 'Y' },
+            { lower: 'z', upper: 'Z' },
+        ];
+
+        // Uppercase cursive stroke paths (traditional forms - Cedarville style)
+        const cursiveUpperStrokes = {
+            'A': [
+                "M 22 92 Q 48 18 78 92",
+                "M 35 62 L 65 62"
+            ],
+            'B': [
+                "M 28 22 L 28 92",
+                "M 28 22 Q 62 22 68 42 Q 62 55 28 55",
+                "M 28 55 Q 65 58 68 78 Q 62 92 28 92"
+            ],
+            'C': [
+                "M 72 32 Q 42 18 32 52 Q 38 82 68 78"
+            ],
+            'D': [
+                "M 28 22 L 28 92",
+                "M 28 22 Q 65 25 72 55 Q 65 88 28 92"
+            ],
+            'E': [
+                "M 28 22 L 28 92",
+                "M 28 22 L 68 22",
+                "M 28 55 L 60 55",
+                "M 28 92 L 68 92"
+            ],
+            'H': [
+                "M 26 22 L 26 92",
+                "M 68 22 L 68 92",
+                "M 26 55 L 68 55"
+            ],
+            'I': [
+                "M 48 20 L 48 92",
+                "M 30 22 L 66 22",
+                "M 30 90 L 66 90"
+            ]
+        };
+
+        const cursiveWords = [
+            { word: 'cat', display: 'cat' },
+            { word: 'dog', display: 'dog' },
+            { word: 'sun', display: 'sun' },
+            { word: 'fun', display: 'fun' },
+            { word: 'happy', display: 'happy' },
+            { word: 'love', display: 'love' },
+            { word: 'tree', display: 'tree' },
+            { word: 'bird', display: 'bird' },
+            { word: 'fish', display: 'fish' },
+            { word: 'book', display: 'book' },
+            { word: 'star', display: 'star' },
+            { word: 'smile', display: 'smile' },
+            { word: 'apple', display: 'apple' },
+            { word: 'friend', display: 'friend' },
+            { word: 'family', display: 'family' },
+            { word: 'school', display: 'school' },
+            { word: 'learn', display: 'learn' },
+            { word: 'great', display: 'great' },
+        ];
+
+        const cursiveSentences = [
+            "I love to learn",
+            "You are amazing",
+            "Practice makes perfect",
+            "Be kind every day",
+            "Reading is fun",
+            "We can do hard things"
+        ];
+
+        // Real cursive stroke path data for authentic animated writing (lowercase)
+        // Each letter is an array of path "d" strings representing individual strokes
+        const cursiveStrokes = {
+            'a': ["M 30 55 Q 45 30 70 40 Q 85 55 70 75 Q 50 85 35 70", "M 70 40 L 70 90"],
+            'b': ["M 25 20 L 25 95", "M 25 55 Q 45 35 75 45 Q 85 70 70 85 Q 45 92 30 80"],
+            'c': ["M 75 35 Q 45 25 35 50 Q 40 80 70 75"],
+            'd': ["M 75 20 L 75 95", "M 75 50 Q 55 30 30 45 Q 25 70 40 80 Q 65 85 75 70"],
+            'e': ["M 35 55 Q 75 40 80 60", "M 35 55 Q 50 75 75 70"],
+            'f': ["M 55 15 Q 40 25 45 55 L 45 85", "M 30 40 L 60 40"],
+            'g': ["M 30 50 Q 55 30 75 45 Q 80 70 60 80", "M 60 80 Q 75 95 55 105"],
+            'h': ["M 25 20 L 25 95", "M 25 50 Q 40 35 55 45 Q 65 60 60 90"],
+            'i': ["M 45 35 L 45 80", "M 45 18 A 4 4 0 1 1 46 18"],
+            'j': ["M 55 35 L 55 85 Q 45 100 35 95", "M 55 18 A 4 4 0 1 1 56 18"],
+            'k': ["M 25 20 L 25 95", "M 25 55 L 55 38", "M 35 58 L 70 85"],
+            'l': ["M 45 15 Q 40 50 48 95"],
+            'm': ["M 20 85 L 20 35", "M 20 50 Q 35 35 50 48 Q 60 60 55 85", "M 55 50 Q 70 35 85 48 Q 90 60 85 85"],
+            'n': ["M 25 85 L 25 35", "M 25 50 Q 45 32 60 48 Q 68 62 65 85"],
+            'o': ["M 50 35 Q 25 45 30 70 Q 55 85 75 70 Q 80 45 55 38 Z"],
+            'p': ["M 30 35 L 30 100", "M 30 55 Q 55 38 75 52 Q 80 75 60 85"],
+            'q': ["M 70 35 Q 45 30 35 50 Q 40 75 60 82", "M 60 82 L 60 105 Q 75 108 78 95"],
+            'r': ["M 25 85 L 25 35", "M 25 50 Q 40 38 55 48"],
+            's': ["M 70 38 Q 40 32 35 52 Q 50 68 70 65 Q 80 78 50 85"],
+            't': ["M 45 20 L 45 80", "M 28 42 L 62 42"],
+            'u': ["M 25 38 L 25 68 Q 40 82 55 68 L 55 38"],
+            'v': ["M 22 35 L 50 82", "M 50 82 L 78 35"],
+            'w': ["M 18 35 L 35 82", "M 35 82 L 52 48", "M 52 48 L 68 82", "M 68 82 L 85 35"],
+            'x': ["M 25 35 L 70 82", "M 70 35 L 25 82"],
+            'y': ["M 25 35 L 50 70", "M 50 70 L 78 35", "M 50 70 L 45 100"],
+            'z': ["M 28 38 L 72 38", "M 72 38 L 28 80", "M 28 80 L 72 80"]
+        };
+
+        function updateCursiveUI() {
+            const totalCorrect = progress.cursive.lettersCorrect + progress.cursive.wordsCorrect + progress.cursive.sentencesCorrect;
+            const mastery = Math.min(100, Math.round((totalCorrect / 45) * 100));
+            
+            document.getElementById('cursive-mastery-text').textContent = mastery + '%';
+            document.getElementById('cursive-progress-bar').style.width = mastery + '%';
+            document.getElementById('cursive-stars').textContent = progress.cursive.stars || 0;
+        }
+
+        function startCursivePractice(mode) {
+            currentCursive.mode = mode;
+            cursiveQuestionCount = 0;
+            document.getElementById('cursive-practice-area').classList.remove('hidden');
+            document.getElementById('cursive-writing-practice').classList.add('hidden');
+            document.getElementById('cursive-action-buttons').classList.add('hidden');
+            nextCursiveQuestion();
+        }
+
+        function nextCursiveQuestion() {
+            const { mode } = currentCursive;
+            const feedbackEl = document.getElementById('cursive-feedback');
+            feedbackEl.textContent = '';
+            document.getElementById('cursive-next-btn').classList.add('hidden');
+
+            let question, correctAnswer, options;
+
+            if (mode === 'letters') {
+                const item = cursiveLetters[Math.floor(Math.random() * cursiveLetters.length)];
+                
+                // 50/50 chance of uppercase or lowercase for proper practice
+                const useUpper = Math.random() < 0.5;
+                const displayChar = useUpper ? item.upper : item.lower;
+                const printChar = useUpper ? item.upper : item.lower;
+
+                question = displayChar;
+                correctAnswer = printChar;
+
+                // Store case info so animation shows the correct form
+                currentCursive.isUpper = useUpper;
+                currentCursive.strokeKey = useUpper ? item.upper : item.lower;
+
+                options = [correctAnswer];
+
+                // Add 3 wrong options (mix of cases for challenge)
+                while (options.length < 4) {
+                    const wrongItem = cursiveLetters[Math.floor(Math.random() * cursiveLetters.length)];
+                    const wrongUseUpper = Math.random() < 0.5;
+                    const wrongChar = wrongUseUpper ? wrongItem.upper : wrongItem.lower;
+                    if (!options.includes(wrongChar)) options.push(wrongChar);
+                }
+            } 
+            else if (mode === 'words') {
+                const item = cursiveWords[Math.floor(Math.random() * cursiveWords.length)];
+                question = item.word;
+                correctAnswer = item.word;
+                options = [correctAnswer];
+                
+                while (options.length < 4) {
+                    const wrong = cursiveWords[Math.floor(Math.random() * cursiveWords.length)].word;
+                    if (!options.includes(wrong)) options.push(wrong);
+                }
+            } 
+            else { // sentences
+                const sentence = cursiveSentences[Math.floor(Math.random() * cursiveSentences.length)];
+                question = sentence;
+                correctAnswer = sentence;
+                options = [correctAnswer];
+                
+                while (options.length < 3) {
+                    const wrong = cursiveSentences[Math.floor(Math.random() * cursiveSentences.length)];
+                    if (!options.includes(wrong)) options.push(wrong);
+                }
+            }
+
+            // Shuffle options
+            options.sort(() => Math.random() - 0.5);
+
+            currentCursive.question = question;
+            currentCursive.answer = correctAnswer;
+            currentCursive.options = options;
+
+            // Render with nice Cedarville Cursive font
+            const qEl = document.getElementById('cursive-question');
+            const caseLabel = (mode === 'letters' && currentCursive.isUpper !== undefined) 
+                ? `<span class="text-xs font-sans tracking-widest align-super ml-1 text-violet-400">${currentCursive.isUpper ? 'UPPERCASE' : 'lowercase'}</span>` 
+                : '';
+
+            if (mode === 'letters') {
+                qEl.innerHTML = `<span class="cursive-text text-violet-900">${question}</span>${caseLabel}`;
+            } else {
+                qEl.innerHTML = `<span class="cursive-small text-violet-800">${question}</span>`;
+            }
+
+            // Hide writing practice area and action buttons until answer is given
+            document.getElementById('cursive-writing-practice').classList.add('hidden');
+            document.getElementById('cursive-action-buttons').classList.add('hidden');
+            document.getElementById('cursive-options').classList.remove('hidden');
+
+            const optsContainer = document.getElementById('cursive-options');
+            optsContainer.innerHTML = '';
+            
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = `option-btn text-left px-5 py-4 bg-white border border-violet-200 hover:border-violet-400 rounded-2xl font-semibold text-violet-900`;
+                btn.textContent = opt;
+                btn.onclick = () => handleCursiveAnswer(opt, btn);
+                optsContainer.appendChild(btn);
+            });
+        }
+
+        function handleCursiveAnswer(selected, btnElement) {
+            const { answer, mode } = currentCursive;
+            const isCorrect = selected === answer;
+            const feedbackEl = document.getElementById('cursive-feedback');
+            const nextBtn = document.getElementById('cursive-next-btn');
+
+            // Disable all buttons
+            document.querySelectorAll('#cursive-options button').forEach(b => b.disabled = true);
+
+            progress.cursive.totalAttempts = (progress.cursive.totalAttempts || 0) + 1;
+
+            if (isCorrect) {
+                btnElement.classList.add('!border-emerald-500', '!bg-emerald-50', 'correct');
+                feedbackEl.innerHTML = `<span class="text-emerald-600">🎉 Excellent! Great job reading the cursive.</span>`;
+                
+                if (mode === 'letters') progress.cursive.lettersCorrect = (progress.cursive.lettersCorrect || 0) + 1;
+                else if (mode === 'words') progress.cursive.wordsCorrect = (progress.cursive.wordsCorrect || 0) + 1;
+                else progress.cursive.sentencesCorrect = (progress.cursive.sentencesCorrect || 0) + 1;
+
+                // Award stars occasionally
+                if (Math.random() < 0.35) {
+                    addStars(1, 'cursive');
+                }
+                
+                // Level up feel
+                if ((progress.cursive.lettersCorrect + progress.cursive.wordsCorrect + progress.cursive.sentencesCorrect) % 8 === 0) {
+                    showSuccessModal('Awesome progress!', 'You are getting really good at reading cursive!', 'star');
+                }
+            } else {
+                btnElement.classList.add('!border-red-400', '!bg-red-50', 'incorrect');
+                feedbackEl.innerHTML = `<span class="text-red-600">The correct answer was <strong>${answer}</strong>. Keep practicing!</span>`;
+            }
+
+            saveProgress();
+            updateCursiveUI();
+            nextBtn.classList.remove('hidden');
+
+            // Show new action buttons for stroke guide + writing practice
+            document.getElementById('cursive-action-buttons').classList.remove('hidden');
+        }
+
+        // ============================================
+        // NEW: CURSIVE WRITING PRACTICE (Apple Pencil + Stroke Guides)
+        // ============================================
+
+        let cursiveCanvas, ctx;
+        let isDrawing = false;
+        let currentPracticeItem = null;   // {type: 'letter'|'word', value: 'a' or 'cat'}
+
+        function initCursiveCanvas() {
+            cursiveCanvas = document.getElementById('cursive-canvas');
+            if (!cursiveCanvas) return;
+            ctx = cursiveCanvas.getContext('2d', { alpha: true });
+
+            // Excellent support for Apple Pencil + finger
+            const events = {
+                down: ['pointerdown', 'mousedown', 'touchstart'],
+                move: ['pointermove', 'mousemove', 'touchmove'],
+                up:   ['pointerup', 'mouseup', 'touchend', 'pointerleave']
+            };
+
+            events.down.forEach(evt => cursiveCanvas.addEventListener(evt, startDrawing, { passive: false }));
+            events.move.forEach(evt => cursiveCanvas.addEventListener(evt, draw, { passive: false }));
+            events.up.forEach(evt => cursiveCanvas.addEventListener(evt, stopDrawing));
+
+            // Set nice drawing style
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#5b21b6';   // nice violet
+            ctx.lineWidth = 3.5;
+        }
+
+        function startDrawing(e) {
+            if (!ctx) initCursiveCanvas();
+            isDrawing = true;
+            ctx.beginPath();
+            const pos = getCanvasPos(e);
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        function draw(e) {
+            if (!isDrawing || !ctx) return;
+            e.preventDefault();
+            const pos = getCanvasPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+            if (ctx) ctx.beginPath(); // reset
+        }
+
+        function getCanvasPos(e) {
+            const rect = cursiveCanvas.getBoundingClientRect();
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX) || (e.pointerType && e.clientX);
+            const clientY = e.clientY || (e.touches && e.touches[0].clientY) || (e.pointerType && e.clientY);
+            return {
+                x: (clientX - rect.left) * (cursiveCanvas.width / rect.width),
+                y: (clientY - rect.top) * (cursiveCanvas.height / rect.height)
+            };
+        }
+
+        function clearCanvas() {
+            if (!ctx || !cursiveCanvas) return;
+            ctx.clearRect(0, 0, cursiveCanvas.width, cursiveCanvas.height);
+        }
+
+        function startWritingPractice() {
+            // Hide the quiz options temporarily while practicing
+            document.getElementById('cursive-options').classList.add('hidden');
+            document.getElementById('cursive-action-buttons').classList.add('hidden');
+            document.getElementById('cursive-writing-practice').classList.remove('hidden');
+
+            const label = document.getElementById('writing-practice-label');
+            const guide = document.getElementById('canvas-guide');
+
+            if (currentCursive.mode === 'letters') {
+                const letter = currentCursive.answer;
+                const caseText = currentCursive.isUpper ? 'UPPERCASE' : 'lowercase';
+                currentPracticeItem = { type: 'letter', value: letter };
+                label.innerHTML = `Letter <span class="cursive-text text-5xl">${letter}</span> <span class="text-xs font-sans text-violet-400 align-super">${caseText}</span>`;
+                guide.innerHTML = letter;
+                guide.style.fontSize = currentCursive.isUpper ? '120px' : '135px';
+            } else {
+                const word = currentCursive.answer.toLowerCase();
+                currentPracticeItem = { type: 'word', value: word };
+                label.innerHTML = `Word <span class="cursive-small">${word}</span>`;
+                guide.innerHTML = word;
+                guide.style.fontSize = '72px';
+            }
+
+            // Initialize canvas if needed
+            setTimeout(() => {
+                initCursiveCanvas();
+                clearCanvas();
+            }, 50);
+        }
+
+        function endWritingPractice() {
+            document.getElementById('cursive-writing-practice').classList.add('hidden');
+            document.getElementById('cursive-options').classList.remove('hidden');
+            document.getElementById('cursive-action-buttons').classList.remove('hidden');
+            clearCanvas();
+            currentPracticeItem = null;
+        }
+
+        function showStrokeGuide() {
+            const item = currentCursive;
+            if (!item || !item.answer) {
+                alert("Please start a cursive question first.");
+                return;
+            }
+
+            let displayVal = item.answer;
+            let isUpper = item.isUpper === true;
+            let strokeKey = item.strokeKey || (isUpper ? displayVal.toUpperCase() : displayVal.toLowerCase());
+
+            // For legacy support or words
+            if (!item.strokeKey && item.mode === 'letters') {
+                strokeKey = isUpper ? displayVal : displayVal.toLowerCase();
+            }
+
+            const isLetter = item.mode === 'letters';
+
+            // Create the animated SVG
+            const svgContainer = document.createElement('div');
+            svgContainer.className = 'flex flex-col items-center';
+            svgContainer.innerHTML = `
+                <div class="text-violet-700 font-semibold mb-2 text-sm tracking-wider">REAL HANDWRITING — CEDARVILLE CURSIVE</div>
+            `;
+
+            const svg = createAnimatedCursiveSVG(displayVal, isLetter, isUpper);
+            svgContainer.appendChild(svg);
+
+            // Add replay button
+            const controls = document.createElement('div');
+            controls.className = 'mt-4 flex gap-3';
+            controls.innerHTML = `
+                <button id="replay-cursive-btn" 
+                        class="px-6 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-2xl text-sm font-semibold flex items-center gap-2">
+                    <i class="fa-solid fa-redo"></i> Replay Animation
+                </button>
+            `;
+            svgContainer.appendChild(controls);
+
+            // Show in modal
+            const modal = document.getElementById('success-modal');
+            document.getElementById('success-icon').className = 'fa-solid fa-pencil-alt text-violet-500 text-5xl';
+            document.getElementById('success-title').textContent = 'See It Written';
+            document.getElementById('success-message').innerHTML = '';
+            document.getElementById('success-message').appendChild(svgContainer);
+            document.getElementById('success-stars-container').innerHTML = `
+                <button onclick="hideSuccessModal()" 
+                        class="mt-2 px-8 py-2 bg-slate-700 hover:bg-black text-white rounded-2xl text-sm font-semibold">Close</button>`;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Start the animation
+            // Slightly longer delay gives the custom font time to render before we measure its length
+            setTimeout(() => {
+                animateCursiveSVG(svg);
+                document.getElementById('replay-cursive-btn').onclick = () => animateCursiveSVG(svg);
+            }, 180);
+        }
+
+        /**
+         * Creates a beautiful animated "writing" effect using the actual Cedarville Cursive font.
+         * This makes the animation match the quiz display perfectly instead of looking like print paths.
+         */
+        function createAnimatedCursiveSVG(text, isSingleLetter = false, forceUpper = false) {
+            const svgNS = "http://www.w3.org/2000/svg";
+            const svg = document.createElementNS(svgNS, "svg");
+
+            // Size the SVG appropriately for the content
+            const isWord = !isSingleLetter || text.length > 1;
+            const fontSize = isSingleLetter ? 105 : 72;
+            const height = isSingleLetter ? 125 : 95;
+
+            // Approximate width needed for the text
+            const approxWidth = Math.max(180, text.length * (isSingleLetter ? 68 : 42) + 60);
+
+            svg.setAttribute("width", approxWidth);
+            svg.setAttribute("height", height);
+            svg.setAttribute("viewBox", `0 0 ${approxWidth} ${height}`);
+            svg.style.maxWidth = "100%";
+
+            // Create the main text element using the real Cedarville Cursive font
+            const textEl = document.createElementNS(svgNS, "text");
+            textEl.setAttribute("x", "50%");
+            textEl.setAttribute("y", isSingleLetter ? "78%" : "72%");
+            textEl.setAttribute("text-anchor", "middle");
+            textEl.setAttribute("dominant-baseline", "middle");
+            textEl.setAttribute("font-family", "'Cedarville Cursive', cursive");
+            textEl.setAttribute("font-size", fontSize);
+            textEl.setAttribute("font-weight", "400");
+
+            // KEY FIX: No fill during animation — we want the pen to draw from scratch,
+            // not stroke over an already-visible letter.
+            textEl.setAttribute("fill", "none");
+            textEl.setAttribute("stroke", "#3b1a6e");           // nice dark purple for the "pen"
+            textEl.setAttribute("stroke-width", isSingleLetter ? "3.2" : "2.6");
+            textEl.setAttribute("stroke-linejoin", "round");
+            textEl.setAttribute("stroke-linecap", "round");
+
+            // Set the actual text content (this is what gives us the real font look)
+            textEl.textContent = text;
+
+            // Initial state for "drawing from scratch" animation.
+            // Real values are set in animateCursiveSVG() using getComputedTextLength().
+            textEl.style.strokeDasharray = "1400";
+            textEl.style.strokeDashoffset = "1400";
+
+            svg.appendChild(textEl);
+
+            // Store reference for animation
+            svg._mainText = textEl;
+
+            return svg;
+        }
+
+        /**
+         * Triggers the handwriting animation.
+         * Draws the letter/word from scratch using only the stroke (no fill appears first).
+         */
+        function animateCursiveSVG(svgElement) {
+            const textEl = svgElement._mainText;
+            if (!textEl) return;
+
+            // Measure the actual rendered length of this specific text in the current font
+            let length;
+            try {
+                length = textEl.getComputedTextLength();
+            } catch (e) {
+                length = 1100;
+            }
+
+            // Give the dasharray a little extra so the "pen" fully finishes
+            const dash = length + 60;
+
+            // Reset everything to the "not yet written" state
+            textEl.style.transition = 'none';
+            textEl.style.strokeDasharray = `${dash}`;
+            textEl.style.strokeDashoffset = `${dash}`;
+
+            // Force layout so the browser registers the reset
+            void textEl.offsetWidth;
+
+            // Start the pen drawing animation.
+            // Slower, more deliberate timing feels like real handwriting.
+            requestAnimationFrame(() => {
+                textEl.style.transition = 'stroke-dashoffset 2100ms cubic-bezier(0.22, 0.9, 0.3, 1)';
+                textEl.style.strokeDashoffset = '0';
+            });
+        }
+
+        function getLetterStrokeInstructions(letter) {
+            const instructions = {
+                'a': "Start at the top, go down and around to the right, then up and close the circle. Lift and make a short straight line down on the right.",
+                'b': "Start high, go down straight. Then from the bottom, curve up and around to the right, coming back down to meet the line.",
+                'c': "Start a little below the top line and curve to the right, then down and around to the left like a backwards 'c'.",
+                'd': "Start high, go down, then from the bottom curve up and around to the right like an 'a', then continue straight up.",
+                'e': "Start in the middle, go right then curve around left and down, then across the middle with a short line.",
+                'f': "Start at the top, go down with a little hook at the bottom. Add a short crossbar near the top.",
+                'g': "Like 'a' but with a tail that goes down below the line and curves left.",
+                'h': "Start high, straight down. Then from midway, curve up and over to the right like a hill, then down.",
+                'i': "Start at the top, straight down. Add a small dot above the line.",
+                'j': "Start at the top, go down with a curve to the left at the bottom. Add a dot above.",
+                'k': "Straight line down. Then from the middle, make a short line up-right, then down-right.",
+                'l': "Start high and go straight down with a little curve at the bottom.",
+                'm': "Start at the top, down. Then two 'hills' — up, over, down, up, over, down.",
+                'n': "Start high, down. Then one hill: up, over, and down again.",
+                'o': "Start a little from the top, go around clockwise in a full oval and close it.",
+                'p': "Start high, go down below the line. Then from the bottom of the tall line, curve around to the right like a 'b' but lower.",
+                'q': "Like 'a' but with a tail that goes down and curves to the right with a little flick.",
+                'r': "Start high, down. Then from the middle make a short hill to the right (like half an 'n').",
+                's': "Start a bit high, curve right then down-left, then curve back right at the bottom.",
+                't': "Start high, straight down. Add a crossbar near the top going left to right.",
+                'u': "Start high, down and curve at the bottom, then up again (like a 'u').",
+                'v': "Start high on the left, go down-right to a point, then up-right.",
+                'w': "Like two 'v's side by side — down-right, up-right, down-right, up-right.",
+                'x': "Start high left, go down-right. Then from high right go down-left crossing in the middle.",
+                'y': "Like a 'v' but the right leg continues down below the line with a curve.",
+                'z': "Start high left, go right, then diagonal down-left, then right again at the bottom."
+            };
+            return instructions[letter] || "Start at the top and follow the natural flow of the letter. Practice slowly at first!";
+        }
+
+        function initCursiveFeatures() {
+            // Make sure canvas is ready when needed
+            // The canvas is initialized lazily when the practice area is shown
+            console.log('%c[Cursive] Enhanced writing practice ready (Apple Pencil supported)', 'color:#7c3aed');
+        }
+
+        // ---------- MATH ----------
+        let currentMath = { question: '', answer: 0, difficulty: 1 };
+
+        function updateMathUI() {
+            document.getElementById('math-current-level').textContent = progress.math.level;
+            document.getElementById('math-streak').textContent = progress.math.streak || 0;
+            
+            const acc = progress.math.totalAttempts > 0 
+                ? Math.round((progress.math.totalCorrect / progress.math.totalAttempts) * 100) + '%'
+                : '—';
+            document.getElementById('math-accuracy-big').textContent = acc;
+            document.getElementById('math-total-correct').textContent = progress.math.totalCorrect || 0;
+        }
+
+        function generateMathQuestion(level) {
+            // Much richer randomized generator with many question types + explanations
+            let questionText, answer, difficultyLabel, explain, type;
+
+            const rand = Math.random();
+
+            if (level <= 3) {
+                difficultyLabel = `LEVEL ${level} • 2ND GRADE REVIEW`;
+                if (rand < 0.55) {
+                    // Addition (sometimes with carrying)
+                    type = 'addition';
+                    let a = Math.floor(Math.random() * 48) + 12;
+                    let b = Math.floor(Math.random() * 39) + 11;
+                    answer = a + b;
+                    questionText = `${a} + ${b} = ?`;
+                    const carry = (a % 10 + b % 10) >= 10;
+                    explain = [
+                        `First, add the ones place: ${a % 10} + ${b % 10} = ${a % 10 + b % 10}`,
+                        carry ? "That's 10 or more, so we carry 1 to the tens place!" : "No carrying needed this time.",
+                        `Then add the tens: ${Math.floor(a/10)} + ${Math.floor(b/10)}${carry ? ' + 1' : ''} = ${Math.floor(answer/10)}`,
+                        `The answer is ${answer}. Great job adding!`
+                    ];
+                } else {
+                    // Subtraction with borrowing
+                    type = 'subtraction';
+                    let a = Math.floor(Math.random() * 58) + 35;
+                    let b = Math.floor(Math.random() * (a - 18)) + 12;
+                    answer = a - b;
+                    const needBorrow = (a % 10) < (b % 10);
+                    questionText = `${a} - ${b} = ?`;
+                    explain = [
+                        `Start with the ones place: Can we subtract ${b % 10} from ${a % 10}?`,
+                        needBorrow ? "Nope! So we borrow 1 from the tens place." : "Yes we can!",
+                        needBorrow ? `The ones become ${a % 10 + 10} - ${b % 10} = ${a % 10 + 10 - b % 10}` : `Ones: ${a % 10} - ${b % 10} = ${a % 10 - b % 10}`,
+                        `Tens place: ${Math.floor(a/10) - (needBorrow ? 1 : 0)} - ${Math.floor(b/10)} = ${Math.floor(answer/10)}`,
+                        `Final answer: ${answer}`
+                    ];
+                }
+            } 
+            else if (level <= 6) {
+                // Early multiplication focus
+                difficultyLabel = `LEVEL ${level} • MULTIPLICATION PRACTICE`;
+                type = 'multiplication';
+                const tables = level <= 4 ? [2, 3, 5, 10] : [2, 3, 4, 5, 6, 10];
+                const table = tables[Math.floor(Math.random() * tables.length)];
+                let b = Math.floor(Math.random() * 8) + 3;
+                answer = table * b;
+                questionText = `${table} × ${b} = ?`;
+                explain = [
+                    `This means "${table} groups of ${b}" or "${b} groups of ${table}".`,
+                    `You can count by ${table}s: ${Array.from({length: b}, (_, i) => table * (i+1)).join(', ')}`,
+                    `Or think: ${table} × ${b} is the same as adding ${table}, ${b} times.`,
+                    `The answer is ${answer}. You're getting good at your times tables!`
+                ];
+            } 
+            else if (level <= 8) {
+                difficultyLabel = `LEVEL ${level} • MIXED 3RD GRADE`;
+                if (rand < 0.32) {
+                    type = 'multiplication';
+                    let a = Math.floor(Math.random() * 9) + 4;
+                    let b = Math.floor(Math.random() * 9) + 4;
+                    answer = a * b;
+                    questionText = `${a} × ${b} = ?`;
+                    explain = [`Break it down: ${a} × ${b} = ${a} × (${b-1} + 1) = ${a*(b-1)} + ${a} = ${answer}`, `Or use the fact you already know and add on.`];
+                } else if (rand < 0.65) {
+                    type = 'division';
+                    let b = Math.floor(Math.random() * 7) + 3;
+                    let quot = Math.floor(Math.random() * 9) + 4;
+                    answer = quot;
+                    let dividend = quot * b;
+                    questionText = `${dividend} ÷ ${b} = ?`;
+                    explain = [
+                        `Division is the opposite of multiplication.`,
+                        `Ask: What number times ${b} equals ${dividend}?`,
+                        `${b} × ${quot} = ${dividend}, so ${dividend} ÷ ${b} = ${quot}`,
+                        `Answer: ${answer}`
+                    ];
+                } else {
+                    type = 'word';
+                    // Simple word problem
+                    let apples = Math.floor(Math.random() * 14) + 9;
+                    let give = Math.floor(Math.random() * 6) + 3;
+                    answer = apples - give;
+                    questionText = `Maya has ${apples} apples. She gives ${give} to her friend. How many does she have left?`;
+                    explain = [
+                        `This is a subtraction problem.`,
+                        `Start with how many Maya had: ${apples}`,
+                        `She gave away ${give}, so we subtract.`,
+                        `${apples} - ${give} = ${answer}`,
+                        `Maya has ${answer} apples left.`
+                    ];
+                }
+            } 
+            else {
+                // Levels 9-12: richer 3rd/early 4th grade
+                difficultyLabel = `LEVEL ${level} • 3RD GRADE CHALLENGE`;
+                if (rand < 0.22) {
+                    type = 'multiplication';
+                    let a = Math.floor(Math.random() * 11) + 6;
+                    let b = Math.floor(Math.random() * 11) + 6;
+                    answer = a * b;
+                    questionText = `${a} × ${b} = ?`;
+                    explain = [`You can break it: ${a} × ${b} = ${a} × 10 + ${a} × ${b-10} (if needed).`, `Practice makes it faster! The answer is ${answer}.`];
+                } else if (rand < 0.42) {
+                    type = 'two-step';
+                    let a = Math.floor(Math.random() * 25) + 18;
+                    let b = Math.floor(Math.random() * 12) + 7;
+                    let c = Math.floor(Math.random() * 9) + 5;
+                    answer = a - b + c;
+                    questionText = `${a} - ${b} + ${c} = ?`;
+                    explain = [
+                        `Do one step at a time.`,
+                        `First: ${a} - ${b} = ${a - b}`,
+                        `Then: ${a - b} + ${c} = ${answer}`,
+                        `Always go left to right for + and -.`
+                    ];
+                } else if (rand < 0.58) {
+                    type = 'fraction';
+                    let whole = Math.floor(Math.random() * 5) + 4;
+                    let denom = 2;
+                    answer = whole * 2; // half of even number
+                    questionText = `What is 1/2 of ${whole * 2}?`;
+                    explain = [
+                        `1/2 means "one out of two equal parts" — or "half".`,
+                        `To find half of ${whole * 2}, divide it by 2.`,
+                        `${whole * 2} ÷ 2 = ${answer}`,
+                        `Half of ${whole * 2} is ${answer}.`
+                    ];
+                } else if (rand < 0.72) {
+                    type = 'place-value';
+                    let num = Math.floor(Math.random() * 800) + 250;
+                    let place = Math.random() < 0.5 ? 'tens' : 'hundreds';
+                    if (place === 'tens') {
+                        answer = Math.floor((num % 100) / 10);
+                        questionText = `What digit is in the tens place of ${num}?`;
+                    } else {
+                        answer = Math.floor(num / 100);
+                        questionText = `What digit is in the hundreds place of ${num}?`;
+                    }
+                    explain = [
+                        `Look at the number ${num}.`,
+                        place === 'tens' ? `The tens place is the second digit from the right.` : `The hundreds place is the third digit from the right.`,
+                        `In ${num}, the ${place} digit is ${answer}.`
+                    ];
+                } else if (rand < 0.85) {
+                    type = 'rounding';
+                    let num = Math.floor(Math.random() * 400) + 120;
+                    answer = Math.round(num / 10) * 10;
+                    questionText = `Round ${num} to the nearest ten.`;
+                    explain = [
+                        `Look at the ones digit of ${num}.`,
+                        `If it is 5 or higher, round UP. If lower, round DOWN.`,
+                        `The ones digit is ${num % 10}, so we round ${num % 10 >= 5 ? 'up' : 'down'}.`,
+                        `${num} rounded to the nearest ten is ${answer}.`
+                    ];
+                } else {
+                    type = 'word';
+                    // Money / shopping word problem
+                    let price = (Math.floor(Math.random() * 6) + 3) * 25; // 75,100,125 etc cents style
+                    let paid = price + (Math.floor(Math.random() * 3) + 1) * 25;
+                    answer = paid - price;
+                    questionText = `A notebook costs $${(price/100).toFixed(2)}. You pay with $${(paid/100).toFixed(2)}. How much change do you get?`;
+                    explain = [
+                        `This is a subtraction (making change) problem.`,
+                        `You paid $${(paid/100).toFixed(2)} for something that costs $${(price/100).toFixed(2)}.`,
+                        `Change = money paid minus cost = $${(paid/100).toFixed(2)} - $${(price/100).toFixed(2)} = $${(answer/100).toFixed(2)}`,
+                        `You should get $${(answer/100).toFixed(2)} back.`
+                    ];
+                }
+            }
+
+            return { questionText, answer, difficultyLabel, level, type, explain };
+        }
+
+        function startMathQuestion() {
+            const level = progress.math.level;
+            currentMath = generateMathQuestion(level);
+            
+            document.getElementById('math-question').innerHTML = currentMath.questionText;
+            document.getElementById('math-difficulty-label').textContent = currentMath.difficultyLabel;
+            document.getElementById('math-feedback').innerHTML = '';
+            document.getElementById('math-answer-input').value = '';
+            document.getElementById('math-explain-container').classList.add('hidden');
+            document.getElementById('math-answer-input').focus();
+        }
+
+        function checkMathAnswer() {
+            const input = document.getElementById('math-answer-input');
+            const feedback = document.getElementById('math-feedback');
+            const userAnswer = parseInt(input.value.trim(), 10);
+
+            if (isNaN(userAnswer)) {
+                feedback.innerHTML = `<span class="text-orange-500">Please enter a number.</span>`;
+                return;
+            }
+
+            progress.math.totalAttempts = (progress.math.totalAttempts || 0) + 1;
+            const isCorrect = userAnswer === currentMath.answer;
+
+            if (isCorrect) {
+                progress.math.totalCorrect = (progress.math.totalCorrect || 0) + 1;
+                progress.math.streak = (progress.math.streak || 0) + 1;
+                
+                feedback.innerHTML = `<span class="text-emerald-600">🎉 Correct! Nice work.</span>`;
+                
+                // Level up logic: need 8 correct in a row at current level
+                if (progress.math.streak >= 8 && progress.math.level < 12) {
+                    progress.math.level++;
+                    progress.math.streak = 0;
+                    showSuccessModal(
+                        `Level ${progress.math.level}!`, 
+                        `You're getting stronger at math!`, 
+                        'star'
+                    );
+                } else if (progress.math.streak % 3 === 0) {
+                    // Small celebration every 3 in a row
+                    if (Math.random() < 0.6) {
+                        showSuccessModal('Great streak!', `${progress.math.streak} in a row!`, 'star');
+                    }
+                }
+            } else {
+                progress.math.streak = 0;
+                feedback.innerHTML = `<span class="text-red-500">Not quite. The answer was <strong>${currentMath.answer}</strong>.</span>`;
+            }
+
+            saveProgress();
+            updateMathUI();
+
+            // Show the "How do we solve this?" button after every answer
+            document.getElementById('math-explain-container').classList.remove('hidden');
+
+            // Next question after short delay
+            setTimeout(() => {
+                startMathQuestion();
+            }, 1650);
+        }
+
+        function skipMathQuestion() {
+            progress.math.streak = 0;
+            saveProgress();
+            updateMathUI();
+            document.getElementById('math-feedback').innerHTML = `<span class="text-slate-400">Skipped. The answer was ${currentMath.answer}.</span>`;
+            document.getElementById('math-explain-container').classList.remove('hidden');
+            setTimeout(() => startMathQuestion(), 1100);
+        }
+
+        function showMathExplanation() {
+            const modal = document.getElementById('math-explain-modal');
+            const qEl = document.getElementById('math-explain-question');
+            const stepsEl = document.getElementById('math-explain-steps');
+
+            if (!currentMath || !currentMath.explain) {
+                qEl.textContent = currentMath.questionText || "This problem";
+                stepsEl.innerHTML = `<div class="text-slate-500">Great question! Try breaking hard problems into smaller steps.</div>`;
+            } else {
+                qEl.innerHTML = currentMath.questionText;
+                stepsEl.innerHTML = currentMath.explain.map(step => 
+                    `<div class="flex gap-2 bg-emerald-50 p-3 rounded-2xl"><span class="text-emerald-500 mt-0.5">→</span> <span>${step}</span></div>`
+                ).join('');
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function hideMathExplanation() {
+            const modal = document.getElementById('math-explain-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // ---------- PRESIDENTS ----------
+        const presidents = [
+            { id: 1, number: 1, name: "George Washington", years: "1789–1797", facts: ["He was the very first President of the United States", "He led the army in the Revolutionary War", "He never lived in the White House", "He is called the Father of Our Country"] },
+            { id: 2, number: 2, name: "John Adams", years: "1797–1801", facts: ["He helped write the Declaration of Independence", "He was the first president to live in the White House", "His son also became president later"] },
+            { id: 3, number: 3, name: "Thomas Jefferson", years: "1801–1809", facts: ["He wrote the Declaration of Independence", "He made the Louisiana Purchase, doubling the size of the U.S.", "He loved science and invented many things including a copy machine"] },
+            { id: 4, number: 4, name: "James Madison", years: "1809–1817", facts: ["He is called the Father of the Constitution", "He was the shortest president (only 5 feet 4 inches tall)", "He helped create the Bill of Rights"] },
+            { id: 5, number: 5, name: "James Monroe", years: "1817–1825", facts: ["He created the Monroe Doctrine to protect the Americas", "Florida became part of the U.S. during his presidency", "He was the last president who fought in the Revolutionary War"] },
+            { id: 6, number: 6, name: "John Quincy Adams", years: "1825–1829", facts: ["He was the son of President John Adams", "He loved to swim in the Potomac River every morning", "After being president, he served in Congress for 17 years"] },
+            { id: 7, number: 7, name: "Andrew Jackson", years: "1829–1837", facts: ["He was a famous war hero from the War of 1812", "He was the first president born in a log cabin", "He had a pet parrot that learned to curse"] },
+            { id: 8, number: 8, name: "Martin Van Buren", years: "1837–1841", facts: ["He was the first president born in the United States (not a British colony)", "His nickname was 'Old Kinderhook' (OK)", "He spoke Dutch as his first language"] },
+            { id: 9, number: 9, name: "William Henry Harrison", years: "1841", facts: ["He gave the longest inauguration speech in history", "He caught a cold and died after only 31 days in office", "He was the first president to die while in office"] },
+            { id: 10, number: 10, name: "John Tyler", years: "1841–1845", facts: ["He became president when Harrison died", "He had 15 children — the most of any president", "Texas became a state during his time"] },
+            { id: 11, number: 11, name: "James K. Polk", years: "1845–1849", facts: ["He kept his promise to serve only one term", "The U.S. gained California and much of the Southwest during his time", "He was the youngest president at the time he took office"] },
+            { id: 12, number: 12, name: "Zachary Taylor", years: "1849–1850", facts: ["He was a famous general nicknamed 'Old Rough and Ready'", "He died after only 16 months in office", "He never voted in an election before becoming president"] },
+            { id: 13, number: 13, name: "Millard Fillmore", years: "1850–1853", facts: ["He became president when Taylor died", "He helped create the Compromise of 1850", "He installed the first bathtub in the White House"] },
+            { id: 14, number: 14, name: "Franklin Pierce", years: "1853–1857", facts: ["He was the first president born in the 1800s", "He was known as 'Handsome Frank'", "He was the only president from New Hampshire"] },
+            { id: 15, number: 15, name: "James Buchanan", years: "1857–1861", facts: ["He was the only president who never married", "He served as minister to Russia and Britain before becoming president", "The Civil War began shortly after he left office"] },
+            { id: 16, number: 16, name: "Abraham Lincoln", years: "1861–1865", facts: ["He led the country during the Civil War", "He wrote the Gettysburg Address", "He helped end slavery with the Emancipation Proclamation", "He was known as 'Honest Abe'"] },
+            { id: 17, number: 17, name: "Andrew Johnson", years: "1865–1869", facts: ["He became president when Lincoln was assassinated", "He was the first president to be impeached (but was not removed)", "He was the only president who had been a tailor"] },
+            { id: 18, number: 18, name: "Ulysses S. Grant", years: "1869–1877", facts: ["He was the top general for the North in the Civil War", "He helped pass the 15th Amendment giving Black men the right to vote", "His face is on the $50 bill"] },
+            { id: 19, number: 19, name: "Rutherford B. Hayes", years: "1877–1881", facts: ["He won a very close and disputed election", "He was the first president to use a telephone in the White House", "He started the Easter Egg Roll tradition on the White House lawn"] },
+            { id: 20, number: 20, name: "James A. Garfield", years: "1881", facts: ["He was shot only 4 months after becoming president", "He could write with both hands at the same time in different languages", "He died after only 6 months in office"] },
+            { id: 21, number: 21, name: "Chester A. Arthur", years: "1881–1885", facts: ["He became president when Garfield was assassinated", "He loved fancy clothes and was called 'Gentleman Boss'", "He helped pass the first civil service reform law"] },
+            { id: 22, number: 22, name: "Grover Cleveland", years: "1885–1889", facts: ["He was the only president to serve two non-consecutive terms", "He was the first Democrat elected after the Civil War", "He personally answered the White House phone"] },
+            { id: 23, number: 23, name: "Benjamin Harrison", years: "1889–1893", facts: ["He was the grandson of President William Henry Harrison", "Six new states were added during his presidency", "He was the first president to have electricity in the White House"] },
+            { id: 24, number: 24, name: "Grover Cleveland", years: "1893–1897", facts: ["He is the only president to serve two non-consecutive terms", "He won back the White House 4 years after losing it", "His daughter was born in the White House"] },
+            { id: 25, number: 25, name: "William McKinley", years: "1897–1901", facts: ["He led the U.S. during the Spanish-American War", "Hawaii became a U.S. territory during his time", "He was assassinated at the 1901 World's Fair"] },
+            { id: 26, number: 26, name: "Theodore Roosevelt", years: "1901–1909", facts: ["He became president when McKinley was assassinated", "The teddy bear is named after him", "He loved nature and created many national parks and forests", "He was the youngest person to become president at age 42"] },
+            { id: 27, number: 27, name: "William Howard Taft", years: "1909–1913", facts: ["He was the heaviest president (over 300 pounds)", "He later became Chief Justice of the Supreme Court", "He started the tradition of throwing out the first pitch at baseball games"] },
+            { id: 28, number: 28, name: "Woodrow Wilson", years: "1913–1921", facts: ["He led the U.S. during World War I", "He helped create the League of Nations", "He was the first president to have a Ph.D."] },
+            { id: 29, number: 29, name: "Warren G. Harding", years: "1921–1923", facts: ["He was the first president to speak on the radio", "He died in office after only 2 years", "His presidency had several scandals"] },
+            { id: 30, number: 30, name: "Calvin Coolidge", years: "1923–1929", facts: ["He became president when Harding died", "He was known as 'Silent Cal' because he didn't talk much", "He loved animals and had many pets in the White House including a raccoon"] },
+            { id: 31, number: 31, name: "Herbert Hoover", years: "1929–1933", facts: ["He was president when the Great Depression began", "He was a successful mining engineer before politics", "He helped feed millions of people after World War I"] },
+            { id: 32, number: 32, name: "Franklin D. Roosevelt", years: "1933–1945", facts: ["He was president during the Great Depression and World War II", "He was the only president elected four times", "He used a wheelchair after having polio", "His nickname was FDR"] },
+            { id: 33, number: 33, name: "Harry S. Truman", years: "1945–1953", facts: ["He became president when FDR died during WWII", "He made the difficult decision to use the atomic bomb", "He had a sign on his desk that said 'The Buck Stops Here'"] },
+            { id: 34, number: 34, name: "Dwight D. Eisenhower", years: "1953–1961", facts: ["He was a famous general during World War II", "He started the Interstate Highway System", "His nickname was 'Ike'"] },
+            { id: 35, number: 35, name: "John F. Kennedy", years: "1961–1963", facts: ["He was the youngest elected president at age 43", "He started the Peace Corps", "He inspired America to land a man on the Moon", "His nickname was JFK"] },
+            { id: 36, number: 36, name: "Lyndon B. Johnson", years: "1963–1969", facts: ["He became president when JFK was assassinated", "He signed the Civil Rights Act of 1964", "His nickname was LBJ"] },
+            { id: 37, number: 37, name: "Richard Nixon", years: "1969–1974", facts: ["He was the first president to resign from office", "He opened relations with China", "He is the only president to resign"] },
+            { id: 38, number: 38, name: "Gerald Ford", years: "1974–1977", facts: ["He became president when Nixon resigned", "He was never elected president or vice president", "He was a star football player in college"] },
+            { id: 39, number: 39, name: "Jimmy Carter", years: "1977–1981", facts: ["He was a peanut farmer before becoming president", "He won the Nobel Peace Prize after leaving office", "He and his wife still build houses for Habitat for Humanity"] },
+            { id: 40, number: 40, name: "Ronald Reagan", years: "1981–1989", facts: ["He was a famous actor before becoming president", "He helped end the Cold War", "He was known as 'The Great Communicator'"] },
+            { id: 41, number: 41, name: "George H. W. Bush", years: "1989–1993", facts: ["He was a Navy pilot in World War II", "He was the father of another president (George W. Bush)", "He led a coalition in the Gulf War"] },
+            { id: 42, number: 42, name: "Bill Clinton", years: "1993–2001", facts: ["He was the first president born after World War II", "He helped create many new jobs in the 1990s", "His wife Hillary later became a senator and Secretary of State"] },
+            { id: 43, number: 43, name: "George W. Bush", years: "2001–2009", facts: ["He was the son of President George H. W. Bush", "He was president during the September 11 attacks", "He started the No Child Left Behind education law"] },
+            { id: 44, number: 44, name: "Barack Obama", years: "2009–2017", facts: ["He was the first African American president", "He helped pass the Affordable Care Act", "His campaign slogan was 'Yes We Can'"] },
+            { id: 45, number: 45, name: "Donald Trump", years: "2017–2021", facts: ["He was a businessman and star of The Apprentice TV show", "He is the only president to be impeached twice", "He built many skyscrapers before becoming president"] },
+            { id: 46, number: 46, name: "Joe Biden", years: "2021–2025", facts: ["He was vice president under Barack Obama before becoming president", "He is the oldest person to serve as president", "He had a German Shepherd named Commander in the White House"] },
+            { id: 47, number: 47, name: "Donald Trump", years: "2025–present", facts: ["He is the first president to serve two non-consecutive terms since Grover Cleveland", "He won the 2024 election and returned to the White House", "He is the only president to serve as both the 45th and 47th president"] },
+        ];
+
+        let currentPresidentQuiz = null;
+
+        function renderPresidentsReference() {
+            const container = document.getElementById('presidents-reference');
+            container.innerHTML = presidents.map(p => `
+                <div class="py-1.5 flex gap-x-3 border-b border-amber-100 last:border-none">
+                    <div class="font-mono w-6 text-amber-600 font-bold">#${p.number}</div>
+                    <div>
+                        <span class="font-semibold">${p.name}</span>
+                        <span class="text-xs text-slate-500 ml-1">(${p.years})</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function startPresidentsQuiz(type) {
+            currentPresidentQuiz = { type, answered: 0 };
+            document.getElementById('presidents-practice-area').classList.remove('hidden');
+            nextPresidentsQuestion();
+        }
+
+        function nextPresidentsQuestion() {
+            const feedback = document.getElementById('presidents-feedback');
+            feedback.textContent = '';
+            document.getElementById('presidents-next-btn').classList.add('hidden');
+
+            const type = currentPresidentQuiz.type;
+            let question, correct, options;
+
+            // Pick a president that isn't fully mastered yet if possible
+            let available = presidents.filter(p => !progress.presidents.mastered.includes(p.id));
+            if (available.length === 0) available = presidents;
+
+            const pres = available[Math.floor(Math.random() * available.length)];
+
+            if (type === 'number') {
+                question = `Who was the ${pres.number}${getOrdinal(pres.number)} President?`;
+                correct = pres.name;
+                options = presidents.map(p => p.name).sort(() => Math.random() - 0.5).slice(0, 4);
+                if (!options.includes(correct)) options[0] = correct;
+            } 
+            else if (type === 'years') {
+                question = `During which years did ${pres.name} serve as President?`;
+                correct = pres.years;
+                options = presidents.map(p => p.years).sort(() => Math.random() - 0.5).slice(0, 4);
+                if (!options.includes(correct)) options[0] = correct;
+            } 
+            else { // facts
+                const fact = pres.facts[Math.floor(Math.random() * pres.facts.length)];
+                question = `Which president is described by this fact?<br><span class="font-normal text-lg">"${fact}"</span>`;
+                correct = pres.name;
+                options = presidents.map(p => p.name).sort(() => Math.random() - 0.5).slice(0, 4);
+                if (!options.includes(correct)) options[0] = correct;
+            }
+
+            options.sort(() => Math.random() - 0.5);
+
+            currentPresidentQuiz.question = question;
+            currentPresidentQuiz.correct = correct;
+            currentPresidentQuiz.presidentId = pres.id;
+            currentPresidentQuiz.president = pres;
+
+            document.getElementById('presidents-question').innerHTML = question;
+
+            const container = document.getElementById('presidents-options');
+            container.innerHTML = '';
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = `option-btn px-5 py-4 text-left bg-white border border-amber-200 hover:border-amber-400 rounded-2xl font-semibold`;
+                btn.innerHTML = opt;
+                btn.onclick = () => handlePresidentsAnswer(opt, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function handlePresidentsAnswer(selected, btn) {
+            const { correct, presidentId, president } = currentPresidentQuiz;
+            const isCorrect = selected === correct;
+            const feedback = document.getElementById('presidents-feedback');
+            document.querySelectorAll('#presidents-options button').forEach(b => b.disabled = true);
+
+            progress.presidents.correctAnswers = (progress.presidents.correctAnswers || 0) + 1;
+
+            if (isCorrect) {
+                btn.classList.add('!border-emerald-500', '!bg-emerald-50');
+                feedback.innerHTML = `<span class="text-emerald-600">🎉 Yes! ${president.name} — ${president.years}</span>`;
+                
+                if (!progress.presidents.mastered.includes(presidentId)) {
+                    progress.presidents.mastered.push(presidentId);
+                    
+                    // Award stars for new mastery
+                    addStars(2, 'presidents');
+                    showSuccessModal('New President Mastered!', `${president.name} added to your collection!`, 'flag');
+                } else {
+                    if (Math.random() < 0.4) addStars(1, 'presidents');
+                }
+            } else {
+                btn.classList.add('!border-red-300', '!bg-red-50');
+                feedback.innerHTML = `<span class="text-red-500">The answer was <strong>${correct}</strong>.</span>`;
+            }
+
+            saveProgress();
+            document.getElementById('presidents-mastered-count').textContent = progress.presidents.mastered.length;
+            document.getElementById('presidents-next-btn').classList.remove('hidden');
+        }
+
+        function getOrdinal(n) {
+            const s = ["th", "st", "nd", "rd"];
+            const v = n % 100;
+            return s[(v - 20) % 10] || s[v] || s[0];
+        }
+
+        // ---------- STATES ----------
+        const statesData = [
+            { code: "AL", name: "Alabama", capital: "Montgomery", nickname: "The Heart of Dixie", knownFor: "Known for its beautiful beaches and the Civil Rights movement" },
+            { code: "AK", name: "Alaska", capital: "Juneau", nickname: "The Last Frontier", knownFor: "The largest state, famous for glaciers and wildlife" },
+            { code: "AZ", name: "Arizona", capital: "Phoenix", nickname: "The Grand Canyon State", knownFor: "Home of the Grand Canyon and beautiful deserts" },
+            { code: "AR", name: "Arkansas", capital: "Little Rock", nickname: "The Natural State", knownFor: "Famous for hot springs and beautiful mountains" },
+            { code: "CA", name: "California", capital: "Sacramento", nickname: "The Golden State", knownFor: "Hollywood, beaches, and the Golden Gate Bridge" },
+            { code: "CO", name: "Colorado", capital: "Denver", nickname: "The Centennial State", knownFor: "Rocky Mountains and amazing skiing" },
+            { code: "CT", name: "Connecticut", capital: "Hartford", nickname: "The Constitution State", knownFor: "Known for its beautiful fall colors and history" },
+            { code: "DE", name: "Delaware", capital: "Dover", nickname: "The First State", knownFor: "The first state to join the United States" },
+            { code: "FL", name: "Florida", capital: "Tallahassee", nickname: "The Sunshine State", knownFor: "Disney World, beaches, and warm weather" },
+            { code: "GA", name: "Georgia", capital: "Atlanta", nickname: "The Peach State", knownFor: "Peaches, Coca-Cola, and Atlanta" },
+            { code: "HI", name: "Hawaii", capital: "Honolulu", nickname: "The Aloha State", knownFor: "Beautiful islands, volcanoes, and surfing" },
+            { code: "ID", name: "Idaho", capital: "Boise", nickname: "The Gem State", knownFor: "Famous for potatoes and beautiful mountains" },
+            { code: "IL", name: "Illinois", capital: "Springfield", nickname: "The Prairie State", knownFor: "Chicago and Abraham Lincoln's home" },
+            { code: "IN", name: "Indiana", capital: "Indianapolis", nickname: "The Hoosier State", knownFor: "The Indy 500 race and corn fields" },
+            { code: "IA", name: "Iowa", capital: "Des Moines", nickname: "The Hawkeye State", knownFor: "Famous for corn and state fairs" },
+            { code: "KS", name: "Kansas", capital: "Topeka", nickname: "The Sunflower State", knownFor: "Flat plains and being in the middle of the U.S." },
+            { code: "KY", name: "Kentucky", capital: "Frankfort", nickname: "The Bluegrass State", knownFor: "Horse racing at the Kentucky Derby" },
+            { code: "LA", name: "Louisiana", capital: "Baton Rouge", nickname: "The Pelican State", knownFor: "New Orleans, jazz music, and Mardi Gras" },
+            { code: "ME", name: "Maine", capital: "Augusta", nickname: "The Pine Tree State", knownFor: "Lobsters and beautiful rocky coastlines" },
+            { code: "MD", name: "Maryland", capital: "Annapolis", nickname: "The Old Line State", knownFor: "Chesapeake Bay and blue crabs" },
+            { code: "MA", name: "Massachusetts", capital: "Boston", nickname: "The Bay State", knownFor: "The Pilgrims, Boston, and Harvard University" },
+            { code: "MI", name: "Michigan", capital: "Lansing", nickname: "The Great Lakes State", knownFor: "Surrounded by four of the Great Lakes" },
+            { code: "MN", name: "Minnesota", capital: "St. Paul", nickname: "The North Star State", knownFor: "10,000 lakes and very cold winters" },
+            { code: "MS", name: "Mississippi", capital: "Jackson", nickname: "The Magnolia State", knownFor: "The Mississippi River and southern hospitality" },
+            { code: "MO", name: "Missouri", capital: "Jefferson City", nickname: "The Show Me State", knownFor: "Gateway Arch in St. Louis" },
+            { code: "MT", name: "Montana", capital: "Helena", nickname: "The Treasure State", knownFor: "Big Sky Country and Yellowstone National Park" },
+            { code: "NE", name: "Nebraska", capital: "Lincoln", nickname: "The Cornhusker State", knownFor: "Wide open plains and farming" },
+            { code: "NV", name: "Nevada", capital: "Carson City", nickname: "The Silver State", knownFor: "Las Vegas and beautiful deserts" },
+            { code: "NH", name: "New Hampshire", capital: "Concord", nickname: "The Granite State", knownFor: "First presidential primary every 4 years" },
+            { code: "NJ", name: "New Jersey", capital: "Trenton", nickname: "The Garden State", knownFor: "Beaches and being close to New York City" },
+            { code: "NM", name: "New Mexico", capital: "Santa Fe", nickname: "The Land of Enchantment", knownFor: "Deserts, hot air balloons, and Native American culture" },
+            { code: "NY", name: "New York", capital: "Albany", nickname: "The Empire State", knownFor: "New York City, Statue of Liberty, and Niagara Falls" },
+            { code: "NC", name: "North Carolina", capital: "Raleigh", nickname: "The Tar Heel State", knownFor: "Outer Banks beaches and the Wright Brothers" },
+            { code: "ND", name: "North Dakota", capital: "Bismarck", nickname: "The Peace Garden State", knownFor: "Wide open spaces and Theodore Roosevelt National Park" },
+            { code: "OH", name: "Ohio", capital: "Columbus", nickname: "The Buckeye State", knownFor: "Rock & Roll Hall of Fame and many presidents" },
+            { code: "OK", name: "Oklahoma", capital: "Oklahoma City", nickname: "The Sooner State", knownFor: "Western history and big skies" },
+            { code: "OR", name: "Oregon", capital: "Salem", nickname: "The Beaver State", knownFor: "Beautiful forests and the Oregon Trail" },
+            { code: "PA", name: "Pennsylvania", capital: "Harrisburg", nickname: "The Keystone State", knownFor: "Liberty Bell, Independence Hall, and chocolate" },
+            { code: "RI", name: "Rhode Island", capital: "Providence", nickname: "The Ocean State", knownFor: "Smallest state with beautiful coastlines" },
+            { code: "SC", name: "South Carolina", capital: "Columbia", nickname: "The Palmetto State", knownFor: "Beautiful beaches and historic Charleston" },
+            { code: "SD", name: "South Dakota", capital: "Pierre", nickname: "The Mount Rushmore State", knownFor: "Mount Rushmore and the Black Hills" },
+            { code: "TN", name: "Tennessee", capital: "Nashville", nickname: "The Volunteer State", knownFor: "Country music, Memphis, and Graceland" },
+            { code: "TX", name: "Texas", capital: "Austin", nickname: "The Lone Star State", knownFor: "Very big, cowboys, and delicious BBQ" },
+            { code: "UT", name: "Utah", capital: "Salt Lake City", nickname: "The Beehive State", knownFor: "Amazing national parks and skiing" },
+            { code: "VT", name: "Vermont", capital: "Montpelier", nickname: "The Green Mountain State", knownFor: "Maple syrup and beautiful fall foliage" },
+            { code: "VA", name: "Virginia", capital: "Richmond", nickname: "The Old Dominion", knownFor: "Many historic sites and being near Washington D.C." },
+            { code: "WA", name: "Washington", capital: "Olympia", nickname: "The Evergreen State", knownFor: "Seattle, rainforests, and Mount Rainier" },
+            { code: "WV", name: "West Virginia", capital: "Charleston", nickname: "The Mountain State", knownFor: "Beautiful Appalachian Mountains" },
+            { code: "WI", name: "Wisconsin", capital: "Madison", nickname: "The Badger State", knownFor: "Cheese, dairy farms, and the Green Bay Packers" },
+            { code: "WY", name: "Wyoming", capital: "Cheyenne", nickname: "The Equality State", knownFor: "Yellowstone National Park and wide open spaces" },
+        ];
+
+        let currentStatesQuiz = null;
+
+        function updateStatesUI() {
+            document.getElementById('states-mastered-count').textContent = progress.states.mastered.length;
+        }
+
+        function startStatesQuiz(type) {
+            currentStatesQuiz = { type };
+            document.getElementById('states-practice-area').classList.remove('hidden');
+            nextStatesQuestion();
+        }
+
+        function nextStatesQuestion() {
+            const feedback = document.getElementById('states-feedback');
+            feedback.textContent = '';
+            document.getElementById('states-next-btn').classList.add('hidden');
+
+            const type = currentStatesQuiz.type;
+            let question, correct, options;
+
+            let available = statesData.filter(s => !progress.states.mastered.includes(s.code));
+            if (available.length === 0) available = statesData;
+
+            const state = available[Math.floor(Math.random() * available.length)];
+
+            if (type === 'capital') {
+                question = `What is the capital of ${state.name}?`;
+                correct = state.capital;
+                options = statesData.map(s => s.capital).sort(() => Math.random() - 0.5).slice(0, 4);
+                if (!options.includes(correct)) options[0] = correct;
+            } 
+            else if (type === 'nickname') {
+                question = `Which state has the nickname "${state.nickname}"?`;
+                correct = state.name;
+                options = statesData.map(s => s.name).sort(() => Math.random() - 0.5).slice(0, 4);
+                if (!options.includes(correct)) options[0] = correct;
+            } 
+            else { // knownfor
+                question = `Which state is described like this?<br><span class="font-normal text-lg">"${state.knownFor}"</span>`;
+                correct = state.name;
+                options = statesData.map(s => s.name).sort(() => Math.random() - 0.5).slice(0, 4);
+                if (!options.includes(correct)) options[0] = correct;
+            }
+
+            options.sort(() => Math.random() - 0.5);
+
+            currentStatesQuiz.correct = correct;
+            currentStatesQuiz.stateCode = state.code;
+            currentStatesQuiz.state = state;
+
+            document.getElementById('states-question').innerHTML = question;
+
+            const container = document.getElementById('states-options');
+            container.innerHTML = '';
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = `option-btn px-5 py-4 text-left bg-white border border-sky-200 hover:border-sky-400 rounded-2xl font-semibold`;
+                btn.innerHTML = opt;
+                btn.onclick = () => handleStatesAnswer(opt, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function handleStatesAnswer(selected, btn) {
+            const { correct, stateCode, state } = currentStatesQuiz;
+            const isCorrect = selected === correct;
+            const feedback = document.getElementById('states-feedback');
+            document.querySelectorAll('#states-options button').forEach(b => b.disabled = true);
+
+            progress.states.correctAnswers = (progress.states.correctAnswers || 0) + 1;
+
+            if (isCorrect) {
+                btn.classList.add('!border-emerald-500', '!bg-emerald-50');
+                feedback.innerHTML = `<span class="text-emerald-600">🎉 Yes! ${state.name} — Capital: ${state.capital}</span>`;
+                
+                if (!progress.states.mastered.includes(stateCode)) {
+                    progress.states.mastered.push(stateCode);
+                    addStars(1, 'states');
+                    
+                    if (progress.states.mastered.length % 5 === 0) {
+                        showSuccessModal('Geography Star!', `You've mastered ${progress.states.mastered.length} states!`, 'globe');
+                    }
+                } else {
+                    if (Math.random() < 0.35) addStars(1, 'states');
+                }
+            } else {
+                btn.classList.add('!border-red-300', '!bg-red-50');
+                feedback.innerHTML = `<span class="text-red-500">The correct answer was <strong>${correct}</strong>.</span>`;
+            }
+
+            saveProgress();
+            updateStatesUI();
+            document.getElementById('states-next-btn').classList.remove('hidden');
+        }
+
+        // ---------- SUCCESS MODAL ----------
+        function showSuccessModal(title, message, iconType = 'star') {
+            const modal = document.getElementById('success-modal');
+            const icon = document.getElementById('success-icon');
+            const titleEl = document.getElementById('success-title');
+            const msgEl = document.getElementById('success-message');
+            const starsContainer = document.getElementById('success-stars-container');
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+            starsContainer.innerHTML = '';
+
+            if (iconType === 'star') {
+                icon.className = 'fa-solid fa-star text-amber-400 text-6xl';
+            } else if (iconType === 'flag') {
+                icon.className = 'fa-solid fa-flag-usa text-amber-500 text-6xl';
+            } else if (iconType === 'globe') {
+                icon.className = 'fa-solid fa-globe-americas text-sky-500 text-6xl';
+            }
+
+            // Add animated stars
+            for (let i = 0; i < 5; i++) {
+                const s = document.createElement('i');
+                s.className = `fa-solid fa-star text-amber-400 mx-1 text-2xl star`;
+                s.style.animationDelay = (i * 0.08) + 's';
+                starsContainer.appendChild(s);
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function hideSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // ---------- INITIALIZATION ----------
+        function initMath() {
+            // Start first math question when user enters the section
+            const mathScreen = document.getElementById('math-screen');
+            const observer = new MutationObserver(() => {
+                if (!mathScreen.classList.contains('hidden')) {
+                    startMathQuestion();
+                }
+            });
+            observer.observe(mathScreen, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        function init() {
+            loadProgress();
+            updateHomeStats();
+            initMath();
+
+            // Keyboard support for math
+            document.getElementById('math-answer-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkMathAnswer();
+                }
+            });
+
+            // Welcome tip for first-time users
+            if (!localStorage.getItem('learningQuestProgress')) {
+                setTimeout(() => {
+                    const home = document.getElementById('home-screen');
+                    if (!home.classList.contains('hidden')) {
+                        // Could show a gentle first-time message here if wanted
+                    }
+                }, 1600);
+            }
+
+            // Initialize cursive writing canvas support
+            initCursiveFeatures();
+
+            // Make sure we start on home
+            console.log('%c[Learning Quest] Kids Academy ready. Progress loaded from localStorage.', 'color:#64748b');
+        }
+
+        // Boot the app
+        window.onload = init;
+    </script>
+</body>
+</html>
