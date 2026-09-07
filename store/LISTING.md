@@ -1,6 +1,6 @@
 # App Store listing — Knights Learning Quest
 
-Paste these into App Store Connect with the 4.7.0 binary. Do not treat an older repo copy as the live listing.
+Paste these into App Store Connect with the 4.7.1 binary. Do not treat an older repo copy as the live listing.
 
 ## Identity
 

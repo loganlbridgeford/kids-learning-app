@@ -24,15 +24,15 @@
 
 Cable install on Logan’s iPhone is done. Next is TestFlight so family can install without Xcode.
 
-**Your phone first (fast):** plug in the cable → Xcode → pick the iPhone → **Run** (▶). That overwrites the old cable install with v4.7.0. Look for **v4.7.0** under the welcome title (was v4.6.1 on the live store binary).
+**Your phone first (fast):** plug in the cable → Xcode → pick the iPhone → **Run** (▶). That overwrites the old cable install with v4.7.1. Look for **v4.7.1** under the welcome title (live store marketing version is 4.7).
 
 **Family next (TestFlight):**
 
-1. In Xcode, set the run destination to **Any iOS Device (arm64)** (not the Simulator). **Product → Archive**. Marketing version **4.7.0**, build **3**.
+1. In Xcode, set the run destination to **Any iOS Device (arm64)** (not the Simulator). **Product → Archive**. Marketing version **4.7.1**, build **4**.
 2. Organizer: select the archive → **Distribute App** → **App Store Connect** (or **TestFlight Internal Only**) → Upload.
 3. In [App Store Connect](https://appstoreconnect.apple.com): name **Knights Learning Quest**, bundle `com.bridgeford.learningquest`. Paste privacy/support URLs, subtitle, keywords, description, and What’s New from `store/LISTING.md`.
 4. TestFlight → Internal testers (you + family). They install Apple’s TestFlight app, then Knights Learning Quest.
-5. Recapture screenshots that show the header (KIDS ACADEMY is gone). Hide Master Tester. Then submit 4.7.0.
+5. Recapture screenshots that show the header (KIDS ACADEMY is gone). Hide Master Tester. Then submit 4.7.1.
 
 Category: **Education**, age **4+**, free. Do not pick Kids Category on the first submit.
 
