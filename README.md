@@ -6,7 +6,7 @@ Progress (stars, profiles, high scores) saves **on this device only** — no acc
 
 ## Version
 
-**4.7.0** — Home Top 10 (Timed Test scores on this device), header/certificates match the store name Knights Learning Quest, privacy copy is family / K–6. Native iOS wrap is in `ios/`.
+**4.7.1** — Metadata-only iOS release so a new binary can be uploaded to App Store Connect. Product features are unchanged from 4.7.0. Native iOS wrap is in `ios/`.
 
 ## How to run
 
@@ -19,7 +19,7 @@ python3 -m http.server 8080
 
 Then open: [http://127.0.0.1:8080/](http://127.0.0.1:8080/)
 
-On a phone on the same Wi-Fi, use the Mac’s LAN address on port 8080. If the page looks old, hard-refresh (**⌘⇧R**). The version under the welcome title should read **v4.7.0**.
+On a phone on the same Wi-Fi, use the Mac’s LAN address on port 8080. If the page looks old, hard-refresh (**⌘⇧R**). The version under the welcome title should read **v4.7.1**.
 
 ### Grok Voice (natural read-aloud)
 

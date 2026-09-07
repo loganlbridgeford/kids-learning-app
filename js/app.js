@@ -29,7 +29,7 @@ import {
   markDailyLearnComplete,
   markDailyPracticeComplete,
   takeDailyPracticeBonus,
-} from './utils.js?v=4.7.0';
+} from './utils.js?v=4.7.1';
 import {
   applyStarGain,
   simulatePrestige,
@@ -55,7 +55,7 @@ import {
   accessoryEmoji,
   highestUnlockedFightStage,
   streakBoostPerCorrect,
-} from './ranks.js?v=4.7.0';
+} from './ranks.js?v=4.7.1';
 import {
   buildFamilyNightDeck,
   shuffleChoices,
@@ -70,21 +70,21 @@ import {
   getFamilyNightBoard,
   resetFamilyNightBoard,
   subjectLabel,
-} from './family-night.js?v=4.7.0';
+} from './family-night.js?v=4.7.1';
 import {
   QuizEngine,
   loadQuestions,
   SESSION_QUESTION_COUNT,
   RECENT_MEMORY_SIZE,
   answersMatch,
-} from './quiz-engine.js?v=4.7.0';
-import { textForSpeech, choiceSpeechLabel } from './speech-utils.js?v=4.7.0';
+} from './quiz-engine.js?v=4.7.1';
+import { textForSpeech, choiceSpeechLabel } from './speech-utils.js?v=4.7.1';
 import {
   playFightCelebration,
   highestStageFromEvents,
   rankUpEventsOrdered,
   rankForId,
-} from './fight-celebration.js?v=4.7.0';
+} from './fight-celebration.js?v=4.7.1';
 
 let state = loadState();
 let currentGrade = null;
