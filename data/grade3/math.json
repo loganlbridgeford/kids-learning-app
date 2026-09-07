@@ -1,0 +1,2477 @@
+[
+  {
+    "id": "g3-math-001",
+    "question": "What is 10 × 5?",
+    "type": "multiple",
+    "options": [
+      "50",
+      "45",
+      "20",
+      "60"
+    ],
+    "correct": "50",
+    "fact": "10 × 5 = 50. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-003",
+    "question": "What is 12 × 12?",
+    "type": "multiple",
+    "options": [
+      "144",
+      "36",
+      "132",
+      "156"
+    ],
+    "correct": "144",
+    "fact": "12 × 12 = 144. Multiplication is repeated addition: 12 groups of 12 (or 12 groups of 12).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-004",
+    "question": "What is 8 × 10?",
+    "type": "multiple",
+    "options": [
+      "70",
+      "28",
+      "80",
+      "88"
+    ],
+    "correct": "80",
+    "fact": "8 × 10 = 80. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-005",
+    "question": "What is 56 ÷ 8?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "6",
+      "8",
+      "5"
+    ],
+    "correct": "7",
+    "fact": "56 ÷ 8 = 7. Division asks how many groups of 8 fit into 56 — here exactly 7 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-006",
+    "question": "What is 12 × 6?",
+    "type": "multiple",
+    "options": [
+      "66",
+      "84",
+      "72",
+      "24"
+    ],
+    "correct": "72",
+    "fact": "12 × 6 = 72. Multiplication is repeated addition: 12 groups of 6 (or 6 groups of 12).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-007",
+    "question": "What is 64 ÷ 8?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "6",
+      "9",
+      "7"
+    ],
+    "correct": "8",
+    "fact": "64 ÷ 8 = 8. Division asks how many groups of 8 fit into 64 — here exactly 8 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-008",
+    "question": "What is 56 ÷ 7?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "7",
+      "6",
+      "9"
+    ],
+    "correct": "8",
+    "fact": "56 ÷ 7 = 8. Division asks how many groups of 7 fit into 56 — here exactly 8 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-009",
+    "question": "What is 42 ÷ 7?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "4"
+    ],
+    "correct": "6",
+    "fact": "42 ÷ 7 = 6. Division asks how many groups of 7 fit into 42 — here exactly 6 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-010",
+    "question": "What is 16 ÷ 4?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "6"
+    ],
+    "correct": "4",
+    "fact": "16 ÷ 4 = 4. Division asks how many groups of 4 fit into 16 — here exactly 4 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-011",
+    "question": "What is 15 ÷ 3?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "4",
+      "3",
+      "5"
+    ],
+    "correct": "5",
+    "fact": "15 ÷ 3 = 5. Division asks how many groups of 3 fit into 15 — here exactly 5 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-012",
+    "question": "What is 54 ÷ 9?",
+    "type": "multiple",
+    "options": [
+      "9",
+      "6",
+      "5",
+      "7"
+    ],
+    "correct": "6",
+    "fact": "54 ÷ 9 = 6. Division asks how many groups of 9 fit into 54 — here exactly 6 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-013",
+    "question": "What is 48 ÷ 8?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "8",
+      "5",
+      "6"
+    ],
+    "correct": "6",
+    "fact": "48 ÷ 8 = 6. Division asks how many groups of 8 fit into 48 — here exactly 6 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-014",
+    "question": "What is 18 ÷ 2?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "8",
+      "10",
+      "9"
+    ],
+    "correct": "9",
+    "fact": "18 ÷ 2 = 9. Division asks how many groups of 2 fit into 18 — here exactly 9 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-015",
+    "question": "What is 12 ÷ 2?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "2",
+      "7",
+      "6"
+    ],
+    "correct": "6",
+    "fact": "12 ÷ 2 = 6. Division asks how many groups of 2 fit into 12 — here exactly 6 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-016",
+    "question": "What is 5 × 8?",
+    "type": "multiple",
+    "options": [
+      "40",
+      "21",
+      "45",
+      "32"
+    ],
+    "correct": "40",
+    "fact": "5 × 8 = 40. Multiplication is repeated addition: 5 groups of 8 (or 8 groups of 5).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-017",
+    "question": "What is 8 × 12?",
+    "type": "multiple",
+    "options": [
+      "96",
+      "32",
+      "84",
+      "104"
+    ],
+    "correct": "96",
+    "fact": "8 × 12 = 96. Multiplication is repeated addition: 8 groups of 12 (or 12 groups of 8).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-018",
+    "question": "How many hundreds in 400?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "14",
+      "400",
+      "40"
+    ],
+    "correct": "4",
+    "fact": "400 is 4 hundreds because each hundred is 100. 4 × 100 = 400.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g3-math-019",
+    "question": "What is 12 ÷ 4?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "1"
+    ],
+    "correct": "3",
+    "fact": "12 ÷ 4 = 3. Division asks how many groups of 4 fit into 12 — here exactly 3 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-020",
+    "question": "What is 4 × 7?",
+    "type": "multiple",
+    "options": [
+      "32",
+      "21",
+      "28",
+      "18"
+    ],
+    "correct": "28",
+    "fact": "4 × 7 = 28. Multiplication is repeated addition: 4 groups of 7 (or 7 groups of 4).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-021",
+    "question": "What is 3 × 6?",
+    "type": "multiple",
+    "options": [
+      "12",
+      "21",
+      "18",
+      "15"
+    ],
+    "correct": "18",
+    "fact": "3 × 6 = 18. Multiplication is repeated addition: 3 groups of 6 (or 6 groups of 3).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-022",
+    "question": "What is 30 ÷ 6?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "6",
+      "4",
+      "3"
+    ],
+    "correct": "5",
+    "fact": "30 ÷ 6 = 5. Division asks how many groups of 6 fit into 30 — here exactly 5 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-023",
+    "question": "What is 8 × 7?",
+    "type": "multiple",
+    "options": [
+      "49",
+      "64",
+      "56",
+      "22"
+    ],
+    "correct": "56",
+    "fact": "8 × 7 = 56. Multiplication is repeated addition: 8 groups of 7 (or 7 groups of 8).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-024",
+    "question": "What is 20 ÷ 10?",
+    "type": "multiple",
+    "options": [
+      "10",
+      "2",
+      "3",
+      "1"
+    ],
+    "correct": "2",
+    "fact": "20 ÷ 10 = 2. Division asks how many groups of 10 fit into 20 — here exactly 2 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-025",
+    "question": "What is 36 ÷ 9?",
+    "type": "multiple",
+    "options": [
+      "9",
+      "3",
+      "5",
+      "4"
+    ],
+    "correct": "4",
+    "fact": "36 ÷ 9 = 4. Division asks how many groups of 9 fit into 36 — here exactly 4 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-026",
+    "question": "What is 5 × 9?",
+    "type": "multiple",
+    "options": [
+      "23",
+      "36",
+      "45",
+      "50"
+    ],
+    "correct": "45",
+    "fact": "5 × 9 = 45. Multiplication is repeated addition: 5 groups of 9 (or 9 groups of 5).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-027",
+    "question": "What is 18 + 27?",
+    "type": "multiple",
+    "options": [
+      "35",
+      "55",
+      "45",
+      "44"
+    ],
+    "correct": "45",
+    "fact": "18 + 27 = 45. Addition puts two amounts together: start at 18 and count on 27 more.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g3-math-028",
+    "question": "What is 35 ÷ 7?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "5",
+      "4",
+      "7"
+    ],
+    "correct": "5",
+    "fact": "35 ÷ 7 = 5. Division asks how many groups of 7 fit into 35 — here exactly 5 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-029",
+    "question": "What is 32 ÷ 4?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "4",
+      "7",
+      "9"
+    ],
+    "correct": "8",
+    "fact": "32 ÷ 4 = 8. Division asks how many groups of 4 fit into 32 — here exactly 8 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-030",
+    "question": "What is 70 ÷ 10?",
+    "type": "multiple",
+    "options": [
+      "10",
+      "8",
+      "6",
+      "7"
+    ],
+    "correct": "7",
+    "fact": "70 ÷ 10 = 7. Division asks how many groups of 10 fit into 70 — here exactly 7 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-031",
+    "question": "What is 12 × 3?",
+    "type": "multiple",
+    "options": [
+      "33",
+      "36",
+      "18",
+      "48"
+    ],
+    "correct": "36",
+    "fact": "12 × 3 = 36. Multiplication is repeated addition: 12 groups of 3 (or 3 groups of 12).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-032",
+    "question": "What is 8 × 4?",
+    "type": "multiple",
+    "options": [
+      "32",
+      "40",
+      "16",
+      "28"
+    ],
+    "correct": "32",
+    "fact": "8 × 4 = 32. Multiplication is repeated addition: 8 groups of 4 (or 4 groups of 8).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-036",
+    "question": "What is 6 × 7?",
+    "type": "multiple",
+    "options": [
+      "20",
+      "48",
+      "35",
+      "42"
+    ],
+    "correct": "42",
+    "fact": "6 × 7 = 42. Multiplication is repeated addition: 6 groups of 7 (or 7 groups of 6).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-037",
+    "question": "What is 40 ÷ 5?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "9",
+      "7",
+      "8"
+    ],
+    "correct": "8",
+    "fact": "40 ÷ 5 = 8. Division asks how many groups of 5 fit into 40 — here exactly 8 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-038",
+    "question": "What is 28 ÷ 7?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "3",
+      "4",
+      "5"
+    ],
+    "correct": "4",
+    "fact": "28 ÷ 7 = 4. Division asks how many groups of 7 fit into 28 — here exactly 4 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-039",
+    "question": "What is 9 × 3?",
+    "type": "multiple",
+    "options": [
+      "15",
+      "27",
+      "24",
+      "36"
+    ],
+    "correct": "27",
+    "fact": "9 × 3 = 27. Multiplication is repeated addition: 9 groups of 3 (or 3 groups of 9).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-041",
+    "question": "What is 4 × 10?",
+    "type": "multiple",
+    "options": [
+      "40",
+      "24",
+      "44",
+      "30"
+    ],
+    "correct": "40",
+    "fact": "4 × 10 = 40. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-042",
+    "question": "What is 4 × 8?",
+    "type": "multiple",
+    "options": [
+      "36",
+      "20",
+      "24",
+      "32"
+    ],
+    "correct": "32",
+    "fact": "4 × 8 = 32. Multiplication is repeated addition: 4 groups of 8 (or 8 groups of 4).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-044",
+    "question": "How many hours in 1 day?",
+    "type": "multiple",
+    "options": [
+      "24",
+      "7",
+      "60",
+      "12"
+    ],
+    "correct": "24",
+    "fact": "A day is 24 hours — one full spin of Earth. Clocks count 12 hours twice (a.m. and p.m.) to make those 24.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g3-math-045",
+    "question": "What is 7 × 7?",
+    "type": "multiple",
+    "options": [
+      "56",
+      "21",
+      "49",
+      "42"
+    ],
+    "correct": "49",
+    "fact": "7 × 7 = 49. Multiplication is repeated addition: 7 groups of 7 (or 7 groups of 7).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-046",
+    "question": "What is 25 ÷ 5?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "6"
+    ],
+    "correct": "5",
+    "fact": "25 ÷ 5 = 5. Division asks how many groups of 5 fit into 25 — here exactly 5 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-047",
+    "question": "What is 7 × 10?",
+    "type": "multiple",
+    "options": [
+      "77",
+      "27",
+      "60",
+      "70"
+    ],
+    "correct": "70",
+    "fact": "7 × 10 = 70. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-048",
+    "question": "What is 30 ÷ 5?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "4",
+      "7",
+      "6"
+    ],
+    "correct": "6",
+    "fact": "30 ÷ 5 = 6. Division asks how many groups of 5 fit into 30 — here exactly 6 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-050",
+    "question": "What is 11 × 7?",
+    "type": "multiple",
+    "options": [
+      "88",
+      "70",
+      "25",
+      "77"
+    ],
+    "correct": "77",
+    "fact": "11 × 7 = 77. Multiplication is repeated addition: 11 groups of 7 (or 7 groups of 11).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-051",
+    "question": "What is 7 × 12?",
+    "type": "multiple",
+    "options": [
+      "72",
+      "84",
+      "31",
+      "91"
+    ],
+    "correct": "84",
+    "fact": "7 × 12 = 84. Multiplication is repeated addition: 7 groups of 12 (or 12 groups of 7).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-052",
+    "question": "What is 27 ÷ 3?",
+    "type": "multiple",
+    "options": [
+      "10",
+      "3",
+      "9",
+      "8"
+    ],
+    "correct": "9",
+    "fact": "27 ÷ 3 = 9. Division asks how many groups of 3 fit into 27 — here exactly 9 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-053",
+    "question": "What is 2 × 8?",
+    "type": "multiple",
+    "options": [
+      "16",
+      "18",
+      "9",
+      "8"
+    ],
+    "correct": "16",
+    "fact": "2 × 8 = 16. Multiplication is repeated addition: 2 groups of 8 (or 8 groups of 2).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-054",
+    "question": "What is 3 × 12?",
+    "type": "multiple",
+    "options": [
+      "36",
+      "24",
+      "39",
+      "27"
+    ],
+    "correct": "36",
+    "fact": "3 × 12 = 36. Multiplication is repeated addition: 3 groups of 12 (or 12 groups of 3).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-055",
+    "question": "What is 5 × 4?",
+    "type": "multiple",
+    "options": [
+      "16",
+      "13",
+      "25",
+      "20"
+    ],
+    "correct": "20",
+    "fact": "5 × 4 = 20. Multiplication is repeated addition: 5 groups of 4 (or 4 groups of 5).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-056",
+    "question": "What is 5 × 10?",
+    "type": "multiple",
+    "options": [
+      "25",
+      "50",
+      "55",
+      "40"
+    ],
+    "correct": "50",
+    "fact": "5 × 10 = 50. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-058",
+    "question": "What is 2 × 4?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "10",
+      "8",
+      "4"
+    ],
+    "correct": "8",
+    "fact": "2 × 4 = 8. Multiplication is repeated addition: 2 groups of 4 (or 4 groups of 2).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-059",
+    "question": "What is 5 × 11?",
+    "type": "multiple",
+    "options": [
+      "44",
+      "60",
+      "55",
+      "27"
+    ],
+    "correct": "55",
+    "fact": "5 × 11 = 55. Multiplication is repeated addition: 5 groups of 11 (or 11 groups of 5).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-060",
+    "question": "What is 27 ÷ 9?",
+    "type": "multiple",
+    "options": [
+      "9",
+      "2",
+      "4",
+      "3"
+    ],
+    "correct": "3",
+    "fact": "27 ÷ 9 = 3. Division asks how many groups of 9 fit into 27 — here exactly 3 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-061",
+    "question": "What is 36 ÷ 4?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "8",
+      "9",
+      "10"
+    ],
+    "correct": "9",
+    "fact": "36 ÷ 4 = 9. Division asks how many groups of 4 fit into 36 — here exactly 9 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-062",
+    "question": "What is 11 × 4?",
+    "type": "multiple",
+    "options": [
+      "19",
+      "44",
+      "55",
+      "40"
+    ],
+    "correct": "44",
+    "fact": "11 × 4 = 44. Multiplication is repeated addition: 11 groups of 4 (or 4 groups of 11).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-063",
+    "question": "What is 3 × 10?",
+    "type": "multiple",
+    "options": [
+      "30",
+      "20",
+      "33",
+      "23"
+    ],
+    "correct": "30",
+    "fact": "3 × 10 = 30. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-064",
+    "question": "What is 30 ÷ 10?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "2",
+      "10",
+      "4"
+    ],
+    "correct": "3",
+    "fact": "30 ÷ 10 = 3. Division asks how many groups of 10 fit into 30 — here exactly 3 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-065",
+    "question": "What is 8 × 8?",
+    "type": "multiple",
+    "options": [
+      "24",
+      "56",
+      "64",
+      "72"
+    ],
+    "correct": "64",
+    "fact": "8 × 8 = 64. Multiplication is repeated addition: 8 groups of 8 (or 8 groups of 8).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-066",
+    "question": "What is 40 ÷ 8?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "8",
+      "4",
+      "5"
+    ],
+    "correct": "5",
+    "fact": "40 ÷ 8 = 5. Division asks how many groups of 8 fit into 40 — here exactly 5 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-067",
+    "question": "What is 9 × 6?",
+    "type": "multiple",
+    "options": [
+      "21",
+      "63",
+      "54",
+      "48"
+    ],
+    "correct": "54",
+    "fact": "9 × 6 = 54. Multiplication is repeated addition: 9 groups of 6 (or 6 groups of 9).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-069",
+    "question": "What is 2 × 12?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "12",
+      "26",
+      "24"
+    ],
+    "correct": "24",
+    "fact": "2 × 12 = 24. Multiplication is repeated addition: 2 groups of 12 (or 12 groups of 2).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-070",
+    "question": "What is 20 ÷ 5?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "6",
+      "5",
+      "4"
+    ],
+    "correct": "4",
+    "fact": "20 ÷ 5 = 4. Division asks how many groups of 5 fit into 20 — here exactly 4 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-071",
+    "question": "What is 7 × 5?",
+    "type": "multiple",
+    "options": [
+      "35",
+      "42",
+      "30",
+      "17"
+    ],
+    "correct": "35",
+    "fact": "7 × 5 = 35. Multiplication is repeated addition: 7 groups of 5 (or 5 groups of 7).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-072",
+    "question": "What is 9 × 10?",
+    "type": "multiple",
+    "options": [
+      "90",
+      "80",
+      "99",
+      "29"
+    ],
+    "correct": "90",
+    "fact": "9 × 10 = 90. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-073",
+    "question": "What is 56 + 17?",
+    "type": "multiple",
+    "options": [
+      "73",
+      "72",
+      "63",
+      "83"
+    ],
+    "correct": "73",
+    "fact": "56 + 17 = 73. Addition puts two amounts together: start at 56 and count on 17 more.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-074",
+    "question": "What is 80 ÷ 10?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "9",
+      "10",
+      "7"
+    ],
+    "correct": "8",
+    "fact": "80 ÷ 10 = 8. Division asks how many groups of 10 fit into 80 — here exactly 8 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-075",
+    "question": "What is 2 × 6?",
+    "type": "multiple",
+    "options": [
+      "12",
+      "14",
+      "8",
+      "6"
+    ],
+    "correct": "12",
+    "fact": "2 × 6 = 12. Multiplication is repeated addition: 2 groups of 6 (or 6 groups of 2).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-076",
+    "question": "What is 23 + 15?",
+    "type": "multiple",
+    "options": [
+      "38",
+      "28",
+      "48",
+      "37"
+    ],
+    "correct": "38",
+    "fact": "23 + 15 = 38. Addition puts two amounts together: start at 23 and count on 15 more.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g3-math-077",
+    "question": "What is 50 ÷ 10?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "5",
+      "4",
+      "10"
+    ],
+    "correct": "5",
+    "fact": "50 ÷ 10 = 5. Division asks how many groups of 10 fit into 50 — here exactly 5 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-078",
+    "question": "What is 2 × 10?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "20",
+      "10",
+      "22"
+    ],
+    "correct": "20",
+    "fact": "2 × 10 = 20. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-079",
+    "question": "What is 5 × 5?",
+    "type": "multiple",
+    "options": [
+      "25",
+      "15",
+      "20",
+      "30"
+    ],
+    "correct": "25",
+    "fact": "5 × 5 = 25. Multiplication is repeated addition: 5 groups of 5 (or 5 groups of 5).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-080",
+    "question": "What is 4 × 12?",
+    "type": "multiple",
+    "options": [
+      "36",
+      "52",
+      "28",
+      "48"
+    ],
+    "correct": "48",
+    "fact": "4 × 12 = 48. Multiplication is repeated addition: 4 groups of 12 (or 12 groups of 4).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-081",
+    "question": "What is 6 × 11?",
+    "type": "multiple",
+    "options": [
+      "28",
+      "66",
+      "55",
+      "72"
+    ],
+    "correct": "66",
+    "fact": "6 × 11 = 66. Multiplication is repeated addition: 6 groups of 11 (or 11 groups of 6).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-082",
+    "question": "What is 10 × 12?",
+    "type": "multiple",
+    "options": [
+      "130",
+      "108",
+      "120",
+      "34"
+    ],
+    "correct": "120",
+    "fact": "10 × 12 = 120. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-084",
+    "question": "What is 21 ÷ 3?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "3",
+      "7",
+      "6"
+    ],
+    "correct": "7",
+    "fact": "21 ÷ 3 = 7. Division asks how many groups of 3 fit into 21 — here exactly 7 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-085",
+    "question": "What is 24 ÷ 6?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "5",
+      "4",
+      "3"
+    ],
+    "correct": "4",
+    "fact": "24 ÷ 6 = 4. Division asks how many groups of 6 fit into 24 — here exactly 4 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-086",
+    "question": "What is 24 ÷ 3?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "9",
+      "7",
+      "3"
+    ],
+    "correct": "8",
+    "fact": "24 ÷ 3 = 8. Division asks how many groups of 3 fit into 24 — here exactly 8 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-087",
+    "question": "What is 6 × 8?",
+    "type": "multiple",
+    "options": [
+      "22",
+      "54",
+      "48",
+      "40"
+    ],
+    "correct": "48",
+    "fact": "6 × 8 = 48. Multiplication is repeated addition: 6 groups of 8 (or 8 groups of 6).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-088",
+    "question": "What is 9 × 12?",
+    "type": "multiple",
+    "options": [
+      "33",
+      "96",
+      "117",
+      "108"
+    ],
+    "correct": "108",
+    "fact": "9 × 12 = 108. Multiplication is repeated addition: 9 groups of 12 (or 12 groups of 9).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-089",
+    "question": "What is 19 + 37?",
+    "type": "multiple",
+    "options": [
+      "46",
+      "56",
+      "55",
+      "66"
+    ],
+    "correct": "56",
+    "fact": "19 + 37 = 56. Addition puts two amounts together: start at 19 and count on 37 more.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g3-math-090",
+    "question": "What is 4 × 9?",
+    "type": "multiple",
+    "options": [
+      "22",
+      "36",
+      "40",
+      "27"
+    ],
+    "correct": "36",
+    "fact": "4 × 9 = 36. Multiplication is repeated addition: 4 groups of 9 (or 9 groups of 4).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-092",
+    "question": "What is 3 × 4?",
+    "type": "multiple",
+    "options": [
+      "15",
+      "11",
+      "8",
+      "12"
+    ],
+    "correct": "12",
+    "fact": "3 × 4 = 12. Multiplication is repeated addition: 3 groups of 4 (or 4 groups of 3).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-095",
+    "question": "What is 10 × 8?",
+    "type": "multiple",
+    "options": [
+      "72",
+      "26",
+      "80",
+      "90"
+    ],
+    "correct": "80",
+    "fact": "10 × 8 = 80. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-097",
+    "question": "What is 45 ÷ 9?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "9",
+      "4",
+      "5"
+    ],
+    "correct": "5",
+    "fact": "45 ÷ 9 = 5. Division asks how many groups of 9 fit into 45 — here exactly 5 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-098",
+    "question": "What is 14 ÷ 7?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "1",
+      "7",
+      "3"
+    ],
+    "correct": "2",
+    "fact": "14 ÷ 7 = 2. Division asks how many groups of 7 fit into 14 — here exactly 2 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-099",
+    "question": "What is 18 ÷ 9?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "9",
+      "3",
+      "1"
+    ],
+    "correct": "2",
+    "fact": "18 ÷ 9 = 2. Division asks how many groups of 9 fit into 18 — here exactly 2 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-100",
+    "question": "What is 18 ÷ 3?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "6",
+      "3",
+      "5"
+    ],
+    "correct": "6",
+    "fact": "18 ÷ 3 = 6. Division asks how many groups of 3 fit into 18 — here exactly 6 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-102",
+    "question": "What is 0 + 5?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "5",
+      "4",
+      "7"
+    ],
+    "correct": "5",
+    "fact": "0 + 5 = 5. Adding zero does not change a number — it is the identity for addition.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g3-math-103",
+    "question": "What is 63 ÷ 9?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "8",
+      "6",
+      "9"
+    ],
+    "correct": "7",
+    "fact": "63 ÷ 9 = 7. Division asks how many groups of 9 fit into 63 — here exactly 7 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-104",
+    "question": "What is 10 × 10?",
+    "type": "multiple",
+    "options": [
+      "90",
+      "100",
+      "110",
+      "30"
+    ],
+    "correct": "100",
+    "fact": "10 × 10 = 100. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-105",
+    "question": "What is 36 ÷ 6?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "4",
+      "5",
+      "7"
+    ],
+    "correct": "6",
+    "fact": "36 ÷ 6 = 6. Division asks how many groups of 6 fit into 36 — here exactly 6 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-106",
+    "question": "What is 28 ÷ 4?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "4",
+      "6",
+      "7"
+    ],
+    "correct": "7",
+    "fact": "28 ÷ 4 = 7. Division asks how many groups of 4 fit into 28 — here exactly 7 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-108",
+    "question": "What is 2 × 2?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "6",
+      "5",
+      "2"
+    ],
+    "correct": "4",
+    "fact": "2 × 2 = 4. Multiplication is repeated addition: 2 groups of 2 (or 2 groups of 2).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-109",
+    "question": "What is 49 ÷ 7?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "6",
+      "5",
+      "8"
+    ],
+    "correct": "7",
+    "fact": "49 ÷ 7 = 7. Division asks how many groups of 7 fit into 49 — here exactly 7 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-110",
+    "question": "What is 10 × 11?",
+    "type": "multiple",
+    "options": [
+      "99",
+      "110",
+      "120",
+      "32"
+    ],
+    "correct": "110",
+    "fact": "10 × 11 = 110. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-111",
+    "question": "What is 4 × 6?",
+    "type": "multiple",
+    "options": [
+      "18",
+      "28",
+      "16",
+      "24"
+    ],
+    "correct": "24",
+    "fact": "4 × 6 = 24. Multiplication is repeated addition: 4 groups of 6 (or 6 groups of 4).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-112",
+    "question": "What is 9 × 11?",
+    "type": "multiple",
+    "options": [
+      "31",
+      "99",
+      "108",
+      "88"
+    ],
+    "correct": "99",
+    "fact": "9 × 11 = 99. Multiplication is repeated addition: 9 groups of 11 (or 11 groups of 9).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-113",
+    "question": "What is 72 ÷ 9?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "9",
+      "8",
+      "7"
+    ],
+    "correct": "8",
+    "fact": "72 ÷ 9 = 8. Division asks how many groups of 9 fit into 72 — here exactly 8 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-115",
+    "question": "What is 11 × 11?",
+    "type": "multiple",
+    "options": [
+      "33",
+      "110",
+      "121",
+      "132"
+    ],
+    "correct": "121",
+    "fact": "11 × 11 = 121. Multiplication is repeated addition: 11 groups of 11 (or 11 groups of 11).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-117",
+    "question": "What is 11 × 10?",
+    "type": "multiple",
+    "options": [
+      "31",
+      "100",
+      "110",
+      "121"
+    ],
+    "correct": "110",
+    "fact": "11 × 10 = 110. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-119",
+    "question": "What is 8 ÷ 2?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correct": "4",
+    "fact": "8 ÷ 2 = 4. Division asks how many groups of 2 fit into 8 — here exactly 4 times.",
+    "difficulty": 2,
+    "tier": "foundation"
+  },
+  {
+    "id": "g3-math-120",
+    "question": "What is 40 ÷ 10?",
+    "type": "multiple",
+    "options": [
+      "10",
+      "3",
+      "4",
+      "5"
+    ],
+    "correct": "4",
+    "fact": "40 ÷ 10 = 4. Division asks how many groups of 10 fit into 40 — here exactly 4 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-121",
+    "question": "What is 35 ÷ 5?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "8",
+      "7",
+      "6"
+    ],
+    "correct": "7",
+    "fact": "35 ÷ 5 = 7. Division asks how many groups of 5 fit into 35 — here exactly 7 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-122",
+    "question": "What is 4 × 11?",
+    "type": "multiple",
+    "options": [
+      "33",
+      "44",
+      "26",
+      "48"
+    ],
+    "correct": "44",
+    "fact": "4 × 11 = 44. Multiplication is repeated addition: 4 groups of 11 (or 11 groups of 4).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-123",
+    "question": "What is 9 × 9?",
+    "type": "multiple",
+    "options": [
+      "27",
+      "81",
+      "72",
+      "90"
+    ],
+    "correct": "81",
+    "fact": "9 × 9 = 81. Multiplication is repeated addition: 9 groups of 9 (or 9 groups of 9).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-124",
+    "question": "What is 11 × 12?",
+    "type": "multiple",
+    "options": [
+      "120",
+      "143",
+      "132",
+      "35"
+    ],
+    "correct": "132",
+    "fact": "11 × 12 = 132. Multiplication is repeated addition: 11 groups of 12 (or 12 groups of 11).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-125",
+    "question": "What is 3 × 11?",
+    "type": "multiple",
+    "options": [
+      "25",
+      "33",
+      "22",
+      "36"
+    ],
+    "correct": "33",
+    "fact": "3 × 11 = 33. Multiplication is repeated addition: 3 groups of 11 (or 11 groups of 3).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-126",
+    "question": "What is 34 + 22?",
+    "type": "multiple",
+    "options": [
+      "66",
+      "55",
+      "56",
+      "46"
+    ],
+    "correct": "56",
+    "fact": "34 + 22 = 56. Addition puts two amounts together: start at 34 and count on 22 more.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g3-math-127",
+    "question": "What is 6 × 6?",
+    "type": "multiple",
+    "options": [
+      "18",
+      "42",
+      "30",
+      "36"
+    ],
+    "correct": "36",
+    "fact": "6 × 6 = 36. Multiplication is repeated addition: 6 groups of 6 (or 6 groups of 6).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-128",
+    "question": "What is 3 × 7?",
+    "type": "multiple",
+    "options": [
+      "14",
+      "21",
+      "17",
+      "24"
+    ],
+    "correct": "21",
+    "fact": "3 × 7 = 21. Multiplication is repeated addition: 3 groups of 7 (or 7 groups of 3).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-129",
+    "question": "What is 18 ÷ 6?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "6"
+    ],
+    "correct": "3",
+    "fact": "18 ÷ 6 = 3. Division asks how many groups of 6 fit into 18 — here exactly 3 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-130",
+    "question": "What is 3 × 5?",
+    "type": "multiple",
+    "options": [
+      "18",
+      "10",
+      "13",
+      "15"
+    ],
+    "correct": "15",
+    "fact": "3 × 5 = 15. Multiplication is repeated addition: 3 groups of 5 (or 5 groups of 3).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-131",
+    "question": "What is 10 × 2?",
+    "type": "multiple",
+    "options": [
+      "18",
+      "30",
+      "20",
+      "14"
+    ],
+    "correct": "20",
+    "fact": "10 × 2 = 20. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-132",
+    "question": "What is 7 × 8?",
+    "type": "multiple",
+    "options": [
+      "63",
+      "23",
+      "56",
+      "48"
+    ],
+    "correct": "56",
+    "fact": "7 × 8 = 56. Multiplication is repeated addition: 7 groups of 8 (or 8 groups of 7).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-133",
+    "question": "What is 12 × 9?",
+    "type": "multiple",
+    "options": [
+      "99",
+      "120",
+      "108",
+      "30"
+    ],
+    "correct": "108",
+    "fact": "12 × 9 = 108. Multiplication is repeated addition: 12 groups of 9 (or 9 groups of 12).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-134",
+    "question": "What is 25 + 25?",
+    "type": "multiple",
+    "options": [
+      "49",
+      "60",
+      "40",
+      "50"
+    ],
+    "correct": "50",
+    "fact": "25 + 25 = 50. A double is two of the same number added together.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g3-math-135",
+    "question": "What is 24 ÷ 4?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "4"
+    ],
+    "correct": "6",
+    "fact": "24 ÷ 4 = 6. Division asks how many groups of 4 fit into 24 — here exactly 6 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-136",
+    "question": "What is 5 × 12?",
+    "type": "multiple",
+    "options": [
+      "60",
+      "48",
+      "29",
+      "65"
+    ],
+    "correct": "60",
+    "fact": "5 × 12 = 60. Multiplication is repeated addition: 5 groups of 12 (or 12 groups of 5).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-137",
+    "question": "What is 6 × 10?",
+    "type": "multiple",
+    "options": [
+      "26",
+      "66",
+      "50",
+      "60"
+    ],
+    "correct": "60",
+    "fact": "6 × 10 = 60. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-138",
+    "question": "What is 6 × 9?",
+    "type": "multiple",
+    "options": [
+      "45",
+      "24",
+      "60",
+      "54"
+    ],
+    "correct": "54",
+    "fact": "6 × 9 = 54. Multiplication is repeated addition: 6 groups of 9 (or 9 groups of 6).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-139",
+    "question": "What is 4 × 2?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "12",
+      "7",
+      "8"
+    ],
+    "correct": "8",
+    "fact": "4 × 2 = 8. Multiplication is repeated addition: 4 groups of 2 (or 2 groups of 4).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-140",
+    "question": "What is 7 × 11?",
+    "type": "multiple",
+    "options": [
+      "84",
+      "77",
+      "29",
+      "66"
+    ],
+    "correct": "77",
+    "fact": "7 × 11 = 77. Multiplication is repeated addition: 7 groups of 11 (or 11 groups of 7).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-141",
+    "question": "What is 20 ÷ 4?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "6",
+      "5",
+      "3"
+    ],
+    "correct": "5",
+    "fact": "20 ÷ 4 = 5. Division asks how many groups of 4 fit into 20 — here exactly 5 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-143",
+    "question": "What is 7 × 9?",
+    "type": "multiple",
+    "options": [
+      "70",
+      "63",
+      "54",
+      "25"
+    ],
+    "correct": "63",
+    "fact": "7 × 9 = 63. Multiplication is repeated addition: 7 groups of 9 (or 9 groups of 7).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-144",
+    "question": "What is 3 × 3?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "12",
+      "6",
+      "9"
+    ],
+    "correct": "9",
+    "fact": "3 × 3 = 9. Multiplication is repeated addition: 3 groups of 3 (or 3 groups of 3).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-145",
+    "question": "How many minutes in 1 hour?",
+    "type": "multiple",
+    "options": [
+      "100",
+      "30",
+      "24",
+      "60"
+    ],
+    "correct": "60",
+    "fact": "One hour is 60 minutes. That 60 comes from old number systems that liked counting by 60.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g3-math-146",
+    "question": "What is 42 ÷ 6?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "5",
+      "8",
+      "6"
+    ],
+    "correct": "7",
+    "fact": "42 ÷ 6 = 7. Division asks how many groups of 6 fit into 42 — here exactly 7 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-147",
+    "question": "What is 6 × 12?",
+    "type": "multiple",
+    "options": [
+      "60",
+      "30",
+      "78",
+      "72"
+    ],
+    "correct": "72",
+    "fact": "6 × 12 = 72. Multiplication is repeated addition: 6 groups of 12 (or 12 groups of 6).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-148",
+    "question": "What is 21 ÷ 7?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "4",
+      "3",
+      "2"
+    ],
+    "correct": "3",
+    "fact": "21 ÷ 7 = 3. Division asks how many groups of 7 fit into 21 — here exactly 3 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-149",
+    "question": "What is 32 ÷ 8?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "8",
+      "4",
+      "3"
+    ],
+    "correct": "4",
+    "fact": "32 ÷ 8 = 4. Division asks how many groups of 8 fit into 32 — here exactly 4 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-150",
+    "question": "What is 8 × 9?",
+    "type": "multiple",
+    "options": [
+      "72",
+      "80",
+      "63",
+      "26"
+    ],
+    "correct": "72",
+    "fact": "8 × 9 = 72. Multiplication is repeated addition: 8 groups of 9 (or 9 groups of 8).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-151",
+    "question": "What is 8 × 11?",
+    "type": "multiple",
+    "options": [
+      "88",
+      "30",
+      "77",
+      "96"
+    ],
+    "correct": "88",
+    "fact": "8 × 11 = 88. Multiplication is repeated addition: 8 groups of 11 (or 11 groups of 8).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-153",
+    "question": "What is 48 ÷ 6?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "7",
+      "6",
+      "9"
+    ],
+    "correct": "8",
+    "fact": "48 ÷ 6 = 8. Division asks how many groups of 6 fit into 48 — here exactly 8 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-154",
+    "question": "What is 2 × 11?",
+    "type": "multiple",
+    "options": [
+      "24",
+      "11",
+      "1",
+      "22"
+    ],
+    "correct": "22",
+    "fact": "2 × 11 = 22. Multiplication is repeated addition: 2 groups of 11 (or 11 groups of 2).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-155",
+    "question": "What is 60 ÷ 10?",
+    "type": "multiple",
+    "options": [
+      "10",
+      "5",
+      "7",
+      "6"
+    ],
+    "correct": "6",
+    "fact": "60 ÷ 10 = 6. Division asks how many groups of 10 fit into 60 — here exactly 6 times.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-156",
+    "question": "What is 0 + 10?",
+    "type": "multiple",
+    "options": [
+      "11",
+      "12",
+      "9",
+      "10"
+    ],
+    "correct": "10",
+    "fact": "0 + 10 = 10. Adding zero does not change a number — it is the identity for addition.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g3-math-157",
+    "question": "What is 14 ÷ 2?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "8",
+      "7",
+      "6"
+    ],
+    "correct": "7",
+    "fact": "14 ÷ 2 = 7. Division asks how many groups of 2 fit into 14 — here exactly 7 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-158",
+    "question": "What is 15 ÷ 5?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "2"
+    ],
+    "correct": "3",
+    "fact": "15 ÷ 5 = 3. Division asks how many groups of 5 fit into 15 — here exactly 3 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-160",
+    "question": "What is 2 × 3?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "8",
+      "5",
+      "6"
+    ],
+    "correct": "6",
+    "fact": "2 × 3 = 6. Multiplication is repeated addition: 2 groups of 3 (or 3 groups of 2).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-161",
+    "question": "What is 16 ÷ 2?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "2",
+      "7",
+      "9"
+    ],
+    "correct": "8",
+    "fact": "16 ÷ 2 = 8. Division asks how many groups of 2 fit into 16 — here exactly 8 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-162",
+    "question": "What is 5 × 7?",
+    "type": "multiple",
+    "options": [
+      "28",
+      "19",
+      "35",
+      "40"
+    ],
+    "correct": "35",
+    "fact": "5 × 7 = 35. Multiplication is repeated addition: 5 groups of 7 (or 7 groups of 5).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-163",
+    "question": "What is 3 × 9?",
+    "type": "multiple",
+    "options": [
+      "18",
+      "21",
+      "30",
+      "27"
+    ],
+    "correct": "27",
+    "fact": "3 × 9 = 27. Multiplication is repeated addition: 3 groups of 9 (or 9 groups of 3).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-164",
+    "question": "What is 24 ÷ 8?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "3",
+      "8",
+      "2"
+    ],
+    "correct": "3",
+    "fact": "24 ÷ 8 = 3. Division asks how many groups of 8 fit into 24 — here exactly 3 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-165",
+    "question": "What is 16 ÷ 8?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "8"
+    ],
+    "correct": "2",
+    "fact": "16 ÷ 8 = 2. Division asks how many groups of 8 fit into 16 — here exactly 2 times.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill001",
+    "question": "What is 72 ÷ 8?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "7",
+      "6",
+      "9"
+    ],
+    "correct": "9",
+    "fact": "72 ÷ 8 = 9 because 8 × 9 = 72.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill002",
+    "question": "Round 67 to the nearest ten.",
+    "type": "multiple",
+    "options": [
+      "67",
+      "70",
+      "60",
+      "80"
+    ],
+    "correct": "70",
+    "fact": "Look at the ones digit. 7 is 5 or more, so 67 rounds up to 70.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill003",
+    "question": "Round 142 to the nearest ten.",
+    "type": "multiple",
+    "options": [
+      "150",
+      "100",
+      "140",
+      "142"
+    ],
+    "correct": "140",
+    "fact": "The ones digit is 2 (less than 5), so 142 rounds down to 140.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill004",
+    "question": "Round 386 to the nearest hundred.",
+    "type": "multiple",
+    "options": [
+      "390",
+      "380",
+      "400",
+      "300"
+    ],
+    "correct": "400",
+    "fact": "The tens digit is 8 (5 or more), so 386 rounds up to 400.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill005",
+    "question": "What is 345 + 128?",
+    "type": "multiple",
+    "options": [
+      "463",
+      "473",
+      "333",
+      "4730"
+    ],
+    "correct": "473",
+    "fact": "Add ones: 5+8=13 (write 3, carry 1). Tens: 4+2+1=7. Hundreds: 3+1=4. So 473.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill006",
+    "question": "What is 500 − 276?",
+    "type": "multiple",
+    "options": [
+      "276",
+      "324",
+      "224",
+      "234"
+    ],
+    "correct": "224",
+    "fact": "500 − 276: you must regroup. 500 − 200 = 300, then 300 − 76 = 224.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill007",
+    "question": "A rectangle is 6 cm by 4 cm. What is its perimeter?",
+    "type": "multiple",
+    "options": [
+      "10 cm",
+      "24 cm",
+      "12 cm",
+      "20 cm"
+    ],
+    "correct": "20 cm",
+    "fact": "Perimeter is the distance around: 6+4+6+4 = 20 cm.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill008",
+    "question": "A rectangle is 5 cm by 3 cm. What is its area?",
+    "type": "multiple",
+    "options": [
+      "8 square cm",
+      "15 square cm",
+      "16 square cm",
+      "15 cm"
+    ],
+    "correct": "15 square cm",
+    "fact": "Area of a rectangle = length × width = 5 × 3 = 15 square centimeters.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill009",
+    "question": "Which fraction is equivalent to 1/2?",
+    "type": "multiple",
+    "options": [
+      "1/3",
+      "2/3",
+      "2/4",
+      "3/4"
+    ],
+    "correct": "2/4",
+    "fact": "2/4 is the same amount as 1/2 because both sides of the fraction were multiplied by 2.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill010",
+    "question": "Which fraction is greater: 3/4 or 1/4?",
+    "type": "multiple",
+    "options": [
+      "3/4",
+      "1",
+      "1/4",
+      "2"
+    ],
+    "correct": "3/4",
+    "fact": "Same denominator: compare numerators. 3 pieces are more than 1 piece, so 3/4 > 1/4.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill011",
+    "question": "How many minutes are in 2 hours?",
+    "type": "multiple",
+    "options": [
+      "24",
+      "100",
+      "120",
+      "60"
+    ],
+    "correct": "120",
+    "fact": "1 hour = 60 minutes, so 2 hours = 60 + 60 = 120 minutes.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill012",
+    "question": "A clock shows 4:15. That is the same as…",
+    "type": "multiple",
+    "options": [
+      "4:45",
+      "quarter to 4",
+      "half past 4",
+      "quarter past 4"
+    ],
+    "correct": "quarter past 4",
+    "fact": "15 minutes after the hour is a quarter of 60 minutes, so 4:15 is quarter past 4.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill013",
+    "question": "What is 3 × 100?",
+    "type": "multiple",
+    "options": [
+      "300",
+      "103",
+      "3100",
+      "30"
+    ],
+    "correct": "300",
+    "fact": "3 × 100 = 300. Multiplying by 100 tacks on two zeros for a whole number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill014",
+    "question": "Which is an odd number?",
+    "type": "multiple",
+    "options": [
+      "48",
+      "22",
+      "60",
+      "47"
+    ],
+    "correct": "47",
+    "fact": "Odd numbers end in 1, 3, 5, 7, or 9. 47 ends in 7, so it is odd.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill015",
+    "question": "Skip-count by 4s: 4, 8, 12, ___",
+    "type": "multiple",
+    "options": [
+      "16",
+      "20",
+      "14",
+      "18"
+    ],
+    "correct": "16",
+    "fact": "Skip-counting by 4s adds 4 each time: 12 + 4 = 16.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill016",
+    "question": "A square has a side of 6 cm. What is its perimeter?",
+    "type": "multiple",
+    "options": [
+      "24 cm",
+      "6 cm",
+      "12 cm",
+      "36 cm"
+    ],
+    "correct": "24 cm",
+    "fact": "A square has 4 equal sides: 6 + 6 + 6 + 6 = 24 cm, or 4 × 6.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill017",
+    "question": "What is 1/4 of 12?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "4",
+      "3",
+      "8"
+    ],
+    "correct": "3",
+    "fact": "One-fourth means divide into 4 equal groups: 12 ÷ 4 = 3.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill018",
+    "question": "How many sides does a hexagon have?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "8",
+      "4",
+      "5"
+    ],
+    "correct": "6",
+    "fact": "Hex- means six. A hexagon has 6 sides and 6 corners.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill019",
+    "question": "What is 81 ÷ 9?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "7",
+      "18",
+      "9"
+    ],
+    "correct": "9",
+    "fact": "81 ÷ 9 = 9 because 9 × 9 = 81. A number divided by itself-as-a-factor lands on that factor.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill020",
+    "question": "A triangle has sides 5 cm, 5 cm, and 5 cm. What is its perimeter?",
+    "type": "multiple",
+    "options": [
+      "25 cm",
+      "15 cm",
+      "10 cm",
+      "5 cm"
+    ],
+    "correct": "15 cm",
+    "fact": "Perimeter is the sum of the sides: 5 + 5 + 5 = 15 cm. All three sides are equal, so it is equilateral.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill021",
+    "question": "Which unit would you use to measure a classroom’s length?",
+    "type": "multiple",
+    "options": [
+      "millimeters",
+      "kilometers",
+      "meters",
+      "liters"
+    ],
+    "correct": "meters",
+    "fact": "Meters fit rooms and hallways. Millimeters are tiny; kilometers are for cities; liters measure liquid.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g3-math-fill022",
+    "question": "What is the area of a square with side 7 cm?",
+    "type": "multiple",
+    "options": [
+      "14 square cm",
+      "28 square cm",
+      "7 square cm",
+      "49 square cm"
+    ],
+    "correct": "49 square cm",
+    "fact": "Area of a square is side × side: 7 × 7 = 49 square centimeters.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  }
+]

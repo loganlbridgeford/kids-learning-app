@@ -1,0 +1,11 @@
+{
+  "appId": "com.bridgeford.learningquest",
+  "appName": "Learning Quest",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "automatic",
+    "preferredContentMode": "mobile",
+    "scrollEnabled": true,
+    "backgroundColor": "#e8eefc"
+  }
+}

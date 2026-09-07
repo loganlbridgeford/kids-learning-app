@@ -1,0 +1,32 @@
+{
+  "style_lock": "Bright kids' game illustration, soft cel-shaded 2D, bold clean outlines, cheerful fantasy, no blood or gore, rounded friendly shapes, high saturation but soft lighting, mobile-game UI quality, clear silhouettes.",
+  "heroes": {
+    "knight_a": "A friendly young quest knight character for a children's learning game, front three-quarter view, silver and cobalt blue armor with a small book emblem on the chest, open friendly face, soft cel-shaded 2D kids' game art, bold clean outlines, flat solid #1a1a2e background, full body visible, cheerful fantasy, no blood, high clarity silhouette. Bright kids' game illustration, soft cel-shaded 2D, bold clean outlines, cheerful fantasy, no blood or gore, rounded friendly shapes, high saturation but soft lighting, mobile-game UI quality, clear silhouettes.",
+    "knight_b": "Same art style as a kids quest knight: rose-gold and lavender armor, elegant plume on helmet, equally friendly young cartoon hero (not adult, not sexualized), flat solid #1a1a2e background, full body, soft cel-shaded 2D. Bright kids' game illustration, soft cel-shaded 2D, bold clean outlines, cheerful fantasy, no blood or gore, rounded friendly shapes, high saturation but soft lighting, mobile-game UI quality, clear silhouettes.",
+    "knight_n": "Same art style as a kids quest knight: closed visor, gold and emerald armor, gender-neutral design, no hair visible, flat solid #1a1a2e background, full body. Bright kids' game illustration, soft cel-shaded 2D, bold clean outlines, cheerful fantasy, no blood or gore, rounded friendly shapes, high saturation but soft lighting, mobile-game UI quality, clear silhouettes."
+  },
+  "dragon": "A large but cute knowledge dragon for a kids' game, plump rounded body, deep purple scales with gold star freckles, small reading glasses perched on snout, friendly-not-scary eyes, soft cel-shaded 2D, bold outlines, flat solid #1a1a2e background, full body, no blood, no sharp gore, clear silhouette. Bright kids' game illustration, soft cel-shaded 2D, bold clean outlines, cheerful fantasy, no blood or gore, rounded friendly shapes, high saturation but soft lighting, mobile-game UI quality, clear silhouettes.",
+  "stage_empty": "Wide kids' game battle stage: grassy academy courtyard, soft castle walls and floating books in the sky, pastel sunset light, empty center for characters, soft cel-shaded 2D, bold shapes, no text, no logos, cheerful fantasy. Bright kids' game illustration, soft cel-shaded 2D, bold clean outlines, cheerful fantasy, no blood or gore, rounded friendly shapes, high saturation but soft lighting, mobile-game UI quality, clear silhouettes.",
+  "keyframes": {
+    "1": "Same courtyard and art style. Place the quest knight on the left drawing a glowing wooden practice sword, and the cute knowledge dragon on the right just landing with a puff of sparkly smoke. Bright, exciting, kid-safe. No text.",
+    "2": "Same characters and courtyard. Knight and dragon clash in the center with a burst of gold star sparks between sword and claw; dragon leans slightly back. Friendly cartoon impact, no injury. No text.",
+    "3": "Same style. Knight finishes a clean glowing slash pose; dragon skids backward with a surprised comic expression and a tiny crack in a chest gem. No blood. No text.",
+    "4": "Same style. Dragon breathes a soft cone of glittery star-fire; knight braces behind a large glowing book-shield. Protective and fun. No text.",
+    "5": "Same style. Knight in a heroic multi-swing flourish; dragon staggers with three yellow cartoon dizzy stars above its head, still cute. No text.",
+    "6": "Same style. Knight mid-leap above; dragon's tiny gold crown-gem pops off into the air like a coin. Comedic, not violent. No text.",
+    "7": "Same style. Dragon sits low with folded wings, tired but peaceful; knight stands ready with sword lowered respectfully. No text.",
+    "8": "Same style. Both charge toward center in a dramatic freeze, trails of light and stars behind them, high energy. No text.",
+    "9": "Same style. Knight raises sword in victory; dragon bows kindly or lifts off leaving a rain of platinum and gold stars across the courtyard. Joyful ending, no gore. No text on the image."
+  },
+  "video": {
+    "1": "Slow camera push-in as the cute dragon lands with a soft bounce and snorts sparkly smoke; knight steadies their stance.",
+    "2": "Knight steps forward and the sword and claw clash once with a bright star spark burst; slight recoil.",
+    "3": "Knight swings once; dragon slides backward on the grass with a comic skid.",
+    "4": "Soft glitter-fire breath rolls forward; knight plants the shield and the fire splashes harmlessly as sparkles.",
+    "5": "Knight does two quick cheerful swings; dizzy stars pop above the dragon's head.",
+    "6": "Knight leaps up and down once; the dragon's crown-gem flips into the air and catches light.",
+    "7": "Dragon slowly folds wings and settles lower; knight eases sword down.",
+    "8": "Both characters lean into a slow charge toward center with light trails; camera locked.",
+    "9": "Dragon bows then lifts off in a gentle spiral as platinum stars rain down; knight lifts sword in celebration; slow upward camera drift."
+  }
+}

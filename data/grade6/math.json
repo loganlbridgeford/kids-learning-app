@@ -1,0 +1,3002 @@
+[
+  {
+    "id": "g6-math-001",
+    "question": "What is the ratio 2:3 in simplest form?",
+    "type": "multiple",
+    "options": [
+      "0",
+      "5:3",
+      "2:3",
+      "3:2"
+    ],
+    "correct": "2:3",
+    "fact": "2:3 is already in simplest form because 2 and 3 share no common factor except 1. You only divide a ratio when both parts have a common factor.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-002",
+    "question": "What is the ratio 3:5 in simplest form?",
+    "type": "multiple",
+    "options": [
+      "5:3",
+      "8:5",
+      "0",
+      "3:5"
+    ],
+    "correct": "3:5",
+    "fact": "3:5 is already in simplest form because 3 and 5 share no common factor except 1. You only divide a ratio when both parts have a common factor.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-003",
+    "question": "What is the ratio 4:6 in simplest form?",
+    "type": "multiple",
+    "options": [
+      "6:4",
+      "2:3",
+      "10:6",
+      "4:6"
+    ],
+    "correct": "2:3",
+    "fact": "To simplify 4:6, divide both parts by their greatest common factor, 2. 4÷2 = 2 and 6÷2 = 3, so the ratio is 2:3.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-004",
+    "question": "What is the ratio 5:10 in simplest form?",
+    "type": "multiple",
+    "options": [
+      "10:5",
+      "15:10",
+      "5:10",
+      "1:2"
+    ],
+    "correct": "1:2",
+    "fact": "To simplify 5:10, divide both parts by their greatest common factor, 5. 5÷5 = 1 and 10÷5 = 2, so the ratio is 1:2.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-005",
+    "question": "What is the ratio 6:8 in simplest form?",
+    "type": "multiple",
+    "options": [
+      "6:8",
+      "8:6",
+      "3:4",
+      "14:8"
+    ],
+    "correct": "3:4",
+    "fact": "To simplify 6:8, divide both parts by their greatest common factor, 2. 6÷2 = 3 and 8÷2 = 4, so the ratio is 3:4.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-006",
+    "question": "What is the ratio 7:21 in simplest form?",
+    "type": "multiple",
+    "options": [
+      "21:7",
+      "1:3",
+      "7:21",
+      "28:21"
+    ],
+    "correct": "1:3",
+    "fact": "To simplify 7:21, divide both parts by their greatest common factor, 7. 7÷7 = 1 and 21÷7 = 3, so the ratio is 1:3.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-007",
+    "question": "What is the ratio 8:12 in simplest form?",
+    "type": "multiple",
+    "options": [
+      "8:12",
+      "12:8",
+      "2:3",
+      "20:12"
+    ],
+    "correct": "2:3",
+    "fact": "To simplify 8:12, divide both parts by their greatest common factor, 4. 8÷4 = 2 and 12÷4 = 3, so the ratio is 2:3.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-008",
+    "question": "What is the ratio 9:12 in simplest form?",
+    "type": "multiple",
+    "options": [
+      "12:9",
+      "9:12",
+      "3:4",
+      "21:12"
+    ],
+    "correct": "3:4",
+    "fact": "To simplify 9:12, divide both parts by their greatest common factor, 3. 9÷3 = 3 and 12÷3 = 4, so the ratio is 3:4.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-009",
+    "question": "What is the ratio 10:15 in simplest form?",
+    "type": "multiple",
+    "options": [
+      "2:3",
+      "15:10",
+      "25:15",
+      "10:15"
+    ],
+    "correct": "2:3",
+    "fact": "To simplify 10:15, divide both parts by their greatest common factor, 5. 10÷5 = 2 and 15÷5 = 3, so the ratio is 2:3.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-010",
+    "question": "What is the ratio 12:18 in simplest form?",
+    "type": "multiple",
+    "options": [
+      "30:18",
+      "12:18",
+      "2:3",
+      "18:12"
+    ],
+    "correct": "2:3",
+    "fact": "To simplify 12:18, divide both parts by their greatest common factor, 6. 12÷6 = 2 and 18÷6 = 3, so the ratio is 2:3.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-011",
+    "question": "A recipe uses 2 cups of flour for 3 cups of milk. For 6 cups of milk, how much flour?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "3",
+      "9",
+      "5"
+    ],
+    "correct": "4",
+    "fact": "The ratio 2:3 means flour = (2/3)×milk. (2/3)×6 = 4 cups.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-012",
+    "question": "The ratio of boys to girls is 3:4. If there are 12 girls, how many boys?",
+    "type": "multiple",
+    "options": [
+      "16",
+      "7",
+      "9",
+      "8"
+    ],
+    "correct": "9",
+    "fact": "3:4 = boys:12 → 4 parts = 12, one part = 3, so 3 parts = 9 boys.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-013",
+    "question": "What is 10% of 80?",
+    "type": "multiple",
+    "options": [
+      "90",
+      "8",
+      "80",
+      "70"
+    ],
+    "correct": "8",
+    "fact": "10% means 10/100. Multiply: (10/100) × 80 = 8. Percent of a number = (percent ÷ 100) × the number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-014",
+    "question": "What is 25% of 40?",
+    "type": "multiple",
+    "options": [
+      "10",
+      "65",
+      "100",
+      "15"
+    ],
+    "correct": "10",
+    "fact": "25% means 25/100. Multiply: (25/100) × 40 = 10. Percent of a number = (percent ÷ 100) × the number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-015",
+    "question": "What is 50% of 90?",
+    "type": "multiple",
+    "options": [
+      "45",
+      "40",
+      "450",
+      "140"
+    ],
+    "correct": "45",
+    "fact": "50% means 50/100. Multiply: (50/100) × 90 = 45. Percent of a number = (percent ÷ 100) × the number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-016",
+    "question": "What is 20% of 45?",
+    "type": "multiple",
+    "options": [
+      "9",
+      "65",
+      "25",
+      "90"
+    ],
+    "correct": "9",
+    "fact": "20% means 20/100. Multiply: (20/100) × 45 = 9. Percent of a number = (percent ÷ 100) × the number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-017",
+    "question": "What is 5% of 200?",
+    "type": "multiple",
+    "options": [
+      "10",
+      "195",
+      "100",
+      "205"
+    ],
+    "correct": "10",
+    "fact": "5% means 5/100. Multiply: (5/100) × 200 = 10. Percent of a number = (percent ÷ 100) × the number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-018",
+    "question": "What is 15% of 60?",
+    "type": "multiple",
+    "options": [
+      "90",
+      "9",
+      "75",
+      "45"
+    ],
+    "correct": "9",
+    "fact": "15% means 15/100. Multiply: (15/100) × 60 = 9. Percent of a number = (percent ÷ 100) × the number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-019",
+    "question": "What is 75% of 80?",
+    "type": "multiple",
+    "options": [
+      "60",
+      "155",
+      "5",
+      "600"
+    ],
+    "correct": "60",
+    "fact": "75% means 75/100. Multiply: (75/100) × 80 = 60. Percent of a number = (percent ÷ 100) × the number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-020",
+    "question": "What is 40% of 50?",
+    "type": "multiple",
+    "options": [
+      "90",
+      "20",
+      "10",
+      "200"
+    ],
+    "correct": "20",
+    "fact": "40% means 40/100. Multiply: (40/100) × 50 = 20. Percent of a number = (percent ÷ 100) × the number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-021",
+    "question": "What is 30% of 90?",
+    "type": "multiple",
+    "options": [
+      "270",
+      "120",
+      "27",
+      "60"
+    ],
+    "correct": "27",
+    "fact": "30% means 30/100. Multiply: (30/100) × 90 = 27. Percent of a number = (percent ÷ 100) × the number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-022",
+    "question": "What is 1% of 300?",
+    "type": "multiple",
+    "options": [
+      "30",
+      "301",
+      "299",
+      "3"
+    ],
+    "correct": "3",
+    "fact": "1% means 1/100. Multiply: (1/100) × 300 = 3. Percent of a number = (percent ÷ 100) × the number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-023",
+    "question": "36 is what percent of 72?",
+    "type": "multiple",
+    "options": [
+      "50%",
+      "36%",
+      "25%",
+      "72%"
+    ],
+    "correct": "50%",
+    "fact": "“What percent” means part ÷ whole × 100. 36 ÷ 72 = 0.5, and that decimal × 100 = 50%.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-024",
+    "question": "What is 0.4 as a percent?",
+    "type": "multiple",
+    "options": [
+      "40%",
+      "0.4%",
+      "4%",
+      "400%"
+    ],
+    "correct": "40%",
+    "fact": "Move the decimal point two places to the right (× 100) to turn a decimal into a percent: 0.4 = 40%.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-025",
+    "question": "What is 3/5 as a percent?",
+    "type": "multiple",
+    "options": [
+      "53%",
+      "35%",
+      "60%",
+      "15%"
+    ],
+    "correct": "60%",
+    "fact": "A fraction becomes a percent by dividing, then multiplying by 100: 3÷5 = 0.6, × 100 = 60%.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-026",
+    "question": "Add the integers -3 and 5. What is the sum?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "-15",
+      "8",
+      "-8"
+    ],
+    "correct": "2",
+    "fact": "-3 + (5) = 2. On a number line, start at -3 and move 5 right.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-027",
+    "question": "Add the integers 4 and -7. What is the sum?",
+    "type": "multiple",
+    "options": [
+      "11",
+      "-28",
+      "-3",
+      "-2"
+    ],
+    "correct": "-3",
+    "fact": "4 + (-7) = -3. On a number line, start at 4 and move 7 left.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-028",
+    "question": "Add the integers -6 and -2. What is the sum?",
+    "type": "multiple",
+    "options": [
+      "-8",
+      "12",
+      "-4",
+      "8"
+    ],
+    "correct": "-8",
+    "fact": "-6 + (-2) = -8. On a number line, start at -6 and move 2 left.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-029",
+    "question": "Add the integers 8 and -3. What is the sum?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "-24",
+      "6",
+      "11"
+    ],
+    "correct": "5",
+    "fact": "8 + (-3) = 5. On a number line, start at 8 and move 3 left.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-030",
+    "question": "Add the integers -10 and 4. What is the sum?",
+    "type": "multiple",
+    "options": [
+      "-6",
+      "-14",
+      "-40",
+      "14"
+    ],
+    "correct": "-6",
+    "fact": "-10 + (4) = -6. On a number line, start at -10 and move 4 right.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-031",
+    "question": "Add the integers 12 and -5. What is the sum?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "-60",
+      "8",
+      "17"
+    ],
+    "correct": "7",
+    "fact": "12 + (-5) = 7. On a number line, start at 12 and move 5 left.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-032",
+    "question": "Add the integers -1 and -8. What is the sum?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "8",
+      "-9",
+      "9"
+    ],
+    "correct": "-9",
+    "fact": "-1 + (-8) = -9. On a number line, start at -1 and move 8 left.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-033",
+    "question": "Add the integers 9 and -9. What is the sum?",
+    "type": "multiple",
+    "options": [
+      "0",
+      "18",
+      "1",
+      "-81"
+    ],
+    "correct": "0",
+    "fact": "9 + (-9) = 0. On a number line, start at 9 and move 9 left.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-034",
+    "question": "Add the integers -15 and 6. What is the sum?",
+    "type": "multiple",
+    "options": [
+      "21",
+      "-90",
+      "-9",
+      "-21"
+    ],
+    "correct": "-9",
+    "fact": "-15 + (6) = -9. On a number line, start at -15 and move 6 right.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-035",
+    "question": "Add the integers 7 and -2. What is the sum?",
+    "type": "multiple",
+    "options": [
+      "9",
+      "6",
+      "5",
+      "-14"
+    ],
+    "correct": "5",
+    "fact": "7 + (-2) = 5. On a number line, start at 7 and move 2 left.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-036",
+    "question": "Subtract -2 from 5. What is the difference?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "8",
+      "7",
+      "-7"
+    ],
+    "correct": "7",
+    "fact": "Subtracting -2 is adding its opposite: 5 − (-2) = 7.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-037",
+    "question": "Subtract 3 from -8. What is the difference?",
+    "type": "multiple",
+    "options": [
+      "11",
+      "-11",
+      "12",
+      "-5"
+    ],
+    "correct": "-11",
+    "fact": "Subtracting 3 is adding its opposite: -8 − (3) = -11.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-038",
+    "question": "Subtract -4 from -4. What is the difference?",
+    "type": "multiple",
+    "options": [
+      "0",
+      "-8",
+      "-1",
+      "1"
+    ],
+    "correct": "0",
+    "fact": "Subtracting -4 is adding its opposite: -4 − (-4) = 0.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-039",
+    "question": "Subtract -9 from 6. What is the difference?",
+    "type": "multiple",
+    "options": [
+      "16",
+      "-3",
+      "15",
+      "-15"
+    ],
+    "correct": "15",
+    "fact": "Subtracting -9 is adding its opposite: 6 − (-9) = 15.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-040",
+    "question": "Subtract 5 from -12. What is the difference?",
+    "type": "multiple",
+    "options": [
+      "17",
+      "18",
+      "-7",
+      "-17"
+    ],
+    "correct": "-17",
+    "fact": "Subtracting 5 is adding its opposite: -12 − (5) = -17.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-041",
+    "question": "What is −4 × 3?",
+    "type": "multiple",
+    "options": [
+      "12",
+      "-7",
+      "-12",
+      "7"
+    ],
+    "correct": "-12",
+    "fact": "-4 × 3 = -12. A negative times a positive is negative; two negatives make a positive. Here the product is negative.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-042",
+    "question": "What is −6 × (−2)?",
+    "type": "multiple",
+    "options": [
+      "-12",
+      "8",
+      "-8",
+      "12"
+    ],
+    "correct": "12",
+    "fact": "A negative times a negative is positive: −6 × −2 = 12.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-043",
+    "question": "What is −15 ÷ 5?",
+    "type": "multiple",
+    "options": [
+      "10",
+      "-10",
+      "3",
+      "-3"
+    ],
+    "correct": "-3",
+    "fact": "-15 ÷ 5 = -3. Division with one negative gives a negative quotient; two negatives would be positive.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-044",
+    "question": "What is 1/2 ÷ 1/4?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "1/2",
+      "1/8",
+      "2"
+    ],
+    "correct": "2",
+    "fact": "1/2 ÷ 1/4 = 2. Keep-change-flip: multiply 1/2 by the reciprocal 4/1. Division asks how many groups of 1/4 fit into 1/2.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-045",
+    "question": "What is 3/4 ÷ 1/2?",
+    "type": "multiple",
+    "options": [
+      "2/3",
+      "3/8",
+      "4/2",
+      "3/2"
+    ],
+    "correct": "3/2",
+    "fact": "3/4 ÷ 1/2 = 3/2. Keep-change-flip: multiply 3/4 by the reciprocal 2/1. Division asks how many groups of 1/2 fit into 3/4.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-046",
+    "question": "What is 2/3 ÷ 1/6?",
+    "type": "multiple",
+    "options": [
+      "1/9",
+      "2/18",
+      "4",
+      "1/4"
+    ],
+    "correct": "4",
+    "fact": "2/3 ÷ 1/6 = 4. Keep-change-flip: multiply 2/3 by the reciprocal 6/1. Division asks how many groups of 1/6 fit into 2/3.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-047",
+    "question": "What is 5/6 ÷ 1/3?",
+    "type": "multiple",
+    "options": [
+      "2/5",
+      "5/18",
+      "5/2",
+      "6/2"
+    ],
+    "correct": "5/2",
+    "fact": "5/6 ÷ 1/3 = 5/2. Keep-change-flip: multiply 5/6 by the reciprocal 3/1. Division asks how many groups of 1/3 fit into 5/6.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-048",
+    "question": "What is 3/5 ÷ 1/5?",
+    "type": "multiple",
+    "options": [
+      "1/3",
+      "3",
+      "2/17",
+      "3/25"
+    ],
+    "correct": "3",
+    "fact": "3/5 ÷ 1/5 = 3. Keep-change-flip: multiply 3/5 by the reciprocal 5/1. Division asks how many groups of 1/5 fit into 3/5.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-049",
+    "question": "What is 4/5 ÷ 2/5?",
+    "type": "multiple",
+    "options": [
+      "7/22",
+      "8/25",
+      "1/2",
+      "2"
+    ],
+    "correct": "2",
+    "fact": "4/5 ÷ 2/5 = 2. Keep-change-flip: multiply 4/5 by the reciprocal 5/2. Division asks how many groups of 2/5 fit into 4/5.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-050",
+    "question": "What is 1/3 ÷ 1/9?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "1/27",
+      "1/3",
+      "1/24"
+    ],
+    "correct": "3",
+    "fact": "1/3 ÷ 1/9 = 3. Keep-change-flip: multiply 1/3 by the reciprocal 9/1. Division asks how many groups of 1/9 fit into 1/3.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-051",
+    "question": "What is 5/8 ÷ 1/4?",
+    "type": "multiple",
+    "options": [
+      "2/5",
+      "5/2",
+      "3/19",
+      "5/32"
+    ],
+    "correct": "5/2",
+    "fact": "5/8 ÷ 1/4 = 5/2. Keep-change-flip: multiply 5/8 by the reciprocal 4/1. Division asks how many groups of 1/4 fit into 5/8.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-052",
+    "question": "A car travels 150 miles in 3 hours. What is the unit rate in miles per hour?",
+    "type": "multiple",
+    "options": [
+      "45",
+      "153",
+      "30",
+      "50"
+    ],
+    "correct": "50",
+    "fact": "Unit rate = 150 ÷ 3 = 50 miles per hour.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-053",
+    "question": "12 apples cost $6. What is the cost of 1 apple?",
+    "type": "multiple",
+    "options": [
+      "$0.60",
+      "$2",
+      "$0.50",
+      "$1"
+    ],
+    "correct": "$0.50",
+    "fact": "6 ÷ 12 = 0.5, so each apple costs $0.50.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-054",
+    "question": "If 5 notebooks cost $10, what is the unit price?",
+    "type": "multiple",
+    "options": [
+      "$0.50",
+      "$15",
+      "$5",
+      "$2"
+    ],
+    "correct": "$2",
+    "fact": "10 ÷ 5 = 2, so one notebook is $2.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-055",
+    "question": "A machine makes 80 parts in 4 minutes. Parts per minute?",
+    "type": "multiple",
+    "options": [
+      "84",
+      "10",
+      "20",
+      "16"
+    ],
+    "correct": "20",
+    "fact": "Unit rate = total ÷ time. 80 parts in 4 minutes is 80÷4 = 20 parts per minute.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-056",
+    "question": "Evaluate 3x + 2 when x = 4.",
+    "type": "multiple",
+    "options": [
+      "12",
+      "9",
+      "14",
+      "18"
+    ],
+    "correct": "14",
+    "fact": "Replace x with 4: 3×4 + 2 = 12 + 2 = 14.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-057",
+    "question": "Evaluate 2(x − 1) when x = 7.",
+    "type": "multiple",
+    "options": [
+      "14",
+      "12",
+      "13",
+      "6"
+    ],
+    "correct": "12",
+    "fact": "Substitute x = 7: 2(7 − 1) = 2(6) = 12. Parentheses first, then multiply.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-058",
+    "question": "Which expression means “5 less than a number n”?",
+    "type": "multiple",
+    "options": [
+      "5n",
+      "n − 5",
+      "5 − n",
+      "n + 5"
+    ],
+    "correct": "n − 5",
+    "fact": "“Less than” subtracts from the number: n − 5.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-059",
+    "question": "Simplify 4x + 3x.",
+    "type": "multiple",
+    "options": [
+      "7x",
+      "12x",
+      "7",
+      "x^7"
+    ],
+    "correct": "7x",
+    "fact": "4x + 3x = 7x. Like terms have the same variable; add the coefficients and keep the x.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-060",
+    "question": "What is the value of 2³?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "9",
+      "5",
+      "6"
+    ],
+    "correct": "8",
+    "fact": "2³ means 2 × 2 × 2 = 8. An exponent tells how many times to use the base as a factor.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-061",
+    "question": "In the point (3, −2), what is the y-coordinate?",
+    "type": "multiple",
+    "options": [
+      "-2",
+      "2",
+      "3",
+      "-3"
+    ],
+    "correct": "-2",
+    "fact": "In an ordered pair (x, y), the first number is x and the second is y. In (3, -2), the y-coordinate is -2.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-062",
+    "question": "Which quadrant is the point (−4, 5) in?",
+    "type": "multiple",
+    "options": [
+      "IV",
+      "II",
+      "0",
+      "III"
+    ],
+    "correct": "II",
+    "fact": "x is negative and y is positive — that is Quadrant II.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-063",
+    "question": "A car goes 180 miles in 3 hours. Miles per hour?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "90",
+      "180",
+      "60"
+    ],
+    "correct": "60",
+    "fact": "Unit rate = total ÷ time. 180 ÷ 3 = 60 miles per hour.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-064",
+    "question": "9 muffins cost $18. Cost per muffin?",
+    "type": "multiple",
+    "options": [
+      "9",
+      "2",
+      "27",
+      "11"
+    ],
+    "correct": "2",
+    "fact": "$18 ÷ 9 = $2 per muffin. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-065",
+    "question": "A printer makes 240 pages in 8 minutes. Pages per minute?",
+    "type": "multiple",
+    "options": [
+      "248",
+      "30",
+      "8",
+      "32"
+    ],
+    "correct": "30",
+    "fact": "Unit rate = total ÷ time. 240 parts in 8 minutes is 240÷8 = 30 parts per minute.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-066",
+    "question": "4 pounds of apples cost $10. Cost per pound?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "2.50",
+      "14",
+      "40"
+    ],
+    "correct": "2.50",
+    "fact": "$10 ÷ 4 = $2.50 per pound. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-067",
+    "question": "A recipe uses 2 cups flour for 3 cups milk. Flour for 9 cups milk?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "5",
+      "9",
+      "12"
+    ],
+    "correct": "6",
+    "fact": "Milk triples (3→9), so flour triples: 2×3 = 6 cups.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-068",
+    "question": "The ratio of red to blue is 2:5. If there are 10 blue, how many red?",
+    "type": "multiple",
+    "options": [
+      "20",
+      "7",
+      "5",
+      "4"
+    ],
+    "correct": "4",
+    "fact": "2:5 = red:10. 5 parts = 10, so 1 part = 2, and 2 parts = 4 red.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-069",
+    "question": "A map scale is 1 cm : 5 km. 4 cm on the map is how many km?",
+    "type": "multiple",
+    "options": [
+      "9",
+      "20",
+      "5",
+      "4"
+    ],
+    "correct": "20",
+    "fact": "Each cm is 5 km, so 4 × 5 = 20 km.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-070",
+    "question": "15 students share 5 tables equally. Students per table?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "3",
+      "20",
+      "10"
+    ],
+    "correct": "3",
+    "fact": "15 ÷ 5 = 3 students per table.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-071",
+    "question": "A faucet fills 12 gallons in 4 minutes. Gallons per minute?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "16",
+      "48",
+      "3"
+    ],
+    "correct": "3",
+    "fact": "Unit rate = total ÷ time. 12 parts in 4 minutes is 12÷4 = 3 parts per minute.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-072",
+    "question": "If 3 tickets cost $24, what do 6 tickets cost?",
+    "type": "multiple",
+    "options": [
+      "48",
+      "12",
+      "8",
+      "27"
+    ],
+    "correct": "48",
+    "fact": "6 is twice 3, so the cost doubles: 2 × $24 = $48.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-073",
+    "question": "A bike travels 36 km in 2 hours. Unit rate?",
+    "type": "multiple",
+    "options": [
+      "18",
+      "38",
+      "72",
+      "16"
+    ],
+    "correct": "18",
+    "fact": "36 ÷ 2 = 18 km per hour. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-074",
+    "question": "Ratio 5:8 = ? : 24",
+    "type": "multiple",
+    "options": [
+      "8",
+      "29",
+      "15",
+      "5"
+    ],
+    "correct": "15",
+    "fact": "8 × 3 = 24, so multiply 5 by 3: 15. The ratio 15:24 = 5:8.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-075",
+    "question": "A worker packs 45 boxes in 9 hours. Boxes per hour?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "36",
+      "4",
+      "54"
+    ],
+    "correct": "5",
+    "fact": "45 ÷ 9 = 5 boxes per hour. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-076",
+    "question": "Juice mix is 1 part concentrate to 3 parts water. Water for 2 parts concentrate?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "6"
+    ],
+    "correct": "6",
+    "fact": "Keep 1:3. Twice the concentrate means twice the water: 6 parts.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-077",
+    "question": "A train moves 200 miles in 4 hours. Speed?",
+    "type": "multiple",
+    "options": [
+      "800",
+      "50",
+      "40",
+      "204"
+    ],
+    "correct": "50",
+    "fact": "200 ÷ 4 = 50 miles per hour. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-078",
+    "question": "If 8 pens cost $16, unit price?",
+    "type": "multiple",
+    "options": [
+      "24",
+      "1",
+      "2",
+      "8"
+    ],
+    "correct": "2",
+    "fact": "$16 ÷ 8 = $2 per pen. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-079",
+    "question": "Scale 1 in : 10 ft. A 3-inch drawing is how many feet?",
+    "type": "multiple",
+    "options": [
+      "10",
+      "13",
+      "30",
+      "3"
+    ],
+    "correct": "30",
+    "fact": "3 × 10 = 30 feet. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-080",
+    "question": "Ratio of wins to losses is 4:1. If 4 losses, how many wins?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "4",
+      "8",
+      "16"
+    ],
+    "correct": "16",
+    "fact": "4:1 = wins:4. 1 part = 4 losses, so 4 parts = 16 wins.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-081",
+    "question": "A hose delivers 20 liters in 5 minutes. Liters per minute?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "15",
+      "100",
+      "25"
+    ],
+    "correct": "4",
+    "fact": "Unit rate = total ÷ time. 20 parts in 5 minutes is 20÷5 = 4 parts per minute.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-082",
+    "question": "3 identical shirts cost $45. Cost of 1 shirt?",
+    "type": "multiple",
+    "options": [
+      "15",
+      "42",
+      "30",
+      "48"
+    ],
+    "correct": "15",
+    "fact": "$45 ÷ 3 = $15 each. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-083",
+    "question": "What is 20% of 150?",
+    "type": "multiple",
+    "options": [
+      "50",
+      "30",
+      "170",
+      "15"
+    ],
+    "correct": "30",
+    "fact": "20% means 20/100. Multiply: (20/100) × 150 = 30. Percent of a number = (percent ÷ 100) × the number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-084",
+    "question": "What is 5% of 80?",
+    "type": "multiple",
+    "options": [
+      "40",
+      "85",
+      "16",
+      "4"
+    ],
+    "correct": "4",
+    "fact": "5% means 5/100. Multiply: (5/100) × 80 = 4. Percent of a number = (percent ÷ 100) × the number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-085",
+    "question": "48 is what percent of 60?",
+    "type": "multiple",
+    "options": [
+      "80%",
+      "12%",
+      "48%",
+      "60%"
+    ],
+    "correct": "80%",
+    "fact": "“What percent” means part ÷ whole × 100. 48 ÷ 60 = 0.8, and that decimal × 100 = 80%.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-086",
+    "question": "What is 0.07 as a percent?",
+    "type": "multiple",
+    "options": [
+      "7%",
+      "700%",
+      "70%",
+      "0.07%"
+    ],
+    "correct": "7%",
+    "fact": "Move the decimal point two places to the right (× 100) to turn a decimal into a percent: 0.07 = 7%.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-087",
+    "question": "What is 1/4 as a percent?",
+    "type": "multiple",
+    "options": [
+      "4%",
+      "25%",
+      "40%",
+      "14%"
+    ],
+    "correct": "25%",
+    "fact": "A fraction becomes a percent by dividing, then multiplying by 100: 1÷4 = 0.25, × 100 = 25%.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-088",
+    "question": "A $40 shirt is 25% off. What is the sale price?",
+    "type": "multiple",
+    "options": [
+      "30",
+      "25",
+      "15",
+      "10"
+    ],
+    "correct": "30",
+    "fact": "25% of 40 is $10 off. Sale price = 40 − 10 = $30.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-089",
+    "question": "A $80 item is 10% off. Sale price?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "88",
+      "72",
+      "70"
+    ],
+    "correct": "72",
+    "fact": "10% of 80 is $8 off. 80 − 8 = $72.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-090",
+    "question": "Tax is 8% on a $50 meal. How much tax?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "58",
+      "8",
+      "40"
+    ],
+    "correct": "4",
+    "fact": "8% of 50 = 0.08 × 50 = $4 tax.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-091",
+    "question": "A 15% tip on $40 is…",
+    "type": "multiple",
+    "options": [
+      "6",
+      "55",
+      "15",
+      "4"
+    ],
+    "correct": "6",
+    "fact": "15% of 40 = 0.15 × 40 = $6. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-092",
+    "question": "A population of 200 grows by 10%. New size?",
+    "type": "multiple",
+    "options": [
+      "220",
+      "190",
+      "20",
+      "210"
+    ],
+    "correct": "220",
+    "fact": "10% of 200 is 20. 200 + 20 = 220.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-093",
+    "question": "A $120 bike is 50% off. Sale price?",
+    "type": "multiple",
+    "options": [
+      "240",
+      "50",
+      "70",
+      "60"
+    ],
+    "correct": "60",
+    "fact": "50% off means half price: $60.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-094",
+    "question": "What percent of 200 is 50?",
+    "type": "multiple",
+    "options": [
+      "50%",
+      "250%",
+      "25%",
+      "4%"
+    ],
+    "correct": "25%",
+    "fact": "50 ÷ 200 = 0.25 = 25%. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-095",
+    "question": "Increase 40 by 25%.",
+    "type": "multiple",
+    "options": [
+      "25",
+      "10",
+      "65",
+      "50"
+    ],
+    "correct": "50",
+    "fact": "25% of 40 is 10. 40 + 10 = 50.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-096",
+    "question": "Decrease 80 by 25%.",
+    "type": "multiple",
+    "options": [
+      "20",
+      "105",
+      "55",
+      "60"
+    ],
+    "correct": "60",
+    "fact": "25% of 80 is 20. 80 − 20 = 60.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-097",
+    "question": "What is 200% of 15?",
+    "type": "multiple",
+    "options": [
+      "30",
+      "7.5",
+      "17",
+      "215"
+    ],
+    "correct": "30",
+    "fact": "200% means 200/100. Multiply: (200/100) × 15 = 30. Percent of a number = (percent ÷ 100) × the number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-098",
+    "question": "A $25 hat plus 10% tax. Total?",
+    "type": "multiple",
+    "options": [
+      "2.50",
+      "35",
+      "27.50",
+      "15"
+    ],
+    "correct": "27.50",
+    "fact": "10% of 25 is $2.50. Total 25 + 2.50 = $27.50.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-099",
+    "question": "3/4 as a percent?",
+    "type": "multiple",
+    "options": [
+      "34%",
+      "43%",
+      "7.5%",
+      "75%"
+    ],
+    "correct": "75%",
+    "fact": "3/4 = 0.75 = 75%. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-100",
+    "question": "What is 12% of 50?",
+    "type": "multiple",
+    "options": [
+      "38",
+      "12",
+      "6",
+      "62"
+    ],
+    "correct": "6",
+    "fact": "12% means 12/100. Multiply: (12/100) × 50 = 6. Percent of a number = (percent ÷ 100) × the number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-101",
+    "question": "A test has 20 questions. 80% correct is how many?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "18",
+      "16",
+      "80"
+    ],
+    "correct": "16",
+    "fact": "80% of 20 = 0.8 × 20 = 16 questions.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-102",
+    "question": "0.6 as a percent?",
+    "type": "multiple",
+    "options": [
+      "0.6%",
+      "60%",
+      "6%",
+      "600%"
+    ],
+    "correct": "60%",
+    "fact": "0.6 × 100 = 60%. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-103",
+    "question": "A $90 jacket is 1/3 off. Sale price?",
+    "type": "multiple",
+    "options": [
+      "60",
+      "30",
+      "57",
+      "120"
+    ],
+    "correct": "60",
+    "fact": "1/3 of 90 is $30 off. 90 − 30 = $60.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-104",
+    "question": "What is 2% of 400?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "402",
+      "80",
+      "200"
+    ],
+    "correct": "8",
+    "fact": "2% means 2/100. Multiply: (2/100) × 400 = 8. Percent of a number = (percent ÷ 100) × the number.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-105",
+    "question": "Finish 18 of 24 problems. What percent?",
+    "type": "multiple",
+    "options": [
+      "75%",
+      "24%",
+      "6%",
+      "18%"
+    ],
+    "correct": "75%",
+    "fact": "18 ÷ 24 = 0.75 = 75%. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-106",
+    "question": "A $16 lunch with 25% tip. Tip amount?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "20",
+      "25",
+      "12"
+    ],
+    "correct": "4",
+    "fact": "25% of 16 = 1/4 of 16 = $4. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-107",
+    "question": "Mark up $40 by 50%. New price?",
+    "type": "multiple",
+    "options": [
+      "45",
+      "20",
+      "90",
+      "60"
+    ],
+    "correct": "60",
+    "fact": "50% of 40 is 20. 40 + 20 = $60.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-108",
+    "question": "What is |−7|?",
+    "type": "multiple",
+    "options": [
+      "0",
+      "14",
+      "-7",
+      "7"
+    ],
+    "correct": "7",
+    "fact": "Absolute value is distance from zero, so |−7| = 7.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-109",
+    "question": "What is |4|?",
+    "type": "multiple",
+    "options": [
+      "0",
+      "-4",
+      "4",
+      "8"
+    ],
+    "correct": "4",
+    "fact": "4 is already 4 units from zero, so |4| = 4.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-110",
+    "question": "Which is smaller: −3 or −8?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "-8",
+      "-3",
+      "2"
+    ],
+    "correct": "-8",
+    "fact": "-8 is farther to the left on the number line, so it is smaller.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-111",
+    "question": "What is −5 + (−4)?",
+    "type": "multiple",
+    "options": [
+      "-1",
+      "-9",
+      "1",
+      "9"
+    ],
+    "correct": "-9",
+    "fact": "Two negatives add to a more negative: −5 + −4 = −9.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-112",
+    "question": "What is 6 − (−3)?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "-3",
+      "9",
+      "-9"
+    ],
+    "correct": "9",
+    "fact": "Subtracting a negative is adding: 6 − (−3) = 6 + 3 = 9.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-113",
+    "question": "What is −8 − 2?",
+    "type": "multiple",
+    "options": [
+      "-6",
+      "10",
+      "6",
+      "-10"
+    ],
+    "correct": "-10",
+    "fact": "-8 − 2 = -10. Subtraction takes away: start with -8 and remove 2.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-114",
+    "question": "What is −3 × (−5)?",
+    "type": "multiple",
+    "options": [
+      "-8",
+      "8",
+      "15",
+      "-15"
+    ],
+    "correct": "15",
+    "fact": "A negative times a negative is positive: −3 × −5 = 15.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-115",
+    "question": "What is −18 ÷ (−3)?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "-6",
+      "-21",
+      "15"
+    ],
+    "correct": "6",
+    "fact": "A negative divided by a negative is positive: −18 ÷ −3 = 6.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-116",
+    "question": "What is −7 × 4?",
+    "type": "multiple",
+    "options": [
+      "11",
+      "-3",
+      "28",
+      "-28"
+    ],
+    "correct": "-28",
+    "fact": "-7 × 4 = -28. A negative times a positive is negative; two negatives make a positive. Here the product is negative.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-117",
+    "question": "What is 0 − 9?",
+    "type": "multiple",
+    "options": [
+      "-9",
+      "90",
+      "0",
+      "9"
+    ],
+    "correct": "-9",
+    "fact": "0 − 9 = -9. Subtraction takes away: start with 0 and remove 9.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-118",
+    "question": "Which is greater: −1 or −10?",
+    "type": "multiple",
+    "options": [
+      "-10",
+      "-1",
+      "1",
+      "2"
+    ],
+    "correct": "-1",
+    "fact": "-1 is farther to the right on the number line than the other number, so it is greater.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-119",
+    "question": "What is −2 + 9?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "11",
+      "-7",
+      "-11"
+    ],
+    "correct": "7",
+    "fact": "-2 + (9) = 7. Adding a negative number is the same as subtracting its absolute value.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-120",
+    "question": "The opposite of −12 is…",
+    "type": "multiple",
+    "options": [
+      "0",
+      "-12",
+      "1/12",
+      "12"
+    ],
+    "correct": "12",
+    "fact": "Opposites are the same distance from zero on opposite sides: −(−12) = 12.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-121",
+    "question": "What is −15 + 15?",
+    "type": "multiple",
+    "options": [
+      "0",
+      "30",
+      "1",
+      "-30"
+    ],
+    "correct": "0",
+    "fact": "-15 + (15) = 0. Adding a negative number is the same as subtracting its absolute value.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-122",
+    "question": "What is 4 × (−6)?",
+    "type": "multiple",
+    "options": [
+      "-10",
+      "10",
+      "-24",
+      "24"
+    ],
+    "correct": "-24",
+    "fact": "Positive × negative = negative: 4 × −6 = −24.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-123",
+    "question": "Solve x + 7 = 12.",
+    "type": "multiple",
+    "options": [
+      "12",
+      "19",
+      "7",
+      "5"
+    ],
+    "correct": "5",
+    "fact": "Subtract 7 from both sides: x = 12 − 7 = 5.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-124",
+    "question": "Solve x − 4 = 9.",
+    "type": "multiple",
+    "options": [
+      "36",
+      "13",
+      "-5",
+      "5"
+    ],
+    "correct": "13",
+    "fact": "Add 4 to both sides: x = 9 + 4 = 13.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-125",
+    "question": "Solve 3x = 18.",
+    "type": "multiple",
+    "options": [
+      "15",
+      "54",
+      "6",
+      "21"
+    ],
+    "correct": "6",
+    "fact": "Divide both sides by 3: x = 18 ÷ 3 = 6.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-126",
+    "question": "Solve x / 5 = 4.",
+    "type": "multiple",
+    "options": [
+      "4/5",
+      "20",
+      "1",
+      "9"
+    ],
+    "correct": "20",
+    "fact": "Multiply both sides by 5: x = 4 × 5 = 20.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-127",
+    "question": "Solve 2x + 1 = 9.",
+    "type": "multiple",
+    "options": [
+      "8",
+      "4",
+      "10",
+      "5"
+    ],
+    "correct": "4",
+    "fact": "Subtract 1: 2x = 8. Divide by 2: x = 4.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-128",
+    "question": "Solve x + (−3) = 5.",
+    "type": "multiple",
+    "options": [
+      "-2",
+      "8",
+      "2",
+      "-8"
+    ],
+    "correct": "8",
+    "fact": "x − 3 = 5, so x = 8. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-129",
+    "question": "Solve −x = 6.",
+    "type": "multiple",
+    "options": [
+      "-6",
+      "0",
+      "1/6",
+      "6"
+    ],
+    "correct": "-6",
+    "fact": "Multiply both sides by −1: x = −6.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-130",
+    "question": "Solve 4x = −20.",
+    "type": "multiple",
+    "options": [
+      "24",
+      "5",
+      "-16",
+      "-5"
+    ],
+    "correct": "-5",
+    "fact": "Divide by 4: x = −20 ÷ 4 = −5.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-131",
+    "question": "Solve x − (−2) = 10.",
+    "type": "multiple",
+    "options": [
+      "8",
+      "5",
+      "12",
+      "-8"
+    ],
+    "correct": "8",
+    "fact": "x + 2 = 10, so x = 8. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-132",
+    "question": "What value of n makes n/2 = 9 true?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "11",
+      "18",
+      "4.5"
+    ],
+    "correct": "18",
+    "fact": "n = 9 × 2 = 18. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-133",
+    "question": "Solve 5 + x = 0.",
+    "type": "multiple",
+    "options": [
+      "-5",
+      "0",
+      "5",
+      "1"
+    ],
+    "correct": "-5",
+    "fact": "x = −5 because 5 + (−5) = 0. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-134",
+    "question": "Solve 10 = 2x.",
+    "type": "multiple",
+    "options": [
+      "12",
+      "20",
+      "5",
+      "8"
+    ],
+    "correct": "5",
+    "fact": "Divide both sides by 2: x = 5.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-135",
+    "question": "If  x − 8 = −1 , then x is…",
+    "type": "multiple",
+    "options": [
+      "-7",
+      "7",
+      "9",
+      "-9"
+    ],
+    "correct": "7",
+    "fact": "Add 8: x = −1 + 8 = 7. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-136",
+    "question": "Solve 6x = 6.",
+    "type": "multiple",
+    "options": [
+      "36",
+      "1",
+      "0",
+      "12"
+    ],
+    "correct": "1",
+    "fact": "Anything times 1 is itself: x = 1.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-137",
+    "question": "Solve x + 15 = 15.",
+    "type": "multiple",
+    "options": [
+      "30",
+      "-15",
+      "1",
+      "0"
+    ],
+    "correct": "0",
+    "fact": "x must be 0 because 15 + 0 = 15.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-138",
+    "question": "Which number makes x > 4 true?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "0",
+      "3",
+      "5"
+    ],
+    "correct": "5",
+    "fact": "Greater than 4 means strictly bigger. 5 works; 4 does not.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-139",
+    "question": "Which number makes x ≤ −1 true?",
+    "type": "multiple",
+    "options": [
+      "-2",
+      "0",
+      "1",
+      "2"
+    ],
+    "correct": "-2",
+    "fact": "≤ −1 means −1 or anything left of it. −2 is less than −1.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-140",
+    "question": "x + 3 < 10 is the same as…",
+    "type": "multiple",
+    "options": [
+      "x > 7",
+      "x < 7",
+      "x < 13",
+      "x = 7"
+    ],
+    "correct": "x < 7",
+    "fact": "Subtract 3 from both sides: x < 7.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-141",
+    "question": "Which is a solution of 2x ≥ 10?",
+    "type": "multiple",
+    "options": [
+      "0",
+      "3",
+      "5",
+      "4"
+    ],
+    "correct": "5",
+    "fact": "2x ≥ 10 → x ≥ 5. 5 equals 5, so it works.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-142",
+    "question": "On a number line, x < 0 means…",
+    "type": "multiple",
+    "options": [
+      "All numbers right of 0",
+      "just the number −1",
+      "All numbers left of 0",
+      "zero by itself"
+    ],
+    "correct": "All numbers left of 0",
+    "fact": "Negative numbers sit to the left of zero.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-143",
+    "question": "Which makes n ≠ 3 true?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "3",
+      "3.00",
+      "3.0"
+    ],
+    "correct": "4",
+    "fact": "n ≠ 3 means n is not 3. 4 works. 3, 3.0, and 3.00 are the same number, so they do not.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-144",
+    "question": "If x ≥ 2, which is NOT a solution?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "3",
+      "10",
+      "1"
+    ],
+    "correct": "1",
+    "fact": "1 is less than 2, so it fails x ≥ 2.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-145",
+    "question": "Solve x − 5 > 1.",
+    "type": "multiple",
+    "options": [
+      "x > 6",
+      "x = 6",
+      "x > 4",
+      "x < 6"
+    ],
+    "correct": "x > 6",
+    "fact": "Add 5: x > 6. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-146",
+    "question": "What is the GCF of 12 and 18?",
+    "type": "multiple",
+    "options": [
+      "12",
+      "1",
+      "36",
+      "6"
+    ],
+    "correct": "6",
+    "fact": "GCF is the greatest number that divides both. 6 divides 12 and 18; nothing larger does.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-147",
+    "question": "What is the LCM of 12 and 18?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "36",
+      "30",
+      "216"
+    ],
+    "correct": "36",
+    "fact": "LCM is the smallest number both divide. Multiples of 12 and 18 first meet at 36.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-148",
+    "question": "What is the GCF of 8 and 12?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "8",
+      "24",
+      "4"
+    ],
+    "correct": "4",
+    "fact": "GCF is the greatest number that divides both. 4 divides 8 and 12; nothing larger does.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-149",
+    "question": "What is the LCM of 8 and 12?",
+    "type": "multiple",
+    "options": [
+      "20",
+      "24",
+      "96",
+      "4"
+    ],
+    "correct": "24",
+    "fact": "LCM is the smallest number both divide. Multiples of 8 and 12 first meet at 24.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-150",
+    "question": "What is the GCF of 15 and 25?",
+    "type": "multiple",
+    "options": [
+      "15",
+      "5",
+      "75",
+      "10"
+    ],
+    "correct": "5",
+    "fact": "GCF is the greatest number that divides both. 5 divides 15 and 25; nothing larger does.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-151",
+    "question": "What is the LCM of 15 and 25?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "40",
+      "75",
+      "375"
+    ],
+    "correct": "75",
+    "fact": "LCM is the smallest number both divide. Multiples of 15 and 25 first meet at 75.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-152",
+    "question": "What is the GCF of 9 and 12?",
+    "type": "multiple",
+    "options": [
+      "9",
+      "36",
+      "3",
+      "1"
+    ],
+    "correct": "3",
+    "fact": "GCF is the greatest number that divides both. 3 divides 9 and 12; nothing larger does.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-153",
+    "question": "What is the LCM of 9 and 12?",
+    "type": "multiple",
+    "options": [
+      "21",
+      "36",
+      "108",
+      "3"
+    ],
+    "correct": "36",
+    "fact": "LCM is the smallest number both divide. Multiples of 9 and 12 first meet at 36.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-154",
+    "question": "What is the GCF of 6 and 9?",
+    "type": "multiple",
+    "options": [
+      "18",
+      "3",
+      "6",
+      "1"
+    ],
+    "correct": "3",
+    "fact": "GCF is the greatest number that divides both. 3 divides 6 and 9; nothing larger does.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-155",
+    "question": "What is the LCM of 6 and 9?",
+    "type": "multiple",
+    "options": [
+      "18",
+      "15",
+      "54",
+      "3"
+    ],
+    "correct": "18",
+    "fact": "LCM is the smallest number both divide. Multiples of 6 and 9 first meet at 18.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-156",
+    "question": "What is the GCF of 10 and 15?",
+    "type": "multiple",
+    "options": [
+      "30",
+      "5",
+      "10",
+      "1"
+    ],
+    "correct": "5",
+    "fact": "GCF is the greatest number that divides both. 5 divides 10 and 15; nothing larger does.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-157",
+    "question": "What is the LCM of 10 and 15?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "30",
+      "150",
+      "25"
+    ],
+    "correct": "30",
+    "fact": "LCM is the smallest number both divide. Multiples of 10 and 15 first meet at 30.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-158",
+    "question": "What is the GCF of 14 and 21?",
+    "type": "multiple",
+    "options": [
+      "14",
+      "42",
+      "1",
+      "7"
+    ],
+    "correct": "7",
+    "fact": "GCF is the greatest number that divides both. 7 divides 14 and 21; nothing larger does.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-159",
+    "question": "What is the LCM of 14 and 21?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "35",
+      "294",
+      "42"
+    ],
+    "correct": "42",
+    "fact": "LCM is the smallest number both divide. Multiples of 14 and 21 first meet at 42.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-160",
+    "question": "What is the GCF of 4 and 6?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "2",
+      "12",
+      "4"
+    ],
+    "correct": "2",
+    "fact": "GCF is the greatest number that divides both. 2 divides 4 and 6; nothing larger does.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-161",
+    "question": "What is the LCM of 4 and 6?",
+    "type": "multiple",
+    "options": [
+      "12",
+      "10",
+      "2",
+      "24"
+    ],
+    "correct": "12",
+    "fact": "LCM is the smallest number both divide. Multiples of 4 and 6 first meet at 12.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-162",
+    "question": "What is the GCF of 16 and 24?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "1",
+      "48",
+      "16"
+    ],
+    "correct": "8",
+    "fact": "GCF is the greatest number that divides both. 8 divides 16 and 24; nothing larger does.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-163",
+    "question": "What is the LCM of 16 and 24?",
+    "type": "multiple",
+    "options": [
+      "40",
+      "8",
+      "384",
+      "48"
+    ],
+    "correct": "48",
+    "fact": "LCM is the smallest number both divide. Multiples of 16 and 24 first meet at 48.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-164",
+    "question": "What is the GCF of 7 and 14?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "2",
+      "1",
+      "14"
+    ],
+    "correct": "7",
+    "fact": "GCF is the greatest number that divides both. 7 divides 7 and 14; nothing larger does.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-165",
+    "question": "What is the LCM of 7 and 14?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "98",
+      "14",
+      "21"
+    ],
+    "correct": "14",
+    "fact": "LCM is the smallest number both divide. Multiples of 7 and 14 first meet at 14.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-166",
+    "question": "Area of a triangle with base 10 and height 6?",
+    "type": "multiple",
+    "options": [
+      "30",
+      "16",
+      "32",
+      "60"
+    ],
+    "correct": "30",
+    "fact": "Triangle area is (1/2) × base × height: (1/2)×10×6 = 30.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-167",
+    "question": "Area of a parallelogram base 9 height 4?",
+    "type": "multiple",
+    "options": [
+      "13",
+      "36",
+      "18",
+      "26"
+    ],
+    "correct": "36",
+    "fact": "Parallelogram area is base × height: 9×4 = 36.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-168",
+    "question": "A right triangle has legs 3 and 4. Area?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "12",
+      "5",
+      "7"
+    ],
+    "correct": "6",
+    "fact": "(1/2)×3×4 = 6. (The hypotenuse 5 is for the Pythagorean theorem, not area.)",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-169",
+    "question": "Surface area of a cube with edge 3?",
+    "type": "multiple",
+    "options": [
+      "54",
+      "27",
+      "18",
+      "9"
+    ],
+    "correct": "54",
+    "fact": "A cube has 6 square faces: 6 × 3² = 6 × 9 = 54.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-170",
+    "question": "Volume of a rectangular prism 5 by 3 by 2?",
+    "type": "multiple",
+    "options": [
+      "15",
+      "10",
+      "30",
+      "31"
+    ],
+    "correct": "30",
+    "fact": "V = lwh = 5×3×2 = 30 cubic units.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-171",
+    "question": "Area of a rectangle 12 by 5?",
+    "type": "multiple",
+    "options": [
+      "34",
+      "24",
+      "60",
+      "17"
+    ],
+    "correct": "60",
+    "fact": "Area = length × width = 12×5 = 60.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-172",
+    "question": "A triangle has area 20 and base 8. Height?",
+    "type": "multiple",
+    "options": [
+      "2.5",
+      "160",
+      "5",
+      "12"
+    ],
+    "correct": "5",
+    "fact": "20 = (1/2)×8×h → 20 = 4h → h = 5.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-173",
+    "question": "Circumference of a circle with diameter 10 (use 3.14)?",
+    "type": "multiple",
+    "options": [
+      "31.4",
+      "15.7",
+      "10",
+      "314"
+    ],
+    "correct": "31.4",
+    "fact": "C = πd ≈ 3.14 × 10 = 31.4. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-174",
+    "question": "Area of a circle with radius 3 (use 3.14)?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "28.26",
+      "18.84",
+      "9.42"
+    ],
+    "correct": "28.26",
+    "fact": "A = πr² ≈ 3.14 × 9 = 28.26. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-175",
+    "question": "A cube has volume 8. Edge length?",
+    "type": "multiple",
+    "options": [
+      "16",
+      "4",
+      "2",
+      "8"
+    ],
+    "correct": "2",
+    "fact": "Edge³ = 8, so edge = 2 because 2×2×2 = 8.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-176",
+    "question": "Perimeter of a regular hexagon with side 4?",
+    "type": "multiple",
+    "options": [
+      "16",
+      "8",
+      "20",
+      "24"
+    ],
+    "correct": "24",
+    "fact": "Hexagon has 6 equal sides: 6×4 = 24.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-177",
+    "question": "A net of a cube has how many square faces?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "8",
+      "6",
+      "12"
+    ],
+    "correct": "6",
+    "fact": "A cube has 6 faces, so its net is 6 squares.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-178",
+    "question": "Volume of a cube with edge 5?",
+    "type": "multiple",
+    "options": [
+      "15",
+      "125",
+      "25",
+      "100"
+    ],
+    "correct": "125",
+    "fact": "5×5×5 = 125 cubic units. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-179",
+    "question": "Area of a square with side 9?",
+    "type": "multiple",
+    "options": [
+      "72",
+      "36",
+      "18",
+      "81"
+    ],
+    "correct": "81",
+    "fact": "Side × side: 9×9 = 81. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-180",
+    "question": "A rectangular prism is 4 by 4 by 4. Volume?",
+    "type": "multiple",
+    "options": [
+      "64",
+      "16",
+      "12",
+      "48"
+    ],
+    "correct": "64",
+    "fact": "4×4×4 = 64. It is also a cube.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-181",
+    "question": "The mean of 2, 4, 6, 8 is…",
+    "type": "multiple",
+    "options": [
+      "4",
+      "6",
+      "20",
+      "5"
+    ],
+    "correct": "5",
+    "fact": "Mean is the average: (2+4+6+8)÷4 = 20÷4 = 5.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-182",
+    "question": "The median of 3, 7, 9 is…",
+    "type": "multiple",
+    "options": [
+      "9",
+      "3",
+      "19",
+      "7"
+    ],
+    "correct": "7",
+    "fact": "Median is the middle value when ordered. 7 sits in the middle.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-183",
+    "question": "The mode of 2, 2, 5, 7 is…",
+    "type": "multiple",
+    "options": [
+      "5",
+      "2",
+      "7",
+      "4"
+    ],
+    "correct": "2",
+    "fact": "Mode is the value that appears most often. 2 appears twice.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-184",
+    "question": "The range of 4, 10, 6 is…",
+    "type": "multiple",
+    "options": [
+      "4",
+      "10",
+      "20",
+      "6"
+    ],
+    "correct": "6",
+    "fact": "Range is largest minus smallest: 10 − 4 = 6.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-185",
+    "question": "Mean of 10, 10, 10, 14?",
+    "type": "multiple",
+    "options": [
+      "11",
+      "44",
+      "10",
+      "14"
+    ],
+    "correct": "11",
+    "fact": "(10+10+10+14)÷4 = 44÷4 = 11. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-186",
+    "question": "Median of 1, 2, 8, 9, 10?",
+    "type": "multiple",
+    "options": [
+      "30",
+      "9",
+      "6",
+      "8"
+    ],
+    "correct": "8",
+    "fact": "Five numbers: the third is the median — 8.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-187",
+    "question": "Mode of 4, 5, 5, 5, 6?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "6",
+      "25",
+      "5"
+    ],
+    "correct": "5",
+    "fact": "5 appears three times — the mode.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-188",
+    "question": "Range of 20, 5, 11?",
+    "type": "multiple",
+    "options": [
+      "20",
+      "5",
+      "15",
+      "36"
+    ],
+    "correct": "15",
+    "fact": "20 − 5 = 15. Check the numbers in the question and work one step at a time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-189",
+    "question": "Mean of 0, 6, 6?",
+    "type": "multiple",
+    "options": [
+      "0",
+      "12",
+      "6",
+      "4"
+    ],
+    "correct": "4",
+    "fact": "(0+6+6)÷3 = 12÷3 = 4. Zero counts.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-190",
+    "question": "A data set is 2, 4, 4, 10. Median?",
+    "type": "multiple",
+    "options": [
+      "20",
+      "4",
+      "5",
+      "2"
+    ],
+    "correct": "4",
+    "fact": "Two middle numbers 4 and 4; their average is 4.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-191",
+    "question": "Which is a statistical question?",
+    "type": "multiple",
+    "options": [
+      "How tall are the students in this class?",
+      "What is 2+2?",
+      "Who is the principal?",
+      "How tall is Ms. Lee?"
+    ],
+    "correct": "How tall are the students in this class?",
+    "fact": "A statistical question expects variability — many heights, not one fact.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-192",
+    "question": "The mean of 5 and 15 is…",
+    "type": "multiple",
+    "options": [
+      "10",
+      "75",
+      "20",
+      "5"
+    ],
+    "correct": "10",
+    "fact": "(5+15)÷2 = 10. Mean sits in the middle of two numbers.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-193",
+    "question": "Reflect (3, 2) over the x-axis.",
+    "type": "multiple",
+    "options": [
+      "(−3, 2)",
+      "(−3, −2)",
+      "(2, 3)",
+      "(3, −2)"
+    ],
+    "correct": "(3, −2)",
+    "fact": "Over the x-axis, x stays and y flips sign: (3, 2) → (3, −2).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-194",
+    "question": "Reflect (4, −1) over the y-axis.",
+    "type": "multiple",
+    "options": [
+      "(−4, −1)",
+      "(1, −4)",
+      "(−4, 1)",
+      "(4, 1)"
+    ],
+    "correct": "(−4, −1)",
+    "fact": "Over the y-axis, y stays and x flips sign: (4, −1) → (−4, −1).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-195",
+    "question": "The origin is the point…",
+    "type": "multiple",
+    "options": [
+      "(0, 1)",
+      "(1, 1)",
+      "(0, 0)",
+      "(1, 0)"
+    ],
+    "correct": "(0, 0)",
+    "fact": "The origin is where the axes cross: (0, 0).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-196",
+    "question": "Point (−2, −5) is in quadrant…",
+    "type": "multiple",
+    "options": [
+      "II",
+      "0",
+      "IV",
+      "III"
+    ],
+    "correct": "III",
+    "fact": "Both coordinates negative → quadrant III.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-197",
+    "question": "Point (5, −3) is in quadrant…",
+    "type": "multiple",
+    "options": [
+      "IV",
+      "II",
+      "0",
+      "III"
+    ],
+    "correct": "IV",
+    "fact": "Positive x and negative y → quadrant IV.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-198",
+    "question": "Distance from (2, 0) to (2, 6) is…",
+    "type": "multiple",
+    "options": [
+      "4",
+      "2",
+      "6",
+      "8"
+    ],
+    "correct": "6",
+    "fact": "Same x-coordinate: just subtract y-values. |6 − 0| = 6.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-199",
+    "question": "The x-axis is the line where…",
+    "type": "multiple",
+    "options": [
+      "x = y",
+      "y = 1",
+      "x = 0",
+      "y = 0"
+    ],
+    "correct": "y = 0",
+    "fact": "Every point on the x-axis has y = 0.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-math-200",
+    "question": "What is the x-coordinate of (−7, 4)?",
+    "type": "multiple",
+    "options": [
+      "-7",
+      "7",
+      "4",
+      "3"
+    ],
+    "correct": "-7",
+    "fact": "First number in the pair is x: −7.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  }
+]

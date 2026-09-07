@@ -1,0 +1,1209 @@
+[
+  {
+    "id": "g1-eng-001",
+    "question": "Choose the correct article: ___ dog",
+    "type": "multiple",
+    "options": [
+      "A",
+      "An",
+      "An a",
+      "Those"
+    ],
+    "correct": "A",
+    "fact": "Use “a” before consonant sounds and “an” before vowel sounds — here: A.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-002",
+    "question": "Which sentence is an exclamation?",
+    "type": "multiple",
+    "options": [
+      "It is a day.",
+      "Days are long.",
+      "What a great day!",
+      "What day is it?"
+    ],
+    "correct": "What a great day!",
+    "fact": "Exclamations show strong feeling and often end with ! — What a great day!.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-003",
+    "question": "What is dialogue?",
+    "type": "multiple",
+    "options": [
+      "page numbers",
+      "the setting",
+      "Talking between characters",
+      "the cover"
+    ],
+    "correct": "Talking between characters",
+    "fact": "Dialogue is the talking between characters, often shown in quotation marks.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-004",
+    "question": "Which words are antonyms (opposites)?",
+    "type": "multiple",
+    "options": [
+      "Fast and quick",
+      "Small and little",
+      "Happy and glad",
+      "Day and night"
+    ],
+    "correct": "Day and night",
+    "fact": "Antonyms are opposite meanings — Day and night.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-005",
+    "question": "Which sentence needs a capital letter at the start?",
+    "type": "multiple",
+    "options": [
+      "we play outside.",
+      "We went to the park.",
+      "My dog likes treats.",
+      "The game starts at noon."
+    ],
+    "correct": "we play outside.",
+    "fact": "A sentence starts with a capital letter. “We went to the park.” already has one; “we play outside.” does not.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "match": "exact"
+  },
+  {
+    "id": "g1-eng-006",
+    "question": "Which sentence is a question?",
+    "type": "multiple",
+    "options": [
+      "Where is my hat?",
+      "I have a hat.",
+      "My hat is red.",
+      "Look at my hat!"
+    ],
+    "correct": "Where is my hat?",
+    "fact": "Questions ask for information and usually end with ? — Where is my hat?.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-007",
+    "question": "A noun is…",
+    "type": "multiple",
+    "options": [
+      "punctuation",
+      "an action",
+      "A person, place, thing, or idea",
+      "a describing word"
+    ],
+    "correct": "A person, place, thing, or idea",
+    "fact": "“A person, place, thing, or idea” is a noun — it names a person, place, thing, or idea.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-008",
+    "question": "Which word starts like “sun”?",
+    "type": "multiple",
+    "options": [
+      "Fish",
+      "Sand",
+      "Moon",
+      "Dog"
+    ],
+    "correct": "Sand",
+    "fact": "Sun and sand both start with the /s/ sound. Matching first sounds is an early reading skill.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-009",
+    "question": "Which word means the opposite of “up”?",
+    "type": "multiple",
+    "options": [
+      "Over",
+      "Top",
+      "High",
+      "Down"
+    ],
+    "correct": "Down",
+    "fact": "Antonyms are opposite meanings — Down.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-010",
+    "question": "Which word is an action word (verb)?",
+    "type": "multiple",
+    "options": [
+      "Jump",
+      "Table",
+      "Soft",
+      "Blue"
+    ],
+    "correct": "Jump",
+    "fact": "Jump is a verb — an action word. Run, eat, and think are verbs too.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g1-eng-011",
+    "question": "Which is a place?",
+    "type": "multiple",
+    "options": [
+      "Jump",
+      "Soft",
+      "School",
+      "Quick"
+    ],
+    "correct": "School",
+    "fact": "School is a place. Place words are nouns: school, park, home.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-012",
+    "question": "Pick the past-tense verb.",
+    "type": "multiple",
+    "options": [
+      "Plays",
+      "Played",
+      "Playing",
+      "Play"
+    ],
+    "correct": "Played",
+    "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-013",
+    "question": "Pick the correct sentence.",
+    "type": "multiple",
+    "options": [
+      "She is my friend.",
+      "she is my friend",
+      "a run-on sentence",
+      "my friend likes pizza."
+    ],
+    "correct": "She is my friend.",
+    "fact": "A complete sentence needs a capital start, clear subject, and end mark — She is my friend..",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-014",
+    "question": "Which is alphabetical order?",
+    "type": "multiple",
+    "options": [
+      "bee, cat, ant",
+      "cat, bee, ant",
+      "ant, bee, cat",
+      "cat, ant, bee"
+    ],
+    "correct": "ant, bee, cat",
+    "fact": "Alphabetical order follows A→Z — ant, bee, cat.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-015",
+    "question": "Pick the verb in: Birds fly south.",
+    "type": "multiple",
+    "options": [
+      "south",
+      "Birds",
+      "fly",
+      "Birds fly"
+    ],
+    "correct": "fly",
+    "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-016",
+    "question": "Which word is an adverb?",
+    "type": "multiple",
+    "options": [
+      "Slow",
+      "Slowly",
+      "Turtle",
+      "Path"
+    ],
+    "correct": "Slowly",
+    "fact": "An adverb often describes a verb, adjective, or other adverb — “quickly ran” uses the adverb “quickly.”",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-017",
+    "question": "Which word correctly completes: I can ___ the ball.",
+    "type": "multiple",
+    "options": [
+      "throwned",
+      "throwed",
+      "throw",
+      "threwed"
+    ],
+    "correct": "throw",
+    "fact": "Throw is the action verb that fits: I can throw the ball. Can is a helping verb; throw is the main action.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-018",
+    "question": "What is a story’s beginning often called?",
+    "type": "multiple",
+    "options": [
+      "the ending",
+      "The beginning / start",
+      "the title",
+      "the author"
+    ],
+    "correct": "The beginning / start",
+    "fact": "A story’s beginning is often called the beginning or start (sometimes the exposition). It introduces characters and setting.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-019",
+    "question": "Combine with “and”: I like cats. I like dogs.",
+    "type": "multiple",
+    "options": [
+      "I like cats dogs.",
+      "I like cats and dogs.",
+      "I like.",
+      "Cats and."
+    ],
+    "correct": "I like cats and dogs.",
+    "fact": "Joining words or sentences with “and” connects related ideas — I like cats and dogs..",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-020",
+    "question": "Which is a lowercase letter?",
+    "type": "multiple",
+    "options": [
+      "B",
+      "a",
+      "C",
+      "a run-on sentence"
+    ],
+    "correct": "a",
+    "fact": "A lowercase letter is the small form: a, not A. Sentences still start with a capital.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "match": "exact"
+  },
+  {
+    "id": "g1-eng-021",
+    "question": "Which word is a thing you can hold?",
+    "type": "multiple",
+    "options": [
+      "Loud",
+      "Run",
+      "Happy",
+      "Ball"
+    ],
+    "correct": "Ball",
+    "fact": "A noun names a thing you can hold, like a ball or book.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g1-eng-022",
+    "question": "Which word is a person?",
+    "type": "multiple",
+    "options": [
+      "Yellow",
+      "Run",
+      "Teacher",
+      "Desk"
+    ],
+    "correct": "Teacher",
+    "fact": "A noun can name a person, like teacher or doctor.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g1-eng-023",
+    "question": "Which words are synonyms (almost the same)?",
+    "type": "multiple",
+    "options": [
+      "Up and down",
+      "Happy and glad",
+      "Big and tiny",
+      "Hot and cold"
+    ],
+    "correct": "Happy and glad",
+    "fact": "Synonyms are words with similar meanings — Happy and glad.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-024",
+    "question": "Which word is spelled correctly?",
+    "type": "multiple",
+    "options": [
+      "Becaus",
+      "Because",
+      "Becouse",
+      "Becuz"
+    ],
+    "correct": "Because",
+    "fact": "Correct spelling uses the right letters in the right order for each word.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-025",
+    "question": "Which is a compound word?",
+    "type": "multiple",
+    "options": [
+      "Run",
+      "Rainbow",
+      "Blue",
+      "Cat"
+    ],
+    "correct": "Rainbow",
+    "fact": "A compound word joins two smaller words, like rain + bow = rainbow.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-026",
+    "question": "Which should be capitalized?",
+    "type": "multiple",
+    "options": [
+      "monday",
+      "picnic",
+      "after",
+      "yellow"
+    ],
+    "correct": "monday",
+    "fact": "Monday is a day of the week, so it needs a capital. The other words are ordinary.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "match": "exact"
+  },
+  {
+    "id": "g1-eng-027",
+    "question": "Which word rhymes with “cat”?",
+    "type": "multiple",
+    "options": [
+      "Sun",
+      "Cup",
+      "Hat",
+      "Dog"
+    ],
+    "correct": "Hat",
+    "fact": "Hat rhymes with cat — they share the -at sound. Rhyme is about sound, not just the last letter.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-028",
+    "question": "Which sentence uses “there” correctly?",
+    "type": "multiple",
+    "options": [
+      "The book is over they.",
+      "The book is over their.",
+      "The book is over they’re.",
+      "The book is over there."
+    ],
+    "correct": "The book is over there.",
+    "fact": "There points to a place: “The book is over there.” Their would be belonging; they’re would be they are.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-029",
+    "question": "Choose the plural of “box”.",
+    "type": "multiple",
+    "options": [
+      "Boxs",
+      "Boxes",
+      "Boxen",
+      "Boxies"
+    ],
+    "correct": "Boxes",
+    "fact": "Plurals often add -s/-es, but some words change form — Boxes.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-030",
+    "question": "Pick the word that means “more than one” dog.",
+    "type": "multiple",
+    "options": [
+      "Dogs",
+      "Doged",
+      "Dogly",
+      "Dog"
+    ],
+    "correct": "Dogs",
+    "fact": "Dogs means more than one dog. Most English nouns add -s to make a plural.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-031",
+    "question": "Which word means “not happy”?",
+    "type": "multiple",
+    "options": [
+      "Sad",
+      "Joyful",
+      "Glad",
+      "Excited"
+    ],
+    "correct": "Sad",
+    "fact": "Sad means not happy — it describes a down or unhappy feeling.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-032",
+    "question": "Choose the correct word: They ___ happy.",
+    "type": "multiple",
+    "options": [
+      "is",
+      "are",
+      "am",
+      "be"
+    ],
+    "correct": "are",
+    "fact": "Use “are” here — it makes the sentence grammatically correct.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-033",
+    "question": "What do we put at the end of a telling sentence?",
+    "type": "multiple",
+    "options": [
+      "Nothing",
+      "A period (.)",
+      "A question mark",
+      "a run-on sentence"
+    ],
+    "correct": "A period (.)",
+    "fact": "A telling sentence ends with a period: We play outside.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-034",
+    "question": "Which is a complete predicate idea?",
+    "type": "multiple",
+    "options": [
+      "Blue ball",
+      "Happy",
+      "ran to the park",
+      "The girl"
+    ],
+    "correct": "ran to the park",
+    "fact": "The predicate tells what the subject does or is — like ran to the park.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-035",
+    "question": "Choose the best plural: one baby → two ___",
+    "type": "multiple",
+    "options": [
+      "babies",
+      "babys'",
+      "babys",
+      "babyes"
+    ],
+    "correct": "babies",
+    "fact": "Plurals often add -s/-es, but some words change form — babies.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-036",
+    "question": "Which word rhymes with “bee”?",
+    "type": "multiple",
+    "options": [
+      "Book",
+      "Milk",
+      "Tree",
+      "Car"
+    ],
+    "correct": "Tree",
+    "fact": "Tree rhymes with bee: both end with the long-e sound (tree, bee, me, key).",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-037",
+    "question": "Which is a proper noun (special name)?",
+    "type": "multiple",
+    "options": [
+      "Sam",
+      "dog",
+      "boy",
+      "city"
+    ],
+    "correct": "Sam",
+    "fact": "A proper noun is a specific name and is capitalized — “Texas” and “Monday” are proper nouns.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-038",
+    "question": "Choose the correct word: She ___ a book.",
+    "type": "multiple",
+    "options": [
+      "readinged",
+      "reads",
+      "readen",
+      "readed"
+    ],
+    "correct": "reads",
+    "fact": "Use “reads” here — it makes the sentence grammatically correct.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-039",
+    "question": "Pick the correct spelling for the number 2.",
+    "type": "multiple",
+    "options": [
+      "tue",
+      "two",
+      "to",
+      "a run-on sentence"
+    ],
+    "correct": "two",
+    "fact": "The word two spells the number 2; too and to sound alike but mean different things.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-040",
+    "question": "What is the first letter of the alphabet?",
+    "type": "multiple",
+    "options": [
+      "B",
+      "Z",
+      "M",
+      "A"
+    ],
+    "correct": "A",
+    "fact": "The alphabet has 26 letters and starts with A. A is a vowel: A, E, I, O, U (and sometimes Y).",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-041",
+    "question": "Choose the pronoun: ___ is my sister.",
+    "type": "multiple",
+    "options": [
+      "Happy",
+      "Blue",
+      "She",
+      "Run"
+    ],
+    "correct": "She",
+    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-042",
+    "question": "An adverb often…",
+    "type": "multiple",
+    "options": [
+      "Is a title",
+      "Names a person",
+      "Describes a verb",
+      "Is a noun"
+    ],
+    "correct": "Describes a verb",
+    "fact": "An adverb often describes a verb, adjective, or other adverb — “quickly ran” uses the adverb “quickly.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-043",
+    "question": "Which pair are homophones (sound the same)?",
+    "type": "multiple",
+    "options": [
+      "Two and too",
+      "Big and small",
+      "Cat and dog",
+      "Run and jump"
+    ],
+    "correct": "Two and too",
+    "fact": "Homophones sound alike but differ in spelling and meaning — “their,” “there,” and “they're.”",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-044",
+    "question": "Choose the best describing sentence.",
+    "type": "multiple",
+    "options": [
+      "The small dog barked.",
+      "Barked.",
+      "The.",
+      "Dog."
+    ],
+    "correct": "The small dog barked.",
+    "fact": "A describing sentence uses adjectives so you can picture it: The small dog barked.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-045",
+    "question": "An adjective…",
+    "type": "multiple",
+    "options": [
+      "Joins clauses",
+      "Replaces a noun",
+      "Describes a noun",
+      "Ends questions"
+    ],
+    "correct": "Describes a noun",
+    "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-046",
+    "question": "Which word has the same beginning sound as “mouse”?",
+    "type": "multiple",
+    "options": [
+      "Fish",
+      "Moon",
+      "Sun",
+      "Dog"
+    ],
+    "correct": "Moon",
+    "fact": "Moon and mouse both start with /m/. Listening for the first sound helps you read and spell.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-047",
+    "question": "Which sentence is written in the past tense?",
+    "type": "multiple",
+    "options": [
+      "We will walk home.",
+      "We walked home.",
+      "We walk home.",
+      "We are walking home."
+    ],
+    "correct": "We walked home.",
+    "fact": "Past tense tells what already happened: “We walked home.” Many regular verbs add -ed.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-048",
+    "question": "What is a pronoun?",
+    "type": "multiple",
+    "options": [
+      "an action",
+      "a number",
+      "A word that takes the place of a noun, like he/she/it",
+      "a noun"
+    ],
+    "correct": "A word that takes the place of a noun, like he/she/it",
+    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-049",
+    "question": "What is a compound word?",
+    "type": "multiple",
+    "options": [
+      "Two words joined, like sunshine",
+      "a number",
+      "one letter",
+      "a run-on sentence"
+    ],
+    "correct": "Two words joined, like sunshine",
+    "fact": "A compound word joins two smaller words, like rain + bow = rainbow.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-050",
+    "question": "Which sentence uses “their” correctly?",
+    "type": "multiple",
+    "options": [
+      "Theyr coats are warm.",
+      "There coats are warm.",
+      "Their coats are warm.",
+      "They’re coats are warm."
+    ],
+    "correct": "Their coats are warm.",
+    "fact": "Their marks belonging: “Their coats are warm” = the coats belong to them.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-051",
+    "question": "Choose the correct article: ___ apple",
+    "type": "multiple",
+    "options": [
+      "Some",
+      "An",
+      "A",
+      "a run-on sentence"
+    ],
+    "correct": "An",
+    "fact": "Use “a” before consonant sounds and “an” before vowel sounds — here: An.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-052",
+    "question": "Identify the subject: The puppy slept.",
+    "type": "multiple",
+    "options": [
+      "The puppy",
+      "The",
+      "puppy slept",
+      "slept"
+    ],
+    "correct": "The puppy",
+    "fact": "The subject is who or what the sentence is about — The puppy.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-053",
+    "question": "Proper noun example?",
+    "type": "multiple",
+    "options": [
+      "river",
+      "city",
+      "Florida",
+      "state"
+    ],
+    "correct": "Florida",
+    "fact": "“Florida” is a noun — it names a person, place, thing, or idea.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g1-eng-054",
+    "question": "Which word has three syllables?",
+    "type": "multiple",
+    "options": [
+      "Dog",
+      "Sun",
+      "Cat",
+      "Elephant"
+    ],
+    "correct": "Elephant",
+    "fact": "Syllables are word beats — clap once per syllable to count them.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-055",
+    "question": "Which word is a naming word (noun)?",
+    "type": "multiple",
+    "options": [
+      "Dog",
+      "Happy",
+      "Run",
+      "Quickly"
+    ],
+    "correct": "Dog",
+    "fact": "A noun names a person, place, or thing. Dog is a noun; run is a verb.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g1-eng-056",
+    "question": "Complete: The bird flew ___ the tree.",
+    "type": "multiple",
+    "options": [
+      "happy",
+      "blue",
+      "over",
+      "softlyest"
+    ],
+    "correct": "over",
+    "fact": "Over is a preposition showing position: the bird flew over the tree (above it and across).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-057",
+    "question": "Which word best completes: The cat ___ on the mat.",
+    "type": "multiple",
+    "options": [
+      "tables",
+      "quicklyest",
+      "sat",
+      "blue"
+    ],
+    "correct": "sat",
+    "fact": "Sat is the past tense of sit. The cat sat on the mat is a classic short-a sentence.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-058",
+    "question": "Which word has one syllable?",
+    "type": "multiple",
+    "options": [
+      "Banana",
+      "Elephant",
+      "Computer",
+      "Fish"
+    ],
+    "correct": "Fish",
+    "fact": "Fish has one syllable — one beat. Clap it: fish. El-e-phant has three.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-059",
+    "question": "Which word is a color word?",
+    "type": "multiple",
+    "options": [
+      "Jump",
+      "Sing",
+      "Run",
+      "Red"
+    ],
+    "correct": "Red",
+    "fact": "The predicate tells what the subject does or is.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g1-eng-060",
+    "question": "Which word is a feeling word?",
+    "type": "multiple",
+    "options": [
+      "Run",
+      "Happy",
+      "Pencil",
+      "Chair"
+    ],
+    "correct": "Happy",
+    "fact": "Happy is a feeling word (an adjective). Sad, mad, and proud are feeling words too.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g1-eng-061",
+    "question": "Which word means more than one cat?",
+    "type": "multiple",
+    "options": [
+      "Cat",
+      "Catting",
+      "Catly",
+      "Cats"
+    ],
+    "correct": "Cats",
+    "fact": "Cats is plural — it means more than one cat.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g1-eng-062",
+    "question": "What sound does the letter B make at the start of “ball”?",
+    "type": "multiple",
+    "options": [
+      "/s/",
+      "/m/",
+      "/b/",
+      "/t/"
+    ],
+    "correct": "/b/",
+    "fact": "The letter B makes a /b/ sound at the start of words like ball.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-063",
+    "question": "What does a comma often do in a list?",
+    "type": "multiple",
+    "options": [
+      "Make a plural",
+      "Separate items",
+      "End a question",
+      "Start a book"
+    ],
+    "correct": "Separate items",
+    "fact": "“Separate items” shows list punctuation — put a comma between each item, including one before the final \"and.\"",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-064",
+    "question": "How many letters are in the word “dog”?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "2"
+    ],
+    "correct": "3",
+    "fact": "Dog has three letters: D, O, G. Count the letters, not the sounds, for this kind of question.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-065",
+    "question": "A verb is…",
+    "type": "multiple",
+    "options": [
+      "a noun",
+      "An action or state of being",
+      "A joining word",
+      "an adjective"
+    ],
+    "correct": "An action or state of being",
+    "fact": "“An action or state of being” is the verb — it shows the action or state in the sentence.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g1-eng-066",
+    "question": "Which word is a preposition of place?",
+    "type": "multiple",
+    "options": [
+      "Sing",
+      "Under",
+      "Happy",
+      "Quickly"
+    ],
+    "correct": "Under",
+    "fact": "A preposition shows position or relationship — “under,” “between,” and “with” are prepositions.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-067",
+    "question": "Which word ends with the same sound as “duck”?",
+    "type": "multiple",
+    "options": [
+      "Truck",
+      "Sun",
+      "Bee",
+      "Map"
+    ],
+    "correct": "Truck",
+    "fact": "Truck and duck both end with the /k/ sound spelled ck.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-068",
+    "question": "Which word is a conjunction?",
+    "type": "multiple",
+    "options": [
+      "Blue",
+      "Dog",
+      "And",
+      "Quickly"
+    ],
+    "correct": "And",
+    "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-069",
+    "question": "What do spaces do in a sentence?",
+    "type": "multiple",
+    "options": [
+      "End books",
+      "Make numbers",
+      "Separate words",
+      "Delete letters"
+    ],
+    "correct": "Separate words",
+    "fact": "Spaces sit between words so you can tell where one word stops and the next starts.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-070",
+    "question": "What do we put at the end of a question?",
+    "type": "multiple",
+    "options": [
+      "A question mark (?)",
+      "A period",
+      "An exclamation",
+      "a run-on sentence"
+    ],
+    "correct": "A question mark (?)",
+    "fact": "A question ends with a question mark: Where is my hat?",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-071",
+    "question": "What is the last letter of the alphabet?",
+    "type": "multiple",
+    "options": [
+      "Z",
+      "a run-on sentence",
+      "a fragment",
+      "Y"
+    ],
+    "correct": "Z",
+    "fact": "Z is the last letter of the English alphabet.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g1-eng-072",
+    "question": "What do quotation marks often show?",
+    "type": "multiple",
+    "options": [
+      "Someone is talking",
+      "A math problem",
+      "a run-on sentence",
+      "a fragment"
+    ],
+    "correct": "Someone is talking",
+    "fact": "“Someone is talking” is the correct punctuation or sentence fix for “What do quotation marks often show?”",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g1-eng-073",
+    "question": "Which is a complete sentence?",
+    "type": "multiple",
+    "options": [
+      "a run-on sentence",
+      "like pizza",
+      "I like pizza.",
+      "pizza"
+    ],
+    "correct": "I like pizza.",
+    "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g1-eng-074",
+    "question": "Which is an uppercase letter?",
+    "type": "multiple",
+    "options": [
+      "m",
+      "t",
+      "s",
+      "a run-on sentence",
+      "a fragment",
+      "M"
+    ],
+    "correct": "M",
+    "fact": "A common noun names a general person, place, or thing — “city” and “teacher.”",
+    "difficulty": 1,
+    "tier": "foundation",
+    "match": "exact"
+  },
+  {
+    "id": "g1-eng-075",
+    "question": "Which mark shows strong feeling?",
+    "type": "multiple",
+    "options": [
+      "Exclamation mark (!)",
+      "Comma",
+      "Period",
+      "Question"
+    ],
+    "correct": "Exclamation mark (!)",
+    "fact": "An exclamation mark (!) shows strong feeling: Wow!",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-076",
+    "question": "What letter does “Apple” start with?",
+    "type": "multiple",
+    "options": [
+      "B",
+      "A",
+      "C",
+      "Z"
+    ],
+    "correct": "A",
+    "fact": "Apple starts with A. We use a capital A at the start of a sentence or a name.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g1-eng-077",
+    "question": "Which sentence uses “I” correctly?",
+    "type": "multiple",
+    "options": [
+      "I like apples.",
+      "Me like apples.",
+      "Me is happy.",
+      "I likes apples."
+    ],
+    "correct": "I like apples.",
+    "fact": "A complete sentence needs a capital start, clear subject, and end mark — I like apples..",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-078",
+    "question": "Which word is opposite of “big”?",
+    "type": "multiple",
+    "options": [
+      "Huge",
+      "Small",
+      "Wide",
+      "Tall"
+    ],
+    "correct": "Small",
+    "fact": "Small is the opposite (antonym) of big. Hot and cold are antonyms too.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g1-eng-079",
+    "question": "Which word is an adjective (describing word)?",
+    "type": "multiple",
+    "options": [
+      "Boy",
+      "Run",
+      "School",
+      "Soft"
+    ],
+    "correct": "Soft",
+    "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g1-eng-080",
+    "question": "Which sentence uses capital letters correctly?",
+    "type": "multiple",
+    "options": [
+      "My friend Mia lives in Texas.",
+      "a run-on sentence",
+      "my friend likes pizza.",
+      "a period"
+    ],
+    "correct": "My friend Mia lives in Texas.",
+    "fact": "Names of people and places are capitalized: Mia, Texas. Ordinary words in the middle of a sentence are not.",
+    "difficulty": 3,
+    "tier": "onlevel",
+    "match": "exact"
+  }
+]

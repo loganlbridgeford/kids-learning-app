@@ -1,0 +1,827 @@
+[
+  {
+    "id": "prek-hist-001",
+    "question": "A holiday is…",
+    "type": "multiple",
+    "options": [
+      "A raindrop",
+      "A special day to celebrate or remember",
+      "A worksheet",
+      "A shoe type"
+    ],
+    "correct": "A special day to celebrate or remember",
+    "fact": "A holiday is a special day set aside to celebrate or remember. Some honor history (July 4); others mark seasons or traditions (Thanksgiving).",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-002",
+    "question": "Who is on the quarter?",
+    "type": "multiple",
+    "options": [
+      "George Washington",
+      "A wizard",
+      "A coach",
+      "A dinosaur"
+    ],
+    "correct": "George Washington",
+    "fact": "George Washington, the first U.S. President, has been on the quarter since 1932. He also appears on the $1 bill.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-003",
+    "question": "Veterans Day honors…",
+    "type": "multiple",
+    "options": [
+      "People who served in the military",
+      "Presidents and athletes",
+      "presidents",
+      "a sports team"
+    ],
+    "correct": "People who served in the military",
+    "fact": "Veterans Day (November 11) honors everyone who has served in the U.S. military — living veterans, not only those who died.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-004",
+    "question": "Who was the first President?",
+    "type": "multiple",
+    "options": [
+      "George Washington",
+      "Abraham Lincoln",
+      "Thomas Jefferson",
+      "John Adams"
+    ],
+    "correct": "George Washington",
+    "fact": "George Washington was the first U.S. President (1789–1797). He led the Continental Army and later set many traditions for the office.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-005",
+    "question": "Earth is…",
+    "type": "multiple",
+    "options": [
+      "A cartoon",
+      "A pencil",
+      "Our planet",
+      "A star"
+    ],
+    "correct": "Our planet",
+    "fact": "Earth is the planet we live on — the third planet from the sun.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-006",
+    "question": "Statue of Liberty is near…",
+    "type": "multiple",
+    "options": [
+      "New York",
+      "Dallas",
+      "Denver",
+      "Seattle"
+    ],
+    "correct": "New York",
+    "fact": "The Statue of Liberty stands in New York Harbor as a symbol of freedom and welcome.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-007",
+    "question": "Rules and laws help…",
+    "type": "multiple",
+    "options": [
+      "Hide maps",
+      "Keep people safe and fair",
+      "Stop learning",
+      "Make chaos"
+    ],
+    "correct": "Keep people safe and fair",
+    "fact": "Rules and laws help keep people safe and treat one another fairly — like traffic laws or playground rules.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-008",
+    "question": "Stars on the flag stand for…",
+    "type": "multiple",
+    "options": [
+      "States",
+      "Presidents",
+      "1",
+      "5"
+    ],
+    "correct": "States",
+    "fact": "Each star on the U.S. flag stands for one state. There are 50 stars because there are 50 states.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-009",
+    "question": "The Liberty Bell is a symbol of…",
+    "type": "multiple",
+    "options": [
+      "Candy",
+      "Weather",
+      "Freedom",
+      "Sports scores"
+    ],
+    "correct": "Freedom",
+    "fact": "The Liberty Bell in Philadelphia became a symbol of American freedom. It is tied to Independence Hall and the nation’s founding.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-010",
+    "question": "The United States is…",
+    "type": "multiple",
+    "options": [
+      "A school desk",
+      "a city",
+      "A country made of states",
+      "a continent"
+    ],
+    "correct": "A country made of states",
+    "fact": "The United States is a country made of states that share one national government, one Constitution, and one president — while each state also has its own government.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-011",
+    "question": "What is one purpose of a town’s local rules?",
+    "type": "multiple",
+    "options": [
+      "To help people stay safe and get along",
+      "To ban all helpers",
+      "To cause confusion on purpose",
+      "To stop all learning"
+    ],
+    "correct": "To help people stay safe and get along",
+    "fact": "Town rules exist so neighbors stay safe and get along — speed limits, quiet hours, and park rules are everyday examples.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-012",
+    "question": "How many stars are on the current U.S. flag?",
+    "type": "multiple",
+    "options": [
+      "100",
+      "25",
+      "13",
+      "50"
+    ],
+    "correct": "50",
+    "fact": "There are 50 stars on the current U.S. flag — one for each state. Hawaii’s star was added in 1960.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-013",
+    "question": "Who delivers letters?",
+    "type": "multiple",
+    "options": [
+      "chefs",
+      "Mail carriers",
+      "astronauts",
+      "firefighters"
+    ],
+    "correct": "Mail carriers",
+    "fact": "Mail carriers pick up and deliver letters and packages to homes and businesses.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-014",
+    "question": "Where does the President live?",
+    "type": "multiple",
+    "options": [
+      "The Capitol",
+      "Mount Rushmore",
+      "A lighthouse",
+      "The White House"
+    ],
+    "correct": "The White House",
+    "fact": "The President lives in the White House at 1600 Pennsylvania Avenue in Washington, D.C.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-015",
+    "question": "National bird?",
+    "type": "multiple",
+    "options": [
+      "Bald eagle",
+      "Parrot",
+      "Penguin",
+      "Flamingo"
+    ],
+    "correct": "Bald eagle",
+    "fact": "Congress chose the bald eagle as a national symbol in 1782. It appears on the Great Seal and many coins.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-016",
+    "question": "Courts help…",
+    "type": "multiple",
+    "options": [
+      "plant gardens",
+      "Decide if laws were followed fairly",
+      "sell tickets",
+      "paint houses"
+    ],
+    "correct": "Decide if laws were followed fairly",
+    "fact": "Courts decide legal questions fairly. Judges and juries listen to both sides and apply the law, including whether a law matches the Constitution.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-017",
+    "question": "Thanksgiving is a time to…",
+    "type": "multiple",
+    "options": [
+      "plant trees",
+      "wear costumes",
+      "Give thanks",
+      "hide eggs"
+    ],
+    "correct": "Give thanks",
+    "fact": "Thanksgiving is a U.S. holiday when people give thanks and often share a meal with family.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-018",
+    "question": "Congress helps…",
+    "type": "multiple",
+    "options": [
+      "Make laws",
+      "bake pies",
+      "coach teams",
+      "fly kites"
+    ],
+    "correct": "Make laws",
+    "fact": "Congress is the lawmaking branch of the U.S. government with the Senate and House.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-019",
+    "question": "A state is…",
+    "type": "multiple",
+    "options": [
+      "A pencil",
+      "a river",
+      "A single room",
+      "A part of the United States"
+    ],
+    "correct": "A part of the United States",
+    "fact": "A state is a part of the United States with its own government and capital.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-020",
+    "question": "Mount Rushmore shows faces of…",
+    "type": "multiple",
+    "options": [
+      "Planets",
+      "Animals",
+      "Presidents",
+      "Cars"
+    ],
+    "correct": "Presidents",
+    "fact": "Mount Rushmore in South Dakota shows four presidents: Washington, Jefferson, Theodore Roosevelt, and Lincoln.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-021",
+    "question": "Present means…",
+    "type": "multiple",
+    "options": [
+      "a color",
+      "Happening now",
+      "long ago",
+      "next year"
+    ],
+    "correct": "Happening now",
+    "fact": "Present means now — what is happening at this moment.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-022",
+    "question": "Why study maps with history?",
+    "type": "multiple",
+    "options": [
+      "To erase countries",
+      "To replace books with socks",
+      "To understand where events happened",
+      "To ban travel"
+    ],
+    "correct": "To understand where events happened",
+    "fact": "Maps show where events happened. Geography helps explain why people settled, fought, traded, or traveled certain routes.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-023",
+    "question": "July 4 fireworks celebrate…",
+    "type": "multiple",
+    "options": [
+      "Thanksgiving",
+      "Independence",
+      "Tooth fairy day",
+      "Halloween"
+    ],
+    "correct": "Independence",
+    "fact": "July 4 celebrates America's independence — the day the colonies declared freedom from Britain.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-024",
+    "question": "Future means…",
+    "type": "multiple",
+    "options": [
+      "yesterday",
+      "last year",
+      "Already finished",
+      "Has not happened yet"
+    ],
+    "correct": "Has not happened yet",
+    "fact": "Future means something that has not happened yet — it is still to come.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-025",
+    "question": "Who is on the penny?",
+    "type": "multiple",
+    "options": [
+      "A pirate",
+      "Abraham Lincoln",
+      "A robot",
+      "A dragon"
+    ],
+    "correct": "Abraham Lincoln",
+    "fact": "Abraham Lincoln's portrait is on the U.S. penny.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-026",
+    "question": "Indigenous peoples…",
+    "type": "multiple",
+    "options": [
+      "Are fictional",
+      "Lived in America long before the U.S. formed",
+      "Live on Mars",
+      "Arrived yesterday"
+    ],
+    "correct": "Lived in America long before the U.S. formed",
+    "fact": "Indigenous peoples lived in America long before the United States was formed.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-027",
+    "question": "Oceans are…",
+    "type": "multiple",
+    "options": [
+      "Large bodies of salt water",
+      "Sand piles",
+      "Tiny puddles",
+      "Juice rivers"
+    ],
+    "correct": "Large bodies of salt water",
+    "fact": "Oceans are huge bodies of salt water. The Atlantic and Pacific are the two that border the United States.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-028",
+    "question": "Stripes on the flag stand for…",
+    "type": "multiple",
+    "options": [
+      "The months",
+      "The presidents",
+      "The 50 states",
+      "The 13 original colonies"
+    ],
+    "correct": "The 13 original colonies",
+    "fact": "The flag’s 13 stripes stand for the 13 original colonies that became the first U.S. states.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-029",
+    "question": "Memorial Day honors…",
+    "type": "multiple",
+    "options": [
+      "athletes",
+      "teachers",
+      "inventors",
+      "People who died serving the country"
+    ],
+    "correct": "People who died serving the country",
+    "fact": "Memorial Day, on the last Monday in May, honors Americans who died while serving in the military.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-030",
+    "question": "What is one useful result of recycling?",
+    "type": "multiple",
+    "options": [
+      "Materials can be reused and less trash goes to landfills",
+      "Toys disappear into space",
+      "Trash is required to grow",
+      "Recycling erases maps"
+    ],
+    "correct": "Materials can be reused and less trash goes to landfills",
+    "fact": "Recycling means materials can be used again, so less trash goes to landfills and fewer new resources have to be taken from nature.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-031",
+    "question": "A tradition is…",
+    "type": "multiple",
+    "options": [
+      "A lost sock",
+      "A broken rule",
+      "A one-time accident",
+      "A special practice passed down over time"
+    ],
+    "correct": "A special practice passed down over time",
+    "fact": "A tradition is a special practice passed down from one generation to the next.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-032",
+    "question": "Past means…",
+    "type": "multiple",
+    "options": [
+      "A type of candy",
+      "Tomorrow",
+      "Is happening now",
+      "Already happened"
+    ],
+    "correct": "Already happened",
+    "fact": "Past means something that already happened — it is behind us in time.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-033",
+    "question": "Good citizenship can include…",
+    "type": "multiple",
+    "options": [
+      "Ignoring helpers",
+      "Littering",
+      "Following rules and helping others",
+      "Breaking laws for fun"
+    ],
+    "correct": "Following rules and helping others",
+    "fact": "Good citizenship includes following rules, being honest, helping others, and taking care of shared places.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-034",
+    "question": "History is…",
+    "type": "multiple",
+    "options": [
+      "live scores",
+      "tomorrow’s weather",
+      "lunch menus",
+      "The story of the past"
+    ],
+    "correct": "The story of the past",
+    "fact": "History is the story of the past — people, events, and how societies changed over time.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-035",
+    "question": "The President leads…",
+    "type": "multiple",
+    "options": [
+      "One bakery",
+      "The country",
+      "One sports team",
+      "One classroom"
+    ],
+    "correct": "The country",
+    "fact": "The President leads the country as head of the executive branch — carrying out laws, commanding the military, and representing the U.S. at home and abroad.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-036",
+    "question": "Treat the American flag with…",
+    "type": "multiple",
+    "options": [
+      "Trash",
+      "Respect",
+      "Presidents",
+      "Scissors"
+    ],
+    "correct": "Respect",
+    "fact": "Showing respect for the flag means handling it carefully. That respect is meant for the country and the people the flag represents.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-037",
+    "question": "Who helps when you are sick?",
+    "type": "multiple",
+    "options": [
+      "librarians",
+      "builders",
+      "pilots",
+      "Doctors and nurses"
+    ],
+    "correct": "Doctors and nurses",
+    "fact": "Doctors and nurses help when you are sick by checking symptoms and giving care.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-038",
+    "question": "A monument helps us…",
+    "type": "multiple",
+    "options": [
+      "Stop reading",
+      "Remember people or events",
+      "Hide maps",
+      "Forget the past"
+    ],
+    "correct": "Remember people or events",
+    "fact": "Monuments help us remember important people or events from history.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-039",
+    "question": "Freedom of speech means…",
+    "type": "multiple",
+    "options": [
+      "A sports score",
+      "A weather report",
+      "People can share ideas respectfully",
+      "The government picks every word people say"
+    ],
+    "correct": "People can share ideas respectfully",
+    "fact": "Freedom of speech means people may share ideas without the government choosing their words. It is one of the First Amendment freedoms.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-040",
+    "question": "Kindness in a community looks like…",
+    "type": "multiple",
+    "options": [
+      "Breaking toys",
+      "Helping and including others",
+      "Being mean on purpose",
+      "Ignoring friends"
+    ],
+    "correct": "Helping and including others",
+    "fact": "Kindness is helping and including others — sharing, inviting someone to play, or standing up for a friend.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-041",
+    "question": "Who helps students at school besides teachers?",
+    "type": "multiple",
+    "options": [
+      "Principals and helpers",
+      "Astronauts",
+      "Movie stars",
+      "Professional athletes"
+    ],
+    "correct": "Principals and helpers",
+    "fact": "Besides teachers, principals, nurses, librarians, and custodians help at school. Astronauts and movie stars have other jobs.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-042",
+    "question": "Who helps kids learn at school?",
+    "type": "multiple",
+    "options": [
+      "Bus drivers",
+      "Chefs",
+      "Teachers",
+      "bus seats"
+    ],
+    "correct": "Teachers",
+    "fact": "Teachers help kids learn at school. They plan lessons, explain new ideas, and coach students through practice.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-043",
+    "question": "N, S, E, W are…",
+    "type": "multiple",
+    "options": [
+      "holidays",
+      "presidents",
+      "Cardinal directions",
+      "Fruit types"
+    ],
+    "correct": "Cardinal directions",
+    "fact": "The four cardinal directions are north, south, east, and west. Learn those first; northeast and southwest are in between.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-044",
+    "question": "A globe is a…",
+    "type": "multiple",
+    "options": [
+      "Flat napkin",
+      "Type of shoe",
+      "Musical instrument",
+      "Round model of Earth"
+    ],
+    "correct": "Round model of Earth",
+    "fact": "A globe is a round model of Earth showing continents and oceans.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-045",
+    "question": "America’s birthday holiday is…",
+    "type": "multiple",
+    "options": [
+      "Valentine’s Day",
+      "Thanksgiving",
+      "Halloween",
+      "The Fourth of July"
+    ],
+    "correct": "The Fourth of July",
+    "fact": "Independence Day is July 4 — the date in 1776 when the Declaration of Independence was adopted. People call it America’s birthday.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-046",
+    "question": "What colors are on the U.S. flag?",
+    "type": "multiple",
+    "options": [
+      "Orange and purple",
+      "Green, black, and gold",
+      "Red, white, and blue",
+      "Brown and pink"
+    ],
+    "correct": "Red, white, and blue",
+    "fact": "Red, white, and blue are the colors of the U.S. flag — red for valor, white for purity, blue for justice.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-047",
+    "question": "A timeline shows…",
+    "type": "multiple",
+    "options": [
+      "Events in order",
+      "Nothing",
+      "Colorful stickers",
+      "Events mixed up"
+    ],
+    "correct": "Events in order",
+    "fact": "A timeline shows events in the order they happened from earlier to later.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-048",
+    "question": "Who helps keep people safe and may wear a badge?",
+    "type": "multiple",
+    "options": [
+      "painters",
+      "A mountain",
+      "Bakers",
+      "Police officers"
+    ],
+    "correct": "Police officers",
+    "fact": "Police officers help keep communities safe, respond to emergencies, and enforce laws. A badge shows they serve in that public job.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-049",
+    "question": "U.S. capital city?",
+    "type": "multiple",
+    "options": [
+      "New York City",
+      "Washington, D.C.",
+      "Los Angeles",
+      "Chicago"
+    ],
+    "correct": "Washington, D.C.",
+    "fact": "The capital of the United States is Washington, D.C. — named for George Washington and built as a special federal city.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-050",
+    "question": "A map helps you…",
+    "type": "multiple",
+    "options": [
+      "Cook food",
+      "Sleep better",
+      "Brush teeth",
+      "Find places"
+    ],
+    "correct": "Find places",
+    "fact": "A map helps you find places and see how they relate — distances, directions, and landmarks.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-051",
+    "question": "Voting is a way adults…",
+    "type": "multiple",
+    "options": [
+      "Choose leaders",
+      "Erase history",
+      "Build rain",
+      "Stop school"
+    ],
+    "correct": "Choose leaders",
+    "fact": "Voting is how adults choose leaders and decide on laws in a democracy.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-052",
+    "question": "Who puts out fires?",
+    "type": "multiple",
+    "options": [
+      "Police officers",
+      "Teachers",
+      "Mail carriers",
+      "Firefighters"
+    ],
+    "correct": "Firefighters",
+    "fact": "Firefighters respond to fires and emergencies to put out flames and keep people safe.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-053",
+    "question": "A citizen is…",
+    "type": "multiple",
+    "options": [
+      "A type of tree",
+      "A member of a country or community",
+      "A spaceship",
+      "A dessert"
+    ],
+    "correct": "A member of a country or community",
+    "fact": "A citizen is a legal member of a country or community. Citizens have rights (like voting when old enough) and duties (like obeying laws).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-054",
+    "question": "A mayor often helps lead a…",
+    "type": "multiple",
+    "options": [
+      "Whole galaxy alone",
+      "one desk",
+      "one kite",
+      "City"
+    ],
+    "correct": "City",
+    "fact": "A mayor often helps lead a city and works with the city council.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-hist-055",
+    "question": "The Pledge of Allegiance is a promise to…",
+    "type": "multiple",
+    "options": [
+      "cook dinner",
+      "watch TV",
+      "play sports",
+      "Be loyal to the country and flag"
+    ],
+    "correct": "Be loyal to the country and flag",
+    "fact": "The Pledge of Allegiance is a promise to be loyal to the United States and its flag.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  }
+]

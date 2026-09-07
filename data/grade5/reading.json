@@ -1,0 +1,2402 @@
+[
+  {
+    "id": "g5-read-001",
+    "question": "What does a fable often teach?",
+    "type": "multiple",
+    "options": [
+      "A moral or lesson",
+      "cooking steps",
+      "sports scores",
+      "the title"
+    ],
+    "correct": "A moral or lesson",
+    "fact": "Fables teach a moral or lesson. Aesop’s “The Tortoise and the Hare” teaches that slow and steady can win.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-002",
+    "question": "What is inferring?",
+    "type": "multiple",
+    "options": [
+      "Counting words",
+      "Closing the book",
+      "Using clues plus what you know to figure something out",
+      "Copying a sentence"
+    ],
+    "correct": "Using clues plus what you know to figure something out",
+    "fact": "Inferring means using clues in the text plus what you already know to figure out something the author did not say outright.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-003",
+    "question": "Personification…",
+    "type": "multiple",
+    "options": [
+      "captions",
+      "Gives human traits to nonhumans",
+      "defines words",
+      "numbers pages"
+    ],
+    "correct": "Gives human traits to nonhumans",
+    "fact": "Personification gives human traits to nonhuman things — “the wind whispered.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-004",
+    "question": "Author’s purpose to inform…",
+    "type": "multiple",
+    "options": [
+      "sell a product",
+      "Teach facts or explain",
+      "make readers laugh",
+      "confuse readers"
+    ],
+    "correct": "Teach facts or explain",
+    "fact": "When an author informs, they teach facts or explain how something works.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-005",
+    "question": "Plagiarism…",
+    "type": "multiple",
+    "options": [
+      "Writing original ideas",
+      "Summarizing with attribution",
+      "Citing correctly",
+      "Using words/ideas without credit"
+    ],
+    "correct": "Using words/ideas without credit",
+    "fact": "Plagiarism is using someone else’s words or ideas without giving proper credit. Quote, paraphrase, and cite so it is honest.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-006",
+    "question": "If two characters argue, the conflict is…",
+    "type": "multiple",
+    "options": [
+      "A happy picnic",
+      "A blank page",
+      "A problem between them",
+      "A quiet nap"
+    ],
+    "correct": "A problem between them",
+    "fact": "Characters are the people or animals who act in a story.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-008",
+    "question": "Claim in argument…",
+    "type": "multiple",
+    "options": [
+      "a random last sentence",
+      "Just a heading",
+      "quotation mark",
+      "Writer’s main position"
+    ],
+    "correct": "Writer’s main position",
+    "fact": "A claim is the writer’s main position in an argument. Reasons and evidence should support that claim.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-009",
+    "question": "Author’s purpose to persuade…",
+    "type": "multiple",
+    "options": [
+      "list dates",
+      "Convince the reader",
+      "describe neutrally",
+      "define words"
+    ],
+    "correct": "Convince the reader",
+    "fact": "When an author persuades, they try to change your mind or get you to act.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-010",
+    "question": "Author’s purpose to entertain…",
+    "type": "multiple",
+    "options": [
+      "define glossary terms",
+      "Tell a story or amuse",
+      "report weather data",
+      "give lab directions"
+    ],
+    "correct": "Tell a story or amuse",
+    "fact": "When an author entertains, they tell an enjoyable story or use humor.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-011",
+    "question": "Paraphrase…",
+    "type": "multiple",
+    "options": [
+      "Delete main idea",
+      "Change facts randomly",
+      "Restate in your own words",
+      "Copy without credit"
+    ],
+    "correct": "Restate in your own words",
+    "fact": "To paraphrase is to restate an idea in your own words. You still give credit; you just do not copy the original sentence.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-012",
+    "question": "Fact can be…",
+    "type": "multiple",
+    "options": [
+      "a random last sentence",
+      "Checked as true",
+      "a preference",
+      "a feeling"
+    ],
+    "correct": "Checked as true",
+    "fact": "A fact can be proven true with evidence; an opinion is what someone thinks or feels.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-013",
+    "question": "Symbol is…",
+    "type": "multiple",
+    "options": [
+      "a random last sentence",
+      "Something that stands for a bigger idea",
+      "a barcode",
+      "the title"
+    ],
+    "correct": "Something that stands for a bigger idea",
+    "fact": "A symbol is something that stands for a bigger idea — a dove for peace, a storm for trouble, a flag for a country.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-014",
+    "question": "Why do authors repeat words in kids’ books?",
+    "type": "multiple",
+    "options": [
+      "To hide pictures",
+      "To remove meaning",
+      "To confuse readers",
+      "For rhythm and memory"
+    ],
+    "correct": "For rhythm and memory",
+    "fact": "Repeated or rhyming words create rhythm and help young readers remember sounds and patterns.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-015",
+    "question": "What is a heading?",
+    "type": "multiple",
+    "options": [
+      "A library late fee",
+      "A character’s shoe",
+      "A type of fiction dragon",
+      "A title for a section of text"
+    ],
+    "correct": "A title for a section of text",
+    "fact": "A heading is a title that tells what a section of text is about.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-016",
+    "question": "External conflict…",
+    "type": "multiple",
+    "options": [
+      "a thought with no action",
+      "a blank page",
+      "a silent diary with no problem",
+      "Struggle with outside force"
+    ],
+    "correct": "Struggle with outside force",
+    "fact": "Conflict is the struggle between opposing forces that drives the story forward.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-017",
+    "question": "What is a glossary?",
+    "type": "multiple",
+    "options": [
+      "Word meanings in a book",
+      "A type of dragon",
+      "A bus route",
+      "A lunch menu"
+    ],
+    "correct": "Word meanings in a book",
+    "fact": "A glossary lists word meanings found in that book.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-018",
+    "question": "Motif is…",
+    "type": "multiple",
+    "options": [
+      "a random last sentence",
+      "spine color",
+      "Repeated element supporting theme",
+      "One-time random prop with no meaning"
+    ],
+    "correct": "Repeated element supporting theme",
+    "fact": "A motif is a repeating image or idea that helps build the theme — not the theme itself.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-019",
+    "question": "A fact can be…",
+    "type": "multiple",
+    "options": [
+      "a feeling",
+      "Checked as true",
+      "a preference",
+      "the title"
+    ],
+    "correct": "Checked as true",
+    "fact": "A fact can be proven true with evidence; an opinion is what someone thinks or feels.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-020",
+    "question": "Theme vs main idea?",
+    "type": "multiple",
+    "options": [
+      "Main idea is author name",
+      "Theme is a caption",
+      "They are identical",
+      "Main idea=what about; theme=broader message"
+    ],
+    "correct": "Main idea=what about; theme=broader message",
+    "fact": "Theme is the bigger life lesson. Main idea is what this text is mostly about.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-021",
+    "question": "Theme is…",
+    "type": "multiple",
+    "options": [
+      "a random last sentence",
+      "The big message or lesson",
+      "the index",
+      "one caption"
+    ],
+    "correct": "The big message or lesson",
+    "fact": "The theme is the big idea or message the author wants readers to think about.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-023",
+    "question": "Allusion is…",
+    "type": "multiple",
+    "options": [
+      "Reference to a well-known text/person/event",
+      "a comma splice",
+      "a font choice",
+      "a misspelling"
+    ],
+    "correct": "Reference to a well-known text/person/event",
+    "fact": "An allusion is a quick reference to a well-known story, person, or event — saying someone “met their Waterloo” points to Napoleon.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-025",
+    "question": "Internal conflict…",
+    "type": "multiple",
+    "options": [
+      "a fight between armies",
+      "weather vs land",
+      "page vs cover",
+      "Struggle inside a character"
+    ],
+    "correct": "Struggle inside a character",
+    "fact": "Characters are the people or animals who act in a story.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-026",
+    "question": "Caption…",
+    "type": "multiple",
+    "options": [
+      "Is a spine label",
+      "Explains a picture",
+      "Shows library hours",
+      "Lists author hobbies"
+    ],
+    "correct": "Explains a picture",
+    "fact": "A caption is text that explains a picture or photograph.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-027",
+    "question": "What is the difference between fiction and realistic fiction?",
+    "type": "multiple",
+    "options": [
+      "Realistic fiction is a story",
+      "They are identical",
+      "Realistic fiction could happen in real life; other fiction may be pure fantasy",
+      "Fantasy is nonfiction"
+    ],
+    "correct": "Realistic fiction could happen in real life; other fiction may be pure fantasy",
+    "fact": "All fiction is made up. Realistic fiction could happen in real life; fantasy fiction has magic, talking dragons, or other impossibilities.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-028",
+    "question": "What is a character?",
+    "type": "multiple",
+    "options": [
+      "A person or animal in a story",
+      "a random last sentence",
+      "the library shelf",
+      "the dedication page"
+    ],
+    "correct": "A person or animal in a story",
+    "fact": "Characters are the people or animals who act in a story. The main character is often called the protagonist.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-029",
+    "question": "Compare means…",
+    "type": "multiple",
+    "options": [
+      "page counts",
+      "Find similarities",
+      "the number of chapters",
+      "the title"
+    ],
+    "correct": "Find similarities",
+    "fact": "To compare is to find similarities — how two things are alike. Contrast is the partner skill: how they are different.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-030",
+    "question": "Opinion is…",
+    "type": "multiple",
+    "options": [
+      "allowed in writing",
+      "The same as a fact",
+      "A personal belief or judgment",
+      "a lab measurement"
+    ],
+    "correct": "A personal belief or judgment",
+    "fact": "An opinion is what someone believes or feels — it cannot always be proven true.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-032",
+    "question": "Resolution is…",
+    "type": "multiple",
+    "options": [
+      "How shelves are sorted",
+      "How the problem is worked out",
+      "How books are printed",
+      "How fonts are chosen"
+    ],
+    "correct": "How the problem is worked out",
+    "fact": "The resolution is how the story's problems are solved at the end.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-033",
+    "question": "Effect is…",
+    "type": "multiple",
+    "options": [
+      "a caption",
+      "a glossary word",
+      "the reason it started",
+      "What happens as a result"
+    ],
+    "correct": "What happens as a result",
+    "fact": "The effect is what happened because of the cause — the rain caused the game to stop.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-034",
+    "question": "Example: Because it rained, the game stopped. The cause is…",
+    "type": "multiple",
+    "options": [
+      "The popcorn",
+      "The game stopped",
+      "It rained",
+      "The scoreboard"
+    ],
+    "correct": "It rained",
+    "fact": "The cause is why something happened. Rain caused the game to stop — rain is the cause.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-035",
+    "question": "A fable often includes…",
+    "type": "multiple",
+    "options": [
+      "a random last sentence",
+      "A moral and animal characters",
+      "science data tables",
+      "the dedication page"
+    ],
+    "correct": "A moral and animal characters",
+    "fact": "Characters are the people or animals who act in a story.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-036",
+    "question": "What is the difference between author and narrator?",
+    "type": "multiple",
+    "options": [
+      "Author draws",
+      "Author writes the book; narrator tells the story",
+      "Narrator prints the book",
+      "They are the same person"
+    ],
+    "correct": "Author writes the book; narrator tells the story",
+    "fact": "The author is the real person who wrote the book. The narrator is the voice telling the story — sometimes a character, sometimes not.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-037",
+    "question": "Heading helps…",
+    "type": "multiple",
+    "options": [
+      "Delete pages",
+      "Hide facts",
+      "Know what a section is about",
+      "Remove details"
+    ],
+    "correct": "Know what a section is about",
+    "fact": "A heading is a title that tells what a section of text is about.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-038",
+    "question": "What are speech bubbles in some books?",
+    "type": "multiple",
+    "options": [
+      "stickers",
+      "page numbers",
+      "Words a character is saying",
+      "the title"
+    ],
+    "correct": "Words a character is saying",
+    "fact": "Speech bubbles show what characters say in comics and picture books.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-039",
+    "question": "What is a poem often known for?",
+    "type": "multiple",
+    "options": [
+      "long chapters",
+      "Rhythm or rhyming words",
+      "page numbers",
+      "no words"
+    ],
+    "correct": "Rhythm or rhyming words",
+    "fact": "Poems often use rhythm or rhyming words to create musical language.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-041",
+    "question": "Which is a fact?",
+    "type": "multiple",
+    "options": [
+      "Cats are the best pets",
+      "A triangle has 3 sides",
+      "Purple is the nicest color",
+      "Recess should be longer"
+    ],
+    "correct": "A triangle has 3 sides",
+    "fact": "A fact can be proven true with evidence; an opinion is what someone thinks or feels.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-042",
+    "question": "Foreshadowing…",
+    "type": "multiple",
+    "options": [
+      "Hints at future events",
+      "full summary at end",
+      "Is a full summary at the end",
+      "Page numbers"
+    ],
+    "correct": "Hints at future events",
+    "fact": "Hints at future events. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-043",
+    "question": "Which is an opinion?",
+    "type": "multiple",
+    "options": [
+      "Water freezes at 32°F",
+      "Dogs are mammals",
+      "There are 7 days in a week",
+      "Pizza is the best food"
+    ],
+    "correct": "Pizza is the best food",
+    "fact": "An opinion is what someone believes or feels — it cannot always be proven true.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-044",
+    "question": "If a character feels scared, the mood might be…",
+    "type": "multiple",
+    "options": [
+      "Scary or tense",
+      "math-related",
+      "a random last sentence",
+      "the dedication page"
+    ],
+    "correct": "Scary or tense",
+    "fact": "Mood is the feeling the text creates in the reader — tense, cozy, gloomy.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-045",
+    "question": "A caption…",
+    "type": "multiple",
+    "options": [
+      "Explains a picture or diagram",
+      "Is a spine label",
+      "Shows library hours",
+      "Lists the author’s hobbies"
+    ],
+    "correct": "Explains a picture or diagram",
+    "fact": "A caption is text that explains a picture or photograph.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-046",
+    "question": "Which sentence is third person?",
+    "type": "multiple",
+    "options": [
+      "Me ran to school.",
+      "I ran to school.",
+      "We ran to school.",
+      "He ran to school."
+    ],
+    "correct": "He ran to school.",
+    "fact": "Third-person sentences use he, she, or they to tell about someone else.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-047",
+    "question": "What should you do before reading a new book?",
+    "type": "multiple",
+    "options": [
+      "Skip all pictures",
+      "Start at the last word",
+      "Look at the cover and title and predict",
+      "Rip pages"
+    ],
+    "correct": "Look at the cover and title and predict",
+    "fact": "Predicting means guessing what may happen next based on clues in the story.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-048",
+    "question": "What is a fact?",
+    "type": "multiple",
+    "options": [
+      "A feeling",
+      "Something true that can be checked",
+      "A wild guess",
+      "the title"
+    ],
+    "correct": "Something true that can be checked",
+    "fact": "A fact can be checked and proven true — “Water freezes at 0°C.” An opinion is what someone thinks or feels.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-049",
+    "question": "Who tells a story written as “I went to the park”?",
+    "type": "multiple",
+    "options": [
+      "the illustrator",
+      "No one",
+      "a random last sentence",
+      "A first-person narrator"
+    ],
+    "correct": "A first-person narrator",
+    "fact": "A first-person narrator is who the question describes in this reading skill.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-051",
+    "question": "Setting is…",
+    "type": "multiple",
+    "options": [
+      "the illustrator",
+      "Time and place",
+      "the villain",
+      "the title"
+    ],
+    "correct": "Time and place",
+    "fact": "The setting is when and where a story takes place.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-052",
+    "question": "Context clues help…",
+    "type": "multiple",
+    "options": [
+      "Change theme randomly",
+      "Skip hard words",
+      "Figure out unknown words",
+      "Delete sentences"
+    ],
+    "correct": "Figure out unknown words",
+    "fact": "Context clues are hints in nearby words that help you figure out an unknown word's meaning.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-053",
+    "question": "Evaluate a source by checking…",
+    "type": "multiple",
+    "options": [
+      "colorfulness",
+      "number of ads",
+      "Author, date, evidence, bias",
+      "font size"
+    ],
+    "correct": "Author, date, evidence, bias",
+    "fact": "Evaluate a source by checking the author, date, evidence, and possible bias. “I found it online” is not enough.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-055",
+    "question": "What is a moral?",
+    "type": "multiple",
+    "options": [
+      "A lesson a story teaches",
+      "A bookmark",
+      "A type of punctuation",
+      "A library card"
+    ],
+    "correct": "A lesson a story teaches",
+    "fact": "A moral is the lesson a story teaches. Fables often state it at the end; other stories leave you to infer it.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-056",
+    "question": "Predict means…",
+    "type": "multiple",
+    "options": [
+      "Erase the ending",
+      "count pages",
+      "Stop reading",
+      "Guess what might happen next using clues"
+    ],
+    "correct": "Guess what might happen next using clues",
+    "fact": "Predicting means guessing what may happen next based on clues in the story.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-057",
+    "question": "Scanning helps…",
+    "type": "multiple",
+    "options": [
+      "Find a specific fact quickly",
+      "Read every line slowly",
+      "Change the ending",
+      "Rewrite the theme"
+    ],
+    "correct": "Find a specific fact quickly",
+    "fact": "A fact can be proven true with evidence; an opinion is what someone thinks or feels.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-058",
+    "question": "Purpose to persuade means…",
+    "type": "multiple",
+    "options": [
+      "describe a place neutrally",
+      "Convince the reader of a viewpoint",
+      "define words",
+      "list dates"
+    ],
+    "correct": "Convince the reader of a viewpoint",
+    "fact": "When an author persuades, they try to change your mind or get you to act.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-059",
+    "question": "Text evidence is…",
+    "type": "multiple",
+    "options": [
+      "Words from the text that support an answer",
+      "cover color",
+      "An opinion with no support",
+      "The title"
+    ],
+    "correct": "Words from the text that support an answer",
+    "fact": "Text evidence is words from the passage that support your answer. If you cannot point to a line, the answer is only a guess.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-060",
+    "question": "Which sentence is first person?",
+    "type": "multiple",
+    "options": [
+      "They opened the door.",
+      "I opened the door.",
+      "She opened the door.",
+      "The door opened."
+    ],
+    "correct": "I opened the door.",
+    "fact": "First-person sentences use I or we because the narrator is telling their own story.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-061",
+    "question": "What can asking questions while reading help a reader do?",
+    "type": "multiple",
+    "options": [
+      "Notice details and understand the text more clearly",
+      "Skip the meaning on purpose",
+      "Ignore every picture on purpose",
+      "Stop thinking about the story"
+    ],
+    "correct": "Notice details and understand the text more clearly",
+    "fact": "Supporting details give examples or facts that back up the main idea.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-062",
+    "question": "What is a biography?",
+    "type": "multiple",
+    "options": [
+      "A talking animal comedy",
+      "A true story of a real person’s life",
+      "A blank notebook",
+      "the title"
+    ],
+    "correct": "A true story of a real person’s life",
+    "fact": "A biography is a true story of a real person’s life, written by someone else. An autobiography is when that person writes it themselves.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-064",
+    "question": "Plot means…",
+    "type": "multiple",
+    "options": [
+      "character names",
+      "The events that happen",
+      "the dedication",
+      "the title"
+    ],
+    "correct": "The events that happen",
+    "fact": "The plot is the chain of events that make up the story.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-065",
+    "question": "Why might a character change?",
+    "type": "multiple",
+    "options": [
+      "Because books melt",
+      "Because covers get dusty",
+      "Because page numbers change",
+      "Because of what happens in the story"
+    ],
+    "correct": "Because of what happens in the story",
+    "fact": "Characters are the people or animals who act in a story.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-066",
+    "question": "What is a problem in a story?",
+    "type": "multiple",
+    "options": [
+      "the author name",
+      "the title",
+      "a random last sentence",
+      "Something that goes wrong for characters"
+    ],
+    "correct": "Something that goes wrong for characters",
+    "fact": "Characters are the people or animals who act in a story.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-067",
+    "question": "Because it rained, the game stopped. What is the effect?",
+    "type": "multiple",
+    "options": [
+      "The game stopped",
+      "The sun",
+      "It rained",
+      "The bleachers"
+    ],
+    "correct": "The game stopped",
+    "fact": "The cause is the rain. The effect is what happened because of it: the game stopped.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-068",
+    "question": "What is the plot?",
+    "type": "multiple",
+    "options": [
+      "The events in the story",
+      "the publisher city",
+      "a random last sentence",
+      "the author’s name"
+    ],
+    "correct": "The events in the story",
+    "fact": "The plot is the chain of events that make up the story.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-069",
+    "question": "An opinion is…",
+    "type": "multiple",
+    "options": [
+      "allowed in writing",
+      "a lab measurement",
+      "The same as a fact",
+      "A personal belief or judgment"
+    ],
+    "correct": "A personal belief or judgment",
+    "fact": "An opinion is what someone believes or feels — it cannot always be proven true.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-070",
+    "question": "What is cause and effect?",
+    "type": "multiple",
+    "options": [
+      "syllable claps",
+      "alphabetical order",
+      "Why something happens and what happens because of it",
+      "rhyming pairs"
+    ],
+    "correct": "Why something happens and what happens because of it",
+    "fact": "Cause and effect links why something happens with what happens because of it.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-071",
+    "question": "If a character’s arms are crossed and they frown, you might infer they are…",
+    "type": "multiple",
+    "options": [
+      "Upset or angry",
+      "Definitely swimming",
+      "Definitely invisible",
+      "Definitely a tree"
+    ],
+    "correct": "Upset or angry",
+    "fact": "Characters are the people or animals who act in a story.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-072",
+    "question": "What is a caption?",
+    "type": "multiple",
+    "options": [
+      "Words that explain a picture",
+      "A library fine",
+      "A type of shoe",
+      "The author’s phone number"
+    ],
+    "correct": "Words that explain a picture",
+    "fact": "A caption is text that explains a picture or photograph.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-073",
+    "question": "If you predict, you…",
+    "type": "multiple",
+    "options": [
+      "Guess what might happen next",
+      "Erase the ending",
+      "Stop reading",
+      "count pages"
+    ],
+    "correct": "Guess what might happen next",
+    "fact": "Predicting means guessing what may happen next based on clues in the story.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-074",
+    "question": "Secondary source…",
+    "type": "multiple",
+    "options": [
+      "Diary from the day",
+      "Created later interpreting events",
+      "Photo during event",
+      "Original letter"
+    ],
+    "correct": "Created later interpreting events",
+    "fact": "Created later interpreting events. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-075",
+    "question": "How do text features help nonfiction readers?",
+    "type": "multiple",
+    "options": [
+      "They help find and understand information",
+      "They remove facts",
+      "They hide titles",
+      "the title"
+    ],
+    "correct": "They help find and understand information",
+    "fact": "Nonfiction shares real facts and information — textbooks and biographies are nonfiction.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-077",
+    "question": "Text structure “cause/effect” shows…",
+    "type": "multiple",
+    "options": [
+      "character names",
+      "Reasons and results",
+      "a made-up chapter title",
+      "a random last sentence"
+    ],
+    "correct": "Reasons and results",
+    "fact": "Cause-and-effect text structure explains why things happen and what follows. Science and history writing use it a lot.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-078",
+    "question": "A glossary gives…",
+    "type": "multiple",
+    "options": [
+      "Page art",
+      "Cover stickers",
+      "Definitions of key words",
+      "the title"
+    ],
+    "correct": "Definitions of key words",
+    "fact": "A glossary lists word meanings found in that book.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-079",
+    "question": "Which words help show sequence?",
+    "type": "multiple",
+    "options": [
+      "Red, blue, green",
+      "Loud, soft",
+      "First, next, then, last",
+      "Big, bigger"
+    ],
+    "correct": "First, next, then, last",
+    "fact": "Sequence order tells events in the order they happened — first, next, last.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-080",
+    "question": "A biography is…",
+    "type": "multiple",
+    "options": [
+      "A blank journal",
+      "A poem with no facts",
+      "A true account of a person’s life",
+      "A made-up animal comedy"
+    ],
+    "correct": "A true account of a person’s life",
+    "fact": "A biography tells a real person’s life story with facts. It is nonfiction, even when it reads like a story.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-081",
+    "question": "Third-person POV uses…",
+    "type": "multiple",
+    "options": [
+      "He / she / they",
+      "a random last sentence",
+      "the dedication page",
+      "the title"
+    ],
+    "correct": "He / she / they",
+    "fact": "Third-person point of view (POV) uses he/she/they. The storyteller is not a character in the story.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-082",
+    "question": "Mood is…",
+    "type": "multiple",
+    "options": [
+      "weather word count",
+      "Author’s attitude the same as tone",
+      "Feeling the reader gets",
+      "punctuation"
+    ],
+    "correct": "Feeling the reader gets",
+    "fact": "Mood is the feeling the reader gets — creepy, joyful, tense. Authors build mood with setting, word choice, and images.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-083",
+    "question": "Compare means find…",
+    "type": "multiple",
+    "options": [
+      "the number of chapters",
+      "Similarities",
+      "page counts",
+      "the title"
+    ],
+    "correct": "Similarities",
+    "fact": "Similarities. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-084",
+    "question": "Flashback…",
+    "type": "multiple",
+    "options": [
+      "jumps to future",
+      "glossary definition",
+      "photo caption",
+      "Shows earlier time"
+    ],
+    "correct": "Shows earlier time",
+    "fact": "A flashback jumps back to an earlier time so you learn what happened before the main story.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-085",
+    "question": "Conflict is…",
+    "type": "multiple",
+    "options": [
+      "A glossary entry",
+      "A map key",
+      "A challenge characters face",
+      "A happy ending"
+    ],
+    "correct": "A challenge characters face",
+    "fact": "Characters are the people or animals who act in a story.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-086",
+    "question": "A heading helps you…",
+    "type": "multiple",
+    "options": [
+      "Delete pages",
+      "Know what a section is about",
+      "Remove details",
+      "Hide facts"
+    ],
+    "correct": "Know what a section is about",
+    "fact": "A heading is a title that tells what a section of text is about.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-087",
+    "question": "A supporting detail…",
+    "type": "multiple",
+    "options": [
+      "Is a barcode",
+      "Is the font",
+      "Contradicts the title",
+      "Explains or proves the main idea"
+    ],
+    "correct": "Explains or proves the main idea",
+    "fact": "A supporting detail gives extra information that backs up the main idea.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-088",
+    "question": "Cliffhanger…",
+    "type": "multiple",
+    "options": [
+      "Numbers pages",
+      "Lists sources",
+      "Creates suspense at a break",
+      "Defines glossary words"
+    ],
+    "correct": "Creates suspense at a break",
+    "fact": "A cliffhanger ends a chapter or episode on suspense so you want to keep reading. The hero is left in trouble on purpose.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-089",
+    "question": "How can you tell a book is nonfiction?",
+    "type": "multiple",
+    "options": [
+      "It rhymes",
+      "It has a hard cover",
+      "It teaches true facts about real things",
+      "It has dragons"
+    ],
+    "correct": "It teaches true facts about real things",
+    "fact": "Nonfiction shares real facts and information — textbooks and biographies are nonfiction.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-090",
+    "question": "Chronological order is…",
+    "type": "multiple",
+    "options": [
+      "ABC order",
+      "Time order",
+      "Color order",
+      "importance order"
+    ],
+    "correct": "Time order",
+    "fact": "Chronological order is time order: first, next, then, last. History and most stories use it so events do not jump around.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-091",
+    "question": "What does “illustrate” mean?",
+    "type": "multiple",
+    "options": [
+      "Close libraries",
+      "Erase words",
+      "Hide chapters",
+      "Draw pictures"
+    ],
+    "correct": "Draw pictures",
+    "fact": "To illustrate means to draw pictures that help explain a story or idea.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-092",
+    "question": "What does a fairy tale often have?",
+    "type": "multiple",
+    "options": [
+      "weather charts",
+      "Magic or make-believe",
+      "tax forms",
+      "the title"
+    ],
+    "correct": "Magic or make-believe",
+    "fact": "Fairy tales often have magic or make-believe — talking animals, wishes, or a “once upon a time” world that could not happen in real life.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-093",
+    "question": "What is a detail?",
+    "type": "multiple",
+    "options": [
+      "A small piece of information",
+      "The whole library",
+      "a random last sentence",
+      "the shelf"
+    ],
+    "correct": "A small piece of information",
+    "fact": "A detail is a small piece of information that supports the main idea.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-094",
+    "question": "What is the setting?",
+    "type": "multiple",
+    "options": [
+      "the page count",
+      "the author’s birthday",
+      "Where and when a story happens",
+      "the price"
+    ],
+    "correct": "Where and when a story happens",
+    "fact": "Setting is where and when a story happens — a forest at night, a school on Monday, or a spaceship in the future.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-095",
+    "question": "Bias in a text…",
+    "type": "multiple",
+    "options": [
+      "Slant favoring one side unfairly",
+      "Perfectly neutral pure facts",
+      "A glossary",
+      "a random last sentence"
+    ],
+    "correct": "Slant favoring one side unfairly",
+    "fact": "Bias in a text is a slant that unfairly favors one side. Loaded words and missing facts are clues.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-096",
+    "question": "Dramatic irony…",
+    "type": "multiple",
+    "options": [
+      "No one knows anything",
+      "Readers know something characters do not",
+      "Characters know everything readers know",
+      "illustrator knows theme"
+    ],
+    "correct": "Readers know something characters do not",
+    "fact": "Dramatic irony is when the audience knows something a character does not.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-097",
+    "question": "Contrast means find…",
+    "type": "multiple",
+    "options": [
+      "Differences",
+      "Ignore differences",
+      "similarities",
+      "the title"
+    ],
+    "correct": "Differences",
+    "fact": "Differences. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-098",
+    "question": "Who is the main character?",
+    "type": "multiple",
+    "options": [
+      "a background tree",
+      "a random last sentence",
+      "the dedication page",
+      "The most important character"
+    ],
+    "correct": "The most important character",
+    "fact": "The most important character is who the question describes in this reading skill.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-099",
+    "question": "What do we call the person who writes a book?",
+    "type": "multiple",
+    "options": [
+      "Author",
+      "a random last sentence",
+      "Illustrator",
+      "the dedication page"
+    ],
+    "correct": "Author",
+    "fact": "The author is the person who writes a book.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-101",
+    "question": "Predicting means…",
+    "type": "multiple",
+    "options": [
+      "Skipping endings",
+      "Counting every word",
+      "Using clues to guess what happens next",
+      "Ignoring pictures"
+    ],
+    "correct": "Using clues to guess what happens next",
+    "fact": "Predicting means guessing what may happen next based on clues in the story.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-102",
+    "question": "Realistic fiction…",
+    "type": "multiple",
+    "options": [
+      "pure fantasy",
+      "Could happen but is made up",
+      "a random last sentence",
+      "the dedication page"
+    ],
+    "correct": "Could happen but is made up",
+    "fact": "Realistic fiction is invented but could happen in real life — no magic. Fantasy is invented and could not happen.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-103",
+    "question": "Illustrator is…",
+    "type": "multiple",
+    "options": [
+      "the editor",
+      "The person who creates pictures",
+      "the librarian",
+      "the narrator"
+    ],
+    "correct": "The person who creates pictures",
+    "fact": "An illustrator is the person who creates the pictures in a book. Pictures can show setting, feelings, and clues the words skip.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-104",
+    "question": "Hyperbole…",
+    "type": "multiple",
+    "options": [
+      "A chapter title",
+      "An index",
+      "Tiny understatement",
+      "Extreme exaggeration"
+    ],
+    "correct": "Extreme exaggeration",
+    "fact": "Extreme exaggeration. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-105",
+    "question": "A simile…",
+    "type": "multiple",
+    "options": [
+      "Is nonfiction",
+      "Uses like or as to compare",
+      "Gives objects human traits",
+      "Is a table of contents"
+    ],
+    "correct": "Uses like or as to compare",
+    "fact": "A simile compares two things using “like” or “as” — “brave as a lion.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-107",
+    "question": "What is a summary?",
+    "type": "multiple",
+    "options": [
+      "A short retelling of the most important parts",
+      "describing the cover color",
+      "Copying every word",
+      "listing page numbers"
+    ],
+    "correct": "A short retelling of the most important parts",
+    "fact": "Retelling means saying the important parts of a story again in order.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-108",
+    "question": "What is a table of contents for?",
+    "type": "multiple",
+    "options": [
+      "Removing titles",
+      "Hiding the ending",
+      "Finding chapters or sections",
+      "the page number"
+    ],
+    "correct": "Finding chapters or sections",
+    "fact": "A table of contents lists chapters or sections and their page numbers.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-109",
+    "question": "Nonfiction is…",
+    "type": "multiple",
+    "options": [
+      "dragon poems",
+      "Writing about real information",
+      "fairy tales",
+      "pure fantasy"
+    ],
+    "correct": "Writing about real information",
+    "fact": "Nonfiction shares real facts and information — textbooks and biographies are nonfiction.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-110",
+    "question": "Fiction is…",
+    "type": "multiple",
+    "options": [
+      "Dictionaries",
+      "Phone books",
+      "Made-up stories",
+      "the title"
+    ],
+    "correct": "Made-up stories",
+    "fact": "Fiction is made-up storytelling — novels and fairy tales are fiction even when they feel realistic.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-111",
+    "question": "Protagonist is…",
+    "type": "multiple",
+    "options": [
+      "the narrator",
+      "the villain",
+      "the author",
+      "Main character"
+    ],
+    "correct": "Main character",
+    "fact": "Characters are the people or animals who act in a story.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-112",
+    "question": "Problem/solution structure…",
+    "type": "multiple",
+    "options": [
+      "lists random dates",
+      "Presents an issue and fixes",
+      "compares snacks for fun",
+      "describes a place"
+    ],
+    "correct": "Presents an issue and fixes",
+    "fact": "Presents an issue and fixes. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-113",
+    "question": "What is reading with expression?",
+    "type": "multiple",
+    "options": [
+      "Reading as fast as possible",
+      "Skipping punctuation",
+      "Using your voice to match feelings",
+      "Whispering every word the same"
+    ],
+    "correct": "Using your voice to match feelings",
+    "fact": "Reading with expression means your voice matches the feelings — not a robot drone. That is part of fluency.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-114",
+    "question": "A character is…",
+    "type": "multiple",
+    "options": [
+      "A chapter number",
+      "A person or animal in a story",
+      "A punctuation mark",
+      "A caption"
+    ],
+    "correct": "A person or animal in a story",
+    "fact": "Characters are the people or animals who act in a story.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-115",
+    "question": "Point of view can change a story because…",
+    "type": "multiple",
+    "options": [
+      "POV changes page numbers",
+      "It changes what readers know and feel",
+      "Narrators change fonts",
+      "Narrators matter"
+    ],
+    "correct": "It changes what readers know and feel",
+    "fact": "Point of view is who is telling the story — first person (I) or third person (he/she).",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-116",
+    "question": "Cause is…",
+    "type": "multiple",
+    "options": [
+      "the title",
+      "Why something happens",
+      "the result",
+      "the setting"
+    ],
+    "correct": "Why something happens",
+    "fact": "A cause is why something happens. The effect is what happens because of it. Rain (cause) can cancel a game (effect).",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-117",
+    "question": "What is a syllable?",
+    "type": "multiple",
+    "options": [
+      "A whole paragraph",
+      "A library building",
+      "A beat in a word",
+      "A full chapter"
+    ],
+    "correct": "A beat in a word",
+    "fact": "A syllable is a beat in a word. Clap cat (one), clap ti-ger (two), clap el-e-phant (three).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-118",
+    "question": "What is fluency?",
+    "type": "multiple",
+    "options": [
+      "Reading smoothly with expression",
+      "Reading one letter",
+      "Skipping every word",
+      "reading aloud"
+    ],
+    "correct": "Reading smoothly with expression",
+    "fact": "Fluency is reading smoothly, accurately, and with expression — not racing, and not getting stuck on every word.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-119",
+    "question": "A moral is…",
+    "type": "multiple",
+    "options": [
+      "A type of graph",
+      "A barcode",
+      "A page margin",
+      "A lesson a story teaches"
+    ],
+    "correct": "A lesson a story teaches",
+    "fact": "A moral is the lesson a story teaches — what the author wants you to take away about how to act or what matters.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-120",
+    "question": "First-person uses…",
+    "type": "multiple",
+    "options": [
+      "a random last sentence",
+      "the dedication page",
+      "a word from another story",
+      "I / we"
+    ],
+    "correct": "I / we",
+    "fact": "First-person narration uses I or we. The narrator is a character inside the story, so you only get that person’s view.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-121",
+    "question": "An author is…",
+    "type": "multiple",
+    "options": [
+      "The writer of the text",
+      "a random last sentence",
+      "the publisher city",
+      "the drawer"
+    ],
+    "correct": "The writer of the text",
+    "fact": "“The writer of the text” fits the author’s purpose — writers inform, persuade, or entertain readers.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-122",
+    "question": "Plot is…",
+    "type": "multiple",
+    "options": [
+      "The events that happen",
+      "character names",
+      "the dedication",
+      "the title"
+    ],
+    "correct": "The events that happen",
+    "fact": "The plot is the chain of events that make up the story.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-123",
+    "question": "Infer means…",
+    "type": "multiple",
+    "options": [
+      "Count syllables",
+      "Ignore evidence",
+      "Copy a sentence exactly",
+      "Use clues + knowledge to conclude"
+    ],
+    "correct": "Use clues + knowledge to conclude",
+    "fact": "Inferring means using clues in the text plus what you already know to figure out meaning.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-125",
+    "question": "First-person POV uses…",
+    "type": "multiple",
+    "options": [
+      "the author bio",
+      "a random last sentence",
+      "I / we",
+      "the dedication page"
+    ],
+    "correct": "I / we",
+    "fact": "First-person narration uses I or we. The narrator is a character inside the story, so you only get that person’s view.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-128",
+    "question": "What is the main idea?",
+    "type": "multiple",
+    "options": [
+      "A tiny unimportant word",
+      "a random last sentence",
+      "What the text is mostly about",
+      "one tiny detail"
+    ],
+    "correct": "What the text is mostly about",
+    "fact": "Ask “what is this mostly about?” That answer is the main idea. Titles and first sentences often hint at it.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-129",
+    "question": "Author is…",
+    "type": "multiple",
+    "options": [
+      "the publisher city",
+      "the drawer",
+      "a random last sentence",
+      "The writer"
+    ],
+    "correct": "The writer",
+    "fact": "“The writer” fits the author’s purpose — writers inform, persuade, or entertain readers.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-131",
+    "question": "What is a solution in a story?",
+    "type": "multiple",
+    "options": [
+      "How the book is printed",
+      "How many stickers you have",
+      "How tall the shelf is",
+      "How the problem gets fixed"
+    ],
+    "correct": "How the problem gets fixed",
+    "fact": "The solution is how the characters fix the problem by the end of the story.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-132",
+    "question": "Fantasy often includes…",
+    "type": "multiple",
+    "options": [
+      "real city maps",
+      "Magical or impossible elements",
+      "lab reports",
+      "the title"
+    ],
+    "correct": "Magical or impossible elements",
+    "fact": "Magical or impossible elements. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-133",
+    "question": "What is a chapter?",
+    "type": "multiple",
+    "options": [
+      "A single letter",
+      "A section of a longer book",
+      "A cover sticker",
+      "A shelf label"
+    ],
+    "correct": "A section of a longer book",
+    "fact": "A chapter is a section of a longer book, like one part of the whole story.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-134",
+    "question": "A memoir is…",
+    "type": "multiple",
+    "options": [
+      "A true story a person writes about their own life",
+      "A made-up fairy tale",
+      "A list of chapter titles",
+      "A poem that must rhyme"
+    ],
+    "correct": "A true story a person writes about their own life",
+    "fact": "A memoir is nonfiction from memory — one person’s real experiences. A biography is someone else writing that life story.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-136",
+    "question": "What is the theme of a story (simple idea)?",
+    "type": "multiple",
+    "options": [
+      "the font size",
+      "the price tag",
+      "the page count",
+      "The big lesson or message"
+    ],
+    "correct": "The big lesson or message",
+    "fact": "Theme is the big idea or message about life that a story explores — not just “what happened,” but “what it means.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-137",
+    "question": "If you compare two stories, you look for…",
+    "type": "multiple",
+    "options": [
+      "How they are alike and different",
+      "a random last sentence",
+      "the glue",
+      "the page size"
+    ],
+    "correct": "How they are alike and different",
+    "fact": "When you compare stories, you look for how they are alike and different.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-138",
+    "question": "Third-person uses…",
+    "type": "multiple",
+    "options": [
+      "He / she / they",
+      "a random last sentence",
+      "the dedication page",
+      "the title"
+    ],
+    "correct": "He / she / they",
+    "fact": "Third-person point of view (POV) uses he/she/they. The storyteller is not a character in the story.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-139",
+    "question": "Main idea is…",
+    "type": "multiple",
+    "options": [
+      "one tiny detail",
+      "a random last sentence",
+      "What the text is mostly about",
+      "A tiny unimportant detail"
+    ],
+    "correct": "What the text is mostly about",
+    "fact": "The main idea is the most important point the author wants you to understand.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-140",
+    "question": "How can you tell a book is fiction?",
+    "type": "multiple",
+    "options": [
+      "It is a dictionary",
+      "It lists true facts",
+      "It has no characters",
+      "It may have imaginary events"
+    ],
+    "correct": "It may have imaginary events",
+    "fact": "Fiction is made-up storytelling — novels and fairy tales are fiction even when they feel realistic.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-141",
+    "question": "Purpose to entertain means…",
+    "type": "multiple",
+    "options": [
+      "define glossary terms",
+      "give lab directions",
+      "Tell a story or amuse",
+      "report weather data"
+    ],
+    "correct": "Tell a story or amuse",
+    "fact": "When an author entertains, they tell an enjoyable story or use humor.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-142",
+    "question": "A summary should be…",
+    "type": "multiple",
+    "options": [
+      "pictures",
+      "Short and focused on important parts",
+      "One random sentence",
+      "Longer than the book"
+    ],
+    "correct": "Short and focused on important parts",
+    "fact": "“Short and focused on important parts” describes the reading strategy asked about in “A summary should be…?”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-143",
+    "question": "An illustrator…",
+    "type": "multiple",
+    "options": [
+      "narrates",
+      "edits grammar",
+      "shelves books",
+      "Creates the pictures"
+    ],
+    "correct": "Creates the pictures",
+    "fact": "An illustrator creates the pictures. The author writes the words; sometimes one person does both jobs.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-145",
+    "question": "Glossary gives…",
+    "type": "multiple",
+    "options": [
+      "page art",
+      "Page numbers",
+      "Definitions of key words",
+      "the title"
+    ],
+    "correct": "Definitions of key words",
+    "fact": "A glossary lists word meanings found in that book.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-146",
+    "question": "A metaphor…",
+    "type": "multiple",
+    "options": [
+      "Is a fact table",
+      "Says one thing is another",
+      "Is a glossary",
+      "uses like/as"
+    ],
+    "correct": "Says one thing is another",
+    "fact": "A metaphor compares by saying one thing is another — “time is money.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-147",
+    "question": "Antagonist is…",
+    "type": "multiple",
+    "options": [
+      "the publisher",
+      "the setting",
+      "the title",
+      "Force opposing the protagonist"
+    ],
+    "correct": "Force opposing the protagonist",
+    "fact": "The antagonist is the force opposing the protagonist (main character). It can be a villain, nature, society, or the hero’s own fear.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-148",
+    "question": "How many syllables in “rainbow”?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "4",
+      "3",
+      "2"
+    ],
+    "correct": "2",
+    "fact": "“2” is the syllable count — clap each beat in the word to check.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-149",
+    "question": "What is an opinion?",
+    "type": "multiple",
+    "options": [
+      "A measurable fact",
+      "A barcode",
+      "a random last sentence",
+      "What someone thinks or feels"
+    ],
+    "correct": "What someone thinks or feels",
+    "fact": "An opinion is what someone thinks or feels: “Pizza is the best food.” You can agree or disagree; you cannot prove it like a fact.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-150",
+    "question": "What is sequence in a story?",
+    "type": "multiple",
+    "options": [
+      "character names",
+      "The order events happen",
+      "Page numbers",
+      "the title"
+    ],
+    "correct": "The order events happen",
+    "fact": "Sequence is the order events happen from start to finish.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-151",
+    "question": "What is point of view?",
+    "type": "multiple",
+    "options": [
+      "the setting weather",
+      "the price",
+      "Who is telling the story",
+      "the page size"
+    ],
+    "correct": "Who is telling the story",
+    "fact": "Point of view is who is telling the story. First person = I; second person = you; third person = he/she/they.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-152",
+    "question": "Tone is…",
+    "type": "multiple",
+    "options": [
+      "reader feeling identical",
+      "Author’s attitude",
+      "Page size",
+      "the title"
+    ],
+    "correct": "Author’s attitude",
+    "fact": "Tone is the author’s attitude toward the subject — serious, sarcastic, hopeful. Mood is how the reader feels.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-153",
+    "question": "Biography is…",
+    "type": "multiple",
+    "options": [
+      "Blank notebook",
+      "Talking animal comedy",
+      "True account of a person’s life",
+      "the title"
+    ],
+    "correct": "True account of a person’s life",
+    "fact": "Biography = a true account of a person’s life. Look for real names, dates, and events, not invented magic.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-154",
+    "question": "Skimming helps…",
+    "type": "multiple",
+    "options": [
+      "Memorize every word",
+      "Skip titles on purpose",
+      "Get the gist quickly",
+      "Ignore headings"
+    ],
+    "correct": "Get the gist quickly",
+    "fact": "Get the gist quickly. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-155",
+    "question": "Strong evidence is…",
+    "type": "multiple",
+    "options": [
+      "Relevant, specific, reliable",
+      "a random last sentence",
+      "Unrelated and vague",
+      "the dedication page"
+    ],
+    "correct": "Relevant, specific, reliable",
+    "fact": "Strong evidence is relevant (on topic), specific (not vague), and reliable (from a trustworthy source).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-156",
+    "question": "What does an index help you find?",
+    "type": "multiple",
+    "options": [
+      "the illustrator’s pets",
+      "stickers",
+      "the page number",
+      "Topics and page numbers in nonfiction"
+    ],
+    "correct": "Topics and page numbers in nonfiction",
+    "fact": "An index lists topics alphabetically with page numbers so you can find information fast.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-157",
+    "question": "Contrast means…",
+    "type": "multiple",
+    "options": [
+      "similarities",
+      "Find differences",
+      "Ignore differences",
+      "the title"
+    ],
+    "correct": "Find differences",
+    "fact": "To contrast is to find differences. Compare = alike; contrast = different. Venn diagrams show both.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-158",
+    "question": "Context clues help you…",
+    "type": "multiple",
+    "options": [
+      "Skip hard words",
+      "Change theme randomly",
+      "Delete sentences",
+      "Figure out unknown words from nearby text"
+    ],
+    "correct": "Figure out unknown words from nearby text",
+    "fact": "Context clues are hints in nearby words that help you figure out an unknown word's meaning.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-159",
+    "question": "Primary source…",
+    "type": "multiple",
+    "options": [
+      "Modern textbook summary",
+      "Film made a century later",
+      "Created at the time by someone involved",
+      "Rumor with no evidence"
+    ],
+    "correct": "Created at the time by someone involved",
+    "fact": "Created at the time by someone involved. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-160",
+    "question": "If a story ends happily, the ending is…",
+    "type": "multiple",
+    "options": [
+      "a random last sentence",
+      "Happy",
+      "Missing",
+      "the dedication page"
+    ],
+    "correct": "Happy",
+    "fact": "If a story ends happily, the ending is happy — characters solve problems and feel good.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-read-fill001",
+    "question": "A central idea of a nonfiction text is…",
+    "type": "multiple",
+    "options": [
+      "A tiny example in paragraph four",
+      "The copyright year",
+      "a random last sentence",
+      "The main point the author wants you to understand"
+    ],
+    "correct": "The main point the author wants you to understand",
+    "fact": "Details support the central idea. If you deleted the central idea, the piece would lose its reason for existing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill002",
+    "question": "Third-person limited point of view…",
+    "type": "multiple",
+    "options": [
+      "Uses I and we",
+      "Knows every character equally at all times",
+      "Follows one character’s thoughts, using he/she",
+      "Has no narrator"
+    ],
+    "correct": "Follows one character’s thoughts, using he/she",
+    "fact": "You sit on one character’s shoulder. Omniscient would dip into many minds; first person would say I.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill003",
+    "question": "Evidence in an argument should be…",
+    "type": "multiple",
+    "options": [
+      "A random fact from another topic",
+      "Relevant and specific enough to support the claim",
+      "The author’s favorite color",
+      "An insult"
+    ],
+    "correct": "Relevant and specific enough to support the claim",
+    "fact": "A claim about school start times needs sleep studies or attendance data — not a fact about volcanoes.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill004",
+    "question": "A flashback in a story…",
+    "type": "multiple",
+    "options": [
+      "Interrupts the present to show an earlier event",
+      "Lists the cast",
+      "Predicts the ending in the first line in every case",
+      "Is a type of glossary"
+    ],
+    "correct": "Interrupts the present to show an earlier event",
+    "fact": "Flashbacks fill in why a character is scared or how two people met. Then the story returns to now.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill005",
+    "question": "Foreshadowing is when the author…",
+    "type": "multiple",
+    "options": [
+      "Names the publisher",
+      "Explains the theme in a footnote",
+      "Ends the book",
+      "Drops hints about what may happen later"
+    ],
+    "correct": "Drops hints about what may happen later",
+    "fact": "A distant rumble before the storm, or a warning the hero ignores, prepares you for a later event.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill006",
+    "question": "A primary source for a Civil War article would be…",
+    "type": "multiple",
+    "options": [
+      "A soldier’s diary from 1863",
+      "A modern encyclopedia summary",
+      "A 2020 textbook chapter",
+      "A historical novel"
+    ],
+    "correct": "A soldier’s diary from 1863",
+    "fact": "Created at the time, by someone connected to the event. Later overviews are secondary sources.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill007",
+    "question": "Bias in a text means the author…",
+    "type": "multiple",
+    "options": [
+      "Uses correct spelling",
+      "Leans toward one side instead of presenting fairly",
+      "Quotes a source",
+      "Includes page numbers"
+    ],
+    "correct": "Leans toward one side instead of presenting fairly",
+    "fact": "Loaded words, missing counterarguments, or cherry-picked facts can signal bias. Ask what was left out.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill008",
+    "question": "Problem-and-solution structure…",
+    "type": "multiple",
+    "options": [
+      "Presents an issue and then ways to fix it",
+      "Compares two settings and stops",
+      "Is the same as a rhyme scheme",
+      "Lists dates"
+    ],
+    "correct": "Presents an issue and then ways to fix it",
+    "fact": "Signal words: problem, challenge, solution, one answer is. Common in how-to and opinion pieces.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill009",
+    "question": "A summary is not a retell because a summary…",
+    "type": "multiple",
+    "options": [
+      "Is much shorter and keeps only the essentials",
+      "Copies every scene in order at full length",
+      "Lists every adjective",
+      "Adds a new ending"
+    ],
+    "correct": "Is much shorter and keeps only the essentials",
+    "fact": "Retell can be long and scene-by-scene. Summary compresses: who, conflict, turning point, outcome.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill010",
+    "question": "Symbolism is when an object…",
+    "type": "multiple",
+    "options": [
+      "Replaces the plot",
+      "Must be a color word",
+      "Is in every case the villain",
+      "Stands for a bigger idea than itself"
+    ],
+    "correct": "Stands for a bigger idea than itself",
+    "fact": "A caged bird can symbolize a lack of freedom. The object is real in the story and also points beyond itself.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill011",
+    "question": "Comparing two authors on the same event, look at…",
+    "type": "multiple",
+    "options": [
+      "The color of the covers",
+      "Who has a longer book",
+      "What each includes, leaves out, and emphasizes",
+      "Whether the font is bold"
+    ],
+    "correct": "What each includes, leaves out, and emphasizes",
+    "fact": "Same facts can tell different stories. Purpose, audience, and word choice change the portrait.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill012",
+    "question": "The resolution of a plot is…",
+    "type": "multiple",
+    "options": [
+      "The dedication",
+      "The first setting detail",
+      "A list of minor characters",
+      "How the main conflict is settled at the end"
+    ],
+    "correct": "How the main conflict is settled at the end",
+    "fact": "After the climax, falling action leads to the resolution — the new normal after the problem is faced.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill013",
+    "question": "An objective summary should…",
+    "type": "multiple",
+    "options": [
+      "Quote the entire last page",
+      "Leave out your personal opinions",
+      "Argue that you hated the book",
+      "Invent a new character"
+    ],
+    "correct": "Leave out your personal opinions",
+    "fact": "Stick to what the text says: main idea and key points, in your own words, without “I think it’s boring.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill014",
+    "question": "Drama stage directions usually tell…",
+    "type": "multiple",
+    "options": [
+      "How actors should move or speak",
+      "The author’s childhood address",
+      "The glossary definitions",
+      "The ISBN"
+    ],
+    "correct": "How actors should move or speak",
+    "fact": "Stage directions (often italic) are not spoken. They guide movement, emotion, and sometimes lighting.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill015",
+    "question": "A claim without evidence is weak because…",
+    "type": "multiple",
+    "options": [
+      "Evidence is for math",
+      "Readers have no reason to believe it",
+      "Titles replace reasons",
+      "Claims are in no case allowed"
+    ],
+    "correct": "Readers have no reason to believe it",
+    "fact": "Anyone can state an opinion. Evidence — facts, examples, expert quotes — is what makes the claim stand.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill016",
+    "question": "Chronological text structure…",
+    "type": "multiple",
+    "options": [
+      "Compares two things",
+      "Presents events in time order",
+      "Groups ideas by how they look",
+      "Hides all dates"
+    ],
+    "correct": "Presents events in time order",
+    "fact": "Signal words: first, next, later, finally, in 1920. Biographies and history articles often use it.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-read-fill017",
+    "question": "A narrator who says I but cannot know other characters’ private thoughts is…",
+    "type": "multiple",
+    "options": [
+      "first-person limited",
+      "second-person",
+      "third-person omniscient",
+      "a stage direction"
+    ],
+    "correct": "first-person limited",
+    "fact": "I-narrators see through one pair of eyes. If they claim to know a secret feeling, stay skeptical.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  }
+]

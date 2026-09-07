@@ -1,0 +1,2403 @@
+[
+  {
+    "id": "g5-eng-001",
+    "question": "Which word has three syllables?",
+    "type": "multiple",
+    "options": [
+      "Dog",
+      "Elephant",
+      "Cat",
+      "Sun"
+    ],
+    "correct": "Elephant",
+    "fact": "Syllables are word beats — clap once per syllable to count them.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-002",
+    "question": "Clause vs phrase: a clause has…",
+    "type": "multiple",
+    "options": [
+      "an adjective",
+      "A subject and verb",
+      "a preposition",
+      "a noun"
+    ],
+    "correct": "A subject and verb",
+    "fact": "A clause has a subject and a verb. A phrase does not have both. “When she smiled” is a clause; “in the morning” is a phrase.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-003",
+    "question": "Choose the correct word: “Please accept / except my apology.”",
+    "type": "multiple",
+    "options": [
+      "neither is correct",
+      "accept",
+      "either is correct",
+      "except"
+    ],
+    "correct": "accept",
+    "fact": "Use “accept” here — it makes the sentence grammatically correct.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-004",
+    "question": "Which sentence shows correct comparative form?",
+    "type": "multiple",
+    "options": [
+      "This novel is more interesting than the last one.",
+      "This novel is more interestinger than the last one.",
+      "This novel is most interesting than the last one.",
+      "This novel is interestinger than the last one."
+    ],
+    "correct": "This novel is more interesting than the last one.",
+    "fact": "Longer adjectives often use more: more interesting, not interestinger. Short ones use -er: taller.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-005",
+    "question": "Question ends with…",
+    "type": "multiple",
+    "options": [
+      ".",
+      "!",
+      ",",
+      "?"
+    ],
+    "correct": "?",
+    "fact": "Put a question mark at the end of a question. A period would turn it into a statement by mistake.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-006",
+    "question": "Ambiguous pronoun problem?",
+    "type": "multiple",
+    "options": [
+      "When the referent is unclear",
+      "When verbs agree",
+      "When commas are correct",
+      "When spelling is perfect"
+    ],
+    "correct": "When the referent is unclear",
+    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-007",
+    "question": "Which word is a coordinating conjunction?",
+    "type": "multiple",
+    "options": [
+      "when",
+      "but",
+      "although",
+      "because"
+    ],
+    "correct": "but",
+    "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-008",
+    "question": "Which sentence uses a semicolon and a conjunctive adverb correctly?",
+    "type": "multiple",
+    "options": [
+      "The plan looked solid however; we still tested it.",
+      "The plan looked solid; however, we still tested it.",
+      "The plan looked solid; however we, still tested it.",
+      "The plan looked solid, however; we still tested it."
+    ],
+    "correct": "The plan looked solid; however, we still tested it.",
+    "fact": "Pattern: sentence; however, sentence. “The plan looked solid; however, we still tested it.”",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-009",
+    "question": "A metaphor…",
+    "type": "multiple",
+    "options": [
+      "uses like or as",
+      "Compares by saying one thing is another",
+      "Is a glossary",
+      "Is a fact"
+    ],
+    "correct": "Compares by saying one thing is another",
+    "fact": "A metaphor compares by saying one thing is another: “The classroom was a zoo.” It does not use like or as.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-010",
+    "question": "What is connotation?",
+    "type": "multiple",
+    "options": [
+      "syllable stress",
+      "correct spelling",
+      "The emotional associations of a word",
+      "the dictionary definition"
+    ],
+    "correct": "The emotional associations of a word",
+    "fact": "Connotation is the feeling attached to a word, beyond the dictionary meaning. Home feels warmer than house.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-011",
+    "question": "Paraphrase means…",
+    "type": "multiple",
+    "options": [
+      "Delete the main idea",
+      "Change facts randomly",
+      "Restate in your own words",
+      "Copy word-for-word without quotes"
+    ],
+    "correct": "Restate in your own words",
+    "fact": "Paraphrase = restate in your own words. You still cite the source; you just do not copy the original phrasing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-012",
+    "question": "What is a complex sentence?",
+    "type": "multiple",
+    "options": [
+      "An independent clause plus a dependent clause",
+      "a list",
+      "a single noun",
+      "Two fragments"
+    ],
+    "correct": "An independent clause plus a dependent clause",
+    "fact": "A complex sentence has an independent clause plus a dependent clause: “Because it rained, we stayed in.” The because-part cannot stand alone.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-013",
+    "question": "A sentence needs…",
+    "type": "multiple",
+    "options": [
+      "A complete thought (subject + predicate)",
+      "a number",
+      "one word",
+      "a picture"
+    ],
+    "correct": "A complete thought (subject + predicate)",
+    "fact": "The predicate tells what the subject does or is.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-014",
+    "question": "Choose the best thesis statement.",
+    "type": "multiple",
+    "options": [
+      "Sleep is a thing.",
+      "This essay is about sleep.",
+      "School start times should be later because teens need more sleep to learn well.",
+      "I will talk about schools and also sports and lunch."
+    ],
+    "correct": "School start times should be later because teens need more sleep to learn well.",
+    "fact": "A strong thesis takes a clear position and hints at why: later start times because teens need more sleep to learn.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-015",
+    "question": "Hyperbole is…",
+    "type": "multiple",
+    "options": [
+      "Extreme exaggeration",
+      "An index",
+      "A tiny understatement",
+      "A chapter title"
+    ],
+    "correct": "Extreme exaggeration",
+    "fact": "Hyperbole is extreme exaggeration for effect: “I’ve told you a million times.” Nobody counted to a million.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-016",
+    "question": "A noun is…",
+    "type": "multiple",
+    "options": [
+      "punctuation",
+      "an action",
+      "A person, place, thing, or idea",
+      "a describing word"
+    ],
+    "correct": "A person, place, thing, or idea",
+    "fact": "A noun names a person, place, thing, or idea — “dog,” “school,” and “freedom” are nouns.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-017",
+    "question": "Antonym for hot?",
+    "type": "multiple",
+    "options": [
+      "Toasty",
+      "Boiling",
+      "Warm",
+      "Cold"
+    ],
+    "correct": "Cold",
+    "fact": "Antonyms are words with opposite meanings — “hot” and “cold” are antonyms.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-018",
+    "question": "What is the main function of a conclusion paragraph?",
+    "type": "multiple",
+    "options": [
+      "To list every source again word-for-word",
+      "To synthesize ideas and leave a final insight",
+      "To introduce brand-new unrelated topics",
+      "To delete the thesis"
+    ],
+    "correct": "To synthesize ideas and leave a final insight",
+    "fact": "A conclusion paragraph pulls the essay’s ideas together and leaves a final insight. It should not dump a brand-new argument.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-019",
+    "question": "Which sentence uses “whom” correctly?",
+    "type": "multiple",
+    "options": [
+      "Whom won the contest?",
+      "Whom is going to the game?",
+      "The person whom called left a message.",
+      "To whom should I send the form?"
+    ],
+    "correct": "To whom should I send the form?",
+    "fact": "Whom is an object: “To whom should I send the form?” If you could swap in him/her/them, whom is the traditional choice.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-020",
+    "question": "Which sentence uses perfect parallel structure in a series of verbs?",
+    "type": "multiple",
+    "options": [
+      "The coach asked us to stretch, sprint, and cooling down.",
+      "The coach asked us to stretch, sprinting, and cool down.",
+      "The coach asked us stretching, to sprint, and cool down.",
+      "The coach asked us to stretch, sprint, and cool down."
+    ],
+    "correct": "The coach asked us to stretch, sprint, and cool down.",
+    "fact": "Stretch, sprint, and cool down are all verb forms in the same pattern — that is parallel structure.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-021",
+    "question": "What is a central idea in nonfiction?",
+    "type": "multiple",
+    "options": [
+      "The most important point the text develops",
+      "The author’s birthday",
+      "The page count",
+      "A minor statistic"
+    ],
+    "correct": "The most important point the text develops",
+    "fact": "The central idea is the most important point a nonfiction text develops. Details and examples all support that point.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-022",
+    "question": "Which pair are antonyms?",
+    "type": "multiple",
+    "options": [
+      "quick and rapid",
+      "expand and shrink",
+      "happy and joyful",
+      "expand and grow"
+    ],
+    "correct": "expand and shrink",
+    "fact": "Antonyms are words with opposite meanings — “hot” and “cold” are antonyms.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-023",
+    "question": "Choose the plural of “box”.",
+    "type": "multiple",
+    "options": [
+      "Boxen",
+      "Boxes",
+      "Boxies",
+      "Boxs"
+    ],
+    "correct": "Boxes",
+    "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-024",
+    "question": "Choose the sentence with traditional formal pronoun agreement for “each.”",
+    "type": "multiple",
+    "options": [
+      "Each students turned in their project on time.",
+      "Each student turned in his or her project on time.",
+      "Each student turned in their project on time.",
+      "Each student turned in its project on time."
+    ],
+    "correct": "Each student turned in his or her project on time.",
+    "fact": "Each is singular, so traditional formal English uses his or her: Each student turned in his or her project. (Many writers now use they.)",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-025",
+    "question": "What is a rhetorical question?",
+    "type": "multiple",
+    "options": [
+      "A question asked for effect, not a literal answer",
+      "A question with no words",
+      "A question that requires a number",
+      "A question in math class"
+    ],
+    "correct": "A question asked for effect, not a literal answer",
+    "fact": "A rhetorical question is asked for effect, not a real answer: “Who wouldn’t want a day off?”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-026",
+    "question": "Which pair are synonyms?",
+    "type": "multiple",
+    "options": [
+      "begin and finish",
+      "hot and cold",
+      "scarce and plentiful",
+      "scarce and limited"
+    ],
+    "correct": "scarce and limited",
+    "fact": "Synonyms are words with similar meanings — “happy” and “glad” are synonyms.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-027",
+    "question": "Which sentence uses a restrictive clause correctly without unnecessary commas?",
+    "type": "multiple",
+    "options": [
+      "Students who study regularly, improve faster.",
+      "Students who, study regularly improve faster.",
+      "Students who study regularly improve faster.",
+      "a noun"
+    ],
+    "correct": "Students who study regularly improve faster.",
+    "fact": "A restrictive clause tells which one and takes no commas: Students who study regularly improve. Those commas would change the meaning.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-028",
+    "question": "What is an allusion?",
+    "type": "multiple",
+    "options": [
+      "A long summary of the whole plot",
+      "A type of misspelling",
+      "A brief reference to a well-known text, person, or event",
+      "A list of vocabulary words"
+    ],
+    "correct": "A brief reference to a well-known text, person, or event",
+    "fact": "Allusion: A brief reference to a well-known text, person, or event. That spelling, grammar, or word-meaning rule is what this sentence is testing.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-029",
+    "question": "What is a counterargument?",
+    "type": "multiple",
+    "options": [
+      "A page number",
+      "An opposing claim a writer addresses",
+      "A works-cited title",
+      "The writer’s thesis"
+    ],
+    "correct": "An opposing claim a writer addresses",
+    "fact": "Counterargument: An opposing claim a writer addresses. That spelling, grammar, or word-meaning rule is what this sentence is testing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-030",
+    "question": "Statement ends with…",
+    "type": "multiple",
+    "options": [
+      ".",
+      ";",
+      "!",
+      "a run-on sentence"
+    ],
+    "correct": ".",
+    "fact": "A statement (declarative sentence) ends with a period. Questions end with ? and strong feelings often with !",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-031",
+    "question": "Which is correct in “Is this ___ backpack?”",
+    "type": "multiple",
+    "options": [
+      "your",
+      "yours’",
+      "youre",
+      "you’re"
+    ],
+    "correct": "your",
+    "fact": "Your shows belonging: Is this your backpack? You’re would mean you are, which does not fit.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-032",
+    "question": "Choose the correct verb: “Neither of the answers ___ correct.”",
+    "type": "multiple",
+    "options": [
+      "were",
+      "is",
+      "are",
+      "be"
+    ],
+    "correct": "is",
+    "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-033",
+    "question": "Prefix un- often means…",
+    "type": "multiple",
+    "options": [
+      "Before",
+      "Not",
+      "Again",
+      "Full of"
+    ],
+    "correct": "Not",
+    "fact": "The prefix un- often means “not” — “unhappy” means not happy.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-034",
+    "question": "Which sentence is written in passive voice?",
+    "type": "multiple",
+    "options": [
+      "The announcement was made by the principal.",
+      "The principal made the announcement.",
+      "The principal is making announcements.",
+      "Make the announcement."
+    ],
+    "correct": "The announcement was made by the principal.",
+    "fact": "Passive voice puts the receiver first: “The announcement was made by the principal.” Active: “The principal made the announcement.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-035",
+    "question": "Which sentence correctly uses italics/quotes for a short story title in academic style (quotes)?",
+    "type": "multiple",
+    "options": [
+      "I read the lottery with no marks.",
+      "I read THE LOTTERY in all caps",
+      "I read The Lottery last night as a novel",
+      "I read “The Lottery” last night."
+    ],
+    "correct": "I read “The Lottery” last night.",
+    "fact": "Short stories and poems take quotation marks: “The Lottery.” Full books and movies are usually italicized.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-036",
+    "question": "Which sentence is most formal?",
+    "type": "multiple",
+    "options": [
+      "yo revise that thing",
+      "U should fix ur draft ASAP lol.",
+      "Students should revise their drafts carefully.",
+      "Draft go fix now!!!"
+    ],
+    "correct": "Students should revise their drafts carefully.",
+    "fact": "Formal writing avoids slang and extra casual words. “Students should revise their drafts carefully” is school-formal.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-038",
+    "question": "A conjunction example?",
+    "type": "multiple",
+    "options": [
+      "And",
+      "Quickly",
+      "Dog",
+      "Blue"
+    ],
+    "correct": "And",
+    "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-039",
+    "question": "Semicolon can join…",
+    "type": "multiple",
+    "options": [
+      "a noun and verb fragment",
+      "titles",
+      "two adjectives",
+      "Closely related independent clauses"
+    ],
+    "correct": "Closely related independent clauses",
+    "fact": "A semicolon can join two closely related independent clauses: The storm passed; the sky cleared.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-040",
+    "question": "A simile…",
+    "type": "multiple",
+    "options": [
+      "Compares using like or as",
+      "Is nonfiction",
+      "Is a table of contents",
+      "Gives objects human traits"
+    ],
+    "correct": "Compares using like or as",
+    "fact": "A simile compares using like or as: “busy as a bee.” Both simile and metaphor are figurative language.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-041",
+    "question": "Which relative pronoun best completes: “The author ___ wrote the novel spoke today.”",
+    "type": "multiple",
+    "options": [
+      "whom",
+      "who",
+      "which",
+      "whose"
+    ],
+    "correct": "who",
+    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-042",
+    "question": "Personification…",
+    "type": "multiple",
+    "options": [
+      "Gives human qualities to nonhuman things",
+      "numbers pages",
+      "defines words",
+      "writes captions"
+    ],
+    "correct": "Gives human qualities to nonhuman things",
+    "fact": "Personification gives human qualities to nonhuman things: “The alarm clock screamed.” Clocks do not really scream.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-043",
+    "question": "Plagiarism is…",
+    "type": "multiple",
+    "options": [
+      "Using others’ words/ideas without credit",
+      "Citing sources correctly",
+      "Summarizing with attribution",
+      "Writing original ideas"
+    ],
+    "correct": "Using others’ words/ideas without credit",
+    "fact": "Plagiarism is using others’ words or ideas without credit. Always quote or paraphrase and name the source.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-044",
+    "question": "Topic sentence…",
+    "type": "multiple",
+    "options": [
+      "ends an essay",
+      "Replaces punctuation",
+      "Lists random words",
+      "States the main idea of a paragraph"
+    ],
+    "correct": "States the main idea of a paragraph",
+    "fact": "A topic sentence states the main idea of a paragraph.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-045",
+    "question": "Superlative of tall?",
+    "type": "multiple",
+    "options": [
+      "Taller",
+      "Most tallest",
+      "Tallest",
+      "More tall"
+    ],
+    "correct": "Tallest",
+    "fact": "Tallest means the most tall in a group of three or more. Use -est (or most) for the superlative.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-046",
+    "question": "Identify the sentence type: “What a stunning view!”",
+    "type": "multiple",
+    "options": [
+      "declarative",
+      "imperative",
+      "exclamatory",
+      "interrogative"
+    ],
+    "correct": "exclamatory",
+    "fact": "“What a stunning view!” is exclamatory — it shows strong feeling and ends with an exclamation point.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-048",
+    "question": "Which sentence correctly uses an ellipsis in quoted text (standard school use)?",
+    "type": "multiple",
+    "options": [
+      "“I came…..….. I saw,” she read.",
+      "“I came I saw I conquered,” she read with no mark.",
+      "“I came . . . . . . I saw,” she read with six dots randomly.",
+      "“I came… I saw… I conquered,” she read."
+    ],
+    "correct": "“I came… I saw… I conquered,” she read.",
+    "fact": "An ellipsis (…) shows omitted words or a trailing-off pause. In school quotes it means “some words left out.”",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-049",
+    "question": "Their shows…",
+    "type": "multiple",
+    "options": [
+      "A place",
+      "Possession",
+      "They are",
+      "a run-on sentence"
+    ],
+    "correct": "Possession",
+    "fact": "Their is a possessive pronoun — it means belonging to them. There is a place; they’re means they are.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-050",
+    "question": "Comparative of tall?",
+    "type": "multiple",
+    "options": [
+      "Tallestly",
+      "Tallest",
+      "More taller",
+      "Taller"
+    ],
+    "correct": "Taller",
+    "fact": "Taller is the comparative (comparing two). Tallest is the superlative (the most in a group). Short adjectives often add -er / -est.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-051",
+    "question": "Proper noun example?",
+    "type": "multiple",
+    "options": [
+      "river",
+      "state",
+      "city",
+      "Florida"
+    ],
+    "correct": "Florida",
+    "fact": "A proper noun is a specific name and is capitalized — “Texas” and “Monday” are proper nouns.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-052",
+    "question": "They're means…",
+    "type": "multiple",
+    "options": [
+      "They are",
+      "A place",
+      "A past verb",
+      "Ownership"
+    ],
+    "correct": "They are",
+    "fact": "They’re is a contraction of they are. Their shows belonging; there is a place. The apostrophe marks missing letters.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-053",
+    "question": "Choose the sentence with a dangling modifier.",
+    "type": "multiple",
+    "options": [
+      "Running to class, Maya heard the bell.",
+      "Maya ran to class when the bell rang.",
+      "Running to class, the bell rang loudly.",
+      "While Maya ran to class, the bell rang."
+    ],
+    "correct": "Running to class, the bell rang loudly.",
+    "fact": "“Running to class, the bell rang” is dangling — it sounds like the bell was running. The runner should be the subject.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-054",
+    "question": "Root of “preview”?",
+    "type": "multiple",
+    "options": [
+      "pre",
+      "re",
+      "view",
+      "ing"
+    ],
+    "correct": "view",
+    "fact": "“view” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-055",
+    "question": "Which sentence shows correct superlative form?",
+    "type": "multiple",
+    "options": [
+      "This is challengingest unit so far.",
+      "This is the most challenging unit so far.",
+      "This is the more challenging unit so far.",
+      "This is the most challenginger unit so far."
+    ],
+    "correct": "This is the most challenging unit so far.",
+    "fact": "Long adjectives use most: the most challenging. Short ones use -est: tallest. Do not stack most + -est.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-056",
+    "question": "There can mean…",
+    "type": "multiple",
+    "options": [
+      "A past verb",
+      "A place",
+      "Ownership",
+      "They are"
+    ],
+    "correct": "A place",
+    "fact": "There often means a place: “The book is over there.” It can also start a sentence: “There are three cookies.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-057",
+    "question": "Which sentence is interrogative",
+    "type": "multiple",
+    "options": [
+      "Start the lab now.",
+      "When does the lab start?",
+      "What a long lab!",
+      "The lab starts at noon."
+    ],
+    "correct": "When does the lab start?",
+    "fact": "Interrogative means it asks a question: “When does the lab start?” Look for a question word or a flipped helping verb.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-058",
+    "question": "Thesis statement is…",
+    "type": "multiple",
+    "options": [
+      "A citation",
+      "a title",
+      "Main claim of an essay",
+      "a run-on sentence"
+    ],
+    "correct": "Main claim of an essay",
+    "fact": "A thesis is the main claim of an essay — one clear sentence that says what you will prove or explain.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-059",
+    "question": "Choose correct pronoun case: “Please give the tickets to ___.”",
+    "type": "multiple",
+    "options": [
+      "we",
+      "I",
+      "they",
+      "us"
+    ],
+    "correct": "us",
+    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-060",
+    "question": "Which sentence uses parallel structure?",
+    "type": "multiple",
+    "options": [
+      "She likes hiking, swim, and biked.",
+      "She likes hiking, swimming, and biking.",
+      "She likes hike, swimming, and to bike.",
+      "She likes hiking, to swim, and biking."
+    ],
+    "correct": "She likes hiking, swimming, and biking.",
+    "fact": "Matching forms in a series is parallel structure. Readers trip when the pattern suddenly changes.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-061",
+    "question": "What does audience awareness mean for a writer?",
+    "type": "multiple",
+    "options": [
+      "Removing all explanations",
+      "Using the longest words possible",
+      "Ignoring who will read the piece",
+      "Choosing language and detail appropriate for readers"
+    ],
+    "correct": "Choosing language and detail appropriate for readers",
+    "fact": "Audience awareness mean for a writer: Choosing language and detail appropriate for readers. That spelling, grammar, or word-meaning rule is what this sentence is testing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-062",
+    "question": "Choose the correctly ordered adjectives (opinion-size-color pattern often taught).",
+    "type": "multiple",
+    "options": [
+      "a blue lovely small notebook",
+      "a small blue lovely notebook",
+      "a lovely small blue notebook",
+      "a blue small lovely notebook"
+    ],
+    "correct": "a lovely small blue notebook",
+    "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-063",
+    "question": "Choose the correct verb: “The team ___ practicing every day.”",
+    "type": "multiple",
+    "options": [
+      "am",
+      "is",
+      "are",
+      "be"
+    ],
+    "correct": "is",
+    "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-064",
+    "question": "Which sentence is conditional?",
+    "type": "multiple",
+    "options": [
+      "If you practice daily, your writing will improve.",
+      "Practice daily!",
+      "You practice daily.",
+      "Your writing improved."
+    ],
+    "correct": "If you practice daily, your writing will improve.",
+    "fact": "A conditional often uses if: “If you practice daily, your writing will improve.” One part depends on the other.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-065",
+    "question": "Contraction for do not?",
+    "type": "multiple",
+    "options": [
+      "doesn't",
+      "doing",
+      "didn't",
+      "don't"
+    ],
+    "correct": "don't",
+    "fact": "Don't is the contraction for do not — the apostrophe replaces the o.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-066",
+    "question": "What is the best definition of plagiarism?",
+    "type": "multiple",
+    "options": [
+      "Paraphrasing and naming the source",
+      "Using someone else’s words or ideas without proper credit",
+      "Writing an original story",
+      "Quoting a source with a citation"
+    ],
+    "correct": "Using someone else’s words or ideas without proper credit",
+    "fact": "If you use someone else’s words or ideas, you must give credit. Skipping that credit is plagiarism.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-067",
+    "question": "Identify the prepositional phrase: “The keys are under the desk.”",
+    "type": "multiple",
+    "options": [
+      "under the desk",
+      "keys are",
+      "are",
+      "The keys"
+    ],
+    "correct": "under the desk",
+    "fact": "A preposition shows position or relationship — “under,” “between,” and “with” are prepositions.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-068",
+    "question": "Dangling modifier problem…",
+    "type": "multiple",
+    "options": [
+      "Perfect spelling",
+      "Perfect subject-verb agreement",
+      "Modifier doesn’t clearly attach to the right word",
+      "Perfect capitalization"
+    ],
+    "correct": "Modifier doesn’t clearly attach to the right word",
+    "fact": "A dangling modifier does not clearly attach to the right word. “Running to class, the bell rang” makes the bell sound like it was running.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-069",
+    "question": "Which is a run-on sentence?",
+    "type": "multiple",
+    "options": [
+      "After I finished my essay, I submitted it online.",
+      "I finished my essay, and I submitted it online.",
+      "I finished my essay. I submitted it online.",
+      "I finished my essay I submitted it online."
+    ],
+    "correct": "I finished my essay I submitted it online.",
+    "fact": "A run-on jams two complete sentences together without a period, semicolon, or conjunction. “I finished my essay I submitted it” needs a stop.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-070",
+    "question": "Which sentence best integrates evidence?",
+    "type": "multiple",
+    "options": [
+      "Studies say stuff.",
+      "According to the study, students who sleep eight hours score higher on attention tests.",
+      "Sleep is good.",
+      "Everyone knows sleep matters somehow."
+    ],
+    "correct": "According to the study, students who sleep eight hours score higher on attention tests.",
+    "fact": "Integrated evidence names the source and weaves the fact into your sentence: “According to the study, students who sleep eight hours…”",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-071",
+    "question": "Which sentence correctly uses the subjunctive mood (common school example)?",
+    "type": "multiple",
+    "options": [
+      "I wish I were already finished.",
+      "I wish I am already finished.",
+      "I wish I be already finished.",
+      "a run-on sentence"
+    ],
+    "correct": "I wish I were already finished.",
+    "fact": "A common school subjunctive is “I wish I were…” (not was) for something not true right now.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-072",
+    "question": "Choose the sentence with a clear antecedent for the pronoun.",
+    "type": "multiple",
+    "options": [
+      "When Maya met Priya, she smiled. (unclear who)",
+      "When Maya met Priya, Maya smiled.",
+      "They smiled when she met her.",
+      "When she met her, she smiled at her."
+    ],
+    "correct": "When Maya met Priya, Maya smiled.",
+    "fact": "An antecedent is the noun a pronoun refers to. “When Maya met Priya, Maya smiled” keeps the who clear — she would be fuzzy.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-073",
+    "question": "An idiom is…",
+    "type": "multiple",
+    "options": [
+      "punctuation",
+      "a run-on sentence",
+      "a syllable",
+      "A phrase whose meaning isn't literal"
+    ],
+    "correct": "A phrase whose meaning isn't literal",
+    "fact": "An idiom’s meaning is not the literal words. “Break a leg” means good luck, not an injury.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-074",
+    "question": "Choose the best transition to add an example.",
+    "type": "multiple",
+    "options": [
+      "as a result",
+      "meanwhile",
+      "for instance",
+      "in contrast"
+    ],
+    "correct": "for instance",
+    "fact": "For instance and for example introduce an example. They tell the reader a specific case is coming.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-075",
+    "question": "Evidence should be…",
+    "type": "multiple",
+    "options": [
+      "Unrelated and vague",
+      "Relevant and specific",
+      "insults",
+      "jokes"
+    ],
+    "correct": "Relevant and specific",
+    "fact": "Evidence should be relevant and specific — facts, quotes, or examples that actually support the claim, not a random detail.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-076",
+    "question": "Which is correct: your or you’re in “___ invited”",
+    "type": "multiple",
+    "options": [
+      "Youre",
+      "Yours",
+      "You’re",
+      "Your"
+    ],
+    "correct": "You’re",
+    "fact": "You’re = you are, so “You’re invited” is correct. Your would mean belonging to you (your backpack).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-077",
+    "question": "What is a homophone pair?",
+    "type": "multiple",
+    "options": [
+      "quick and rapid",
+      "principal and principle",
+      "run and sprint",
+      "big and large"
+    ],
+    "correct": "principal and principle",
+    "fact": "Homophones sound alike but differ in spelling and meaning — “their,” “there,” and “they're.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-078",
+    "question": "Complex sentence has…",
+    "type": "multiple",
+    "options": [
+      "Independent + dependent clause",
+      "a run-on sentence",
+      "Two fragments",
+      "one word"
+    ],
+    "correct": "Independent + dependent clause",
+    "fact": "A complex sentence has an independent clause plus a dependent clause: “Because it rained, we stayed in.” The because-part cannot stand alone.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-079",
+    "question": "Relative pronoun example?",
+    "type": "multiple",
+    "options": [
+      "Who",
+      "Blue",
+      "Jump",
+      "Softly"
+    ],
+    "correct": "Who",
+    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-080",
+    "question": "Which sentence uses “who” correctly?",
+    "type": "multiple",
+    "options": [
+      "The student who’s won is in sixth grade.",
+      "The student which won is in sixth grade.",
+      "The student whom won is in sixth grade.",
+      "The student who won is in sixth grade."
+    ],
+    "correct": "The student who won is in sixth grade.",
+    "fact": "Who is a subject: “The student who won is in sixth grade.” If you could swap in he/she/they, use who.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-081",
+    "question": "An adverb often…",
+    "type": "multiple",
+    "options": [
+      "Is a title",
+      "Is a noun",
+      "Describes a verb",
+      "Names a person"
+    ],
+    "correct": "Describes a verb",
+    "fact": "An adverb often describes a verb, adjective, or other adverb — “quickly ran” uses the adverb “quickly.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-082",
+    "question": "Active voice example?",
+    "type": "multiple",
+    "options": [
+      "The game was won by the team.",
+      "The team won the game.",
+      "Win the game!",
+      "Was the game won?"
+    ],
+    "correct": "The team won the game.",
+    "fact": "Active voice puts the doer first — “The team won the game.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-083",
+    "question": "What is a gerund?",
+    "type": "multiple",
+    "options": [
+      "An adjective ending in -er",
+      "A type of conjunction",
+      "A past-tense verb",
+      "A verb form ending in -ing that functions as a noun"
+    ],
+    "correct": "A verb form ending in -ing that functions as a noun",
+    "fact": "A noun names a person, place, thing, or idea — “dog,” “school,” and “freedom” are nouns.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-084",
+    "question": "Identify the concrete noun.",
+    "type": "multiple",
+    "options": [
+      "curiosity",
+      "justice",
+      "loyalty",
+      "violin"
+    ],
+    "correct": "violin",
+    "fact": "A noun names a person, place, thing, or idea — “dog,” “school,” and “freedom” are nouns.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-085",
+    "question": "A verb is…",
+    "type": "multiple",
+    "options": [
+      "An action or state of being",
+      "a noun",
+      "a color",
+      "an adjective"
+    ],
+    "correct": "An action or state of being",
+    "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-086",
+    "question": "What is tone in writing?",
+    "type": "multiple",
+    "options": [
+      "The author’s attitude toward the subject",
+      "the setting weather",
+      "the reader’s mood",
+      "the font choice"
+    ],
+    "correct": "The author’s attitude toward the subject",
+    "fact": "Tone is the writer’s attitude — serious, playful, sarcastic — shown by word choice.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-087",
+    "question": "Subordinating conjunction example?",
+    "type": "multiple",
+    "options": [
+      "a run-on sentence",
+      "Because",
+      "But as coordinating",
+      "And"
+    ],
+    "correct": "Because",
+    "fact": "A subordinating conjunction (because, although, when) starts a dependent clause.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-089",
+    "question": "Which is correct in “The dog wagged ___ tail”",
+    "type": "multiple",
+    "options": [
+      "its",
+      "it’s",
+      "it",
+      "its’"
+    ],
+    "correct": "its",
+    "fact": "Its (no apostrophe) shows belonging: the dog wagged its tail. It’s always means it is or it has.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-090",
+    "question": "A fragment is…",
+    "type": "multiple",
+    "options": [
+      "A novel",
+      "An incomplete sentence",
+      "A paragraph",
+      "A complete sentence"
+    ],
+    "correct": "An incomplete sentence",
+    "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-092",
+    "question": "Which sentence correctly uses quotation marks for dialogue?",
+    "type": "multiple",
+    "options": [
+      "Luis said “We should start now.”.",
+      "Luis said, “We should start now.”",
+      "Luis said we should start now.",
+      "“Luis said, We should start now.”"
+    ],
+    "correct": "Luis said, “We should start now.”",
+    "fact": "Dialogue is the talking between characters, often shown in quotation marks.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-093",
+    "question": "Identify the appositive: “My neighbor, a firefighter, visited our school.”",
+    "type": "multiple",
+    "options": [
+      "My neighbor",
+      "a firefighter",
+      "school",
+      "visited"
+    ],
+    "correct": "a firefighter",
+    "fact": "An appositive is a noun phrase that renames another noun. In “My neighbor, a firefighter,” a firefighter renames neighbor.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-094",
+    "question": "What is the denotation of a word?",
+    "type": "multiple",
+    "options": [
+      "Its part of speech",
+      "The feelings it suggests",
+      "Its number of syllables",
+      "Its dictionary meaning"
+    ],
+    "correct": "Its dictionary meaning",
+    "fact": "Denotation of a word: Its dictionary meaning. That spelling, grammar, or word-meaning rule is what this sentence is testing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-095",
+    "question": "Passive voice example?",
+    "type": "multiple",
+    "options": [
+      "Are the kids eating?",
+      "The kids ate the cake.",
+      "The cake was eaten by the kids.",
+      "Eat the cake."
+    ],
+    "correct": "The cake was eaten by the kids.",
+    "fact": "Passive voice emphasizes what happened — “The game was won by the team.”",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-096",
+    "question": "Suffix -ful often means…",
+    "type": "multiple",
+    "options": [
+      "Without",
+      "Again",
+      "Before",
+      "Full of"
+    ],
+    "correct": "Full of",
+    "fact": "“Full of” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-097",
+    "question": "What is a participle phrase often used for?",
+    "type": "multiple",
+    "options": [
+      "To describe a noun with a verb-based modifier",
+      "To remove subjects",
+      "To replace the thesis",
+      "To end every paragraph"
+    ],
+    "correct": "To describe a noun with a verb-based modifier",
+    "fact": "A participial phrase starts with an -ing or -ed form and describes a noun: Running late, Maya waved.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-098",
+    "question": "A preposition example?",
+    "type": "multiple",
+    "options": [
+      "Happy",
+      "Under",
+      "Jump",
+      "Soft"
+    ],
+    "correct": "Under",
+    "fact": "A preposition shows position or relationship — “under,” “between,” and “with” are prepositions.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-099",
+    "question": "What is syntax?",
+    "type": "multiple",
+    "options": [
+      "The way words and phrases are arranged in sentences",
+      "vocabulary definitions",
+      "handwriting style",
+      "correct spelling"
+    ],
+    "correct": "The way words and phrases are arranged in sentences",
+    "fact": "Syntax is the way words and phrases are arranged in sentences. Change the order and you change the meaning or the grammar.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-100",
+    "question": "Which is the best revision for clarity?",
+    "type": "multiple",
+    "options": [
+      "Unclear, students restarted the lab instructions.",
+      "The instructions being unclear, restarting happened by students several.",
+      "Students restarted because unclear.",
+      "Because the instructions were unclear, several students restarted the lab."
+    ],
+    "correct": "Because the instructions were unclear, several students restarted the lab.",
+    "fact": "Clear sentences put the reason up front when it helps: “Because the instructions were unclear, several students restarted.”",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-101",
+    "question": "Identify the direct object: “Jada wrote a poem.”",
+    "type": "multiple",
+    "options": [
+      "wrote",
+      "Jada",
+      "a",
+      "poem"
+    ],
+    "correct": "poem",
+    "fact": "The direct object receives the action. “Jada wrote a poem” — wrote what? A poem. That is the direct object.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-102",
+    "question": "Denotation is…",
+    "type": "multiple",
+    "options": [
+      "Dictionary meaning",
+      "punctuation",
+      "Emotional vibe",
+      "slang"
+    ],
+    "correct": "Dictionary meaning",
+    "fact": "Denotation is the dictionary meaning — the literal definition, without extra emotion.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-103",
+    "question": "Which word is a conjunction?",
+    "type": "multiple",
+    "options": [
+      "Quickly",
+      "Blue",
+      "Dog",
+      "And"
+    ],
+    "correct": "And",
+    "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-104",
+    "question": "Which sentence uses a semicolon correctly?",
+    "type": "multiple",
+    "options": [
+      "The storm; passed the sky cleared quickly.",
+      "The storm passed; the sky cleared quickly.",
+      "The storm passed; and the sky cleared quickly.",
+      "The storm passed the sky; cleared quickly."
+    ],
+    "correct": "The storm passed; the sky cleared quickly.",
+    "fact": "Each side of a semicolon should be able to stand as a sentence. “The storm passed; the sky cleared quickly.”",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-105",
+    "question": "Subject-verb: The dog ___ barking.",
+    "type": "multiple",
+    "options": [
+      "are",
+      "be",
+      "am",
+      "is"
+    ],
+    "correct": "is",
+    "fact": "The verb must agree with the subject: each is singular, so each of the players needs a bottle.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-106",
+    "question": "Which choice best revises wordiness?",
+    "type": "multiple",
+    "options": [
+      "Due to the fact that rain was the reason for the delay of the game, waiting inside is what we did.",
+      "Because rain delayed the game, we waited inside.",
+      "The game delay was rain-caused, so indoor waiting occurred by us.",
+      "Rain, being a delaying factor regarding the game, caused us to be in a waiting situation indoors."
+    ],
+    "correct": "Because rain delayed the game, we waited inside.",
+    "fact": "Cut extra words. “Because rain delayed the game, we waited inside” says the same thing in fewer words.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-107",
+    "question": "Choose the sentence with correct modifier placement.",
+    "type": "multiple",
+    "options": [
+      "Covered in stickers the, notebook stood out.",
+      "Covered in stickers, the notebook stood out on the shelf.",
+      "Covered in stickers, the shelf held the notebook.",
+      "The notebook stood covered, in stickers out."
+    ],
+    "correct": "Covered in stickers, the notebook stood out on the shelf.",
+    "fact": "Put the modifier next to what it describes: “Running quickly, the athlete won.” The athlete was running, not the race.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-108",
+    "question": "Choose the correctly punctuated compound sentence.",
+    "type": "multiple",
+    "options": [
+      "I wanted to go hiking but, the trail was closed.",
+      "I wanted, to go hiking but the trail was closed.",
+      "I wanted to go hiking, but the trail was closed.",
+      "I wanted to go hiking but the trail, was closed."
+    ],
+    "correct": "I wanted to go hiking, but the trail was closed.",
+    "fact": "A compound sentence joins two complete thoughts with a comma + and/but/or (or a semicolon): I wanted to hike, but the trail was closed.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-109",
+    "question": "Prefix re- means…",
+    "type": "multiple",
+    "options": [
+      "Not",
+      "Again",
+      "Without",
+      "Full of"
+    ],
+    "correct": "Again",
+    "fact": "The prefix re- often means “again” — “rewrite” means write again.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-110",
+    "question": "Homophones sound…",
+    "type": "multiple",
+    "options": [
+      "Like verbs",
+      "The same but differ in meaning/spelling",
+      "Like antonyms",
+      "Completely different"
+    ],
+    "correct": "The same but differ in meaning/spelling",
+    "fact": "Homophones sound alike but differ in spelling and meaning — “their,” “there,” and “they're.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-111",
+    "question": "Formal tone example?",
+    "type": "multiple",
+    "options": [
+      "Gimme ur hw.",
+      "yo hw now",
+      "Please submit your homework.",
+      "hw plz!!!"
+    ],
+    "correct": "Please submit your homework.",
+    "fact": "Formal tone sounds polite and careful: “Please submit your homework.” Informal would be “Hey, turn that in.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-112",
+    "question": "Choose the correct word: “The effect / affect of the storm was flooding.”",
+    "type": "multiple",
+    "options": [
+      "effect",
+      "affect",
+      "neither",
+      "either"
+    ],
+    "correct": "effect",
+    "fact": "Use “effect” here — it makes the sentence grammatically correct.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-113",
+    "question": "Which is a strong paraphrase practice?",
+    "type": "multiple",
+    "options": [
+      "Copy the sentence and change the font",
+      "Restate ideas fully in your own words and still credit the source",
+      "Change two words and keep the same sentence structure with no credit",
+      "Delete quotation marks from a quote"
+    ],
+    "correct": "Restate ideas fully in your own words and still credit the source",
+    "fact": "A strong paraphrase restates the idea in your own words and still credits the source. Copying the sentence is quoting, not paraphrasing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-114",
+    "question": "Apostrophe for possession: belonging to the girl?",
+    "type": "multiple",
+    "options": [
+      "girl",
+      "girl's",
+      "girls",
+      "girlses"
+    ],
+    "correct": "girl's",
+    "fact": "An apostrophe shows possession (“girl's”) or forms contractions (“don't”).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-115",
+    "question": "Which sentence uses a comma after an introductory phrase correctly?",
+    "type": "multiple",
+    "options": [
+      "After the assembly we, returned to class.",
+      "After the assembly we returned, to class.",
+      "After, the assembly we returned to class.",
+      "After the assembly, we returned to class."
+    ],
+    "correct": "After the assembly, we returned to class.",
+    "fact": "After a long opener, use a comma: “After the assembly, we returned to class.” The comma marks where the main sentence starts.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-116",
+    "question": "Synonym for happy?",
+    "type": "multiple",
+    "options": [
+      "Glad",
+      "Noisy",
+      "Angry",
+      "Tiny"
+    ],
+    "correct": "Glad",
+    "fact": "Synonyms are words with similar meanings — “happy” and “glad” are synonyms.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-117",
+    "question": "Which sentence uses a comma with a city and state correctly",
+    "type": "multiple",
+    "options": [
+      "We moved to Austin, Texas, last year.",
+      "We moved to, Austin Texas, last year.",
+      "We moved to Austin Texas last year.",
+      "We moved to Austin, Texas last year."
+    ],
+    "correct": "We moved to Austin, Texas, last year.",
+    "fact": "In U.S. style, put a comma between city and state and usually another after the state: Austin, Texas, last year.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-118",
+    "question": "What does a topic sentence usually do?",
+    "type": "multiple",
+    "options": [
+      "List every source",
+      "Replace evidence",
+      "State the paragraph’s main idea",
+      "End the essay"
+    ],
+    "correct": "State the paragraph’s main idea",
+    "fact": "A topic sentence states the main idea of a paragraph.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-119",
+    "question": "Which is a sentence fragment?",
+    "type": "multiple",
+    "options": [
+      "After the final buzzer.",
+      "The game ended after the final buzzer.",
+      "Our team won.",
+      "Fans cheered loudly."
+    ],
+    "correct": "After the final buzzer.",
+    "fact": "A fragment is not a complete sentence. “After the final buzzer” has no independent clause — it leaves you waiting.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-120",
+    "question": "Identify the abstract noun.",
+    "type": "multiple",
+    "options": [
+      "river",
+      "chair",
+      "sandwich",
+      "courage"
+    ],
+    "correct": "courage",
+    "fact": "A noun names a person, place, thing, or idea — “dog,” “school,” and “freedom” are nouns.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-121",
+    "question": "An adjective…",
+    "type": "multiple",
+    "options": [
+      "Ends questions",
+      "Joins clauses",
+      "Replaces a noun",
+      "Describes a noun"
+    ],
+    "correct": "Describes a noun",
+    "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-122",
+    "question": "Identify the sentence type: “Close the door.”",
+    "type": "multiple",
+    "options": [
+      "declarative",
+      "imperative",
+      "interrogative",
+      "exclamatory"
+    ],
+    "correct": "imperative",
+    "fact": "“Close the door.” is imperative — it gives a command. The subject you is understood.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-123",
+    "question": "Which sentence uses a hyphen correctly?",
+    "type": "multiple",
+    "options": [
+      "We need twenty-one volunteers.",
+      "We need twenty - one volunteers.",
+      "We need twenty one-volunteers.",
+      "We need twentyone volunteers."
+    ],
+    "correct": "We need twenty-one volunteers.",
+    "fact": "Hyphenate compound numbers from twenty-one to ninety-nine: twenty-one volunteers.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-124",
+    "question": "Which sentence contains a dependent clause?",
+    "type": "multiple",
+    "options": [
+      "Practice was canceled.",
+      "It rained.",
+      "Because it rained, practice was canceled.",
+      "The rain was heavy."
+    ],
+    "correct": "Because it rained, practice was canceled.",
+    "fact": "“Because it rained, practice was canceled.” Because it rained cannot stand alone — that is a dependent clause.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-125",
+    "question": "Dialogue is…",
+    "type": "multiple",
+    "options": [
+      "the title",
+      "Characters' spoken words",
+      "the setting",
+      "the theme"
+    ],
+    "correct": "Characters' spoken words",
+    "fact": "Dialogue is the talking between characters, often shown in quotation marks.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-126",
+    "question": "Choose correct capitalization.",
+    "type": "multiple",
+    "options": [
+      "We visited the Grand Canyon in Arizona.",
+      "a run-on sentence",
+      "A title",
+      "my friend likes pizza."
+    ],
+    "correct": "We visited the Grand Canyon in Arizona.",
+    "fact": "“We visited the Grand Canyon in Arizona.” uses capital letters correctly — sentences and proper names start with capitals.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "match": "exact"
+  },
+  {
+    "id": "g5-eng-127",
+    "question": "Choose correct pronoun case: “___ and I built the model.”",
+    "type": "multiple",
+    "options": [
+      "Hers",
+      "She",
+      "Her",
+      "Them"
+    ],
+    "correct": "She",
+    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-128",
+    "question": "What is an independent clause?",
+    "type": "multiple",
+    "options": [
+      "A prepositional phrase",
+      "A dependent phrase",
+      "A list of adjectives",
+      "A group of words with subject and verb that can stand alone"
+    ],
+    "correct": "A group of words with subject and verb that can stand alone",
+    "fact": "An independent clause has a subject and verb and can stand alone as a sentence.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-129",
+    "question": "Which sentence is written in active voice?",
+    "type": "multiple",
+    "options": [
+      "The puzzle was solved by the students.",
+      "The puzzle has been solved.",
+      "The students solved the puzzle.",
+      "Solving the puzzle was done by students."
+    ],
+    "correct": "The students solved the puzzle.",
+    "fact": "Active voice puts the doer first: “The students solved the puzzle.” It is usually clearer and shorter.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-130",
+    "question": "Which word is spelled correctly?",
+    "type": "multiple",
+    "options": [
+      "Becuz",
+      "Because",
+      "Becouse",
+      "Becaus"
+    ],
+    "correct": "Because",
+    "fact": "Correct spelling uses the right letters in the right order for each word.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-131",
+    "question": "Connotation is…",
+    "type": "multiple",
+    "options": [
+      "Dictionary definition",
+      "Syllable count",
+      "Emotional association of a word",
+      "Spelling"
+    ],
+    "correct": "Emotional association of a word",
+    "fact": "Connotation is the emotional extra a word carries. Slim and scrawny can describe the same body; one feels kinder.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-132",
+    "question": "Which sentence uses an adverb clause?",
+    "type": "multiple",
+    "options": [
+      "The lights dimmed.",
+      "We left when the lights dimmed.",
+      "We left the theater.",
+      "Dim lights filled the room."
+    ],
+    "correct": "We left when the lights dimmed.",
+    "fact": "“We left when the lights dimmed.” The when-clause tells when and has its own subject and verb.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-133",
+    "question": "Suffix -less means…",
+    "type": "multiple",
+    "options": [
+      "Without",
+      "Before",
+      "Full of",
+      "Again"
+    ],
+    "correct": "Without",
+    "fact": "“Without” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-134",
+    "question": "Which choice is an infinitive phrase?",
+    "type": "multiple",
+    "options": [
+      "finish",
+      "finished the outline",
+      "finishing the outline",
+      "to finish the outline"
+    ],
+    "correct": "to finish the outline",
+    "fact": "An infinitive is to + verb. “To finish the outline” is an infinitive phrase — it names an action as a thing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-135",
+    "question": "Which word is a subordinating conjunction?",
+    "type": "multiple",
+    "options": [
+      "but",
+      "or",
+      "and",
+      "although"
+    ],
+    "correct": "although",
+    "fact": "Although, because, and when are subordinating conjunctions — they make a clause need another clause.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-136",
+    "question": "Direct object in: Mia kicked the ball.",
+    "type": "multiple",
+    "options": [
+      "ball",
+      "the",
+      "kicked",
+      "Mia"
+    ],
+    "correct": "ball",
+    "fact": "The direct object receives the action. In “Mia kicked the ball,” ball is what got kicked.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-137",
+    "question": "Identify the indirect object: “Sam gave Mia a gift.”",
+    "type": "multiple",
+    "options": [
+      "Mia",
+      "gift",
+      "Sam",
+      "gave"
+    ],
+    "correct": "Mia",
+    "fact": "The indirect object is who receives the direct object. In “Sam gave Mia a gift,” gift is what was given; Mia is who got it.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-138",
+    "question": "Past tense of walk?",
+    "type": "multiple",
+    "options": [
+      "Walking",
+      "Walks",
+      "Walked",
+      "Walk"
+    ],
+    "correct": "Walked",
+    "fact": "Past tense verbs tell about actions that already happened — “walked” is past tense.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-139",
+    "question": "Which sentence uses a correlative conjunction pair correctly?",
+    "type": "multiple",
+    "options": [
+      "Either we revise tonight so we present unfinished work.",
+      "Either we revise tonight but we present unfinished work.",
+      "Either we revise tonight nor we present unfinished work.",
+      "Either we revise tonight or we present unfinished work."
+    ],
+    "correct": "Either we revise tonight or we present unfinished work.",
+    "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-140",
+    "question": "Which sentence uses the past perfect correctly?",
+    "type": "multiple",
+    "options": [
+      "She have finished her homework before dinner.",
+      "She finish her homework before dinner.",
+      "She finishing her homework before dinner.",
+      "She had finished her homework before dinner."
+    ],
+    "correct": "She had finished her homework before dinner.",
+    "fact": "Past perfect (had + past participle) shows the earlier of two past actions: she had finished before dinner.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-141",
+    "question": "Comma in a list: best form?",
+    "type": "multiple",
+    "options": [
+      "apples, bananas, and grapes",
+      "apples bananas and grapes",
+      "apples bananas, and grapes,",
+      "apples, bananas and, grapes"
+    ],
+    "correct": "apples, bananas, and grapes",
+    "fact": "Commas separate items in a list, set off extra information, and help readers follow long sentences.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-142",
+    "question": "Which sentence avoids a double negative?",
+    "type": "multiple",
+    "options": [
+      "I hardly have no time.",
+      "I can’t find none.",
+      "I don’t have any questions.",
+      "I don’t have no questions."
+    ],
+    "correct": "I don’t have any questions.",
+    "fact": "“I don’t have any questions” has one negative (don’t). “Don’t have no” is a double negative.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-143",
+    "question": "Which sentence is declarative",
+    "type": "multiple",
+    "options": [
+      "What a busy lab!",
+      "The lab starts at noon.",
+      "Does the lab start at noon?",
+      "Start the lab!"
+    ],
+    "correct": "The lab starts at noon.",
+    "fact": "A declarative sentence states something and ends with a period: “The lab starts at noon.”",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-144",
+    "question": "Choose the best transition to show cause/effect.",
+    "type": "multiple",
+    "options": [
+      "therefore",
+      "in addition",
+      "for example",
+      "similarly"
+    ],
+    "correct": "therefore",
+    "fact": "Therefore, so, and as a result show cause and effect — this happened, therefore that followed.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-145",
+    "question": "Choose the sentence with correct subject-verb agreement.",
+    "type": "multiple",
+    "options": [
+      "The list of winner are on the board.",
+      "The list of winners are on the board.",
+      "The list of winners is on the board.",
+      "The lists of winners is on the board."
+    ],
+    "correct": "The list of winners is on the board.",
+    "fact": "The verb agrees with the real subject, not the nearest noun. “The list of winners is…” — list is singular, so is.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-146",
+    "question": "Plural of child?",
+    "type": "multiple",
+    "options": [
+      "Childrens",
+      "Childes",
+      "Childs",
+      "Children"
+    ],
+    "correct": "Children",
+    "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-147",
+    "question": "Transition word example?",
+    "type": "multiple",
+    "options": [
+      "Blue",
+      "Dog",
+      "Jump",
+      "However"
+    ],
+    "correct": "However",
+    "fact": "Transition words like “however” and “therefore” connect ideas between sentences.",
+    "difficulty": 1,
+    "tier": "foundation"
+  },
+  {
+    "id": "g5-eng-148",
+    "question": "What is cohesion in a paragraph?",
+    "type": "multiple",
+    "options": [
+      "Sentences are random",
+      "big words appear",
+      "Ideas connect logically with clear links",
+      "Evidence is missing on purpose"
+    ],
+    "correct": "Ideas connect logically with clear links",
+    "fact": "A paragraph groups sentences about one main idea, often starting with a topic sentence.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-149",
+    "question": "Which sentence uses a colon correctly?",
+    "type": "multiple",
+    "options": [
+      "Bring these items a pencil: a notebook, and a ruler.",
+      "Bring: these items a pencil a notebook and a ruler.",
+      "Bring these items: a pencil, a notebook, and a ruler.",
+      "Bring these items a pencil a notebook: and a ruler."
+    ],
+    "correct": "Bring these items: a pencil, a notebook, and a ruler.",
+    "fact": "Use a colon after a complete sentence that sets up a list: “Bring these items: a pencil, a notebook, and a ruler.”",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-150",
+    "question": "Which is correct: it’s or its in “___ going to rain”",
+    "type": "multiple",
+    "options": [
+      "I’ts",
+      "Its",
+      "Its’",
+      "It’s"
+    ],
+    "correct": "It’s",
+    "fact": "It’s = it is. “It’s going to rain” = “It is going to rain.” Its without an apostrophe would mean belonging to it.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-151",
+    "question": "Parallel structure means…",
+    "type": "multiple",
+    "options": [
+      "fragments",
+      "Mixing random verb forms",
+      "Same pattern in a list",
+      "Avoiding commas"
+    ],
+    "correct": "Same pattern in a list",
+    "fact": "Parallel structure means the same pattern in a list: hiking, swimming, and biking (all -ing), not hiking, to swim, and bikes.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-152",
+    "question": "What is the purpose of a transition word like “however”?",
+    "type": "multiple",
+    "options": [
+      "To replace evidence",
+      "To name a character",
+      "To end a story",
+      "To show contrast between ideas"
+    ],
+    "correct": "To show contrast between ideas",
+    "fact": "Transition words like “however” and “therefore” connect ideas between sentences.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-153",
+    "question": "Which sentence uses an adjective clause?",
+    "type": "multiple",
+    "options": [
+      "The book is overdue.",
+      "The book that I borrowed is overdue.",
+      "I borrowed a book.",
+      "Borrowed books pile up."
+    ],
+    "correct": "The book that I borrowed is overdue.",
+    "fact": "“The book that I borrowed is overdue.” That I borrowed describes the book — an adjective clause.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-154",
+    "question": "Subject-verb: The dogs ___ barking.",
+    "type": "multiple",
+    "options": [
+      "are",
+      "am",
+      "is",
+      "be"
+    ],
+    "correct": "are",
+    "fact": "The verb agrees with the subject, not a nearby noun: the team is celebrating.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-156",
+    "question": "Which sentence shows ironic understatement?",
+    "type": "multiple",
+    "options": [
+      "After the flood, calling it “a bit damp” was an understatement.",
+      "Water is wet.",
+      "The flood destroyed everything completely.",
+      "Floods involve water."
+    ],
+    "correct": "After the flood, calling it “a bit damp” was an understatement.",
+    "fact": "Understatement downplays something on purpose. Calling a flood “a bit damp” is irony — the words are far too small.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-157",
+    "question": "What is jargon?",
+    "type": "multiple",
+    "options": [
+      "incorrect spelling",
+      "rhyming words",
+      "slang from one year",
+      "Specialized language of a field"
+    ],
+    "correct": "Specialized language of a field",
+    "fact": "Jargon is specialized language of a field — “photosynthesis” in science, “dribble” in basketball. Fine with experts; confusing without a definition.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-158",
+    "question": "Colon often introduces…",
+    "type": "multiple",
+    "options": [
+      "a question",
+      "a fragment",
+      "a title of a dog",
+      "A list or explanation"
+    ],
+    "correct": "A list or explanation",
+    "fact": "A colon often introduces a list or an explanation: Bring these: pencils, paper, and glue.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-159",
+    "question": "A run-on is…",
+    "type": "multiple",
+    "options": [
+      "Two sentences joined incorrectly",
+      "A title",
+      "a run-on sentence",
+      "A short complete sentence"
+    ],
+    "correct": "Two sentences joined incorrectly",
+    "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-160",
+    "question": "Appositive example idea…",
+    "type": "multiple",
+    "options": [
+      "A conjunction",
+      "A pure adverb",
+      "a run-on sentence",
+      "A noun phrase renaming another noun"
+    ],
+    "correct": "A noun phrase renaming another noun",
+    "fact": "An appositive is a noun phrase that renames the noun next to it: my brother, a sixth grader.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-fill001",
+    "question": "Choose the correct word: The weather will ___ our picnic.",
+    "type": "multiple",
+    "options": [
+      "affect",
+      "effect",
+      "reflect",
+      "infect"
+    ],
+    "correct": "affect",
+    "fact": "Affect is usually the verb (to change). Effect is usually the noun (the result). Rain will affect the picnic.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-fill002",
+    "question": "A dangling modifier is a problem because…",
+    "type": "multiple",
+    "options": [
+      "It is in every case a verb",
+      "It is not clearly attached to the word it describes",
+      "It is a type of noun",
+      "It has too many commas"
+    ],
+    "correct": "It is not clearly attached to the word it describes",
+    "fact": "“Running to class, the bell rang” makes the bell sound like it was running. Put the runner next to the phrase.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-fill003",
+    "question": "Which sentence is parallel?",
+    "type": "multiple",
+    "options": [
+      "She likes hiking, swimming, and biking.",
+      "Hiking she likes swim bike.",
+      "She likes hike, swimming, and to biked.",
+      "She likes hiking, to swim, and bikes."
+    ],
+    "correct": "She likes hiking, swimming, and biking.",
+    "fact": "Matching forms in a list — all -ing — is parallel structure. Mixed forms make the sentence stumble.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-fill004",
+    "question": "Choose whom or who: To ___ should I send this?",
+    "type": "multiple",
+    "options": [
+      "whomever is subject",
+      "whom",
+      "whoever",
+      "who"
+    ],
+    "correct": "whom",
+    "fact": "Whom is the object (send this to him). If you could swap in him/her/them, traditional grammar uses whom.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g5-eng-fill005",
+    "question": "When two describing phrases do not match in form — hiking, to swim, and bikes — the error is…",
+    "type": "multiple",
+    "options": [
+      "a missing thesis",
+      "a works-cited error",
+      "faulty parallelism",
+      "a caption"
+    ],
+    "correct": "faulty parallelism",
+    "fact": "Lists should keep the same grammatical pattern. All -ing or all to + verb, not a mix.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  }
+]

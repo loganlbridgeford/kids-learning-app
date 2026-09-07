@@ -1,0 +1,1127 @@
+[
+  {
+    "id": "prek-read-001",
+    "question": "What does “retell” mean?",
+    "type": "multiple",
+    "options": [
+      "Throw the book",
+      "Tell the story again in your own words",
+      "Cover the pictures",
+      "Skip to the end"
+    ],
+    "correct": "Tell the story again in your own words",
+    "fact": "Retell means tell the story again — who was in it and what happened, from start to finish.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-002",
+    "question": "Which could happen in real life?",
+    "type": "multiple",
+    "options": [
+      "A pig flying a car",
+      "A talking dragon dentist",
+      "A child feeding a real hen",
+      "Magic socks ruling Earth"
+    ],
+    "correct": "A child feeding a real hen",
+    "fact": "If it could happen to a real kid or animal, it can be a real-life story. Dragons and flying pigs are pretend.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-003",
+    "question": "What are two common reasons people read?",
+    "type": "multiple",
+    "options": [
+      "To learn information and enjoy stories",
+      "To hide from letters",
+      "To make books angry",
+      "To avoid pictures"
+    ],
+    "correct": "To learn information and enjoy stories",
+    "fact": "People read to learn and to enjoy stories. Both reasons are why we open books.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-004",
+    "question": "What is the difference between letters and words?",
+    "type": "multiple",
+    "options": [
+      "Letters are made of whole books",
+      "A talking dragon",
+      "Words are made of letters",
+      "A blank page"
+    ],
+    "correct": "Words are made of letters",
+    "fact": "Letters like A and B build words. The word cat is three letters put together.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-005",
+    "question": "Which book is more likely real / true information?",
+    "type": "multiple",
+    "options": [
+      "A dragon dentist comedy",
+      "A story where pigs fly cars",
+      "A tale of magic socks ruling Earth",
+      "A book about real farm animals with facts"
+    ],
+    "correct": "A book about real farm animals with facts",
+    "fact": "A book of real animal facts is true information. A talking-dragon book is a made-up story.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-006",
+    "question": "What should you do if you don’t know a word?",
+    "type": "multiple",
+    "options": [
+      "Rip the page",
+      "Use picture clues or sound it out",
+      "Close the book",
+      "Skip the whole library"
+    ],
+    "correct": "Use picture clues or sound it out",
+    "fact": "If you don’t know a word, look at the picture and think about the story. Then try the first sound.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-007",
+    "question": "The name on the front of the book tells you…",
+    "type": "multiple",
+    "options": [
+      "Who hid the book",
+      "What the book is called",
+      "How heavy it is",
+      "What you eat for lunch"
+    ],
+    "correct": "What the book is called",
+    "fact": "That name is the title. It is the book’s name.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-008",
+    "question": "The page says “I put on my red shoes.” Who put on the shoes?",
+    "type": "multiple",
+    "options": [
+      "A tree",
+      "The person who said “I”",
+      "The illustrator’s dog",
+      "Nobody"
+    ],
+    "correct": "The person who said “I”",
+    "fact": "When a story says “I,” that person is talking about themselves.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-009",
+    "question": "Mia frowns and crosses her arms. How does Mia feel?",
+    "type": "multiple",
+    "options": [
+      "Silly",
+      "Sleepy",
+      "Mad",
+      "Hungry"
+    ],
+    "correct": "Mad",
+    "fact": "Faces and bodies show feelings. A frown often means mad or upset.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-010",
+    "question": "You are learning to read. What helps?",
+    "type": "multiple",
+    "options": [
+      "Skip every word",
+      "Rip the page",
+      "Point to each word and say it",
+      "Read the last page first"
+    ],
+    "correct": "Point to each word and say it",
+    "fact": "Pointing as you say each word helps your eyes and voice stay together.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-011",
+    "question": "What are speech bubbles in some books?",
+    "type": "multiple",
+    "options": [
+      "Words a character is saying",
+      "stickers",
+      "page numbers",
+      "the title"
+    ],
+    "correct": "Words a character is saying",
+    "fact": "Speech bubbles show what characters say in comics and picture books.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-012",
+    "question": "The sentence is “Sam ran to the bus.” Who is the story about?",
+    "type": "multiple",
+    "options": [
+      "You",
+      "Sam",
+      "The bus driver",
+      "A quiet nap"
+    ],
+    "correct": "Sam",
+    "fact": "The name in the sentence is who the story is about.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-013",
+    "question": "You finish a page. What do you do?",
+    "type": "multiple",
+    "options": [
+      "Start at the back",
+      "Close your eyes",
+      "Turn the page",
+      "Skip the pictures"
+    ],
+    "correct": "Turn the page",
+    "fact": "In English books we go page by page, from the front toward the back.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-014",
+    "question": "It rained. Then the kids ran inside. What happened last?",
+    "type": "multiple",
+    "options": [
+      "It rained",
+      "They packed a picnic",
+      "The kids ran inside",
+      "The sun came out"
+    ],
+    "correct": "The kids ran inside",
+    "fact": "Last means the thing that happened at the end.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-015",
+    "question": "If a story ends happily, the ending is…",
+    "type": "multiple",
+    "options": [
+      "A talking dragon",
+      "Missing",
+      "Happy",
+      "A blank page"
+    ],
+    "correct": "Happy",
+    "fact": "If a story ends happily, the ending is happy — characters solve problems and feel good.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-016",
+    "question": "The kids ran inside because it rained. Why did they run inside?",
+    "type": "multiple",
+    "options": [
+      "They wanted popcorn",
+      "It rained",
+      "The game was fun",
+      "The page number changed"
+    ],
+    "correct": "It rained",
+    "fact": "Why asks what made it happen. Rain made them go inside.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-017",
+    "question": "What do pictures in a story help you do?",
+    "type": "multiple",
+    "options": [
+      "Delete the words",
+      "Stop reading",
+      "Hide the title",
+      "Understand the story better"
+    ],
+    "correct": "Understand the story better",
+    "fact": "Pictures help you see what is happening — smiles, rain, or a big surprise.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-018",
+    "question": "What do page numbers help you do?",
+    "type": "multiple",
+    "options": [
+      "Remove pictures",
+      "Find your place",
+      "Rename the author",
+      "Change the story ending"
+    ],
+    "correct": "Find your place",
+    "fact": "Page numbers tell you which page you’re on, like a trail of numbers through the book.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-019",
+    "question": "You want to know the book’s name. Where do you look?",
+    "type": "multiple",
+    "options": [
+      "Inside your shoe",
+      "On a lunchbox",
+      "On the front cover",
+      "On the floor"
+    ],
+    "correct": "On the front cover",
+    "fact": "The front cover shows the title (the name) and a picture.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-020",
+    "question": "The kitten is up in a tree and cannot get down. What could help?",
+    "type": "multiple",
+    "options": [
+      "Hide the book",
+      "A grown-up gets the kitten down",
+      "Throw the book",
+      "Skip the ending"
+    ],
+    "correct": "A grown-up gets the kitten down",
+    "fact": "In a story, someone can help when there is trouble.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-021",
+    "question": "The picture shows kids, balloons, and a cake. What is happening?",
+    "type": "multiple",
+    "options": [
+      "A snow day",
+      "A birthday party",
+      "Bedtime",
+      "A bus ride"
+    ],
+    "correct": "A birthday party",
+    "fact": "Pictures give clues. Cake and balloons often mean a party.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-022",
+    "question": "Which book tells true things?",
+    "type": "multiple",
+    "options": [
+      "A talking-dragon story",
+      "Magic socks",
+      "A book of real farm-animal facts",
+      "Pigs flying cars"
+    ],
+    "correct": "A book of real farm-animal facts",
+    "fact": "True books tell about real people, animals, or things.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-023",
+    "question": "You don’t know a word. What can you do?",
+    "type": "multiple",
+    "options": [
+      "Rip the page",
+      "Look at the picture and ask a grown-up",
+      "Skip the whole library",
+      "Close your eyes"
+    ],
+    "correct": "Look at the picture and ask a grown-up",
+    "fact": "Pictures and a helper can unlock a hard word.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-024",
+    "question": "The story says the dog has a red ball. What color is the ball?",
+    "type": "multiple",
+    "options": [
+      "Blue",
+      "Green",
+      "Red",
+      "Yellow"
+    ],
+    "correct": "Red",
+    "fact": "Little facts in the story matter. The words told you the ball is red.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-025",
+    "question": "What does “illustrate” mean?",
+    "type": "multiple",
+    "options": [
+      "Erase words",
+      "Close libraries",
+      "Hide chapters",
+      "Draw pictures"
+    ],
+    "correct": "Draw pictures",
+    "fact": "To illustrate means to draw pictures that help explain a story or idea.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-026",
+    "question": "Which part is the front of the book?",
+    "type": "multiple",
+    "options": [
+      "The last page",
+      "The middle",
+      "The cover that faces you",
+      "The floor under the shelf"
+    ],
+    "correct": "The cover that faces you",
+    "fact": "Hold the book so the front cover is right-side up and facing you.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-027",
+    "question": "What should you do before reading a new book?",
+    "type": "multiple",
+    "options": [
+      "Skip all pictures",
+      "Look at the cover and title and predict",
+      "Start at the last word",
+      "Rip pages"
+    ],
+    "correct": "Look at the cover and title and predict",
+    "fact": "Predicting means guessing what may happen next based on clues in the story.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-028",
+    "question": "The bear in the story shouts “Help!” How should your voice sound?",
+    "type": "multiple",
+    "options": [
+      "Tiny and sleepy",
+      "The same as a robot",
+      "Loud, like a shout",
+      "Silent"
+    ],
+    "correct": "Loud, like a shout",
+    "fact": "Match your voice to the story. A shout sounds big.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-029",
+    "question": "What does a story tell?",
+    "type": "multiple",
+    "options": [
+      "The price tag",
+      "Who is in it and what they do",
+      "The page count",
+      "The author’s birthday"
+    ],
+    "correct": "Who is in it and what they do",
+    "fact": "A story has someone (who) and something that happens (what).",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-030",
+    "question": "What does a fairy tale often have?",
+    "type": "multiple",
+    "options": [
+      "weather charts",
+      "Magic or make-believe",
+      "tax forms",
+      "the title"
+    ],
+    "correct": "Magic or make-believe",
+    "fact": "Fairy tales often have magic or make-believe — talking animals, wishes, or a “once upon a time” world that could not happen in real life.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-031",
+    "question": "After a story, how can you tell it again?",
+    "type": "multiple",
+    "options": [
+      "Skip the people",
+      "Say who was in it and what happened",
+      "Cover the pictures",
+      "Start at the last word"
+    ],
+    "correct": "Say who was in it and what happened",
+    "fact": "Telling it again is retelling: who, what happened, from start to finish.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-032",
+    "question": "A book says “Jump, jump, jump.” Why say jump so many times?",
+    "type": "multiple",
+    "options": [
+      "To hide the pictures",
+      "So you can join in and remember",
+      "To make the book angry",
+      "To skip the story"
+    ],
+    "correct": "So you can join in and remember",
+    "fact": "Repeating words lets kids say them with the reader.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-033",
+    "question": "The pictures are dark and the child hides. How might the child feel?",
+    "type": "multiple",
+    "options": [
+      "Silly",
+      "Scared",
+      "Bored with math",
+      "Hungry for stickers"
+    ],
+    "correct": "Scared",
+    "fact": "Dark pictures and hiding can show that a character feels scared.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-034",
+    "question": "What is a cover for?",
+    "type": "multiple",
+    "options": [
+      "Hides all words",
+      "Removes characters",
+      "Protects the book and shows title/art",
+      "Stops reading left to right"
+    ],
+    "correct": "Protects the book and shows title/art",
+    "fact": "The cover is the outside of the book. It shows the name and a picture so you can pick it out.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-035",
+    "question": "Which word rhymes with cat?",
+    "type": "multiple",
+    "options": [
+      "Dog",
+      "Sun",
+      "Hat",
+      "Milk"
+    ],
+    "correct": "Hat",
+    "fact": "Rhyming words share the same ending sound: cat, hat, bat.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-036",
+    "question": "Who is the main character?",
+    "type": "multiple",
+    "options": [
+      "a background tree",
+      "A talking dragon",
+      "The most important character",
+      "A blank page"
+    ],
+    "correct": "The most important character",
+    "fact": "The most important character is who the question describes in this reading skill.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-037",
+    "question": "What do we call the person who writes a book?",
+    "type": "multiple",
+    "options": [
+      "Author",
+      "Illustrator",
+      "A talking dragon",
+      "A blank page"
+    ],
+    "correct": "Author",
+    "fact": "The author is the person who writes a book.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-038",
+    "question": "Which way do we read English words on a page?",
+    "type": "multiple",
+    "options": [
+      "Left to right",
+      "In circles",
+      "Bottom to top",
+      "Right to left"
+    ],
+    "correct": "Left to right",
+    "fact": "We read English words from left to right, the same way we write them.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-039",
+    "question": "If you compare two stories, you look for…",
+    "type": "multiple",
+    "options": [
+      "How they are alike and different",
+      "the page size",
+      "A talking dragon",
+      "the glue"
+    ],
+    "correct": "How they are alike and different",
+    "fact": "When you compare stories, you look for how they are alike and different.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-040",
+    "question": "Every page is about farms. What is this book about?",
+    "type": "multiple",
+    "options": [
+      "The ocean",
+      "Farms",
+      "Outer space",
+      "A lunch menu"
+    ],
+    "correct": "Farms",
+    "fact": "If most pages are about the same thing, that is what the book is about.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-041",
+    "question": "How many syllables in “rainbow”?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "1",
+      "4",
+      "2"
+    ],
+    "correct": "2",
+    "fact": "“2” is the syllable count — clap each beat in the word to check.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-042",
+    "question": "The page says “I like jam.” Who likes jam?",
+    "type": "multiple",
+    "options": [
+      "The chair",
+      "The speaker who said “I”",
+      "The library shelf",
+      "No one"
+    ],
+    "correct": "The speaker who said “I”",
+    "fact": "“I like jam” means that speaker likes jam.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-043",
+    "question": "What do we call the person who draws the pictures?",
+    "type": "multiple",
+    "options": [
+      "Bus driver",
+      "Principal",
+      "A talking dragon",
+      "Illustrator"
+    ],
+    "correct": "Illustrator",
+    "fact": "The illustrator is the person who draws the pictures. The author writes the words.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-044",
+    "question": "What is a nursery rhyme?",
+    "type": "multiple",
+    "options": [
+      "A short rhyming poem for kids",
+      "A calendar",
+      "A long science textbook",
+      "the title"
+    ],
+    "correct": "A short rhyming poem for kids",
+    "fact": "A nursery rhyme is a short poem that rhymes, like “Humpty Dumpty.” Kids learn them by heart.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-045",
+    "question": "What is a good question after a story?",
+    "type": "multiple",
+    "options": [
+      "How dusty is the cover?",
+      "Who was in it, and what happened?",
+      "How tall is the shelf?",
+      "What is the glue for?"
+    ],
+    "correct": "Who was in it, and what happened?",
+    "fact": "Who and what happened help you remember the story.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-046",
+    "question": "Who can a picture-book story be about?",
+    "type": "multiple",
+    "options": [
+      "Page numbers",
+      "A kid, an animal, or a family",
+      "Barcodes",
+      "The price tag"
+    ],
+    "correct": "A kid, an animal, or a family",
+    "fact": "Stories are about characters: people or animals who do things.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-047",
+    "question": "If you predict, you…",
+    "type": "multiple",
+    "options": [
+      "Guess what might happen next",
+      "Stop reading",
+      "count pages",
+      "Erase the ending"
+    ],
+    "correct": "Guess what might happen next",
+    "fact": "Predicting means guessing what may happen next based on clues in the story.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-048",
+    "question": "In the story, Mina gives her friend half of her snack. What did Mina do?",
+    "type": "multiple",
+    "options": [
+      "Hide the book",
+      "Share",
+      "Skip the pictures",
+      "Count the shelves"
+    ],
+    "correct": "Share",
+    "fact": "What did they do? is a story question. Mina shared.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-049",
+    "question": "Which words help show sequence?",
+    "type": "multiple",
+    "options": [
+      "Big, bigger",
+      "Red, blue, green",
+      "First, next, then, last",
+      "Loud, soft"
+    ],
+    "correct": "First, next, then, last",
+    "fact": "Sequence order tells events in the order they happened — first, next, last.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-050",
+    "question": "First Ben is sad. Then he finds his teddy. How does Ben feel now?",
+    "type": "multiple",
+    "options": [
+      "Still lost",
+      "Happy",
+      "Invisible",
+      "Like a tree"
+    ],
+    "correct": "Happy",
+    "fact": "What happens in a story can change how someone feels.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-051",
+    "question": "What is the beginning of a story?",
+    "type": "multiple",
+    "options": [
+      "How the story starts",
+      "the middle",
+      "How it ends",
+      "the blurb"
+    ],
+    "correct": "How the story starts",
+    "fact": "The beginning is the start of the story — the first thing that happens.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-052",
+    "question": "Which one is a made-up story?",
+    "type": "multiple",
+    "options": [
+      "A phone book",
+      "A dictionary",
+      "A talking-dragon story",
+      "A book of real bee facts"
+    ],
+    "correct": "A talking-dragon story",
+    "fact": "Talking dragons are pretend. Pretend stories are fun, but they did not happen.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-053",
+    "question": "Who makes the pictures in a book?",
+    "type": "multiple",
+    "options": [
+      "The bus driver",
+      "The illustrator",
+      "The principal",
+      "The parking lot"
+    ],
+    "correct": "The illustrator",
+    "fact": "The author writes the words. The illustrator draws the pictures.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-054",
+    "question": "Which comes first when reading a page of words?",
+    "type": "multiple",
+    "options": [
+      "Start in the middle",
+      "Start at the top/left",
+      "Start at the bottom/right",
+      "Skip all words"
+    ],
+    "correct": "Start at the top/left",
+    "fact": "Start at the top left of the page, then go across, then down to the next line.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-055",
+    "question": "Max cannot find his shoe. What is the trouble?",
+    "type": "multiple",
+    "options": [
+      "He is at a picnic",
+      "His shoe is missing",
+      "He is taking a nap",
+      "The page is blank"
+    ],
+    "correct": "His shoe is missing",
+    "fact": "Trouble in a story is what goes wrong for the character.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-056",
+    "question": "Which book is about a real person?",
+    "type": "multiple",
+    "options": [
+      "A talking-animal comedy",
+      "A blank notebook",
+      "A true book about a real kid’s grandma",
+      "A dragon dentist tale"
+    ],
+    "correct": "A true book about a real kid’s grandma",
+    "fact": "Some true books tell a real person’s life.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-057",
+    "question": "The balloon popped. What might you hear?",
+    "type": "multiple",
+    "options": [
+      "A quiet snowflake",
+      "A loud bang",
+      "A library card",
+      "A bookmark"
+    ],
+    "correct": "A loud bang",
+    "fact": "When a balloon pops, it makes a bang.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-058",
+    "question": "Talking foxes and talking hens in a story are usually…",
+    "type": "multiple",
+    "options": [
+      "Weather charts",
+      "Tax forms",
+      "Make-believe",
+      "Page numbers"
+    ],
+    "correct": "Make-believe",
+    "fact": "Real foxes and hens do not talk. Talking animals mean pretend.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-059",
+    "question": "What is sequence in a story?",
+    "type": "multiple",
+    "options": [
+      "The order events happen",
+      "Page numbers",
+      "character names",
+      "the title"
+    ],
+    "correct": "The order events happen",
+    "fact": "Sequence is the order events happen from start to finish.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-060",
+    "question": "What is a library for?",
+    "type": "multiple",
+    "options": [
+      "Borrowing and reading books",
+      "parking cars",
+      "buying candy",
+      "flying kites"
+    ],
+    "correct": "Borrowing and reading books",
+    "fact": "A library is a place full of books you can borrow. Librarians help you find a good one.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-061",
+    "question": "Two friends both want the same red crayon. What is going on?",
+    "type": "multiple",
+    "options": [
+      "A quiet nap",
+      "A blank page",
+      "They both want the same thing",
+      "A happy picnic with no trouble"
+    ],
+    "correct": "They both want the same thing",
+    "fact": "Two people wanting one thing is a little problem in a story.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-062",
+    "question": "The story is about a crab at the beach. Where does it happen?",
+    "type": "multiple",
+    "options": [
+      "In space",
+      "In a closet",
+      "At the beach",
+      "On a price tag"
+    ],
+    "correct": "At the beach",
+    "fact": "Where is the place the story happens.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-063",
+    "question": "How many words are in “I see a cat”?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "8"
+    ],
+    "correct": "4",
+    "fact": "Words have spaces between them. I / see / a / cat is four words.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-064",
+    "question": "A true bee book has a big photo of a bee. What can the photo help you do?",
+    "type": "multiple",
+    "options": [
+      "Hide the title",
+      "Remove the facts",
+      "See what a real bee looks like",
+      "Stop reading"
+    ],
+    "correct": "See what a real bee looks like",
+    "fact": "Photos in true books help you understand the real thing.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-065",
+    "question": "What is a character?",
+    "type": "multiple",
+    "options": [
+      "A talking dragon",
+      "A person or animal in a story",
+      "A blank page",
+      "the library shelf"
+    ],
+    "correct": "A person or animal in a story",
+    "fact": "Characters are the people or animals who act in a story. The main character is often called the protagonist.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-066",
+    "question": "What is a syllable?",
+    "type": "multiple",
+    "options": [
+      "A library building",
+      "A beat in a word",
+      "A whole paragraph",
+      "A full chapter"
+    ],
+    "correct": "A beat in a word",
+    "fact": "A syllable is a beat in a word. Clap cat (one), clap ti-ger (two), clap el-e-phant (three).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-067",
+    "question": "Short words under a picture are there to…",
+    "type": "multiple",
+    "options": [
+      "Pay a library fine",
+      "Name a shoe",
+      "Tell you about the picture",
+      "Call the author"
+    ],
+    "correct": "Tell you about the picture",
+    "fact": "Words next to a picture help you know what you are looking at.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-068",
+    "question": "What is a poem often known for?",
+    "type": "multiple",
+    "options": [
+      "page numbers",
+      "Rhythm or rhyming words",
+      "no words",
+      "long chapters"
+    ],
+    "correct": "Rhythm or rhyming words",
+    "fact": "Poems often use rhythm or rhyming words to create musical language.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-069",
+    "question": "Which book is make-believe?",
+    "type": "multiple",
+    "options": [
+      "A phone book",
+      "A dictionary",
+      "A talking dragon story",
+      "the title"
+    ],
+    "correct": "A talking dragon story",
+    "fact": "A talking-dragon story is make-believe. It is fun, but it did not really happen.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-070",
+    "question": "A story is about a lost hat that gets found. What happened?",
+    "type": "multiple",
+    "options": [
+      "The price tag changed",
+      "The font grew",
+      "Someone lost a hat, then found it",
+      "The page count changed"
+    ],
+    "correct": "Someone lost a hat, then found it",
+    "fact": "What happened is the story: lost, then found.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-071",
+    "question": "How do you hold a book to read the front?",
+    "type": "multiple",
+    "options": [
+      "Right side up with the cover facing you",
+      "Backwards",
+      "Upside down",
+      "the title"
+    ],
+    "correct": "Right side up with the cover facing you",
+    "fact": "Hold the book so the picture on the front is right side up and facing you.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-072",
+    "question": "What sound do you hear first in mop?",
+    "type": "multiple",
+    "options": [
+      "/s/",
+      "/t/",
+      "/m/",
+      "/b/"
+    ],
+    "correct": "/m/",
+    "fact": "The first sound in mop is /m/, like mom and milk.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-073",
+    "question": "What sound do you hear first in sun?",
+    "type": "multiple",
+    "options": [
+      "/m/",
+      "/s/",
+      "/t/",
+      "/b/"
+    ],
+    "correct": "/s/",
+    "fact": "The first sound in sun is /s/, like sit and sock.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-074",
+    "question": "Where is the title of a book usually found?",
+    "type": "multiple",
+    "options": [
+      "On the cover",
+      "inside shoes",
+      "on the last page",
+      "on a lunchbox"
+    ],
+    "correct": "On the cover",
+    "fact": "The title — the name of the book — is usually on the front cover.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "prek-read-075",
+    "question": "Which is a good reading friend skill?",
+    "type": "multiple",
+    "options": [
+      "Hiding the book",
+      "Closing eyes to the pictures",
+      "Listening when someone reads aloud",
+      "Talking over the reader"
+    ],
+    "correct": "Listening when someone reads aloud",
+    "fact": "A good reading friend listens and doesn’t cover the pictures. Taking turns makes reading more fun.",
+    "difficulty": 1,
+    "tier": "onlevel"
+  }
+]

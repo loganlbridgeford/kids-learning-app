@@ -1,72 +1,83 @@
-# Learning Quest • Kids Academy
+# Knights Learning Quest
 
-A fun, self-contained educational web app designed for 2nd–4th grade children to practice **Cursive**, **Math**, **U.S. Presidents**, and **States & Capitals**.
+A family quiz app for **Kindergarten through 6th grade** across **Math, History, Science, Reading, and English**.
 
-## 🚀 How to Use
+Progress (stars, profiles, high scores) saves **on this device only** — no account required.
 
-1. Open the folder `grokdemo1`
-2. Double-click `index.html` (it will open in your web browser)
-3. No installation required — works completely offline
+## Version
 
-**Works great on:**
-- Mac (Safari, Chrome, Firefox)
-- iPad / iPhone (Safari)
-- Windows PCs
-- Chromebooks
+**4.7.0** — Home Top 10 (Timed Test scores on this device), header/certificates match the store name Knights Learning Quest, privacy copy is family / K–6. Native iOS wrap is in `ios/`.
 
-## 📚 What's Inside
+## How to run
 
-### ✏️ Cursive
-- Starts with individual letters (recognition)
-- Progresses to common words
-- Advanced sentences
-- Multiple-choice format helps kids learn to read cursive writing
+From the project folder:
 
-### ➕ Math Quest
-- Begins with lots of 2nd-grade level addition & subtraction
-- Gradually introduces multiplication facts (2s, 5s, 10s → harder tables)
-- Moves into division and mixed 3rd-grade challenges
-- **Adaptive leveling**: Get 8 correct in a row → you level up automatically!
+```bash
+cd /Users/bridgeford/projects/kids-learning-app
+python3 -m http.server 8080
+```
 
-### 🇺🇸 U.S. Presidents
-- 15 presidents included (Washington through Biden)
-- Questions cover:
-  - President number (Who was the 16th president?)
-  - Years served
-  - 3–5 interesting kid-friendly facts per president
-- Mastering a president unlocks them in your collection
+Then open: [http://127.0.0.1:8080/](http://127.0.0.1:8080/)
 
-### 🗺️ States & Capitals
-- All 50 states
-- Three question types:
-  - Capital city
-  - State nickname
-  - "Known for" facts (beaches, history, famous landmarks, etc.)
-- Progress tracking shows how many states you've mastered
+On a phone on the same Wi-Fi, use the Mac’s LAN address on port 8080. If the page looks old, hard-refresh (**⌘⇧R**). The version under the welcome title should read **v4.7.0**.
 
-## ⭐ Progression & Motivation
+### Grok Voice (natural read-aloud)
 
-- **Stars** are awarded for good performance and mastering new content
-- Each subject shows clear progress on the home screen
-- Math has 12 levels that get progressively harder
-- All progress is saved automatically in your browser (localStorage)
+Read Question uses **Grok Voice** (xAI TTS) only on the home computer (`127.0.0.1:8080` or `localhost:8080`) when the local proxy is running:
 
-## 👨‍👩‍👧 For Parents
+```bash
+export XAI_API_KEY=xai-your-key-here
+python3 scripts/tts-proxy.py
+```
 
-- Everything is designed to be encouraging, not frustrating
-- Wrong answers simply show the correct answer with gentle feedback
-- You can reset all progress at any time using the small "Reset" button in the top bar
-- No accounts, no ads, no data collection — completely private
+Keep the main app on port **8080** and the voice proxy on **8787**. The App Store / phone build uses the device voice only.
 
-## 🛠️ Technical Notes
+## App Store
 
-- Single self-contained HTML file (`index.html`)
-- Uses Tailwind CSS via CDN + Font Awesome icons
-- Fully offline after first load
-- Works on any modern browser
+See [store/CHECKLIST.md](store/CHECKLIST.md) and [store/LISTING.md](store/LISTING.md).
 
----
+This Mac has Node and full Xcode. The iOS project is in `ios/`.
 
-Made with ❤️ for curious kids who love learning.
+Privacy copy: [privacy.html](privacy.html) (data stays on the device; no account). Public HTTPS pages for Apple:
 
-Enjoy the journey! 🌟
+- Privacy: https://learning-quest-ecru.vercel.app/privacy
+- Support: https://learning-quest-ecru.vercel.app/support
+
+```bash
+npm install
+npm run cap:sync
+```
+
+## Features
+
+- Multiple learner profiles (grade, avatar, stars)
+- Learning mode + timed Test / Game mode
+- Adaptive difficulty and anti-repeat sampling
+- Above-grade score bonus when playing harder content
+- End-of-quiz review of missed questions
+- **School crest ranks** — earn climb stars toward Spark → … → Legendary; **Hall of Fame** prestige at **1,000** stars (platinum ⭐×N, climb resets with remainder kept)
+- **Cosmetic unlocks** — themes, avatar frames, sash, extra avatars, Dean's List certificate (via `highestStarsEver`, kept after prestige)
+- **Perks:** Honor Roll @ 300 stars (+1 star per Learn session) · Master @ 800 (+2 seconds on Test timer)
+- **Master Tester** is developer-only: tap the small version label 5×, then type `lq-lab`. Hide it again from Test Lab. Kids never see it on a normal install.
+- **Read question** + **Read answers** (per-choice speaker buttons) with math-friendly speech (`5×4` → “5 times 4”, `12÷3` → “12 divided by 3”)
+- One-tap **Continue** for last session
+- Top 10 Timed Test scores across profiles (on this device; home button + results)
+
+## Content checks
+
+```bash
+python3 scripts/lint-content.py
+python3 scripts/audit-option-quality.py
+node scripts/test-ranks.mjs   # rank/prestige sanity checks (optional)
+node scripts/test-top10.mjs   # Top 10 board helpers (Test-only, hide lab)
+```
+
+## Project layout
+
+- `index.html` — screens and modals
+- `js/` — app, quiz engine, utils, content policy
+- `css/` — styles + offline utilities + self-hosted fonts
+- `data/` — question banks by grade and subject
+- `assets/` — images, fight videos, app icons
+- `vendor/` — Font Awesome
+- `store/` — App Store listing copy and ship checklist

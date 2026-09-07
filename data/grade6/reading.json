@@ -1,0 +1,2402 @@
+[
+  {
+    "id": "g6-read-153",
+    "question": "Satire is writing that…",
+    "type": "multiple",
+    "options": [
+      "Uses humor or exaggeration to criticize something",
+      "Lists facts with no opinion",
+      "Is usually a love poem",
+      "Retells a fable for toddlers"
+    ],
+    "correct": "Uses humor or exaggeration to criticize something",
+    "fact": "Satire pokes fun at a problem so readers notice it — think a cartoon that exaggerates a rule until it looks silly. The joke has a point.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n001",
+    "question": "Theme is different from topic because theme is…",
+    "type": "multiple",
+    "options": [
+      "The author’s mailing address",
+      "The number of chapters",
+      "The bigger lesson or message about life",
+      "Just the one-word subject, like friendship"
+    ],
+    "correct": "The bigger lesson or message about life",
+    "fact": "Topic might be friendship. Theme is what the story says about it: true friends tell the truth even when it is hard.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n002",
+    "question": "A central idea in nonfiction is…",
+    "type": "multiple",
+    "options": [
+      "A tiny example buried in paragraph four",
+      "The main point the author wants you to understand",
+      "The font choice",
+      "The copyright year"
+    ],
+    "correct": "The main point the author wants you to understand",
+    "fact": "Details support the central idea. If you deleted that idea, the article would lose its reason for existing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n003",
+    "question": "Supporting details in a paragraph…",
+    "type": "multiple",
+    "options": [
+      "Replace the title",
+      "Explain or prove the main idea",
+      "Are in every case jokes",
+      "Change the topic completely"
+    ],
+    "correct": "Explain or prove the main idea",
+    "fact": "The main idea is the point. Details are facts, examples, or reasons that back that point.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n004",
+    "question": "An author’s purpose to persuade means the writer wants you to…",
+    "type": "multiple",
+    "options": [
+      "Agree with an idea or take an action",
+      "Memorize a map legend",
+      "Ignore every reason",
+      "Fall asleep"
+    ],
+    "correct": "Agree with an idea or take an action",
+    "fact": "Persuasive writing gives reasons and evidence so you will think or do something the author wants.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n005",
+    "question": "An author’s purpose to inform means the text…",
+    "type": "multiple",
+    "options": [
+      "Tries to make you laugh",
+      "Has no true information",
+      "Teaches facts or explains how something works",
+      "Must be a rhyming poem"
+    ],
+    "correct": "Teaches facts or explains how something works",
+    "fact": "News articles, textbooks, and how-to pieces are written mainly to inform.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n006",
+    "question": "An author’s purpose to entertain means the writer mainly wants to…",
+    "type": "multiple",
+    "options": [
+      "Prove a scientific law",
+      "Give driving directions",
+      "List statistics",
+      "Hold your interest with story, humor, or suspense"
+    ],
+    "correct": "Hold your interest with story, humor, or suspense",
+    "fact": "Stories, comics, and many poems aim first to engage you — even when they also teach a lesson.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n007",
+    "question": "A claim in an argument is…",
+    "type": "multiple",
+    "options": [
+      "A random joke",
+      "The illustrator’s name",
+      "The position the author wants you to accept",
+      "The page number"
+    ],
+    "correct": "The position the author wants you to accept",
+    "fact": "School should start later is a claim. Reasons and evidence have to come next or the claim stays weak.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n008",
+    "question": "In a sixth-grade argument essay, strong evidence looks like…",
+    "type": "multiple",
+    "options": [
+      "Facts, quotes, or examples that actually back the claim",
+      "A random detail from another unit",
+      "An insult",
+      "The author’s favorite color"
+    ],
+    "correct": "Facts, quotes, or examples that actually back the claim",
+    "fact": "Evidence has to be relevant. Sleep studies help a start-time claim; a leftover volcano fact does not.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n009",
+    "question": "Reasoning in an argument is…",
+    "type": "multiple",
+    "options": [
+      "A caption under a photo",
+      "The dedication page",
+      "The explanation that links evidence to the claim",
+      "A list of chapter titles"
+    ],
+    "correct": "The explanation that links evidence to the claim",
+    "fact": "Evidence does not speak for itself. Reasoning says why those facts mean the claim is true.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n010",
+    "question": "Which statement is a fact?",
+    "type": "multiple",
+    "options": [
+      "That movie was boring.",
+      "Sixth grade is more fun than fifth.",
+      "Water freezes at 0°C at standard pressure.",
+      "Pizza is the best food."
+    ],
+    "correct": "Water freezes at 0°C at standard pressure.",
+    "fact": "A fact can be checked. Opinions share feelings or judgments that people can reasonably disagree about.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n011",
+    "question": "Which statement is an opinion?",
+    "type": "multiple",
+    "options": [
+      "The map was printed in 2022.",
+      "The trailhead parking lot has 40 spaces.",
+      "The trail is 3.2 miles long.",
+      "This trail is the most beautiful in the park."
+    ],
+    "correct": "This trail is the most beautiful in the park.",
+    "fact": "Most beautiful cannot be measured the same way for everyone. Length and dates can be checked.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n012",
+    "question": "Cause-and-effect structure shows…",
+    "type": "multiple",
+    "options": [
+      "Why something happens and what results",
+      "How two things look alike",
+      "A list of dates with no links",
+      "A problem and then silence"
+    ],
+    "correct": "Why something happens and what results",
+    "fact": "Signal words include because, so, therefore, and as a result. One event leads to another.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n013",
+    "question": "Compare-and-contrast structure shows…",
+    "type": "multiple",
+    "options": [
+      "A single definition and nothing else",
+      "How two things are alike and different",
+      "A time order of battles",
+      "A recipe’s first step"
+    ],
+    "correct": "How two things are alike and different",
+    "fact": "Signal words: similarly, however, unlike, on the other hand. You are holding two things next to each other.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n014",
+    "question": "Which signal words most often mark a problem/solution article?",
+    "type": "multiple",
+    "options": [
+      "problem, challenge, one answer is",
+      "first, next, later as a date list",
+      "similarly and likewise",
+      "once upon a time"
+    ],
+    "correct": "problem, challenge, one answer is",
+    "fact": "Problem/solution text names an issue and then a fix. Those signal words tell you which job the paragraph is doing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n015",
+    "question": "Chronological structure…",
+    "type": "multiple",
+    "options": [
+      "Groups ideas by how they look",
+      "Argues a claim",
+      "Presents events in time order",
+      "Hides all dates on purpose"
+    ],
+    "correct": "Presents events in time order",
+    "fact": "First, next, later, finally, in 1920 — those words walk you through time. Biographies often use this.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n016",
+    "question": "A description structure mostly…",
+    "type": "multiple",
+    "options": [
+      "Argues that you must vote a certain way",
+      "Uses sensory details to help you picture a person, place, or thing",
+      "Lists causes with no picture",
+      "Is in every case a play script"
+    ],
+    "correct": "Uses sensory details to help you picture a person, place, or thing",
+    "fact": "Signal words: for example, such as, looks like, smells like. The goal is a clear mental image.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n017",
+    "question": "First-person point of view uses…",
+    "type": "multiple",
+    "options": [
+      "I and we",
+      "He and she",
+      "You as the main character in every case",
+      "No pronouns at all"
+    ],
+    "correct": "I and we",
+    "fact": "When a narrator says I, you see events through that character’s limited view.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n018",
+    "question": "Second-person point of view addresses…",
+    "type": "multiple",
+    "options": [
+      "I and me",
+      "You, as if the reader is in the scene",
+      "They and them",
+      "No one"
+    ],
+    "correct": "You, as if the reader is in the scene",
+    "fact": "Choose-your-path books and some how-to texts say you. The reader is treated as the character.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n019",
+    "question": "If a novel follows one character’s thoughts with he or she, the point of view is…",
+    "type": "multiple",
+    "options": [
+      "third-person limited",
+      "first-person",
+      "second-person",
+      "third-person omniscient"
+    ],
+    "correct": "third-person limited",
+    "fact": "You sit on one character’s shoulder. Omniscient would dip into many minds; first person would say I.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n020",
+    "question": "Third-person omniscient point of view…",
+    "type": "multiple",
+    "options": [
+      "Can use the word I",
+      "Has no access to anyone’s feelings",
+      "Can reveal many characters’ thoughts",
+      "Must be a textbook"
+    ],
+    "correct": "Can reveal many characters’ thoughts",
+    "fact": "An all-knowing narrator can tell you what Maya fears and what Luis hopes in the same scene.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n021",
+    "question": "When you infer, you…",
+    "type": "multiple",
+    "options": [
+      "Skip every hard word",
+      "Use text clues plus what you already know",
+      "Read the title",
+      "Copy the last sentence"
+    ],
+    "correct": "Use text clues plus what you already know",
+    "fact": "The author may not say she is scared. If her hands shake, you infer she is scared.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n022",
+    "question": "Mood is the feeling a text creates in the reader; tone is…",
+    "type": "multiple",
+    "options": [
+      "The number of pages",
+      "The font size",
+      "The author’s attitude toward the subject",
+      "The publisher’s city"
+    ],
+    "correct": "The author’s attitude toward the subject",
+    "fact": "A spooky setting can create a tense mood. Sarcastic word choice shows a mocking tone.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n023",
+    "question": "Exposition in a plot is…",
+    "type": "multiple",
+    "options": [
+      "The final lesson",
+      "The opening that introduces characters, setting, and the first hint of conflict",
+      "A list of sources",
+      "The author’s biography"
+    ],
+    "correct": "The opening that introduces characters, setting, and the first hint of conflict",
+    "fact": "Exposition sets the board. Rising action then builds problems toward the climax.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n024",
+    "question": "Rising action is…",
+    "type": "multiple",
+    "options": [
+      "The very last sentence",
+      "The chain of problems and choices that build tension",
+      "A glossary definition",
+      "The cover art"
+    ],
+    "correct": "The chain of problems and choices that build tension",
+    "fact": "Complications pile up. Each event makes the main conflict harder until the climax.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n025",
+    "question": "The climax of a story is…",
+    "type": "multiple",
+    "options": [
+      "The turning point of highest tension",
+      "The ISBN",
+      "The first setting detail",
+      "A random chapter title"
+    ],
+    "correct": "The turning point of highest tension",
+    "fact": "The climax is the big decision, reveal, or showdown — after that, things start to settle.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n026",
+    "question": "Falling action happens…",
+    "type": "multiple",
+    "options": [
+      "Instead of a setting",
+      "Before any character is introduced",
+      "In nonfiction captions",
+      "After the climax, as results play out"
+    ],
+    "correct": "After the climax, as results play out",
+    "fact": "Loose ends start to tie. The story is heading toward a new normal, not another peak.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n027",
+    "question": "After the climax, the new normal at the end of a story is called the…",
+    "type": "multiple",
+    "options": [
+      "resolution",
+      "exposition",
+      "rising action",
+      "dedication"
+    ],
+    "correct": "resolution",
+    "fact": "Resolution is how the main conflict settles — not always a perfectly happy ending, but a new normal.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n028",
+    "question": "A character trait is…",
+    "type": "multiple",
+    "options": [
+      "The page count",
+      "The setting’s weather",
+      "A lasting quality, like stubborn or generous",
+      "A passing feeling, like hungry right now"
+    ],
+    "correct": "A lasting quality, like stubborn or generous",
+    "fact": "Traits stick around across scenes. Feelings change hour to hour. Motives are the why behind actions.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n029",
+    "question": "A character’s motive is…",
+    "type": "multiple",
+    "options": [
+      "The chapter number",
+      "The reason the character acts",
+      "The font of their name",
+      "The illustrator’s note"
+    ],
+    "correct": "The reason the character acts",
+    "fact": "Ask why. If a character lies, the motive might be fear, pride, or protecting a friend.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n030",
+    "question": "Internal conflict is…",
+    "type": "multiple",
+    "options": [
+      "An argument with a rival",
+      "Getting lost in a forest",
+      "A fight with a storm",
+      "A struggle inside a character’s mind or heart"
+    ],
+    "correct": "A struggle inside a character’s mind or heart",
+    "fact": "Character vs. self is internal: guilt, fear, a hard choice. Storms and rivals are external.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n031",
+    "question": "Character vs. nature conflict pits a person against…",
+    "type": "multiple",
+    "options": [
+      "Their own guilt",
+      "A storm, wilderness, illness, or other natural force",
+      "A school rule",
+      "Another student’s insult"
+    ],
+    "correct": "A storm, wilderness, illness, or other natural force",
+    "fact": "Surviving a blizzard or crossing a desert is character vs. nature — the opponent is not a person.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n032",
+    "question": "Character vs. society conflict happens when…",
+    "type": "multiple",
+    "options": [
+      "A character struggles against a rule, custom, or unfair system",
+      "A character argues with one friend",
+      "A character fights a hurricane",
+      "A character cannot decide what to eat"
+    ],
+    "correct": "A character struggles against a rule, custom, or unfair system",
+    "fact": "Standing up to an unjust law or a cruel tradition is character vs. society.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n033",
+    "question": "Realistic fiction is a story that…",
+    "type": "multiple",
+    "options": [
+      "Could happen in real life but is made up",
+      "Must include dragons",
+      "Must be 100% true news",
+      "Cannot have dialogue"
+    ],
+    "correct": "Could happen in real life but is made up",
+    "fact": "People and events are invented, but they follow real-world rules — no magic required.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n034",
+    "question": "Historical fiction…",
+    "type": "multiple",
+    "options": [
+      "Cannot mention real events",
+      "Sets made-up characters in a real time period",
+      "Must be written in 1776",
+      "Is a lab report"
+    ],
+    "correct": "Sets made-up characters in a real time period",
+    "fact": "The setting and some events are from history; the main people may be invented so we can live inside that time.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n035",
+    "question": "A fantasy story…",
+    "type": "multiple",
+    "options": [
+      "Is in every case a newspaper",
+      "Includes magic or a world that breaks real-world rules",
+      "Must be a true diary",
+      "Cannot have a plot"
+    ],
+    "correct": "Includes magic or a world that breaks real-world rules",
+    "fact": "Talking animals, invented lands, or spells signal fantasy. The story still needs conflict and character.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n036",
+    "question": "A mystery usually…",
+    "type": "multiple",
+    "options": [
+      "Has no suspense",
+      "Asks the reader to follow clues toward a hidden answer",
+      "Lists sports scores",
+      "Cannot include a detective"
+    ],
+    "correct": "Asks the reader to follow clues toward a hidden answer",
+    "fact": "Something is unknown — a theft, a secret, a disappearance. Clues and red herrings keep you guessing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n039",
+    "question": "A myth often tries to…",
+    "type": "multiple",
+    "options": [
+      "List multiplication facts",
+      "Explain a natural event or teach a cultural value",
+      "Be a science lab write-up",
+      "Report yesterday’s weather as news"
+    ],
+    "correct": "Explain a natural event or teach a cultural value",
+    "fact": "Myths are traditional stories — gods, heroes, origins — that carried a culture’s explanations and values.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n041",
+    "question": "A drama is written to be…",
+    "type": "multiple",
+    "options": [
+      "A silent photograph",
+      "Sung as an anthem",
+      "A column of statistics",
+      "Performed, with dialogue and stage directions"
+    ],
+    "correct": "Performed, with dialogue and stage directions",
+    "fact": "Plays use character names, spoken lines, and italic stage directions instead of long narration.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n043",
+    "question": "A summary should include…",
+    "type": "multiple",
+    "options": [
+      "Every sentence copied",
+      "The most important ideas in fewer words",
+      "Your favorite color",
+      "The first word"
+    ],
+    "correct": "The most important ideas in fewer words",
+    "fact": "A summary is short and faithful: main idea plus key points, not a full copy and not extra opinions.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n044",
+    "question": "Why is a one-paragraph summary shorter than a full retell?",
+    "type": "multiple",
+    "options": [
+      "It keeps only essentials: who, conflict, turning point, outcome",
+      "It adds a brand-new ending",
+      "It lists every adjective",
+      "It copies the last chapter"
+    ],
+    "correct": "It keeps only essentials: who, conflict, turning point, outcome",
+    "fact": "A retell can walk scene by scene. A summary compresses to the spine of the story and then stops.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n045",
+    "question": "To paraphrase a sentence is to…",
+    "type": "multiple",
+    "options": [
+      "Change the author’s claim to the opposite",
+      "Copy it word for word",
+      "Leave the idea out",
+      "Say the same idea in new words"
+    ],
+    "correct": "Say the same idea in new words",
+    "fact": "New wording, same meaning. You still give credit if the idea is not yours.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n046",
+    "question": "A primary source is…",
+    "type": "multiple",
+    "options": [
+      "A modern encyclopedia summary",
+      "A record created at the time by someone connected to the event",
+      "A historical novel",
+      "A textbook written a century later"
+    ],
+    "correct": "A record created at the time by someone connected to the event",
+    "fact": "Diaries, speeches, photographs, and laws from the time are primary. Later overviews are secondary.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n047",
+    "question": "A secondary source is…",
+    "type": "multiple",
+    "options": [
+      "A soldier’s letter from the battlefield",
+      "A photograph taken during the event",
+      "A speech recorded that day",
+      "An account written later that interprets primary material"
+    ],
+    "correct": "An account written later that interprets primary material",
+    "fact": "A 2020 textbook chapter about 1863 is secondary. It sits one step away from the original moment.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n048",
+    "question": "Loaded words and missing counterarguments in an article are clues of…",
+    "type": "multiple",
+    "options": [
+      "bias",
+      "correct spelling",
+      "page numbering",
+      "a cited source"
+    ],
+    "correct": "bias",
+    "fact": "Bias leans the reader. Ask what was left out, not just whether the grammar is clean.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n049",
+    "question": "When two texts treat the same event, compare…",
+    "type": "multiple",
+    "options": [
+      "What each includes, leaves out, and emphasizes",
+      "The color of the covers",
+      "Whether the font is bold",
+      "Which book is longer"
+    ],
+    "correct": "What each includes, leaves out, and emphasizes",
+    "fact": "Same facts can tell different stories. Purpose, audience, and word choice change the portrait.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n050",
+    "question": "An objective summary of an article should avoid…",
+    "type": "multiple",
+    "options": [
+      "Your personal opinions about whether you liked it",
+      "The central idea",
+      "Key supporting points",
+      "The author’s name when needed"
+    ],
+    "correct": "Your personal opinions about whether you liked it",
+    "fact": "Objective means stick to what the text says, in your own words, without I think it’s boring.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n051",
+    "question": "When a caged bird in a story stands for a lack of freedom, that device is…",
+    "type": "multiple",
+    "options": [
+      "symbolism",
+      "a caption",
+      "the ISBN",
+      "a cast list"
+    ],
+    "correct": "symbolism",
+    "fact": "A symbol is a real object in the story that also points to a bigger idea.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n052",
+    "question": "A motif is…",
+    "type": "multiple",
+    "options": [
+      "A repeating image or idea that helps build theme",
+      "The same thing as the plot’s climax",
+      "The author’s middle name",
+      "A type of caption"
+    ],
+    "correct": "A repeating image or idea that helps build theme",
+    "fact": "Repeated locked doors, or repeated mentions of winter, can become a motif that supports the theme.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n053",
+    "question": "A flashback…",
+    "type": "multiple",
+    "options": [
+      "In every case predicts the ending in line one",
+      "Is a glossary",
+      "Interrupts the present to show an earlier event",
+      "Lists the cast"
+    ],
+    "correct": "Interrupts the present to show an earlier event",
+    "fact": "Flashbacks explain why a character is scared or how two people met. Then the story returns to now.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n054",
+    "question": "A distant rumble two chapters before the storm is usually an example of…",
+    "type": "multiple",
+    "options": [
+      "foreshadowing",
+      "a glossary",
+      "the publisher’s name",
+      "an index"
+    ],
+    "correct": "foreshadowing",
+    "fact": "Foreshadowing plants a hint so a later event feels surprising and also earned.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n055",
+    "question": "An unreliable narrator…",
+    "type": "multiple",
+    "options": [
+      "Cannot be fully trusted because of bias, age, or self-deception",
+      "In every case tells the exact truth",
+      "Is the same as a textbook author",
+      "In no case uses the word I"
+    ],
+    "correct": "Cannot be fully trusted because of bias, age, or self-deception",
+    "fact": "Kids, braggarts, and people hiding guilt can distort what they tell you. Watch for gaps and contradictions.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n056",
+    "question": "Satire uses humor, irony, or exaggeration to…",
+    "type": "multiple",
+    "options": [
+      "Criticize a human folly or a social problem",
+      "Replace all characters with numbers",
+      "Teach phonics",
+      "List sports statistics"
+    ],
+    "correct": "Criticize a human folly or a social problem",
+    "fact": "Satire makes you laugh and then think. It aims at pride, greed, or a foolish rule — not just at random jokes.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n057",
+    "question": "A propaganda technique like bandwagon tries to…",
+    "type": "multiple",
+    "options": [
+      "Give balanced evidence from both sides",
+      "Define a science term",
+      "Cite a primary diary",
+      "Convince you to join because “everyone else is”"
+    ],
+    "correct": "Convince you to join because “everyone else is”",
+    "fact": "If the main reason is everybody’s doing it, you are looking at bandwagon — not a careful argument.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n058",
+    "question": "Name-calling as propaganda…",
+    "type": "multiple",
+    "options": [
+      "Quotes a reliable study",
+      "Gives two fair counterarguments",
+      "Defines a word in a glossary",
+      "Attacks a person with loaded labels instead of reasons"
+    ],
+    "correct": "Attacks a person with loaded labels instead of reasons",
+    "fact": "Calling someone a fool or a traitor is not evidence. Ask what the person actually did or said.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n059",
+    "question": "A caption is the text that…",
+    "type": "multiple",
+    "options": [
+      "Is in every case the book title",
+      "Explains a photo, map, or diagram",
+      "Names the publisher",
+      "Lists the glossary A–Z"
+    ],
+    "correct": "Explains a photo, map, or diagram",
+    "fact": "Captions sit near images so you know what you are looking at and why it matters.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n060",
+    "question": "A heading in an article helps you…",
+    "type": "multiple",
+    "options": [
+      "Count the pages",
+      "Preview what the next section is about",
+      "Find the ISBN",
+      "Name the illustrator"
+    ],
+    "correct": "Preview what the next section is about",
+    "fact": "Headings are signposts. They let you skim, predict, and find information faster.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n061",
+    "question": "A sidebar usually…",
+    "type": "multiple",
+    "options": [
+      "Gives extra facts in a box beside the main text",
+      "Replaces the climax of a novel",
+      "Is the author’s phone number",
+      "Lists verbs"
+    ],
+    "correct": "Gives extra facts in a box beside the main text",
+    "fact": "Sidebars hold definitions, mini-bios, or bonus facts without breaking the main flow.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n062",
+    "question": "A footnote…",
+    "type": "multiple",
+    "options": [
+      "Is a type of character",
+      "In every case starts a chapter",
+      "Adds a comment or source at the bottom of the page",
+      "Is the same as a theme"
+    ],
+    "correct": "Adds a comment or source at the bottom of the page",
+    "fact": "A small number in the text points you down to extra information or a citation.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n063",
+    "question": "A glossary is…",
+    "type": "multiple",
+    "options": [
+      "A list of page numbers",
+      "The dedication",
+      "A drawing of the cover",
+      "A list of key words and their meanings"
+    ],
+    "correct": "A list of key words and their meanings",
+    "fact": "Glossaries sit at the back of many nonfiction books and define bold or important words.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n064",
+    "question": "An index helps you…",
+    "type": "multiple",
+    "options": [
+      "Find pages where a topic is mentioned",
+      "Read the story aloud in order",
+      "a random last sentence",
+      "the dedication page"
+    ],
+    "correct": "Find pages where a topic is mentioned",
+    "fact": "Indexes are alphabetical. Look up Civil War and you get page numbers, not a full essay.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n065",
+    "question": "A table of contents shows…",
+    "type": "multiple",
+    "options": [
+      "Every vocabulary word’s definition",
+      "A random last sentence",
+      "Chapter or section titles in order with starting pages",
+      "The author’s childhood address"
+    ],
+    "correct": "Chapter or section titles in order with starting pages",
+    "fact": "Use it to see the book’s plan and jump to a section — not to look up a single term (that is the index).",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n066",
+    "question": "Dialogue in a story is…",
+    "type": "multiple",
+    "options": [
+      "The words characters say to each other",
+      "A list of facts",
+      "The chapter titles",
+      "The table of contents"
+    ],
+    "correct": "The words characters say to each other",
+    "fact": "Quotation marks usually show dialogue. It reveals character and moves the plot.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n067",
+    "question": "The setting of a story is…",
+    "type": "multiple",
+    "options": [
+      "When and where it happens",
+      "The publisher",
+      "The number of chapters",
+      "The lesson"
+    ],
+    "correct": "When and where it happens",
+    "fact": "Setting is time plus place: a rainy night in 1912, or recess on a playground today.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n068",
+    "question": "A first-person narrator…",
+    "type": "multiple",
+    "options": [
+      "Knows every mind equally",
+      "In no case has feelings",
+      "Is a character in the story using I",
+      "Must be the villain"
+    ],
+    "correct": "Is a character in the story using I",
+    "fact": "I and we signal first person. You are stuck with that one character’s limited view — and possible bias.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n069",
+    "question": "To contrast two things is to…",
+    "type": "multiple",
+    "options": [
+      "Show how they match",
+      "Show how they are different",
+      "Copy them word for word",
+      "Ignore both"
+    ],
+    "correct": "Show how they are different",
+    "fact": "Compare = similarities; contrast = differences. Signal words: however, unlike, on the other hand.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n070",
+    "question": "An argumentative article should include…",
+    "type": "multiple",
+    "options": [
+      "No facts at all",
+      "A made-up fairy-tale ending",
+      "Jokes",
+      "A claim plus reasons and evidence"
+    ],
+    "correct": "A claim plus reasons and evidence",
+    "fact": "A claim is the author’s position. Reasons explain why; evidence backs the reasons.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n071",
+    "question": "Media literacy asks you to notice…",
+    "type": "multiple",
+    "options": [
+      "Who made a message, why, and what was left out",
+      "How loud the music is",
+      "The color of a website’s buttons",
+      "Whether the file name is short"
+    ],
+    "correct": "Who made a message, why, and what was left out",
+    "fact": "Every ad, video, and post has a maker and a purpose. Asking those questions is media literacy.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n072",
+    "question": "A loaded word is chosen mainly to…",
+    "type": "multiple",
+    "options": [
+      "Name the city of publication",
+      "Trigger a strong feeling, not just give information",
+      "Number the pages",
+      "Define a science term calmly"
+    ],
+    "correct": "Trigger a strong feeling, not just give information",
+    "fact": "Scheme versus plan, or brat versus child, can push you before the facts arrive. That is loaded language.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n073",
+    "question": "When you evaluate an argument, ask…",
+    "type": "multiple",
+    "options": [
+      "Does the evidence actually support the claim?",
+      "Is the font pretty?",
+      "How many adjectives are there?",
+      "Who published the cover art?"
+    ],
+    "correct": "Does the evidence actually support the claim?",
+    "fact": "Pretty language is not proof. Match each reason to evidence and look for missing counterarguments.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n074",
+    "question": "A counterargument is…",
+    "type": "multiple",
+    "options": [
+      "A caption under a map",
+      "An insult in the last line",
+      "A fair look at the other side before the author responds",
+      "The table of contents"
+    ],
+    "correct": "A fair look at the other side before the author responds",
+    "fact": "Strong arguments admit what critics say, then explain why the author’s claim still stands.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n076",
+    "question": "A subplot is…",
+    "type": "multiple",
+    "options": [
+      "The climax allowed",
+      "The publisher’s address",
+      "A smaller storyline that runs beside the main conflict",
+      "A type of index"
+    ],
+    "correct": "A smaller storyline that runs beside the main conflict",
+    "fact": "A friendship brewing in the background can be a subplot. It should still connect to the main story’s meaning.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n077",
+    "question": "Dynamic characters…",
+    "type": "multiple",
+    "options": [
+      "Change in an important way by the end",
+      "In no case speak",
+      "Cannot have names",
+      "Are in every case villains"
+    ],
+    "correct": "Change in an important way by the end",
+    "fact": "A dynamic character learns, hardens, or softens. A static character stays essentially the same.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n078",
+    "question": "A static character…",
+    "type": "multiple",
+    "options": [
+      "Must be the narrator",
+      "Cannot appear in fiction",
+      "Stays essentially the same from start to finish",
+      "In every case dies in chapter one"
+    ],
+    "correct": "Stays essentially the same from start to finish",
+    "fact": "Static is not automatically bad. A stubborn rival who never learns can still teach the hero something.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n079",
+    "question": "The protagonist is…",
+    "type": "multiple",
+    "options": [
+      "In every case perfectly good",
+      "A type of heading",
+      "The main character the story follows",
+      "The same as the publisher"
+    ],
+    "correct": "The main character the story follows",
+    "fact": "The protagonist is who the conflict happens to. An antagonist works against that character’s goal.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n080",
+    "question": "The antagonist is…",
+    "type": "multiple",
+    "options": [
+      "The table of contents",
+      "In every case a monster",
+      "The force or person working against the protagonist’s goal",
+      "A footnote"
+    ],
+    "correct": "The force or person working against the protagonist’s goal",
+    "fact": "An antagonist can be a rival, a storm, a law, or the hero’s own fear — whatever blocks the goal.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n081",
+    "question": "A first-person limited view cannot reliably tell you…",
+    "type": "multiple",
+    "options": [
+      "What the narrator feels",
+      "Another character’s private thoughts unless they are spoken or shown",
+      "Where the narrator is standing",
+      "What the narrator sees"
+    ],
+    "correct": "Another character’s private thoughts unless they are spoken or shown",
+    "fact": "I-narrators guess at other minds. If they claim to know a secret feeling, stay skeptical.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n082",
+    "question": "Imagery is language that…",
+    "type": "multiple",
+    "options": [
+      "Lists page numbers",
+      "Defines a glossary word",
+      "Names the author",
+      "Appeals to the senses so you can picture the scene"
+    ],
+    "correct": "Appeals to the senses so you can picture the scene",
+    "fact": "The rust-red dust grit between her teeth lets you see, feel, and even taste the place.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n083",
+    "question": "A stanza in a poem is…",
+    "type": "multiple",
+    "options": [
+      "The poet’s birthday",
+      "The ISBN",
+      "A type of novel",
+      "A grouped set of lines, like a paragraph of poetry"
+    ],
+    "correct": "A grouped set of lines, like a paragraph of poetry",
+    "fact": "Stanzas organize a poem. A break between stanzas is a pause for the eye and the voice.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n084",
+    "question": "Rhyme scheme is…",
+    "type": "multiple",
+    "options": [
+      "The number of pages",
+      "The theme in one word",
+      "The narrator’s age",
+      "The pattern of end rhymes, often marked ABAB"
+    ],
+    "correct": "The pattern of end rhymes, often marked ABAB",
+    "fact": "If line 1 rhymes with 3 and line 2 with 4, the scheme is ABAB. It is a sound pattern, not the meaning.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n085",
+    "question": "Free verse is poetry that…",
+    "type": "multiple",
+    "options": [
+      "Does not follow a regular rhyme or meter",
+      "Is the same as a news brief",
+      "Must rhyme every line",
+      "Cannot use images"
+    ],
+    "correct": "Does not follow a regular rhyme or meter",
+    "fact": "Free verse still uses line breaks, rhythm, and images. It just is not locked to a song-like pattern.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n086",
+    "question": "A narrative poem…",
+    "type": "multiple",
+    "options": [
+      "Cannot have a speaker",
+      "Lists adjectives",
+      "Is a science table",
+      "Tells a story with characters and events"
+    ],
+    "correct": "Tells a story with characters and events",
+    "fact": "The Highwayman and many ballads are narrative poems — plot in lines instead of paragraphs.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n087",
+    "question": "A lyric poem mainly…",
+    "type": "multiple",
+    "options": [
+      "Expresses a speaker’s feelings or thoughts",
+      "Reports a baseball box score",
+      "Lists dates",
+      "Must include a detective"
+    ],
+    "correct": "Expresses a speaker’s feelings or thoughts",
+    "fact": "Lyric poems are closer to a song of feeling than to a plotted tale.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n088",
+    "question": "Allusion is a brief reference to…",
+    "type": "multiple",
+    "options": [
+      "The printer’s name",
+      "A made-up measurement",
+      "The page margin",
+      "A well-known person, story, or event the reader is expected to recognize"
+    ],
+    "correct": "A well-known person, story, or event the reader is expected to recognize",
+    "fact": "Calling a hard trip an odyssey alludes to Homer. The extra meaning arrives if you know the older story.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n089",
+    "question": "Irony of situation is when…",
+    "type": "multiple",
+    "options": [
+      "What happens is the opposite of what we expected",
+      "Two words rhyme",
+      "The author uses a simile",
+      "A character’s name matches a job"
+    ],
+    "correct": "What happens is the opposite of what we expected",
+    "fact": "A fire station burns down. The twist between expectation and result is situational irony.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n090",
+    "question": "Dramatic irony is when…",
+    "type": "multiple",
+    "options": [
+      "The glossary defines a word",
+      "The poem rhymes AABB",
+      "The audience knows something a character does not",
+      "The caption names a river"
+    ],
+    "correct": "The audience knows something a character does not",
+    "fact": "We see the villain in the closet; the hero does not. That gap is dramatic irony — common in plays.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n091",
+    "question": "A text feature unique to many websites is…",
+    "type": "multiple",
+    "options": [
+      "A hand-numbered plate",
+      "A paper dust jacket",
+      "A stitched binding",
+      "A hyperlink that jumps to another page or section"
+    ],
+    "correct": "A hyperlink that jumps to another page or section",
+    "fact": "Links, menus, and search boxes are digital text features. They change how you navigate information.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n092",
+    "question": "When you synthesize two articles, you…",
+    "type": "multiple",
+    "options": [
+      "Ignore dates and authors",
+      "Choose the prettier title and stop",
+      "Copy the longer one",
+      "Combine ideas from both to form a fuller understanding"
+    ],
+    "correct": "Combine ideas from both to form a fuller understanding",
+    "fact": "Synthesis is more than summary. You put pieces together: where they agree, clash, and fill each other’s gaps.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n093",
+    "question": "A generalization is weak when…",
+    "type": "multiple",
+    "options": [
+      "It quotes a primary letter",
+      "It uses all or none with too little evidence",
+      "It names a specific date and source",
+      "It limits the claim to one study"
+    ],
+    "correct": "It uses all or none with too little evidence",
+    "fact": "All sixth graders hate running is a shaky generalization. Better: In our survey, most students preferred soccer.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n094",
+    "question": "Skimming is useful when you…",
+    "type": "multiple",
+    "options": [
+      "Must catch every statistic for a quote",
+      "Are reciting a poem from memory",
+      "Need the gist quickly — titles, headings, first sentences",
+      "Are proofreading commas"
+    ],
+    "correct": "Need the gist quickly — titles, headings, first sentences",
+    "fact": "Skim to preview or decide if a text is worth a slow read. Scan when you hunt one fact.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n095",
+    "question": "Scanning is useful when you…",
+    "type": "multiple",
+    "options": [
+      "Are analyzing tone word by word",
+      "Hunt a specific name, date, or number",
+      "Want to enjoy every image in order",
+      "Need to memorize the theme"
+    ],
+    "correct": "Hunt a specific name, date, or number",
+    "fact": "Your eyes jump until the target pops out. Scanning is search, not deep comprehension.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n096",
+    "question": "A topic sentence usually…",
+    "type": "multiple",
+    "options": [
+      "Is the last word of the book",
+      "Lists the author’s hobbies",
+      "Must be a question",
+      "States the paragraph’s main idea, often near the start"
+    ],
+    "correct": "States the paragraph’s main idea, often near the start",
+    "fact": "The other sentences should support that topic sentence. If they wander, the paragraph has two jobs at once.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n097",
+    "question": "An implied main idea is…",
+    "type": "multiple",
+    "options": [
+      "Never stated in one sentence; you have to put it together",
+      "The same as the page number",
+      "Printed in bold in the title",
+      "In every case the first word"
+    ],
+    "correct": "Never stated in one sentence; you have to put it together",
+    "fact": "Some authors show instead of tell. Add the details and ask what point they all serve.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n098",
+    "question": "A stereotype in a story is…",
+    "type": "multiple",
+    "options": [
+      "A type of meter",
+      "A primary source",
+      "A flat, oversimplified picture of a group of people",
+      "A carefully individualized character"
+    ],
+    "correct": "A flat, oversimplified picture of a group of people",
+    "fact": "If every member of a group acts the same, you may be looking at a stereotype rather than a person.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n099",
+    "question": "The moral of a fable is…",
+    "type": "multiple",
+    "options": [
+      "The rhyme scheme",
+      "A list of animals",
+      "The name of the publisher",
+      "The lesson the story is built to teach"
+    ],
+    "correct": "The lesson the story is built to teach",
+    "fact": "Slow and steady wins the race is a moral. Theme in a longer story is often less preachy and more complex.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n100",
+    "question": "A memoir differs from a novel because a memoir…",
+    "type": "multiple",
+    "options": [
+      "Claims to tell truth from the author’s life",
+      "Cannot use first person",
+      "Has no setting",
+      "Must include dragons"
+    ],
+    "correct": "Claims to tell truth from the author’s life",
+    "fact": "Novels are invented. Memoirs are nonfiction, even when they use story tools like scenes and dialogue.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n101",
+    "question": "When a text says however, the author is probably about to…",
+    "type": "multiple",
+    "options": [
+      "Give an example of the same idea",
+      "End the book",
+      "Define a single noun",
+      "Contrast or limit the idea just given"
+    ],
+    "correct": "Contrast or limit the idea just given",
+    "fact": "However, but, and yet are contrast signals. Slow down; the idea is about to turn.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n102",
+    "question": "When a text says for instance, expect…",
+    "type": "multiple",
+    "options": [
+      "A list of stage directions",
+      "A brand-new opposite claim",
+      "A specific example of the idea just stated",
+      "The resolution of a novel"
+    ],
+    "correct": "A specific example of the idea just stated",
+    "fact": "For instance and for example unpack a general statement with a case you can picture.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n103",
+    "question": "A heading that asks a question often…",
+    "type": "multiple",
+    "options": [
+      "Replaces the glossary",
+      "Means the article has no facts",
+      "Is the climax of a play",
+      "Signals that the section will answer it"
+    ],
+    "correct": "Signals that the section will answer it",
+    "fact": "Why do volcanoes erupt? as a heading is a promise: the next paragraphs should explain.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n104",
+    "question": "In a play, stage directions usually tell…",
+    "type": "multiple",
+    "options": [
+      "How actors should move, speak, or use the space",
+      "The author’s childhood address",
+      "The ISBN",
+      "The glossary definitions"
+    ],
+    "correct": "How actors should move, speak, or use the space",
+    "fact": "Stage directions (often italic) are not spoken aloud. They guide movement, emotion, and sometimes lighting.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n105",
+    "question": "A monologue is…",
+    "type": "multiple",
+    "options": [
+      "A silent scene with no words",
+      "A list of props",
+      "A long speech by one character",
+      "The intermission"
+    ],
+    "correct": "A long speech by one character",
+    "fact": "One character holds the floor. An aside is a short remark to the audience; a soliloquy is thinking aloud, often alone.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n106",
+    "question": "A soliloquy is…",
+    "type": "multiple",
+    "options": [
+      "A character thinking aloud, usually alone on stage",
+      "The program’s ad page",
+      "A fight scene with no words",
+      "A type of index"
+    ],
+    "correct": "A character thinking aloud, usually alone on stage",
+    "fact": "Hamlet’s “To be or not to be” is a soliloquy. We hear a private mind; other characters typically do not.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n107",
+    "question": "Comparing theme across two stories, look at…",
+    "type": "multiple",
+    "options": [
+      "The color of the endpapers",
+      "How each author develops the idea through plot and character",
+      "Who has more adjectives",
+      "Which book is heavier"
+    ],
+    "correct": "How each author develops the idea through plot and character",
+    "fact": "Same message, different stories: conflict, choices, and endings show how the theme is built.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n108",
+    "question": "A text’s audience is…",
+    "type": "multiple",
+    "options": [
+      "a random last sentence",
+      "The group of readers the author seems to have in mind",
+      "The page numbers",
+      "In every case every human on Earth"
+    ],
+    "correct": "The group of readers the author seems to have in mind",
+    "fact": "Word choice, examples, and jokes shift if the audience is kids, voters, or scientists. Audience shapes tone.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n109",
+    "question": "A reliable website for school research usually…",
+    "type": "multiple",
+    "options": [
+      "Names an author or organization and shows sources or a date",
+      "Has the brightest ads",
+      "Uses exclamation points",
+      "Hides who wrote it"
+    ],
+    "correct": "Names an author or organization and shows sources or a date",
+    "fact": "Ask: who wrote this, when, and how do they know? Museums, encyclopedias, and .gov/.edu pages are often stronger starts.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n110",
+    "question": "Paraphrase vs. quote: you should quote when…",
+    "type": "multiple",
+    "options": [
+      "The original wording itself matters",
+      "You want to avoid giving credit",
+      "The sentence is boring",
+      "You lost the author’s name"
+    ],
+    "correct": "The original wording itself matters",
+    "fact": "Quote a striking phrase or a precise definition. Paraphrase ordinary information — and still cite it.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n111",
+    "question": "A timeline in nonfiction is useful because it…",
+    "type": "multiple",
+    "options": [
+      "Is decorative",
+      "Replaces all the words",
+      "Shows events in the order they happened",
+      "Hides the dates"
+    ],
+    "correct": "Shows events in the order they happened",
+    "fact": "Timelines make chronology visible so you can track sequence and cause.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n112",
+    "question": "Predicting as you read means…",
+    "type": "multiple",
+    "options": [
+      "Memorizing the glossary",
+      "Skipping to the last word",
+      "Using clues to guess what might happen next, then checking",
+      "Closing the book"
+    ],
+    "correct": "Using clues to guess what might happen next, then checking",
+    "fact": "Good predictions rest on character, conflict, and what the author has already shown.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n113",
+    "question": "A drama’s cast list…",
+    "type": "multiple",
+    "options": [
+      "Replaces stage directions",
+      "Is the climax",
+      "Is a type of metaphor",
+      "Names the characters, sometimes with a short description"
+    ],
+    "correct": "Names the characters, sometimes with a short description",
+    "fact": "Before the first line, the cast list tells you who will appear. It is a text feature of plays.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n114",
+    "question": "When an author repeats a word or image, ask…",
+    "type": "multiple",
+    "options": [
+      "How many pages are left?",
+      "Who printed the book?",
+      "What is the ISBN?",
+      "What bigger idea might that repetition be pointing to?"
+    ],
+    "correct": "What bigger idea might that repetition be pointing to?",
+    "fact": "Repetition is rarely an accident. It often builds motif, mood, or theme.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n115",
+    "question": "Why do teachers mark down a claim that has no facts under it?",
+    "type": "multiple",
+    "options": [
+      "Readers have no reason to believe it",
+      "Claims are banned in essays",
+      "Evidence belongs in math class",
+      "Titles replace reasons"
+    ],
+    "correct": "Readers have no reason to believe it",
+    "fact": "Anyone can state an opinion. Facts, examples, and quotes are what make a claim stand.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n116",
+    "question": "Historical context of a text is…",
+    "type": "multiple",
+    "options": [
+      "a random last sentence",
+      "The time, place, and events surrounding when it was written or set",
+      "the dedication page",
+      "The number of similes"
+    ],
+    "correct": "The time, place, and events surrounding when it was written or set",
+    "fact": "A speech from 1963 lands differently if you know the civil rights struggle around it.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n117",
+    "question": "A preface or foreword usually…",
+    "type": "multiple",
+    "options": [
+      "Is the last chapter’s climax",
+      "Lists page numbers",
+      "Is a type of antagonist",
+      "Comes before the main text and explains purpose or background"
+    ],
+    "correct": "Comes before the main text and explains purpose or background",
+    "fact": "Authors (or a guest writer) use a preface to say why the book exists and how to read it.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n118",
+    "question": "An afterword usually…",
+    "type": "multiple",
+    "options": [
+      "Is the table of contents",
+      "Introduces chapter one",
+      "Names the antagonist",
+      "Adds later thoughts after the main story or argument ends"
+    ],
+    "correct": "Adds later thoughts after the main story or argument ends",
+    "fact": "Afterwords can update facts, thank people, or reflect on what the story has come to mean.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n119",
+    "question": "When two narrators disagree about the same event, you should…",
+    "type": "multiple",
+    "options": [
+      "Ignore both",
+      "Compare their motives, knowledge, and possible bias",
+      "Believe whoever talks first",
+      "Count their adjectives and pick the winner"
+    ],
+    "correct": "Compare their motives, knowledge, and possible bias",
+    "fact": "People remember differently and sometimes lie. Point of view is a filter, not a camera.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n120",
+    "question": "A heading plus a map plus a caption together help you…",
+    "type": "multiple",
+    "options": [
+      "Build a fuller picture than any one feature alone",
+      "Find the rhyme scheme",
+      "Replace the need to read any sentences",
+      "Name the antagonist"
+    ],
+    "correct": "Build a fuller picture than any one feature alone",
+    "fact": "Nonfiction is a team sport: words, headings, and visuals should be read together, not as decoration.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n121",
+    "question": "The difference between retell and analyze is that analyze…",
+    "type": "multiple",
+    "options": [
+      "Explains how or why the text works, not just what happens",
+      "Names the publisher twice",
+      "Lists events in order and stops",
+      "Copies the last page"
+    ],
+    "correct": "Explains how or why the text works, not just what happens",
+    "fact": "Retell: the hero hid. Analyze: the locked-door motif shows her fear of being seen.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n122",
+    "question": "A bibliography or works-cited list…",
+    "type": "multiple",
+    "options": [
+      "Names the sources the author used",
+      "Defines every bold word",
+      "Lists the cast of a play",
+      "Is the climax of a novel"
+    ],
+    "correct": "Names the sources the author used",
+    "fact": "It lets you check the author’s work and find the original materials yourself.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n123",
+    "question": "If a news headline uses all caps and a huge claim, a careful reader…",
+    "type": "multiple",
+    "options": [
+      "Slows down and checks the actual evidence in the article",
+      "Reads the first word",
+      "Assumes it must be true",
+      "Forwards it immediately"
+    ],
+    "correct": "Slows down and checks the actual evidence in the article",
+    "fact": "Headlines sell. The body of the piece — sources, dates, and numbers — is where the truth test happens.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n124",
+    "question": "A character foil is…",
+    "type": "multiple",
+    "options": [
+      "A contrasting character who makes the protagonist’s traits stand out",
+      "A caption",
+      "The page margin",
+      "A type of setting"
+    ],
+    "correct": "A contrasting character who makes the protagonist’s traits stand out",
+    "fact": "A reckless friend can foil a cautious hero. The contrast teaches you both people more clearly.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n125",
+    "question": "Ambiguity in an ending means…",
+    "type": "multiple",
+    "options": [
+      "There is no theme",
+      "More than one reasonable interpretation is left open",
+      "The book has no characters",
+      "a random last sentence"
+    ],
+    "correct": "More than one reasonable interpretation is left open",
+    "fact": "Some authors refuse a neat bow. You still have to support your reading with details from the text.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n126",
+    "question": "A proverb is…",
+    "type": "multiple",
+    "options": [
+      "A long scientific paper",
+      "A type of hyperlink",
+      "A short traditional saying that offers advice",
+      "A cast list"
+    ],
+    "correct": "A short traditional saying that offers advice",
+    "fact": "Look before you leap is a proverb. Fables often dramatize a proverb as a tiny plot.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n127",
+    "question": "When you cite a text in an essay, you should…",
+    "type": "multiple",
+    "options": [
+      "Give enough information for a reader to find the original",
+      "Hide the author’s name",
+      "Change the quote’s meaning",
+      "Skip page numbers if they are inconvenient"
+    ],
+    "correct": "Give enough information for a reader to find the original",
+    "fact": "Author, title, and location (page or site) let someone else check your work. That is the point of citing.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n128",
+    "question": "A text structured as question and answer…",
+    "type": "multiple",
+    "options": [
+      "Is in every case a novel’s climax",
+      "Hides all answers on purpose",
+      "Raises a question and then supplies an explanation",
+      "Cannot be nonfiction"
+    ],
+    "correct": "Raises a question and then supplies an explanation",
+    "fact": "FAQ pages and some science articles use Q&A so readers can jump to the part they need.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n129",
+    "question": "The difference between tone and mood is mainly…",
+    "type": "multiple",
+    "options": [
+      "They are exact synonyms in every textbook",
+      "Tone is the writer’s attitude; mood is the feeling created in you",
+      "Mood is for poems; tone is for ads",
+      "Tone is the setting; mood is the plot"
+    ],
+    "correct": "Tone is the writer’s attitude; mood is the feeling created in you",
+    "fact": "A calm tone can still create an uneasy mood if the facts are frightening. Keep the two jobs separate.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n130",
+    "question": "A round character is…",
+    "type": "multiple",
+    "options": [
+      "The same as a statistic",
+      "Named once and forgotten",
+      "A type of heading",
+      "Shown with more than one trait, like a real person"
+    ],
+    "correct": "Shown with more than one trait, like a real person",
+    "fact": "Round characters surprise you a little. Flat characters have one job: the jealous rival, the kind neighbor.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n131",
+    "question": "A flat character is…",
+    "type": "multiple",
+    "options": [
+      "Unable to speak",
+      "Built around one or two simple traits",
+      "A nonfiction caption",
+      "In every case the protagonist"
+    ],
+    "correct": "Built around one or two simple traits",
+    "fact": "Flat is not automatically bad. A story may need a one-note coach so the hero’s change stands out.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n132",
+    "question": "The difference between a memoir and an autobiography is mainly…",
+    "type": "multiple",
+    "options": [
+      "A memoir zooms in on selected experiences; an autobiography aims at a fuller life story",
+      "An autobiography cannot use I",
+      "There is no difference in any textbook",
+      "A memoir must be fiction"
+    ],
+    "correct": "A memoir zooms in on selected experiences; an autobiography aims at a fuller life story",
+    "fact": "Both are nonfiction. Memoirs choose scenes for meaning; autobiographies usually cover more years in order.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n133",
+    "question": "When a poem’s speaker is not the poet, you should…",
+    "type": "multiple",
+    "options": [
+      "Ignore the pronouns",
+      "Skip the title",
+      "Assume every I is the author’s diary",
+      "Treat the speaker as a character created for the poem"
+    ],
+    "correct": "Treat the speaker as a character created for the poem",
+    "fact": "Poets invent voices. The I in a poem can be a soldier, a river, or a child — not automatically the writer.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n134",
+    "question": "A refrain in a poem or song is…",
+    "type": "multiple",
+    "options": [
+      "A type of antagonist",
+      "The poet’s birthday",
+      "A line or group of lines that returns",
+      "The ISBN"
+    ],
+    "correct": "A line or group of lines that returns",
+    "fact": "Repeating a line builds rhythm and meaning. Each return can feel different because the verses around it changed.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n135",
+    "question": "Onomatopoeia in a story helps by…",
+    "type": "multiple",
+    "options": [
+      "Letting you hear the action in the word itself, like crash",
+      "Defining a glossary term",
+      "Naming the publisher",
+      "Listing page numbers"
+    ],
+    "correct": "Letting you hear the action in the word itself, like crash",
+    "fact": "Buzz, hiss, and murmur imitate sounds. They pull you into the scene instead of only labeling it.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n136",
+    "question": "A pun is…",
+    "type": "multiple",
+    "options": [
+      "A stage direction",
+      "A joke that plays on two meanings or similar sounds of a word",
+      "A type of index",
+      "A primary source"
+    ],
+    "correct": "A joke that plays on two meanings or similar sounds of a word",
+    "fact": "Lettuce celebrate uses lettuce/let us. Puns are wordplay — sometimes groan-worthy on purpose.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n137",
+    "question": "An oxymoron is…",
+    "type": "multiple",
+    "options": [
+      "A long speech in a play",
+      "A list of sources",
+      "Two opposite words placed together, like deafening silence",
+      "A map legend"
+    ],
+    "correct": "Two opposite words placed together, like deafening silence",
+    "fact": "The clash is the point. Bittersweet and living dead force you to hold two ideas at once.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n138",
+    "question": "A paradox is…",
+    "type": "multiple",
+    "options": [
+      "A cast list",
+      "The climax’s page number",
+      "A statement that seems impossible but hints at a truth",
+      "A type of caption"
+    ],
+    "correct": "A statement that seems impossible but hints at a truth",
+    "fact": "You have to lose yourself to find yourself sounds broken until you think about growing up.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n139",
+    "question": "When you annotate a text, you…",
+    "type": "multiple",
+    "options": [
+      "Mark questions, key ideas, and reactions in the margins",
+      "Cover the pictures",
+      "Copy the whole chapter by hand",
+      "Skip every heading"
+    ],
+    "correct": "Mark questions, key ideas, and reactions in the margins",
+    "fact": "Annotations are thinking on paper. They make rereading and essay evidence much faster.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n140",
+    "question": "A text’s thesis in nonfiction is closest to…",
+    "type": "multiple",
+    "options": [
+      "The last word",
+      "The prettiest sentence",
+      "The central claim the whole piece is built to support",
+      "a random last sentence"
+    ],
+    "correct": "The central claim the whole piece is built to support",
+    "fact": "If you cannot state the thesis in one sentence, you may still be listing topics instead of the point.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n141",
+    "question": "When an author uses statistics, a careful reader asks…",
+    "type": "multiple",
+    "options": [
+      "Who measured this, when, and does it actually fit the claim?",
+      "Whether the number is even",
+      "How big the number’s font is",
+      "If the number rhymes"
+    ],
+    "correct": "Who measured this, when, and does it actually fit the claim?",
+    "fact": "A percent without a source or a date can mislead. Numbers need context the same way quotes do.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n142",
+    "question": "A testimonial as propaganda is…",
+    "type": "multiple",
+    "options": [
+      "Giving two fair sides",
+      "Citing a controlled study",
+      "Defining a word",
+      "Using a famous or admired person to sell an idea"
+    ],
+    "correct": "Using a famous or admired person to sell an idea",
+    "fact": "A celebrity saying “I use this” is not the same as evidence it works. Ask what they actually know.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n143",
+    "question": "Card stacking as propaganda means…",
+    "type": "multiple",
+    "options": [
+      "Showing only the facts that help one side",
+      "Shuffling a deck in a story",
+      "Citing both sides equally",
+      "Listing every counterargument fairly"
+    ],
+    "correct": "Showing only the facts that help one side",
+    "fact": "If the article never mentions a downside, you may be looking at card stacking. Hunt for what was left out.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n144",
+    "question": "A glossary bold word in the main text is a hint to…",
+    "type": "multiple",
+    "options": [
+      "Look up that term at the back if you need a precise meaning",
+      "Ignore the definition",
+      "Skip the paragraph",
+      "Assume it is the antagonist"
+    ],
+    "correct": "Look up that term at the back if you need a precise meaning",
+    "fact": "Authors bold terms they think you will need. The glossary is there so you do not guess.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n145",
+    "question": "Comparing a news article and an editorial on the same event, expect the editorial to…",
+    "type": "multiple",
+    "options": [
+      "Argue a position, not only report what happened",
+      "Have no author",
+      "List sports scores",
+      "Avoid all adjectives"
+    ],
+    "correct": "Argue a position, not only report what happened",
+    "fact": "News aims to inform; editorials aim to persuade. Labels on the page should match the job.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n146",
+    "question": "A memoir’s “I” is still worth questioning because…",
+    "type": "multiple",
+    "options": [
+      "Memoirs are secretly novels",
+      "Authors cannot remember anything",
+      "Memory is selective and the author has a point of view",
+      "First person is in no case nonfiction"
+    ],
+    "correct": "Memory is selective and the author has a point of view",
+    "fact": "People forget, polish, and justify. Memoir is true-as-remembered, not a courtroom transcript.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n147",
+    "question": "When a story ends with a surprise that was hinted earlier, that is often…",
+    "type": "multiple",
+    "options": [
+      "A table of contents",
+      "A primary source",
+      "A glossary",
+      "Foreshadowing paying off"
+    ],
+    "correct": "Foreshadowing paying off",
+    "fact": "Good twists feel surprising and inevitable. The hints were there if you were watching.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n148",
+    "question": "A character’s voice is…",
+    "type": "multiple",
+    "options": [
+      "The chapter number",
+      "The way that character’s words sound — vocabulary, rhythm, attitude",
+      "The narrator’s font",
+      "How loud they shout"
+    ],
+    "correct": "The way that character’s words sound — vocabulary, rhythm, attitude",
+    "fact": "A six-year-old and a professor should not talk alike unless the author is making a joke. Voice is identity.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n149",
+    "question": "In informational text, a diagram is useful when…",
+    "type": "multiple",
+    "options": [
+      "The author has no facts",
+      "You want to skip all labels",
+      "The plot needs a climax",
+      "Parts and relationships are easier to see than to describe in sentences"
+    ],
+    "correct": "Parts and relationships are easier to see than to describe in sentences",
+    "fact": "Read the title, labels, and caption — not just the picture. Diagrams are text, too.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n150",
+    "question": "A pie chart is best for showing…",
+    "type": "multiple",
+    "options": [
+      "A rhyme scheme",
+      "A character’s feelings",
+      "Parts of a whole",
+      "Change over many years"
+    ],
+    "correct": "Parts of a whole",
+    "fact": "Slices add to 100%. Use a line graph for change over time and a bar graph for comparing amounts.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n151",
+    "question": "A line graph is best for showing…",
+    "type": "multiple",
+    "options": [
+      "A poem’s meter",
+      "A cast list",
+      "How a quantity changes over time",
+      "Parts of a single pie"
+    ],
+    "correct": "How a quantity changes over time",
+    "fact": "The left-to-right axis is usually time. Ask what each axis is measuring before you read the “story” of the line.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n152",
+    "question": "When two characters want the same goal, the conflict is often…",
+    "type": "multiple",
+    "options": [
+      "Character versus character",
+      "Character versus self",
+      "Character versus nature",
+      "No conflict at all"
+    ],
+    "correct": "Character versus character",
+    "fact": "Two people, one prize (or one truth). That external clash can still reveal internal fears.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n153",
+    "question": "A story’s point of view can change how fair a character seems because…",
+    "type": "multiple",
+    "options": [
+      "We only get some minds and some facts",
+      "Covers decide the villain",
+      "Fonts control morality",
+      "Page numbers decide guilt"
+    ],
+    "correct": "We only get some minds and some facts",
+    "fact": "A first-person thief can sound reasonable. Switch narrators and the same acts look different.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n154",
+    "question": "An epilogue is…",
+    "type": "multiple",
+    "options": [
+      "A type of antagonist",
+      "The ISBN",
+      "The first chapter",
+      "A short section after the main ending that shows later results"
+    ],
+    "correct": "A short section after the main ending that shows later results",
+    "fact": "Epilogues answer “what happened after.” They are optional; some stories are stronger without them.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n155",
+    "question": "A prologue is…",
+    "type": "multiple",
+    "options": [
+      "The last page’s moral",
+      "A short section before chapter one that sets up the story",
+      "A glossary",
+      "A cast list in a play"
+    ],
+    "correct": "A short section before chapter one that sets up the story",
+    "fact": "Prologues can show an earlier crime, a future glimpse, or a narrator’s warning. Then chapter one begins.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n156",
+    "question": "When you cite evidence in a short-answer, you should…",
+    "type": "multiple",
+    "options": [
+      "Give your opinion",
+      "Paste a whole page with no comment",
+      "Name the font",
+      "Use a precise detail or quote and explain how it supports your point"
+    ],
+    "correct": "Use a precise detail or quote and explain how it supports your point",
+    "fact": "Evidence + explanation is the pair. A quote alone is not a complete answer.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n157",
+    "question": "A text that presents both benefits and drawbacks of a plan is using…",
+    "type": "multiple",
+    "options": [
+      "Bandwagon",
+      "A more balanced argument (sometimes pro/con structure)",
+      "Name-calling",
+      "Card stacking"
+    ],
+    "correct": "A more balanced argument (sometimes pro/con structure)",
+    "fact": "Listing both sides does not mean the author has no claim. Watch which side gets stronger evidence.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n158",
+    "question": "The difference between a myth and a legend is often that a legend…",
+    "type": "multiple",
+    "options": [
+      "Cannot be written down",
+      "Must include gods creating the world",
+      "Is tied more closely to a (maybe exaggerated) historical person or place",
+      "Is a lab report"
+    ],
+    "correct": "Is tied more closely to a (maybe exaggerated) historical person or place",
+    "fact": "King Arthur stories are often called legends. Creation-of-the-world stories are more often called myths. The line can be fuzzy.",
+    "difficulty": 3,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n159",
+    "question": "A reader’s schema is…",
+    "type": "multiple",
+    "options": [
+      "The background knowledge you bring to a text",
+      "The publisher’s address",
+      "The page margin",
+      "A type of antagonist"
+    ],
+    "correct": "The background knowledge you bring to a text",
+    "fact": "If you already know what a tide is, a coastal story makes more sense. Good readers notice when they need more schema.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n160",
+    "question": "When a word looks like __this__ in a novel, it often shows…",
+    "type": "multiple",
+    "options": [
+      "A caption",
+      "A printing error every time",
+      "Emphasis, a title, or a character’s thought — check the pattern",
+      "The antagonist’s name"
+    ],
+    "correct": "Emphasis, a title, or a character’s thought — check the pattern",
+    "fact": "Authors train you. If thoughts were italic in chapter one, they probably still are in chapter ten.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n161",
+    "question": "A cliffhanger ending of a chapter is meant to…",
+    "type": "multiple",
+    "options": [
+      "Raise tension so you want to keep reading",
+      "List sources",
+      "a random last sentence",
+      "Define a glossary word"
+    ],
+    "correct": "Raise tension so you want to keep reading",
+    "fact": "A door opens; a name is spoken; the chapter stops. The unresolved question is the hook.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n162",
+    "question": "The difference between a biography and a profile article is mainly…",
+    "type": "multiple",
+    "options": [
+      "A biography covers a life more fully; a profile snapshots a person now",
+      "There is no difference",
+      "Profiles are in every case fiction",
+      "Biographies cannot use facts"
+    ],
+    "correct": "A biography covers a life more fully; a profile snapshots a person now",
+    "fact": "Magazine profiles zoom in on one moment or project. Book-length biographies zoom out across years.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-n163",
+    "question": "When headings in an article are all questions, the author probably wants you to…",
+    "type": "multiple",
+    "options": [
+      "Treat it as a novel’s climax",
+      "Read each section as an answer to that question",
+      "Ignore the facts",
+      "Skip the questions"
+    ],
+    "correct": "Read each section as an answer to that question",
+    "fact": "Turn the heading into your purpose: I am reading to find out why bees are declining.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "g6-read-fill001",
+    "question": "A story told by an all-knowing narrator who can enter many minds is using…",
+    "type": "multiple",
+    "options": [
+      "second-person",
+      "third-person limited to one character",
+      "third-person omniscient point of view",
+      "first-person"
+    ],
+    "correct": "third-person omniscient point of view",
+    "fact": "Omniscient means all-knowing: the narrator can tell you what Maya fears and what Luis hopes in one scene.",
+    "difficulty": 2,
+    "tier": "onlevel"
+  }
+]
