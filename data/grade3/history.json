@@ -12,7 +12,8 @@
     "correct": "Power shared between national and state governments",
     "fact": "Federalism splits power between the national government and the states — Washington, D.C. handles some jobs; states handle others.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-002",
@@ -27,7 +28,8 @@
     "correct": "Workers and their skills",
     "fact": "Human resources are people and their skills. A teacher’s knowledge and a carpenter’s hands are human resources.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-003",
@@ -42,7 +44,8 @@
     "correct": "Machines and factories changing work",
     "fact": "The Industrial Revolution replaced a lot of hand work with machines and factories. Cities grew, and the way people worked changed forever.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-004",
@@ -57,7 +60,8 @@
     "correct": "Original colonies",
     "fact": "The original 13 colonies were British settlements that became the first states after the Revolution.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-006",
@@ -72,7 +76,8 @@
     "correct": "Move to a new country to live",
     "fact": "An immigrant is someone who moves to a new country to live permanently.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-007",
@@ -87,7 +92,8 @@
     "correct": "George Washington",
     "fact": "George Washington was the first U.S. President (1789–1797). He led the Continental Army and later set many traditions for the office.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-008",
@@ -102,7 +108,8 @@
     "correct": "To help keep people safe and treat others fairly",
     "fact": "Community laws help keep people safe and treat others fairly — speed limits, stealing laws, and park rules are everyday examples.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "civics"
   },
   {
     "id": "g3-hist-009",
@@ -117,7 +124,8 @@
     "correct": "Freedom and welcome",
     "fact": "The Statue of Liberty stands in New York Harbor as a symbol of freedom and welcome.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-010",
@@ -132,7 +140,8 @@
     "correct": "What happened in the past and how it shaped today",
     "fact": "Studying history helps us understand what happened in the past and how it shaped today’s laws, borders, and holidays.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-011",
@@ -147,7 +156,8 @@
     "correct": "1861–1865",
     "fact": "Yes — 1861–1865. The Civil War was a fight over the nation's future, including slavery and unity.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-012",
@@ -162,7 +172,8 @@
     "correct": "The President (with Senate confirmation)",
     "fact": "Courts help settle disagreements using laws — The President (with Senate confirmation).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-013",
@@ -177,7 +188,8 @@
     "correct": "A modern textbook about the past",
     "fact": "A secondary source is made later and interprets the past — a textbook, biography, or documentary about an event the author did not live through.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-014",
@@ -192,7 +204,8 @@
     "correct": "Judicial (courts)",
     "fact": "The judicial branch interprets laws — the Supreme Court heads this branch.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-015",
@@ -207,7 +220,8 @@
     "correct": "A city area with many people and buildings",
     "fact": "An urban area is a city: many people, buildings, streets, and jobs packed closer together than in the countryside.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-016",
@@ -222,7 +236,8 @@
     "correct": "Choosing the President",
     "fact": "Elections choose leaders; the Electoral College is part of choosing the U.S. president — Choosing the President.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-017",
@@ -237,7 +252,8 @@
     "correct": "Leading nonviolent civil rights protests",
     "fact": "Martin Luther King Jr. led the civil rights movement using peaceful protests to fight for equal rights.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-018",
@@ -252,7 +268,8 @@
     "correct": "Moving to a new country to live",
     "fact": "Immigration means moving to a new country to live. Families immigrate for work, safety, or to join relatives — and they bring culture with them.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "civics"
   },
   {
     "id": "g3-hist-019",
@@ -267,7 +284,8 @@
     "correct": "1776",
     "fact": "The Declaration of Independence was adopted on July 4, 1776. It announced that the 13 colonies were free from British rule.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-020",
@@ -282,7 +300,8 @@
     "correct": "Countryside / less crowded land",
     "fact": "A rural area is countryside — less crowded land, more space between homes, often with farms or forests.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-021",
@@ -297,7 +316,8 @@
     "correct": "Keep any branch from becoming too powerful",
     "fact": "Checks and balances let each branch stop the others from getting too strong — for example, the President can veto a bill, and Congress can override that veto.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-022",
@@ -312,7 +332,8 @@
     "correct": "Someone who settles or explores a new area",
     "fact": "Pioneers were early settlers who traveled west to build new communities on the frontier.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-023",
@@ -327,7 +348,8 @@
     "correct": "Government power comes from the citizens",
     "fact": "“We the People” in the Preamble means the government’s power comes from citizens, not from a king.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-024",
@@ -342,7 +364,8 @@
     "correct": "Freeing enslaved people in Confederate states",
     "fact": "Lincoln’s Emancipation Proclamation (1863) declared enslaved people in Confederate states free and allowed Black men to join the Union army.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-025",
@@ -357,7 +380,8 @@
     "correct": "An early permanent English settlement",
     "fact": "Jamestown, founded in 1607, was the first permanent English settlement in what became the United States.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-026",
@@ -372,7 +396,8 @@
     "correct": "Legislative, executive, and judicial",
     "fact": "Congress makes laws, the President carries them out, and the courts interpret them. Splitting the jobs keeps any one group from doing everything.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-029",
@@ -387,7 +412,8 @@
     "correct": "The Star-Spangled Banner",
     "fact": "The U.S. national anthem is The Star-Spangled Banner. Francis Scott Key wrote it in 1814 after seeing the flag still flying over Fort McHenry.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-030",
@@ -402,7 +428,8 @@
     "correct": "Three",
     "fact": "The U.S. government has three branches — legislative, executive, and judicial — so power is shared.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "civics"
   },
   {
     "id": "g3-hist-031",
@@ -417,7 +444,8 @@
     "correct": "Water, trees, or soil",
     "fact": "Natural resources come from nature: water, trees, soil, oil, and sunlight. People use them to meet needs.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-032",
@@ -432,7 +460,8 @@
     "correct": "Someone who makes goods or provides services",
     "fact": "In economics, a producer makes goods or provides services — a baker, a farmer, or a nurse.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-033",
@@ -447,7 +476,8 @@
     "correct": "The highest court in the United States",
     "fact": "Courts help settle disagreements using laws — The highest court in the United States.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-034",
@@ -462,7 +492,8 @@
     "correct": "A slant that unfairly favors one side",
     "fact": "Bias is a slant that unfairly favors one side. Every source has a point of view; good readers look for missing voices and loaded words.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-035",
@@ -477,7 +508,8 @@
     "correct": "Colonists wanted self-government and fair treatment",
     "fact": "Colonists wanted a say in their government and fair treatment. Taxes and laws passed in Britain without colonial votes helped spark the Revolution.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-036",
@@ -492,7 +524,8 @@
     "correct": "2",
     "fact": "Each state elects two senators. That is why the Senate has 100 members — 50 states × 2.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-037",
@@ -507,7 +540,8 @@
     "correct": "1776",
     "fact": "1776 is the year the 13 colonies declared independence from Britain. Americans celebrate it every Fourth of July.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-038",
@@ -522,7 +556,8 @@
     "correct": "The capital of the United States",
     "fact": "Washington, D.C. is the U.S. capital where Congress meets and the president lives — it is a federal district, not a state.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-039",
@@ -537,7 +572,8 @@
     "correct": "Executive (President)",
     "fact": "The executive branch carries out laws — the president leads this branch.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-040",
@@ -552,7 +588,8 @@
     "correct": "North, south, east, west",
     "fact": "N, S, E, and W are the four cardinal directions on a compass.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-041",
@@ -567,7 +604,8 @@
     "correct": "1914",
     "fact": "World War I began in Europe in 1914 after a web of alliances turned a regional crisis into a huge war. The U.S. joined in 1917.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-042",
@@ -582,7 +620,8 @@
     "correct": "Independence",
     "fact": "July 4 celebrates America's independence — the day the colonies declared freedom from Britain.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-043",
@@ -597,7 +636,8 @@
     "correct": "Showing distance",
     "fact": "A map scale shows how map distance relates to real distance on Earth.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "geography"
   },
   {
     "id": "g3-hist-044",
@@ -612,7 +652,8 @@
     "correct": "Following laws and helping the community",
     "fact": "Rights (like free speech) come with duties: obey laws, be honest, and look out for others. Older citizens also vote.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-045",
@@ -627,7 +668,8 @@
     "correct": "Help people stay safe and healthy",
     "fact": "Community helpers work to keep people safe, healthy, and supported.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-046",
@@ -642,7 +684,8 @@
     "correct": "Government of the whole country",
     "fact": "The U.S. government divides power so no single part controls everything — Government of the whole country.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-047",
@@ -657,7 +700,8 @@
     "correct": "Abraham Lincoln",
     "fact": "Yes — Abraham Lincoln. The Civil War was a fight over the nation's future, including slavery and unity.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-048",
@@ -672,7 +716,8 @@
     "correct": "The 13 original colonies",
     "fact": "The flag’s 13 stripes stand for the 13 original colonies that became the first U.S. states.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-049",
@@ -687,7 +732,8 @@
     "correct": "The White House in Washington, D.C.",
     "fact": "Every President since John Adams has lived at 1600 Pennsylvania Avenue. The Capitol, nearby, is where Congress meets.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-050",
@@ -702,7 +748,8 @@
     "correct": "Early English settlers seeking religious freedom",
     "fact": "The Pilgrims sailed on the Mayflower in 1620 seeking a new home — Early English settlers seeking religious freedom.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-051",
@@ -717,7 +764,8 @@
     "correct": "State population",
     "fact": "The House of Representatives is part of Congress; states send representatives based on population.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-052",
@@ -732,7 +780,8 @@
     "correct": "A mountain with four presidents carved on it",
     "fact": "Mount Rushmore shows carved faces of U.S. presidents in South Dakota.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "civics"
   },
   {
     "id": "g3-hist-053",
@@ -747,7 +796,8 @@
     "correct": "Civil War",
     "fact": "The Civil War (1861–1865) was fought over slavery and whether states could leave the Union.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-054",
@@ -762,7 +812,8 @@
     "correct": "Shared ways of life like food, language, and traditions",
     "fact": "Culture is a group’s shared way of life — food, language, beliefs, arts, and traditions passed from one generation to the next.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-055",
@@ -777,7 +828,8 @@
     "correct": "The Bill of Rights",
     "fact": "The Bill of Rights is the first ten amendments — it protects freedoms like speech, religion, and fair trials.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-056",
@@ -792,7 +844,8 @@
     "correct": "Belonging to a country with rights and responsibilities",
     "fact": "A citizen is a legal member of a country with rights and responsibilities like voting and following laws.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-057",
@@ -807,7 +860,8 @@
     "correct": "Clear author, date, evidence, and limited bias",
     "fact": "A more trustworthy site names its author, shows a date, gives evidence, and does not hide strong bias. Anyone can post online — check those clues.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-058",
@@ -822,7 +876,8 @@
     "correct": "The Capitol",
     "fact": "Congress meets in the U.S. Capitol building in Washington, D.C. The Senate and House both work in that building.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-059",
@@ -837,7 +892,8 @@
     "correct": "A route many pioneers used to travel west",
     "fact": "The Oregon Trail was a wagon route pioneers used in the 1800s to travel west toward Oregon and other new settlements.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-060",
@@ -852,7 +908,8 @@
     "correct": "Slavery and the unity of the nation",
     "fact": "The Civil War’s core issues were slavery and keeping the nation together. Eleven Southern states seceded; the Union fought to restore the United States.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-061",
@@ -867,7 +924,8 @@
     "correct": "People who died serving the country",
     "fact": "Memorial Day, on the last Monday in May, honors Americans who died while serving in the military.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-062",
@@ -882,7 +940,8 @@
     "correct": "Putting events in order",
     "fact": "A timeline shows events in the order they happened from earlier to later.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "civics"
   },
   {
     "id": "g3-hist-063",
@@ -897,7 +956,8 @@
     "correct": "It reuses materials and reduces waste",
     "fact": "Recycling reuses materials so communities throw away less and save resources — old bottles can become new ones.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "civics"
   },
   {
     "id": "g3-hist-064",
@@ -912,7 +972,8 @@
     "correct": "Three",
     "fact": "The U.S. government has three branches — legislative, executive, and judicial — so power is shared, not piled on one person.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-065",
@@ -927,7 +988,8 @@
     "correct": "The First Amendment (Bill of Rights)",
     "fact": "Freedom of speech means people may share ideas without the government choosing their words. It is one of the First Amendment freedoms.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-066",
@@ -942,7 +1004,8 @@
     "correct": "People who served in the military",
     "fact": "Veterans Day (November 11) honors everyone who has served in the U.S. military — living veterans, not only those who died.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-067",
@@ -957,7 +1020,8 @@
     "correct": "Shared features like climate or culture",
     "fact": "Regions group places that share features, such as climate, language, or landforms. “The Southwest” is a region, not one state.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-068",
@@ -972,7 +1036,8 @@
     "correct": "King George III",
     "fact": "King George III was Britain’s king during the American Revolution. Colonists listed complaints against him in the Declaration.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-069",
@@ -987,7 +1052,8 @@
     "correct": "Independence from British rule",
     "fact": "The Revolutionary War (1775–1783) won independence from Britain. The Declaration in 1776 said why the colonies were leaving.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-070",
@@ -1002,7 +1068,8 @@
     "correct": "The 1776 Declaration of Independence",
     "fact": "Congress adopted the Declaration on July 4, 1776. That is why fireworks and parades happen on that date.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-071",
@@ -1017,7 +1084,8 @@
     "correct": "Someone who buys or uses goods and services",
     "fact": "A consumer is someone who buys or uses goods and services. When you buy lunch or use a library, you are a consumer.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-072",
@@ -1032,7 +1100,8 @@
     "correct": "1787",
     "fact": "Delegates wrote the U.S. Constitution in Philadelphia in 1787 to replace the weaker Articles of Confederation with a stronger national government.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-073",
@@ -1047,7 +1116,8 @@
     "correct": "Mountain, valley, or plain",
     "fact": "A landform is a natural shape of the land — a mountain, valley, plain, plateau, or peninsula.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "civics"
   },
   {
     "id": "g3-hist-074",
@@ -1062,7 +1132,8 @@
     "correct": "To get goods and services they need or want",
     "fact": "People trade to get goods or services they do not make themselves — To get goods and services they need or want.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-075",
@@ -1077,7 +1148,8 @@
     "correct": "Two",
     "fact": "A president may be elected to only two terms (eight years). That rule is the 22nd Amendment, added after Franklin D. Roosevelt won four times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-077",
@@ -1092,7 +1164,8 @@
     "correct": "Make and follow rules for their own colony",
     "fact": "Before landing, Mayflower passengers promised to form a “civil body politic” and obey laws they made together — an early written agreement to self-govern.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-078",
@@ -1107,7 +1180,8 @@
     "correct": "Congress",
     "fact": "The Constitution gives Congress — not the President alone — the power to declare war, so that big decision is shared.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-079",
@@ -1122,7 +1196,8 @@
     "correct": "You would like it, but you can live without it",
     "fact": "Food and shelter are needs. A new video game is a want. Families budget because they cannot buy every want.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-080",
@@ -1137,7 +1212,8 @@
     "correct": "Protecting important freedoms",
     "fact": "The Bill of Rights is the first ten amendments — it protects freedoms like speech, religion, and fair trials.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-081",
@@ -1152,7 +1228,8 @@
     "correct": "2",
     "fact": "Every state, big or small, sends two senators to the U.S. Senate so states are equal there.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-082",
@@ -1167,7 +1244,8 @@
     "correct": "Override with a two-thirds vote in both houses",
     "fact": "Congress is the lawmaking branch of the U.S. government with the Senate and House.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-083",
@@ -1182,7 +1260,8 @@
     "correct": "Pay for a need or goal in the future",
     "fact": "Saving money means keeping some now so you can pay for a need or goal later — a bike, an emergency, or college.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-084",
@@ -1197,7 +1276,8 @@
     "correct": "Thomas Jefferson",
     "fact": "Thomas Jefferson wrote most of the Declaration of Independence. Congress edited it and approved it in 1776.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-085",
@@ -1212,7 +1292,8 @@
     "correct": "Legislative (Congress)",
     "fact": "The legislative branch makes laws — Congress is the legislative branch.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-086",
@@ -1227,7 +1308,8 @@
     "correct": "Not having enough of something for everyone who wants it",
     "fact": "Scarcity means there is not enough of something for everyone who wants it. That is why people have to choose and budget.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-087",
@@ -1242,7 +1324,8 @@
     "correct": "Rebuilding the nation after the Civil War",
     "fact": "Reconstruction means rebuilding the nation after the Civil War — readmitting Southern states and debating rights for formerly enslaved people.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-088",
@@ -1257,7 +1340,8 @@
     "correct": "George Washington",
     "fact": "George Washington led the Continental Army, presided over the Constitutional Convention, and became the first U.S. President.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-090",
@@ -1272,7 +1356,8 @@
     "correct": "Things people make or grow to use or sell",
     "fact": "Goods are things people make or grow to use or sell, like food or clothing.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-091",
@@ -1287,7 +1372,8 @@
     "correct": "State",
     "fact": "A U.S. state has its own government and capital city but is part of the United States.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-092",
@@ -1302,7 +1388,8 @@
     "correct": "Were the first peoples of these lands",
     "fact": "Indigenous peoples lived in America long before the United States was formed.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-093",
@@ -1317,7 +1404,8 @@
     "correct": "The United States and its ideals",
     "fact": "The American flag is a symbol of the United States and its ideals — unity, liberty, and the 50 states together.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-094",
@@ -1332,7 +1420,8 @@
     "correct": "18",
     "fact": "The 26th Amendment (1971) set the nationwide voting age at 18 for U.S. elections. Before that, many states used 21.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-095",
@@ -1347,7 +1436,8 @@
     "correct": "Helping people escape slavery on the Underground Railroad",
     "fact": "Harriet Tubman escaped slavery and then returned south again and again to guide others to freedom on the Underground Railroad.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-096",
@@ -1362,7 +1452,8 @@
     "correct": "Leading during the Civil War and ending slavery in the U.S.",
     "fact": "Abraham Lincoln led the Union during the Civil War and issued the Emancipation Proclamation. He worked to end slavery and keep the country together.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-097",
@@ -1377,7 +1468,8 @@
     "correct": "Loyalists (or Tories)",
     "fact": "Loyalists sided with Britain. Patriots wanted independence. After the war, many Loyalists left for Canada or Britain.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-098",
@@ -1392,7 +1484,8 @@
     "correct": "Veto it",
     "fact": "If the President disagrees with a bill, he or she can veto it — send it back to Congress unsigned.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-099",
@@ -1407,7 +1500,8 @@
     "correct": "Refusing to give up her bus seat in a protest for equal rights",
     "fact": "Rosa Parks refused to give up her bus seat in Montgomery, Alabama, in 1955. Her arrest helped start the Montgomery Bus Boycott for equal rights.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-100",
@@ -1422,7 +1516,8 @@
     "correct": "Writing much of the Declaration of Independence",
     "fact": "The Declaration of Independence announced that the colonies were free from British rule in 1776.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-101",
@@ -1437,7 +1532,8 @@
     "correct": "Exploring the Louisiana Territory",
     "fact": "Lewis and Clark led the Corps of Discovery (1804–1806) to map and study the Louisiana Purchase lands from the Mississippi to the Pacific.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-102",
@@ -1452,7 +1548,8 @@
     "correct": "A ship that brought Pilgrims in 1620",
     "fact": "The Pilgrims sailed on the Mayflower in 1620 seeking a new home — A ship that brought Pilgrims in 1620.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-103",
@@ -1467,7 +1564,8 @@
     "correct": "13th Amendment",
     "fact": "The 13th Amendment abolished slavery in the United States after the Civil War.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-104",
@@ -1482,7 +1580,8 @@
     "correct": "World War II",
     "fact": "Japan attacked the U.S. naval base at Pearl Harbor, Hawaii, on December 7, 1941. The next day the United States entered World War II.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-105",
@@ -1497,7 +1596,8 @@
     "correct": "Tools and machines used to make things",
     "fact": "Capital resources are tools, machines, and buildings used to make other things — a tractor, a factory, or a laptop.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-106",
@@ -1512,7 +1612,9 @@
     "correct": "Atlantic",
     "fact": "The Atlantic Ocean is east of the United States. The East Coast faces the Atlantic.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "geography",
+    "image": "assets/images/maps/oceans.svg"
   },
   {
     "id": "g3-hist-107",
@@ -1527,7 +1629,8 @@
     "correct": "Something that stands for an idea or group",
     "fact": "A symbol is something that stands for a bigger idea or group — a flag can stand for a country, a heart for love.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-108",
@@ -1542,7 +1645,8 @@
     "correct": "A letter or photo from the time",
     "fact": "A primary source was created at the time: a letter, photo, diary, speech, or artifact from the event itself.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-109",
@@ -1557,7 +1661,8 @@
     "correct": "The highest law / plan for U.S. government",
     "fact": "The Constitution is the highest law of the land. If another law conflicts with it, the Constitution wins.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-110",
@@ -1572,7 +1677,8 @@
     "correct": "They handle different community needs",
     "fact": "The U.S. government divides power so no single part controls everything — They handle different community needs.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-111",
@@ -1587,7 +1693,8 @@
     "correct": "Land the U.S. bought from France in 1803",
     "fact": "In 1803 President Jefferson bought the Louisiana Territory from France. The deal roughly doubled the size of the United States.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-112",
@@ -1602,7 +1709,8 @@
     "correct": "Revolutionary War",
     "fact": "The Revolutionary War (1775–1783) won American independence from Britain.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-113",
@@ -1617,7 +1725,8 @@
     "correct": "The Constitution",
     "fact": "The United States is made of states that share a national government — The Constitution.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-114",
@@ -1632,7 +1741,8 @@
     "correct": "4 years",
     "fact": "One presidential term is four years. The 22nd Amendment later limited a president to two elected terms.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-115",
@@ -1647,7 +1757,9 @@
     "correct": "The city where state government works",
     "fact": "A U.S. state has its own government and capital city but is part of the United States.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
   },
   {
     "id": "g3-hist-116",
@@ -1662,7 +1774,8 @@
     "correct": "Weather is day-to-day; climate is the usual pattern over time",
     "fact": "Weather is what the air is doing today (rain or sun). Climate is the usual pattern over many years (a desert climate is usually dry).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-117",
@@ -1677,7 +1790,8 @@
     "correct": "Speech, religion, press, assembly, petition",
     "fact": "The First Amendment protects five freedoms: speech, religion, the press, assembly, and petitioning the government.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-118",
@@ -1692,7 +1806,8 @@
     "correct": "A count of the population",
     "fact": "The Census is the official count of the population. The U.S. counts everyone every 10 years to see how many people live in each state.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-119",
@@ -1707,7 +1822,8 @@
     "correct": "19th Amendment",
     "fact": "An amendment is a change or addition to the Constitution; the U.S. has 27 amendments.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-120",
@@ -1722,7 +1838,8 @@
     "correct": "Strength and freedom (national symbol)",
     "fact": "The bald eagle stands for strength and freedom. It has been the U.S. national symbol since 1782.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-121",
@@ -1737,7 +1854,9 @@
     "correct": "Pacific",
     "fact": "The Pacific Ocean borders the U.S. West Coast. It is Earth’s largest ocean.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "geography",
+    "image": "assets/images/maps/oceans.svg"
   },
   {
     "id": "g3-hist-122",
@@ -1752,7 +1871,8 @@
     "correct": "What the symbols and colors mean",
     "fact": "A star might mean a capital; blue might mean water. Without the legend you are only guessing.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "geography"
   },
   {
     "id": "g3-hist-123",
@@ -1767,7 +1887,8 @@
     "correct": "A government where people have a voice",
     "fact": "A democracy is a system where citizens have a voice in choosing leaders and making decisions.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-124",
@@ -1782,7 +1903,8 @@
     "correct": "Power of government comes from citizens",
     "fact": "“We the People” in the Preamble means the government’s power comes from citizens, not from a king.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-125",
@@ -1797,7 +1919,8 @@
     "correct": "Helping Lewis and Clark as a guide",
     "fact": "Sacagawea, a Lemhi Shoshone woman, helped Lewis and Clark as a guide and interpreter across the West.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-126",
@@ -1812,7 +1935,8 @@
     "correct": "A way to record a vote",
     "fact": "A ballot is the paper or screen you use to record your vote in an election.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-127",
@@ -1827,7 +1951,8 @@
     "correct": "Fourth of July",
     "fact": "The Fourth of July is Independence Day. It marks July 4, 1776, when the colonies declared they were free from Britain.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "world"
   },
   {
     "id": "g3-hist-128",
@@ -1842,7 +1967,8 @@
     "correct": "Helpful work people do for others",
     "fact": "Services are helpful work people do for others, like teaching or fixing cars.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-129",
@@ -1857,7 +1983,8 @@
     "correct": "50 states plus a national government",
     "fact": "Each state has its own capital and laws, but all share one Constitution and one President. That mix is called federalism.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-130",
@@ -1872,7 +1999,8 @@
     "correct": "An inventor, writer, and American leader",
     "fact": "Benjamin Franklin was an inventor, writer, scientist, and American leader. He helped with the Declaration and later the Constitution.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-131",
@@ -1887,7 +2015,8 @@
     "correct": "Government of a city/town/county",
     "fact": "The U.S. government divides power so no single part controls everything — Government of a city/town/county.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-132",
@@ -1902,7 +2031,8 @@
     "correct": "The writer’s main position",
     "fact": "A claim is the writer’s main position — the point they want you to accept, which they then support with reasons and evidence.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-133",
@@ -1917,7 +2047,8 @@
     "correct": "A change or addition to the Constitution",
     "fact": "The U.S. Constitution is the supreme law that sets up the government and protects citizens' rights.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-134",
@@ -1932,7 +2063,8 @@
     "correct": "A colonial protest against tea taxes / British control",
     "fact": "At the Boston Tea Party (1773), colonists dumped British tea into Boston Harbor to protest tea taxes and British control.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-135",
@@ -1947,7 +2079,8 @@
     "correct": "City or town",
     "fact": "A mayor often helps lead a city and works with the city council.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-fill001",
@@ -1962,7 +2095,8 @@
     "correct": "Guaranteed women the right to vote nationwide",
     "fact": "After decades of suffrage work, the 19th Amendment said states could not deny the vote because of sex. It was ratified in 1920.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-fill002",
@@ -1977,7 +2111,8 @@
     "correct": "The President",
     "fact": "The Constitution makes the President commander in chief so an elected civilian, not a general, leads the armed forces.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-fill003",
@@ -1992,7 +2127,8 @@
     "correct": "Compare map distance to real distance",
     "fact": "A scale might say 1 inch = 100 miles. You use it to estimate how far places are in real life.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "geography"
   },
   {
     "id": "g3-hist-fill004",
@@ -2007,7 +2143,8 @@
     "correct": "The Bill of Rights",
     "fact": "The Bill of Rights (1791) lists freedoms such as speech, religion, and a fair trial so government cannot take them away.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
   },
   {
     "id": "g3-hist-fill005",
@@ -2022,6 +2159,1563 @@
     "correct": "City or town",
     "fact": "Mayors lead local government. Governors lead states; the President leads the nation.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "civics"
+  },
+  {
+    "id": "grade3-history-geography-007",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Connecticut?",
+    "type": "multiple",
+    "options": [
+      "Northeast",
+      "South",
+      "Midwest",
+      "West"
+    ],
+    "correct": "Northeast",
+    "fact": "On a simple four-region map of the United States, Connecticut is grouped with the Northeast.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-008",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Maine?",
+    "type": "multiple",
+    "options": [
+      "Northeast",
+      "South",
+      "Midwest",
+      "West"
+    ],
+    "correct": "Northeast",
+    "fact": "On a simple four-region map of the United States, Maine is grouped with the Northeast.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-009",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Massachusetts?",
+    "type": "multiple",
+    "options": [
+      "Northeast",
+      "South",
+      "Midwest",
+      "West"
+    ],
+    "correct": "Northeast",
+    "fact": "On a simple four-region map of the United States, Massachusetts is grouped with the Northeast.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-010",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes New Hampshire?",
+    "type": "multiple",
+    "options": [
+      "Northeast",
+      "South",
+      "Midwest",
+      "West"
+    ],
+    "correct": "Northeast",
+    "fact": "On a simple four-region map of the United States, New Hampshire is grouped with the Northeast.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-011",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Rhode Island?",
+    "type": "multiple",
+    "options": [
+      "Northeast",
+      "South",
+      "Midwest",
+      "West"
+    ],
+    "correct": "Northeast",
+    "fact": "On a simple four-region map of the United States, Rhode Island is grouped with the Northeast.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-012",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Vermont?",
+    "type": "multiple",
+    "options": [
+      "Northeast",
+      "South",
+      "Midwest",
+      "West"
+    ],
+    "correct": "Northeast",
+    "fact": "On a simple four-region map of the United States, Vermont is grouped with the Northeast.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-013",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes New Jersey?",
+    "type": "multiple",
+    "options": [
+      "Northeast",
+      "South",
+      "Midwest",
+      "West"
+    ],
+    "correct": "Northeast",
+    "fact": "On a simple four-region map of the United States, New Jersey is grouped with the Northeast.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-014",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes New York?",
+    "type": "multiple",
+    "options": [
+      "Northeast",
+      "South",
+      "Midwest",
+      "West"
+    ],
+    "correct": "Northeast",
+    "fact": "On a simple four-region map of the United States, New York is grouped with the Northeast.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-015",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Pennsylvania?",
+    "type": "multiple",
+    "options": [
+      "Northeast",
+      "South",
+      "Midwest",
+      "West"
+    ],
+    "correct": "Northeast",
+    "fact": "On a simple four-region map of the United States, Pennsylvania is grouped with the Northeast.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-016",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Illinois?",
+    "type": "multiple",
+    "options": [
+      "Midwest",
+      "Northeast",
+      "South",
+      "West"
+    ],
+    "correct": "Midwest",
+    "fact": "On a simple four-region map of the United States, Illinois is grouped with the Midwest.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-017",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Indiana?",
+    "type": "multiple",
+    "options": [
+      "Midwest",
+      "Northeast",
+      "South",
+      "West"
+    ],
+    "correct": "Midwest",
+    "fact": "On a simple four-region map of the United States, Indiana is grouped with the Midwest.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-018",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Michigan?",
+    "type": "multiple",
+    "options": [
+      "Midwest",
+      "Northeast",
+      "South",
+      "West"
+    ],
+    "correct": "Midwest",
+    "fact": "On a simple four-region map of the United States, Michigan is grouped with the Midwest.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-019",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Ohio?",
+    "type": "multiple",
+    "options": [
+      "Midwest",
+      "Northeast",
+      "South",
+      "West"
+    ],
+    "correct": "Midwest",
+    "fact": "On a simple four-region map of the United States, Ohio is grouped with the Midwest.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-020",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Wisconsin?",
+    "type": "multiple",
+    "options": [
+      "Midwest",
+      "Northeast",
+      "South",
+      "West"
+    ],
+    "correct": "Midwest",
+    "fact": "On a simple four-region map of the United States, Wisconsin is grouped with the Midwest.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-021",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Iowa?",
+    "type": "multiple",
+    "options": [
+      "Midwest",
+      "Northeast",
+      "South",
+      "West"
+    ],
+    "correct": "Midwest",
+    "fact": "On a simple four-region map of the United States, Iowa is grouped with the Midwest.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-022",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Kansas?",
+    "type": "multiple",
+    "options": [
+      "Midwest",
+      "Northeast",
+      "South",
+      "West"
+    ],
+    "correct": "Midwest",
+    "fact": "On a simple four-region map of the United States, Kansas is grouped with the Midwest.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-023",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Minnesota?",
+    "type": "multiple",
+    "options": [
+      "Midwest",
+      "Northeast",
+      "South",
+      "West"
+    ],
+    "correct": "Midwest",
+    "fact": "On a simple four-region map of the United States, Minnesota is grouped with the Midwest.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-024",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Missouri?",
+    "type": "multiple",
+    "options": [
+      "Midwest",
+      "Northeast",
+      "South",
+      "West"
+    ],
+    "correct": "Midwest",
+    "fact": "On a simple four-region map of the United States, Missouri is grouped with the Midwest.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-025",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Nebraska?",
+    "type": "multiple",
+    "options": [
+      "Midwest",
+      "Northeast",
+      "South",
+      "West"
+    ],
+    "correct": "Midwest",
+    "fact": "On a simple four-region map of the United States, Nebraska is grouped with the Midwest.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-026",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes North Dakota?",
+    "type": "multiple",
+    "options": [
+      "Midwest",
+      "Northeast",
+      "South",
+      "West"
+    ],
+    "correct": "Midwest",
+    "fact": "On a simple four-region map of the United States, North Dakota is grouped with the Midwest.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-027",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes South Dakota?",
+    "type": "multiple",
+    "options": [
+      "Midwest",
+      "Northeast",
+      "South",
+      "West"
+    ],
+    "correct": "Midwest",
+    "fact": "On a simple four-region map of the United States, South Dakota is grouped with the Midwest.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-028",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Delaware?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, Delaware is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-029",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Florida?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, Florida is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-030",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Georgia?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, Georgia is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-031",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Maryland?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, Maryland is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-032",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes North Carolina?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, North Carolina is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-033",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes South Carolina?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, South Carolina is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-034",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Virginia?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, Virginia is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-035",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes West Virginia?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, West Virginia is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-036",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Alabama?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, Alabama is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-037",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Kentucky?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, Kentucky is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-038",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Mississippi?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, Mississippi is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-039",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Tennessee?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, Tennessee is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-040",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Arkansas?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, Arkansas is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-041",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Louisiana?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, Louisiana is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-042",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Oklahoma?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, Oklahoma is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-043",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Texas?",
+    "type": "multiple",
+    "options": [
+      "South",
+      "Northeast",
+      "Midwest",
+      "West"
+    ],
+    "correct": "South",
+    "fact": "On a simple four-region map of the United States, Texas is grouped with the South.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-044",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Arizona?",
+    "type": "multiple",
+    "options": [
+      "West",
+      "Northeast",
+      "South",
+      "Midwest"
+    ],
+    "correct": "West",
+    "fact": "On a simple four-region map of the United States, Arizona is grouped with the West.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-045",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Colorado?",
+    "type": "multiple",
+    "options": [
+      "West",
+      "Northeast",
+      "South",
+      "Midwest"
+    ],
+    "correct": "West",
+    "fact": "On a simple four-region map of the United States, Colorado is grouped with the West.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-046",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Idaho?",
+    "type": "multiple",
+    "options": [
+      "West",
+      "Northeast",
+      "South",
+      "Midwest"
+    ],
+    "correct": "West",
+    "fact": "On a simple four-region map of the United States, Idaho is grouped with the West.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-047",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Montana?",
+    "type": "multiple",
+    "options": [
+      "West",
+      "Northeast",
+      "South",
+      "Midwest"
+    ],
+    "correct": "West",
+    "fact": "On a simple four-region map of the United States, Montana is grouped with the West.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-048",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Nevada?",
+    "type": "multiple",
+    "options": [
+      "West",
+      "Northeast",
+      "South",
+      "Midwest"
+    ],
+    "correct": "West",
+    "fact": "On a simple four-region map of the United States, Nevada is grouped with the West.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-049",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes New Mexico?",
+    "type": "multiple",
+    "options": [
+      "West",
+      "Northeast",
+      "South",
+      "Midwest"
+    ],
+    "correct": "West",
+    "fact": "On a simple four-region map of the United States, New Mexico is grouped with the West.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-geography-050",
+    "question": "On a simple map that groups the states into Northeast, South, Midwest, and West, which group includes Utah?",
+    "type": "multiple",
+    "options": [
+      "West",
+      "Northeast",
+      "South",
+      "Midwest"
+    ],
+    "correct": "West",
+    "fact": "On a simple four-region map of the United States, Utah is grouped with the West.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "geography",
+    "image": "assets/images/maps/united-states.svg"
+  },
+  {
+    "id": "grade3-history-world-002",
+    "question": "What is the capital of France?",
+    "type": "multiple",
+    "options": [
+      "Paris",
+      "Mexico City",
+      "Ottawa",
+      "Tokyo"
+    ],
+    "correct": "Paris",
+    "fact": "Paris is the capital of France. The Eiffel Tower stands in Paris.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-003",
+    "question": "Which continent is France on?",
+    "type": "multiple",
+    "options": [
+      "Europe",
+      "Africa",
+      "Antarctica",
+      "Asia"
+    ],
+    "correct": "Europe",
+    "fact": "France is on the continent of Europe. The Eiffel Tower stands in Paris.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-004",
+    "question": "What is the capital of Mexico?",
+    "type": "multiple",
+    "options": [
+      "Mexico City",
+      "Ottawa",
+      "Tokyo",
+      "Beijing"
+    ],
+    "correct": "Mexico City",
+    "fact": "Mexico City is the capital of Mexico. Mexico is the country just south of the United States.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-005",
+    "question": "Which continent is Mexico on?",
+    "type": "multiple",
+    "options": [
+      "North America",
+      "Antarctica",
+      "Asia",
+      "Australia"
+    ],
+    "correct": "North America",
+    "fact": "Mexico is on the continent of North America. Mexico is the country just south of the United States.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-006",
+    "question": "What is the capital of Canada?",
+    "type": "multiple",
+    "options": [
+      "Ottawa",
+      "Tokyo",
+      "Beijing",
+      "Rome"
+    ],
+    "correct": "Ottawa",
+    "fact": "Ottawa is the capital of Canada. Canada is the country just north of the United States.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-007",
+    "question": "Which continent is Canada on?",
+    "type": "multiple",
+    "options": [
+      "North America",
+      "Asia",
+      "Australia",
+      "Europe"
+    ],
+    "correct": "North America",
+    "fact": "Canada is on the continent of North America. Canada is the country just north of the United States.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-008",
+    "question": "What is the capital of Japan?",
+    "type": "multiple",
+    "options": [
+      "Tokyo",
+      "Beijing",
+      "Rome",
+      "Cairo"
+    ],
+    "correct": "Tokyo",
+    "fact": "Tokyo is the capital of Japan. Japan is a country of islands in the Pacific Ocean.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-009",
+    "question": "Which continent is Japan on?",
+    "type": "multiple",
+    "options": [
+      "Asia",
+      "Europe",
+      "North America",
+      "South America"
+    ],
+    "correct": "Asia",
+    "fact": "Japan is on the continent of Asia. Japan is a country of islands in the Pacific Ocean.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-010",
+    "question": "What is the capital of China?",
+    "type": "multiple",
+    "options": [
+      "Beijing",
+      "Rome",
+      "Cairo",
+      "Nairobi"
+    ],
+    "correct": "Beijing",
+    "fact": "Beijing is the capital of China. The Great Wall is in China.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-011",
+    "question": "Which continent is China on?",
+    "type": "multiple",
+    "options": [
+      "Asia",
+      "North America",
+      "South America",
+      "Africa"
+    ],
+    "correct": "Asia",
+    "fact": "China is on the continent of Asia. The Great Wall is in China.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-012",
+    "question": "What is the capital of Italy?",
+    "type": "multiple",
+    "options": [
+      "Rome",
+      "Cairo",
+      "Nairobi",
+      "Brasilia"
+    ],
+    "correct": "Rome",
+    "fact": "Rome is the capital of Italy. The city of Rome is in Italy.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-013",
+    "question": "Which continent is Italy on?",
+    "type": "multiple",
+    "options": [
+      "Europe",
+      "South America",
+      "Africa",
+      "Antarctica"
+    ],
+    "correct": "Europe",
+    "fact": "Italy is on the continent of Europe. The city of Rome is in Italy.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-014",
+    "question": "What is the capital of Egypt?",
+    "type": "multiple",
+    "options": [
+      "Cairo",
+      "Nairobi",
+      "Brasilia",
+      "Madrid"
+    ],
+    "correct": "Cairo",
+    "fact": "Cairo is the capital of Egypt. The Nile River runs through Egypt.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-015",
+    "question": "Which continent is Egypt on?",
+    "type": "multiple",
+    "options": [
+      "Africa",
+      "Antarctica",
+      "Asia",
+      "Australia"
+    ],
+    "correct": "Africa",
+    "fact": "Egypt is on the continent of Africa. The Nile River runs through Egypt.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-016",
+    "question": "What is the capital of Kenya?",
+    "type": "multiple",
+    "options": [
+      "Nairobi",
+      "Brasilia",
+      "Madrid",
+      "London"
+    ],
+    "correct": "Nairobi",
+    "fact": "Nairobi is the capital of Kenya. Kenya is a country in East Africa.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-017",
+    "question": "Which continent is Kenya on?",
+    "type": "multiple",
+    "options": [
+      "Africa",
+      "Asia",
+      "Australia",
+      "Europe"
+    ],
+    "correct": "Africa",
+    "fact": "Kenya is on the continent of Africa. Kenya is a country in East Africa.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-018",
+    "question": "What is the capital of Brazil?",
+    "type": "multiple",
+    "options": [
+      "Brasilia",
+      "Madrid",
+      "London",
+      "Berlin"
+    ],
+    "correct": "Brasilia",
+    "fact": "Brasilia is the capital of Brazil. Brazil is the largest country in South America.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-019",
+    "question": "Which continent is Brazil on?",
+    "type": "multiple",
+    "options": [
+      "South America",
+      "Asia",
+      "Australia",
+      "Europe"
+    ],
+    "correct": "South America",
+    "fact": "Brazil is on the continent of South America. Brazil is the largest country in South America.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-020",
+    "question": "What is the capital of Spain?",
+    "type": "multiple",
+    "options": [
+      "Madrid",
+      "London",
+      "Berlin",
+      "New Delhi"
+    ],
+    "correct": "Madrid",
+    "fact": "Madrid is the capital of Spain. Spain is in southwestern Europe.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-021",
+    "question": "Which continent is Spain on?",
+    "type": "multiple",
+    "options": [
+      "Europe",
+      "Australia",
+      "North America",
+      "South America"
+    ],
+    "correct": "Europe",
+    "fact": "Spain is on the continent of Europe. Spain is in southwestern Europe.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-022",
+    "question": "What is the capital of England?",
+    "type": "multiple",
+    "options": [
+      "London",
+      "Berlin",
+      "New Delhi",
+      "Canberra"
+    ],
+    "correct": "London",
+    "fact": "London is the capital of England. London is the capital of England.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-023",
+    "question": "Which continent is England on?",
+    "type": "multiple",
+    "options": [
+      "Europe",
+      "North America",
+      "South America",
+      "Africa"
+    ],
+    "correct": "Europe",
+    "fact": "England is on the continent of Europe. London is the capital of England.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-024",
+    "question": "What is the capital of Germany?",
+    "type": "multiple",
+    "options": [
+      "Berlin",
+      "New Delhi",
+      "Canberra",
+      "Athens"
+    ],
+    "correct": "Berlin",
+    "fact": "Berlin is the capital of Germany. Berlin is the capital of Germany.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-025",
+    "question": "Which continent is Germany on?",
+    "type": "multiple",
+    "options": [
+      "Europe",
+      "South America",
+      "Africa",
+      "Antarctica"
+    ],
+    "correct": "Europe",
+    "fact": "Germany is on the continent of Europe. Berlin is the capital of Germany.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-026",
+    "question": "What is the capital of India?",
+    "type": "multiple",
+    "options": [
+      "New Delhi",
+      "Canberra",
+      "Athens",
+      "Buenos Aires"
+    ],
+    "correct": "New Delhi",
+    "fact": "New Delhi is the capital of India. India is a large country in southern Asia.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-027",
+    "question": "Which continent is India on?",
+    "type": "multiple",
+    "options": [
+      "Asia",
+      "Africa",
+      "Antarctica",
+      "Australia"
+    ],
+    "correct": "Asia",
+    "fact": "India is on the continent of Asia. India is a large country in southern Asia.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-028",
+    "question": "What is the capital of Australia?",
+    "type": "multiple",
+    "options": [
+      "Canberra",
+      "Athens",
+      "Buenos Aires",
+      "Lima"
+    ],
+    "correct": "Canberra",
+    "fact": "Canberra is the capital of Australia. Canberra is the capital of Australia, not Sydney.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-029",
+    "question": "Which continent is Australia on?",
+    "type": "multiple",
+    "options": [
+      "Australia",
+      "Antarctica",
+      "Asia",
+      "Europe"
+    ],
+    "correct": "Australia",
+    "fact": "Australia is on the continent of Australia. Canberra is the capital of Australia, not Sydney.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-030",
+    "question": "What is the capital of Greece?",
+    "type": "multiple",
+    "options": [
+      "Athens",
+      "Buenos Aires",
+      "Lima",
+      "Dublin"
+    ],
+    "correct": "Athens",
+    "fact": "Athens is the capital of Greece. Athens is a famous city in Greece.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-031",
+    "question": "Which continent is Greece on?",
+    "type": "multiple",
+    "options": [
+      "Europe",
+      "Asia",
+      "Australia",
+      "North America"
+    ],
+    "correct": "Europe",
+    "fact": "Greece is on the continent of Europe. Athens is a famous city in Greece.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-032",
+    "question": "What is the capital of Argentina?",
+    "type": "multiple",
+    "options": [
+      "Buenos Aires",
+      "Lima",
+      "Dublin",
+      "Oslo"
+    ],
+    "correct": "Buenos Aires",
+    "fact": "Buenos Aires is the capital of Argentina. Argentina is in the southern part of South America.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-033",
+    "question": "Which continent is Argentina on?",
+    "type": "multiple",
+    "options": [
+      "South America",
+      "Australia",
+      "Europe",
+      "North America"
+    ],
+    "correct": "South America",
+    "fact": "Argentina is on the continent of South America. Argentina is in the southern part of South America.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-034",
+    "question": "What is the capital of Peru?",
+    "type": "multiple",
+    "options": [
+      "Lima",
+      "Dublin",
+      "Oslo",
+      "Stockholm"
+    ],
+    "correct": "Lima",
+    "fact": "Lima is the capital of Peru. Peru is on the west coast of South America.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-035",
+    "question": "Which continent is Peru on?",
+    "type": "multiple",
+    "options": [
+      "South America",
+      "Europe",
+      "North America",
+      "Africa"
+    ],
+    "correct": "South America",
+    "fact": "Peru is on the continent of South America. Peru is on the west coast of South America.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-036",
+    "question": "What is the capital of Ireland?",
+    "type": "multiple",
+    "options": [
+      "Dublin",
+      "Oslo",
+      "Stockholm",
+      "Lisbon"
+    ],
+    "correct": "Dublin",
+    "fact": "Dublin is the capital of Ireland. Ireland is an island country northwest of mainland Europe.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-037",
+    "question": "Which continent is Ireland on?",
+    "type": "multiple",
+    "options": [
+      "Europe",
+      "South America",
+      "Africa",
+      "Antarctica"
+    ],
+    "correct": "Europe",
+    "fact": "Ireland is on the continent of Europe. Ireland is an island country northwest of mainland Europe.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-038",
+    "question": "What is the capital of Norway?",
+    "type": "multiple",
+    "options": [
+      "Oslo",
+      "Stockholm",
+      "Lisbon",
+      "Warsaw"
+    ],
+    "correct": "Oslo",
+    "fact": "Oslo is the capital of Norway. Norway is a country in northern Europe.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-039",
+    "question": "Which continent is Norway on?",
+    "type": "multiple",
+    "options": [
+      "Europe",
+      "Africa",
+      "Antarctica",
+      "Asia"
+    ],
+    "correct": "Europe",
+    "fact": "Norway is on the continent of Europe. Norway is a country in northern Europe.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-040",
+    "question": "What is the capital of Sweden?",
+    "type": "multiple",
+    "options": [
+      "Stockholm",
+      "Lisbon",
+      "Warsaw",
+      "Seoul"
+    ],
+    "correct": "Stockholm",
+    "fact": "Stockholm is the capital of Sweden. Sweden is a country in northern Europe.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-041",
+    "question": "Which continent is Sweden on?",
+    "type": "multiple",
+    "options": [
+      "Europe",
+      "Antarctica",
+      "Asia",
+      "Australia"
+    ],
+    "correct": "Europe",
+    "fact": "Sweden is on the continent of Europe. Sweden is a country in northern Europe.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-042",
+    "question": "What is the capital of Portugal?",
+    "type": "multiple",
+    "options": [
+      "Lisbon",
+      "Warsaw",
+      "Seoul",
+      "Abuja"
+    ],
+    "correct": "Lisbon",
+    "fact": "Lisbon is the capital of Portugal. Portugal sits on the Atlantic side of Spain.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-043",
+    "question": "Which continent is Portugal on?",
+    "type": "multiple",
+    "options": [
+      "Europe",
+      "Asia",
+      "Australia",
+      "North America"
+    ],
+    "correct": "Europe",
+    "fact": "Portugal is on the continent of Europe. Portugal sits on the Atlantic side of Spain.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-044",
+    "question": "What is the capital of Poland?",
+    "type": "multiple",
+    "options": [
+      "Warsaw",
+      "Seoul",
+      "Abuja",
+      "Rabat"
+    ],
+    "correct": "Warsaw",
+    "fact": "Warsaw is the capital of Poland. Poland is a country in central Europe.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-045",
+    "question": "Which continent is Poland on?",
+    "type": "multiple",
+    "options": [
+      "Europe",
+      "Australia",
+      "North America",
+      "South America"
+    ],
+    "correct": "Europe",
+    "fact": "Poland is on the continent of Europe. Poland is a country in central Europe.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-046",
+    "question": "What is the capital of South Korea?",
+    "type": "multiple",
+    "options": [
+      "Seoul",
+      "Abuja",
+      "Rabat",
+      "Santiago"
+    ],
+    "correct": "Seoul",
+    "fact": "Seoul is the capital of South Korea. South Korea is a country in East Asia.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-047",
+    "question": "Which continent is South Korea on?",
+    "type": "multiple",
+    "options": [
+      "Asia",
+      "North America",
+      "South America",
+      "Africa"
+    ],
+    "correct": "Asia",
+    "fact": "South Korea is on the continent of Asia. South Korea is a country in East Asia.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-048",
+    "question": "What is the capital of Nigeria?",
+    "type": "multiple",
+    "options": [
+      "Abuja",
+      "Rabat",
+      "Santiago",
+      "Bogota"
+    ],
+    "correct": "Abuja",
+    "fact": "Abuja is the capital of Nigeria. Nigeria is a country on the west coast of Africa.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
+  },
+  {
+    "id": "grade3-history-world-049",
+    "question": "Which continent is Nigeria on?",
+    "type": "multiple",
+    "options": [
+      "Africa",
+      "South America",
+      "Antarctica",
+      "Asia"
+    ],
+    "correct": "Africa",
+    "fact": "Nigeria is on the continent of Africa. Nigeria is a country on the west coast of Africa.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world",
+    "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "grade3-history-world-050",
+    "question": "What is the capital of Morocco?",
+    "type": "multiple",
+    "options": [
+      "Rabat",
+      "Santiago",
+      "Bogota",
+      "Quito"
+    ],
+    "correct": "Rabat",
+    "fact": "Rabat is the capital of Morocco. Morocco is in northwest Africa.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "world"
   }
 ]

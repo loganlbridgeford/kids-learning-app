@@ -16,6 +16,8 @@ import {
   getParentSnapshot,
   setLastPlayed,
   getLastPlayed,
+  recordBibleBest,
+  bestBibleTestScore,
   formatTime,
   shuffle,
   resetProfileProgress,
@@ -29,7 +31,7 @@ import {
   markDailyLearnComplete,
   markDailyPracticeComplete,
   takeDailyPracticeBonus,
-} from './utils.js?v=4.7.1';
+} from './utils.js?v=5.1.0';
 import {
   applyStarGain,
   simulatePrestige,
@@ -55,7 +57,7 @@ import {
   accessoryEmoji,
   highestUnlockedFightStage,
   streakBoostPerCorrect,
-} from './ranks.js?v=4.7.1';
+} from './ranks.js?v=5.1.0';
 import {
   buildFamilyNightDeck,
   shuffleChoices,
@@ -70,30 +72,36 @@ import {
   getFamilyNightBoard,
   resetFamilyNightBoard,
   subjectLabel,
-} from './family-night.js?v=4.7.1';
+} from './family-night.js?v=5.1.0';
 import {
   QuizEngine,
   loadQuestions,
+  loadBibleQuestions,
+  pickSessionQuestions,
+  LEARN_QUESTION_COUNT,
+  TEST_QUESTION_COUNT,
   SESSION_QUESTION_COUNT,
   RECENT_MEMORY_SIZE,
   answersMatch,
-} from './quiz-engine.js?v=4.7.1';
-import { textForSpeech, choiceSpeechLabel } from './speech-utils.js?v=4.7.1';
+} from './quiz-engine.js?v=5.1.0';
+import { textForSpeech, choiceSpeechLabel, speakBibleReference } from './speech-utils.js?v=5.1.0';
 import {
   playFightCelebration,
   highestStageFromEvents,
   rankUpEventsOrdered,
   rankForId,
-} from './fight-celebration.js?v=4.7.1';
+} from './fight-celebration.js?v=5.1.0';
 
 let state = loadState();
 let currentGrade = null;
 let currentSubject = null;
+let currentCategory = null;
 let currentMode = null;
 let quizEngine = null;
 let timerInterval = null;
 /** Last session answers for end-of-quiz miss review */
 let lastSessionMissed = [];
+let bibleFactSpeech = '';
 /** True when the current quiz was started via Practice my misses */
 let isMissPracticeSession = false;
 /** Queued rank/fight celebrations after results modal dismiss */
@@ -130,10 +138,98 @@ const GRADE_LABELS = {
 const SUBJECTS = [
   { id: 'math',    name: 'Math',    icon: 'fa-calculator',  color: 'emerald' },
   { id: 'science', name: 'Science', icon: 'fa-flask',       color: 'sky' },
-  { id: 'history', name: 'History', icon: 'fa-landmark',    color: 'amber' },
+  { id: 'history', name: 'Social Studies', icon: 'fa-landmark',    color: 'amber' },
   { id: 'reading', name: 'Reading', icon: 'fa-book-open',   color: 'violet' },
   { id: 'english', name: 'English', icon: 'fa-language',    color: 'pink' }
 ];
+
+const BIBLE_LEVELS = [
+  { id: 'kids', name: 'Kids', icon: 'fa-star', color: 'emerald', blurb: 'Famous stories, short and clear.' },
+  { id: 'easy', name: 'Easy', icon: 'fa-book-open', color: 'sky', blurb: 'Who did what, and which book.' },
+  { id: 'medium', name: 'Medium', icon: 'fa-book', color: 'amber', blurb: 'Names, places, and what the passage says.' },
+  { id: 'hard', name: 'Hard', icon: 'fa-graduation-cap', color: 'violet', blurb: 'Deeper study. One answer, from the text.' },
+];
+
+const BIBLE_LEVEL_LABEL = Object.fromEntries(BIBLE_LEVELS.map(level => [level.id, level.name]));
+
+function isBibleGrade(grade) {
+  return grade === 'bible';
+}
+
+const MATH_CATEGORIES = [
+  { id: 'addition', name: 'Addition', blurb: 'Putting amounts together.' },
+  { id: 'subtraction', name: 'Subtraction', blurb: 'Taking away and finding what is left.' },
+  { id: 'multiplication', name: 'Multiplication', blurb: 'Equal groups and times facts.' },
+  { id: 'division', name: 'Division', blurb: 'Sharing into equal groups.' },
+  { id: 'number', name: 'Number sense', blurb: 'Place value, order, and comparisons.' },
+];
+const EARLY_SOCIAL = [
+  { id: 'community', name: 'Community', blurb: 'Helpers, families, and getting along.' },
+  { id: 'holidays', name: 'Holidays and symbols', blurb: 'Celebrations and what they mean.' },
+  { id: 'maps', name: 'Maps', blurb: 'Where places are.' },
+];
+const LATER_SOCIAL = [
+  { id: 'civics', name: 'Civics', blurb: 'Rules, government, and being a citizen.' },
+  { id: 'us', name: 'U.S. history', blurb: 'People and events in the United States.' },
+  { id: 'world', name: 'World history', blurb: 'People and places beyond the United States.' },
+  { id: 'geography', name: 'Geography', blurb: 'Continents, oceans, and maps.' },
+];
+const ENGLISH_CATEGORIES = [
+  { id: 'words', name: 'Words', blurb: 'Meanings, rhymes, and word parts.' },
+  { id: 'spelling', name: 'Spelling', blurb: 'Which spelling is the real word.' },
+  { id: 'sentences', name: 'Sentences', blurb: 'Complete thoughts, capitals, and end marks.' },
+  { id: 'parts', name: 'Parts of speech', blurb: 'Nouns, verbs, and the words around them.' },
+];
+const SCIENCE_CATEGORIES = [
+  { id: 'living', name: 'Living things', blurb: 'Plants, animals, and the human body.' },
+  { id: 'earth', name: 'Earth and space', blurb: 'Weather, rocks, and the sky.' },
+  { id: 'matter', name: 'Matter and energy', blurb: 'Light, sound, forces, and materials.' },
+];
+const BIBLE_CATEGORIES = [
+  { id: 'books', name: 'Books', blurb: 'Which book, and what kind of book it is.' },
+  { id: 'characters', name: 'Characters', blurb: 'People and what they did.' },
+  { id: 'parables', name: 'Parables', blurb: 'Stories Jesus told.' },
+  { id: 'kings', name: 'Kings', blurb: 'Rulers the Bible names.' },
+  { id: 'timeline', name: 'Timeline', blurb: 'What happened, and in what order.' },
+  { id: 'prophets', name: 'Prophets', blurb: 'Messengers and what they said.' },
+  { id: 'jesus', name: 'Jesus', blurb: 'His life, words, and miracles.' },
+  { id: 'general', name: 'Places and numbers', blurb: 'Places, counts, and famous lines.' },
+];
+
+function categoryFloor(grade) {
+  if (grade === 'bible') return 10;
+  if (grade === 'prek' || grade === 'grade1' || grade === 'grade2') return 20;
+  return 50;
+}
+
+function categoryCatalog(grade, subject) {
+  if (isBibleGrade(grade)) return BIBLE_CATEGORIES;
+  if (subject === 'reading') return null;
+  if (subject === 'math') {
+    if (grade === 'prek' || grade === 'grade1' || grade === 'grade2') return null;
+    return MATH_CATEGORIES;
+  }
+  if (subject === 'science') {
+    if (grade === 'prek' || grade === 'grade1') return null;
+    return SCIENCE_CATEGORIES;
+  }
+  if (subject === 'history') {
+    if (grade === 'prek' || grade === 'grade1') return EARLY_SOCIAL;
+    return LATER_SOCIAL;
+  }
+  if (subject === 'english') return ENGLISH_CATEGORIES;
+  return null;
+}
+
+function itemCategory(item) {
+  return item?.category || item?.topic || '';
+}
+
+function categoryDisplayName() {
+  if (!currentCategory || currentCategory === 'all') return '';
+  const catalog = isBibleGrade(currentGrade) ? BIBLE_CATEGORIES : categoryCatalog(currentGrade, currentSubject);
+  return catalog?.find(cat => cat.id === currentCategory)?.name || '';
+}
 
 const AVATARS = [
   '🦁','🐯','🐻','🐼','🐨','🦊','🐺','🐶','🐱','🐭','🐹','🐰','🦝','🐮','🐷',
@@ -1420,9 +1516,10 @@ function speakWithBrowserVoice(text) {
   });
 }
 
-async function speakText(rawText, { mathContext = false } = {}) {
+async function speakText(rawText, { mathContext = false, bibleContext = false } = {}) {
   const spoken = textForSpeech(rawText, {
     mathContext: mathContext || currentSubject === 'math',
+    bibleContext: bibleContext || isBibleGrade(currentGrade),
   });
   if (!spoken) return;
 
@@ -2126,18 +2223,44 @@ window.resetProfile = async function(id) {
 };
 
 // ---------- SCREEN MANAGEMENT ----------
+const SCREEN_DEPTH = {
+  home: 0,
+  grades: 1,
+  bible: 1,
+  subjects: 2,
+  category: 3,
+  'mode-select': 4,
+  quiz: 5,
+  'family-night': 5,
+};
+
+let currentScreenId = null;
+
 function showScreen(id) {
+  const nextDepth = SCREEN_DEPTH[id] ?? 0;
+  const prevDepth = currentScreenId == null ? nextDepth : (SCREEN_DEPTH[currentScreenId] ?? 0);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-screen]').forEach(el => {
     el.classList.add('hidden');
+    el.classList.remove('screen-forward-enter', 'screen-back-enter');
   });
   const target = document.getElementById(`${id}-screen`);
-  if (target) target.classList.remove('hidden');
+  if (target) {
+    target.classList.remove('hidden');
+    if (!reduced && currentScreenId && id !== currentScreenId) {
+      void target.offsetWidth;
+      target.classList.add(nextDepth >= prevDepth ? 'screen-forward-enter' : 'screen-back-enter');
+    }
+    window.scrollTo(0, 0);
+  }
+  currentScreenId = id;
 }
 
 function goHome() {
   currentGrade = null;
   currentSubject = null;
   currentMode = null;
+  currentCategory = null;
   showScreen('home');
   try {
     renderHome();
@@ -2162,7 +2285,6 @@ function renderHome() {
   const active = getActiveProfile();
   const welcome = document.getElementById('welcome-message');
   const subtitle = document.getElementById('home-subtitle');
-  const gradeLabel = document.getElementById('grade-section-label');
 
   if (welcome) {
     welcome.textContent = active
@@ -2171,8 +2293,13 @@ function renderHome() {
   }
   if (subtitle) {
     subtitle.textContent = active
-      ? 'Continue where you left off, or pick a grade below.'
-      : 'Add a learner, then choose a grade and subject.';
+      ? 'Continue, or choose School or Bible.'
+      : 'Add a learner, then choose School or Bible.';
+  }
+  const adultNote = document.getElementById('adult-read-note');
+  if (adultNote) {
+    const early = active && (active.grade === 'prek' || active.grade === 'grade1');
+    adultNote.classList.toggle('hidden', !early);
   }
 
   // Continue card
@@ -2182,17 +2309,20 @@ function renderHome() {
     if (last && last.grade && last.subject) {
       continueCard.classList.remove('hidden');
       const subj = SUBJECTS.find(s => s.id === last.subject);
-      const modeLabel = last.mode === 'test' ? 'Test / Game' : 'Learning';
+      const modeLabel = last.mode === 'test' ? 'Test / Game' : (last.mode === 'practice' ? 'Practice' : 'Learning');
       const titleEl = document.getElementById('continue-title');
       const subEl = document.getElementById('continue-subtitle');
-      if (titleEl) titleEl.textContent = `${subj?.name || last.subject} · ${modeLabel}`;
-      if (subEl) {
-        subEl.textContent = `${GRADE_LABELS[last.grade] || last.grade}${active?.grade && active.grade !== last.grade ? ` · (profile grade: ${GRADE_LABELS[active.grade]})` : ''}`;
+      if (isBibleGrade(last.grade)) {
+        if (titleEl) titleEl.textContent = `Bible Trivia · ${BIBLE_LEVEL_LABEL[last.subject] || last.subject} · ${modeLabel}`;
+        if (subEl) subEl.textContent = 'Same profile';
+      } else {
+        if (titleEl) titleEl.textContent = `${subj?.name || last.subject} · ${modeLabel}`;
+        if (subEl) {
+          subEl.textContent = `${GRADE_LABELS[last.grade] || last.grade}${active?.grade && active.grade !== last.grade ? ` · (profile grade: ${GRADE_LABELS[active.grade]})` : ''}`;
+        }
       }
-      if (gradeLabel) gradeLabel.textContent = 'OR PICK A DIFFERENT GRADE';
     } else {
       continueCard.classList.add('hidden');
-      if (gradeLabel) gradeLabel.textContent = active ? 'PICK A GRADE' : 'PICK A GRADE (after adding a learner)';
     }
   }
 
@@ -2210,51 +2340,39 @@ function renderHome() {
     }
   }
 
-  const questCard = document.getElementById('daily-quest-card');
-  const actionRow = document.getElementById('home-action-row');
-  if (questCard) {
-    if (active) {
-      const streakBefore = active.currentStreak || 0;
-      const q = ensureDailyQuest(active);
-      if ((active.currentStreak || 0) !== streakBefore) saveState(state);
-      questCard.classList.remove('hidden');
-      const title = document.getElementById('daily-quest-title');
-      const sub = document.getElementById('daily-quest-sub');
-      const streakEl = document.getElementById('daily-quest-streak');
-      const boost = streakBoostPerCorrect(active.currentStreak || 0);
-      if (title) {
-        title.textContent = q.learnDone
-          ? (q.practiceDone || missCount === 0 ? 'Today’s quest is done!' : 'Bonus: practice your misses')
-          : 'Play one Learn session';
-      }
-      if (sub) {
-        if (!q.learnDone) {
-          sub.textContent = `In ${GRADE_LABELS[active.grade] || 'your grade'}. Keep the flame going.`;
-        } else if (missCount > 0 && !q.practiceDone) {
-          sub.textContent = `Finish Practice misses for +${2} bonus stars.`;
-        } else {
-          sub.textContent = boost
-            ? `Streak boost is +${boost} star${boost === 1 ? '' : 's'} per correct tomorrow too.`
-            : 'Come back tomorrow to grow the streak.';
-        }
-      }
-      if (streakEl) {
-        streakEl.textContent = boost
-          ? `🔥 ${active.currentStreak || 0}-day streak · +${boost} per correct`
-          : `🔥 ${active.currentStreak || 0}-day streak`;
-      }
-    } else {
-      questCard.classList.add('hidden');
+  const streakEl = document.getElementById('home-streak');
+  const questLine = document.getElementById('home-quest-line');
+  const toolRow = document.getElementById('home-tool-row');
+  if (active) {
+    const streakBefore = active.currentStreak || 0;
+    const q = ensureDailyQuest(active);
+    if ((active.currentStreak || 0) !== streakBefore) saveState(state);
+    const boost = streakBoostPerCorrect(active.currentStreak || 0);
+    if (streakEl) {
+      streakEl.classList.remove('hidden');
+      streakEl.textContent = boost
+        ? `🔥 ${active.currentStreak || 0}-day streak · +${boost} per correct`
+        : `🔥 ${active.currentStreak || 0}-day streak`;
     }
+    if (questLine) {
+      questLine.classList.remove('hidden');
+      questLine.textContent = q.learnDone
+        ? (q.practiceDone || missCount === 0 ? 'Today’s quest is done.' : 'Bonus: practice your misses.')
+        : 'Play one Learn session today.';
+    }
+  } else {
+    if (streakEl) streakEl.classList.add('hidden');
+    if (questLine) questLine.classList.add('hidden');
   }
-  if (actionRow) actionRow.classList.toggle('hidden', !active);
+  if (toolRow) toolRow.classList.toggle('hidden', !active);
   renderHomeBestScore(active);
+  renderGradePills();
+}
 
+function renderGradePills() {
   const gradeContainer = document.getElementById('grade-selector');
   if (!gradeContainer) return;
-
-  // Highlight profile's grade as a gentle default suggestion
-  const suggest = active?.grade;
+  const suggest = getActiveProfile()?.grade;
   gradeContainer.innerHTML = Object.entries(GRADE_LABELS).map(([key, label]) => `
     <button type="button" onclick="selectGrade('${key}')"
             class="grade-pill ${key === suggest ? 'active' : ''}">
@@ -2262,6 +2380,33 @@ function renderHome() {
     </button>
   `).join('');
 }
+
+window.openSchool = function() {
+  closeHomeMore();
+  showScreen('grades');
+  renderGradePills();
+};
+
+window.openHomeMore = function() {
+  const sheet = document.getElementById('home-more-sheet');
+  if (!sheet) return;
+  sheet.classList.remove('hidden');
+};
+
+window.closeHomeMore = function() {
+  const sheet = document.getElementById('home-more-sheet');
+  if (sheet) sheet.classList.add('hidden');
+};
+
+window.openLockerFromMore = function() {
+  closeHomeMore();
+  openLockerModal();
+};
+
+window.openChaptersFromMore = function() {
+  closeHomeMore();
+  openChapterMap();
+};
 
 window.continueLastPlayed = async function() {
   const active = getActiveProfile();
@@ -2272,11 +2417,12 @@ window.continueLastPlayed = async function() {
   }
   const last = getLastPlayed(state, active.id);
   if (!last?.grade || !last?.subject) {
-    await appAlert('No previous session yet — pick a grade to start.', 'Continue');
+    await appAlert('No previous session yet. Choose School or Bible.', 'Continue');
     return;
   }
   currentGrade = last.grade;
   currentSubject = last.subject;
+  currentCategory = last.category || 'all';
   currentMode = last.mode === 'test' ? 'test' : 'learn';
   showScreen('mode-select');
   renderModeSelect();
@@ -2313,8 +2459,73 @@ function renderSubjects() {
   `).join('');
 }
 
-window.selectSubject = function(subjectId) {
+window.selectSubject = async function(subjectId) {
   currentSubject = subjectId;
+  currentCategory = null;
+  const catalog = categoryCatalog(currentGrade, subjectId);
+  if (!catalog) {
+    showScreen('mode-select');
+    renderModeSelect();
+    return;
+  }
+  const bank = await loadQuestions(currentGrade, subjectId);
+  await openCategoryScreen(catalog, bank, {
+    title: SUBJECTS.find(s => s.id === subjectId)?.name || subjectId,
+    backLabel: 'Subjects',
+  });
+};
+
+async function openCategoryScreen(catalog, bank, { title, backLabel }) {
+  const floor = categoryFloor(currentGrade);
+  const ready = catalog.filter(cat => bank.filter(item => itemCategory(item) === cat.id).length >= floor);
+  if (!ready.length) {
+    showScreen('mode-select');
+    renderModeSelect();
+    return;
+  }
+  const grid = document.getElementById('category-grid');
+  const titleEl = document.getElementById('category-title');
+  const back = document.getElementById('category-back-label');
+  if (titleEl) titleEl.textContent = title;
+  if (back) back.textContent = backLabel;
+  if (grid) {
+    const cards = ready.map(cat => `
+      <button type="button" class="section-card bg-white border border-slate-100 rounded-3xl p-6 text-left kid-shadow"
+              onclick="startCategoryLearn('${cat.id}')">
+        <div class="font-bold text-2xl text-slate-800">${cat.name}</div>
+        <div class="text-slate-600 text-sm mt-1">${cat.blurb}</div>
+        <div class="mt-4 text-indigo-600 font-semibold text-sm">Learn 10</div>
+      </button>
+    `).join('');
+    grid.innerHTML = cards + `
+      <button type="button" class="section-card bg-white border-2 border-indigo-200 rounded-3xl p-6 text-left kid-shadow sm:col-span-2"
+              onclick="openMixedModes()">
+        <div class="font-bold text-2xl text-slate-800">All of them</div>
+        <div class="text-slate-600 text-sm mt-1">Learn a mix, or take a test that uses every category.</div>
+        <div class="mt-4 text-indigo-600 font-semibold text-sm">Learn 10 or Test 15</div>
+      </button>`;
+  }
+  showScreen('category');
+}
+
+window.backFromCategories = function() {
+  currentCategory = null;
+  if (isBibleGrade(currentGrade)) {
+    showScreen('bible');
+    renderBibleHub();
+    return;
+  }
+  showScreen('subjects');
+  renderSubjects();
+};
+
+window.startCategoryLearn = function(categoryId) {
+  currentCategory = categoryId;
+  startLearningMode();
+};
+
+window.openMixedModes = function() {
+  currentCategory = 'all';
   showScreen('mode-select');
   renderModeSelect();
 };
@@ -2322,8 +2533,33 @@ window.selectSubject = function(subjectId) {
 function renderModeSelect() {
   const title = document.getElementById('mode-title');
   const sub = document.getElementById('mode-subtitle');
-  if (title) title.textContent = SUBJECTS.find(s => s.id === currentSubject)?.name || currentSubject;
-  if (sub) sub.textContent = GRADE_LABELS[currentGrade];
+  const bible = isBibleGrade(currentGrade);
+  if (title) {
+    title.textContent = bible
+      ? (BIBLE_LEVEL_LABEL[currentSubject] || currentSubject)
+      : (SUBJECTS.find(s => s.id === currentSubject)?.name || currentSubject);
+  }
+  if (sub) sub.textContent = bible ? 'Bible Trivia' : (GRADE_LABELS[currentGrade] || '');
+  const back = document.getElementById('mode-back-label');
+  if (back) back.textContent = currentCategory ? 'Categories' : (bible ? 'Levels' : 'Subjects');
+  const prompt = document.getElementById('mode-prompt');
+  if (prompt) {
+    prompt.textContent = bible
+      ? 'Learn at your pace, or race the clock. References stay on the ESV.'
+      : 'How do you want to practice today?';
+  }
+  const learnBlurb = document.getElementById('mode-learn-blurb');
+  const testBlurb = document.getElementById('mode-test-blurb');
+  if (learnBlurb) {
+    learnBlurb.textContent = bible
+      ? '10 questions. No timer. Every answer includes a fun fact and the ESV reference.'
+      : '10 questions. No timer. Starts easier and avoids recent repeats.';
+  }
+  if (testBlurb) {
+    testBlurb.textContent = bible
+      ? 'Race the clock for 15 questions. Your score stays on the Bible board, not the school Top 10.'
+      : 'Race the clock for 15 adaptive questions! Speed + harder questions = more points. Climb the Top 10 vs every learner.';
+  }
 
   const wrap = document.getElementById('mode-practice-misses-wrap');
   const btn = document.getElementById('mode-practice-misses-btn');
@@ -2343,13 +2579,85 @@ window.goBackToHome = function() {
   showHome();
 };
 
-window.goBackToSubjects = function() {
+async function reopenCategoryScreen() {
+  const bible = isBibleGrade(currentGrade);
+  const catalog = bible ? BIBLE_CATEGORIES : categoryCatalog(currentGrade, currentSubject);
+  if (!catalog) return false;
+  const bank = bible
+    ? await loadBibleQuestions(currentSubject)
+    : await loadQuestions(currentGrade, currentSubject);
+  const floor = categoryFloor(currentGrade);
+  const ready = catalog.some(cat => bank.filter(item => itemCategory(item) === cat.id).length >= floor);
+  if (!ready) return false;
+  currentCategory = null;
+  await openCategoryScreen(catalog, bank, {
+    title: bible
+      ? (BIBLE_LEVEL_LABEL[currentSubject] || currentSubject)
+      : (SUBJECTS.find(s => s.id === currentSubject)?.name || currentSubject),
+    backLabel: bible ? 'Levels' : 'Subjects',
+  });
+  return currentScreenId === 'category';
+}
+
+window.goBackToSubjects = async function() {
+  if (currentCategory) {
+    const opened = await reopenCategoryScreen();
+    if (opened) return;
+    currentCategory = null;
+  }
+  if (isBibleGrade(currentGrade)) {
+    showScreen('bible');
+    renderBibleHub();
+    return;
+  }
   if (currentGrade) {
     showScreen('subjects');
     renderSubjects();
   } else {
     showHome();
   }
+};
+
+window.openBibleHub = function() {
+  currentGrade = null;
+  currentSubject = null;
+  currentMode = null;
+  showScreen('bible');
+  renderBibleHub();
+};
+
+function renderBibleHub() {
+  const bestEl = document.getElementById('bible-best');
+  const active = getActiveProfile();
+  const best = active ? bestBibleTestScore(active) : null;
+  if (bestEl) {
+    bestEl.textContent = best
+      ? `Best Test ${best.score} · ${BIBLE_LEVEL_LABEL[best.level] || best.level}`
+      : 'No Bible Test yet';
+  }
+  const grid = document.getElementById('bible-levels');
+  if (!grid) return;
+  grid.innerHTML = BIBLE_LEVELS.map(level => `
+    <button type="button" onclick="selectBibleLevel('${level.id}')"
+            class="section-card bg-white border border-slate-100 rounded-3xl p-6 text-left kid-shadow">
+      <div class="w-14 h-14 bg-${level.color}-100 text-${level.color}-600 rounded-2xl flex items-center justify-center mb-4">
+        <i class="fa-solid ${level.icon} text-2xl"></i>
+      </div>
+      <div class="font-bold text-2xl text-slate-800">${level.name}</div>
+      <div class="text-slate-600 text-sm mt-1">${level.blurb}</div>
+    </button>
+  `).join('');
+}
+
+window.selectBibleLevel = async function(levelId) {
+  currentGrade = 'bible';
+  currentSubject = levelId;
+  currentCategory = null;
+  const bank = await loadBibleQuestions(levelId);
+  await openCategoryScreen(BIBLE_CATEGORIES, bank, {
+    title: BIBLE_LEVEL_LABEL[levelId] || levelId,
+    backLabel: 'Levels',
+  });
 };
 
 // ---------- QUIZ ENGINE WIRING ----------
@@ -2372,12 +2680,22 @@ async function startQuiz(mode, options = {}) {
   stopSpeech();
   const { preferMissedIds = [], missedOnly = false } = options;
   isMissPracticeSession = missedOnly || preferMissedIds.length > 0;
-  const bank = await loadQuestions(currentGrade, currentSubject);
+  if (missedOnly) currentCategory = null;
+  const bible = isBibleGrade(currentGrade);
+  let bank = bible
+    ? await loadBibleQuestions(currentSubject)
+    : await loadQuestions(currentGrade, currentSubject);
+  if (mode === 'learn' && !missedOnly && currentCategory && currentCategory !== 'all') {
+    const scoped = bank.filter(item => itemCategory(item) === currentCategory);
+    if (scoped.length) bank = scoped;
+  }
 
   if (!bank || bank.length === 0) {
     await appAlert(
-      `No questions available yet for ${GRADE_LABELS[currentGrade]} ${currentSubject}.\n\n` +
-      `Banks are ready for Kindergarten–6th Grade in Math, History, Science, Reading, and English.`,
+      bible
+        ? `No Bible questions are ready for ${BIBLE_LEVEL_LABEL[currentSubject] || 'that level'} yet.`
+        : `No questions available yet for ${GRADE_LABELS[currentGrade]} ${currentSubject}.\n\n` +
+          `Banks are ready for Kindergarten–6th Grade in Math, Social Studies, Science, Reading, and English.`,
       'Coming soon'
     );
     return;
@@ -2393,6 +2711,7 @@ async function startQuiz(mode, options = {}) {
       grade: currentGrade,
       subject: currentSubject,
       mode: missedOnly ? 'practice' : mode,
+      category: currentCategory || 'all',
     });
     saveState(state);
   }
@@ -2407,9 +2726,14 @@ async function startQuiz(mode, options = {}) {
     : (mode === 'learn' ? 'LEARNING MODE' : 'TEST / GAME MODE');
   const contextEl = document.getElementById('quiz-context-label');
   if (contextEl) {
-    const gradeName = GRADE_LABELS[currentGrade] || currentGrade || '';
-    const subjectName = SUBJECTS.find(s => s.id === currentSubject)?.name || currentSubject || '';
-    contextEl.textContent = [gradeName, subjectName].filter(Boolean).join(' · ');
+    if (bible) {
+      const catName = categoryDisplayName();
+      contextEl.textContent = ['Bible Trivia', BIBLE_LEVEL_LABEL[currentSubject] || currentSubject, catName].filter(Boolean).join(' · ');
+    } else {
+      const gradeName = GRADE_LABELS[currentGrade] || currentGrade || '';
+      const subjectName = SUBJECTS.find(s => s.id === currentSubject)?.name || currentSubject || '';
+      contextEl.textContent = [gradeName, subjectName, categoryDisplayName()].filter(Boolean).join(' · ');
+    }
   }
   document.getElementById('quiz-current-score').textContent = '0';
 
@@ -2420,9 +2744,11 @@ async function startQuiz(mode, options = {}) {
   // Missed-only: just those questions. Otherwise adaptive 15 from the bank.
   quizEngine = new QuizEngine({
     bank,
-    gradeKey: currentGrade,
+    gradeKey: bible ? `bible-${currentSubject}` : currentGrade,
     adaptive: !missedOnly,
-    sessionCount: missedOnly ? preferMissedIds.length : SESSION_QUESTION_COUNT,
+    sessionCount: missedOnly
+      ? preferMissedIds.length
+      : (mode === 'learn' ? LEARN_QUESTION_COUNT : TEST_QUESTION_COUNT),
     recentIds: missedOnly ? [] : recentIds,
     preferMissedIds: missedOnly ? preferMissedIds : [],
     missedOnly,
@@ -2516,7 +2842,10 @@ function handleNewQuestion({ question, index, total, mode }) {
   document.getElementById('quiz-progress-bar').style.width = `${((index) / total) * 100}%`;
 
   // Question text (allow __italic__ examples)
-  document.getElementById('quiz-question').innerHTML = formatQuizHtml(question.question);
+  const map = question.image
+    ? `<img src="${question.image}" alt="Simple map" class="quiz-map">`
+    : '';
+  document.getElementById('quiz-question').innerHTML = map + formatQuizHtml(question.question);
 
   // Hide previous feedback
   document.getElementById('quiz-feedback').classList.add('hidden');
@@ -2605,6 +2934,37 @@ window.submitInputAnswer = function() {
   submitAnswer(value);
 };
 
+function renderBibleFact(question, fact, showFact) {
+  const factEl = document.getElementById('quiz-fact');
+  if (!factEl) return;
+  const ref = question?.ref ? String(question.ref) : '';
+  if (!showFact && !ref) {
+    bibleFactSpeech = '';
+    factEl.classList.add('hidden');
+    factEl.innerHTML = '';
+    return;
+  }
+  const parts = [];
+  if (showFact && fact) parts.push(`<strong>Fun Fact:</strong> ${formatQuizHtml(fact)}`);
+  if (ref) parts.push(`<div class="mt-2 font-semibold text-indigo-700">Bible (ESV): ${escapeHtml(ref)}</div>`);
+  parts.push('<button type="button" class="mt-3 inline-flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-xl bg-indigo-50 text-indigo-700 text-sm font-semibold" onclick="readBibleFact()">Read this</button>');
+  const spokenFact = showFact && fact ? `${fact}. ` : '';
+  bibleFactSpeech = `${spokenFact}${ref ? speakBibleReference(ref) : ''}`.trim();
+  factEl.innerHTML = parts.join('');
+  factEl.classList.remove('hidden');
+}
+
+window.readBibleFact = async function() {
+  if (!bibleFactSpeech) return;
+  stopSpeech();
+  speechAbort = false;
+  try {
+    await speakText(bibleFactSpeech, { bibleContext: true });
+  } catch (err) {
+    console.warn('Read fact failed', err);
+  }
+};
+
 function handleAnswer({ question, isCorrect, fact, points, score, selected }) {
   const feedback = document.getElementById('quiz-feedback');
   const feedbackText = document.getElementById('quiz-feedback-text');
@@ -2631,11 +2991,17 @@ function handleAnswer({ question, isCorrect, fact, points, score, selected }) {
     playQuizSound('wrong');
   }
 
-  // Show interesting fact in Learning mode (and sometimes in Test mode)
-  if (fact && (currentMode === 'learn' || isCorrect)) {
+  // School: fun fact in Learning, and on a correct Test answer.
+  // Bible: same, plus the ESV reference even when the answer is wrong.
+  if (isBibleGrade(currentGrade)) {
+    const showFact = !!(fact && (currentMode === 'learn' || isCorrect));
+    renderBibleFact(question, fact, showFact);
+  } else if (fact && (currentMode === 'learn' || isCorrect)) {
+    bibleFactSpeech = '';
     factEl.innerHTML = `<strong>Fun Fact:</strong> ${formatQuizHtml(fact)}`;
     factEl.classList.remove('hidden');
   } else {
+    bibleFactSpeech = '';
     factEl.classList.add('hidden');
   }
 
@@ -2702,6 +3068,7 @@ function handleQuizComplete({ score, correctCount, total, accuracy, totalTime, m
         selected: a.selected != null ? a.selected : 'No answer / ran out of time',
         correct: q.correct,
         fact: q.fact || '',
+        ref: q.ref || '',
         grade: currentGrade,
         subject: currentSubject,
         at: new Date().toISOString(),
@@ -2734,6 +3101,7 @@ function handleQuizComplete({ score, correctCount, total, accuracy, totalTime, m
       grade: currentGrade,
       subject: currentSubject,
       mode,
+      category: currentCategory || 'all',
     });
   }
 
@@ -2747,7 +3115,19 @@ function handleQuizComplete({ score, correctCount, total, accuracy, totalTime, m
   if (mode === 'test') {
     const finalScore = gradeBonusInfo ? gradeBonusInfo.finalScore : score;
 
-    if (active) {
+    if (active && isBibleGrade(currentGrade)) {
+      leaderboardResult = {
+        ...recordBibleBest(active, currentSubject, {
+          score: finalScore,
+          correctCount,
+          total,
+          accuracy,
+          totalTime,
+        }),
+        bible: true,
+        isNewHigh: false,
+      };
+    } else if (active) {
       leaderboardResult = recordHighScore(state, {
         grade: currentGrade,
         subject: currentSubject,
@@ -2877,14 +3257,21 @@ function showResultsModal({
     return;
   }
 
-  const subjectName = SUBJECTS.find(s => s.id === currentSubject)?.name || currentSubject;
-  const gradeName = GRADE_LABELS[currentGrade] || currentGrade;
+  const bible = isBibleGrade(currentGrade);
+  const subjectName = bible
+    ? 'Bible Trivia'
+    : (SUBJECTS.find(s => s.id === currentSubject)?.name || currentSubject);
+  const gradeName = bible
+    ? (BIBLE_LEVEL_LABEL[currentSubject] || currentSubject)
+    : (GRADE_LABELS[currentGrade] || currentGrade);
   const active = getActiveProfile();
   const profileGradeName = active ? (GRADE_LABELS[active.grade] || active.grade) : null;
 
   document.getElementById('results-title').textContent =
     mode === 'test' ? 'Game Over — Great Run!' : 'Learning Complete!';
-  document.getElementById('results-subtitle').textContent = `${gradeName} · ${subjectName}`;
+  document.getElementById('results-subtitle').textContent = bible
+    ? `Bible Trivia · ${gradeName}`
+    : `${gradeName} · ${subjectName}`;
   document.getElementById('results-summary').textContent =
     `You got ${correctCount} out of ${total} correct (${accuracy}%).`;
 
@@ -2924,16 +3311,22 @@ function showResultsModal({
     }
 
     const badges = [];
-    if (gradeBonusInfo && gradeBonusInfo.levels > 0 && profileGradeName) {
+    if (!bible && gradeBonusInfo && gradeBonusInfo.levels > 0 && profileGradeName) {
       const pct = Math.round((gradeBonusInfo.multiplier - 1) * 100);
       badges.push(
         `🚀 Above-grade challenge! ${profileGradeName} playing ${gradeName} (+${pct}% score)`
       );
     }
-    if (leaderboardResult?.isPersonalBest) badges.push('🏆 New personal best!');
-    if (leaderboardResult?.isNewHigh) {
+    if (bible) {
+      if (leaderboardResult?.isPersonalBest) badges.push('🏆 New Bible best for this level!');
+      else if (leaderboardResult?.best) badges.push(`Your best on this level is still ${leaderboardResult.best.score}.`);
+      else badges.push('Saved on your Bible board, not the school Top 10.');
+    } else if (leaderboardResult?.isPersonalBest) {
+      badges.push('🏆 New personal best!');
+    }
+    if (!bible && leaderboardResult?.isNewHigh) {
       badges.push(`⭐ #${leaderboardResult.rank} on the Top ${LEADERBOARD_SIZE} board!`);
-    } else if (leaderboardResult) {
+    } else if (!bible && leaderboardResult) {
       badges.push(`Keep practicing to crack the Top ${LEADERBOARD_SIZE}!`);
     }
     if (starsEarned) {
@@ -2949,6 +3342,9 @@ function showResultsModal({
       .map(b => `<div class="text-sm font-semibold text-indigo-700">${b}</div>`)
       .join('');
 
+    if (bible) {
+      boardBlock.classList.add('hidden');
+    } else {
     boardBlock.classList.remove('hidden');
 
     const board = collectTestBoard(state, { grade: currentGrade, subject: currentSubject });
@@ -2979,6 +3375,7 @@ function showResultsModal({
           </div>
         `;
       }).join('');
+    }
     }
   } else {
     scoreBlock.classList.add('hidden');
@@ -3021,12 +3418,14 @@ function showResultsModal({
         );
         const right = esc(m.correct);
         const tip = esc(m.fact);
+        const refLine = m.ref ? `<div class="missed-tip">Bible (ESV): ${esc(m.ref)}</div>` : '';
         return `
           <div class="missed-card">
             <div class="missed-q">${q}</div>
             <div class="missed-wrong">Your answer: ${wrong}</div>
             <div class="missed-a">Correct answer: ${right}</div>
             ${tip ? `<div class="missed-tip">${tip}</div>` : ''}
+            ${refLine}
           </div>`;
       }).join('');
     } else {
@@ -3273,6 +3672,11 @@ function familyNightEls() {
   };
 }
 
+function familyNightDeck(player) {
+  if (player && Array.isArray(player.questions) && player.questions.length) return player.questions;
+  return familyNight?.questions || [];
+}
+
 function showFamilyNightHandoff() {
   if (!familyNight) return;
   clearInterval(timerInterval);
@@ -3281,17 +3685,23 @@ function showFamilyNightHandoff() {
   if (results) results.classList.add('hidden');
   if (handoff) handoff.classList.remove('hidden');
   const player = familyNight.players[familyNight.playerIndex];
+  const deck = familyNightDeck(player);
   const next = familyNight.players[familyNight.playerIndex + 1];
   const av = document.getElementById('family-night-handoff-avatar');
   const title = document.getElementById('family-night-handoff-title');
   const copy = document.getElementById('family-night-handoff-copy');
   const prog = document.getElementById('family-night-progress');
+  const kicker = document.getElementById('family-night-kicker');
+  if (kicker) kicker.textContent = familyNight.kind === 'bible' ? 'PARENTS VS KIDS' : 'FAMILY QUIZ NIGHT';
   if (av) av.textContent = player.avatar;
   if (title) title.textContent = `${player.name} plays next`;
   if (copy) {
+    const levelNote = familyNight.kind === 'bible' && player.levelLabel
+      ? ` ${player.levelLabel} questions.`
+      : '';
     copy.textContent = next
-      ? `${player.name} answers all ${familyNight.questions.length} questions on the timer. Everyone else look away, then pass the device to ${next.name}.`
-      : `${player.name} answers all ${familyNight.questions.length} questions on the timer. Everyone else look away.`;
+      ? `${player.name} answers all ${deck.length} questions on the timer.${levelNote} Everyone else look away, then pass the device to ${next.name}.`
+      : `${player.name} answers all ${deck.length} questions on the timer.${levelNote} Everyone else look away.`;
   }
   if (prog) prog.textContent = `Player ${familyNight.playerIndex + 1} of ${familyNight.players.length}`;
 }
@@ -3309,8 +3719,13 @@ window.beginFamilyNightRound = function() {
 
 function renderFamilyNightQuestion() {
   if (!familyNight) return;
-  const q = familyNight.questions[familyNight.qIndex];
   const player = familyNight.players[familyNight.playerIndex];
+  const deck = familyNightDeck(player);
+  const q = deck[familyNight.qIndex];
+  if (!q) {
+    advanceFamilyNightQuestion();
+    return;
+  }
   const prog = document.getElementById('family-night-progress');
   const turnEl = document.getElementById('family-night-turn');
   const qEl = document.getElementById('family-night-q');
@@ -3320,10 +3735,18 @@ function renderFamilyNightQuestion() {
   familyNight.locked = false;
   familyNight.remainingMs = FAMILY_NIGHT_TIMER_MS;
   if (prog) {
-    prog.textContent = `${player.name} · Question ${familyNight.qIndex + 1} of ${familyNight.questions.length}`;
+    prog.textContent = `${player.name} · Question ${familyNight.qIndex + 1} of ${deck.length}`;
   }
   if (turnEl) turnEl.textContent = `${player.avatar} ${player.name} — go!`;
-  if (qEl) qEl.innerHTML = formatQuizHtml(questionWithSubject(q));
+  if (qEl) {
+    const map = q.image
+      ? `<img src="${q.image}" alt="Simple map" class="quiz-map">`
+      : '';
+    const text = familyNight.kind === 'bible'
+      ? formatQuizHtml(q.question || '')
+      : formatQuizHtml(questionWithSubject(q));
+    qEl.innerHTML = map + text;
+  }
   if (reveal) {
     reveal.classList.add('hidden');
     reveal.innerHTML = '';
@@ -3379,8 +3802,10 @@ window.submitFamilyNightAnswer = function(choice) {
   if (!familyNight || familyNight.locked) return;
   familyNight.locked = true;
   clearInterval(timerInterval);
-  const q = familyNight.questions[familyNight.qIndex];
   const player = familyNight.players[familyNight.playerIndex];
+  const deck = familyNightDeck(player);
+  const q = deck[familyNight.qIndex];
+  if (!q) return;
   const leftover = familyNight.remainingMs ?? 0;
   player.timeMs = (player.timeMs || 0) + (FAMILY_NIGHT_TIMER_MS - leftover);
   const ok = choice != null && answersMatch(choice, q.correct, q);
@@ -3394,42 +3819,74 @@ window.submitFamilyNightAnswer = function(choice) {
   if (choices) choices.classList.add('hidden');
   if (reveal) {
     reveal.classList.remove('hidden');
-    reveal.innerHTML = ok
-      ? `<div class="font-bold text-emerald-700">Yes! +${points} points</div><div class="text-sm text-slate-600 mt-1">Correct: ${escapeHtml(String(q.correct))}</div>`
-      : `<div class="font-bold text-rose-700">${choice == null ? 'Time’s up!' : 'Not this time.'}</div><div class="text-sm text-slate-600 mt-1">Correct: ${escapeHtml(String(q.correct))}</div>`;
+    const head = ok
+      ? `<div class="font-bold text-emerald-700">Yes! +${points} points</div>`
+      : `<div class="font-bold text-rose-700">${choice == null ? 'Time’s up!' : 'Not this time.'}</div>`;
+    if (familyNight.kind === 'bible') {
+      const fact = q.fact ? `<div class="text-sm text-slate-700 mt-2">${escapeHtml(String(q.fact))}</div>` : '';
+      const ref = q.ref ? `<div class="text-sm font-semibold text-indigo-700 mt-2">Bible (ESV): ${escapeHtml(String(q.ref))}</div>` : '';
+      reveal.innerHTML = `${head}<div class="text-sm text-slate-600 mt-1">Correct: ${escapeHtml(String(q.correct))}</div>${fact}${ref}<button type="button" class="mt-3 w-full py-2.5 rounded-xl bg-indigo-600 text-white font-semibold" onclick="advanceFamilyNightQuestion()">Next</button>`;
+    } else {
+      reveal.innerHTML = `${head}<div class="text-sm text-slate-600 mt-1">Correct: ${escapeHtml(String(q.correct))}</div>`;
+    }
   }
+  if (familyNight.kind === 'bible') return;
   if (familyNight.advanceTimer) clearTimeout(familyNight.advanceTimer);
   familyNight.advanceTimer = setTimeout(() => advanceFamilyNightQuestion(), 850);
 };
 
 function advanceFamilyNightQuestion() {
-  if (!familyNight) return;
-  familyNight.qIndex += 1;
-  if (familyNight.qIndex < familyNight.questions.length) {
-    renderFamilyNightQuestion();
-    return;
+  if (!familyNight || familyNight.advancing) return;
+  familyNight.advancing = true;
+  try {
+    if (familyNight.advanceTimer) {
+      clearTimeout(familyNight.advanceTimer);
+      familyNight.advanceTimer = null;
+    }
+    const player = familyNight.players[familyNight.playerIndex];
+    const deck = familyNightDeck(player);
+    familyNight.qIndex += 1;
+    if (familyNight.qIndex < deck.length) {
+      renderFamilyNightQuestion();
+      return;
+    }
+    familyNight.playerIndex += 1;
+    if (familyNight.playerIndex < familyNight.players.length) {
+      showFamilyNightHandoff();
+      return;
+    }
+    finishFamilyNight();
+  } finally {
+    if (familyNight) familyNight.advancing = false;
   }
-  familyNight.playerIndex += 1;
-  if (familyNight.playerIndex < familyNight.players.length) {
-    showFamilyNightHandoff();
-    return;
-  }
-  finishFamilyNight();
 }
+window.advanceFamilyNightQuestion = advanceFamilyNightQuestion;
 
 function finishFamilyNight() {
   if (!familyNight) return;
   clearInterval(timerInterval);
   const ranked = scoreFamilyNight(familyNight.players);
   const winner = ranked[0];
-  recordFamilyNightScore(state, familyNight);
-  for (const p of familyNight.players) {
-    if (p.isVisitor) continue;
-    const profile = state.profiles.find(x => x.id === p.id);
-    if (!profile) continue;
-    const boost = streakBoostPerCorrect(profile.currentStreak || 0);
-    const extra = (p.correct || 0) + boost * (p.correct || 0);
-    if (extra > 0) applyStarGain(profile, extra);
+  recordFamilyNightScore(state, familyNight, {
+    boardKey: familyNight.kind === 'bible' ? 'bibleNightBoard' : 'familyNightBoard',
+  });
+  if (familyNight.kind === 'bible') {
+    const active = getActiveProfile();
+    const played = familyNight.players.find(p => active && p.id === active.id);
+    if (active && played) {
+      const boost = streakBoostPerCorrect(active.currentStreak || 0);
+      const extra = (played.correct || 0) + boost * (played.correct || 0);
+      if (extra > 0) applyStarGain(active, extra);
+    }
+  } else {
+    for (const p of familyNight.players) {
+      if (p.isVisitor) continue;
+      const profile = state.profiles.find(x => x.id === p.id);
+      if (!profile) continue;
+      const boost = streakBoostPerCorrect(profile.currentStreak || 0);
+      const extra = (p.correct || 0) + boost * (p.correct || 0);
+      if (extra > 0) applyStarGain(profile, extra);
+    }
   }
   saveState(state);
   renderProfileBar();
@@ -3445,6 +3902,8 @@ function finishFamilyNight() {
   if (wAv) wAv.textContent = winner?.avatar || '🏆';
   if (wName) wName.textContent = winner?.name || 'Winner';
   if (wScore) wScore.textContent = `${winner?.score || 0} points · ${winner?.correct || 0} correct`;
+  const doneBtn = document.getElementById('family-night-done-btn');
+  if (doneBtn) doneBtn.textContent = familyNight.kind === 'bible' ? 'Back to Bible Trivia' : 'Back to Home';
   if (boardEl) {
     boardEl.innerHTML = ranked.map((p, i) => `
       <div class="flex items-center gap-3 rounded-2xl px-4 py-3 ${i === 0 ? 'bg-amber-50 ring-2 ring-amber-300' : 'bg-slate-50'}">
@@ -3453,7 +3912,7 @@ function finishFamilyNight() {
         <div class="flex-1 font-semibold text-slate-800">${escapeHtml(p.name)}</div>
         <div class="text-right">
           <div class="font-bold text-indigo-700 tabular-nums">${p.score}</div>
-          <div class="text-[10px] text-slate-400">${p.correct}/${familyNight.questions.length} right</div>
+          <div class="text-[10px] text-slate-400">${p.correct}/${familyNightDeck(p).length} right</div>
         </div>
       </div>`).join('');
   }
@@ -3466,7 +3925,13 @@ function finishFamilyNight() {
 }
 
 window.closeFamilyNightResults = function() {
+  const backToBible = familyNight?.kind === 'bible';
   familyNight = null;
+  if (backToBible) {
+    showScreen('bible');
+    renderBibleHub();
+    return;
+  }
   goHome();
 };
 
@@ -3485,7 +3950,8 @@ async function abortFamilyNight() {
     clearTimeout(familyNight.advanceTimer);
     familyNight.advanceTimer = null;
   }
-  const ok = await appConfirm('Stop Family Quiz Night? This round will not be saved.', 'Stop');
+  const nightName = familyNight?.kind === 'bible' ? 'Parents vs Kids' : 'Family Quiz Night';
+  const ok = await appConfirm(`Stop ${nightName}? This round will not be saved.`, 'Stop');
   if (!ok) {
     if (!familyNight) return true;
     if (wasLocked) {
@@ -3502,6 +3968,180 @@ async function abortFamilyNight() {
 window.exitFamilyNight = async function() {
   const left = await abortFamilyNight();
   if (left) goHome();
+};
+
+function bibleNightMode() {
+  const picked = document.querySelector('input[name="bible-night-mode"]:checked');
+  return picked?.value === 'shared' ? 'shared' : 'split';
+}
+
+window.renderBibleNightOptions = function() {
+  const split = document.getElementById('bible-night-split');
+  const shared = document.getElementById('bible-night-shared');
+  const isShared = bibleNightMode() === 'shared';
+  if (split) split.classList.toggle('hidden', isShared);
+  if (shared) shared.classList.toggle('hidden', !isShared);
+};
+
+window.toggleBibleRole = function(btn) {
+  if (!btn) return;
+  const next = btn.dataset.role === 'parent' ? 'kid' : 'parent';
+  btn.dataset.role = next;
+  btn.textContent = next === 'parent' ? 'Parent' : 'Kid';
+};
+
+function bibleRoleButton(row) {
+  return row?.querySelector('.bible-role');
+}
+
+window.openBibleNightSetup = function() {
+  const modal = document.getElementById('bible-night-modal');
+  if (!modal) return;
+  const playersEl = document.getElementById('bible-night-players');
+  if (playersEl) {
+    const kids = (state.profiles || []).filter(p => !p.isMaster);
+    playersEl.innerHTML = kids.length
+      ? kids.map(p => `
+        <div class="bible-player-row">
+          <button type="button" class="family-player-chip is-on" data-bible-player="${p.id}" onclick="toggleFamilyPlayer(this)">
+            ${p.avatar} ${escapeHtml(p.name)}
+          </button>
+          <button type="button" class="bible-role" data-role="kid" onclick="toggleBibleRole(this)">Kid</button>
+        </div>`).join('')
+      : '<p class="text-sm text-slate-500">No saved learners yet. Add a guest below, or add a profile first.</p>';
+  }
+  document.querySelectorAll('#bible-night-guests .family-player-chip').forEach(btn => btn.classList.remove('is-on'));
+  document.querySelectorAll('#bible-night-guests .bible-role').forEach(btn => {
+    const guest = btn.parentElement?.querySelector('[data-guest]')?.dataset.guest;
+    const role = guest === 'visitor' ? 'kid' : 'parent';
+    btn.dataset.role = role;
+    btn.textContent = role === 'parent' ? 'Parent' : 'Kid';
+  });
+  const splitRadio = document.querySelector('input[name="bible-night-mode"][value="split"]');
+  if (splitRadio) splitRadio.checked = true;
+  renderBibleNightOptions();
+  renderBibleNightBoard();
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+};
+
+function renderBibleNightBoard() {
+  const wrap = document.getElementById('bible-night-board-wrap');
+  const el = document.getElementById('bible-night-board');
+  if (!wrap || !el) return;
+  const board = getFamilyNightBoard(state, 'bibleNightBoard');
+  if (!board.length) {
+    wrap.classList.add('hidden');
+    el.innerHTML = '';
+    return;
+  }
+  wrap.classList.remove('hidden');
+  el.innerHTML = board.map((row, i) => {
+    const when = row.date ? new Date(row.date).toLocaleDateString() : '';
+    return `<div class="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2">
+      <span class="w-5 font-bold text-amber-500">${i + 1}</span>
+      <span>${row.winnerAvatar || '🏆'}</span>
+      <span class="flex-1 font-semibold text-slate-800 truncate">${escapeHtml(row.winnerName)}</span>
+      <span class="tabular-nums font-bold text-indigo-600">${row.winnerScore}</span>
+      <span class="text-[10px] text-slate-400">${when}</span>
+    </div>`;
+  }).join('');
+}
+
+window.resetBibleNightScores = async function() {
+  const ok = await appConfirm(
+    'Reset Parents vs Kids high scores?\n\nLearner stars stay. The school Top 10 is not affected.',
+    'Reset scores'
+  );
+  if (!ok) return;
+  resetFamilyNightBoard(state, 'bibleNightBoard');
+  saveState(state);
+  renderBibleNightBoard();
+};
+
+window.closeBibleNightSetup = function() {
+  const modal = document.getElementById('bible-night-modal');
+  if (modal) {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+};
+
+window.startBibleNight = async function() {
+  const mode = bibleNightMode();
+  const kidLevel = document.getElementById('bible-night-kid-level')?.value || 'kids';
+  const parentLevel = document.getElementById('bible-night-parent-level')?.value || 'hard';
+  const sharedLevel = document.getElementById('bible-night-shared-level')?.value || 'easy';
+  const players = [];
+  document.querySelectorAll('#bible-night-players .bible-player-row').forEach(row => {
+    const chip = row.querySelector('[data-bible-player]');
+    if (!chip?.classList.contains('is-on')) return;
+    const profile = state.profiles.find(p => p.id === chip.dataset.biblePlayer);
+    if (!profile) return;
+    const role = bibleRoleButton(row)?.dataset.role === 'parent' ? 'parent' : 'kid';
+    players.push({
+      id: profile.id,
+      name: profile.name,
+      avatar: profile.avatar,
+      isVisitor: false,
+      role,
+      score: 0,
+      correct: 0,
+    });
+  });
+  document.querySelectorAll('#bible-night-guests .bible-player-row').forEach(row => {
+    const chip = row.querySelector('[data-guest]');
+    if (!chip?.classList.contains('is-on')) return;
+    const role = bibleRoleButton(row)?.dataset.role === 'kid' ? 'kid' : 'parent';
+    const guest = createGuestPlayer(chip.dataset.guest || 'visitor');
+    players.push({ ...guest, role, score: 0, correct: 0 });
+  });
+  if (!players.length) {
+    await appAlert('Pick at least one player.', 'Parents vs Kids');
+    return;
+  }
+  const levelsNeeded = mode === 'shared'
+    ? [sharedLevel]
+    : [...new Set(players.map(p => (p.role === 'parent' ? parentLevel : kidLevel)))];
+  const banks = {};
+  await Promise.all(levelsNeeded.map(async (level) => {
+    banks[level] = await loadBibleQuestions(level);
+  }));
+  for (const level of levelsNeeded) {
+    if (!banks[level]?.length) {
+      await appAlert(`No questions are ready for ${BIBLE_LEVEL_LABEL[level] || level} yet.`, 'Parents vs Kids');
+      return;
+    }
+  }
+  const sharedDeck = mode === 'shared'
+    ? pickSessionQuestions(banks[sharedLevel], FAMILY_NIGHT_COUNT, [])
+    : null;
+  for (const player of players) {
+    const level = mode === 'shared' ? sharedLevel : (player.role === 'parent' ? parentLevel : kidLevel);
+    player.level = level;
+    player.levelLabel = BIBLE_LEVEL_LABEL[level] || level;
+    player.questions = mode === 'shared'
+      ? sharedDeck
+      : pickSessionQuestions(banks[level], FAMILY_NIGHT_COUNT, []);
+    if (!player.questions.length) {
+      await appAlert('Could not build a question set.', 'Parents vs Kids');
+      return;
+    }
+  }
+  familyNight = {
+    kind: 'bible',
+    grade: 'bible',
+    subject: mode === 'shared' ? sharedLevel : 'split',
+    players,
+    questions: sharedDeck || players[0].questions,
+    playerIndex: 0,
+    qIndex: 0,
+    remainingMs: FAMILY_NIGHT_TIMER_MS,
+    locked: false,
+  };
+  closeBibleNightSetup();
+  showScreen('family-night');
+  showFamilyNightHandoff();
 };
 
 // Expose

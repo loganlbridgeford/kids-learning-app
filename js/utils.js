@@ -6,7 +6,7 @@ import { PRESTIGE_THRESHOLD } from './ranks.js';
 const STORAGE_KEY = 'learningQuest_v2';
 
 /** Bump when shipping UX changes so parents can confirm they have the latest app */
-export const APP_VERSION = '4.7.1';
+export const APP_VERSION = '5.1.0';
 
 /** How many scores to keep on each subject leaderboard (all profiles) */
 export const LEADERBOARD_SIZE = 10;
@@ -146,12 +146,13 @@ export function migrateProfileRankFields(profile) {
 /**
  * Remember last session so Home can show a one-tap Continue button.
  */
-export function setLastPlayed(state, profileId, { grade, subject, mode }) {
+export function setLastPlayed(state, profileId, { grade, subject, mode, category }) {
   if (!state.lastPlayed) state.lastPlayed = {};
   const entry = {
     grade,
     subject,
     mode,
+    category: category || 'all',
     at: new Date().toISOString(),
   };
   if (profileId) state.lastPlayed[profileId] = entry;
@@ -186,6 +187,7 @@ export function rememberMissedQuestions(profile, missedItems, limit = MISSED_QUE
       selected: item.selected != null ? item.selected : '',
       correct: item.correct || '',
       fact: item.fact || '',
+      ref: item.ref || '',
       grade: item.grade || null,
       subject: item.subject || null,
       at: item.at || new Date().toISOString(),
@@ -348,6 +350,7 @@ export function resetProfileProgress(profile, { clearPrestige = false } = {}) {
   profile.missedQuestions = [];
   profile.sessionHistory = [];
   profile.lastPlayed = null;
+  profile.bibleBest = {};
   if (clearPrestige) {
     profile.prestigeCount = 0;
     profile.highestStarsEver = 0;
@@ -646,6 +649,7 @@ export function personalBestsFor(profile, { grade = null, subject = null } = {})
   for (const [key, rec] of Object.entries(profile.highScores)) {
     if (!rec || rec.score == null) continue;
     const parsed = parseLeaderboardKey(key);
+    if (!parsed.subject || !BOARD_SUBJECT_IDS.includes(parsed.subject)) continue;
     if (grade && parsed.grade !== grade) continue;
     if (subject && parsed.subject !== subject) continue;
     rows.push({
@@ -685,6 +689,61 @@ export function learnerTestBoard(state, profile, { grade, subject = null } = {})
   const merged = [...onBoard, ...extra];
   merged.sort(sortBoardRows);
   return merged.slice(0, LEADERBOARD_SIZE);
+}
+
+export const BIBLE_LEVEL_IDS = ['kids', 'easy', 'medium', 'hard'];
+
+/**
+ * Best Bible Test score for one level. Not written to the school Top 10.
+ * Higher score wins. Same score keeps the faster time.
+ */
+export function recordBibleBest(profile, level, {
+  score,
+  correctCount,
+  total,
+  accuracy,
+  totalTime,
+}) {
+  if (!profile || !level) return { isPersonalBest: false, best: null, level };
+  if (!profile.bibleBest || typeof profile.bibleBest !== 'object') profile.bibleBest = {};
+  const entry = {
+    score: Number(score) || 0,
+    correctCount: Number(correctCount) || 0,
+    total: Number(total) || 0,
+    accuracy: Number(accuracy) || 0,
+    totalTime: Number(totalTime) || 0,
+    date: new Date().toISOString(),
+  };
+  const prev = profile.bibleBest[level];
+  const prevScore = Number(prev?.score) || 0;
+  const prevTime = Number(prev?.totalTime);
+  const better = !prev
+    || entry.score > prevScore
+    || (entry.score === prevScore && entry.totalTime < (Number.isFinite(prevTime) ? prevTime : Infinity));
+  if (better) profile.bibleBest[level] = entry;
+  return { isPersonalBest: better, best: profile.bibleBest[level], level };
+}
+
+/** Highest Bible Test score across Kids, Easy, Medium, and Hard. */
+export function bestBibleTestScore(profile) {
+  if (!profile?.bibleBest) return null;
+  let best = null;
+  let level = null;
+  for (const id of BIBLE_LEVEL_IDS) {
+    const rec = profile.bibleBest[id];
+    if (!rec || rec.score == null) continue;
+    const time = Number(rec.totalTime);
+    const bestTime = best ? Number(best.totalTime) : Infinity;
+    if (
+      !best
+      || rec.score > best.score
+      || (rec.score === best.score && time < (Number.isFinite(bestTime) ? bestTime : Infinity))
+    ) {
+      best = rec;
+      level = id;
+    }
+  }
+  return best ? { ...best, level } : null;
 }
 
 /** Highest Test personal best for the home chip. */

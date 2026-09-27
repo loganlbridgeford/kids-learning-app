@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" role="img">
+  <title>Simple map of the seven continents</title>
+  <rect width="1000" height="580" fill="#c5e4f7"/>
+  <text x="500" y="32" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#0f172a">Seven continents</text>
+  <path d="M70 90 L190 55 L280 95 L255 175 L190 235 L105 230 L55 175 Z" fill="#43a047"/>
+  <path d="M165 255 L250 275 L275 360 L225 455 L165 450 L140 360 Z" fill="#2e7d32"/>
+  <path d="M390 78 L475 62 L520 110 L490 175 L415 182 L372 130 Z" fill="#8d6e63"/>
+  <path d="M395 195 L530 185 L575 260 L545 410 L420 435 L375 320 Z" fill="#f9a825"/>
+  <path d="M500 55 L760 42 L930 100 L900 230 L700 265 L545 200 L520 120 Z" fill="#ef6c00"/>
+  <path d="M760 310 L890 300 L945 360 L900 430 L770 435 L735 375 Z" fill="#00897b"/>
+  <rect x="40" y="490" width="920" height="58" rx="16" fill="#90a4ae"/>
+  <g font-family="Georgia, serif" font-size="16" font-weight="700" fill="#102027" stroke="#ffffff" stroke-width="4" paint-order="stroke">
+    <text x="155" y="155" text-anchor="middle">North America</text>
+    <text x="200" y="360" text-anchor="middle">South America</text>
+    <text x="445" y="125" text-anchor="middle">Europe</text>
+    <text x="470" y="320" text-anchor="middle">Africa</text>
+    <text x="730" y="150" text-anchor="middle">Asia</text>
+    <text x="835" y="375" text-anchor="middle">Australia</text>
+    <text x="500" y="525" text-anchor="middle">Antarctica</text>
+  </g>
+  <text x="500" y="570" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#334155">A simple teaching map, not to scale.</text>
+</svg>

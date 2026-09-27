@@ -12,7 +12,8 @@
     "correct": "Elephant",
     "fact": "Syllables are word beats — clap once per syllable to count them.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-002",
@@ -27,7 +28,8 @@
     "correct": "A subject and verb",
     "fact": "A clause has a subject and a verb. A phrase does not have both. “When she smiled” is a clause; “in the morning” is a phrase.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-003",
@@ -42,7 +44,8 @@
     "correct": "accept",
     "fact": "Use “accept” here — it makes the sentence grammatically correct.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-004",
@@ -57,7 +60,8 @@
     "correct": "This novel is more interesting than the last one.",
     "fact": "Longer adjectives often use more: more interesting, not interestinger. Short ones use -er: taller.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-005",
@@ -72,7 +76,8 @@
     "correct": "?",
     "fact": "Put a question mark at the end of a question. A period would turn it into a statement by mistake.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g5-eng-006",
@@ -87,7 +92,8 @@
     "correct": "When the referent is unclear",
     "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-007",
@@ -102,7 +108,8 @@
     "correct": "but",
     "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-008",
@@ -117,7 +124,8 @@
     "correct": "The plan looked solid; however, we still tested it.",
     "fact": "Pattern: sentence; however, sentence. “The plan looked solid; however, we still tested it.”",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-009",
@@ -132,7 +140,8 @@
     "correct": "Compares by saying one thing is another",
     "fact": "A metaphor compares by saying one thing is another: “The classroom was a zoo.” It does not use like or as.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-010",
@@ -147,7 +156,8 @@
     "correct": "The emotional associations of a word",
     "fact": "Connotation is the feeling attached to a word, beyond the dictionary meaning. Home feels warmer than house.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-011",
@@ -162,7 +172,8 @@
     "correct": "Restate in your own words",
     "fact": "Paraphrase = restate in your own words. You still cite the source; you just do not copy the original phrasing.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-012",
@@ -177,7 +188,8 @@
     "correct": "An independent clause plus a dependent clause",
     "fact": "A complex sentence has an independent clause plus a dependent clause: “Because it rained, we stayed in.” The because-part cannot stand alone.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-013",
@@ -192,7 +204,8 @@
     "correct": "A complete thought (subject + predicate)",
     "fact": "The predicate tells what the subject does or is.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-014",
@@ -207,7 +220,8 @@
     "correct": "School start times should be later because teens need more sleep to learn well.",
     "fact": "A strong thesis takes a clear position and hints at why: later start times because teens need more sleep to learn.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-015",
@@ -222,7 +236,8 @@
     "correct": "Extreme exaggeration",
     "fact": "Hyperbole is extreme exaggeration for effect: “I’ve told you a million times.” Nobody counted to a million.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-016",
@@ -237,7 +252,8 @@
     "correct": "A person, place, thing, or idea",
     "fact": "A noun names a person, place, thing, or idea — “dog,” “school,” and “freedom” are nouns.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g5-eng-017",
@@ -252,7 +268,8 @@
     "correct": "Cold",
     "fact": "Antonyms are words with opposite meanings — “hot” and “cold” are antonyms.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g5-eng-018",
@@ -267,7 +284,8 @@
     "correct": "To synthesize ideas and leave a final insight",
     "fact": "A conclusion paragraph pulls the essay’s ideas together and leaves a final insight. It should not dump a brand-new argument.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-019",
@@ -282,7 +300,8 @@
     "correct": "To whom should I send the form?",
     "fact": "Whom is an object: “To whom should I send the form?” If you could swap in him/her/them, whom is the traditional choice.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-020",
@@ -297,7 +316,8 @@
     "correct": "The coach asked us to stretch, sprint, and cool down.",
     "fact": "Stretch, sprint, and cool down are all verb forms in the same pattern — that is parallel structure.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-021",
@@ -312,7 +332,8 @@
     "correct": "The most important point the text develops",
     "fact": "The central idea is the most important point a nonfiction text develops. Details and examples all support that point.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-022",
@@ -327,7 +348,8 @@
     "correct": "expand and shrink",
     "fact": "Antonyms are words with opposite meanings — “hot” and “cold” are antonyms.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g5-eng-023",
@@ -342,7 +364,8 @@
     "correct": "Boxes",
     "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-024",
@@ -357,7 +380,8 @@
     "correct": "Each student turned in his or her project on time.",
     "fact": "Each is singular, so traditional formal English uses his or her: Each student turned in his or her project. (Many writers now use they.)",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-025",
@@ -372,7 +396,8 @@
     "correct": "A question asked for effect, not a literal answer",
     "fact": "A rhetorical question is asked for effect, not a real answer: “Who wouldn’t want a day off?”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-026",
@@ -387,7 +412,8 @@
     "correct": "scarce and limited",
     "fact": "Synonyms are words with similar meanings — “happy” and “glad” are synonyms.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g5-eng-027",
@@ -402,7 +428,8 @@
     "correct": "Students who study regularly improve faster.",
     "fact": "A restrictive clause tells which one and takes no commas: Students who study regularly improve. Those commas would change the meaning.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-028",
@@ -417,7 +444,8 @@
     "correct": "A brief reference to a well-known text, person, or event",
     "fact": "Allusion: A brief reference to a well-known text, person, or event. That spelling, grammar, or word-meaning rule is what this sentence is testing.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-029",
@@ -432,7 +460,8 @@
     "correct": "An opposing claim a writer addresses",
     "fact": "Counterargument: An opposing claim a writer addresses. That spelling, grammar, or word-meaning rule is what this sentence is testing.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-030",
@@ -447,7 +476,8 @@
     "correct": ".",
     "fact": "A statement (declarative sentence) ends with a period. Questions end with ? and strong feelings often with !",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-031",
@@ -462,7 +492,8 @@
     "correct": "your",
     "fact": "Your shows belonging: Is this your backpack? You’re would mean you are, which does not fit.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-032",
@@ -477,7 +508,8 @@
     "correct": "is",
     "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-033",
@@ -492,7 +524,8 @@
     "correct": "Not",
     "fact": "The prefix un- often means “not” — “unhappy” means not happy.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-034",
@@ -507,7 +540,8 @@
     "correct": "The announcement was made by the principal.",
     "fact": "Passive voice puts the receiver first: “The announcement was made by the principal.” Active: “The principal made the announcement.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-035",
@@ -522,7 +556,8 @@
     "correct": "I read “The Lottery” last night.",
     "fact": "Short stories and poems take quotation marks: “The Lottery.” Full books and movies are usually italicized.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-036",
@@ -537,7 +572,8 @@
     "correct": "Students should revise their drafts carefully.",
     "fact": "Formal writing avoids slang and extra casual words. “Students should revise their drafts carefully” is school-formal.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-038",
@@ -552,7 +588,8 @@
     "correct": "And",
     "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g5-eng-039",
@@ -567,7 +604,8 @@
     "correct": "Closely related independent clauses",
     "fact": "A semicolon can join two closely related independent clauses: The storm passed; the sky cleared.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-040",
@@ -582,7 +620,8 @@
     "correct": "Compares using like or as",
     "fact": "A simile compares using like or as: “busy as a bee.” Both simile and metaphor are figurative language.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-041",
@@ -597,7 +636,8 @@
     "correct": "who",
     "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-042",
@@ -612,7 +652,8 @@
     "correct": "Gives human qualities to nonhuman things",
     "fact": "Personification gives human qualities to nonhuman things: “The alarm clock screamed.” Clocks do not really scream.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-043",
@@ -627,7 +668,8 @@
     "correct": "Using others’ words/ideas without credit",
     "fact": "Plagiarism is using others’ words or ideas without credit. Always quote or paraphrase and name the source.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-044",
@@ -642,7 +684,8 @@
     "correct": "States the main idea of a paragraph",
     "fact": "A topic sentence states the main idea of a paragraph.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-045",
@@ -657,7 +700,8 @@
     "correct": "Tallest",
     "fact": "Tallest means the most tall in a group of three or more. Use -est (or most) for the superlative.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-046",
@@ -672,7 +716,8 @@
     "correct": "exclamatory",
     "fact": "“What a stunning view!” is exclamatory — it shows strong feeling and ends with an exclamation point.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-048",
@@ -687,7 +732,8 @@
     "correct": "“I came… I saw… I conquered,” she read.",
     "fact": "An ellipsis (…) shows omitted words or a trailing-off pause. In school quotes it means “some words left out.”",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-049",
@@ -702,7 +748,8 @@
     "correct": "Possession",
     "fact": "Their is a possessive pronoun — it means belonging to them. There is a place; they’re means they are.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-050",
@@ -717,7 +764,8 @@
     "correct": "Taller",
     "fact": "Taller is the comparative (comparing two). Tallest is the superlative (the most in a group). Short adjectives often add -er / -est.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-051",
@@ -732,7 +780,8 @@
     "correct": "Florida",
     "fact": "A proper noun is a specific name and is capitalized — “Texas” and “Monday” are proper nouns.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g5-eng-052",
@@ -747,7 +796,8 @@
     "correct": "They are",
     "fact": "They’re is a contraction of they are. Their shows belonging; there is a place. The apostrophe marks missing letters.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-053",
@@ -762,7 +812,8 @@
     "correct": "Running to class, the bell rang loudly.",
     "fact": "“Running to class, the bell rang” is dangling — it sounds like the bell was running. The runner should be the subject.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-054",
@@ -777,7 +828,8 @@
     "correct": "view",
     "fact": "“view” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-055",
@@ -792,7 +844,8 @@
     "correct": "This is the most challenging unit so far.",
     "fact": "Long adjectives use most: the most challenging. Short ones use -est: tallest. Do not stack most + -est.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-056",
@@ -807,7 +860,8 @@
     "correct": "A place",
     "fact": "There often means a place: “The book is over there.” It can also start a sentence: “There are three cookies.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-057",
@@ -822,7 +876,8 @@
     "correct": "When does the lab start?",
     "fact": "Interrogative means it asks a question: “When does the lab start?” Look for a question word or a flipped helping verb.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-058",
@@ -837,7 +892,8 @@
     "correct": "Main claim of an essay",
     "fact": "A thesis is the main claim of an essay — one clear sentence that says what you will prove or explain.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-059",
@@ -852,7 +908,8 @@
     "correct": "us",
     "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-060",
@@ -867,7 +924,8 @@
     "correct": "She likes hiking, swimming, and biking.",
     "fact": "Matching forms in a series is parallel structure. Readers trip when the pattern suddenly changes.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-061",
@@ -882,7 +940,8 @@
     "correct": "Choosing language and detail appropriate for readers",
     "fact": "Audience awareness mean for a writer: Choosing language and detail appropriate for readers. That spelling, grammar, or word-meaning rule is what this sentence is testing.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-062",
@@ -897,7 +956,8 @@
     "correct": "a lovely small blue notebook",
     "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-063",
@@ -912,7 +972,8 @@
     "correct": "is",
     "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-064",
@@ -927,7 +988,8 @@
     "correct": "If you practice daily, your writing will improve.",
     "fact": "A conditional often uses if: “If you practice daily, your writing will improve.” One part depends on the other.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-065",
@@ -942,7 +1004,8 @@
     "correct": "don't",
     "fact": "Don't is the contraction for do not — the apostrophe replaces the o.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g5-eng-066",
@@ -957,7 +1020,8 @@
     "correct": "Using someone else’s words or ideas without proper credit",
     "fact": "If you use someone else’s words or ideas, you must give credit. Skipping that credit is plagiarism.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g5-eng-067",
@@ -972,7 +1036,8 @@
     "correct": "under the desk",
     "fact": "A preposition shows position or relationship — “under,” “between,” and “with” are prepositions.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g5-eng-068",
@@ -987,7 +1052,8 @@
     "correct": "Modifier doesn’t clearly attach to the right word",
     "fact": "A dangling modifier does not clearly attach to the right word. “Running to class, the bell rang” makes the bell sound like it was running.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-069",
@@ -1002,7 +1068,8 @@
     "correct": "I finished my essay I submitted it online.",
     "fact": "A run-on jams two complete sentences together without a period, semicolon, or conjunction. “I finished my essay I submitted it” needs a stop.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-070",
@@ -1017,7 +1084,8 @@
     "correct": "According to the study, students who sleep eight hours score higher on attention tests.",
     "fact": "Integrated evidence names the source and weaves the fact into your sentence: “According to the study, students who sleep eight hours…”",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-071",
@@ -1032,7 +1100,8 @@
     "correct": "I wish I were already finished.",
     "fact": "A common school subjunctive is “I wish I were…” (not was) for something not true right now.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-072",
@@ -1047,7 +1116,8 @@
     "correct": "When Maya met Priya, Maya smiled.",
     "fact": "An antecedent is the noun a pronoun refers to. “When Maya met Priya, Maya smiled” keeps the who clear — she would be fuzzy.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-073",
@@ -1062,7 +1132,8 @@
     "correct": "A phrase whose meaning isn't literal",
     "fact": "An idiom’s meaning is not the literal words. “Break a leg” means good luck, not an injury.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-074",
@@ -1077,7 +1148,8 @@
     "correct": "for instance",
     "fact": "For instance and for example introduce an example. They tell the reader a specific case is coming.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g5-eng-075",
@@ -1092,7 +1164,8 @@
     "correct": "Relevant and specific",
     "fact": "Evidence should be relevant and specific — facts, quotes, or examples that actually support the claim, not a random detail.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-076",
@@ -1107,7 +1180,8 @@
     "correct": "You’re",
     "fact": "You’re = you are, so “You’re invited” is correct. Your would mean belonging to you (your backpack).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-077",
@@ -1122,7 +1196,8 @@
     "correct": "principal and principle",
     "fact": "Homophones sound alike but differ in spelling and meaning — “their,” “there,” and “they're.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-078",
@@ -1137,7 +1212,8 @@
     "correct": "Independent + dependent clause",
     "fact": "A complex sentence has an independent clause plus a dependent clause: “Because it rained, we stayed in.” The because-part cannot stand alone.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-079",
@@ -1152,7 +1228,8 @@
     "correct": "Who",
     "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-080",
@@ -1167,7 +1244,8 @@
     "correct": "The student who won is in sixth grade.",
     "fact": "Who is a subject: “The student who won is in sixth grade.” If you could swap in he/she/they, use who.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-081",
@@ -1182,7 +1260,8 @@
     "correct": "Describes a verb",
     "fact": "An adverb often describes a verb, adjective, or other adverb — “quickly ran” uses the adverb “quickly.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-082",
@@ -1197,7 +1276,8 @@
     "correct": "The team won the game.",
     "fact": "Active voice puts the doer first — “The team won the game.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-083",
@@ -1212,7 +1292,8 @@
     "correct": "A verb form ending in -ing that functions as a noun",
     "fact": "A noun names a person, place, thing, or idea — “dog,” “school,” and “freedom” are nouns.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-084",
@@ -1227,7 +1308,8 @@
     "correct": "violin",
     "fact": "A noun names a person, place, thing, or idea — “dog,” “school,” and “freedom” are nouns.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g5-eng-085",
@@ -1242,7 +1324,8 @@
     "correct": "An action or state of being",
     "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g5-eng-086",
@@ -1257,7 +1340,8 @@
     "correct": "The author’s attitude toward the subject",
     "fact": "Tone is the writer’s attitude — serious, playful, sarcastic — shown by word choice.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-087",
@@ -1272,7 +1356,8 @@
     "correct": "Because",
     "fact": "A subordinating conjunction (because, although, when) starts a dependent clause.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-089",
@@ -1287,7 +1372,8 @@
     "correct": "its",
     "fact": "Its (no apostrophe) shows belonging: the dog wagged its tail. It’s always means it is or it has.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-090",
@@ -1302,7 +1388,8 @@
     "correct": "An incomplete sentence",
     "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-092",
@@ -1317,7 +1404,8 @@
     "correct": "Luis said, “We should start now.”",
     "fact": "Dialogue is the talking between characters, often shown in quotation marks.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-093",
@@ -1332,7 +1420,8 @@
     "correct": "a firefighter",
     "fact": "An appositive is a noun phrase that renames another noun. In “My neighbor, a firefighter,” a firefighter renames neighbor.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-094",
@@ -1347,7 +1436,8 @@
     "correct": "Its dictionary meaning",
     "fact": "Denotation of a word: Its dictionary meaning. That spelling, grammar, or word-meaning rule is what this sentence is testing.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-095",
@@ -1362,7 +1452,8 @@
     "correct": "The cake was eaten by the kids.",
     "fact": "Passive voice emphasizes what happened — “The game was won by the team.”",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-096",
@@ -1377,7 +1468,8 @@
     "correct": "Full of",
     "fact": "“Full of” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-097",
@@ -1392,7 +1484,8 @@
     "correct": "To describe a noun with a verb-based modifier",
     "fact": "A participial phrase starts with an -ing or -ed form and describes a noun: Running late, Maya waved.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-098",
@@ -1407,7 +1500,8 @@
     "correct": "Under",
     "fact": "A preposition shows position or relationship — “under,” “between,” and “with” are prepositions.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-099",
@@ -1422,7 +1516,8 @@
     "correct": "The way words and phrases are arranged in sentences",
     "fact": "Syntax is the way words and phrases are arranged in sentences. Change the order and you change the meaning or the grammar.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-100",
@@ -1437,7 +1532,8 @@
     "correct": "Because the instructions were unclear, several students restarted the lab.",
     "fact": "Clear sentences put the reason up front when it helps: “Because the instructions were unclear, several students restarted.”",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-101",
@@ -1452,7 +1548,8 @@
     "correct": "poem",
     "fact": "The direct object receives the action. “Jada wrote a poem” — wrote what? A poem. That is the direct object.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-102",
@@ -1467,7 +1564,8 @@
     "correct": "Dictionary meaning",
     "fact": "Denotation is the dictionary meaning — the literal definition, without extra emotion.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-103",
@@ -1482,7 +1580,8 @@
     "correct": "And",
     "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-104",
@@ -1497,7 +1596,8 @@
     "correct": "The storm passed; the sky cleared quickly.",
     "fact": "Each side of a semicolon should be able to stand as a sentence. “The storm passed; the sky cleared quickly.”",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-105",
@@ -1512,7 +1612,8 @@
     "correct": "is",
     "fact": "The verb must agree with the subject: each is singular, so each of the players needs a bottle.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-106",
@@ -1527,7 +1628,8 @@
     "correct": "Because rain delayed the game, we waited inside.",
     "fact": "Cut extra words. “Because rain delayed the game, we waited inside” says the same thing in fewer words.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-107",
@@ -1542,7 +1644,8 @@
     "correct": "Covered in stickers, the notebook stood out on the shelf.",
     "fact": "Put the modifier next to what it describes: “Running quickly, the athlete won.” The athlete was running, not the race.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-108",
@@ -1557,7 +1660,8 @@
     "correct": "I wanted to go hiking, but the trail was closed.",
     "fact": "A compound sentence joins two complete thoughts with a comma + and/but/or (or a semicolon): I wanted to hike, but the trail was closed.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-109",
@@ -1572,7 +1676,8 @@
     "correct": "Again",
     "fact": "The prefix re- often means “again” — “rewrite” means write again.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g5-eng-110",
@@ -1587,7 +1692,8 @@
     "correct": "The same but differ in meaning/spelling",
     "fact": "Homophones sound alike but differ in spelling and meaning — “their,” “there,” and “they're.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-111",
@@ -1602,7 +1708,8 @@
     "correct": "Please submit your homework.",
     "fact": "Formal tone sounds polite and careful: “Please submit your homework.” Informal would be “Hey, turn that in.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-112",
@@ -1617,7 +1724,8 @@
     "correct": "effect",
     "fact": "Use “effect” here — it makes the sentence grammatically correct.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-113",
@@ -1632,7 +1740,8 @@
     "correct": "Restate ideas fully in your own words and still credit the source",
     "fact": "A strong paraphrase restates the idea in your own words and still credits the source. Copying the sentence is quoting, not paraphrasing.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-114",
@@ -1647,7 +1756,8 @@
     "correct": "girl's",
     "fact": "An apostrophe shows possession (“girl's”) or forms contractions (“don't”).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-115",
@@ -1662,7 +1772,8 @@
     "correct": "After the assembly, we returned to class.",
     "fact": "After a long opener, use a comma: “After the assembly, we returned to class.” The comma marks where the main sentence starts.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-116",
@@ -1677,7 +1788,8 @@
     "correct": "Glad",
     "fact": "Synonyms are words with similar meanings — “happy” and “glad” are synonyms.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g5-eng-117",
@@ -1692,7 +1804,8 @@
     "correct": "We moved to Austin, Texas, last year.",
     "fact": "In U.S. style, put a comma between city and state and usually another after the state: Austin, Texas, last year.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-118",
@@ -1707,7 +1820,8 @@
     "correct": "State the paragraph’s main idea",
     "fact": "A topic sentence states the main idea of a paragraph.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-119",
@@ -1722,7 +1836,8 @@
     "correct": "After the final buzzer.",
     "fact": "A fragment is not a complete sentence. “After the final buzzer” has no independent clause — it leaves you waiting.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-120",
@@ -1737,7 +1852,8 @@
     "correct": "courage",
     "fact": "A noun names a person, place, thing, or idea — “dog,” “school,” and “freedom” are nouns.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-121",
@@ -1752,7 +1868,8 @@
     "correct": "Describes a noun",
     "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g5-eng-122",
@@ -1767,7 +1884,8 @@
     "correct": "imperative",
     "fact": "“Close the door.” is imperative — it gives a command. The subject you is understood.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-123",
@@ -1782,7 +1900,8 @@
     "correct": "We need twenty-one volunteers.",
     "fact": "Hyphenate compound numbers from twenty-one to ninety-nine: twenty-one volunteers.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-124",
@@ -1797,7 +1916,8 @@
     "correct": "Because it rained, practice was canceled.",
     "fact": "“Because it rained, practice was canceled.” Because it rained cannot stand alone — that is a dependent clause.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-125",
@@ -1812,7 +1932,8 @@
     "correct": "Characters' spoken words",
     "fact": "Dialogue is the talking between characters, often shown in quotation marks.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g5-eng-126",
@@ -1828,7 +1949,8 @@
     "fact": "“We visited the Grand Canyon in Arizona.” uses capital letters correctly — sentences and proper names start with capitals.",
     "difficulty": 1,
     "tier": "foundation",
-    "match": "exact"
+    "match": "exact",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-127",
@@ -1843,7 +1965,8 @@
     "correct": "She",
     "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-128",
@@ -1858,7 +1981,8 @@
     "correct": "A group of words with subject and verb that can stand alone",
     "fact": "An independent clause has a subject and verb and can stand alone as a sentence.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-129",
@@ -1873,7 +1997,8 @@
     "correct": "The students solved the puzzle.",
     "fact": "Active voice puts the doer first: “The students solved the puzzle.” It is usually clearer and shorter.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-130",
@@ -1888,7 +2013,8 @@
     "correct": "Because",
     "fact": "Correct spelling uses the right letters in the right order for each word.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "spelling"
   },
   {
     "id": "g5-eng-131",
@@ -1903,7 +2029,8 @@
     "correct": "Emotional association of a word",
     "fact": "Connotation is the emotional extra a word carries. Slim and scrawny can describe the same body; one feels kinder.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-132",
@@ -1918,7 +2045,8 @@
     "correct": "We left when the lights dimmed.",
     "fact": "“We left when the lights dimmed.” The when-clause tells when and has its own subject and verb.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-133",
@@ -1933,7 +2061,8 @@
     "correct": "Without",
     "fact": "“Without” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g5-eng-134",
@@ -1948,7 +2077,8 @@
     "correct": "to finish the outline",
     "fact": "An infinitive is to + verb. “To finish the outline” is an infinitive phrase — it names an action as a thing.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-135",
@@ -1963,7 +2093,8 @@
     "correct": "although",
     "fact": "Although, because, and when are subordinating conjunctions — they make a clause need another clause.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-136",
@@ -1978,7 +2109,8 @@
     "correct": "ball",
     "fact": "The direct object receives the action. In “Mia kicked the ball,” ball is what got kicked.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-137",
@@ -1993,7 +2125,8 @@
     "correct": "Mia",
     "fact": "The indirect object is who receives the direct object. In “Sam gave Mia a gift,” gift is what was given; Mia is who got it.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-138",
@@ -2008,7 +2141,8 @@
     "correct": "Walked",
     "fact": "Past tense verbs tell about actions that already happened — “walked” is past tense.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g5-eng-139",
@@ -2023,7 +2157,8 @@
     "correct": "Either we revise tonight or we present unfinished work.",
     "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-140",
@@ -2038,7 +2173,8 @@
     "correct": "She had finished her homework before dinner.",
     "fact": "Past perfect (had + past participle) shows the earlier of two past actions: she had finished before dinner.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-141",
@@ -2053,7 +2189,8 @@
     "correct": "apples, bananas, and grapes",
     "fact": "Commas separate items in a list, set off extra information, and help readers follow long sentences.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-142",
@@ -2068,7 +2205,8 @@
     "correct": "I don’t have any questions.",
     "fact": "“I don’t have any questions” has one negative (don’t). “Don’t have no” is a double negative.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-143",
@@ -2083,7 +2221,8 @@
     "correct": "The lab starts at noon.",
     "fact": "A declarative sentence states something and ends with a period: “The lab starts at noon.”",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-144",
@@ -2098,7 +2237,8 @@
     "correct": "therefore",
     "fact": "Therefore, so, and as a result show cause and effect — this happened, therefore that followed.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g5-eng-145",
@@ -2113,7 +2253,8 @@
     "correct": "The list of winners is on the board.",
     "fact": "The verb agrees with the real subject, not the nearest noun. “The list of winners is…” — list is singular, so is.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-146",
@@ -2128,7 +2269,8 @@
     "correct": "Children",
     "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-147",
@@ -2143,7 +2285,8 @@
     "correct": "However",
     "fact": "Transition words like “however” and “therefore” connect ideas between sentences.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-148",
@@ -2158,7 +2301,8 @@
     "correct": "Ideas connect logically with clear links",
     "fact": "A paragraph groups sentences about one main idea, often starting with a topic sentence.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-149",
@@ -2173,7 +2317,8 @@
     "correct": "Bring these items: a pencil, a notebook, and a ruler.",
     "fact": "Use a colon after a complete sentence that sets up a list: “Bring these items: a pencil, a notebook, and a ruler.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-150",
@@ -2188,7 +2333,8 @@
     "correct": "It’s",
     "fact": "It’s = it is. “It’s going to rain” = “It is going to rain.” Its without an apostrophe would mean belonging to it.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-151",
@@ -2203,7 +2349,8 @@
     "correct": "Same pattern in a list",
     "fact": "Parallel structure means the same pattern in a list: hiking, swimming, and biking (all -ing), not hiking, to swim, and bikes.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-152",
@@ -2218,7 +2365,8 @@
     "correct": "To show contrast between ideas",
     "fact": "Transition words like “however” and “therefore” connect ideas between sentences.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-153",
@@ -2233,7 +2381,8 @@
     "correct": "The book that I borrowed is overdue.",
     "fact": "“The book that I borrowed is overdue.” That I borrowed describes the book — an adjective clause.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-154",
@@ -2248,7 +2397,8 @@
     "correct": "are",
     "fact": "The verb agrees with the subject, not a nearby noun: the team is celebrating.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-156",
@@ -2263,7 +2413,8 @@
     "correct": "After the flood, calling it “a bit damp” was an understatement.",
     "fact": "Understatement downplays something on purpose. Calling a flood “a bit damp” is irony — the words are far too small.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-157",
@@ -2278,7 +2429,8 @@
     "correct": "Specialized language of a field",
     "fact": "Jargon is specialized language of a field — “photosynthesis” in science, “dribble” in basketball. Fine with experts; confusing without a definition.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-158",
@@ -2293,7 +2445,8 @@
     "correct": "A list or explanation",
     "fact": "A colon often introduces a list or an explanation: Bring these: pencils, paper, and glue.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-159",
@@ -2308,7 +2461,8 @@
     "correct": "Two sentences joined incorrectly",
     "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-160",
@@ -2323,7 +2477,8 @@
     "correct": "A noun phrase renaming another noun",
     "fact": "An appositive is a noun phrase that renames the noun next to it: my brother, a sixth grader.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-fill001",
@@ -2338,7 +2493,8 @@
     "correct": "affect",
     "fact": "Affect is usually the verb (to change). Effect is usually the noun (the result). Rain will affect the picnic.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g5-eng-fill002",
@@ -2353,7 +2509,8 @@
     "correct": "It is not clearly attached to the word it describes",
     "fact": "“Running to class, the bell rang” makes the bell sound like it was running. Put the runner next to the phrase.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-fill003",
@@ -2368,7 +2525,8 @@
     "correct": "She likes hiking, swimming, and biking.",
     "fact": "Matching forms in a list — all -ing — is parallel structure. Mixed forms make the sentence stumble.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g5-eng-fill004",
@@ -2383,7 +2541,8 @@
     "correct": "whom",
     "fact": "Whom is the object (send this to him). If you could swap in him/her/them, traditional grammar uses whom.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g5-eng-fill005",
@@ -2398,6 +2557,919 @@
     "correct": "faulty parallelism",
     "fact": "Lists should keep the same grammatical pattern. All -ing or all to + verb, not a mix.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
+  },
+  {
+    "id": "grade5-english-spelling-002",
+    "question": "Which spelling means needed?",
+    "type": "multiple",
+    "options": [
+      "necessary",
+      "necesary",
+      "neccessary",
+      "neccesary"
+    ],
+    "correct": "necessary",
+    "fact": "The correct spelling is necessary. It means needed.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-003",
+    "question": "Which spelling means without doubt?",
+    "type": "multiple",
+    "options": [
+      "definitely",
+      "definately",
+      "definitly",
+      "deffinitely"
+    ],
+    "correct": "definitely",
+    "fact": "The correct spelling is definitely. It means without doubt.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-004",
+    "question": "Which spelling means happened?",
+    "type": "multiple",
+    "options": [
+      "occurred",
+      "occured",
+      "ocurred",
+      "occurrred"
+    ],
+    "correct": "occurred",
+    "fact": "The correct spelling is occurred. It means happened.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-005",
+    "question": "Which spelling means to get something that is given?",
+    "type": "multiple",
+    "options": [
+      "receive",
+      "recieve",
+      "receeve",
+      "receve"
+    ],
+    "correct": "receive",
+    "fact": "The correct spelling is receive. It means to get something that is given.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-006",
+    "question": "Which spelling means to accept something as true?",
+    "type": "multiple",
+    "options": [
+      "believe",
+      "beleive",
+      "belive",
+      "beleave"
+    ],
+    "correct": "believe",
+    "fact": "The correct spelling is believe. It means to accept something as true.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-007",
+    "question": "Which spelling means a pattern of beats?",
+    "type": "multiple",
+    "options": [
+      "rhythm",
+      "rythm",
+      "rhythym",
+      "rhytm"
+    ],
+    "correct": "rhythm",
+    "fact": "The correct spelling is rhythm. It means a pattern of beats.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-008",
+    "question": "Which spelling means a reason given, or a disagreement?",
+    "type": "multiple",
+    "options": [
+      "argument",
+      "arguement",
+      "argumant",
+      "arguemant"
+    ],
+    "correct": "argument",
+    "fact": "The correct spelling is argument. It means a reason given, or a disagreement.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-009",
+    "question": "Which spelling means a company that sells goods or services?",
+    "type": "multiple",
+    "options": [
+      "business",
+      "bussiness",
+      "busness",
+      "buisness"
+    ],
+    "correct": "business",
+    "fact": "The correct spelling is business. It means a company that sells goods or services.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-010",
+    "question": "Which spelling means a group chosen to do a job?",
+    "type": "multiple",
+    "options": [
+      "committee",
+      "comittee",
+      "commitee",
+      "comitee"
+    ],
+    "correct": "committee",
+    "fact": "The correct spelling is committee. It means a group chosen to do a job.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-011",
+    "question": "Which spelling means a desire to learn?",
+    "type": "multiple",
+    "options": [
+      "curiosity",
+      "curiousity",
+      "curiocity",
+      "curiosety"
+    ],
+    "correct": "curiosity",
+    "fact": "The correct spelling is curiosity. It means a desire to learn.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-012",
+    "question": "Which spelling means the surroundings of a living thing?",
+    "type": "multiple",
+    "options": [
+      "environment",
+      "enviroment",
+      "enviornment",
+      "environmant"
+    ],
+    "correct": "environment",
+    "fact": "The correct spelling is environment. It means the surroundings of a living thing.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-013",
+    "question": "Which spelling means well known?",
+    "type": "multiple",
+    "options": [
+      "familiar",
+      "familar",
+      "familier",
+      "familliar"
+    ],
+    "correct": "familiar",
+    "fact": "The correct spelling is familiar. It means well known.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-014",
+    "question": "Which spelling means happening at once?",
+    "type": "multiple",
+    "options": [
+      "immediate",
+      "imediate",
+      "immediat",
+      "immidiate"
+    ],
+    "correct": "immediate",
+    "fact": "The correct spelling is immediate. It means happening at once.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-015",
+    "question": "Which spelling means a flash of electricity in a storm?",
+    "type": "multiple",
+    "options": [
+      "lightning",
+      "lightening",
+      "litning",
+      "lightnig"
+    ],
+    "correct": "lightning",
+    "fact": "The correct spelling is lightning. It means a flash of electricity in a storm.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-016",
+    "question": "Which spelling means what a person thinks?",
+    "type": "multiple",
+    "options": [
+      "opinion",
+      "opion",
+      "opinon",
+      "opinnion"
+    ],
+    "correct": "opinion",
+    "fact": "The correct spelling is opinion. It means what a person thinks.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-017",
+    "question": "Which spelling means a typical amount?",
+    "type": "multiple",
+    "options": [
+      "average",
+      "aevrage",
+      "aerage",
+      "averrage"
+    ],
+    "correct": "average",
+    "fact": "The correct spelling is average. It means a typical amount.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-018",
+    "question": "Which spelling means a good deal on a price?",
+    "type": "multiple",
+    "options": [
+      "bargain",
+      "bragain",
+      "brgain",
+      "barggain"
+    ],
+    "correct": "bargain",
+    "fact": "The correct spelling is bargain. It means a good deal on a price.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-019",
+    "question": "Which spelling means a burial ground?",
+    "type": "multiple",
+    "options": [
+      "cemetery",
+      "cmeetery",
+      "cmetery",
+      "cemettery"
+    ],
+    "correct": "cemetery",
+    "fact": "The correct spelling is cemetery. It means a burial ground.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-020",
+    "question": "Which spelling means easy to use or reach?",
+    "type": "multiple",
+    "options": [
+      "convenient",
+      "cnovenient",
+      "cnvenient",
+      "convennient"
+    ],
+    "correct": "convenient",
+    "fact": "The correct spelling is convenient. It means easy to use or reach.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-021",
+    "question": "Which spelling means in great need?",
+    "type": "multiple",
+    "options": [
+      "desperate",
+      "dseperate",
+      "dsperate",
+      "despeerate"
+    ],
+    "correct": "desperate",
+    "fact": "The correct spelling is desperate. It means in great need.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-022",
+    "question": "Which spelling means extremely good?",
+    "type": "multiple",
+    "options": [
+      "excellent",
+      "excelent",
+      "excellant",
+      "exelent"
+    ],
+    "correct": "excellent",
+    "fact": "The correct spelling is excellent. It means extremely good.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-023",
+    "question": "Which spelling means from another country?",
+    "type": "multiple",
+    "options": [
+      "foreign",
+      "foriegn",
+      "foregn",
+      "forign"
+    ],
+    "correct": "foreign",
+    "fact": "The correct spelling is foreign. It means from another country.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-024",
+    "question": "Which spelling means the group that runs a country?",
+    "type": "multiple",
+    "options": [
+      "government",
+      "goverment",
+      "governmant",
+      "govement"
+    ],
+    "correct": "government",
+    "fact": "The correct spelling is government. It means the group that runs a country.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-025",
+    "question": "Which spelling means funny?",
+    "type": "multiple",
+    "options": [
+      "humorous",
+      "hmuorous",
+      "hmorous",
+      "humorrous"
+    ],
+    "correct": "humorous",
+    "fact": "The correct spelling is humorous. It means funny.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-026",
+    "question": "Which spelling means to break in while someone else is speaking?",
+    "type": "multiple",
+    "options": [
+      "interrupt",
+      "interupt",
+      "interuppt",
+      "intterupt"
+    ],
+    "correct": "interrupt",
+    "fact": "The correct spelling is interrupt. It means to break in while someone else is speaking.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-027",
+    "question": "Which spelling means ornaments such as rings?",
+    "type": "multiple",
+    "options": [
+      "jewelry",
+      "jewelery",
+      "jewlery",
+      "jewellry"
+    ],
+    "correct": "jewelry",
+    "fact": "The correct spelling is jewelry. It means ornaments such as rings.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-028",
+    "question": "Which spelling means free time?",
+    "type": "multiple",
+    "options": [
+      "leisure",
+      "liesure",
+      "leasure",
+      "leisur"
+    ],
+    "correct": "leisure",
+    "fact": "The correct spelling is leisure. It means free time.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-029",
+    "question": "Which spelling means the state of being married?",
+    "type": "multiple",
+    "options": [
+      "marriage",
+      "mrariage",
+      "mrriage",
+      "marriiage"
+    ],
+    "correct": "marriage",
+    "fact": "The correct spelling is marriage. It means the state of being married.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-030",
+    "question": "Which spelling means playfully naughty?",
+    "type": "multiple",
+    "options": [
+      "mischievous",
+      "mischievious",
+      "mischevious",
+      "mischivous"
+    ],
+    "correct": "mischievous",
+    "fact": "The correct spelling is mischievous. It means playfully naughty.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-031",
+    "question": "Which spelling means easy to notice?",
+    "type": "multiple",
+    "options": [
+      "noticeable",
+      "noticable",
+      "noticeble",
+      "noticible"
+    ],
+    "correct": "noticeable",
+    "fact": "The correct spelling is noticeable. It means easy to notice.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-032",
+    "question": "Which spelling means a particular time or event?",
+    "type": "multiple",
+    "options": [
+      "occasion",
+      "ocassion",
+      "ocasion",
+      "occassion"
+    ],
+    "correct": "occasion",
+    "fact": "The correct spelling is occasion. It means a particular time or event.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-033",
+    "question": "Which spelling means to convince someone?",
+    "type": "multiple",
+    "options": [
+      "persuade",
+      "pursuade",
+      "perswade",
+      "persuad"
+    ],
+    "correct": "persuade",
+    "fact": "The correct spelling is persuade. It means to convince someone.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-034",
+    "question": "Which spelling means to suggest as a good choice?",
+    "type": "multiple",
+    "options": [
+      "recommend",
+      "recomend",
+      "reccommend",
+      "recommed"
+    ],
+    "correct": "recommend",
+    "fact": "The correct spelling is recommend. It means to suggest as a good choice.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-035",
+    "question": "Which spelling means a place that serves meals?",
+    "type": "multiple",
+    "options": [
+      "restaurant",
+      "restarant",
+      "restraunt",
+      "restaraunt"
+    ],
+    "correct": "restaurant",
+    "fact": "The correct spelling is restaurant. It means a place that serves meals.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-036",
+    "question": "Which spelling means a person who keeps records and writes letters?",
+    "type": "multiple",
+    "options": [
+      "secretary",
+      "secratary",
+      "secretery",
+      "secratery"
+    ],
+    "correct": "secretary",
+    "fact": "The correct spelling is secretary. It means a person who keeps records and writes letters.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-037",
+    "question": "Which spelling means in an honest way?",
+    "type": "multiple",
+    "options": [
+      "sincerely",
+      "sincerly",
+      "sincerley",
+      "sincereley"
+    ],
+    "correct": "sincerely",
+    "fact": "The correct spelling is sincerely. It means in an honest way.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-038",
+    "question": "Which spelling means complete and careful?",
+    "type": "multiple",
+    "options": [
+      "thorough",
+      "thorogh",
+      "thourough",
+      "thoro"
+    ],
+    "correct": "thorough",
+    "fact": "The correct spelling is thorough. It means complete and careful.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-039",
+    "question": "Which spelling means the day after today?",
+    "type": "multiple",
+    "options": [
+      "tomorrow",
+      "tommorow",
+      "tommorrow",
+      "tomorow"
+    ],
+    "correct": "tomorrow",
+    "fact": "The correct spelling is tomorrow. It means the day after today.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-040",
+    "question": "Which spelling means a plant grown for food?",
+    "type": "multiple",
+    "options": [
+      "vegetable",
+      "vegtable",
+      "vegetible",
+      "vegitable"
+    ],
+    "correct": "vegetable",
+    "fact": "The correct spelling is vegetable. It means a plant grown for food.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-041",
+    "question": "Which spelling means a wicked character in a story?",
+    "type": "multiple",
+    "options": [
+      "villain",
+      "villan",
+      "villian",
+      "vilain"
+    ],
+    "correct": "villain",
+    "fact": "The correct spelling is villain. It means a wicked character in a story.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-042",
+    "question": "Which spelling means strange?",
+    "type": "multiple",
+    "options": [
+      "weird",
+      "wierd",
+      "weerd",
+      "wirde"
+    ],
+    "correct": "weird",
+    "fact": "The correct spelling is weird. It means strange.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-043",
+    "question": "Which spelling means a person who does an activity for pleasure, not as a paid job?",
+    "type": "multiple",
+    "options": [
+      "amateur",
+      "aamteur",
+      "aateur",
+      "amatteur"
+    ],
+    "correct": "amateur",
+    "fact": "The correct spelling is amateur. It means a person who does an activity for pleasure, not as a paid job.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-044",
+    "question": "Which spelling means a chart of the days?",
+    "type": "multiple",
+    "options": [
+      "calendar",
+      "calender",
+      "calander",
+      "calandar"
+    ],
+    "correct": "calendar",
+    "fact": "The correct spelling is calendar. It means a chart of the days.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-045",
+    "question": "Which spelling means a person who lives next door or nearby?",
+    "type": "multiple",
+    "options": [
+      "neighbor",
+      "nieghbor",
+      "neighber",
+      "naighbor"
+    ],
+    "correct": "neighbor",
+    "fact": "The correct spelling is neighbor. It means a person who lives next door or nearby.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-046",
+    "question": "Which spelling means a building where people borrow books?",
+    "type": "multiple",
+    "options": [
+      "library",
+      "libary",
+      "librery",
+      "libarry"
+    ],
+    "correct": "library",
+    "fact": "The correct spelling is library. It means a building where people borrow books.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-047",
+    "question": "Which spelling means understanding gained by learning?",
+    "type": "multiple",
+    "options": [
+      "knowledge",
+      "knowlege",
+      "knolledge",
+      "knowlidge"
+    ],
+    "correct": "knowledge",
+    "fact": "The correct spelling is knowledge. It means understanding gained by learning.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-048",
+    "question": "Which spelling means an unexpected event?",
+    "type": "multiple",
+    "options": [
+      "surprise",
+      "suprise",
+      "surprize",
+      "surprice"
+    ],
+    "correct": "surprise",
+    "fact": "The correct spelling is surprise. It means an unexpected event.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-049",
+    "question": "Which spelling means set apart from the rest?",
+    "type": "multiple",
+    "options": [
+      "separate",
+      "seperate",
+      "seprate",
+      "separete"
+    ],
+    "correct": "separate",
+    "fact": "The correct spelling is separate. It means set apart from the rest.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-spelling-050",
+    "question": "Which spelling means the shortest month?",
+    "type": "multiple",
+    "options": [
+      "February",
+      "Febuary",
+      "Febrary",
+      "Febraury"
+    ],
+    "correct": "February",
+    "fact": "The correct spelling is February. It means the shortest month.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade5-english-parts-043",
+    "question": "In the sentence \"The dog slept.\", which word is the noun?",
+    "type": "multiple",
+    "options": [
+      "dog",
+      "The",
+      "slept",
+      "away"
+    ],
+    "correct": "dog",
+    "fact": "A noun names a person, place, or thing. In \"The dog slept.\", the noun is dog.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "parts"
+  },
+  {
+    "id": "grade5-english-parts-044",
+    "question": "In the sentence \"The dog slept.\", which word is the verb?",
+    "type": "multiple",
+    "options": [
+      "slept",
+      "dog",
+      "The",
+      "away"
+    ],
+    "correct": "slept",
+    "fact": "A verb tells the action. In \"The dog slept.\", the verb is slept.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "parts"
+  },
+  {
+    "id": "grade5-english-parts-045",
+    "question": "In the sentence \"The teacher waved.\", which word is the noun?",
+    "type": "multiple",
+    "options": [
+      "teacher",
+      "The",
+      "waved",
+      "away"
+    ],
+    "correct": "teacher",
+    "fact": "A noun names a person, place, or thing. In \"The teacher waved.\", the noun is teacher.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "parts"
+  },
+  {
+    "id": "grade5-english-parts-046",
+    "question": "In the sentence \"The teacher waved.\", which word is the verb?",
+    "type": "multiple",
+    "options": [
+      "waved",
+      "teacher",
+      "The",
+      "away"
+    ],
+    "correct": "waved",
+    "fact": "A verb tells the action. In \"The teacher waved.\", the verb is waved.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "parts"
+  },
+  {
+    "id": "grade5-english-parts-047",
+    "question": "In the sentence \"The river froze.\", which word is the noun?",
+    "type": "multiple",
+    "options": [
+      "river",
+      "The",
+      "froze",
+      "away"
+    ],
+    "correct": "river",
+    "fact": "A noun names a person, place, or thing. In \"The river froze.\", the noun is river.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "parts"
+  },
+  {
+    "id": "grade5-english-parts-048",
+    "question": "In the sentence \"The river froze.\", which word is the verb?",
+    "type": "multiple",
+    "options": [
+      "froze",
+      "river",
+      "The",
+      "away"
+    ],
+    "correct": "froze",
+    "fact": "A verb tells the action. In \"The river froze.\", the verb is froze.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "parts"
+  },
+  {
+    "id": "grade5-english-parts-049",
+    "question": "In the sentence \"The apple fell.\", which word is the noun?",
+    "type": "multiple",
+    "options": [
+      "apple",
+      "The",
+      "fell",
+      "away"
+    ],
+    "correct": "apple",
+    "fact": "A noun names a person, place, or thing. In \"The apple fell.\", the noun is apple.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "parts"
+  },
+  {
+    "id": "grade5-english-parts-050",
+    "question": "In the sentence \"The apple fell.\", which word is the verb?",
+    "type": "multiple",
+    "options": [
+      "fell",
+      "apple",
+      "The",
+      "away"
+    ],
+    "correct": "fell",
+    "fact": "A verb tells the action. In \"The apple fell.\", the verb is fell.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "parts"
   }
 ]

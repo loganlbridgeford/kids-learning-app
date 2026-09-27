@@ -12,7 +12,8 @@
     "correct": "Have opposite meanings, like hot and cold",
     "fact": "Antonyms sit at opposite ends: big/small, happy/sad. Synonyms are the cousins that mean almost the same.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-002",
@@ -27,7 +28,8 @@
     "correct": "They",
     "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-003",
@@ -42,7 +44,8 @@
     "correct": "An incomplete sentence",
     "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-004",
@@ -57,7 +60,8 @@
     "correct": "A period (.)",
     "fact": "Statements tell something and take a period: The dog ran. Questions take ? and strong feelings often take !",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-005",
@@ -72,7 +76,8 @@
     "correct": "Mice",
     "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-006",
@@ -87,7 +92,8 @@
     "correct": "A vowel sound, like an apple",
     "fact": "A before a consonant sound (a dog). An before a vowel sound (an apple, an hour — the h is silent).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-007",
@@ -102,7 +108,8 @@
     "correct": "Gives human qualities to nonhuman things",
     "fact": "Personification gives human qualities to nonhuman things: “The alarm clock screamed.” Clocks do not really scream.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-008",
@@ -117,7 +124,8 @@
     "correct": "play",
     "fact": "With they, the present-tense verb is play (no -s). He/she/it takes plays.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-009",
@@ -132,7 +140,8 @@
     "correct": ".",
     "fact": "A statement (declarative sentence) ends with a period. Questions end with ? and strong feelings often with !",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-010",
@@ -147,7 +156,8 @@
     "correct": "fastest",
     "fact": "Fastest is the superlative of fast — the one who outruns everyone else. Superlative = the most in a group.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-011",
@@ -162,7 +172,8 @@
     "correct": "two",
     "fact": "The word two spells the number 2; too and to sound alike but mean different things.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "spelling"
   },
   {
     "id": "g2-eng-012",
@@ -178,7 +189,8 @@
     "fact": "A sentence starts with a capital letter. “We went to the park.” already has one; “we play outside.” does not.",
     "difficulty": 1,
     "tier": "onlevel",
-    "match": "exact"
+    "match": "exact",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-013",
@@ -193,7 +205,8 @@
     "correct": "plays",
     "fact": "With she, add -s in the simple present: she plays. That subject-verb agreement is a core English rule.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-014",
@@ -208,7 +221,8 @@
     "correct": "They are",
     "fact": "They’re = they + are. The apostrophe marks the missing a. Their = belonging; there = a place.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-015",
@@ -223,7 +237,8 @@
     "correct": "Tells what the subject does or is",
     "fact": "The predicate tells what the subject does or is.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-016",
@@ -238,7 +253,8 @@
     "correct": "Compares by saying one thing is another",
     "fact": "A metaphor compares by saying one thing is another: “The classroom was a zoo.” It does not use like or as.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-017",
@@ -253,7 +269,8 @@
     "correct": "Who or what the sentence is about",
     "fact": "In “The dogs bark,” dogs is the subject. The predicate (bark) tells what the subject does.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-018",
@@ -268,7 +285,8 @@
     "correct": "Describes a noun",
     "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-019",
@@ -283,7 +301,8 @@
     "correct": "Teacher",
     "fact": "A noun can name a person, like teacher or doctor.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-020",
@@ -298,7 +317,8 @@
     "correct": "there",
     "fact": "There names a place. Put it over there = put it in that spot.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-021",
@@ -313,7 +333,8 @@
     "correct": "General person, place, or thing, like city",
     "fact": "Teacher and city are common nouns. Ms. Lee and Dallas are proper nouns and need capitals.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-022",
@@ -328,7 +349,8 @@
     "correct": "An exclamation mark (!)",
     "fact": "“What a great day!” is an exclamation. Save ! for real excitement so it still means something.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-023",
@@ -343,7 +365,8 @@
     "correct": "Who or what the sentence is about",
     "fact": "The subject is who or what the sentence is about. In “The dogs bark,” dogs is the subject.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-024",
@@ -358,7 +381,8 @@
     "correct": "?",
     "fact": "A question ends with a question mark: ?  “Where is my hat?” is an interrogative sentence.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-025",
@@ -373,7 +397,8 @@
     "correct": "Florida",
     "fact": "A proper noun is a specific name and is capitalized — “Texas” and “Monday” are proper nouns.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g2-eng-026",
@@ -388,7 +413,8 @@
     "correct": "under the table",
     "fact": "A preposition shows position or relationship — “under,” “between,” and “with” are prepositions.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-027",
@@ -403,7 +429,8 @@
     "correct": "Under",
     "fact": "A preposition shows position or relationship — “under,” “between,” and “with” are prepositions.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-028",
@@ -418,7 +445,8 @@
     "correct": "Down",
     "fact": "“Down” means the opposite of the other word — antonyms have opposite meanings.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-029",
@@ -433,7 +461,8 @@
     "correct": "can’t",
     "fact": "“can’t” is the contraction that shortens the two words correctly.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g2-eng-030",
@@ -448,7 +477,8 @@
     "correct": "Children",
     "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g2-eng-031",
@@ -463,7 +493,8 @@
     "correct": "A complete thought (subject + predicate)",
     "fact": "The predicate tells what the subject does or is.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-032",
@@ -478,7 +509,8 @@
     "correct": "Cold",
     "fact": "Antonyms are words with opposite meanings — “hot” and “cold” are antonyms.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-033",
@@ -493,7 +525,8 @@
     "correct": "/b/",
     "fact": "The letter B makes a /b/ sound at the start of words like ball.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-034",
@@ -508,7 +541,8 @@
     "correct": "The same but differ in meaning/spelling",
     "fact": "Homophones sound alike but differ in spelling and meaning — “their,” “there,” and “they're.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-035",
@@ -523,7 +557,8 @@
     "correct": "We will hike tomorrow.",
     "fact": "Future tense verbs tell about actions that will happen — “will walk” is future tense.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-036",
@@ -538,7 +573,8 @@
     "correct": "is running / are playing",
     "fact": "Is, are, was, were, and will help the main verb show time: The dog is barking (right now).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-037",
@@ -553,7 +589,8 @@
     "correct": "Joins words or parts of a sentence",
     "fact": "And adds; but shows contrast; or offers a choice. They glue ideas so you don’t need two tiny sentences.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-038",
@@ -568,7 +605,8 @@
     "correct": "A person, place, thing, or idea",
     "fact": "A noun names a person, place, thing, or idea — “dog,” “school,” and “freedom” are nouns.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-039",
@@ -583,7 +621,8 @@
     "correct": "We went to the park.",
     "fact": "“We went to the park.” is a complete past-tense sentence: subject we + verb went + a full thought.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-040",
@@ -598,7 +637,8 @@
     "correct": "Ball",
     "fact": "A noun names a thing you can hold, like a ball or book.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-041",
@@ -613,7 +653,8 @@
     "correct": "Describes a verb (how/when/where)",
     "fact": "An adverb often describes a verb, adjective, or other adverb — “quickly ran” uses the adverb “quickly.”",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-042",
@@ -628,7 +669,8 @@
     "correct": "Joins words or clauses",
     "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-043",
@@ -643,7 +685,8 @@
     "correct": "Someone’s exact words",
     "fact": "Mom said, “Wash your hands.” The marks hug the spoken words. Book titles are usually italic or underlined instead.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-044",
@@ -658,7 +701,8 @@
     "correct": "Their",
     "fact": "Their shows possession: their coats = the coats that belong to them.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g2-eng-045",
@@ -673,7 +717,8 @@
     "correct": "Z",
     "fact": "Z is the last letter of the English alphabet.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-046",
@@ -688,7 +733,8 @@
     "correct": "Red",
     "fact": "The predicate tells what the subject does or is.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-047",
@@ -703,7 +749,8 @@
     "correct": "They’re",
     "fact": "They’re = they are. If you can swap in “they are,” you want they’re, not their or there.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-048",
@@ -718,7 +765,8 @@
     "correct": "States the main idea of a paragraph",
     "fact": "A topic sentence states the main idea of a paragraph.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-049",
@@ -733,7 +781,8 @@
     "correct": "An action or state of being",
     "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g2-eng-050",
@@ -748,7 +797,8 @@
     "correct": "-ed, as in walked",
     "fact": "Walk → walked. Some verbs break the pattern (go → went). Past tense tells what already happened.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-051",
@@ -763,7 +813,8 @@
     "correct": "They are",
     "fact": "They’re is a contraction of they are. Their shows belonging; there is a place. The apostrophe marks missing letters.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-052",
@@ -778,7 +829,8 @@
     "correct": "ball",
     "fact": "The direct object receives the action. In “Mia kicked the ball,” ball is what got kicked.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-053",
@@ -793,7 +845,8 @@
     "correct": "At the end of a word",
     "fact": "“At the end of a word” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-054",
@@ -808,7 +861,8 @@
     "correct": "softly",
     "fact": "An adverb often describes a verb, adjective, or other adverb — “quickly ran” uses the adverb “quickly.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-055",
@@ -823,7 +877,8 @@
     "correct": "I bought apples, bananas, and grapes.",
     "fact": "Commas separate items in a list, set off extra information, and help readers follow long sentences.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-056",
@@ -838,7 +893,8 @@
     "correct": "Have almost the same meaning, like happy and glad",
     "fact": "Synonyms let you vary word choice. Antonyms are the opposites.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-057",
@@ -853,7 +909,8 @@
     "correct": "A place",
     "fact": "There often means a place: “The book is over there.” It can also start a sentence: “There are three cookies.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-058",
@@ -868,7 +925,8 @@
     "correct": "Compares using like or as",
     "fact": "A simile compares using like or as: “busy as a bee.” Both simile and metaphor are figurative language.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-059",
@@ -883,7 +941,8 @@
     "correct": "I like pizza.",
     "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-060",
@@ -898,7 +957,8 @@
     "correct": "Possession",
     "fact": "Their is a possessive pronoun — it means belonging to them. There is a place; they’re means they are.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-061",
@@ -913,7 +973,8 @@
     "correct": "Day and night",
     "fact": "Antonyms are words with opposite meanings — “hot” and “cold” are antonyms.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-062",
@@ -928,7 +989,8 @@
     "correct": "is",
     "fact": "The subject of a sentence tells who or what the sentence is about.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-063",
@@ -943,7 +1005,8 @@
     "correct": "An",
     "fact": "Say the word: honest starts with a vowel sound (on-est) because h is silent, so the article is “an honest.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-064",
@@ -958,7 +1021,8 @@
     "correct": "Not / opposite of",
     "fact": "The prefix un- often means “not” — “unhappy” means not happy.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-065",
@@ -973,7 +1037,8 @@
     "correct": "At the beginning of a word",
     "fact": "“At the beginning of a word” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g2-eng-066",
@@ -988,7 +1053,8 @@
     "correct": "Soft",
     "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-067",
@@ -1004,7 +1070,8 @@
     "fact": "October is a month — a proper noun — so it takes a capital. Picnic, after, and yellow do not.",
     "difficulty": 1,
     "tier": "onlevel",
-    "match": "exact"
+    "match": "exact",
+    "category": "parts"
   },
   {
     "id": "g2-eng-068",
@@ -1019,7 +1086,8 @@
     "correct": "Someone is talking",
     "fact": "“Someone is talking” is the correct punctuation or sentence fix for “What do quotation marks often show?”",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-069",
@@ -1034,7 +1102,8 @@
     "correct": "Walked",
     "fact": "Past tense verbs tell about actions that already happened — “walked” is past tense.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-070",
@@ -1050,7 +1119,8 @@
     "fact": "A common noun names a general person, place, or thing — “city” and “teacher.”",
     "difficulty": 1,
     "tier": "foundation",
-    "match": "exact"
+    "match": "exact",
+    "category": "parts"
   },
   {
     "id": "g2-eng-071",
@@ -1065,7 +1135,8 @@
     "correct": "The dog barked loudly.",
     "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-072",
@@ -1080,7 +1151,8 @@
     "correct": "the dog’s bone",
     "fact": "Apostrophe + s shows belonging for one owner. The dogs’ bone would mean more than one dog shares it.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-073",
@@ -1095,7 +1167,8 @@
     "correct": "Cats",
     "fact": "Cats is plural — it means more than one cat.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-074",
@@ -1110,7 +1183,8 @@
     "correct": "don’t",
     "fact": "Don't is the contraction for do not — the apostrophe replaces the o.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-075",
@@ -1125,7 +1199,8 @@
     "correct": "Two sentences joined incorrectly",
     "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-076",
@@ -1140,7 +1215,8 @@
     "correct": "Asks something and ends with ?",
     "fact": "“Where is my hat?” is interrogative. Flip a helping verb or start with who/what/when/where/why/how.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-077",
@@ -1155,7 +1231,8 @@
     "correct": "We visited the museum.",
     "fact": "Past tense verbs tell about actions that already happened — “walked” is past tense.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-078",
@@ -1170,7 +1247,8 @@
     "correct": "Characters’ spoken words",
     "fact": "Dialogue is the talking between characters, often shown in quotation marks.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g2-eng-079",
@@ -1185,7 +1263,8 @@
     "correct": "Extreme exaggeration",
     "fact": "Hyperbole is extreme exaggeration for effect: “I’ve told you a million times.” Nobody counted to a million.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-080",
@@ -1200,7 +1279,8 @@
     "correct": "Independent + dependent clause",
     "fact": "A complex sentence has an independent clause plus a dependent clause: “Because it rained, we stayed in.” The because-part cannot stand alone.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-081",
@@ -1215,7 +1295,8 @@
     "correct": "longer",
     "fact": "Longer compares two things: this book vs. that one. Use -er or more, not both (not “more longer”).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-082",
@@ -1230,7 +1311,8 @@
     "correct": "Describes a noun, like small dog",
     "fact": "Adjectives tell which one, what kind, or how many: three red balloons. They make a noun easier to picture.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-083",
@@ -1245,7 +1327,8 @@
     "correct": "Tallest",
     "fact": "Tallest means the most tall in a group of three or more. Use -est (or most) for the superlative.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-084",
@@ -1260,7 +1343,8 @@
     "correct": "Florida",
     "fact": "A proper noun is a specific name and is capitalized — “Texas” and “Monday” are proper nouns.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-085",
@@ -1275,7 +1359,8 @@
     "correct": "Happy and glad",
     "fact": "Synonyms are words with similar meanings — “happy” and “glad” are synonyms.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-086",
@@ -1290,7 +1375,8 @@
     "correct": "I wanted to play, but it was raining.",
     "fact": "But shows contrast: I wanted to play, but it was raining. And would just add; but says the second idea blocks the first.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-087",
@@ -1305,7 +1391,8 @@
     "correct": "Glad",
     "fact": "Synonyms are words with similar meanings — “happy” and “glad” are synonyms.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g2-eng-088",
@@ -1320,7 +1407,8 @@
     "correct": "taller",
     "fact": "Use -er (or more) to compare two: taller than. Use -est (or most) for three or more: the tallest on the team.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-089",
@@ -1335,7 +1423,8 @@
     "correct": "And",
     "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-090",
@@ -1350,7 +1439,8 @@
     "correct": "are",
     "fact": "The subject of a sentence tells who or what the sentence is about.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-091",
@@ -1365,7 +1455,8 @@
     "correct": "Full of",
     "fact": "“Full of” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-092",
@@ -1380,7 +1471,8 @@
     "correct": "Basketball",
     "fact": "A compound word joins two smaller words, like rain + bow = rainbow.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-093",
@@ -1395,7 +1487,8 @@
     "correct": "Taller",
     "fact": "Taller is the comparative (comparing two). Tallest is the superlative (the most in a group). Short adjectives often add -er / -est.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-094",
@@ -1410,7 +1503,8 @@
     "correct": "A subject, a verb, and a complete thought",
     "fact": "A complete sentence names who or what (subject), tells what happens (verb), and finishes the idea.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-095",
@@ -1425,7 +1519,8 @@
     "correct": "A phrase whose meaning isn't literal",
     "fact": "Literal language means exactly what the words say — “the sky is blue” is literal.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-096",
@@ -1440,7 +1535,8 @@
     "correct": "Where is my hat?",
     "fact": "“Where is my hat?” asks something, so it is a question (interrogative) and needs a question mark.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g2-eng-097",
@@ -1455,7 +1551,8 @@
     "correct": "Sound the same but differ in spelling and meaning",
     "fact": "To / two / too and their / there / they’re are homophones. Meaning, not sound, tells you which spelling to pick.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-098",
@@ -1470,7 +1567,8 @@
     "correct": "?",
     "fact": "Put a question mark at the end of a question. A period would turn it into a statement by mistake.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g2-eng-099",
@@ -1485,7 +1583,8 @@
     "correct": "bright",
     "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g2-eng-100",
@@ -1500,6 +1599,311 @@
     "correct": "Boxes",
     "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
+  },
+  {
+    "id": "grade2-english-spelling-002",
+    "question": "Which spelling means for the reason that?",
+    "type": "multiple",
+    "options": [
+      "because",
+      "becaus",
+      "becuse",
+      "becuase"
+    ],
+    "correct": "because",
+    "fact": "The correct spelling is because. It means for the reason that.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-003",
+    "question": "Which spelling means a person you like and trust?",
+    "type": "multiple",
+    "options": [
+      "friend",
+      "freind",
+      "frend",
+      "friand"
+    ],
+    "correct": "friend",
+    "fact": "The correct spelling is friend. It means a person you like and trust.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-004",
+    "question": "Which spelling means the place where students learn?",
+    "type": "multiple",
+    "options": [
+      "school",
+      "scool",
+      "schol",
+      "schooll"
+    ],
+    "correct": "school",
+    "fact": "The correct spelling is school. It means the place where students learn.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-005",
+    "question": "Which spelling means human beings?",
+    "type": "multiple",
+    "options": [
+      "people",
+      "pepole",
+      "peple",
+      "poeple"
+    ],
+    "correct": "people",
+    "fact": "The correct spelling is people. It means human beings.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-006",
+    "question": "Which spelling means one more time?",
+    "type": "multiple",
+    "options": [
+      "again",
+      "agin",
+      "agian",
+      "agiann"
+    ],
+    "correct": "again",
+    "fact": "The correct spelling is again. It means one more time.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-007",
+    "question": "Which spelling means a helping word in 'I would like'?",
+    "type": "multiple",
+    "options": [
+      "would",
+      "woud",
+      "wuold",
+      "wuld"
+    ],
+    "correct": "would",
+    "fact": "The correct spelling is would. It means a helping word in 'I would like'.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-008",
+    "question": "Which spelling means a building where a family lives?",
+    "type": "multiple",
+    "options": [
+      "house",
+      "huose",
+      "huse",
+      "houuse"
+    ],
+    "correct": "house",
+    "fact": "The correct spelling is house. It means a building where a family lives.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-009",
+    "question": "Which spelling means the liquid we drink?",
+    "type": "multiple",
+    "options": [
+      "water",
+      "wtaer",
+      "wter",
+      "watter"
+    ],
+    "correct": "water",
+    "fact": "The correct spelling is water. It means the liquid we drink.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-010",
+    "question": "Which spelling means later than something else?",
+    "type": "multiple",
+    "options": [
+      "after",
+      "atfer",
+      "ater",
+      "aftter"
+    ],
+    "correct": "after",
+    "fact": "The correct spelling is after. It means later than something else.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-011",
+    "question": "Which spelling means not large?",
+    "type": "multiple",
+    "options": [
+      "small",
+      "samll",
+      "sall",
+      "smaall"
+    ],
+    "correct": "small",
+    "fact": "The correct spelling is small. It means not large.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-012",
+    "question": "Which spelling means very good or very large?",
+    "type": "multiple",
+    "options": [
+      "great",
+      "gerat",
+      "geat",
+      "greeat"
+    ],
+    "correct": "great",
+    "fact": "The correct spelling is great. It means very good or very large.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-013",
+    "question": "Which spelling means a spot or location?",
+    "type": "multiple",
+    "options": [
+      "place",
+      "palce",
+      "pace",
+      "plaace"
+    ],
+    "correct": "place",
+    "fact": "The correct spelling is place. It means a spot or location.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-014",
+    "question": "Which spelling means something you hear?",
+    "type": "multiple",
+    "options": [
+      "sound",
+      "suond",
+      "sund",
+      "souund"
+    ],
+    "correct": "sound",
+    "fact": "The correct spelling is sound. It means something you hear.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-015",
+    "question": "Which spelling means a telling of events?",
+    "type": "multiple",
+    "options": [
+      "story",
+      "sotry",
+      "sory",
+      "stoory"
+    ],
+    "correct": "story",
+    "fact": "The correct spelling is story. It means a telling of events.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-016",
+    "question": "Which spelling means the dark time after sunset?",
+    "type": "multiple",
+    "options": [
+      "night",
+      "ngiht",
+      "nght",
+      "nigght"
+    ],
+    "correct": "night",
+    "fact": "The correct spelling is night. It means the dark time after sunset.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-017",
+    "question": "Which spelling means the past tense of find?",
+    "type": "multiple",
+    "options": [
+      "found",
+      "fuond",
+      "fund",
+      "fouund"
+    ],
+    "correct": "found",
+    "fact": "The correct spelling is found. It means the past tense of find.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-018",
+    "question": "Which spelling means correct, or the opposite of left?",
+    "type": "multiple",
+    "options": [
+      "right",
+      "rite",
+      "riht",
+      "rigt"
+    ],
+    "correct": "right",
+    "fact": "The correct spelling is right. It means correct, or the opposite of left.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-019",
+    "question": "Which spelling means was able to?",
+    "type": "multiple",
+    "options": [
+      "could",
+      "coud",
+      "cuold",
+      "cood"
+    ],
+    "correct": "could",
+    "fact": "The correct spelling is could. It means was able to.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade2-english-spelling-020",
+    "question": "Which spelling means in that place?",
+    "type": "multiple",
+    "options": [
+      "there",
+      "thier",
+      "ther",
+      "theer"
+    ],
+    "correct": "there",
+    "fact": "The correct spelling is there. It means in that place.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "spelling"
   }
 ]

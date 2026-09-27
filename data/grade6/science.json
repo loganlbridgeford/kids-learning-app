@@ -12,7 +12,8 @@
     "correct": "For every action there is an equal and opposite reaction",
     "fact": "Push on a wall and the wall pushes back with the same force. A rocket moves forward because exhaust gas is pushed backward.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-sci-031",
@@ -27,7 +28,8 @@
     "correct": "Water moving across a membrane toward more dissolved stuff",
     "fact": "In osmosis, water slips through a membrane toward the saltier side. That is why a raisin swells in water and a salad wilts with dressing.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-sci-037",
@@ -42,7 +44,8 @@
     "correct": "Makes two cells with the same DNA for growth and repair",
     "fact": "Mitosis copies a cell’s chromosomes and splits into two identical body cells. You use it to grow and heal a cut — not to make eggs or sperm (that’s meiosis).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-sci-042",
@@ -57,7 +60,8 @@
     "correct": "Makes its own light by fusing hydrogen into helium",
     "fact": "Stars shine from nuclear fusion in their cores. The sun is an average star — it looks huge only because it is so much closer than the others.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-sci-051",
@@ -72,7 +76,8 @@
     "correct": "Changes an object’s motion",
     "fact": "If forces on an object don’t cancel, it speeds up, slows down, or turns. Balanced forces keep motion steady (or keep it still).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-sci-073",
@@ -87,7 +92,8 @@
     "correct": "Keeps internal conditions (like temperature) in a safe range",
     "fact": "Your body sweats to cool down and shivers to warm up. That balancing act is homeostasis — staying stable while the outside world changes.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-sci-075",
@@ -102,7 +108,8 @@
     "correct": "Has an outsized effect on its whole ecosystem",
     "fact": "Remove a keystone (like sea otters in a kelp forest) and the whole web can crash. The name means the species holds the arch together.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-sci-079",
@@ -117,7 +124,8 @@
     "correct": "Winter",
     "fact": "Winter is usually the coldest season because sunlight hits that part of Earth at a weaker angle and days are shorter.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "earth"
   },
   {
     "id": "g6-sci-086",
@@ -132,7 +140,8 @@
     "correct": "Protons in an atom’s nucleus",
     "fact": "The atomic number identifies the element: 1 is hydrogen, 6 is carbon, 8 is oxygen. Change the proton count and you change the element.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-sci-098",
@@ -147,7 +156,8 @@
     "correct": "Currents in a fluid (liquid or gas)",
     "fact": "Warm air rises, cool air sinks — a convection current. The same idea stirs soup on a stove and helps drive weather.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-sci-099",
@@ -162,7 +172,8 @@
     "correct": "Revolve (orbit) once around the sun",
     "fact": "Revolution around the sun takes about 365 days. Rotation (the daily spin) is what makes day and night.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-sci-103",
@@ -177,7 +188,8 @@
     "correct": "Heat and pressure change existing rock",
     "fact": "Marble comes from limestone squeezed and heated deep underground. The rock doesn’t melt all the way — it transforms.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-sci-105",
@@ -192,7 +204,8 @@
     "correct": "The starting substances on the left",
     "fact": "Reactants → products. In 2H₂ + O₂ → 2H₂O, hydrogen and oxygen are the reactants; water is the product.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-sci-112",
@@ -207,7 +220,8 @@
     "correct": "Some gases trapping heat in the atmosphere",
     "fact": "Gases like carbon dioxide let sunlight in but hold some heat. Earth needs some of that blanket; extra gases can overheat the climate.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-sci-113",
@@ -222,7 +236,8 @@
     "correct": "Lives on or in a host and harms it",
     "fact": "Ticks, tapeworms, and mistletoe take resources from a host. A good parasite usually keeps the host alive long enough to spread.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-sci-117",
@@ -237,7 +252,8 @@
     "correct": "There is one path; one break stops all bulbs",
     "fact": "Holiday lights on one wire go dark if one bulb fails. Parallel circuits give each bulb its own path, so the others can stay on.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-sci-138",
@@ -252,7 +268,8 @@
     "correct": "Sex cells with half the usual chromosome number",
     "fact": "Meiosis makes sperm or eggs with 23 chromosomes in humans (not 46). Fertilization puts the full set back together.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n001",
@@ -267,7 +284,8 @@
     "correct": "A stiff cell wall outside the membrane",
     "fact": "Plant cells wrap a cellulose wall around the membrane for support. Animal cells have a membrane and organelles, but they do not build that rigid outer wall.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n002",
@@ -282,7 +300,8 @@
     "correct": "Chloroplasts",
     "fact": "Chloroplasts hold chlorophyll and run photosynthesis. Animal cells lack chloroplasts, so they cannot make sugar from sunlight.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n003",
@@ -297,7 +316,8 @@
     "correct": "Inside the nucleus",
     "fact": "The nucleus is a membrane-bound compartment that stores chromosomes. DNA instructions stay there so the cell can control growth and activity.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n004",
@@ -312,7 +332,8 @@
     "correct": "The mitochondrion",
     "fact": "Mitochondria break down sugar with oxygen and transfer the energy into ATP. Chloroplasts make sugar; they are not the main site that spends it.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n005",
@@ -327,7 +348,8 @@
     "correct": "It controls which materials enter and leave the cell",
     "fact": "The membrane is selectively permeable: some molecules pass and others are blocked or pumped. That boundary keeps the cell’s interior different from the outside.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n006",
@@ -342,7 +364,8 @@
     "correct": "The jellylike fluid that fills a cell and holds the organelles",
     "fact": "Cytoplasm is the jellylike material between the membrane and the nucleus. Organelles sit in it, and many chemical reactions happen there.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n007",
@@ -357,7 +380,8 @@
     "correct": "The spinach cell has chloroplasts; the muscle cell does not",
     "fact": "Chloroplasts let plant cells run photosynthesis. Muscle cells have mitochondria to use sugar, but they have no chloroplasts for making that sugar.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n008",
@@ -372,7 +396,8 @@
     "correct": "A plant cell",
     "fact": "Most plant cells have one large central vacuole. Water pressure in that sac presses the cytoplasm against the wall and helps the plant stand upright.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n009",
@@ -387,7 +412,8 @@
     "correct": "Cellulose",
     "fact": "Cellulose is a tough carbohydrate that stacks into fibers in the plant cell wall. Hemoglobin carries oxygen in blood; chlorophyll is the green light-catching pigment.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n010",
@@ -402,7 +428,8 @@
     "correct": "Specialized structures inside a cell that each perform a job",
     "fact": "Organelles are tiny working parts inside one cell, such as the nucleus or mitochondria. An organ is a much larger body part made of many tissues.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n011",
@@ -417,7 +444,8 @@
     "correct": "It holds DNA instructions that direct the cell’s activities",
     "fact": "Genes in the nucleus tell the cell which proteins to make. Those proteins then run the cell’s chemistry, so the nucleus directs the work.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n012",
@@ -432,7 +460,8 @@
     "correct": "Nucleus, cytoplasm, cell membrane, and mitochondria",
     "fact": "Both cell types are eukaryotic: they share a nucleus, membrane, cytoplasm, and mitochondria. Cell walls and chloroplasts are plant extras.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n013",
@@ -447,7 +476,8 @@
     "correct": "It absorbs light energy used in photosynthesis",
     "fact": "Chlorophyll is the green pigment that captures certain wavelengths of light. That trapped energy drives the reactions that build sugar from carbon dioxide and water.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n014",
@@ -462,7 +492,8 @@
     "correct": "Lets some substances pass and blocks others",
     "fact": "Selectively permeable means the membrane is choosy. Water and small molecules may slip through, while many ions and large molecules need help or stay out.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n015",
@@ -477,7 +508,8 @@
     "correct": "A cell wall and chloroplasts",
     "fact": "Animal cells have a membrane, nucleus, cytoplasm, and mitochondria. They do not build a cellulose wall or chloroplasts for photosynthesis.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n016",
@@ -492,7 +524,8 @@
     "correct": "Mitochondria",
     "fact": "Plants both make sugar and burn it. Chloroplasts store energy in sugar; mitochondria later break that sugar down so the plant can grow and repair.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n017",
@@ -507,7 +540,8 @@
     "correct": "Mitosis",
     "fact": "Mitosis makes two body cells with the same chromosome set as the parent cell. Growth, skin repair, and replacing worn-out cells all depend on mitosis.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n018",
@@ -522,7 +556,8 @@
     "correct": "Mitosis makes new body cells with the same DNA",
     "fact": "Skin cells divide by mitosis, so each daughter cell gets a full matching copy of the DNA. Meiosis is reserved for making sperm or egg cells.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n019",
@@ -537,7 +572,8 @@
     "correct": "Meiosis, which halves the chromosome number",
     "fact": "Meiosis produces sex cells with half the usual chromosomes. Fertilization then restores the full set when sperm and egg join.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n020",
@@ -552,7 +588,8 @@
     "correct": "23",
     "fact": "Meiosis divides the chromosome number in half, so a human egg has 23. Joining a 23-chromosome sperm brings the fertilized egg back to 46.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n021",
@@ -567,7 +604,8 @@
     "correct": "A sperm and an egg join at fertilization",
     "fact": "Fertilization combines two half-sets of chromosomes into one complete set. That is why offspring have DNA from both parents.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n022",
@@ -582,7 +620,8 @@
     "correct": "Meiosis creates four sex cells with half the chromosomes",
     "fact": "Mitosis yields two matching body cells. Meiosis yields four sex cells, each with half the chromosomes, so fertilization can rebuild a full set.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n023",
@@ -597,7 +636,8 @@
     "correct": "Diffusion — particles moving from higher to lower concentration",
     "fact": "In diffusion, particles spread from where they are crowded toward where they are less crowded. No membrane is required for perfume to mix through air.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n024",
@@ -612,7 +652,8 @@
     "correct": "Water enters the raisin by osmosis",
     "fact": "The raisin’s inside is concentrated with sugar. Water crosses the cell membranes toward that saltier, sugar-rich side, so the raisin swells.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n025",
@@ -627,7 +668,8 @@
     "correct": "Water, toward the side with more dissolved solute",
     "fact": "Osmosis is the diffusion of water through a membrane. Water shifts toward the side with more dissolved stuff, which is the side with lower free water.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n026",
@@ -642,7 +684,8 @@
     "correct": "Diffusion of dye particles",
     "fact": "Dye particles bounce and spread from the crowded drop into the rest of the water. That spreading from high to low concentration is diffusion.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n027",
@@ -657,7 +700,8 @@
     "correct": "Water leaves the lettuce cells by osmosis",
     "fact": "Salty dressing is more concentrated than the cells’ insides. Water leaves the lettuce, the vacuoles shrink, and the leaves lose their crispness.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n028",
@@ -672,7 +716,8 @@
     "correct": "A membrane that water can cross",
     "fact": "Diffusion can happen in open air or water. Osmosis is specifically water moving across a semipermeable membrane toward higher solute.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n029",
@@ -687,7 +732,8 @@
     "correct": "Carbon dioxide + water + light energy → sugar + oxygen",
     "fact": "Plants take in carbon dioxide and water and use light to build glucose. Oxygen is released as a leftover gas. The reverse word equation is respiration.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n030",
@@ -702,7 +748,8 @@
     "correct": "Sugar + oxygen → carbon dioxide + water + usable energy",
     "fact": "Cells combine glucose with oxygen and release carbon dioxide, water, and ATP energy. That word equation is the reverse of photosynthesis.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n031",
@@ -717,7 +764,8 @@
     "correct": "Photosynthesis stores energy in sugar; respiration releases that energy",
     "fact": "Photosynthesis locks light energy into sugar inside chloroplasts. Respiration unlocks that chemical energy in mitochondria so the organism can work.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n032",
@@ -732,7 +780,8 @@
     "correct": "Carbon dioxide",
     "fact": "Carbon dioxide from the air is the carbon source for sugar. Roots bring in water, chloroplasts trap light, and oxygen is given off.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n033",
@@ -747,7 +796,8 @@
     "correct": "Oxygen",
     "fact": "Splitting water during the light reactions frees oxygen. That leftover oxygen is the gas animals, and the plant’s own mitochondria, can breathe.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n034",
@@ -762,7 +812,8 @@
     "correct": "Both plant cells and animal cells, in mitochondria",
     "fact": "Any cell with mitochondria can respire, including plant cells. Plants make sugar in chloroplasts, then burn some of that sugar in mitochondria.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n035",
@@ -777,7 +828,8 @@
     "correct": "Supply oxygen so muscle cells can release energy from sugar",
     "fact": "Hard work raises the demand for ATP. Faster breathing delivers more oxygen to mitochondria so respiration can keep releasing energy from sugar.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n036",
@@ -792,7 +844,8 @@
     "correct": "It stores chemical energy the plant can later use",
     "fact": "Glucose is an energy-rich molecule and a building block for starch, cellulose, and other compounds. The plant later respires some of that sugar.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n037",
@@ -807,7 +860,8 @@
     "correct": "A segment of DNA that helps determine a trait",
     "fact": "A gene is a stretch of DNA with instructions for a protein or RNA product. Those products help shape traits such as pigment or enzyme activity.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n038",
@@ -822,7 +876,8 @@
     "correct": "It carries the instructions for building and running the organism",
     "fact": "DNA’s base sequence is a code for making proteins. Those proteins become enzymes, structures, and signals that keep the organism alive.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n039",
@@ -837,7 +892,8 @@
     "correct": "A person’s blood type",
     "fact": "Blood type is written in genes passed from parents. Language, bike riding, and locker codes are learned; they are not encoded as those skills in DNA.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n040",
@@ -852,7 +908,8 @@
     "correct": "A dog sitting on command after training",
     "fact": "Sitting on command is taught through experience. Fur color, eye color, and flower color are traits guided by genes the organism inherited.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n041",
@@ -867,7 +924,8 @@
     "correct": "A characteristic that can be observed or measured",
     "fact": "Traits are features such as height, seed shape, or blood type. Genes influence many traits, and the environment can affect how some traits show.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n042",
@@ -882,7 +940,8 @@
     "correct": "Threadlike packages of DNA inside the nucleus",
     "fact": "Each chromosome is DNA wrapped on proteins so it can fit in the nucleus. Humans have 46 of these packages in typical body cells.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n043",
@@ -897,7 +956,8 @@
     "correct": "Each parent passes genes to the offspring",
     "fact": "You inherit a set of genes from each parent. Different combinations explain why siblings can look alike in some ways and different in others.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n044",
@@ -912,7 +972,8 @@
     "correct": "The instructions that shape the plant’s traits change",
     "fact": "A DNA change can alter a gene’s message, which may change a protein and then a trait. Orbiting moons and water’s boiling point are not written in plant DNA.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n045",
@@ -927,7 +988,8 @@
     "correct": "The smallest unit of an element that still is that element",
     "fact": "An atom is the basic particle of an element, with a nucleus of protons and neutrons and electrons around it. Split the protons and it is no longer that element.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n046",
@@ -942,7 +1004,8 @@
     "correct": "Two or more atoms chemically bonded together",
     "fact": "Atoms share or transfer electrons to form chemical bonds. O₂, H₂O, and CO₂ are molecules; a lone proton is not.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n047",
@@ -957,7 +1020,8 @@
     "correct": "One kind of atom",
     "fact": "Gold is gold atoms; oxygen gas is oxygen atoms. If more than one kind of atom is chemically bonded in a set ratio, you have a compound instead.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n048",
@@ -972,7 +1036,8 @@
     "correct": "Contains hydrogen and oxygen atoms bonded in a fixed ratio",
     "fact": "A compound has two or more elements chemically joined in a definite recipe. Every water molecule is two hydrogen atoms bonded to one oxygen atom.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n049",
@@ -987,7 +1052,8 @@
     "correct": "Divide its mass by its volume",
     "fact": "Density = mass / volume. A rock can have less mass than a log and still sink if that mass is packed into a smaller volume.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n050",
@@ -1002,7 +1068,8 @@
     "correct": "The log is less dense than water; the stone is more dense",
     "fact": "Floating depends on density, not just size or weight. Wood’s overall density is less than water’s, so the log displaces enough water to stay up.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n051",
@@ -1017,7 +1084,8 @@
     "correct": "They stay H₂O, but they move more freely",
     "fact": "Melting is a physical change. The molecules are still water; heat lets them slip past one another instead of staying in a rigid ice pattern.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n052",
@@ -1032,7 +1100,8 @@
     "correct": "It stays the same because mass is conserved",
     "fact": "In a closed system, atoms are rearranged but not created or destroyed. Soot, gases, and leftover wax together still have the original mass.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n053",
@@ -1047,7 +1116,8 @@
     "correct": "Crushing an aluminum can so its shape changes",
     "fact": "A physical change alters shape, size, or state without making a new substance. The crushed can is still aluminum; burning and rusting make new substances.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n054",
@@ -1062,7 +1132,8 @@
     "correct": "Vinegar bubbling with baking soda to make new substances",
     "fact": "A chemical change produces different substances with new properties. The fizz is carbon dioxide gas forming; melting and tearing leave the same substances.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n055",
@@ -1077,7 +1148,8 @@
     "correct": "They vibrate in place in a fixed arrangement",
     "fact": "In a solid, particles are packed in a fairly rigid pattern. They still vibrate, but they do not flow, which is why a solid keeps its shape.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n056",
@@ -1092,7 +1164,8 @@
     "correct": "They move quickly and spread out to fill their container",
     "fact": "Gas particles are far apart and move freely. They spread until they hit the walls of a container, so a gas has no fixed shape or volume.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n057",
@@ -1107,7 +1180,8 @@
     "correct": "In a compound the elements are chemically bonded in a set ratio",
     "fact": "Compounds have a fixed chemical recipe, like H₂O. Mixtures just sit together, so you can often separate them by filtering, boiling, or using a magnet.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n058",
@@ -1122,7 +1196,8 @@
     "correct": "Gold is an element made of gold atoms",
     "fact": "An element is the same kind of atom all the way down. Cutting changes the ring’s size, not the identity of those gold atoms.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n059",
@@ -1137,7 +1212,8 @@
     "correct": "Kinetic energy",
     "fact": "Kinetic energy is the energy an object has because it is moving. Faster speed or greater mass means more kinetic energy.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n060",
@@ -1152,7 +1228,8 @@
     "correct": "Gravitational potential energy",
     "fact": "Raised objects can do work if they fall. That stored energy of position in a gravitational field is gravitational potential energy.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n061",
@@ -1167,7 +1244,8 @@
     "correct": "Conduction",
     "fact": "Conduction transfers thermal energy by particle collisions in a material that is touching. Metals do this well, so the spoon handle warms.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n062",
@@ -1182,7 +1260,8 @@
     "correct": "Convection",
     "fact": "Convection is heat moved by currents in a fluid. Warm air expands, rises, cools, and sinks, stirring the room.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n063",
@@ -1197,7 +1276,8 @@
     "correct": "By radiation",
     "fact": "Hot objects give off infrared radiation that can travel through air or space. You feel that radiant energy even if the air is not blowing.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n064",
@@ -1212,7 +1292,8 @@
     "correct": "Energy moves from one object or place to another",
     "fact": "Energy can move or change form, but in ordinary science class it is not created or destroyed. A stove transfers thermal energy into a pan.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n065",
@@ -1227,7 +1308,8 @@
     "correct": "Elastic potential energy",
     "fact": "Work done to stretch or compress an elastic object is stored as elastic potential energy. That energy turns back into motion when the band snaps inward.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n066",
@@ -1242,7 +1324,8 @@
     "correct": "Kinetic",
     "fact": "At the top the bob is highest and slowest, so potential energy is greatest. At the bottom it is fastest, so most of that store has become kinetic energy.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n067",
@@ -1257,7 +1340,8 @@
     "correct": "The total kinetic energy of its particles",
     "fact": "Particles jiggle and move; the total of that microscopic kinetic energy is thermal energy. Temperature measures the average, not the total.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n068",
@@ -1272,7 +1356,8 @@
     "correct": "Traps air, which is a poor conductor",
     "fact": "Air trapped in fluff does not conduct heat well, so thermal energy leaves your body more slowly. The coat is insulation, not a heater.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n069",
@@ -1287,7 +1372,8 @@
     "correct": "Copper and foam",
     "fact": "Metals such as copper transfer heat quickly. Foam, wood, rubber, and glass wool trap air and are used as insulators.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n070",
@@ -1302,7 +1388,8 @@
     "correct": "Thermal energy and light",
     "fact": "A glowing bulb converts electrical energy into light plus waste heat. Energy changes form; it does not manufacture new atoms or planets.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n071",
@@ -1317,7 +1404,8 @@
     "correct": "Balanced, so the rope’s motion does not change",
     "fact": "Equal-and-opposite forces on one object cancel. With zero net force, the rope stays at rest or keeps a steady velocity.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n072",
@@ -1332,7 +1420,8 @@
     "correct": "Keep its motion unless a net force acts on it",
     "fact": "Inertia is the tendency to keep doing what you are already doing. A net force is needed to start, stop, or turn an object.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n073",
@@ -1347,7 +1436,8 @@
     "correct": "Resist a change in its motion",
     "fact": "Massive objects are harder to speed up, slow down, or turn. That stubbornness about changing motion is inertia.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n074",
@@ -1362,7 +1452,8 @@
     "correct": "A bigger net force or a smaller mass gives a bigger acceleration",
     "fact": "Acceleration equals net force divided by mass. Push harder and it speeds up faster; the same push on a bigger mass gives a smaller acceleration.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n075",
@@ -1377,7 +1468,8 @@
     "correct": "An action-reaction force pair",
     "fact": "Forces come in pairs on two different objects: you-on-Earth and Earth-on-you. Those equal-and-opposite partners are Newton’s third-law pair.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n076",
@@ -1392,7 +1484,8 @@
     "correct": "It opposes the sliding",
     "fact": "Friction is a contact force that acts opposite the attempted slide. It can slow a ball, let shoes grip a floor, or wear surfaces down.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n077",
@@ -1407,7 +1500,8 @@
     "correct": "Your body keeps moving forward because of inertia",
     "fact": "The bus is forced to slow by the brakes, but your body tends to keep its forward speed. That is inertia until a seatbelt or seat applies a force.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n078",
@@ -1422,7 +1516,8 @@
     "correct": "Their masses and the distance between them",
     "fact": "Gravity is stronger for larger masses and weaker when the objects are farther apart. Color and calendars do not set the force.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n079",
@@ -1437,7 +1532,8 @@
     "correct": "The grass produces more friction",
     "fact": "Rougher contact means a larger friction force opposite the motion. That larger force slows the ball in a shorter distance.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n080",
@@ -1452,7 +1548,8 @@
     "correct": "Speed up, slow down, or change direction",
     "fact": "A nonzero net force causes acceleration: a change in speed or direction. Zero net force would leave the motion unchanged.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n081",
@@ -1467,7 +1564,8 @@
     "correct": "Weight is the gravitational force on an object",
     "fact": "Mass is how much matter you have. Weight is the pull of gravity on that mass, so you weigh less on the Moon even though your mass is unchanged.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n082",
@@ -1482,7 +1580,8 @@
     "correct": "Providing a force that slows your body with the car",
     "fact": "In a sudden stop your body would keep moving forward. The belt applies a force over a longer time so you decelerate with the car instead of hitting the dash.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n083",
@@ -1497,7 +1596,8 @@
     "correct": "Inner core, outer core, mantle, crust",
     "fact": "A solid inner core sits inside a liquid outer core. Around those are the thick rocky mantle and the thin crust we walk on.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n084",
@@ -1512,7 +1612,8 @@
     "correct": "The thin, rocky outer layer",
     "fact": "The crust is the thin shell of solid rock that includes continents and ocean floors. Compared with the mantle, it is like the skin on a fruit.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n085",
@@ -1527,7 +1628,8 @@
     "correct": "The thick layer of hot rock beneath the crust",
     "fact": "The mantle makes up most of Earth’s volume. Slow flow in the hot rock helps drag tectonic plates across the surface.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n086",
@@ -1542,7 +1644,8 @@
     "correct": "Flowing metal there helps generate Earth’s magnetic field",
     "fact": "The outer core is liquid iron and nickel. Its motion drives a dynamo that produces the magnetic field a compass needle follows.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n087",
@@ -1557,7 +1660,8 @@
     "correct": "Earth’s lithosphere is broken into moving plates",
     "fact": "Rigid plates of crust plus upper mantle ride on hotter rock below. Their collisions, rifts, and slides build mountains, quakes, and volcanoes.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n088",
@@ -1572,7 +1676,8 @@
     "correct": "Where plates grind, collide, or pull apart",
     "fact": "Stuck plate edges store stress, then slip. That sudden slip sends seismic waves; that is why quakes cluster along plate boundaries.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n089",
@@ -1587,7 +1692,8 @@
     "correct": "Where magma reaches the surface, often at plate boundaries",
     "fact": "Melting rock rises at spreading ridges, subduction zones, and some hot spots. If that magma breaks the surface, a volcano forms.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n090",
@@ -1602,7 +1708,8 @@
     "correct": "How igneous, sedimentary, and metamorphic rocks can change into one another",
     "fact": "Melting, cooling, weathering, burial, heat, and pressure recycle Earth materials. Any rock type can become another given the right process.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n091",
@@ -1617,7 +1724,8 @@
     "correct": "Weathering breaks rock in place; erosion carries the pieces away",
     "fact": "Frost, roots, and chemicals can crack rock where it sits. Erosion is the pickup and transport of those bits by water, wind, ice, or gravity.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n092",
@@ -1632,7 +1740,8 @@
     "correct": "Sedimentary rock",
     "fact": "Buried sand, mud, or shells can compact and glue together. The layered result is sedimentary rock such as sandstone or limestone.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n093",
@@ -1647,7 +1756,8 @@
     "correct": "Igneous rock",
     "fact": "Igneous means “from fire.” Granite cools slowly underground; basalt cools faster at the surface. Both began as melt.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n094",
@@ -1662,7 +1772,8 @@
     "correct": "A metamorphic rock",
     "fact": "Metamorphic rocks are changed by heat and pressure without fully melting. Marble is metamorphosed limestone.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n095",
@@ -1677,7 +1788,8 @@
     "correct": "Evaporation of liquid water into vapor",
     "fact": "Sunlight adds energy so water molecules can leave oceans, lakes, and soil as vapor. Later cooling causes condensation and then precipitation.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n096",
@@ -1692,7 +1804,8 @@
     "correct": "Water that soaks into soil and openings in rock beneath the surface",
     "fact": "Rain that infiltrates becomes groundwater. It can move slowly through pores and cracks and later feed wells and springs.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n097",
@@ -1707,7 +1820,8 @@
     "correct": "From one crest to the next crest",
     "fact": "Wavelength is a length: crest to crest, or trough to trough. Amplitude is the height from rest to crest; period is a time, not a distance.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n098",
@@ -1722,7 +1836,8 @@
     "correct": "Amplitude",
     "fact": "Amplitude measures how far particles are displaced from rest. Larger amplitude means a more energetic wave; wavelength is the crest-to-crest distance.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n099",
@@ -1737,7 +1852,8 @@
     "correct": "The short-term conditions outside on a given day",
     "fact": "Weather is today’s temperature, wind, and rain. Climate is the long-term pattern of those conditions for a place.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n100",
@@ -1752,7 +1868,8 @@
     "correct": "The long-term pattern of temperature and precipitation in a region",
     "fact": "Climate looks at decades, not one afternoon. A desert can have a rare downpour and still have a dry climate.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n101",
@@ -1767,7 +1884,8 @@
     "correct": "Troposphere, then stratosphere",
     "fact": "We live in the troposphere, where most weather happens. The stratosphere sits above it and holds the ozone layer.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n102",
@@ -1782,7 +1900,8 @@
     "correct": "The troposphere",
     "fact": "Almost all clouds, storms, and day-to-day temperature changes are in the troposphere, the lowest layer, because that is where most air and water vapor sit.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n103",
@@ -1797,7 +1916,8 @@
     "correct": "The stratosphere",
     "fact": "Stratospheric ozone absorbs a large share of the Sun’s UV. That shield is why the stratosphere, not the rocky crust, is called the ozone layer’s home.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n104",
@@ -1812,7 +1932,8 @@
     "correct": "Air pressure",
     "fact": "A barometer reports atmospheric pressure. Falling pressure often hints that stormy weather is approaching.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n105",
@@ -1827,7 +1948,8 @@
     "correct": "The amount of water vapor",
     "fact": "Humidity is about water in gas form mixed into the air. High humidity makes sweat evaporate slowly, so you feel sticky.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n106",
@@ -1842,7 +1964,8 @@
     "correct": "Large bodies of water heat and cool more slowly than land",
     "fact": "Water has a high specific heat, so oceans change temperature slowly. Nearby air stays less extreme than air over quickly cooling land.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n107",
@@ -1857,7 +1980,8 @@
     "correct": "A planet does not produce its own light by nuclear fusion",
     "fact": "Stars shine because they fuse hydrogen into helium in their cores. Planets are seen by reflected light and orbit a star.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n108",
@@ -1872,7 +1996,8 @@
     "correct": "We see different amounts of the Moon’s sunlit half as it orbits Earth",
     "fact": "Half the Moon is always lit by the Sun. As the Moon travels around Earth, our viewing angle changes, so the lit part looks like changing phases.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n109",
@@ -1887,7 +2012,8 @@
     "correct": "Earth’s axis is tilted as Earth orbits the Sun",
     "fact": "The tilt stays pointed the same way in space. The hemisphere leaning toward the Sun gets more direct rays and longer days, which makes summer.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n110",
@@ -1902,7 +2028,8 @@
     "correct": "That hemisphere is tilted toward the Sun and gets more direct rays",
     "fact": "June summer is about tilt and direct sunlight, not Earth being closest. The Southern Hemisphere has winter then because it is tilted away.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n111",
@@ -1917,7 +2044,8 @@
     "correct": "The Sun’s gravity pulls inward while the planet’s inertia carries it forward",
     "fact": "Gravity bends the planet’s path into an orbit. Without that pull the planet would fly off in a straight line because of inertia.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n112",
@@ -1932,7 +2060,8 @@
     "correct": "The Sun, planets, moons, asteroids, and comets bound by gravity",
     "fact": "The solar system is the Sun and the smaller bodies its gravity holds. Other stars and galaxies lie far outside that family.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n113",
@@ -1947,7 +2076,8 @@
     "correct": "Earth lines up between the Sun and the Moon and Earth’s shadow falls on the Moon",
     "fact": "A lunar eclipse needs a full moon and a close lineup so Earth blocks sunlight from the Moon. Everyday phases are not Earth’s shadow.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n114",
@@ -1962,7 +2092,8 @@
     "correct": "The new Moon passes between Earth and the Sun",
     "fact": "In a solar eclipse the Moon’s shadow falls on Earth. That can occur at new moon if the Moon’s orbit lines up just right.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n115",
@@ -1977,7 +2108,8 @@
     "correct": "Much farther away",
     "fact": "Many stars are as large as the Sun or larger. Distance makes them look faint and pointlike; the Sun looks huge because it is so much closer.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n116",
@@ -1992,7 +2124,8 @@
     "correct": "One day",
     "fact": "Rotation once around the axis is a day and causes day and night. A year is one full orbit around the Sun.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n117",
@@ -2007,7 +2140,8 @@
     "correct": "Makes its own food, usually by photosynthesis",
     "fact": "Producers such as plants and algae capture light and build sugar. That stored energy then feeds the rest of the community.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n118",
@@ -2022,7 +2156,8 @@
     "correct": "By eating other organisms",
     "fact": "Consumers cannot photosynthesize the way plants do, so they eat producers or other consumers. Deer, hawks, and people are consumers.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n119",
@@ -2037,7 +2172,8 @@
     "correct": "It breaks down dead material and returns nutrients to the soil",
     "fact": "Fungi and many bacteria digest dead organisms and waste. Without them, nutrients would stay locked in dead matter instead of feeding new plants.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n120",
@@ -2052,7 +2188,8 @@
     "correct": "Most organisms eat, and are eaten by, more than one species",
     "fact": "A chain is one who-eats-whom path. A web shows the many crossing paths that actually move energy and matter through a community.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n121",
@@ -2067,7 +2204,8 @@
     "correct": "About 10 percent",
     "fact": "Organisms use most energy to live, and some is lost as heat. As a rough classroom rule, about one-tenth of the energy reaches the next level.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n122",
@@ -2082,7 +2220,8 @@
     "correct": "Producers capture the most energy, and each level passes on a small fraction",
     "fact": "Sunlight energy enters at the plants. Because so much is used or lost at each step, there is far less energy — and usually less biomass — at the top.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n123",
@@ -2097,7 +2236,8 @@
     "correct": "Trees, insects, fungi, and deer",
     "fact": "Biotic means living or once-living. Trees, animals, and fungi count; sunlight, rain, rock, and wind are abiotic.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g6-scie-n124",
@@ -2112,7 +2252,8 @@
     "correct": "Water temperature, sunlight, and dissolved oxygen",
     "fact": "Abiotic factors are the nonliving conditions. Temperature, light, and dissolved gases shape which living things can survive in the pond.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n125",
@@ -2127,7 +2268,8 @@
     "correct": "The largest population an environment can support over time",
     "fact": "Food, water, space, and shelter set a limit. A population may bounce around that carrying capacity as resources and numbers change.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n126",
@@ -2142,7 +2284,8 @@
     "correct": "The population declines toward carrying capacity",
     "fact": "When resources run short, deaths rise or births fall. The population is then pushed back toward what the habitat can support.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n127",
@@ -2157,7 +2300,8 @@
     "correct": "That predator can control a grazer that would otherwise wipe out habitat",
     "fact": "A species with an outsized role is called a keystone. Remove sea otters, for example, and urchins may mow down the kelp forest that many others need.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n128",
@@ -2172,7 +2316,8 @@
     "correct": "A greater variety of species can keep important roles filled",
     "fact": "If several species can do similar jobs, the loss of one is less likely to collapse the system. Biodiversity is a kind of backup for the community.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n129",
@@ -2187,7 +2332,8 @@
     "correct": "Bees get nectar and flowers get pollinated",
     "fact": "Mutualism is a partnership that helps both sides. Pollination feeds the bee and lets the plant reproduce. A tick-dog pair is parasitism.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n130",
@@ -2202,7 +2348,8 @@
     "correct": "Keep your internal temperature in a safe range",
     "fact": "Sweating and extra blood flow near the skin dump heat so your core stays near 37°C. That internal balancing act is homeostasis.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n131",
@@ -2217,7 +2364,8 @@
     "correct": "A testable possible explanation",
     "fact": "A hypothesis is an if-then idea you can check with evidence. If the data disagree, you revise the idea instead of hiding the results.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n132",
@@ -2232,7 +2380,8 @@
     "correct": "Independent variable",
     "fact": "The independent variable is the one factor you change on purpose. Here that is how much fertilizer each plant receives.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n133",
@@ -2247,7 +2396,8 @@
     "correct": "Dependent variable — what you measure",
     "fact": "The dependent variable is the outcome you measure to see the effect. Height depends on the fertilizer amount you chose.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n134",
@@ -2262,7 +2412,8 @@
     "correct": "Keep them the same so the test is fair",
     "fact": "Constants are the conditions you hold steady, such as pot size, light, and water. Then any difference is more likely due to the one factor you changed.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n135",
@@ -2277,7 +2428,8 @@
     "correct": "It gives a comparison that did not get the treatment",
     "fact": "The control plants show what happens without fertilizer. Comparing treatment plants with that baseline tells you whether the fertilizer mattered.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n136",
@@ -2292,7 +2444,8 @@
     "correct": "Repeating a test to see if the results hold",
     "fact": "One lucky trial can mislead you. Repeating the procedure, or having other scientists repeat it, checks whether the pattern is real.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n137",
@@ -2307,7 +2460,8 @@
     "correct": "One",
     "fact": "If you change light, water, and fertilizer together, you cannot tell which one caused a taller plant. Change one factor and keep the rest constant.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g6-scie-n138",
@@ -2322,7 +2476,8 @@
     "correct": "Report them, because they still teach you something",
     "fact": "Unexpected results are still evidence. Honest reporting lets you revise the idea and helps other people avoid the same dead end.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n139",
@@ -2337,7 +2492,8 @@
     "correct": "Bacteria, Archaea, and Eukarya",
     "fact": "Modern classification starts with three domains. Bacteria and Archaea are prokaryotes; Eukarya includes plants, animals, fungi, and protists.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n140",
@@ -2352,7 +2508,8 @@
     "correct": "Have a nucleus",
     "fact": "Eukaryotic cells keep their DNA inside a nucleus. Plants, animals, fungi, and protists share that feature even though they look very different.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n141",
@@ -2367,7 +2524,8 @@
     "correct": "Fish, amphibians, reptiles, birds, and mammals",
     "fact": "Vertebrates are animals with backbones. The five groups students meet first are fish, amphibians, reptiles, birds, and mammals.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n142",
@@ -2382,7 +2540,8 @@
     "correct": "Both are vertebrates that are typically endothermic",
     "fact": "Endothermic animals generate enough heat to keep a fairly steady body temperature. Birds and mammals do that; both also have backbones.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g6-scie-n143",
@@ -2397,6 +2556,167 @@
     "correct": "Many live part of life in water and part on land and have moist skin",
     "fact": "Frogs and salamanders often start as aquatic larvae and later live on land. Moist skin and jelly-coated eggs are typical amphibian traits.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade6-science-earth-041",
+    "question": "Earth is which planet from the sun?",
+    "type": "multiple",
+    "options": [
+      "The third",
+      "The first",
+      "The fifth",
+      "The eighth"
+    ],
+    "correct": "The third",
+    "fact": "Earth is the third planet from the sun. Mercury is first and Venus is second.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade6-science-earth-042",
+    "question": "The moon's pull is the main cause of what in the oceans?",
+    "type": "multiple",
+    "options": [
+      "Tides",
+      "Earthquakes",
+      "The four seasons",
+      "Volcanoes"
+    ],
+    "correct": "Tides",
+    "fact": "The moon's gravity is the main cause of the ocean tides. The sun's gravity plays a smaller part.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade6-science-earth-043",
+    "question": "Our solar system sits inside which galaxy?",
+    "type": "multiple",
+    "options": [
+      "The Milky Way",
+      "Andromeda",
+      "The Orion Nebula",
+      "The asteroid belt"
+    ],
+    "correct": "The Milky Way",
+    "fact": "The solar system is inside the Milky Way galaxy. Andromeda is a neighboring galaxy, not the one we live in.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade6-science-earth-044",
+    "question": "A light-year measures what?",
+    "type": "multiple",
+    "options": [
+      "Distance",
+      "Time on a clock",
+      "Temperature",
+      "Weight"
+    ],
+    "correct": "Distance",
+    "fact": "A light-year is the distance light travels in one year. Astronomers use it for the space between stars.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade6-science-earth-045",
+    "question": "What is the main gas in Earth's atmosphere?",
+    "type": "multiple",
+    "options": [
+      "Nitrogen",
+      "Oxygen",
+      "Carbon dioxide",
+      "Helium"
+    ],
+    "correct": "Nitrogen",
+    "fact": "About 78 percent of Earth's atmosphere is nitrogen. Oxygen is most of what remains.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade6-science-earth-046",
+    "question": "Water turning into vapor and rising into the air is called what?",
+    "type": "multiple",
+    "options": [
+      "Evaporation",
+      "Freezing",
+      "Erosion",
+      "Digestion"
+    ],
+    "correct": "Evaporation",
+    "fact": "Evaporation is water turning into vapor and rising into the air. Heat from the sun speeds it up.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade6-science-earth-047",
+    "question": "Water vapor cooling into tiny droplets to form clouds is called what?",
+    "type": "multiple",
+    "options": [
+      "Condensation",
+      "Evaporation",
+      "Eruption",
+      "Photosynthesis"
+    ],
+    "correct": "Condensation",
+    "fact": "Condensation happens when water vapor cools and becomes tiny droplets. Those droplets make clouds.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade6-science-earth-048",
+    "question": "Rain, snow, and hail falling from clouds is called what?",
+    "type": "multiple",
+    "options": [
+      "Precipitation",
+      "Evaporation",
+      "Rotation",
+      "Friction"
+    ],
+    "correct": "Precipitation",
+    "fact": "Precipitation is water falling from clouds as rain, snow, sleet, or hail.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade6-science-earth-049",
+    "question": "Rock that forms when melted rock cools is called what?",
+    "type": "multiple",
+    "options": [
+      "Igneous rock",
+      "Sedimentary rock",
+      "A cloud",
+      "A fossil"
+    ],
+    "correct": "Igneous rock",
+    "fact": "Igneous rock forms when melted rock cools and hardens. Lava from a volcano can become igneous rock.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade6-science-earth-050",
+    "question": "Rock that forms from layers of sand, mud, or shells is called what?",
+    "type": "multiple",
+    "options": [
+      "Sedimentary rock",
+      "Igneous rock",
+      "A mammal",
+      "Steam"
+    ],
+    "correct": "Sedimentary rock",
+    "fact": "Sedimentary rock forms when bits of sand, mud, or shells pile up in layers and harden.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
   }
 ]

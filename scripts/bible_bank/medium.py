@@ -1,0 +1,103 @@
+"""Medium Bible Trivia. Paraphrased facts. References follow ESV verse numbers."""
+
+from bible_bank.common import q
+
+ITEMS = []  # filled below
+
+def add(*rows):
+    ITEMS.extend(rows)
+
+add(
+q("medium","books",2,"Which book of the Law comes right after Numbers?","Deuteronomy",["Joshua","Leviticus","Judges"],
+  "Deuteronomy follows Numbers. Moses speaks to Israel on the plains of Moab before they cross the Jordan.",
+  "Deuteronomy 1:1",["Moses"],check="after:Numbers"),
+q("medium","books",2,"Which history book comes right after Judges?","Ruth",["1 Samuel","Joshua","Esther"],
+  "Ruth follows Judges. It begins in the days when the judges ruled, during a famine.",
+  "Ruth 1:1",["judges"],check="after:Judges"),
+q("medium","books",2,"Which book comes right after 1 Samuel?","2 Samuel",["1 Kings","1 Chronicles","Ruth"],
+  "2 Samuel follows 1 Samuel. It opens after the death of Saul.",
+  "2 Samuel 1:1",["Saul"],check="after:1 Samuel"),
+q("medium","books",2,"Which book comes right after 1 Kings?","2 Kings",["2 Chronicles","Ezra","2 Samuel"],
+  "2 Kings follows 1 Kings. It continues the story after Ahab's death and Ahaziah's reign.",
+  "2 Kings 1:1",["Ahab"],check="after:1 Kings"),
+q("medium","books",3,"Which book comes right after 2 Kings?","1 Chronicles",["2 Chronicles","Ezra","Nehemiah"],
+  "1 Chronicles follows 2 Kings in this order. It opens with a genealogy beginning at Adam.",
+  "1 Chronicles 1:1",["Adam"],check="after:2 Kings"),
+q("medium","books",2,"Which book comes right after Ezra?","Nehemiah",["Esther","Job","Haggai"],
+  "Nehemiah follows Ezra. It opens with Nehemiah asking about the Jews who had escaped exile.",
+  "Nehemiah 1:1-2",["Nehemiah"],check="after:Ezra"),
+q("medium","books",2,"Which book comes right after Song of Solomon?","Isaiah",["Jeremiah","Ecclesiastes","Lamentations"],
+  "Isaiah follows the Song of Solomon. The book is the vision of Isaiah the son of Amoz.",
+  "Isaiah 1:1",["Isaiah|Esaias"],check="after:Song of Solomon"),
+q("medium","books",3,"Which book comes right after Lamentations?","Ezekiel",["Daniel","Jeremiah","Hosea"],
+  "Ezekiel follows Lamentations. It says the word of the Lord came to Ezekiel the priest.",
+  "Ezekiel 1:3",["Ezekiel"],check="after:Lamentations"),
+q("medium","books",2,"Which book comes right after Daniel?","Hosea",["Joel","Amos","Jonah"],
+  "Hosea follows Daniel among the prophetic books. It is the word of the Lord to Hosea.",
+  "Hosea 1:1",["Hosea"],check="after:Daniel"),
+q("medium","books",2,"Which Gospel comes right after Matthew?","Mark",["Luke","John","Acts"],
+  "Mark follows Matthew. Its first line calls the book the beginning of the gospel of Jesus Christ.",
+  "Mark 1:1",["Good News|gospel"],check="after:Matthew"),
+q("medium","books",2,"Which Gospel comes right after Mark?","Luke",["John","Acts","Matthew"],
+  "Luke follows Mark. Luke addresses Theophilus and says he investigated everything carefully.",
+  "Luke 1:3",["Theophilus"],check="after:Mark"),
+q("medium","books",2,"Which letter comes right after Romans?","1 Corinthians",["2 Corinthians","Galatians","Hebrews"],
+  "1 Corinthians follows Romans. Paul writes to the church of God that is at Corinth.",
+  "1 Corinthians 1:2",["Corinth"],check="after:Romans"),
+q("medium","books",3,"Which letter comes right after 2 Corinthians?","Galatians",["Ephesians","Philippians","Hebrews"],
+  "Galatians follows 2 Corinthians. Paul writes to the churches of Galatia.",
+  "Galatians 1:2",["Galatia"],check="after:2 Corinthians"),
+q("medium","books",3,"Which letter comes right after Ephesians?","Philippians",["Colossians","Philemon","Hebrews"],
+  "Philippians follows Ephesians. Paul and Timothy write to all the saints in Philippi.",
+  "Philippians 1:1",["Philippi"],check="after:Ephesians"),
+q("medium","books",3,"Which letter comes right after Colossians?","1 Thessalonians",["2 Thessalonians","Philemon","Titus"],
+  "1 Thessalonians follows Colossians. Paul, Silvanus, and Timothy write to the church of the Thessalonians.",
+  "1 Thessalonians 1:1",["Thessalonians"],check="after:Colossians"),
+q("medium","books",2,"Which letter comes right after 1 Timothy?","2 Timothy",["Titus","Philemon","Hebrews"],
+  "2 Timothy follows 1 Timothy. Paul writes to Timothy, his beloved child.",
+  "2 Timothy 1:2",["Timothy|Timotheus"],check="after:1 Timothy"),
+q("medium","books",2,"Which letter comes right after Titus?","Philemon",["Hebrews","James","Jude"],
+  "Philemon follows Titus. It is Paul's letter about Onesimus.",
+  "Philemon 1:1",["Philemon"],check="after:Titus"),
+q("medium","books",2,"Which letter comes right after Hebrews?","James",["1 Peter","Jude","Revelation"],
+  "James follows Hebrews. It is a letter from James to the twelve tribes in the Dispersion.",
+  "James 1:1",["James"],check="after:Hebrews"),
+q("medium","books",2,"Which letter comes right after 1 Peter?","2 Peter",["1 John","Jude","James"],
+  "2 Peter follows 1 Peter. Simon Peter writes to those who have obtained a faith of equal standing.",
+  "2 Peter 1:1",["Peter"],check="after:1 Peter"),
+q("medium","books",3,"Which letter comes right after 2 Peter?","1 John",["2 John","3 John","Jude"],
+  "1 John follows 2 Peter. It speaks of what was from the beginning, which they heard and saw.",
+  "1 John 1:1",["beginning"],check="after:2 Peter"),
+q("medium","books",3,"Which letter comes right after 2 John?","3 John",["Jude","Revelation","Philemon"],
+  "3 John follows 2 John. The elder writes to the beloved Gaius.",
+  "3 John 1:1",["Gaius"],check="after:2 John"),
+q("medium","books",2,"Which of these is one of the five books of Moses?","Numbers",["Acts","Hebrews","Revelation"],
+  "Numbers is in the Law. It opens with the Lord speaking to Moses in the wilderness of Sinai.",
+  "Numbers 1:1",["Moses","Sinai"]),
+q("medium","books",2,"Which of these is a major prophet, not one of the Twelve?","Ezekiel",["Hosea","Amos","Micah"],
+  "Ezekiel is a long prophetic book. The word of the Lord came expressly to Ezekiel the priest by the river Chebar.",
+  "Ezekiel 1:3",["Ezekiel"]),
+q("medium","books",3,"Which of these is one of the Twelve, the shorter prophetic books?","Micah",["Isaiah","Jeremiah","Ezekiel"],
+  "Micah is a shorter prophetic book. The word of the Lord came to Micah of Moresheth.",
+  "Micah 1:1",["Micah"]),
+)
+add(
+q("medium","characters",2,"What was Abram's name before God changed it?","Abram",["Abraham","Jacob","Israel"],
+  "God said Abram's name would no longer be Abram. The new name Abraham means he would be a father of many nations.",
+  "Genesis 17:5",["Abram","Abraham"]),
+q("medium","characters",2,"What name did God give Jacob after he wrestled at the Jabbok?","Israel",["Abraham","Judah","Joseph"],
+  "The man told Jacob his name would no longer be Jacob but Israel, because he had struggled with God and with men.",
+  "Genesis 32:28",["Israel"]),
+q("medium","characters",2,"What was Paul's name in the account of Stephen's death?","Saul",["Silas","Barnabas","Stephen"],
+  "The witnesses laid their clothes at the feet of a young man named Saul, who approved of Stephen's execution.",
+  "Acts 7:58",["Saul"]),
+q("medium","characters",2,"What was Peter's name when Jesus first saw him by the sea?","Simon",["Andrew","James","John"],
+  "Jesus saw two brothers, Simon called Peter, and Andrew, casting a net.",
+  "Matthew 4:18",["Simon"]),
+)
+
+from bible_bank.medium_data import EXTRA
+from bible_bank.medium_rest import EXTRA2
+ITEMS.extend(EXTRA)
+ITEMS.extend(EXTRA2)
+

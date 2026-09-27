@@ -96,6 +96,26 @@ GENERIC_MATH_FACT_RE = re.compile(
     r"Yes — \d+\. (Division|Subtraction|Multiplication|Addition) asks",
     re.I,
 )
+BIBLE_BOOKS = [
+    "Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua", "Judges",
+    "Ruth", "1 Samuel", "2 Samuel", "1 Kings", "2 Kings", "1 Chronicles", "2 Chronicles",
+    "Ezra", "Nehemiah", "Esther", "Job", "Psalms", "Psalm", "Proverbs", "Ecclesiastes",
+    "Song of Solomon", "Song of Songs", "Isaiah", "Jeremiah", "Lamentations", "Ezekiel",
+    "Daniel", "Hosea", "Joel", "Amos", "Obadiah", "Jonah", "Micah", "Nahum", "Habakkuk",
+    "Zephaniah", "Haggai", "Zechariah", "Malachi", "Matthew", "Mark", "Luke", "John",
+    "Acts", "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians",
+    "Philippians", "Colossians", "1 Thessalonians", "2 Thessalonians", "1 Timothy",
+    "2 Timothy", "Titus", "Philemon", "Hebrews", "James", "1 Peter", "2 Peter",
+    "1 John", "2 John", "3 John", "Jude", "Revelation",
+]
+BIBLE_BOOK_RE = re.compile(
+    "^(" + "|".join(re.escape(name) for name in sorted(BIBLE_BOOKS, key=len, reverse=True)) + ")"
+    r" \d+(?::\d+(?:[–-]\d+)?)?(?:[–-]\d+)?$"
+)
+BIBLE_TOPICS = {
+    "books", "characters", "parables", "kings", "timeline", "prophets", "jesus", "general",
+}
+BIBLE_LEVELS = {"kids", "easy", "medium", "hard"}
 BIGGER_BINARY_RE = re.compile(
     r"Which is (bigger|larger|smaller|greater|less):\s*-?\d+\s+or\s*-?\d+\s*\?",
     re.I,
@@ -225,6 +245,30 @@ def main() -> int:
                     if GENERIC_MATH_FACT_RE.search(fact) or ARITH_RE.search(qtext):
                         print(f"ERROR {rel} {qid}: math fact missing operands/result")
                         errors += 1
+
+            if "bible" in path.parts:
+                if it.get("level") != subject:
+                    print(f"ERROR {rel} {qid}: level {it.get('level')!r} does not match {subject}")
+                    errors += 1
+                if it.get("topic") not in BIBLE_TOPICS:
+                    print(f"ERROR {rel} {qid}: bad topic {it.get('topic')!r}")
+                    errors += 1
+                if len(opts) != 4:
+                    print(f"ERROR {rel} {qid}: Bible items need 4 options")
+                    errors += 1
+                ref = (it.get("ref") or "").strip()
+                if not ref:
+                    print(f"ERROR {rel} {qid}: missing ESV reference")
+                    errors += 1
+                else:
+                    for segment in re.split(r"\s*;\s*", ref):
+                        if not BIBLE_BOOK_RE.match(segment.strip()):
+                            print(f"ERROR {rel} {qid}: bad reference {segment!r}")
+                            errors += 1
+                            break
+                if re.search(r"\b(ESV|NIV|KJV|NLT|NASB)\b", f"{qtext} {fact}"):
+                    print(f"ERROR {rel} {qid}: translation name inside question or fact")
+                    errors += 1
 
             stems.append(stem(qtext))
 

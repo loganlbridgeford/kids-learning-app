@@ -31,7 +31,7 @@ body {
   overscroll-behavior: none;
 }
 
-/* Beat offline-utils body side padding so the header flag is truly edge-to-edge */
+/* Beat offline-utils body side padding so the scene photo is edge-to-edge */
 html body {
   padding-left: 0;
   padding-right: 0;
@@ -247,7 +247,6 @@ body #app-backdrop {
   scrollbar-width: none;
 }
 
-/* ========== STILL AMERICAN FLAG (full header overlap) ========== */
 .site-header {
   position: sticky;
   top: 0;
@@ -257,45 +256,17 @@ body #app-backdrop {
   margin: 0;
   overflow: visible;
   isolation: isolate;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.95);
-  box-shadow: 0 10px 30px -12px rgba(30, 41, 59, 0.35);
-  /* Flag + wash extend under the notch / Dynamic Island */
   padding-top: env(safe-area-inset-top, 0px);
 }
 
-/* Flag sits behind the entire header, edge to edge */
-.us-flag-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.us-flag-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-/*
-  Opaque white wash over the flag so colors read as a soft patriotic
-  backdrop without competing with logo / stars / profile.
-  Raise white alpha if you want less flag; lower for more flag.
-*/
-.us-flag-wash {
-  position: absolute;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.78);
-}
-
-/* Content layer above flag — flag itself stays edge-to-edge */
+/* Light bar so the logo stays readable. The scene photo fills everything behind it. */
 .header-bar {
   position: relative;
   z-index: 1;
   width: 100%;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 10px 30px -12px rgba(30, 41, 59, 0.28);
 }
 
 /* Controls may be max-width; header chrome is full bleed */
@@ -387,18 +358,46 @@ body #app-backdrop {
 
 .grade-selector-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
 }
 
 .grade-selector-grid .grade-pill {
   width: 100%;
   margin: 0;
-  padding: 0.55rem 0.35rem;
-  font-size: 0.78rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-height: 72px;
+  padding: 1rem 1.25rem;
+  font-size: 1.2rem;
+  white-space: normal;
+  border-radius: 1.25rem;
+}
+
+@media (min-width: 800px) {
+  .grade-selector-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.quiz-map {
+  display: block;
+  width: min(100%, 28rem);
+  margin: 0 auto 1rem;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+}
+
+.adult-read-note {
+  max-width: 28rem;
+  margin-top: 0.65rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: center;
 }
 
 /* Fully opaque chips so text never blends into the flag */
@@ -636,6 +635,253 @@ body.large-text .read-answer-btn {
   z-index: 3;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
   pointer-events: none;
+}
+
+.home-doors {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  max-width: 40rem;
+  margin: 0 auto 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .home-doors {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.home-door {
+  text-align: left;
+  border-radius: 1.5rem;
+  padding: 1.25rem 1.15rem;
+  border: 2px solid transparent;
+  min-height: 9.5rem;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.home-door-school {
+  background: #ffffff;
+  border-color: #a7f3d0;
+}
+
+.home-door-bible {
+  background: linear-gradient(160deg, #eef2ff, #ffffff);
+  border-color: #c7d2fe;
+}
+
+.home-door-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-door-school .home-door-kicker { color: #047857; }
+.home-door-bible .home-door-kicker { color: #4338ca; }
+
+.home-door-title {
+  margin-top: 0.35rem;
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: #1e293b;
+  line-height: 1.2;
+}
+
+.home-door p {
+  margin: 0.35rem 0 0;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+.home-tool-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.35rem;
+  max-width: 40rem;
+  margin: 0.25rem auto 0;
+}
+
+.home-tool-row button {
+  background: none;
+  border: 0;
+  color: #334155;
+  font-weight: 700;
+  font-size: 0.95rem;
+  min-height: 44px;
+  padding: 0.4rem 0.45rem;
+}
+
+.home-tool-dot {
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.home-more-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.home-more-sheet.hidden {
+  display: none;
+}
+
+.home-more-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  border: 0;
+}
+
+.home-more-panel {
+  position: relative;
+  width: min(32rem, 100%);
+  background: #fff;
+  border-radius: 1.25rem 1.25rem 0 0;
+  padding: 0.7rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+  animation: sheet-up 220ms ease;
+}
+
+.home-more-handle {
+  width: 2.5rem;
+  height: 0.28rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  margin: 0.15rem auto 0.85rem;
+}
+
+.home-more-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  min-height: 52px;
+  padding: 0.7rem 0.2rem;
+  font-weight: 700;
+  color: #1e293b;
+  background: none;
+  border: 0;
+  border-top: 1px solid #f1f5f9;
+}
+
+[data-screen].screen-forward-enter {
+  animation: screen-in-right 220ms ease;
+}
+
+[data-screen].screen-back-enter {
+  animation: screen-in-left 220ms ease;
+}
+
+@keyframes screen-in-right {
+  from { transform: translateX(28px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes screen-in-left {
+  from { transform: translateX(-28px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(18px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-screen].screen-forward-enter,
+  [data-screen].screen-back-enter,
+  .home-more-panel {
+    animation: none;
+  }
+}
+
+.bible-home-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto 1.75rem;
+  text-align: left;
+  background: linear-gradient(135deg, #eef2ff, #fff);
+  border: 2px solid #c7d2fe;
+  border-radius: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.12);
+}
+
+.bible-home-card:hover {
+  border-color: #818cf8;
+}
+
+.bible-home-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  background: #e0e7ff;
+  color: #4338ca;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  flex-shrink: 0;
+}
+
+.bible-home-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4f46e5;
+}
+
+.bible-home-title {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #1e293b;
+  line-height: 1.2;
+}
+
+.bible-home-card p {
+  margin: 0.2rem 0 0;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+.bible-player-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.bible-role {
+  border: 2px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: #fff;
+  min-height: 36px;
+}
+
+.bible-role[data-role="kid"] {
+  border-color: #10b981;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.bible-role[data-role="parent"] {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #b45309;
 }
 
 .home-quest-card {
@@ -1173,7 +1419,7 @@ body.theme-forest #home-practice-misses-btn {
 /* Explicit classic reset when leaving themed body classes */
 body:not(.theme-campus):not(.theme-forest):not(.theme-ocean):not(.theme-space) {
   --app-bg-image: url('../assets/images/background-v1.jpg');
-  --app-bg-wash: rgba(255, 255, 255, 0.52);
+  --app-bg-wash: rgba(255, 255, 255, 0.28);
 }
 body:not(.theme-campus):not(.theme-forest):not(.theme-ocean):not(.theme-space) #app-backdrop {
   background-image: var(--app-bg-image);
@@ -1942,16 +2188,15 @@ body.theme-campus .continue-card-btn {
   }
 
   .grade-selector-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.4rem;
-    overflow: visible;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 
   .grade-selector-grid .grade-pill {
-    min-height: 40px;
-    padding: 0.45rem 0.2rem;
-    font-size: 0.72rem;
-    white-space: nowrap;
+    min-height: 72px;
+    padding: 1rem 1.15rem;
+    font-size: 1.2rem;
+    white-space: normal;
   }
 
   .home-action-btn {

@@ -1,12 +1,12 @@
 # Knights Learning Quest
 
-A family quiz app for **Kindergarten through 6th grade** across **Math, History, Science, Reading, and English**.
+A family quiz app for **Kindergarten through 6th grade** across **Math, Social Studies, Science, Reading, and English**.
 
 Progress (stars, profiles, high scores) saves **on this device only** — no account required.
 
 ## Version
 
-**4.7.1** — Metadata-only iOS release so a new binary can be uploaded to App Store Connect. Product features are unchanged from 4.7.0. Native iOS wrap is in `ios/`.
+**5.1.0** — Bigger grade buttons, subject categories (Learn 10 of one kind, or a mixed Test of 15), map pictures on geography questions, and a deeper Kids Bible bank. Bible references still follow the ESV. Native iOS wrap is in `ios/`.
 
 ## How to run
 
@@ -19,7 +19,7 @@ python3 -m http.server 8080
 
 Then open: [http://127.0.0.1:8080/](http://127.0.0.1:8080/)
 
-On a phone on the same Wi-Fi, use the Mac’s LAN address on port 8080. If the page looks old, hard-refresh (**⌘⇧R**). The version under the welcome title should read **v4.7.1**.
+On a phone on the same Wi-Fi, use the Mac’s LAN address on port 8080. If the page looks old, hard-refresh (**⌘⇧R**). The version under the welcome title should read **v5.1.0**.
 
 ### Grok Voice (natural read-aloud)
 

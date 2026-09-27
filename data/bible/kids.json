@@ -1,0 +1,2720 @@
+[
+  {
+    "id": "bible-kids-books-001",
+    "topic": "books",
+    "level": "kids",
+    "question": "How many books are in the Protestant Bible?",
+    "type": "multiple",
+    "options": [
+      "66",
+      "39",
+      "27",
+      "12"
+    ],
+    "correct": "66",
+    "fact": "The Protestant Bible has 39 books in the Old Testament and 27 in the New Testament. Added together, that is 66 books.",
+    "ref": "Genesis 1:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-books-002",
+    "topic": "books",
+    "level": "kids",
+    "question": "How many books are in the Old Testament?",
+    "type": "multiple",
+    "options": [
+      "39",
+      "27",
+      "66",
+      "5"
+    ],
+    "correct": "39",
+    "fact": "The Old Testament is the first part of the Protestant Bible, from Genesis through Malachi. It has 39 books.",
+    "ref": "Genesis 1:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-books-003",
+    "topic": "books",
+    "level": "kids",
+    "question": "How many books are in the New Testament?",
+    "type": "multiple",
+    "options": [
+      "27",
+      "39",
+      "66",
+      "4"
+    ],
+    "correct": "27",
+    "fact": "The New Testament starts with Matthew and ends with Revelation. In the Protestant Bible that section has 27 books.",
+    "ref": "Matthew 1:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-books-004",
+    "topic": "books",
+    "level": "kids",
+    "question": "What is the first book of the Bible?",
+    "type": "multiple",
+    "options": [
+      "Genesis",
+      "Exodus",
+      "Psalms",
+      "Matthew"
+    ],
+    "correct": "Genesis",
+    "fact": "Genesis opens with God creating the heavens and the earth. Every other book comes after it.",
+    "ref": "Genesis 1:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-books-005",
+    "topic": "books",
+    "level": "kids",
+    "question": "What is the last book of the Bible?",
+    "type": "multiple",
+    "options": [
+      "Revelation",
+      "Jude",
+      "Malachi",
+      "Acts"
+    ],
+    "correct": "Revelation",
+    "fact": "Revelation is the last book. It opens by calling itself the revelation of Jesus Christ.",
+    "ref": "Revelation 1:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-books-006",
+    "topic": "books",
+    "level": "kids",
+    "question": "Which book comes right after Genesis?",
+    "type": "multiple",
+    "options": [
+      "Exodus",
+      "Leviticus",
+      "Matthew",
+      "Joshua"
+    ],
+    "correct": "Exodus",
+    "fact": "Exodus follows Genesis. It tells how the people of Israel left Egypt.",
+    "ref": "Exodus 1:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-books-007",
+    "topic": "books",
+    "level": "kids",
+    "question": "Which book tells the story of David and the giant Goliath?",
+    "type": "multiple",
+    "options": [
+      "1 Samuel",
+      "Jonah",
+      "Ruth",
+      "Esther"
+    ],
+    "correct": "1 Samuel",
+    "fact": "1 Samuel tells how the young shepherd David faced the Philistine champion Goliath.",
+    "ref": "1 Samuel 17:4",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-books-008",
+    "topic": "books",
+    "level": "kids",
+    "question": "Which of these books is a Gospel about Jesus?",
+    "type": "multiple",
+    "options": [
+      "Matthew",
+      "Romans",
+      "Psalms",
+      "Genesis"
+    ],
+    "correct": "Matthew",
+    "fact": "Matthew is the first Gospel. Its opening verse names Jesus Christ, the son of David.",
+    "ref": "Matthew 1:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-books-009",
+    "topic": "books",
+    "level": "kids",
+    "question": "Which Gospel tells about shepherds visiting baby Jesus?",
+    "type": "multiple",
+    "options": [
+      "Luke",
+      "Jonah",
+      "Exodus",
+      "Acts"
+    ],
+    "correct": "Luke",
+    "fact": "Luke says shepherds were in the field when an angel told them a Savior had been born.",
+    "ref": "Luke 2:8-11",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-books-010",
+    "topic": "books",
+    "level": "kids",
+    "question": "Which Gospel tells about wise men looking for the child Jesus?",
+    "type": "multiple",
+    "options": [
+      "Matthew",
+      "Mark",
+      "Acts",
+      "Genesis"
+    ],
+    "correct": "Matthew",
+    "fact": "Matthew says wise men came from the east to Jerusalem, asking for the one born king of the Jews.",
+    "ref": "Matthew 2:1-2",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-books-011",
+    "topic": "books",
+    "level": "kids",
+    "question": "Which book tells what Jesus' followers did after he went up to heaven?",
+    "type": "multiple",
+    "options": [
+      "Acts",
+      "Romans",
+      "Psalms",
+      "Ruth"
+    ],
+    "correct": "Acts",
+    "fact": "Acts begins in Jerusalem and says the disciples would be witnesses to the end of the earth.",
+    "ref": "Acts 1:8",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-books-012",
+    "topic": "books",
+    "level": "kids",
+    "question": "Which book is full of songs and prayers, including one about the Lord as a shepherd?",
+    "type": "multiple",
+    "options": [
+      "Psalms",
+      "Proverbs",
+      "Acts",
+      "Judges"
+    ],
+    "correct": "Psalms",
+    "fact": "Psalm 23 starts with the Lord as the writer's shepherd, so the writer says he will not want.",
+    "ref": "Psalm 23:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-books-013",
+    "topic": "books",
+    "level": "kids",
+    "question": "Which book tells how God brought Israel out of Egypt?",
+    "type": "multiple",
+    "options": [
+      "Exodus",
+      "Esther",
+      "Jonah",
+      "Luke"
+    ],
+    "correct": "Exodus",
+    "fact": "Exodus begins with Israel's family already in Egypt and goes on to the night they leave.",
+    "ref": "Exodus 12:51",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-books-014",
+    "topic": "books",
+    "level": "kids",
+    "question": "Which short book is about a prophet sent to Nineveh?",
+    "type": "multiple",
+    "options": [
+      "Jonah",
+      "Ruth",
+      "Philemon",
+      "Jude"
+    ],
+    "correct": "Jonah",
+    "fact": "Jonah opens with the Lord telling Jonah to go to Nineveh and cry against that city.",
+    "ref": "Jonah 1:1-2",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-books-015",
+    "topic": "books",
+    "level": "kids",
+    "question": "Which book tells about the walls of Jericho falling down?",
+    "type": "multiple",
+    "options": [
+      "Joshua",
+      "Jonah",
+      "Ruth",
+      "Esther"
+    ],
+    "correct": "Joshua",
+    "fact": "Joshua tells how Israel marched around Jericho, shouted, and the wall fell down flat.",
+    "ref": "Joshua 6:20",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-001",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who built the ark?",
+    "type": "multiple",
+    "options": [
+      "Noah",
+      "Moses",
+      "David",
+      "Jonah"
+    ],
+    "correct": "Noah",
+    "fact": "God told Noah to make a huge wooden boat of gopher wood and cover it with pitch. Noah did what God commanded.",
+    "ref": "Genesis 6:14-22",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-002",
+    "topic": "characters",
+    "level": "kids",
+    "question": "What name does Genesis give the first man?",
+    "type": "multiple",
+    "options": [
+      "Adam",
+      "Noah",
+      "Abraham",
+      "Moses"
+    ],
+    "correct": "Adam",
+    "fact": "Genesis gives the man the name Adam. Later Eve is named as the mother of all living.",
+    "ref": "Genesis 5:1-2",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-003",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who was Adam's wife?",
+    "type": "multiple",
+    "options": [
+      "Eve",
+      "Sarah",
+      "Ruth",
+      "Mary"
+    ],
+    "correct": "Eve",
+    "fact": "Adam named his wife Eve because she would be the mother of all living.",
+    "ref": "Genesis 3:20",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-004",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who was Abraham's wife?",
+    "type": "multiple",
+    "options": [
+      "Sarah",
+      "Rachel",
+      "Rebekah",
+      "Esther"
+    ],
+    "correct": "Sarah",
+    "fact": "God changed Sarai's name to Sarah and said she would be a mother of nations.",
+    "ref": "Genesis 17:15-16",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-005",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Whom did God tell to leave home for a land God would show him?",
+    "type": "multiple",
+    "options": [
+      "Abram",
+      "Moses",
+      "David",
+      "Joshua"
+    ],
+    "correct": "Abram",
+    "fact": "The Lord told Abram to leave his country and his father's house. God promised to make of him a great nation.",
+    "ref": "Genesis 12:1-2",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-006",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who was the son of Abraham and Sarah?",
+    "type": "multiple",
+    "options": [
+      "Isaac",
+      "Jacob",
+      "Joseph",
+      "Ishmael"
+    ],
+    "correct": "Isaac",
+    "fact": "Abraham named his son Isaac. Sarah had borne Abraham this son in his old age.",
+    "ref": "Genesis 21:3",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-007",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Jacob's name was changed to what?",
+    "type": "multiple",
+    "options": [
+      "Israel",
+      "Abraham",
+      "Moses",
+      "David"
+    ],
+    "correct": "Israel",
+    "fact": "After Jacob wrestled until daybreak, he was told his name would no longer be Jacob but Israel.",
+    "ref": "Genesis 32:28",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-008",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Which son received a special coat and was later sold by his brothers?",
+    "type": "multiple",
+    "options": [
+      "Joseph",
+      "Benjamin",
+      "Judah",
+      "Reuben"
+    ],
+    "correct": "Joseph",
+    "fact": "Israel loved Joseph and gave him a special coat. His brothers later sold him.",
+    "ref": "Genesis 37:3; Genesis 37:28",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-009",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who led the people of Israel out of Egypt?",
+    "type": "multiple",
+    "options": [
+      "Moses",
+      "Aaron",
+      "Joshua",
+      "Noah"
+    ],
+    "correct": "Moses",
+    "fact": "God spoke to Moses from the bush and said he was sending him to Pharaoh to bring Israel out of Egypt.",
+    "ref": "Exodus 3:4-10",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-010",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who was Moses' brother?",
+    "type": "multiple",
+    "options": [
+      "Aaron",
+      "Joshua",
+      "Caleb",
+      "Hur"
+    ],
+    "correct": "Aaron",
+    "fact": "The Lord told Moses that Aaron the Levite was his brother and would help him speak.",
+    "ref": "Exodus 4:14",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-011",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who found baby Moses in a basket among the reeds?",
+    "type": "multiple",
+    "options": [
+      "Pharaoh's daughter",
+      "Miriam",
+      "Jochebed",
+      "Zipporah"
+    ],
+    "correct": "Pharaoh's daughter",
+    "fact": "Pharaoh's daughter came to the river, saw the basket, and found the baby. She named him Moses.",
+    "ref": "Exodus 2:5-10",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-012",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who led Israel after Moses died?",
+    "type": "multiple",
+    "options": [
+      "Joshua",
+      "Caleb",
+      "Aaron",
+      "Gideon"
+    ],
+    "correct": "Joshua",
+    "fact": "After the death of Moses, the Lord spoke to Joshua the son of Nun and told him to lead the people.",
+    "ref": "Joshua 1:1-2",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-013",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who hid the spies that Joshua sent to Jericho?",
+    "type": "multiple",
+    "options": [
+      "Rahab",
+      "Ruth",
+      "Deborah",
+      "Hannah"
+    ],
+    "correct": "Rahab",
+    "fact": "Joshua sent two men to spy on Jericho, and they stayed in the house of a woman named Rahab.",
+    "ref": "Joshua 2:1",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-014",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Whose strength left him after his hair was cut?",
+    "type": "multiple",
+    "options": [
+      "Samson",
+      "David",
+      "Gideon",
+      "Saul"
+    ],
+    "correct": "Samson",
+    "fact": "Samson told Delilah that no razor had ever touched his head. When his hair was shaved, his strength left him.",
+    "ref": "Judges 16:6; Judges 16:17",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-015",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who told Naomi, 'Your people shall be my people'?",
+    "type": "multiple",
+    "options": [
+      "Ruth",
+      "Orpah",
+      "Esther",
+      "Rachel"
+    ],
+    "correct": "Ruth",
+    "fact": "Ruth clung to Naomi and said Naomi's people would be her people and Naomi's God her God.",
+    "ref": "Ruth 1:14-16",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-016",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Which boy heard the Lord call his name in the night?",
+    "type": "multiple",
+    "options": [
+      "Samuel",
+      "David",
+      "Samson",
+      "Joseph"
+    ],
+    "correct": "Samuel",
+    "fact": "The Lord called Samuel, and Samuel ran to Eli because he thought Eli was calling him.",
+    "ref": "1 Samuel 3:4-5",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-017",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Which shepherd boy was anointed to become king?",
+    "type": "multiple",
+    "options": [
+      "David",
+      "Saul",
+      "Solomon",
+      "Jonathan"
+    ],
+    "correct": "David",
+    "fact": "Samuel anointed David in the middle of his brothers, and the Spirit of the Lord came on David.",
+    "ref": "1 Samuel 16:13",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-018",
+    "topic": "characters",
+    "level": "kids",
+    "question": "What was the name of the giant from Gath?",
+    "type": "multiple",
+    "options": [
+      "Goliath",
+      "Gideon",
+      "Saul",
+      "Og"
+    ],
+    "correct": "Goliath",
+    "fact": "A champion named Goliath came out from the camp of the Philistines. He was from Gath.",
+    "ref": "1 Samuel 17:4",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-019",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Which son of David asked God for wisdom?",
+    "type": "multiple",
+    "options": [
+      "Solomon",
+      "Absalom",
+      "Adonijah",
+      "Nathan"
+    ],
+    "correct": "Solomon",
+    "fact": "At Gibeon the Lord appeared to Solomon. Solomon asked for an understanding heart to judge God's people.",
+    "ref": "1 Kings 3:5-9",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-020",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who went up to heaven in a whirlwind?",
+    "type": "multiple",
+    "options": [
+      "Elijah",
+      "Elisha",
+      "Enoch",
+      "Moses"
+    ],
+    "correct": "Elijah",
+    "fact": "As Elijah and Elisha walked, a chariot of fire appeared and Elijah went up by a whirlwind into heaven.",
+    "ref": "2 Kings 2:11",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-021",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who were Daniel's three friends thrown into the fiery furnace?",
+    "type": "multiple",
+    "options": [
+      "Shadrach, Meshach, and Abednego",
+      "Peter, James, and John",
+      "Shem, Ham, and Japheth",
+      "Abraham, Isaac, and Jacob"
+    ],
+    "correct": "Shadrach, Meshach, and Abednego",
+    "fact": "Shadrach, Meshach, and Abednego would not bow to the gold statue, so they were thrown into the burning furnace. God kept them safe.",
+    "ref": "Daniel 3:20",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-022",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who spent the night in a den of lions and was kept safe?",
+    "type": "multiple",
+    "options": [
+      "Daniel",
+      "David",
+      "Joseph",
+      "Jonah"
+    ],
+    "correct": "Daniel",
+    "fact": "The king commanded that Daniel be brought and cast into the den of lions. God sent an angel and shut the lions' mouths.",
+    "ref": "Daniel 6:16",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-023",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who was swallowed by a great fish?",
+    "type": "multiple",
+    "options": [
+      "Jonah",
+      "Noah",
+      "Peter",
+      "Daniel"
+    ],
+    "correct": "Jonah",
+    "fact": "The Lord prepared a great fish to swallow Jonah, and Jonah was in the belly of the fish three days and three nights.",
+    "ref": "Jonah 1:17",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-024",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who became queen and spoke up for her people?",
+    "type": "multiple",
+    "options": [
+      "Esther",
+      "Ruth",
+      "Vashti",
+      "Deborah"
+    ],
+    "correct": "Esther",
+    "fact": "The king loved Esther more than all the women, and he set the royal crown on her head and made her queen.",
+    "ref": "Esther 2:17",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-025",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who was the mother of Jesus?",
+    "type": "multiple",
+    "options": [
+      "Mary",
+      "Elizabeth",
+      "Martha",
+      "Anna"
+    ],
+    "correct": "Mary",
+    "fact": "The angel told Mary she would conceive and bring forth a son, and she was to call his name Jesus.",
+    "ref": "Luke 1:30-31",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-026",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who was Mary's husband when Jesus was born?",
+    "type": "multiple",
+    "options": [
+      "Joseph",
+      "Zechariah",
+      "Zacharias",
+      "Clopas"
+    ],
+    "correct": "Joseph",
+    "fact": "Matthew calls Joseph the husband of Mary, of whom Jesus was born.",
+    "ref": "Matthew 1:16",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-027",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who baptized Jesus in the Jordan?",
+    "type": "multiple",
+    "options": [
+      "John the Baptist",
+      "Peter",
+      "Andrew",
+      "Philip"
+    ],
+    "correct": "John the Baptist",
+    "fact": "Jesus came from Galilee to the Jordan to be baptized by John. John was the one preaching in the wilderness.",
+    "ref": "Matthew 3:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-028",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Which fisherman did Jesus also call Peter?",
+    "type": "multiple",
+    "options": [
+      "Simon",
+      "Andrew",
+      "James",
+      "John"
+    ],
+    "correct": "Simon",
+    "fact": "Jesus saw Simon called Peter, and Andrew his brother, casting a net into the sea.",
+    "ref": "Matthew 4:18",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-029",
+    "topic": "characters",
+    "level": "kids",
+    "question": "Who stepped out of the boat and walked on the water toward Jesus?",
+    "type": "multiple",
+    "options": [
+      "Peter",
+      "John",
+      "Thomas",
+      "James"
+    ],
+    "correct": "Peter",
+    "fact": "Peter got down out of the boat and walked on the water to go to Jesus.",
+    "ref": "Matthew 14:29",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-characters-030",
+    "topic": "characters",
+    "level": "kids",
+    "question": "What was Paul's name when the light stopped him on the Damascus road?",
+    "type": "multiple",
+    "options": [
+      "Saul",
+      "Silas",
+      "Barnabas",
+      "Stephen"
+    ],
+    "correct": "Saul",
+    "fact": "As Saul came near Damascus, a light from heaven shone around him and a voice said, 'Saul, Saul.'",
+    "ref": "Acts 9:3-4",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-001",
+    "topic": "parables",
+    "level": "kids",
+    "question": "In Jesus' story, who helped the hurt man on the road?",
+    "type": "multiple",
+    "options": [
+      "A Samaritan",
+      "A priest who walked by",
+      "A Levite who walked by",
+      "A robber"
+    ],
+    "correct": "A Samaritan",
+    "fact": "A priest and a Levite passed by the wounded man. A Samaritan stopped, bandaged him, and took care of him.",
+    "ref": "Luke 10:33-34",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-002",
+    "topic": "parables",
+    "level": "kids",
+    "question": "In Jesus' story, what does the shepherd go out to find?",
+    "type": "multiple",
+    "options": [
+      "One lost sheep",
+      "A lost coin only",
+      "A runaway horse",
+      "A hidden treasure"
+    ],
+    "correct": "One lost sheep",
+    "fact": "Jesus asked who, having a hundred sheep and losing one, would not leave the ninety-nine and go after the lost one.",
+    "ref": "Luke 15:4",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-003",
+    "topic": "parables",
+    "level": "kids",
+    "question": "When the son in Jesus' story came home, who ran to meet him?",
+    "type": "multiple",
+    "options": [
+      "His father",
+      "His older brother",
+      "A servant first",
+      "A neighbor"
+    ],
+    "correct": "His father",
+    "fact": "While the son was still a long way off, his father saw him, felt compassion, ran, and embraced him.",
+    "ref": "Luke 15:20",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-004",
+    "topic": "parables",
+    "level": "kids",
+    "question": "In the story of the sower, what did the seed on good ground do?",
+    "type": "multiple",
+    "options": [
+      "It bore fruit",
+      "Birds ate all of it",
+      "It withered at once",
+      "It fell in the sea"
+    ],
+    "correct": "It bore fruit",
+    "fact": "Jesus said other seed fell on good ground, sprang up, and bore fruit a hundredfold.",
+    "ref": "Luke 8:8",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-005",
+    "topic": "parables",
+    "level": "kids",
+    "question": "Jesus compared the kingdom to which tiny seed?",
+    "type": "multiple",
+    "options": [
+      "A mustard seed",
+      "An apple seed",
+      "A grain of wheat only",
+      "A bean"
+    ],
+    "correct": "A mustard seed",
+    "fact": "Jesus said the kingdom of heaven is like a mustard seed, which is smaller than other seeds a person plants.",
+    "ref": "Matthew 13:31",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-006",
+    "topic": "parables",
+    "level": "kids",
+    "question": "In Jesus' story of two builders, the wise person built a house on what?",
+    "type": "multiple",
+    "options": [
+      "The rock",
+      "The sand",
+      "The sea",
+      "A cloud"
+    ],
+    "correct": "The rock",
+    "fact": "Jesus said the person who hears his words and does them is like a wise man who built his house on the rock.",
+    "ref": "Matthew 7:24",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-007",
+    "topic": "parables",
+    "level": "kids",
+    "question": "In that builders' story, the foolish person built a house on what?",
+    "type": "multiple",
+    "options": [
+      "The sand",
+      "The rock",
+      "A mountain of iron",
+      "The ark"
+    ],
+    "correct": "The sand",
+    "fact": "Jesus said the foolish man built his house on the sand. When the rain and floods came, that house fell.",
+    "ref": "Matthew 7:26-27",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-008",
+    "topic": "parables",
+    "level": "kids",
+    "question": "In the story of the lost piece of silver, what did the woman light while she searched?",
+    "type": "multiple",
+    "options": [
+      "A lamp",
+      "A trumpet",
+      "A sword",
+      "A fishing net"
+    ],
+    "correct": "A lamp",
+    "fact": "She lit a lamp, called a candle in older English, and swept the house until she found the lost piece of silver.",
+    "ref": "Luke 15:8",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-009",
+    "topic": "parables",
+    "level": "kids",
+    "question": "The merchant in Jesus' story sold everything he owned to buy how many pearls?",
+    "type": "multiple",
+    "options": [
+      "One",
+      "Ten",
+      "Seven",
+      "A hundred"
+    ],
+    "correct": "One",
+    "fact": "Jesus said the kingdom is like a merchant who found one pearl of great value and sold all he had to buy it.",
+    "ref": "Matthew 13:45-46",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-010",
+    "topic": "parables",
+    "level": "kids",
+    "question": "In the treasure story, what did the man do so the field would belong to him?",
+    "type": "multiple",
+    "options": [
+      "He bought the field",
+      "He burned the field",
+      "He gave the field away",
+      "He built an ark there"
+    ],
+    "correct": "He bought the field",
+    "fact": "The man found treasure hidden in a field. In his joy he sold what he had and bought that field.",
+    "ref": "Matthew 13:44",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-011",
+    "topic": "parables",
+    "level": "kids",
+    "question": "Before the master in Jesus' story went away, what did he hand to his servants?",
+    "type": "multiple",
+    "options": [
+      "Talents",
+      "Loaves of bread",
+      "Fishing nets",
+      "Lambs"
+    ],
+    "correct": "Talents",
+    "fact": "Jesus said a man going on a journey called his servants and handed his property to them, giving them talents.",
+    "ref": "Matthew 25:14-15",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-012",
+    "topic": "parables",
+    "level": "kids",
+    "question": "In the story of the ten young women, what did the wise ones bring with their lamps?",
+    "type": "multiple",
+    "options": [
+      "Oil",
+      "Extra sandals",
+      "A map",
+      "A sword"
+    ],
+    "correct": "Oil",
+    "fact": "The wise young women took oil with their lamps. The foolish ones took lamps but did not take oil.",
+    "ref": "Matthew 25:1-4",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-013",
+    "topic": "parables",
+    "level": "kids",
+    "question": "In the sower story, what ate the seed that fell beside the path?",
+    "type": "multiple",
+    "options": [
+      "Birds",
+      "Fish",
+      "Sheep",
+      "Horses"
+    ],
+    "correct": "Birds",
+    "fact": "Some seed fell by the path and was trampled, and the birds, called fowls in older English, ate it up.",
+    "ref": "Luke 8:5",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-014",
+    "topic": "parables",
+    "level": "kids",
+    "question": "When the servant begged for time to pay a huge debt, what did the king do?",
+    "type": "multiple",
+    "options": [
+      "He forgave the debt",
+      "He doubled the debt",
+      "He made the servant king",
+      "He sent the servant to Nineveh"
+    ],
+    "correct": "He forgave the debt",
+    "fact": "The servant fell down and begged for patience. The king was moved with compassion and forgave the debt.",
+    "ref": "Matthew 18:26-27",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-015",
+    "topic": "parables",
+    "level": "kids",
+    "question": "Jesus said the kingdom is like yeast hidden in three measures of what?",
+    "type": "multiple",
+    "options": [
+      "Meal",
+      "Seawater",
+      "Sand",
+      "Gold"
+    ],
+    "correct": "Meal",
+    "fact": "Jesus said the kingdom is like yeast, called leaven in older English, which a woman hid in three measures of meal.",
+    "ref": "Matthew 13:33",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-016",
+    "topic": "parables",
+    "level": "kids",
+    "question": "Jesus said the kingdom of heaven is like a net thrown into what?",
+    "type": "multiple",
+    "options": [
+      "The sea",
+      "A barn",
+      "A desert",
+      "A furnace"
+    ],
+    "correct": "The sea",
+    "fact": "Jesus said the kingdom of heaven is like a net that was thrown into the sea and gathered of every kind.",
+    "ref": "Matthew 13:47",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-017",
+    "topic": "parables",
+    "level": "kids",
+    "question": "Jesus told of two men praying in the temple. One was a Pharisee. Who was the other?",
+    "type": "multiple",
+    "options": [
+      "A tax collector",
+      "A Roman soldier",
+      "A fisherman",
+      "A shepherd boy"
+    ],
+    "correct": "A tax collector",
+    "fact": "Jesus said two men went up to the temple to pray. One was a Pharisee. The other was a tax collector, called a publican in older English.",
+    "ref": "Luke 18:10-13",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-018",
+    "topic": "parables",
+    "level": "kids",
+    "question": "In Jesus' story, who kept coming to a judge until he helped her?",
+    "type": "multiple",
+    "options": [
+      "A widow",
+      "A soldier",
+      "A king",
+      "A shepherd"
+    ],
+    "correct": "A widow",
+    "fact": "Jesus told of a widow who kept coming to a judge and asking him to defend her against her adversary.",
+    "ref": "Luke 18:2-5",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-019",
+    "topic": "parables",
+    "level": "kids",
+    "question": "When the younger son came home, the older son was angry and refused to do what?",
+    "type": "multiple",
+    "options": [
+      "Go in",
+      "Feed the pigs",
+      "Leave the country",
+      "Build a bigger barn"
+    ],
+    "correct": "Go in",
+    "fact": "The older son was angry and would not go in. His father came out and pleaded with him.",
+    "ref": "Luke 15:28",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-parables-020",
+    "topic": "parables",
+    "level": "kids",
+    "question": "What did the Samaritan pour on the hurt man's wounds?",
+    "type": "multiple",
+    "options": [
+      "Oil and wine",
+      "Mud and leaves",
+      "Honey and milk",
+      "Bread and fish"
+    ],
+    "correct": "Oil and wine",
+    "fact": "The Samaritan bound the man's wounds and poured on oil and wine, then took him to an inn and cared for him.",
+    "ref": "Luke 10:33-34",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-001",
+    "topic": "kings",
+    "level": "kids",
+    "question": "Who was the first king of Israel?",
+    "type": "multiple",
+    "options": [
+      "Saul",
+      "David",
+      "Solomon",
+      "Samuel"
+    ],
+    "correct": "Saul",
+    "fact": "The people went to Gilgal and made Saul king before the Lord.",
+    "ref": "1 Samuel 11:15",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-002",
+    "topic": "kings",
+    "level": "kids",
+    "question": "At Hebron, who did the tribes of Israel anoint as king?",
+    "type": "multiple",
+    "options": [
+      "David",
+      "Solomon",
+      "Jonathan",
+      "Ishbosheth"
+    ],
+    "correct": "David",
+    "fact": "The tribes came to David at Hebron and anointed him king over Israel.",
+    "ref": "2 Samuel 5:3",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-003",
+    "topic": "kings",
+    "level": "kids",
+    "question": "Which king built the temple in Jerusalem?",
+    "type": "multiple",
+    "options": [
+      "Solomon",
+      "David",
+      "Saul",
+      "Hezekiah"
+    ],
+    "correct": "Solomon",
+    "fact": "Solomon began to build the house of the Lord in Jerusalem.",
+    "ref": "1 Kings 6:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-004",
+    "topic": "kings",
+    "level": "kids",
+    "question": "Which king asked God for wisdom to judge the people?",
+    "type": "multiple",
+    "options": [
+      "Solomon",
+      "Ahab",
+      "Saul",
+      "Jeroboam"
+    ],
+    "correct": "Solomon",
+    "fact": "Solomon asked for an understanding heart. God answered by giving him a wise and understanding heart.",
+    "ref": "1 Kings 3:11-12",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-005",
+    "topic": "kings",
+    "level": "kids",
+    "question": "Which king tried to give David armor before the fight with Goliath?",
+    "type": "multiple",
+    "options": [
+      "Saul",
+      "Solomon",
+      "Herod",
+      "Pharaoh"
+    ],
+    "correct": "Saul",
+    "fact": "Saul put his own armor on David before the fight. It was too heavy, so David took it off and faced Goliath with his sling.",
+    "ref": "1 Samuel 17:38-39",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-006",
+    "topic": "kings",
+    "level": "kids",
+    "question": "Who was the king of Egypt when Moses said to let God's people go?",
+    "type": "multiple",
+    "options": [
+      "Pharaoh",
+      "Saul",
+      "David",
+      "Herod"
+    ],
+    "correct": "Pharaoh",
+    "fact": "Moses and Aaron went to Pharaoh and said, let God's people go. Pharaoh would not listen.",
+    "ref": "Exodus 5:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-007",
+    "topic": "kings",
+    "level": "kids",
+    "question": "Which king was a shepherd before he ruled Israel?",
+    "type": "multiple",
+    "options": [
+      "David",
+      "Saul",
+      "Solomon",
+      "Herod"
+    ],
+    "correct": "David",
+    "fact": "David was keeping the sheep when Samuel came to Jesse's house. Samuel anointed David among his brothers.",
+    "ref": "1 Samuel 16:11-13",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-008",
+    "topic": "kings",
+    "level": "kids",
+    "question": "Which king was troubled when he heard a new king of the Jews had been born?",
+    "type": "multiple",
+    "options": [
+      "Herod",
+      "Pilate",
+      "Caesar",
+      "Agrippa"
+    ],
+    "correct": "Herod",
+    "fact": "When Herod the king heard about the one born king of the Jews, he was troubled, and all Jerusalem with him.",
+    "ref": "Matthew 2:1-3",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-009",
+    "topic": "kings",
+    "level": "kids",
+    "question": "Which king ordered the furnace heated and the three friends thrown in?",
+    "type": "multiple",
+    "options": [
+      "Nebuchadnezzar",
+      "Darius",
+      "Solomon",
+      "Saul"
+    ],
+    "correct": "Nebuchadnezzar",
+    "fact": "Nebuchadnezzar was full of fury and ordered the furnace heated hotter, then commanded his men to throw the three friends in.",
+    "ref": "Daniel 3:19-20",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-010",
+    "topic": "kings",
+    "level": "kids",
+    "question": "Which king commanded that Daniel be thrown into the lions' den?",
+    "type": "multiple",
+    "options": [
+      "Darius",
+      "Solomon",
+      "Saul",
+      "Pharaoh"
+    ],
+    "correct": "Darius",
+    "fact": "King Darius had signed a law that trapped Daniel. He then commanded that Daniel be cast into the den of lions.",
+    "ref": "Daniel 6:6-16",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-011",
+    "topic": "kings",
+    "level": "kids",
+    "question": "At King Belshazzar's feast, the hand wrote on what?",
+    "type": "multiple",
+    "options": [
+      "The palace wall",
+      "A stone tablet from Sinai",
+      "The ark",
+      "A ship's sail"
+    ],
+    "correct": "The palace wall",
+    "fact": "During Belshazzar's feast, fingers of a hand wrote on the plaster of the palace wall, and the king saw it.",
+    "ref": "Daniel 5:1-5",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-012",
+    "topic": "kings",
+    "level": "kids",
+    "question": "Two mothers each claimed one baby. King Solomon gave the living child to whom?",
+    "type": "multiple",
+    "options": [
+      "The mother who wanted the baby to live",
+      "The mother who said to divide the child",
+      "A palace guard",
+      "The queen of Sheba"
+    ],
+    "correct": "The mother who wanted the baby to live",
+    "fact": "Solomon heard both mothers. He gave the living child to the mother who would rather give the baby up than see him hurt.",
+    "ref": "1 Kings 3:10-27",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-013",
+    "topic": "kings",
+    "level": "kids",
+    "question": "The queen of Sheba traveled a long way to test which king's wisdom?",
+    "type": "multiple",
+    "options": [
+      "Solomon",
+      "David",
+      "Saul",
+      "Herod"
+    ],
+    "correct": "Solomon",
+    "fact": "The queen of Sheba heard of Solomon's fame and came with hard questions to test his wisdom.",
+    "ref": "1 Kings 10:1-2",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-014",
+    "topic": "kings",
+    "level": "kids",
+    "question": "When David had a chance to harm King Saul in a cave, what did David do?",
+    "type": "multiple",
+    "options": [
+      "He spared Saul",
+      "He made Saul a prisoner",
+      "He crowned himself that night",
+      "He joined the Philistines"
+    ],
+    "correct": "He spared Saul",
+    "fact": "Saul was in the cave, and some urged David to kill him. David spared Saul and would not stretch out his hand against the Lord's anointed.",
+    "ref": "1 Samuel 24:6-10",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-015",
+    "topic": "kings",
+    "level": "kids",
+    "question": "David played the harp to calm which king?",
+    "type": "multiple",
+    "options": [
+      "Saul",
+      "Solomon",
+      "Herod",
+      "Pharaoh"
+    ],
+    "correct": "Saul",
+    "fact": "When a harmful spirit troubled Saul, David took a harp and played. Saul was refreshed, and the spirit left him.",
+    "ref": "1 Samuel 16:23",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-016",
+    "topic": "kings",
+    "level": "kids",
+    "question": "When the sea flowed back, what happened to Pharaoh's army?",
+    "type": "multiple",
+    "options": [
+      "The waters covered them",
+      "They crossed on dry ground",
+      "They captured Moses",
+      "They turned back to Nineveh"
+    ],
+    "correct": "The waters covered them",
+    "fact": "Moses stretched out his hand, the sea returned, and the waters covered the chariots, the horsemen, and all of Pharaoh's army.",
+    "ref": "Exodus 14:27-28",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-017",
+    "topic": "kings",
+    "level": "kids",
+    "question": "Which king set the royal crown on Esther and made her queen?",
+    "type": "multiple",
+    "options": [
+      "Ahasuerus",
+      "Herod",
+      "Solomon",
+      "Darius"
+    ],
+    "correct": "Ahasuerus",
+    "fact": "King Ahasuerus loved Esther. He set the royal crown on her head and made her queen in place of Vashti.",
+    "ref": "Esther 2:16-17",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-018",
+    "topic": "kings",
+    "level": "kids",
+    "question": "After Jonah's warning, who called the people of Nineveh to turn from evil?",
+    "type": "multiple",
+    "options": [
+      "The king of Nineveh",
+      "Pharaoh",
+      "Saul",
+      "Herod"
+    ],
+    "correct": "The king of Nineveh",
+    "fact": "The king of Nineveh rose from his throne, covered himself with sackcloth, and called the people to turn from their evil way.",
+    "ref": "Jonah 3:6-9",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-019",
+    "topic": "kings",
+    "level": "kids",
+    "question": "King Herod told the wise men to do what after they found the child?",
+    "type": "multiple",
+    "options": [
+      "Search and bring him word",
+      "Stay in Egypt",
+      "Hide the child from Mary",
+      "Go back without looking"
+    ],
+    "correct": "Search and bring him word",
+    "fact": "Herod secretly called the wise men and sent them to Bethlehem. He said, search carefully and bring me word.",
+    "ref": "Matthew 2:7-8",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-kings-020",
+    "topic": "kings",
+    "level": "kids",
+    "question": "Who dreamed of seven fat cattle followed by seven thin cattle?",
+    "type": "multiple",
+    "options": [
+      "Pharaoh",
+      "Nebuchadnezzar",
+      "David",
+      "Solomon"
+    ],
+    "correct": "Pharaoh",
+    "fact": "Pharaoh dreamed that he stood by the river. Seven fat cattle came up, and seven thin cattle came up after them.",
+    "ref": "Genesis 41:1-4",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-timeline-001",
+    "topic": "timeline",
+    "level": "kids",
+    "question": "What did God create in the beginning?",
+    "type": "multiple",
+    "options": [
+      "The heavens and the earth",
+      "Only the animals",
+      "Only people",
+      "The temple"
+    ],
+    "correct": "The heavens and the earth",
+    "fact": "The Bible's first sentence says that in the beginning God created the heavens and the earth.",
+    "ref": "Genesis 1:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-timeline-002",
+    "topic": "timeline",
+    "level": "kids",
+    "question": "What did the woman and Adam eat after the serpent spoke?",
+    "type": "multiple",
+    "options": [
+      "Fruit from the tree God had forbidden",
+      "Manna",
+      "The Passover lamb",
+      "Bread from Egypt"
+    ],
+    "correct": "Fruit from the tree God had forbidden",
+    "fact": "The woman took of the fruit and ate, and she also gave some to her husband, and he ate.",
+    "ref": "Genesis 3:6",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-timeline-003",
+    "topic": "timeline",
+    "level": "kids",
+    "question": "Why did God decide to send the flood in Noah's day?",
+    "type": "multiple",
+    "options": [
+      "People's hearts were full of wickedness",
+      "The ark was too small",
+      "There was no rain ever",
+      "The animals were lost"
+    ],
+    "correct": "People's hearts were full of wickedness",
+    "fact": "The Lord saw that human wickedness was great and that every intention of the thoughts of their heart was only evil continually.",
+    "ref": "Genesis 6:5",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-timeline-004",
+    "topic": "timeline",
+    "level": "kids",
+    "question": "How many days and nights did the rain fall in the flood?",
+    "type": "multiple",
+    "options": [
+      "40",
+      "7",
+      "3",
+      "12"
+    ],
+    "correct": "40",
+    "fact": "The rain was on the earth forty days and forty nights.",
+    "ref": "Genesis 7:12",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-timeline-005",
+    "topic": "timeline",
+    "level": "kids",
+    "question": "After his brothers sold him, which country did Joseph end up in?",
+    "type": "multiple",
+    "options": [
+      "Egypt",
+      "Nineveh",
+      "Babylon",
+      "Rome"
+    ],
+    "correct": "Egypt",
+    "fact": "The Midianites sold Joseph into Egypt, to Potiphar, an officer of Pharaoh.",
+    "ref": "Genesis 37:36",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-timeline-006",
+    "topic": "timeline",
+    "level": "kids",
+    "question": "What was burning but was not consumed when God called Moses?",
+    "type": "multiple",
+    "options": [
+      "A bush",
+      "A temple",
+      "A chariot",
+      "An altar of Baal"
+    ],
+    "correct": "A bush",
+    "fact": "The angel of the Lord appeared to Moses in a flame of fire out of the midst of a bush, and the bush was not consumed.",
+    "ref": "Exodus 3:2",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-timeline-007",
+    "topic": "timeline",
+    "level": "kids",
+    "question": "Which sea did God divide so Israel could cross on dry ground?",
+    "type": "multiple",
+    "options": [
+      "The Red Sea",
+      "The Sea of Galilee",
+      "The Dead Sea",
+      "The Mediterranean Sea"
+    ],
+    "correct": "The Red Sea",
+    "fact": "Moses stretched out his hand, and the people crossed the sea on dry ground. The song after the crossing calls that sea the Red Sea.",
+    "ref": "Exodus 14:21-22; Exodus 15:4",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-timeline-008",
+    "topic": "timeline",
+    "level": "kids",
+    "question": "What did Moses tell Pharaoh to do with God's people?",
+    "type": "multiple",
+    "options": [
+      "Let them go",
+      "Make them build a bigger palace",
+      "Send them to Nineveh",
+      "Hide them in a basket"
+    ],
+    "correct": "Let them go",
+    "fact": "Moses told Pharaoh to let God's people go, so they could worship the Lord.",
+    "ref": "Exodus 5:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-timeline-009",
+    "topic": "timeline",
+    "level": "kids",
+    "question": "Which city's wall fell after Israel marched around it?",
+    "type": "multiple",
+    "options": [
+      "Jericho",
+      "Nineveh",
+      "Bethlehem",
+      "Nazareth"
+    ],
+    "correct": "Jericho",
+    "fact": "The Lord told Joshua he had given Jericho into his hand. The people shouted and the wall fell down flat.",
+    "ref": "Joshua 6:2",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-timeline-010",
+    "topic": "timeline",
+    "level": "kids",
+    "question": "What covered Egypt when Pharaoh would not let the people go?",
+    "type": "multiple",
+    "options": [
+      "Frogs",
+      "Snow",
+      "Lions",
+      "Stars"
+    ],
+    "correct": "Frogs",
+    "fact": "Aaron stretched out his hand, and frogs came up and covered the land of Egypt.",
+    "ref": "Exodus 8:6",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-timeline-011",
+    "topic": "timeline",
+    "level": "kids",
+    "question": "What did the angel tell the shepherds had been born?",
+    "type": "multiple",
+    "options": [
+      "A Savior, Christ the Lord",
+      "A new high priest only",
+      "A prophet like Jonah",
+      "A king named Herod"
+    ],
+    "correct": "A Savior, Christ the Lord",
+    "fact": "The angel said the shepherds would find a baby, and that this baby was a Savior, Christ the Lord.",
+    "ref": "Luke 2:11",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-timeline-012",
+    "topic": "timeline",
+    "level": "kids",
+    "question": "Where was Jesus born?",
+    "type": "multiple",
+    "options": [
+      "Bethlehem",
+      "Nazareth",
+      "Jerusalem",
+      "Capernaum"
+    ],
+    "correct": "Bethlehem",
+    "fact": "Joseph went up from Galilee to Bethlehem, and while they were there Mary gave birth to her son.",
+    "ref": "Luke 2:4-7",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-timeline-013",
+    "topic": "timeline",
+    "level": "kids",
+    "question": "What was Jesus nailed to when he died?",
+    "type": "multiple",
+    "options": [
+      "A cross",
+      "A boat",
+      "A chariot",
+      "A golden statue"
+    ],
+    "correct": "A cross",
+    "fact": "Jesus was led out carrying his cross, and there they crucified him.",
+    "ref": "John 19:17-18",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-timeline-014",
+    "topic": "timeline",
+    "level": "kids",
+    "question": "Who was the Roman governor when Jesus was delivered to be crucified?",
+    "type": "multiple",
+    "options": [
+      "Pilate",
+      "Herod the Great",
+      "Felix",
+      "Agrippa"
+    ],
+    "correct": "Pilate",
+    "fact": "Pilate wrote a title and put it on the cross. It named Jesus of Nazareth as king of the Jews.",
+    "ref": "John 19:19",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-timeline-015",
+    "topic": "timeline",
+    "level": "kids",
+    "question": "What did the angel say about Jesus on the morning the tomb was open?",
+    "type": "multiple",
+    "options": [
+      "He is risen",
+      "He is still in the tomb",
+      "He has gone back to Nazareth to hide",
+      "He was not born"
+    ],
+    "correct": "He is risen",
+    "fact": "The men in shining clothes said Jesus was not there, but had risen.",
+    "ref": "Luke 24:5-6",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-prophets-001",
+    "topic": "prophets",
+    "level": "kids",
+    "question": "Which prophet was told to go preach to Nineveh?",
+    "type": "multiple",
+    "options": [
+      "Jonah",
+      "Isaiah",
+      "Ezekiel",
+      "Malachi"
+    ],
+    "correct": "Jonah",
+    "fact": "The word of the Lord came to Jonah and told him to arise and go to Nineveh.",
+    "ref": "Jonah 1:1-2",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-prophets-002",
+    "topic": "prophets",
+    "level": "kids",
+    "question": "What did God shut so the lions would not hurt Daniel?",
+    "type": "multiple",
+    "options": [
+      "Their mouths",
+      "The city gates",
+      "The Red Sea",
+      "The ark door"
+    ],
+    "correct": "Their mouths",
+    "fact": "Daniel told the king that God sent an angel and shut the lions' mouths, so Daniel was not hurt.",
+    "ref": "Daniel 6:22",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-prophets-003",
+    "topic": "prophets",
+    "level": "kids",
+    "question": "Who would not bow down to the king's gold statue?",
+    "type": "multiple",
+    "options": [
+      "Daniel's three friends",
+      "Moses and Aaron",
+      "Mary and Joseph",
+      "Noah's sons"
+    ],
+    "correct": "Daniel's three friends",
+    "fact": "Shadrach, Meshach, and Abednego refused to worship the gold image the king had set up.",
+    "ref": "Daniel 3:18",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-prophets-004",
+    "topic": "prophets",
+    "level": "kids",
+    "question": "Who kept praying to God even when a law said not to?",
+    "type": "multiple",
+    "options": [
+      "Daniel",
+      "Jonah",
+      "Samson",
+      "Pharaoh"
+    ],
+    "correct": "Daniel",
+    "fact": "Daniel knelt and prayed three times a day, just as he had done before, even after the law forbade it.",
+    "ref": "Daniel 6:10",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-prophets-005",
+    "topic": "prophets",
+    "level": "kids",
+    "question": "Which prophet anointed both Saul and David?",
+    "type": "multiple",
+    "options": [
+      "Samuel",
+      "Nathan",
+      "Elijah",
+      "Isaiah"
+    ],
+    "correct": "Samuel",
+    "fact": "Samuel told Saul that the Lord had sent him to anoint Saul king. Later Samuel anointed David among his brothers.",
+    "ref": "1 Samuel 15:1; 1 Samuel 16:13",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-prophets-006",
+    "topic": "prophets",
+    "level": "kids",
+    "question": "Who preached in the wilderness, 'Prepare the way of the Lord'?",
+    "type": "multiple",
+    "options": [
+      "John the Baptist",
+      "Peter",
+      "Paul",
+      "Philip"
+    ],
+    "correct": "John the Baptist",
+    "fact": "John came preaching in the wilderness of Judea. Matthew says this was the one Isaiah described as a voice in the wilderness.",
+    "ref": "Matthew 3:1-3",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-prophets-007",
+    "topic": "prophets",
+    "level": "kids",
+    "question": "Who told the king the meaning of the dream about a great statue?",
+    "type": "multiple",
+    "options": [
+      "Daniel",
+      "Joseph",
+      "Jeremiah",
+      "Ezekiel"
+    ],
+    "correct": "Daniel",
+    "fact": "Daniel told the king that there is a God in heaven who reveals secrets, and then he told the dream.",
+    "ref": "Daniel 2:27-28",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-prophets-008",
+    "topic": "prophets",
+    "level": "kids",
+    "question": "Which prophet wrote that a child would be born and called Mighty God?",
+    "type": "multiple",
+    "options": [
+      "Isaiah",
+      "Jonah",
+      "Hosea",
+      "Amos"
+    ],
+    "correct": "Isaiah",
+    "fact": "Isaiah said to us a child is born and a son is given, and one of his names is Mighty God.",
+    "ref": "Isaiah 9:6",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-prophets-009",
+    "topic": "prophets",
+    "level": "kids",
+    "question": "God sent which birds to bring food to Elijah by the brook?",
+    "type": "multiple",
+    "options": [
+      "Ravens",
+      "Doves",
+      "Eagles",
+      "Sparrows"
+    ],
+    "correct": "Ravens",
+    "fact": "The Lord told Elijah to hide by the brook Cherith and said he had commanded the ravens to feed him there.",
+    "ref": "1 Kings 17:1-6",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-prophets-010",
+    "topic": "prophets",
+    "level": "kids",
+    "question": "Naaman dipped seven times in which river and came up clean?",
+    "type": "multiple",
+    "options": [
+      "The Jordan",
+      "The Nile",
+      "The Euphrates",
+      "The Tigris"
+    ],
+    "correct": "The Jordan",
+    "fact": "Naaman went down and dipped seven times in the Jordan, as the man of God had said, and his flesh was made clean.",
+    "ref": "2 Kings 5:1; 2 Kings 5:14",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-prophets-011",
+    "topic": "prophets",
+    "level": "kids",
+    "question": "After Eli told him the Lord was calling, what did Samuel say?",
+    "type": "multiple",
+    "options": [
+      "Speak, for your servant hears",
+      "Here I am, send me",
+      "I am the king",
+      "Go away"
+    ],
+    "correct": "Speak, for your servant hears",
+    "fact": "Samuel said, Speak, for your servant hears. Older English says, Speak, for thy servant heareth.",
+    "ref": "1 Samuel 3:10",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-prophets-012",
+    "topic": "prophets",
+    "level": "kids",
+    "question": "What appeared and separated Elijah and Elisha before Elijah went up?",
+    "type": "multiple",
+    "options": [
+      "A chariot of fire",
+      "A cloud of locusts",
+      "A wooden ark",
+      "A golden statue"
+    ],
+    "correct": "A chariot of fire",
+    "fact": "A chariot of fire and horses of fire appeared and separated Elijah and Elisha. Then Elijah went up by a whirlwind into heaven.",
+    "ref": "2 Kings 2:11",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-001",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "What name did the angel tell Mary to give her son?",
+    "type": "multiple",
+    "options": [
+      "Jesus",
+      "John",
+      "Immanuel only",
+      "David"
+    ],
+    "correct": "Jesus",
+    "fact": "The angel said Mary would bring forth a son and call his name Jesus.",
+    "ref": "Luke 1:31",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-002",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "In which town did Jesus grow up?",
+    "type": "multiple",
+    "options": [
+      "Nazareth",
+      "Bethlehem",
+      "Jericho",
+      "Nineveh"
+    ],
+    "correct": "Nazareth",
+    "fact": "Joseph and Mary settled in a city called Nazareth, and Jesus was called a Nazarene.",
+    "ref": "Matthew 2:23",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-003",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "What came down like a dove when Jesus was baptized?",
+    "type": "multiple",
+    "options": [
+      "The Spirit of God",
+      "A chariot of fire",
+      "An eagle",
+      "A cloud of smoke only"
+    ],
+    "correct": "The Spirit of God",
+    "fact": "When Jesus was baptized, the Spirit of God descended like a dove and came upon him.",
+    "ref": "Matthew 3:16",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-004",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "How many disciples did Jesus send out in Matthew 10?",
+    "type": "multiple",
+    "options": [
+      "12",
+      "7",
+      "3",
+      "70"
+    ],
+    "correct": "12",
+    "fact": "Jesus called his twelve disciples to him and gave them authority, and the twelve names are listed.",
+    "ref": "Matthew 10:1-2",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-005",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "At the wedding in Cana, what did Jesus turn the water into?",
+    "type": "multiple",
+    "options": [
+      "Wine",
+      "Bread",
+      "Oil",
+      "Milk"
+    ],
+    "correct": "Wine",
+    "fact": "The ruler of the feast tasted the water that was now wine, and he did not know where it came from.",
+    "ref": "John 2:9",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-006",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "What did Jesus say to the wind and the sea in the storm?",
+    "type": "multiple",
+    "options": [
+      "Peace, be still",
+      "Follow me",
+      "You are the man",
+      "Let there be light"
+    ],
+    "correct": "Peace, be still",
+    "fact": "Jesus rebuked the wind and said to the sea, 'Peace, be still.' The wind ceased and there was a great calm.",
+    "ref": "Mark 4:39",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-007",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "After Jesus fed about five thousand people, how many baskets of pieces were left?",
+    "type": "multiple",
+    "options": [
+      "12",
+      "7",
+      "5",
+      "2"
+    ],
+    "correct": "12",
+    "fact": "Everyone ate and was filled, and they took up twelve baskets full of the broken pieces that were left over.",
+    "ref": "Matthew 14:20",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-008",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "Whom did Jesus call out of the tomb in Bethany?",
+    "type": "multiple",
+    "options": [
+      "Lazarus",
+      "Jairus's daughter",
+      "The widow's son",
+      "Tabitha"
+    ],
+    "correct": "Lazarus",
+    "fact": "Jesus cried with a loud voice, 'Lazarus, come forth,' and the man who had died came out.",
+    "ref": "John 11:43-44",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-009",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "A boy shared his lunch before Jesus fed the crowd. What was in that lunch?",
+    "type": "multiple",
+    "options": [
+      "Five loaves and two fish",
+      "A jar of manna",
+      "Three eggs and a cake",
+      "Ten coins"
+    ],
+    "correct": "Five loaves and two fish",
+    "fact": "A boy had five barley loaves and two small fish. Jesus gave thanks and fed the crowd with them.",
+    "ref": "John 6:9",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-010",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "What animal did Jesus ride into Jerusalem?",
+    "type": "multiple",
+    "options": [
+      "A donkey",
+      "A horse",
+      "A camel",
+      "A chariot"
+    ],
+    "correct": "A donkey",
+    "fact": "The disciples brought the donkey and the colt and put their clothes on them, and Jesus sat on them.",
+    "ref": "Matthew 21:7",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-011",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "What feast were the disciples preparing on the night Jesus was arrested?",
+    "type": "multiple",
+    "options": [
+      "The Passover",
+      "Pentecost",
+      "Purim",
+      "The Feast of Booths only"
+    ],
+    "correct": "The Passover",
+    "fact": "The disciples asked Jesus where he wanted them to prepare for him to eat the Passover.",
+    "ref": "Matthew 26:17",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-012",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "The night Jesus was arrested, what did he ask his friends to do while he prayed?",
+    "type": "multiple",
+    "options": [
+      "Stay awake and pray",
+      "Go fishing",
+      "Build a fire",
+      "Hide in a tree"
+    ],
+    "correct": "Stay awake and pray",
+    "fact": "Jesus went aside to pray and asked his friends to watch and pray so they would not fall into temptation.",
+    "ref": "Matthew 26:41",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-013",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "Who denied three times that he knew Jesus?",
+    "type": "multiple",
+    "options": [
+      "Peter",
+      "John",
+      "Judas",
+      "Thomas"
+    ],
+    "correct": "Peter",
+    "fact": "Peter remembered the word of the Lord, how he had said Peter would deny him three times.",
+    "ref": "Luke 22:61",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-014",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "What did the soldiers put on Jesus' head?",
+    "type": "multiple",
+    "options": [
+      "A crown of thorns",
+      "A gold crown",
+      "A priest's turban",
+      "Nothing"
+    ],
+    "correct": "A crown of thorns",
+    "fact": "They twisted a crown of thorns, put it on his head, and put a reed in his right hand.",
+    "ref": "Matthew 27:29",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-015",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "On which day did Jesus rise from the dead?",
+    "type": "multiple",
+    "options": [
+      "The third day",
+      "The same night",
+      "After forty days",
+      "After seven years"
+    ],
+    "correct": "The third day",
+    "fact": "Jesus said he would be killed and on the third day rise again. The women found the tomb empty on that morning.",
+    "ref": "Luke 24:7",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-016",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "Where did they lay Jesus' body?",
+    "type": "multiple",
+    "options": [
+      "In a tomb",
+      "In the temple",
+      "In a pyramid",
+      "On a boat"
+    ],
+    "correct": "In a tomb",
+    "fact": "Joseph laid the body in his own new tomb, which he had cut in the rock, and rolled a great stone to the door.",
+    "ref": "Matthew 27:59-60",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-017",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "What had happened to the stone when the women reached the tomb?",
+    "type": "multiple",
+    "options": [
+      "It was rolled away",
+      "It was bigger than before",
+      "It had turned to gold",
+      "It was still sealed and shut"
+    ],
+    "correct": "It was rolled away",
+    "fact": "Looking up, the women saw that the stone had been rolled away, even though it was very large.",
+    "ref": "Mark 16:4",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-018",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "Jesus told fishermen to follow him. What did he say they would catch?",
+    "type": "multiple",
+    "options": [
+      "People",
+      "Only more fish",
+      "Birds",
+      "Sheep"
+    ],
+    "correct": "People",
+    "fact": "Jesus told Simon and Andrew to follow him, and he would make them fishers of people.",
+    "ref": "Matthew 4:19",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-019",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "What received Jesus out of the disciples' sight when he was taken up?",
+    "type": "multiple",
+    "options": [
+      "A cloud",
+      "A whirlwind and chariot",
+      "A dove",
+      "A ship"
+    ],
+    "correct": "A cloud",
+    "fact": "As the disciples watched, Jesus was taken up, and a cloud received him out of their sight.",
+    "ref": "Acts 1:9",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-020",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "Jesus said he is the good shepherd. A good shepherd does what for the sheep?",
+    "type": "multiple",
+    "options": [
+      "He cares for them, even giving his life",
+      "He runs away when a wolf comes",
+      "He sells them",
+      "He hides them in a boat"
+    ],
+    "correct": "He cares for them, even giving his life",
+    "fact": "Jesus said, I am the good shepherd. The good shepherd lays down his life for the sheep.",
+    "ref": "John 10:11",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-021",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "Jesus said to let which people come to him when the disciples tried to send them away?",
+    "type": "multiple",
+    "options": [
+      "Little children",
+      "Only the priests",
+      "Only soldiers",
+      "Only kings"
+    ],
+    "correct": "Little children",
+    "fact": "When the disciples rebuked those who brought children, Jesus said to let the little children come to him.",
+    "ref": "Mark 10:14",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-022",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "Besides bread, what food did the disciples have before Jesus fed the crowd?",
+    "type": "multiple",
+    "options": [
+      "Fish",
+      "Grapes",
+      "Manna",
+      "Lamb"
+    ],
+    "correct": "Fish",
+    "fact": "The disciples said they had only five loaves and two fish.",
+    "ref": "Matthew 14:17",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-023",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "How did the friends get the man who could not walk in to see Jesus?",
+    "type": "multiple",
+    "options": [
+      "They lowered him through the roof",
+      "They waited outside the city",
+      "They sent a letter",
+      "They hid him in a basket"
+    ],
+    "correct": "They lowered him through the roof",
+    "fact": "Because of the crowd, four men uncovered the roof and let down the bed the paralyzed man was lying on.",
+    "ref": "Mark 2:4",
+    "difficulty": 2,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-024",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "Which disciple betrayed Jesus for money?",
+    "type": "multiple",
+    "options": [
+      "Judas",
+      "Peter",
+      "Andrew",
+      "Philip"
+    ],
+    "correct": "Judas",
+    "fact": "Judas Iscariot went to the chief priests and asked what they would give him if he delivered Jesus to them.",
+    "ref": "Matthew 26:14-15",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-jesus-025",
+    "topic": "jesus",
+    "level": "kids",
+    "question": "Who tricked Eve into eating the fruit God had forbidden?",
+    "type": "multiple",
+    "options": [
+      "The serpent",
+      "An angel",
+      "Noah",
+      "A lion"
+    ],
+    "correct": "The serpent",
+    "fact": "The serpent spoke to the woman and questioned what God had said. She took the fruit and ate.",
+    "ref": "Genesis 3:1-6",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-general-001",
+    "topic": "general",
+    "level": "kids",
+    "question": "How many commandments did the Lord write on the tablets?",
+    "type": "multiple",
+    "options": [
+      "10",
+      "7",
+      "12",
+      "2"
+    ],
+    "correct": "10",
+    "fact": "The Lord said he would write on the tablets. Those tablets hold the ten commandments.",
+    "ref": "Exodus 34:1; Exodus 34:28",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-general-002",
+    "topic": "general",
+    "level": "kids",
+    "question": "How many tribes of Israel does Genesis name at the end of Jacob's life?",
+    "type": "multiple",
+    "options": [
+      "12",
+      "10",
+      "7",
+      "40"
+    ],
+    "correct": "12",
+    "fact": "All these are the twelve tribes of Israel, and this is what their father said to them.",
+    "ref": "Genesis 49:28",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-general-003",
+    "topic": "general",
+    "level": "kids",
+    "question": "How many years did Israel wander in the wilderness?",
+    "type": "multiple",
+    "options": [
+      "40",
+      "10",
+      "7",
+      "400"
+    ],
+    "correct": "40",
+    "fact": "God said the people would wander in the wilderness forty years, a year for each day the spies were in the land.",
+    "ref": "Numbers 14:33-34",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-general-004",
+    "topic": "general",
+    "level": "kids",
+    "question": "What was the garden called where God put the man?",
+    "type": "multiple",
+    "options": [
+      "Eden",
+      "Gethsemane",
+      "Golgotha",
+      "Sharon"
+    ],
+    "correct": "Eden",
+    "fact": "The Lord God planted a garden eastward in Eden, and there he put the man he had formed.",
+    "ref": "Genesis 2:8",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-general-005",
+    "topic": "general",
+    "level": "kids",
+    "question": "Which river did Israel cross on dry ground to enter the land?",
+    "type": "multiple",
+    "options": [
+      "The Jordan",
+      "The Nile",
+      "The Euphrates",
+      "The Tigris"
+    ],
+    "correct": "The Jordan",
+    "fact": "The priests stood on dry ground in the middle of the Jordan until all the people had crossed.",
+    "ref": "Joshua 3:17",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-general-006",
+    "topic": "general",
+    "level": "kids",
+    "question": "By which sea did Jesus call Simon and Andrew?",
+    "type": "multiple",
+    "options": [
+      "The Sea of Galilee",
+      "The Red Sea",
+      "The Dead Sea",
+      "The Great Sea"
+    ],
+    "correct": "The Sea of Galilee",
+    "fact": "Jesus was walking by the Sea of Galilee when he saw Simon and Andrew casting a net.",
+    "ref": "Matthew 4:18",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-general-007",
+    "topic": "general",
+    "level": "kids",
+    "question": "In which city did Solomon build the house of the Lord?",
+    "type": "multiple",
+    "options": [
+      "Jerusalem",
+      "Bethlehem",
+      "Hebron",
+      "Samaria"
+    ],
+    "correct": "Jerusalem",
+    "fact": "Solomon began to build the house of the Lord at Jerusalem on Mount Moriah.",
+    "ref": "2 Chronicles 3:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-general-008",
+    "topic": "general",
+    "level": "kids",
+    "question": "What bread did God give Israel in the wilderness?",
+    "type": "multiple",
+    "options": [
+      "Manna",
+      "Unleavened loaves from Egypt only",
+      "Barley from Ruth",
+      "Fish and five loaves"
+    ],
+    "correct": "Manna",
+    "fact": "Israel called the bread the Lord gave them manna. It was white, like coriander seed, and tasted like wafers with honey.",
+    "ref": "Exodus 16:31",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-general-009",
+    "topic": "general",
+    "level": "kids",
+    "question": "Who went into the ark with Noah besides his family?",
+    "type": "multiple",
+    "options": [
+      "Animals of every kind",
+      "Only fish",
+      "Only birds",
+      "Only sheep"
+    ],
+    "correct": "Animals of every kind",
+    "fact": "Noah, his family, and the animals went into the ark, two by two, as God had said.",
+    "ref": "Genesis 7:7-9",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-general-010",
+    "topic": "general",
+    "level": "kids",
+    "question": "Which psalm says the Lord is my shepherd?",
+    "type": "multiple",
+    "options": [
+      "Psalm 23",
+      "Psalm 1",
+      "Psalm 100",
+      "Psalm 119"
+    ],
+    "correct": "Psalm 23",
+    "fact": "The shepherd psalm begins, 'The Lord is my shepherd; I shall not want.' It is Psalm 23.",
+    "ref": "Psalm 23:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-general-011",
+    "topic": "general",
+    "level": "kids",
+    "question": "How long was Jonah in the belly of the fish?",
+    "type": "multiple",
+    "options": [
+      "Three days and three nights",
+      "Forty days",
+      "One night",
+      "Seven days"
+    ],
+    "correct": "Three days and three nights",
+    "fact": "Jonah was in the belly of the fish three days and three nights.",
+    "ref": "Jonah 1:17",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-general-012",
+    "topic": "general",
+    "level": "kids",
+    "question": "What did God set in the clouds as a sign after the flood?",
+    "type": "multiple",
+    "options": [
+      "A bow",
+      "A star over Bethlehem",
+      "A pillar of fire",
+      "A golden calf"
+    ],
+    "correct": "A bow",
+    "fact": "God said he set his bow in the cloud, and it would be a sign of the covenant.",
+    "ref": "Genesis 9:13",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-general-013",
+    "topic": "general",
+    "level": "kids",
+    "question": "What did David use to strike Goliath?",
+    "type": "multiple",
+    "options": [
+      "A sling and a stone",
+      "Saul's sword first",
+      "A chariot",
+      "A bow and arrow"
+    ],
+    "correct": "A sling and a stone",
+    "fact": "David chose five smooth stones and put them in his bag. His sling was in his hand when he walked toward the Philistine.",
+    "ref": "1 Samuel 17:40",
+    "difficulty": 1,
+    "tier": "onlevel"
+  },
+  {
+    "id": "bible-kids-general-014",
+    "topic": "general",
+    "level": "kids",
+    "question": "The Bible's first verse says God created what?",
+    "type": "multiple",
+    "options": [
+      "The heavens and the earth",
+      "The temple",
+      "The ark",
+      "Nineveh"
+    ],
+    "correct": "The heavens and the earth",
+    "fact": "Genesis 1:1 says that in the beginning God created the heavens and the earth.",
+    "ref": "Genesis 1:1",
+    "difficulty": 1,
+    "tier": "onlevel"
+  }
+]

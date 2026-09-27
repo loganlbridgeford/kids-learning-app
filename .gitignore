@@ -1,6 +1,8 @@
 index.html.backup.*
 .DS_Store
 node_modules/
+__pycache__/
+*.pyc
 www/
 ios/App/Pods
 ios/App/build

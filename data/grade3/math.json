@@ -12,7 +12,8 @@
     "correct": "50",
     "fact": "10 × 5 = 50. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-003",
@@ -27,7 +28,8 @@
     "correct": "144",
     "fact": "12 × 12 = 144. Multiplication is repeated addition: 12 groups of 12 (or 12 groups of 12).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-004",
@@ -42,7 +44,8 @@
     "correct": "80",
     "fact": "8 × 10 = 80. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-005",
@@ -57,7 +60,8 @@
     "correct": "7",
     "fact": "56 ÷ 8 = 7. Division asks how many groups of 8 fit into 56 — here exactly 7 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-006",
@@ -72,7 +76,8 @@
     "correct": "72",
     "fact": "12 × 6 = 72. Multiplication is repeated addition: 12 groups of 6 (or 6 groups of 12).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-007",
@@ -87,7 +92,8 @@
     "correct": "8",
     "fact": "64 ÷ 8 = 8. Division asks how many groups of 8 fit into 64 — here exactly 8 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-008",
@@ -102,7 +108,8 @@
     "correct": "8",
     "fact": "56 ÷ 7 = 8. Division asks how many groups of 7 fit into 56 — here exactly 8 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-009",
@@ -117,7 +124,8 @@
     "correct": "6",
     "fact": "42 ÷ 7 = 6. Division asks how many groups of 7 fit into 42 — here exactly 6 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-010",
@@ -132,7 +140,8 @@
     "correct": "4",
     "fact": "16 ÷ 4 = 4. Division asks how many groups of 4 fit into 16 — here exactly 4 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-011",
@@ -147,7 +156,8 @@
     "correct": "5",
     "fact": "15 ÷ 3 = 5. Division asks how many groups of 3 fit into 15 — here exactly 5 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-012",
@@ -162,7 +172,8 @@
     "correct": "6",
     "fact": "54 ÷ 9 = 6. Division asks how many groups of 9 fit into 54 — here exactly 6 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-013",
@@ -177,7 +188,8 @@
     "correct": "6",
     "fact": "48 ÷ 8 = 6. Division asks how many groups of 8 fit into 48 — here exactly 6 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-014",
@@ -192,7 +204,8 @@
     "correct": "9",
     "fact": "18 ÷ 2 = 9. Division asks how many groups of 2 fit into 18 — here exactly 9 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-015",
@@ -207,7 +220,8 @@
     "correct": "6",
     "fact": "12 ÷ 2 = 6. Division asks how many groups of 2 fit into 12 — here exactly 6 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-016",
@@ -222,7 +236,8 @@
     "correct": "40",
     "fact": "5 × 8 = 40. Multiplication is repeated addition: 5 groups of 8 (or 8 groups of 5).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-017",
@@ -237,7 +252,8 @@
     "correct": "96",
     "fact": "8 × 12 = 96. Multiplication is repeated addition: 8 groups of 12 (or 12 groups of 8).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-018",
@@ -252,11 +268,12 @@
     "correct": "4",
     "fact": "400 is 4 hundreds because each hundred is 100. 4 × 100 = 400.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-019",
-    "question": "What is 12 ÷ 4?",
+    "question": "What is 12 divided by 4?",
     "type": "multiple",
     "options": [
       "4",
@@ -267,7 +284,8 @@
     "correct": "3",
     "fact": "12 ÷ 4 = 3. Division asks how many groups of 4 fit into 12 — here exactly 3 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-020",
@@ -282,7 +300,8 @@
     "correct": "28",
     "fact": "4 × 7 = 28. Multiplication is repeated addition: 4 groups of 7 (or 7 groups of 4).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-021",
@@ -297,7 +316,8 @@
     "correct": "18",
     "fact": "3 × 6 = 18. Multiplication is repeated addition: 3 groups of 6 (or 6 groups of 3).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-022",
@@ -312,7 +332,8 @@
     "correct": "5",
     "fact": "30 ÷ 6 = 5. Division asks how many groups of 6 fit into 30 — here exactly 5 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-023",
@@ -327,7 +348,8 @@
     "correct": "56",
     "fact": "8 × 7 = 56. Multiplication is repeated addition: 8 groups of 7 (or 7 groups of 8).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-024",
@@ -342,7 +364,8 @@
     "correct": "2",
     "fact": "20 ÷ 10 = 2. Division asks how many groups of 10 fit into 20 — here exactly 2 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-025",
@@ -357,7 +380,8 @@
     "correct": "4",
     "fact": "36 ÷ 9 = 4. Division asks how many groups of 9 fit into 36 — here exactly 4 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-026",
@@ -372,7 +396,8 @@
     "correct": "45",
     "fact": "5 × 9 = 45. Multiplication is repeated addition: 5 groups of 9 (or 9 groups of 5).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-027",
@@ -387,7 +412,8 @@
     "correct": "45",
     "fact": "18 + 27 = 45. Addition puts two amounts together: start at 18 and count on 27 more.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "addition"
   },
   {
     "id": "g3-math-028",
@@ -402,7 +428,8 @@
     "correct": "5",
     "fact": "35 ÷ 7 = 5. Division asks how many groups of 7 fit into 35 — here exactly 5 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-029",
@@ -417,7 +444,8 @@
     "correct": "8",
     "fact": "32 ÷ 4 = 8. Division asks how many groups of 4 fit into 32 — here exactly 8 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-030",
@@ -432,7 +460,8 @@
     "correct": "7",
     "fact": "70 ÷ 10 = 7. Division asks how many groups of 10 fit into 70 — here exactly 7 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-031",
@@ -447,7 +476,8 @@
     "correct": "36",
     "fact": "12 × 3 = 36. Multiplication is repeated addition: 12 groups of 3 (or 3 groups of 12).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-032",
@@ -462,7 +492,8 @@
     "correct": "32",
     "fact": "8 × 4 = 32. Multiplication is repeated addition: 8 groups of 4 (or 4 groups of 8).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-036",
@@ -477,7 +508,8 @@
     "correct": "42",
     "fact": "6 × 7 = 42. Multiplication is repeated addition: 6 groups of 7 (or 7 groups of 6).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-037",
@@ -492,7 +524,8 @@
     "correct": "8",
     "fact": "40 ÷ 5 = 8. Division asks how many groups of 5 fit into 40 — here exactly 8 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-038",
@@ -507,7 +540,8 @@
     "correct": "4",
     "fact": "28 ÷ 7 = 4. Division asks how many groups of 7 fit into 28 — here exactly 4 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-039",
@@ -522,7 +556,8 @@
     "correct": "27",
     "fact": "9 × 3 = 27. Multiplication is repeated addition: 9 groups of 3 (or 3 groups of 9).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-041",
@@ -537,7 +572,8 @@
     "correct": "40",
     "fact": "4 × 10 = 40. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-042",
@@ -552,7 +588,8 @@
     "correct": "32",
     "fact": "4 × 8 = 32. Multiplication is repeated addition: 4 groups of 8 (or 8 groups of 4).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-044",
@@ -567,7 +604,8 @@
     "correct": "24",
     "fact": "A day is 24 hours — one full spin of Earth. Clocks count 12 hours twice (a.m. and p.m.) to make those 24.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "number"
   },
   {
     "id": "g3-math-045",
@@ -582,7 +620,8 @@
     "correct": "49",
     "fact": "7 × 7 = 49. Multiplication is repeated addition: 7 groups of 7 (or 7 groups of 7).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-046",
@@ -597,7 +636,8 @@
     "correct": "5",
     "fact": "25 ÷ 5 = 5. Division asks how many groups of 5 fit into 25 — here exactly 5 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-047",
@@ -612,7 +652,8 @@
     "correct": "70",
     "fact": "7 × 10 = 70. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-048",
@@ -627,7 +668,8 @@
     "correct": "6",
     "fact": "30 ÷ 5 = 6. Division asks how many groups of 5 fit into 30 — here exactly 6 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-050",
@@ -642,7 +684,8 @@
     "correct": "77",
     "fact": "11 × 7 = 77. Multiplication is repeated addition: 11 groups of 7 (or 7 groups of 11).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-051",
@@ -657,7 +700,8 @@
     "correct": "84",
     "fact": "7 × 12 = 84. Multiplication is repeated addition: 7 groups of 12 (or 12 groups of 7).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-052",
@@ -672,7 +716,8 @@
     "correct": "9",
     "fact": "27 ÷ 3 = 9. Division asks how many groups of 3 fit into 27 — here exactly 9 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-053",
@@ -687,7 +732,8 @@
     "correct": "16",
     "fact": "2 × 8 = 16. Multiplication is repeated addition: 2 groups of 8 (or 8 groups of 2).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-054",
@@ -702,7 +748,8 @@
     "correct": "36",
     "fact": "3 × 12 = 36. Multiplication is repeated addition: 3 groups of 12 (or 12 groups of 3).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-055",
@@ -717,7 +764,8 @@
     "correct": "20",
     "fact": "5 × 4 = 20. Multiplication is repeated addition: 5 groups of 4 (or 4 groups of 5).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-056",
@@ -732,7 +780,8 @@
     "correct": "50",
     "fact": "5 × 10 = 50. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-058",
@@ -747,7 +796,8 @@
     "correct": "8",
     "fact": "2 × 4 = 8. Multiplication is repeated addition: 2 groups of 4 (or 4 groups of 2).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-059",
@@ -762,7 +812,8 @@
     "correct": "55",
     "fact": "5 × 11 = 55. Multiplication is repeated addition: 5 groups of 11 (or 11 groups of 5).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-060",
@@ -777,7 +828,8 @@
     "correct": "3",
     "fact": "27 ÷ 9 = 3. Division asks how many groups of 9 fit into 27 — here exactly 3 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-061",
@@ -792,7 +844,8 @@
     "correct": "9",
     "fact": "36 ÷ 4 = 9. Division asks how many groups of 4 fit into 36 — here exactly 9 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-062",
@@ -807,7 +860,8 @@
     "correct": "44",
     "fact": "11 × 4 = 44. Multiplication is repeated addition: 11 groups of 4 (or 4 groups of 11).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-063",
@@ -822,7 +876,8 @@
     "correct": "30",
     "fact": "3 × 10 = 30. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-064",
@@ -837,7 +892,8 @@
     "correct": "3",
     "fact": "30 ÷ 10 = 3. Division asks how many groups of 10 fit into 30 — here exactly 3 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-065",
@@ -852,7 +908,8 @@
     "correct": "64",
     "fact": "8 × 8 = 64. Multiplication is repeated addition: 8 groups of 8 (or 8 groups of 8).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-066",
@@ -867,7 +924,8 @@
     "correct": "5",
     "fact": "40 ÷ 8 = 5. Division asks how many groups of 8 fit into 40 — here exactly 5 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-067",
@@ -882,7 +940,8 @@
     "correct": "54",
     "fact": "9 × 6 = 54. Multiplication is repeated addition: 9 groups of 6 (or 6 groups of 9).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-069",
@@ -897,7 +956,8 @@
     "correct": "24",
     "fact": "2 × 12 = 24. Multiplication is repeated addition: 2 groups of 12 (or 12 groups of 2).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-070",
@@ -912,7 +972,8 @@
     "correct": "4",
     "fact": "20 ÷ 5 = 4. Division asks how many groups of 5 fit into 20 — here exactly 4 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-071",
@@ -927,7 +988,8 @@
     "correct": "35",
     "fact": "7 × 5 = 35. Multiplication is repeated addition: 7 groups of 5 (or 5 groups of 7).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-072",
@@ -942,7 +1004,8 @@
     "correct": "90",
     "fact": "9 × 10 = 90. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-073",
@@ -957,7 +1020,8 @@
     "correct": "73",
     "fact": "56 + 17 = 73. Addition puts two amounts together: start at 56 and count on 17 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g3-math-074",
@@ -972,7 +1036,8 @@
     "correct": "8",
     "fact": "80 ÷ 10 = 8. Division asks how many groups of 10 fit into 80 — here exactly 8 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-075",
@@ -987,7 +1052,8 @@
     "correct": "12",
     "fact": "2 × 6 = 12. Multiplication is repeated addition: 2 groups of 6 (or 6 groups of 2).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-076",
@@ -1002,7 +1068,8 @@
     "correct": "38",
     "fact": "23 + 15 = 38. Addition puts two amounts together: start at 23 and count on 15 more.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "addition"
   },
   {
     "id": "g3-math-077",
@@ -1017,7 +1084,8 @@
     "correct": "5",
     "fact": "50 ÷ 10 = 5. Division asks how many groups of 10 fit into 50 — here exactly 5 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-078",
@@ -1032,7 +1100,8 @@
     "correct": "20",
     "fact": "2 × 10 = 20. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-079",
@@ -1047,7 +1116,8 @@
     "correct": "25",
     "fact": "5 × 5 = 25. Multiplication is repeated addition: 5 groups of 5 (or 5 groups of 5).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-080",
@@ -1062,7 +1132,8 @@
     "correct": "48",
     "fact": "4 × 12 = 48. Multiplication is repeated addition: 4 groups of 12 (or 12 groups of 4).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-081",
@@ -1077,7 +1148,8 @@
     "correct": "66",
     "fact": "6 × 11 = 66. Multiplication is repeated addition: 6 groups of 11 (or 11 groups of 6).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-082",
@@ -1092,7 +1164,8 @@
     "correct": "120",
     "fact": "10 × 12 = 120. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-084",
@@ -1107,7 +1180,8 @@
     "correct": "7",
     "fact": "21 ÷ 3 = 7. Division asks how many groups of 3 fit into 21 — here exactly 7 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-085",
@@ -1122,7 +1196,8 @@
     "correct": "4",
     "fact": "24 ÷ 6 = 4. Division asks how many groups of 6 fit into 24 — here exactly 4 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-086",
@@ -1137,7 +1212,8 @@
     "correct": "8",
     "fact": "24 ÷ 3 = 8. Division asks how many groups of 3 fit into 24 — here exactly 8 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-087",
@@ -1152,7 +1228,8 @@
     "correct": "48",
     "fact": "6 × 8 = 48. Multiplication is repeated addition: 6 groups of 8 (or 8 groups of 6).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-088",
@@ -1167,7 +1244,8 @@
     "correct": "108",
     "fact": "9 × 12 = 108. Multiplication is repeated addition: 9 groups of 12 (or 12 groups of 9).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-089",
@@ -1182,7 +1260,8 @@
     "correct": "56",
     "fact": "19 + 37 = 56. Addition puts two amounts together: start at 19 and count on 37 more.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "addition"
   },
   {
     "id": "g3-math-090",
@@ -1197,7 +1276,8 @@
     "correct": "36",
     "fact": "4 × 9 = 36. Multiplication is repeated addition: 4 groups of 9 (or 9 groups of 4).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-092",
@@ -1212,7 +1292,8 @@
     "correct": "12",
     "fact": "3 × 4 = 12. Multiplication is repeated addition: 3 groups of 4 (or 4 groups of 3).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-095",
@@ -1227,7 +1308,8 @@
     "correct": "80",
     "fact": "10 × 8 = 80. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-097",
@@ -1242,7 +1324,8 @@
     "correct": "5",
     "fact": "45 ÷ 9 = 5. Division asks how many groups of 9 fit into 45 — here exactly 5 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-098",
@@ -1257,7 +1340,8 @@
     "correct": "2",
     "fact": "14 ÷ 7 = 2. Division asks how many groups of 7 fit into 14 — here exactly 2 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-099",
@@ -1272,7 +1356,8 @@
     "correct": "2",
     "fact": "18 ÷ 9 = 2. Division asks how many groups of 9 fit into 18 — here exactly 2 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-100",
@@ -1287,7 +1372,8 @@
     "correct": "6",
     "fact": "18 ÷ 3 = 6. Division asks how many groups of 3 fit into 18 — here exactly 6 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-102",
@@ -1302,7 +1388,8 @@
     "correct": "5",
     "fact": "0 + 5 = 5. Adding zero does not change a number — it is the identity for addition.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "addition"
   },
   {
     "id": "g3-math-103",
@@ -1317,7 +1404,8 @@
     "correct": "7",
     "fact": "63 ÷ 9 = 7. Division asks how many groups of 9 fit into 63 — here exactly 7 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-104",
@@ -1332,7 +1420,8 @@
     "correct": "100",
     "fact": "10 × 10 = 100. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-105",
@@ -1347,7 +1436,8 @@
     "correct": "6",
     "fact": "36 ÷ 6 = 6. Division asks how many groups of 6 fit into 36 — here exactly 6 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-106",
@@ -1362,7 +1452,8 @@
     "correct": "7",
     "fact": "28 ÷ 4 = 7. Division asks how many groups of 4 fit into 28 — here exactly 7 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-108",
@@ -1377,7 +1468,8 @@
     "correct": "4",
     "fact": "2 × 2 = 4. Multiplication is repeated addition: 2 groups of 2 (or 2 groups of 2).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-109",
@@ -1392,7 +1484,8 @@
     "correct": "7",
     "fact": "49 ÷ 7 = 7. Division asks how many groups of 7 fit into 49 — here exactly 7 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-110",
@@ -1407,7 +1500,8 @@
     "correct": "110",
     "fact": "10 × 11 = 110. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-111",
@@ -1422,7 +1516,8 @@
     "correct": "24",
     "fact": "4 × 6 = 24. Multiplication is repeated addition: 4 groups of 6 (or 6 groups of 4).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-112",
@@ -1437,7 +1532,8 @@
     "correct": "99",
     "fact": "9 × 11 = 99. Multiplication is repeated addition: 9 groups of 11 (or 11 groups of 9).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-113",
@@ -1452,7 +1548,8 @@
     "correct": "8",
     "fact": "72 ÷ 9 = 8. Division asks how many groups of 9 fit into 72 — here exactly 8 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-115",
@@ -1467,7 +1564,8 @@
     "correct": "121",
     "fact": "11 × 11 = 121. Multiplication is repeated addition: 11 groups of 11 (or 11 groups of 11).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-117",
@@ -1482,7 +1580,8 @@
     "correct": "110",
     "fact": "11 × 10 = 110. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-119",
@@ -1497,7 +1596,8 @@
     "correct": "4",
     "fact": "8 ÷ 2 = 4. Division asks how many groups of 2 fit into 8 — here exactly 4 times.",
     "difficulty": 2,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "division"
   },
   {
     "id": "g3-math-120",
@@ -1512,7 +1612,8 @@
     "correct": "4",
     "fact": "40 ÷ 10 = 4. Division asks how many groups of 10 fit into 40 — here exactly 4 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-121",
@@ -1527,7 +1628,8 @@
     "correct": "7",
     "fact": "35 ÷ 5 = 7. Division asks how many groups of 5 fit into 35 — here exactly 7 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-122",
@@ -1542,7 +1644,8 @@
     "correct": "44",
     "fact": "4 × 11 = 44. Multiplication is repeated addition: 4 groups of 11 (or 11 groups of 4).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-123",
@@ -1557,7 +1660,8 @@
     "correct": "81",
     "fact": "9 × 9 = 81. Multiplication is repeated addition: 9 groups of 9 (or 9 groups of 9).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-124",
@@ -1572,7 +1676,8 @@
     "correct": "132",
     "fact": "11 × 12 = 132. Multiplication is repeated addition: 11 groups of 12 (or 12 groups of 11).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-125",
@@ -1587,7 +1692,8 @@
     "correct": "33",
     "fact": "3 × 11 = 33. Multiplication is repeated addition: 3 groups of 11 (or 11 groups of 3).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-126",
@@ -1602,7 +1708,8 @@
     "correct": "56",
     "fact": "34 + 22 = 56. Addition puts two amounts together: start at 34 and count on 22 more.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "addition"
   },
   {
     "id": "g3-math-127",
@@ -1617,7 +1724,8 @@
     "correct": "36",
     "fact": "6 × 6 = 36. Multiplication is repeated addition: 6 groups of 6 (or 6 groups of 6).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-128",
@@ -1632,7 +1740,8 @@
     "correct": "21",
     "fact": "3 × 7 = 21. Multiplication is repeated addition: 3 groups of 7 (or 7 groups of 3).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-129",
@@ -1647,7 +1756,8 @@
     "correct": "3",
     "fact": "18 ÷ 6 = 3. Division asks how many groups of 6 fit into 18 — here exactly 3 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-130",
@@ -1662,7 +1772,8 @@
     "correct": "15",
     "fact": "3 × 5 = 15. Multiplication is repeated addition: 3 groups of 5 (or 5 groups of 3).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-131",
@@ -1677,7 +1788,8 @@
     "correct": "20",
     "fact": "10 × 2 = 20. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-132",
@@ -1692,11 +1804,12 @@
     "correct": "56",
     "fact": "7 × 8 = 56. Multiplication is repeated addition: 7 groups of 8 (or 8 groups of 7).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-133",
-    "question": "What is 12 × 9?",
+    "question": "What is 12 times 9?",
     "type": "multiple",
     "options": [
       "99",
@@ -1707,7 +1820,8 @@
     "correct": "108",
     "fact": "12 × 9 = 108. Multiplication is repeated addition: 12 groups of 9 (or 9 groups of 12).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-134",
@@ -1722,7 +1836,8 @@
     "correct": "50",
     "fact": "25 + 25 = 50. A double is two of the same number added together.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "addition"
   },
   {
     "id": "g3-math-135",
@@ -1737,7 +1852,8 @@
     "correct": "6",
     "fact": "24 ÷ 4 = 6. Division asks how many groups of 4 fit into 24 — here exactly 6 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-136",
@@ -1752,7 +1868,8 @@
     "correct": "60",
     "fact": "5 × 12 = 60. Multiplication is repeated addition: 5 groups of 12 (or 12 groups of 5).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-137",
@@ -1767,7 +1884,8 @@
     "correct": "60",
     "fact": "6 × 10 = 60. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-138",
@@ -1782,7 +1900,8 @@
     "correct": "54",
     "fact": "6 × 9 = 54. Multiplication is repeated addition: 6 groups of 9 (or 9 groups of 6).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-139",
@@ -1797,7 +1916,8 @@
     "correct": "8",
     "fact": "4 × 2 = 8. Multiplication is repeated addition: 4 groups of 2 (or 2 groups of 4).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-140",
@@ -1812,7 +1932,8 @@
     "correct": "77",
     "fact": "7 × 11 = 77. Multiplication is repeated addition: 7 groups of 11 (or 11 groups of 7).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-141",
@@ -1827,7 +1948,8 @@
     "correct": "5",
     "fact": "20 ÷ 4 = 5. Division asks how many groups of 4 fit into 20 — here exactly 5 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-143",
@@ -1842,7 +1964,8 @@
     "correct": "63",
     "fact": "7 × 9 = 63. Multiplication is repeated addition: 7 groups of 9 (or 9 groups of 7).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-144",
@@ -1857,7 +1980,8 @@
     "correct": "9",
     "fact": "3 × 3 = 9. Multiplication is repeated addition: 3 groups of 3 (or 3 groups of 3).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-145",
@@ -1872,7 +1996,8 @@
     "correct": "60",
     "fact": "One hour is 60 minutes. That 60 comes from old number systems that liked counting by 60.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "number"
   },
   {
     "id": "g3-math-146",
@@ -1887,7 +2012,8 @@
     "correct": "7",
     "fact": "42 ÷ 6 = 7. Division asks how many groups of 6 fit into 42 — here exactly 7 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-147",
@@ -1902,7 +2028,8 @@
     "correct": "72",
     "fact": "6 × 12 = 72. Multiplication is repeated addition: 6 groups of 12 (or 12 groups of 6).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-148",
@@ -1917,7 +2044,8 @@
     "correct": "3",
     "fact": "21 ÷ 7 = 3. Division asks how many groups of 7 fit into 21 — here exactly 3 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-149",
@@ -1932,7 +2060,8 @@
     "correct": "4",
     "fact": "32 ÷ 8 = 4. Division asks how many groups of 8 fit into 32 — here exactly 4 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-150",
@@ -1947,7 +2076,8 @@
     "correct": "72",
     "fact": "8 × 9 = 72. Multiplication is repeated addition: 8 groups of 9 (or 9 groups of 8).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-151",
@@ -1962,7 +2092,8 @@
     "correct": "88",
     "fact": "8 × 11 = 88. Multiplication is repeated addition: 8 groups of 11 (or 11 groups of 8).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-153",
@@ -1977,7 +2108,8 @@
     "correct": "8",
     "fact": "48 ÷ 6 = 8. Division asks how many groups of 6 fit into 48 — here exactly 8 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-154",
@@ -1992,7 +2124,8 @@
     "correct": "22",
     "fact": "2 × 11 = 22. Multiplication is repeated addition: 2 groups of 11 (or 11 groups of 2).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-155",
@@ -2007,7 +2140,8 @@
     "correct": "6",
     "fact": "60 ÷ 10 = 6. Division asks how many groups of 10 fit into 60 — here exactly 6 times.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-156",
@@ -2022,7 +2156,8 @@
     "correct": "10",
     "fact": "0 + 10 = 10. Adding zero does not change a number — it is the identity for addition.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "addition"
   },
   {
     "id": "g3-math-157",
@@ -2037,7 +2172,8 @@
     "correct": "7",
     "fact": "14 ÷ 2 = 7. Division asks how many groups of 2 fit into 14 — here exactly 7 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-158",
@@ -2052,7 +2188,8 @@
     "correct": "3",
     "fact": "15 ÷ 5 = 3. Division asks how many groups of 5 fit into 15 — here exactly 3 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-160",
@@ -2067,7 +2204,8 @@
     "correct": "6",
     "fact": "2 × 3 = 6. Multiplication is repeated addition: 2 groups of 3 (or 3 groups of 2).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-161",
@@ -2082,7 +2220,8 @@
     "correct": "8",
     "fact": "16 ÷ 2 = 8. Division asks how many groups of 2 fit into 16 — here exactly 8 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-162",
@@ -2097,7 +2236,8 @@
     "correct": "35",
     "fact": "5 × 7 = 35. Multiplication is repeated addition: 5 groups of 7 (or 7 groups of 5).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-163",
@@ -2112,7 +2252,8 @@
     "correct": "27",
     "fact": "3 × 9 = 27. Multiplication is repeated addition: 3 groups of 9 (or 9 groups of 3).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-164",
@@ -2127,7 +2268,8 @@
     "correct": "3",
     "fact": "24 ÷ 8 = 3. Division asks how many groups of 8 fit into 24 — here exactly 3 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-165",
@@ -2142,7 +2284,8 @@
     "correct": "2",
     "fact": "16 ÷ 8 = 2. Division asks how many groups of 8 fit into 16 — here exactly 2 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-fill001",
@@ -2157,7 +2300,8 @@
     "correct": "9",
     "fact": "72 ÷ 8 = 9 because 8 × 9 = 72.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-fill002",
@@ -2172,7 +2316,8 @@
     "correct": "70",
     "fact": "Look at the ones digit. 7 is 5 or more, so 67 rounds up to 70.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g3-math-fill003",
@@ -2187,7 +2332,8 @@
     "correct": "140",
     "fact": "The ones digit is 2 (less than 5), so 142 rounds down to 140.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g3-math-fill004",
@@ -2202,7 +2348,8 @@
     "correct": "400",
     "fact": "The tens digit is 8 (5 or more), so 386 rounds up to 400.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g3-math-fill005",
@@ -2217,7 +2364,8 @@
     "correct": "473",
     "fact": "Add ones: 5+8=13 (write 3, carry 1). Tens: 4+2+1=7. Hundreds: 3+1=4. So 473.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g3-math-fill006",
@@ -2232,7 +2380,8 @@
     "correct": "224",
     "fact": "500 − 276: you must regroup. 500 − 200 = 300, then 300 − 76 = 224.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g3-math-fill007",
@@ -2247,7 +2396,8 @@
     "correct": "20 cm",
     "fact": "Perimeter is the distance around: 6+4+6+4 = 20 cm.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g3-math-fill008",
@@ -2262,7 +2412,8 @@
     "correct": "15 square cm",
     "fact": "Area of a rectangle = length × width = 5 × 3 = 15 square centimeters.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-fill009",
@@ -2277,7 +2428,8 @@
     "correct": "2/4",
     "fact": "2/4 is the same amount as 1/2 because both sides of the fraction were multiplied by 2.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-fill010",
@@ -2292,7 +2444,8 @@
     "correct": "3/4",
     "fact": "Same denominator: compare numerators. 3 pieces are more than 1 piece, so 3/4 > 1/4.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g3-math-fill011",
@@ -2307,7 +2460,8 @@
     "correct": "120",
     "fact": "1 hour = 60 minutes, so 2 hours = 60 + 60 = 120 minutes.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g3-math-fill012",
@@ -2322,7 +2476,8 @@
     "correct": "quarter past 4",
     "fact": "15 minutes after the hour is a quarter of 60 minutes, so 4:15 is quarter past 4.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g3-math-fill013",
@@ -2337,7 +2492,8 @@
     "correct": "300",
     "fact": "3 × 100 = 300. Multiplying by 100 tacks on two zeros for a whole number.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-fill014",
@@ -2352,7 +2508,8 @@
     "correct": "47",
     "fact": "Odd numbers end in 1, 3, 5, 7, or 9. 47 ends in 7, so it is odd.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g3-math-fill015",
@@ -2367,7 +2524,8 @@
     "correct": "16",
     "fact": "Skip-counting by 4s adds 4 each time: 12 + 4 = 16.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g3-math-fill016",
@@ -2382,7 +2540,8 @@
     "correct": "24 cm",
     "fact": "A square has 4 equal sides: 6 + 6 + 6 + 6 = 24 cm, or 4 × 6.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g3-math-fill017",
@@ -2397,7 +2556,8 @@
     "correct": "3",
     "fact": "One-fourth means divide into 4 equal groups: 12 ÷ 4 = 3.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-fill018",
@@ -2412,7 +2572,8 @@
     "correct": "6",
     "fact": "Hex- means six. A hexagon has 6 sides and 6 corners.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g3-math-fill019",
@@ -2427,7 +2588,8 @@
     "correct": "9",
     "fact": "81 ÷ 9 = 9 because 9 × 9 = 81. A number divided by itself-as-a-factor lands on that factor.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g3-math-fill020",
@@ -2442,7 +2604,8 @@
     "correct": "15 cm",
     "fact": "Perimeter is the sum of the sides: 5 + 5 + 5 = 15 cm. All three sides are equal, so it is equilateral.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g3-math-fill021",
@@ -2457,7 +2620,8 @@
     "correct": "meters",
     "fact": "Meters fit rooms and hallways. Millimeters are tiny; kilometers are for cities; liters measure liquid.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g3-math-fill022",
@@ -2472,6 +2636,2023 @@
     "correct": "49 square cm",
     "fact": "Area of a square is side × side: 7 × 7 = 49 square centimeters.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
+  },
+  {
+    "id": "grade3-math-addition-014",
+    "question": "What is 43 + 34?",
+    "type": "multiple",
+    "options": [
+      "77",
+      "78",
+      "76",
+      "87"
+    ],
+    "correct": "77",
+    "fact": "43 + 34 = 77. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-015",
+    "question": "What is 32 + 17?",
+    "type": "multiple",
+    "options": [
+      "49",
+      "50",
+      "48",
+      "59"
+    ],
+    "correct": "49",
+    "fact": "32 + 17 = 49. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-016",
+    "question": "What is 41 + 37?",
+    "type": "multiple",
+    "options": [
+      "78",
+      "79",
+      "77",
+      "88"
+    ],
+    "correct": "78",
+    "fact": "41 + 37 = 78. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-017",
+    "question": "What is 44 + 27?",
+    "type": "multiple",
+    "options": [
+      "71",
+      "72",
+      "70",
+      "81"
+    ],
+    "correct": "71",
+    "fact": "44 + 27 = 71. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-018",
+    "question": "What is 71 + 37?",
+    "type": "multiple",
+    "options": [
+      "108",
+      "109",
+      "107",
+      "118"
+    ],
+    "correct": "108",
+    "fact": "71 + 37 = 108. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-019",
+    "question": "What is 79 + 23?",
+    "type": "multiple",
+    "options": [
+      "102",
+      "103",
+      "101",
+      "112"
+    ],
+    "correct": "102",
+    "fact": "79 + 23 = 102. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-020",
+    "question": "What is 58 + 26?",
+    "type": "multiple",
+    "options": [
+      "84",
+      "85",
+      "83",
+      "94"
+    ],
+    "correct": "84",
+    "fact": "58 + 26 = 84. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-021",
+    "question": "What is 47 + 27?",
+    "type": "multiple",
+    "options": [
+      "74",
+      "75",
+      "73",
+      "84"
+    ],
+    "correct": "74",
+    "fact": "47 + 27 = 74. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-022",
+    "question": "What is 12 + 9?",
+    "type": "multiple",
+    "options": [
+      "21",
+      "22",
+      "20",
+      "31"
+    ],
+    "correct": "21",
+    "fact": "12 + 9 = 21. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-023",
+    "question": "What is 15 + 36?",
+    "type": "multiple",
+    "options": [
+      "51",
+      "52",
+      "50",
+      "61"
+    ],
+    "correct": "51",
+    "fact": "15 + 36 = 51. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-024",
+    "question": "What is 45 plus 4?",
+    "type": "multiple",
+    "options": [
+      "49",
+      "50",
+      "48",
+      "59"
+    ],
+    "correct": "49",
+    "fact": "45 + 4 = 49. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-025",
+    "question": "What is 73 + 13?",
+    "type": "multiple",
+    "options": [
+      "86",
+      "87",
+      "85",
+      "96"
+    ],
+    "correct": "86",
+    "fact": "73 + 13 = 86. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-026",
+    "question": "What is 56 + 21?",
+    "type": "multiple",
+    "options": [
+      "77",
+      "78",
+      "76",
+      "87"
+    ],
+    "correct": "77",
+    "fact": "56 + 21 = 77. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-027",
+    "question": "What is 59 + 30?",
+    "type": "multiple",
+    "options": [
+      "89",
+      "90",
+      "88",
+      "99"
+    ],
+    "correct": "89",
+    "fact": "59 + 30 = 89. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-028",
+    "question": "What is 36 + 3?",
+    "type": "multiple",
+    "options": [
+      "39",
+      "40",
+      "38",
+      "49"
+    ],
+    "correct": "39",
+    "fact": "36 + 3 = 39. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-029",
+    "question": "What is 68 + 12?",
+    "type": "multiple",
+    "options": [
+      "80",
+      "81",
+      "79",
+      "90"
+    ],
+    "correct": "80",
+    "fact": "68 + 12 = 80. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-030",
+    "question": "What is 72 + 2?",
+    "type": "multiple",
+    "options": [
+      "74",
+      "75",
+      "73",
+      "84"
+    ],
+    "correct": "74",
+    "fact": "72 + 2 = 74. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-031",
+    "question": "What is 19 + 8?",
+    "type": "multiple",
+    "options": [
+      "27",
+      "28",
+      "26",
+      "37"
+    ],
+    "correct": "27",
+    "fact": "19 + 8 = 27. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-032",
+    "question": "What is 25 + 13?",
+    "type": "multiple",
+    "options": [
+      "38",
+      "39",
+      "37",
+      "48"
+    ],
+    "correct": "38",
+    "fact": "25 + 13 = 38. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-033",
+    "question": "What is 71 + 3?",
+    "type": "multiple",
+    "options": [
+      "74",
+      "75",
+      "73",
+      "84"
+    ],
+    "correct": "74",
+    "fact": "71 + 3 = 74. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-034",
+    "question": "What is 67 + 28?",
+    "type": "multiple",
+    "options": [
+      "95",
+      "96",
+      "94",
+      "105"
+    ],
+    "correct": "95",
+    "fact": "67 + 28 = 95. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-035",
+    "question": "What is 37 + 25?",
+    "type": "multiple",
+    "options": [
+      "62",
+      "63",
+      "61",
+      "72"
+    ],
+    "correct": "62",
+    "fact": "37 + 25 = 62. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-036",
+    "question": "What is 26 + 33?",
+    "type": "multiple",
+    "options": [
+      "59",
+      "60",
+      "58",
+      "69"
+    ],
+    "correct": "59",
+    "fact": "26 + 33 = 59. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-037",
+    "question": "What is 34 + 39?",
+    "type": "multiple",
+    "options": [
+      "73",
+      "74",
+      "72",
+      "83"
+    ],
+    "correct": "73",
+    "fact": "34 + 39 = 73. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-038",
+    "question": "What is 57 + 30?",
+    "type": "multiple",
+    "options": [
+      "87",
+      "88",
+      "86",
+      "97"
+    ],
+    "correct": "87",
+    "fact": "57 + 30 = 87. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-039",
+    "question": "What is 75 + 9?",
+    "type": "multiple",
+    "options": [
+      "84",
+      "85",
+      "83",
+      "94"
+    ],
+    "correct": "84",
+    "fact": "75 + 9 = 84. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-040",
+    "question": "What is 78 + 30?",
+    "type": "multiple",
+    "options": [
+      "108",
+      "109",
+      "107",
+      "118"
+    ],
+    "correct": "108",
+    "fact": "78 + 30 = 108. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-041",
+    "question": "What is 13 + 29?",
+    "type": "multiple",
+    "options": [
+      "42",
+      "43",
+      "41",
+      "52"
+    ],
+    "correct": "42",
+    "fact": "13 + 29 = 42. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-042",
+    "question": "What is 17 + 32?",
+    "type": "multiple",
+    "options": [
+      "49",
+      "50",
+      "48",
+      "59"
+    ],
+    "correct": "49",
+    "fact": "17 + 32 = 49. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-043",
+    "question": "What is 77 + 36?",
+    "type": "multiple",
+    "options": [
+      "113",
+      "114",
+      "112",
+      "123"
+    ],
+    "correct": "113",
+    "fact": "77 + 36 = 113. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-044",
+    "question": "What is 24 + 35?",
+    "type": "multiple",
+    "options": [
+      "59",
+      "60",
+      "58",
+      "69"
+    ],
+    "correct": "59",
+    "fact": "24 + 35 = 59. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-045",
+    "question": "What is 51 + 36?",
+    "type": "multiple",
+    "options": [
+      "87",
+      "88",
+      "86",
+      "97"
+    ],
+    "correct": "87",
+    "fact": "51 + 36 = 87. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-046",
+    "question": "What is 70 + 3?",
+    "type": "multiple",
+    "options": [
+      "73",
+      "74",
+      "72",
+      "83"
+    ],
+    "correct": "73",
+    "fact": "70 + 3 = 73. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-047",
+    "question": "What is 53 + 28?",
+    "type": "multiple",
+    "options": [
+      "81",
+      "82",
+      "80",
+      "91"
+    ],
+    "correct": "81",
+    "fact": "53 + 28 = 81. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-048",
+    "question": "What is 79 + 7?",
+    "type": "multiple",
+    "options": [
+      "86",
+      "87",
+      "85",
+      "96"
+    ],
+    "correct": "86",
+    "fact": "79 + 7 = 86. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-049",
+    "question": "What is 64 + 37?",
+    "type": "multiple",
+    "options": [
+      "101",
+      "102",
+      "100",
+      "111"
+    ],
+    "correct": "101",
+    "fact": "64 + 37 = 101. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-addition-050",
+    "question": "What is 47 + 16?",
+    "type": "multiple",
+    "options": [
+      "63",
+      "64",
+      "62",
+      "73"
+    ],
+    "correct": "63",
+    "fact": "47 + 16 = 63. Line the places up and add the ones, then the tens.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "grade3-math-subtraction-001",
+    "question": "What is 72 - 62?",
+    "type": "multiple",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "134"
+    ],
+    "correct": "10",
+    "fact": "72 - 62 = 10. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-002",
+    "question": "What is 39 - 35?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "74"
+    ],
+    "correct": "4",
+    "fact": "39 - 35 = 4. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-003",
+    "question": "What is 18 - 11?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "8",
+      "9",
+      "29"
+    ],
+    "correct": "7",
+    "fact": "18 - 11 = 7. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-004",
+    "question": "What is 71 - 40?",
+    "type": "multiple",
+    "options": [
+      "31",
+      "32",
+      "33",
+      "111"
+    ],
+    "correct": "31",
+    "fact": "71 - 40 = 31. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-005",
+    "question": "What is 80 - 77?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "157"
+    ],
+    "correct": "3",
+    "fact": "80 - 77 = 3. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-006",
+    "question": "What is 68 - 26?",
+    "type": "multiple",
+    "options": [
+      "42",
+      "43",
+      "44",
+      "94"
+    ],
+    "correct": "42",
+    "fact": "68 - 26 = 42. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-007",
+    "question": "What is 57 - 57?",
+    "type": "multiple",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "114"
+    ],
+    "correct": "0",
+    "fact": "57 - 57 = 0. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-008",
+    "question": "What is 49 - 17?",
+    "type": "multiple",
+    "options": [
+      "32",
+      "33",
+      "34",
+      "66"
+    ],
+    "correct": "32",
+    "fact": "49 - 17 = 32. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-009",
+    "question": "What is 73 - 19?",
+    "type": "multiple",
+    "options": [
+      "54",
+      "55",
+      "56",
+      "92"
+    ],
+    "correct": "54",
+    "fact": "73 - 19 = 54. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-010",
+    "question": "What is 66 - 23?",
+    "type": "multiple",
+    "options": [
+      "43",
+      "44",
+      "45",
+      "89"
+    ],
+    "correct": "43",
+    "fact": "66 - 23 = 43. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-011",
+    "question": "What is 26 - 10?",
+    "type": "multiple",
+    "options": [
+      "16",
+      "17",
+      "18",
+      "36"
+    ],
+    "correct": "16",
+    "fact": "26 - 10 = 16. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-012",
+    "question": "What is 71 - 2?",
+    "type": "multiple",
+    "options": [
+      "69",
+      "70",
+      "71",
+      "73"
+    ],
+    "correct": "69",
+    "fact": "71 - 2 = 69. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-013",
+    "question": "What is 32 - 27?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "59"
+    ],
+    "correct": "5",
+    "fact": "32 - 27 = 5. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-014",
+    "question": "What is 21 - 18?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "39"
+    ],
+    "correct": "3",
+    "fact": "21 - 18 = 3. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-015",
+    "question": "What is 76 - 65?",
+    "type": "multiple",
+    "options": [
+      "11",
+      "12",
+      "13",
+      "141"
+    ],
+    "correct": "11",
+    "fact": "76 - 65 = 11. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-016",
+    "question": "What is 48 - 38?",
+    "type": "multiple",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "86"
+    ],
+    "correct": "10",
+    "fact": "48 - 38 = 10. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-017",
+    "question": "What is 68 - 58?",
+    "type": "multiple",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "126"
+    ],
+    "correct": "10",
+    "fact": "68 - 58 = 10. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-018",
+    "question": "What is 73 - 49?",
+    "type": "multiple",
+    "options": [
+      "24",
+      "25",
+      "26",
+      "122"
+    ],
+    "correct": "24",
+    "fact": "73 - 49 = 24. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-019",
+    "question": "What is 14 - 11?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "25"
+    ],
+    "correct": "3",
+    "fact": "14 - 11 = 3. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-020",
+    "question": "What is 47 - 9?",
+    "type": "multiple",
+    "options": [
+      "38",
+      "39",
+      "40",
+      "56"
+    ],
+    "correct": "38",
+    "fact": "47 - 9 = 38. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-021",
+    "question": "What is 63 - 26?",
+    "type": "multiple",
+    "options": [
+      "37",
+      "38",
+      "39",
+      "89"
+    ],
+    "correct": "37",
+    "fact": "63 - 26 = 37. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-022",
+    "question": "What is 61 - 21?",
+    "type": "multiple",
+    "options": [
+      "40",
+      "41",
+      "42",
+      "82"
+    ],
+    "correct": "40",
+    "fact": "61 - 21 = 40. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-023",
+    "question": "What is 52 - 26?",
+    "type": "multiple",
+    "options": [
+      "26",
+      "27",
+      "28",
+      "78"
+    ],
+    "correct": "26",
+    "fact": "52 - 26 = 26. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-024",
+    "question": "What is 54 - 36?",
+    "type": "multiple",
+    "options": [
+      "18",
+      "19",
+      "20",
+      "90"
+    ],
+    "correct": "18",
+    "fact": "54 - 36 = 18. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-025",
+    "question": "What is 70 - 53?",
+    "type": "multiple",
+    "options": [
+      "17",
+      "18",
+      "19",
+      "123"
+    ],
+    "correct": "17",
+    "fact": "70 - 53 = 17. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-026",
+    "question": "What is 77 - 76?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "153"
+    ],
+    "correct": "1",
+    "fact": "77 - 76 = 1. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-027",
+    "question": "What is 53 - 31?",
+    "type": "multiple",
+    "options": [
+      "22",
+      "23",
+      "24",
+      "84"
+    ],
+    "correct": "22",
+    "fact": "53 - 31 = 22. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-028",
+    "question": "What is 28 - 13?",
+    "type": "multiple",
+    "options": [
+      "15",
+      "16",
+      "17",
+      "41"
+    ],
+    "correct": "15",
+    "fact": "28 - 13 = 15. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-029",
+    "question": "What is 39 - 27?",
+    "type": "multiple",
+    "options": [
+      "12",
+      "13",
+      "14",
+      "66"
+    ],
+    "correct": "12",
+    "fact": "39 - 27 = 12. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-030",
+    "question": "What is 45 - 4?",
+    "type": "multiple",
+    "options": [
+      "41",
+      "42",
+      "43",
+      "49"
+    ],
+    "correct": "41",
+    "fact": "45 - 4 = 41. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-031",
+    "question": "What is 62 - 49?",
+    "type": "multiple",
+    "options": [
+      "13",
+      "14",
+      "15",
+      "111"
+    ],
+    "correct": "13",
+    "fact": "62 - 49 = 13. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-032",
+    "question": "What is 54 - 53?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "107"
+    ],
+    "correct": "1",
+    "fact": "54 - 53 = 1. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-033",
+    "question": "What is 18 - 17?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "35"
+    ],
+    "correct": "1",
+    "fact": "18 - 17 = 1. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-034",
+    "question": "What is 47 - 3?",
+    "type": "multiple",
+    "options": [
+      "44",
+      "45",
+      "46",
+      "50"
+    ],
+    "correct": "44",
+    "fact": "47 - 3 = 44. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-035",
+    "question": "What is 53 - 49?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "102"
+    ],
+    "correct": "4",
+    "fact": "53 - 49 = 4. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-036",
+    "question": "What is 12 - 5?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "8",
+      "9",
+      "17"
+    ],
+    "correct": "7",
+    "fact": "12 - 5 = 7. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-037",
+    "question": "What is 69 - 10?",
+    "type": "multiple",
+    "options": [
+      "59",
+      "60",
+      "61",
+      "79"
+    ],
+    "correct": "59",
+    "fact": "69 - 10 = 59. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-038",
+    "question": "What is 73 - 69?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "142"
+    ],
+    "correct": "4",
+    "fact": "73 - 69 = 4. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-039",
+    "question": "What is 30 - 12?",
+    "type": "multiple",
+    "options": [
+      "18",
+      "19",
+      "20",
+      "42"
+    ],
+    "correct": "18",
+    "fact": "30 - 12 = 18. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-040",
+    "question": "What is 47 - 6?",
+    "type": "multiple",
+    "options": [
+      "41",
+      "42",
+      "43",
+      "53"
+    ],
+    "correct": "41",
+    "fact": "47 - 6 = 41. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-041",
+    "question": "What is 74 - 65?",
+    "type": "multiple",
+    "options": [
+      "9",
+      "10",
+      "11",
+      "139"
+    ],
+    "correct": "9",
+    "fact": "74 - 65 = 9. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-042",
+    "question": "What is 12 - 4?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "9",
+      "10",
+      "16"
+    ],
+    "correct": "8",
+    "fact": "12 - 4 = 8. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-043",
+    "question": "What is 67 - 24?",
+    "type": "multiple",
+    "options": [
+      "43",
+      "44",
+      "45",
+      "91"
+    ],
+    "correct": "43",
+    "fact": "67 - 24 = 43. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-044",
+    "question": "What is 25 - 19?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "44"
+    ],
+    "correct": "6",
+    "fact": "25 - 19 = 6. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-045",
+    "question": "What is 13 - 10?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "23"
+    ],
+    "correct": "3",
+    "fact": "13 - 10 = 3. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-046",
+    "question": "What is 79 - 79?",
+    "type": "multiple",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "158"
+    ],
+    "correct": "0",
+    "fact": "79 - 79 = 0. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-047",
+    "question": "What is 32 - 31?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "63"
+    ],
+    "correct": "1",
+    "fact": "32 - 31 = 1. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-048",
+    "question": "What is 29 - 5?",
+    "type": "multiple",
+    "options": [
+      "24",
+      "25",
+      "26",
+      "34"
+    ],
+    "correct": "24",
+    "fact": "29 - 5 = 24. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-049",
+    "question": "What is 78 - 69?",
+    "type": "multiple",
+    "options": [
+      "9",
+      "10",
+      "11",
+      "147"
+    ],
+    "correct": "9",
+    "fact": "78 - 69 = 9. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-subtraction-050",
+    "question": "What is 64 - 54?",
+    "type": "multiple",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "118"
+    ],
+    "correct": "10",
+    "fact": "64 - 54 = 10. Subtraction tells how many are left after you take some away.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "subtraction"
+  },
+  {
+    "id": "grade3-math-number-012",
+    "question": "What is the value of the hundreds digit in 600?",
+    "type": "multiple",
+    "options": [
+      "600",
+      "6",
+      "0",
+      "60"
+    ],
+    "correct": "600",
+    "fact": "In 600, the hundreds digit is 6, so its value is 600.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-013",
+    "question": "Is 127 even or odd?",
+    "type": "multiple",
+    "options": [
+      "odd",
+      "even",
+      "both",
+      "neither"
+    ],
+    "correct": "odd",
+    "fact": "127 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-014",
+    "question": "What number comes just before 218?",
+    "type": "multiple",
+    "options": [
+      "217",
+      "219",
+      "218",
+      "216"
+    ],
+    "correct": "217",
+    "fact": "The number just before 218 is 217, which is one less.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-015",
+    "question": "Is 151 even or odd?",
+    "type": "multiple",
+    "options": [
+      "odd",
+      "even",
+      "both",
+      "neither"
+    ],
+    "correct": "odd",
+    "fact": "151 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-016",
+    "question": "Is 40 even or odd?",
+    "type": "multiple",
+    "options": [
+      "even",
+      "odd",
+      "both",
+      "neither"
+    ],
+    "correct": "even",
+    "fact": "40 is even. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-017",
+    "question": "Which is greater, 269 or 49?",
+    "type": "multiple",
+    "options": [
+      "269",
+      "49",
+      "318",
+      "220"
+    ],
+    "correct": "269",
+    "fact": "269 is greater because it is farther to the right on a number line.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-018",
+    "question": "What is the value of the hundreds digit in 975?",
+    "type": "multiple",
+    "options": [
+      "900",
+      "9",
+      "75",
+      "97"
+    ],
+    "correct": "900",
+    "fact": "In 975, the hundreds digit is 9, so its value is 900.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-019",
+    "question": "What is the value of the hundreds digit in 771?",
+    "type": "multiple",
+    "options": [
+      "700",
+      "7",
+      "71",
+      "77"
+    ],
+    "correct": "700",
+    "fact": "In 771, the hundreds digit is 7, so its value is 700.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-020",
+    "question": "Is 164 even or odd?",
+    "type": "multiple",
+    "options": [
+      "even",
+      "odd",
+      "both",
+      "neither"
+    ],
+    "correct": "even",
+    "fact": "164 is even. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-021",
+    "question": "What is the value of the hundreds digit in 878?",
+    "type": "multiple",
+    "options": [
+      "800",
+      "8",
+      "78",
+      "87"
+    ],
+    "correct": "800",
+    "fact": "In 878, the hundreds digit is 8, so its value is 800.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-022",
+    "question": "What number comes just before 193?",
+    "type": "multiple",
+    "options": [
+      "192",
+      "194",
+      "193",
+      "191"
+    ],
+    "correct": "192",
+    "fact": "The number just before 193 is 192, which is one less.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-023",
+    "question": "What is the value of the hundreds digit in 913?",
+    "type": "multiple",
+    "options": [
+      "900",
+      "9",
+      "13",
+      "91"
+    ],
+    "correct": "900",
+    "fact": "In 913, the hundreds digit is 9, so its value is 900.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-024",
+    "question": "What number comes just before 129?",
+    "type": "multiple",
+    "options": [
+      "128",
+      "130",
+      "129",
+      "127"
+    ],
+    "correct": "128",
+    "fact": "The number just before 129 is 128, which is one less.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-025",
+    "question": "Is 181 even or odd?",
+    "type": "multiple",
+    "options": [
+      "odd",
+      "even",
+      "both",
+      "neither"
+    ],
+    "correct": "odd",
+    "fact": "181 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-026",
+    "question": "Is 133 even or odd?",
+    "type": "multiple",
+    "options": [
+      "odd",
+      "even",
+      "both",
+      "neither"
+    ],
+    "correct": "odd",
+    "fact": "133 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-027",
+    "question": "What is the value of the hundreds digit in 272?",
+    "type": "multiple",
+    "options": [
+      "200",
+      "2",
+      "72",
+      "27"
+    ],
+    "correct": "200",
+    "fact": "In 272, the hundreds digit is 2, so its value is 200.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-028",
+    "question": "What number comes just before 109?",
+    "type": "multiple",
+    "options": [
+      "108",
+      "110",
+      "109",
+      "107"
+    ],
+    "correct": "108",
+    "fact": "The number just before 109 is 108, which is one less.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-029",
+    "question": "What is the value of the hundreds digit in 214?",
+    "type": "multiple",
+    "options": [
+      "200",
+      "2",
+      "14",
+      "21"
+    ],
+    "correct": "200",
+    "fact": "In 214, the hundreds digit is 2, so its value is 200.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-030",
+    "question": "What is the value of the hundreds digit in 934?",
+    "type": "multiple",
+    "options": [
+      "900",
+      "9",
+      "34",
+      "93"
+    ],
+    "correct": "900",
+    "fact": "In 934, the hundreds digit is 9, so its value is 900.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-031",
+    "question": "Is 130 even or odd?",
+    "type": "multiple",
+    "options": [
+      "even",
+      "odd",
+      "both",
+      "neither"
+    ],
+    "correct": "even",
+    "fact": "130 is even. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-032",
+    "question": "What number comes just before 280?",
+    "type": "multiple",
+    "options": [
+      "279",
+      "281",
+      "280",
+      "278"
+    ],
+    "correct": "279",
+    "fact": "The number just before 280 is 279, which is one less.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-033",
+    "question": "Is 12 even or odd?",
+    "type": "multiple",
+    "options": [
+      "even",
+      "odd",
+      "both",
+      "neither"
+    ],
+    "correct": "even",
+    "fact": "12 is even. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-034",
+    "question": "What is the value of the hundreds digit in 117?",
+    "type": "multiple",
+    "options": [
+      "100",
+      "1",
+      "17",
+      "11"
+    ],
+    "correct": "100",
+    "fact": "In 117, the hundreds digit is 1, so its value is 100.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-035",
+    "question": "Which is greater, 435 or 486?",
+    "type": "multiple",
+    "options": [
+      "486",
+      "435",
+      "921",
+      "51"
+    ],
+    "correct": "486",
+    "fact": "486 is greater because it is farther to the right on a number line.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-036",
+    "question": "Which is greater, 162 or 52?",
+    "type": "multiple",
+    "options": [
+      "162",
+      "52",
+      "214",
+      "110"
+    ],
+    "correct": "162",
+    "fact": "162 is greater because it is farther to the right on a number line.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-037",
+    "question": "What is the value of the hundreds digit in 638?",
+    "type": "multiple",
+    "options": [
+      "600",
+      "6",
+      "38",
+      "63"
+    ],
+    "correct": "600",
+    "fact": "In 638, the hundreds digit is 6, so its value is 600.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-038",
+    "question": "Which is greater, 58 or 78?",
+    "type": "multiple",
+    "options": [
+      "78",
+      "58",
+      "136",
+      "20"
+    ],
+    "correct": "78",
+    "fact": "78 is greater because it is farther to the right on a number line.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-039",
+    "question": "Is 57 even or odd?",
+    "type": "multiple",
+    "options": [
+      "odd",
+      "even",
+      "both",
+      "neither"
+    ],
+    "correct": "odd",
+    "fact": "57 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-040",
+    "question": "Is 131 even or odd?",
+    "type": "multiple",
+    "options": [
+      "odd",
+      "even",
+      "both",
+      "neither"
+    ],
+    "correct": "odd",
+    "fact": "131 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-041",
+    "question": "Which is greater, 52 or 58?",
+    "type": "multiple",
+    "options": [
+      "58",
+      "52",
+      "110",
+      "6"
+    ],
+    "correct": "58",
+    "fact": "58 is greater because it is farther to the right on a number line.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-042",
+    "question": "What number comes just before 158?",
+    "type": "multiple",
+    "options": [
+      "157",
+      "159",
+      "158",
+      "156"
+    ],
+    "correct": "157",
+    "fact": "The number just before 158 is 157, which is one less.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-043",
+    "question": "Is 172 even or odd?",
+    "type": "multiple",
+    "options": [
+      "even",
+      "odd",
+      "both",
+      "neither"
+    ],
+    "correct": "even",
+    "fact": "172 is even. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-044",
+    "question": "What number comes just before 178?",
+    "type": "multiple",
+    "options": [
+      "177",
+      "179",
+      "178",
+      "176"
+    ],
+    "correct": "177",
+    "fact": "The number just before 178 is 177, which is one less.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-045",
+    "question": "Is 123 even or odd?",
+    "type": "multiple",
+    "options": [
+      "odd",
+      "even",
+      "both",
+      "neither"
+    ],
+    "correct": "odd",
+    "fact": "123 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-046",
+    "question": "What is the value of the hundreds digit in 145?",
+    "type": "multiple",
+    "options": [
+      "100",
+      "1",
+      "45",
+      "14"
+    ],
+    "correct": "100",
+    "fact": "In 145, the hundreds digit is 1, so its value is 100.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-047",
+    "question": "Is 87 even or odd?",
+    "type": "multiple",
+    "options": [
+      "odd",
+      "even",
+      "both",
+      "neither"
+    ],
+    "correct": "odd",
+    "fact": "87 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-048",
+    "question": "Is 191 even or odd?",
+    "type": "multiple",
+    "options": [
+      "odd",
+      "even",
+      "both",
+      "neither"
+    ],
+    "correct": "odd",
+    "fact": "191 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-049",
+    "question": "Is 121 even or odd?",
+    "type": "multiple",
+    "options": [
+      "odd",
+      "even",
+      "both",
+      "neither"
+    ],
+    "correct": "odd",
+    "fact": "121 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "grade3-math-number-050",
+    "question": "Which is greater, 465 or 107?",
+    "type": "multiple",
+    "options": [
+      "465",
+      "107",
+      "572",
+      "358"
+    ],
+    "correct": "465",
+    "fact": "465 is greater because it is farther to the right on a number line.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
   }
 ]

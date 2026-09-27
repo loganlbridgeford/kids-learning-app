@@ -13,7 +13,7 @@ export const VISITOR_ID = 'visitor';
 export const SUBJECT_LABELS = {
   math: 'Math',
   science: 'Science',
-  history: 'History',
+  history: 'Social Studies',
   reading: 'Reading',
   english: 'English',
 };
@@ -83,8 +83,8 @@ export function scoreFamilyNight(players) {
   });
 }
 
-export function recordFamilyNightScore(state, night) {
-  if (!state.familyNightBoard) state.familyNightBoard = [];
+export function recordFamilyNightScore(state, night, { boardKey = 'familyNightBoard' } = {}) {
+  if (!state[boardKey]) state[boardKey] = [];
   const ranked = scoreFamilyNight(night.players || []);
   const winner = ranked[0] || null;
   const entry = {
@@ -102,17 +102,17 @@ export function recordFamilyNightScore(state, night) {
       correct: p.correct || 0,
     })),
   };
-  const board = [...state.familyNightBoard, entry];
+  const board = [...state[boardKey], entry];
   board.sort((a, b) => (b.winnerScore || 0) - (a.winnerScore || 0));
-  state.familyNightBoard = board.slice(0, FAMILY_NIGHT_BOARD_SIZE);
-  return { entry, board: state.familyNightBoard, rank: state.familyNightBoard.findIndex(e => e.id === entry.id) + 1 };
+  state[boardKey] = board.slice(0, FAMILY_NIGHT_BOARD_SIZE);
+  return { entry, board: state[boardKey], rank: state[boardKey].findIndex(e => e.id === entry.id) + 1 };
 }
 
-export function getFamilyNightBoard(state) {
-  return Array.isArray(state.familyNightBoard) ? state.familyNightBoard : [];
+export function getFamilyNightBoard(state, boardKey = 'familyNightBoard') {
+  return Array.isArray(state?.[boardKey]) ? state[boardKey] : [];
 }
 
-export function resetFamilyNightBoard(state) {
-  state.familyNightBoard = [];
+export function resetFamilyNightBoard(state, boardKey = 'familyNightBoard') {
+  state[boardKey] = [];
   return state;
 }

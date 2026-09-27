@@ -12,7 +12,8 @@
     "correct": "Bending as it changes medium",
     "fact": "Refraction is when light bends as it passes into a new medium like water or glass.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-002",
@@ -27,7 +28,8 @@
     "correct": "Bends as it changes medium",
     "fact": "Refraction is when light bends as it passes into a new medium like water or glass.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-003",
@@ -42,7 +44,8 @@
     "correct": "Make food using sunlight",
     "fact": "Photosynthesis is how green plants use sunlight, water, and carbon dioxide to make sugar food — and release oxygen.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-004",
@@ -57,7 +60,8 @@
     "correct": "A testable idea or prediction",
     "fact": "A hypothesis is a testable idea or prediction: “If I do this, then that will happen.” Scientists test it; they do not just believe it.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-005",
@@ -72,7 +76,8 @@
     "correct": "The moon",
     "fact": "The moon is Earth’s natural satellite — it orbits Earth and reflects sunlight, which is why it shines at night.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "earth"
   },
   {
     "id": "g3-sci-006",
@@ -87,7 +92,8 @@
     "correct": "Earth’s tilt as it orbits the sun",
     "fact": "Seasons come from Earth’s tilt as it orbits the sun — not from Earth getting closer or farther. Tilted toward the sun = summer.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-007",
@@ -102,7 +108,8 @@
     "correct": "Water, light, and air",
     "fact": "Plants need water, light, and air (carbon dioxide). Soil holds roots and provides minerals, but the energy comes from sunlight.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "matter"
   },
   {
     "id": "g3-sci-008",
@@ -117,7 +124,8 @@
     "correct": "Mass is amount of matter; weight depends on gravity",
     "fact": "Mass is how much matter is in an object (it stays the same). Weight is the pull of gravity on that mass — lighter on the moon.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-009",
@@ -132,7 +140,8 @@
     "correct": "Light and heat",
     "fact": "The sun gives Earth light and heat. Without it, plants could not make food and the planet would be frozen.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-011",
@@ -147,7 +156,8 @@
     "correct": "One variable at a time",
     "fact": "In a fair test you change only one variable at a time so you know what caused the result.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-012",
@@ -162,7 +172,8 @@
     "correct": "Coal",
     "fact": "Coal is a nonrenewable resource — it takes millions of years to form and cannot be replaced quickly.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-013",
@@ -177,7 +188,8 @@
     "correct": "Baking soda + vinegar making new gas",
     "fact": "A chemical change makes a new substance. Baking soda plus vinegar fizzes because a new gas (carbon dioxide) forms.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-014",
@@ -192,7 +204,8 @@
     "correct": "Vibrations",
     "fact": "No vibration, no sound. A guitar string, a drum head, and your vocal cords all vibrate to make sound.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-015",
@@ -207,7 +220,8 @@
     "correct": "Layers of sediment pressed together",
     "fact": "Sedimentary rocks often form when layers of sediment are pressed together over time.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-016",
@@ -222,7 +236,8 @@
     "correct": "Nervous system",
     "fact": "The nervous system is the brain, spinal cord, and nerves. It sends messages so you can think, feel, and move.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-017",
@@ -237,7 +252,8 @@
     "correct": "Breaking down dead material and recycling nutrients",
     "fact": "Decomposers break down dead material and return nutrients to the soil — Breaking down dead material and recycling nutrients.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-018",
@@ -252,7 +268,8 @@
     "correct": "Ice melting",
     "fact": "Ice melting is a physical change: water is still water, just a different state. No new substance is made.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-019",
@@ -267,7 +284,8 @@
     "correct": "Amount of matter",
     "fact": "Mass is the amount of matter in an object — how much stuff it contains.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-020",
@@ -282,7 +300,8 @@
     "correct": "An organism’s role in its ecosystem",
     "fact": "A niche is an organism’s role in its ecosystem — what it eats, what eats it, and how it uses the habitat.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-021",
@@ -297,7 +316,8 @@
     "correct": "Sunlight hits at a weaker angle and days are shorter",
     "fact": "In winter your hemisphere leans away from the sun. The light is spread out and days are shorter, so less heat builds up.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-023",
@@ -312,7 +332,8 @@
     "correct": "The sun",
     "fact": "The sun is a star at the center of our solar system. Gravity keeps the planets in orbit around it.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-024",
@@ -327,7 +348,8 @@
     "correct": "Liquid",
     "fact": "When a gas cools enough, its particles slow down and become liquid. That change is condensation.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-025",
@@ -342,7 +364,8 @@
     "correct": "Water, warmth, and air",
     "fact": "Most seeds sprout with water, warmth, and air. Soil holds them later and feeds the seedling, but a seed can start on a wet paper towel.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "living"
   },
   {
     "id": "g3-sci-027",
@@ -357,7 +380,8 @@
     "correct": "Days get longer and the air warms",
     "fact": "Longer days and warmer soil wake trees from winter rest. Buds open so leaves can catch sunlight and make food again.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-028",
@@ -372,7 +396,8 @@
     "correct": "A place where an animal lives",
     "fact": "A habitat is the place an animal or plant lives and finds food, water, shelter, and space. A pond is a frog’s habitat.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-029",
@@ -387,7 +412,8 @@
     "correct": "Steam / water vapor",
     "fact": "When water boils (100°C / 212°F), it turns into steam — water as a gas. That is a physical change, not a new substance.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "matter"
   },
   {
     "id": "g3-sci-030",
@@ -402,7 +428,8 @@
     "correct": "Cooled magma or lava",
     "fact": "Igneous rocks form when melted rock (magma or lava) cools and hardens.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-031",
@@ -417,7 +444,8 @@
     "correct": "Rain, snow, sleet, or hail",
     "fact": "Precipitation is water falling from clouds as rain, snow, sleet, or hail.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-032",
@@ -432,7 +460,8 @@
     "correct": "Sunlight",
     "fact": "Sunlight is renewable: Earth keeps receiving it. Coal and oil are nonrenewable because they take millions of years to form.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-033",
@@ -447,7 +476,8 @@
     "correct": "Toward Earth",
     "fact": "Gravity always pulls toward Earth (or whatever big mass you are near). Jump up, and gravity brings you back down.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-034",
@@ -462,7 +492,8 @@
     "correct": "Vibrations travel to your ears",
     "fact": "A drumhead, a voice, or a guitar string shakes. Those vibrations move through air to your eardrum, and your brain hears them as sound.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-035",
@@ -477,7 +508,8 @@
     "correct": "Sunlight",
     "fact": "A renewable resource can be replaced in a human lifetime — sunlight, wind, and (if managed well) trees. Oil is not renewable.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-036",
@@ -492,7 +524,8 @@
     "correct": "Liquid turns into gas",
     "fact": "Evaporation turns liquid into gas. It is one step of the water cycle, along with condensation and precipitation.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-037",
@@ -507,7 +540,8 @@
     "correct": "Support and protect the body",
     "fact": "Your skeleton supports your body and protects organs like the brain and heart.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-038",
@@ -522,7 +556,8 @@
     "correct": "Ice melting into water",
     "fact": "Melting, freezing, tearing, and dissolving are usually physical changes. The stuff is the same; only form or mix changes.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-039",
@@ -537,7 +572,8 @@
     "correct": "A closed circuit",
     "fact": "Electric current needs a closed circuit — an unbroken loop from the energy source through the wires and back.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-040",
@@ -552,7 +588,8 @@
     "correct": "Blocked by an object",
     "fact": "A shadow forms when light cannot pass through an object — Blocked by an object.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "matter"
   },
   {
     "id": "g3-sci-041",
@@ -567,7 +604,8 @@
     "correct": "Living and nonliving things interacting",
     "fact": "An ecosystem is all the living things plus nonliving parts (water, soil, air, sunlight) interacting in a place.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-042",
@@ -582,7 +620,8 @@
     "correct": "Loud or soft it is",
     "fact": "Sound starts when something vibrates and the air carries those vibrations — Loud or soft it is.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-043",
@@ -597,7 +636,8 @@
     "correct": "Meat",
     "fact": "Carnivores are animals that eat other animals, so they mainly eat meat.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-044",
@@ -612,7 +652,8 @@
     "correct": "One variable at a time",
     "fact": "In a fair test you change only one variable at a time so you know what caused the result.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-045",
@@ -627,7 +668,8 @@
     "correct": "A trait that helps survival",
     "fact": "An adaptation is a trait that helps a plant or animal survive in its environment.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-046",
@@ -642,7 +684,8 @@
     "correct": "Metals like iron",
     "fact": "A magnet’s invisible field pulls on certain metals, especially iron. Opposite poles attract; like poles repel.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-047",
@@ -657,7 +700,8 @@
     "correct": "Rain, sun, wind, or snow",
     "fact": "Rain, sun, wind, and snow are weather — what the air is doing right now. Climate is the long-term pattern.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-049",
@@ -672,7 +716,8 @@
     "correct": "Slows motion",
     "fact": "Friction is a force that resists motion when two surfaces rub. It slows a sliding book and lets your shoes grip the floor.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-050",
@@ -687,7 +732,8 @@
     "correct": "Gas turns into liquid",
     "fact": "Condensation is the opposite of evaporation: water vapor becomes liquid water again.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-051",
@@ -702,7 +748,8 @@
     "correct": "Coal",
     "fact": "Coal is a nonrenewable resource — it takes millions of years to form and cannot be replaced quickly.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-052",
@@ -717,7 +764,8 @@
     "correct": "Energy can change forms (light, heat, motion)",
     "fact": "Energy is the ability to do work — like moving, heating, or lighting something.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-053",
@@ -732,7 +780,8 @@
     "correct": "Take in oxygen and release carbon dioxide",
     "fact": "Lungs take in oxygen and release carbon dioxide when you breathe. They are the main organs of the respiratory system.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "living"
   },
   {
     "id": "g3-sci-054",
@@ -747,7 +796,8 @@
     "correct": "Where an organism lives and gets what it needs",
     "fact": "A habitat is where an organism lives and gets what it needs to survive. Change the habitat and the living things may have to move or adapt.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-055",
@@ -762,7 +812,8 @@
     "correct": "Plants",
     "fact": "Herbivores eat plants, not meat.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-056",
@@ -777,7 +828,8 @@
     "correct": "Breaks down food for energy and nutrients",
     "fact": "Digestion breaks food into smaller bits your body can absorb for energy and building materials.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-057",
@@ -792,7 +844,8 @@
     "correct": "Eye color often",
     "fact": "Inherited traits like eye color are passed from parents to children through genes.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-058",
@@ -807,7 +860,8 @@
     "correct": "Force",
     "fact": "A force is a push or a pull. Forces can start, stop, speed up, slow down, or change the direction of motion.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-059",
@@ -822,7 +876,8 @@
     "correct": "Air pressure",
     "fact": "A barometer measures air pressure, which helps forecast weather changes.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-060",
@@ -837,7 +892,8 @@
     "correct": "How energy moves between organisms",
     "fact": "A food chain is a simple path of energy. Real ecosystems are food webs — many chains linked together.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "living"
   },
   {
     "id": "g3-sci-061",
@@ -852,7 +908,8 @@
     "correct": "Bounces off a surface",
     "fact": "Reflection is when light bounces off a surface like a mirror.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-062",
@@ -867,7 +924,8 @@
     "correct": "Passed from parents to offspring",
     "fact": "Inherited traits like eye color are passed from parents to children through genes.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-063",
@@ -882,7 +940,8 @@
     "correct": "High or low a sound is",
     "fact": "Pitch is how high or low a sound is — faster vibrations usually mean higher pitch.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-064",
@@ -897,7 +956,8 @@
     "correct": "Rubber",
     "fact": "Insulators like rubber block electricity from flowing where it should not go.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-065",
@@ -912,7 +972,8 @@
     "correct": "Sun",
     "fact": "Earth orbits, or revolves around, the sun about once a year. That trip, plus Earth’s tilt, gives us seasons.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-066",
@@ -927,7 +988,8 @@
     "correct": "Movement of rock/soil by wind, water, or ice",
     "fact": "Erosion is the movement of rock and soil by wind, water, or ice. A river carving a canyon is erosion over a long time.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-068",
@@ -942,7 +1004,8 @@
     "correct": "Iron and some other metals",
     "fact": "Iron and some other metals feel a magnet’s pull. That is why fridge magnets stick to steel doors.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-069",
@@ -957,7 +1020,8 @@
     "correct": "Graduated cylinder",
     "fact": "A graduated cylinder measures liquid volume more accurately than a kitchen cup. Scientists read the meniscus at eye level.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-070",
@@ -972,7 +1036,8 @@
     "correct": "Solid ice",
     "fact": "Freezing is a physical change: H₂O is still water, just in solid form as ice.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "matter"
   },
   {
     "id": "g3-sci-071",
@@ -987,7 +1052,8 @@
     "correct": "Blocking some harmful UV rays",
     "fact": "Ozone high in the atmosphere helps by blocking some harmful UV rays from the sun.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-072",
@@ -1002,7 +1068,8 @@
     "correct": "Sunlight, water, and carbon dioxide",
     "fact": "Photosynthesis needs sunlight, water, and carbon dioxide. Chlorophyll in green leaves captures the light.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "matter"
   },
   {
     "id": "g3-sci-073",
@@ -1017,7 +1084,8 @@
     "correct": "Metal (like copper)",
     "fact": "Conductors like copper metal let electricity flow through them easily.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-074",
@@ -1032,7 +1100,8 @@
     "correct": "Mars",
     "fact": "Mars is called the Red Planet because rusty iron in its soil looks reddish. It is the fourth planet from the sun.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "earth"
   },
   {
     "id": "g3-sci-075",
@@ -1047,7 +1116,8 @@
     "correct": "Holding roots and providing water/nutrients",
     "fact": "Soil holds roots in place and stores water and minerals plants need. Healthy soil is full of living decomposers, not just “dirt.”",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-076",
@@ -1062,7 +1132,8 @@
     "correct": "Variety of living things in an area",
     "fact": "Biodiversity is the variety of living things in an area. More kinds of plants and animals usually make an ecosystem stronger.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-077",
@@ -1077,7 +1148,8 @@
     "correct": "Eating other organisms",
     "fact": "Consumers cannot make their own food. They get energy by eating plants, other animals, or both.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-078",
@@ -1092,7 +1164,8 @@
     "correct": "Vinegar + baking soda making new gas bubbles",
     "fact": "Vinegar and baking soda make new gas bubbles — a chemical change. Melting ice is only a physical change; it is still water.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-079",
@@ -1107,7 +1180,8 @@
     "correct": "Rubber",
     "fact": "Insulators like rubber block electricity from flowing where it should not go.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-080",
@@ -1122,7 +1196,8 @@
     "correct": "Solid, liquid, gas",
     "fact": "Solid, liquid, and gas are the states you meet every day. Plasma is a fourth state, but it is rare on Earth’s surface.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "matter"
   },
   {
     "id": "g3-sci-082",
@@ -1137,7 +1212,8 @@
     "correct": "Some gases trap heat in the atmosphere",
     "fact": "Some gases in the atmosphere trap heat, like a blanket — the greenhouse effect. Earth needs some of it; extra gases can overheat the climate.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-083",
@@ -1152,7 +1228,8 @@
     "correct": "Heart",
     "fact": "The heart pumps blood through your body, delivering oxygen and nutrients to cells.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "living"
   },
   {
     "id": "g3-sci-084",
@@ -1167,7 +1244,8 @@
     "correct": "Earth’s rotation",
     "fact": "Day and night happen because Earth rotates (spins) once about every 24 hours. The side facing the sun has day.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-087",
@@ -1182,7 +1260,8 @@
     "correct": "Oxygen",
     "fact": "People need oxygen from air. Lungs move that oxygen into the blood so cells can release energy from food.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-088",
@@ -1197,7 +1276,8 @@
     "correct": "Gained through experience or teaching",
     "fact": "A learned behavior is something an animal picks up through experience or teaching, not from birth.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-089",
@@ -1212,7 +1292,8 @@
     "correct": "Gravity",
     "fact": "Gravity is the pull toward Earth’s center. It keeps you on the ground and the moon in orbit.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-090",
@@ -1227,7 +1308,8 @@
     "correct": "Copper metal",
     "fact": "Conductors like copper metal let electricity flow through them easily.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-091",
@@ -1242,7 +1324,8 @@
     "correct": "Blend in to hide or hunt",
     "fact": "Camouflage helps animals blend in — blend in to hide or hunt.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-093",
@@ -1257,7 +1340,8 @@
     "correct": "Star",
     "fact": "The sun is a star — a giant ball of hot glowing gas. It looks bigger than other stars only because it is much closer.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-094",
@@ -1272,7 +1356,8 @@
     "correct": "Water",
     "fact": "Rain is liquid water falling from clouds when droplets grow heavy enough. That water came from evaporated lakes, oceans, and plants.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-095",
@@ -1287,7 +1372,8 @@
     "correct": "Both plants and meat",
     "fact": "Omnivores eat both plants and animals.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-096",
@@ -1302,7 +1388,8 @@
     "correct": "Reusing materials and reducing waste",
     "fact": "Recycling turns used materials into new products instead of throwing them away.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-097",
@@ -1317,7 +1404,8 @@
     "correct": "A species dies out completely",
     "fact": "Extinction means every member of a species has died out.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-098",
@@ -1332,7 +1420,8 @@
     "correct": "8",
     "fact": "There are 8 planets in our solar system: Mercury through Neptune. Pluto is now classed as a dwarf planet.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-100",
@@ -1347,7 +1436,8 @@
     "correct": "Remains or traces of ancient life",
     "fact": "Fossils are remains or traces of ancient plants and animals preserved in rock.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-101",
@@ -1362,7 +1452,8 @@
     "correct": "Survive in their environment",
     "fact": "An adaptation is a trait that helps a plant or animal survive in its environment.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-102",
@@ -1377,7 +1468,8 @@
     "correct": "Spins (rotates) once about every 24 hours",
     "fact": "The side of Earth facing the sun has day. As Earth spins, that side turns away and it becomes night.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-103",
@@ -1392,7 +1484,8 @@
     "correct": "They recycle nutrients into ecosystems",
     "fact": "Decomposers break down dead material and return nutrients to the soil — They recycle nutrients into ecosystems.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-104",
@@ -1407,7 +1500,8 @@
     "correct": "Vibrations",
     "fact": "Sound is made by vibrations. Those vibrations travel through air (or water or solids) to your ears.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-105",
@@ -1422,7 +1516,8 @@
     "correct": "A closed path for current",
     "fact": "An electric circuit needs a closed path so current can flow from source through wires and back.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-106",
@@ -1437,7 +1532,8 @@
     "correct": "Organize and understand relationships",
     "fact": "Scientists classify living things to organize them and understand how they are related.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-107",
@@ -1452,7 +1548,8 @@
     "correct": "Bouncing off a surface",
     "fact": "Reflection is when light bounces off a surface like a mirror.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-108",
@@ -1467,7 +1564,8 @@
     "correct": "Evaporation, condensation, precipitation",
     "fact": "The water cycle is evaporation, condensation, and precipitation (and often collection). The same water keeps moving around Earth.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "earth"
   },
   {
     "id": "g3-sci-109",
@@ -1482,7 +1580,8 @@
     "correct": "Basic unit of life",
     "fact": "A cell is the basic unit of life. Every living thing is made of one cell or many cells.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-110",
@@ -1497,7 +1596,8 @@
     "correct": "Meat",
     "fact": "Carnivores are animals that eat other animals, so they mainly eat meat.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "living"
   },
   {
     "id": "g3-sci-111",
@@ -1512,7 +1612,8 @@
     "correct": "Earth’s rotation",
     "fact": "Day and night happen because Earth rotates (spins) once about every 24 hours. The side facing the sun has day.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-112",
@@ -1527,7 +1628,8 @@
     "correct": "We see different parts of the moon’s lit half as it orbits Earth",
     "fact": "The moon is always half-lit by the sun. From Earth we see more or less of that lit half during the month — new, crescent, quarter, full.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-113",
@@ -1542,7 +1644,8 @@
     "correct": "We see different parts of the lit half as the moon orbits Earth",
     "fact": "Moon phases happen because we see different parts of the moon’s sunlit half as the moon orbits Earth. The moon is not actually changing shape.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-114",
@@ -1557,7 +1660,8 @@
     "correct": "Oxygen",
     "fact": "Plants release oxygen during photosynthesis. That is the same oxygen animals and people breathe.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-115",
@@ -1572,7 +1676,8 @@
     "correct": "A major body change in a life cycle",
     "fact": "Metamorphosis is a major body change in an animal's life cycle, like a caterpillar becoming a butterfly.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-116",
@@ -1587,7 +1692,8 @@
     "correct": "Spins (rotates)",
     "fact": "Earth spins like a top. When your part of Earth turns toward the sun it is day; when it turns away it is night.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-117",
@@ -1602,7 +1708,8 @@
     "correct": "Gas",
     "fact": "Heat gives water particles enough energy to fly into the air as gas. That is evaporation.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-118",
@@ -1617,7 +1724,8 @@
     "correct": "Thermometer",
     "fact": "A thermometer measures how hot or cold something is, in degrees Fahrenheit or Celsius.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-119",
@@ -1632,7 +1740,8 @@
     "correct": "Plants (make their own food)",
     "fact": "Producers make their own food, usually plants using sunlight (photosynthesis). They start almost every food chain.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-120",
@@ -1647,7 +1756,8 @@
     "correct": "Solid, liquid, gas",
     "fact": "Three common states of matter are solid, liquid, and gas. Heat or cold can change water among ice, liquid, and vapor.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-fill001",
@@ -1662,7 +1772,8 @@
     "correct": "Leaves",
     "fact": "Leaves contain chlorophyll, which catches sunlight so the plant can make sugar from carbon dioxide and water.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-fill002",
@@ -1677,7 +1788,8 @@
     "correct": "Herbivore",
     "fact": "Herbivores such as deer and rabbits eat plants. Carnivores eat meat; omnivores eat both.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-fill003",
@@ -1692,7 +1804,8 @@
     "correct": "Evaporation",
     "fact": "Evaporation is liquid water becoming gas. Heat speeds it up — puddles disappear on a sunny day.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-fill004",
@@ -1707,7 +1820,8 @@
     "correct": "24 hours",
     "fact": "One full spin is one day — about 24 hours — and that spin is why we have day and night.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-fill005",
@@ -1722,7 +1836,8 @@
     "correct": "Copper wire",
     "fact": "Metals like copper let electric current flow. Rubber, wood, and plastic are insulators that block current.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-fill006",
@@ -1737,7 +1852,8 @@
     "correct": "Holds water and minerals for roots",
     "fact": "Roots take water and minerals from soil. Without soil (or another growing medium), most land plants cannot thrive.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
   },
   {
     "id": "g3-sci-fill007",
@@ -1752,7 +1868,8 @@
     "correct": "Wind",
     "fact": "Wind keeps blowing, so we can use it again and again. Coal and oil take millions of years to form.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-fill008",
@@ -1767,7 +1884,8 @@
     "correct": "Have hair or fur and feed milk to their young",
     "fact": "Dogs, whales, and humans are mammals: hair or fur, and babies drink milk.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "living"
   },
   {
     "id": "g3-sci-fill009",
@@ -1782,7 +1900,8 @@
     "correct": "Slows things down when surfaces rub",
     "fact": "When two surfaces rub, friction works against the motion — that is why a rolling ball eventually stops.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "matter"
   },
   {
     "id": "g3-sci-fill010",
@@ -1797,6 +1916,487 @@
     "correct": "Reflects sunlight",
     "fact": "The moon does not make light. We see the part that sunlight is hitting.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade3-science-living-039",
+    "question": "Which body covering do birds have that no other animal group has?",
+    "type": "multiple",
+    "options": [
+      "Feathers",
+      "Fur",
+      "Wet slimy skin",
+      "Hard outer shells"
+    ],
+    "correct": "Feathers",
+    "fact": "Birds are the animals with feathers. Feathers help many of them fly and help them stay warm.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "living"
+  },
+  {
+    "id": "grade3-science-living-040",
+    "question": "Fish take oxygen from water with which body part?",
+    "type": "multiple",
+    "options": [
+      "Gills",
+      "Lungs",
+      "Feathers",
+      "Roots"
+    ],
+    "correct": "Gills",
+    "fact": "Fish use gills to take oxygen from water. People use lungs to take oxygen from air.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "living"
+  },
+  {
+    "id": "grade3-science-living-041",
+    "question": "How many legs does an insect have?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "8",
+      "4",
+      "2"
+    ],
+    "correct": "6",
+    "fact": "Insects have six legs and three body parts: the head, the thorax, and the abdomen.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "living"
+  },
+  {
+    "id": "grade3-science-living-042",
+    "question": "How many legs does a spider have?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "6",
+      "4",
+      "10"
+    ],
+    "correct": "8",
+    "fact": "Spiders have eight legs. They are not insects. Insects have six legs.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "living"
+  },
+  {
+    "id": "grade3-science-living-043",
+    "question": "A frog belongs to which group of animals?",
+    "type": "multiple",
+    "options": [
+      "Amphibians",
+      "Birds",
+      "Fish",
+      "Reptiles"
+    ],
+    "correct": "Amphibians",
+    "fact": "Frogs are amphibians. Young frogs begin life in water, and many adults can live on land.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "living"
+  },
+  {
+    "id": "grade3-science-living-044",
+    "question": "A snake belongs to which group of animals?",
+    "type": "multiple",
+    "options": [
+      "Reptiles",
+      "Amphibians",
+      "Birds",
+      "Mammals"
+    ],
+    "correct": "Reptiles",
+    "fact": "Snakes are reptiles. Reptiles have dry scales and breathe with lungs.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "living"
+  },
+  {
+    "id": "grade3-science-living-045",
+    "question": "Green plants use which of these to make their food?",
+    "type": "multiple",
+    "options": [
+      "Sunlight",
+      "Moonlight",
+      "Rocks",
+      "Sound"
+    ],
+    "correct": "Sunlight",
+    "fact": "Green plants use sunlight, along with water and air, to make food. That process is called photosynthesis.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "living"
+  },
+  {
+    "id": "grade3-science-living-046",
+    "question": "What green substance in leaves captures sunlight?",
+    "type": "multiple",
+    "options": [
+      "Chlorophyll",
+      "Blood",
+      "Sand",
+      "Feathers"
+    ],
+    "correct": "Chlorophyll",
+    "fact": "Chlorophyll is the green substance in leaves. It captures sunlight so the plant can make food.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "living"
+  },
+  {
+    "id": "grade3-science-living-047",
+    "question": "Which organ pumps blood through the body?",
+    "type": "multiple",
+    "options": [
+      "The heart",
+      "The stomach",
+      "The lungs",
+      "The skin"
+    ],
+    "correct": "The heart",
+    "fact": "The heart is a muscle that pumps blood through the body. The blood carries food and oxygen to the cells.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "living"
+  },
+  {
+    "id": "grade3-science-living-048",
+    "question": "Which organs bring air into the human body?",
+    "type": "multiple",
+    "options": [
+      "The lungs",
+      "The kidneys",
+      "The ears",
+      "The bones"
+    ],
+    "correct": "The lungs",
+    "fact": "The lungs take air into the body. Oxygen from that air passes into the blood.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "living"
+  },
+  {
+    "id": "grade3-science-living-049",
+    "question": "An animal that eats plants is called what?",
+    "type": "multiple",
+    "options": [
+      "An herbivore",
+      "A carnivore",
+      "A mineral",
+      "A fossil"
+    ],
+    "correct": "An herbivore",
+    "fact": "An herbivore eats plants. A cow is an herbivore. A carnivore eats other animals.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "living"
+  },
+  {
+    "id": "grade3-science-living-050",
+    "question": "An animal that eats other animals is called what?",
+    "type": "multiple",
+    "options": [
+      "A carnivore",
+      "An herbivore",
+      "A producer",
+      "A mineral"
+    ],
+    "correct": "A carnivore",
+    "fact": "A carnivore eats other animals. A lion is a carnivore. Plants are producers because they make their own food.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "living"
+  },
+  {
+    "id": "grade3-science-earth-039",
+    "question": "About how long does Earth take to orbit the sun one time?",
+    "type": "multiple",
+    "options": [
+      "About 365 days",
+      "About 1 day",
+      "About 30 days",
+      "About 7 days"
+    ],
+    "correct": "About 365 days",
+    "fact": "Earth travels around the sun once in about 365 days. That trip is one year.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade3-science-earth-040",
+    "question": "What does the moon orbit?",
+    "type": "multiple",
+    "options": [
+      "Earth",
+      "Mars",
+      "A comet",
+      "The ocean floor"
+    ],
+    "correct": "Earth",
+    "fact": "The moon orbits Earth. Earth and the moon together orbit the sun.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade3-science-earth-041",
+    "question": "Where does the moon's light come from?",
+    "type": "multiple",
+    "options": [
+      "It reflects sunlight",
+      "It burns like the sun",
+      "It is a hole in the sky",
+      "City lights inside the moon"
+    ],
+    "correct": "It reflects sunlight",
+    "fact": "The moon does not make its own light. We see it because it reflects light from the sun.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade3-science-earth-042",
+    "question": "The sun is which kind of object?",
+    "type": "multiple",
+    "options": [
+      "A star",
+      "A planet",
+      "A moon",
+      "A comet"
+    ],
+    "correct": "A star",
+    "fact": "The sun is a star. It is much closer to Earth than the other stars, so it looks large and bright.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade3-science-earth-043",
+    "question": "How many planets orbit our sun?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "5",
+      "9",
+      "12"
+    ],
+    "correct": "8",
+    "fact": "Eight planets orbit our sun. Pluto is called a dwarf planet, not one of those eight.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade3-science-earth-044",
+    "question": "Water turning into vapor and rising into the air is called what?",
+    "type": "multiple",
+    "options": [
+      "Evaporation",
+      "Freezing",
+      "Erosion",
+      "Digestion"
+    ],
+    "correct": "Evaporation",
+    "fact": "Evaporation is water turning into vapor and rising into the air. Heat from the sun speeds it up.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade3-science-earth-045",
+    "question": "Water vapor cooling into tiny droplets to form clouds is called what?",
+    "type": "multiple",
+    "options": [
+      "Condensation",
+      "Evaporation",
+      "Eruption",
+      "Photosynthesis"
+    ],
+    "correct": "Condensation",
+    "fact": "Condensation happens when water vapor cools and becomes tiny droplets. Those droplets make clouds.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade3-science-earth-046",
+    "question": "Rain, snow, and hail falling from clouds is called what?",
+    "type": "multiple",
+    "options": [
+      "Precipitation",
+      "Evaporation",
+      "Rotation",
+      "Friction"
+    ],
+    "correct": "Precipitation",
+    "fact": "Precipitation is water falling from clouds as rain, snow, sleet, or hail.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade3-science-earth-047",
+    "question": "Rock that forms when melted rock cools is called what?",
+    "type": "multiple",
+    "options": [
+      "Igneous rock",
+      "Sedimentary rock",
+      "A cloud",
+      "A fossil"
+    ],
+    "correct": "Igneous rock",
+    "fact": "Igneous rock forms when melted rock cools and hardens. Lava from a volcano can become igneous rock.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade3-science-earth-048",
+    "question": "Rock that forms from layers of sand, mud, or shells is called what?",
+    "type": "multiple",
+    "options": [
+      "Sedimentary rock",
+      "Igneous rock",
+      "A mammal",
+      "Steam"
+    ],
+    "correct": "Sedimentary rock",
+    "fact": "Sedimentary rock forms when bits of sand, mud, or shells pile up in layers and harden.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade3-science-earth-049",
+    "question": "Rock changed by great heat and pressure is called what?",
+    "type": "multiple",
+    "options": [
+      "Metamorphic rock",
+      "A glacier",
+      "A comet",
+      "A habitat"
+    ],
+    "correct": "Metamorphic rock",
+    "fact": "Metamorphic rock is rock that heat and pressure have changed. Marble began as another kind of rock.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade3-science-earth-050",
+    "question": "A trace of an ancient living thing saved in rock is called what?",
+    "type": "multiple",
+    "options": [
+      "A fossil",
+      "A magnet",
+      "A tide",
+      "A comet"
+    ],
+    "correct": "A fossil",
+    "fact": "A fossil is the preserved trace of an ancient living thing, such as a shell, a bone, or a footprint in rock.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "grade3-science-matter-045",
+    "question": "Ice is water in which state?",
+    "type": "multiple",
+    "options": [
+      "Solid",
+      "Gas",
+      "Light",
+      "Sound"
+    ],
+    "correct": "Solid",
+    "fact": "Ice is solid water. The particles are held in a firm shape until the ice melts.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "matter"
+  },
+  {
+    "id": "grade3-science-matter-046",
+    "question": "Water you can pour from a cup is in which state?",
+    "type": "multiple",
+    "options": [
+      "Liquid",
+      "Solid",
+      "A shadow",
+      "A sound"
+    ],
+    "correct": "Liquid",
+    "fact": "Liquid water takes the shape of its container and can be poured. Ice is the solid form of the same substance.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "matter"
+  },
+  {
+    "id": "grade3-science-matter-047",
+    "question": "Invisible water vapor is water in which state?",
+    "type": "multiple",
+    "options": [
+      "Gas",
+      "Solid",
+      "A rock",
+      "A magnet"
+    ],
+    "correct": "Gas",
+    "fact": "Water vapor is water in the gas state, and it is invisible. The white cloud above a kettle is tiny liquid droplets that formed when that vapor cooled.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "matter"
+  },
+  {
+    "id": "grade3-science-matter-048",
+    "question": "Melting changes a solid into what?",
+    "type": "multiple",
+    "options": [
+      "A liquid",
+      "A sound",
+      "A shadow",
+      "A direction on a map"
+    ],
+    "correct": "A liquid",
+    "fact": "Melting changes a solid into a liquid. Ice melting into water is a common example.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "matter"
+  },
+  {
+    "id": "grade3-science-matter-049",
+    "question": "Freezing changes a liquid into what?",
+    "type": "multiple",
+    "options": [
+      "A solid",
+      "A sound",
+      "A shadow",
+      "A map symbol"
+    ],
+    "correct": "A solid",
+    "fact": "Freezing changes a liquid into a solid. Water left below its freezing point becomes ice.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "matter"
+  },
+  {
+    "id": "grade3-science-matter-050",
+    "question": "A magnet attracts which of these materials?",
+    "type": "multiple",
+    "options": [
+      "Iron",
+      "Wood",
+      "Plastic",
+      "Glass"
+    ],
+    "correct": "Iron",
+    "fact": "A magnet attracts iron and some other metals. It does not attract wood, plastic, or glass.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "matter"
   }
 ]

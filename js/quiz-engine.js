@@ -3,8 +3,10 @@
 import { shuffle } from './utils.js';
 import { normalizeTier } from './content-policy.js';
 
-/** How many questions each Learning / Test session draws from the full bank */
-export const SESSION_QUESTION_COUNT = 15;
+/** Learning is a short practice set. Test stays a longer mixed round. */
+export const LEARN_QUESTION_COUNT = 10;
+export const TEST_QUESTION_COUNT = 15;
+export const SESSION_QUESTION_COUNT = TEST_QUESTION_COUNT;
 
 /** How many recent question IDs to remember per grade/subject (anti-repeat) */
 export const RECENT_MEMORY_SIZE = 45;
@@ -18,7 +20,8 @@ export const SESSION_FOUNDATION_TARGET = 2;
 /** Grade 3+ and grade 2 start on medium so the first items are not K-easy. */
 export function startingDifficultyForGrade(gradeKey) {
   const g = String(gradeKey || '');
-  if (g === 'prek' || g === 'grade1') return 1;
+  if (g === 'prek' || g === 'grade1' || g === 'bible-kids' || g === 'bible-easy') return 1;
+  if (g === 'bible-hard') return 3;
   return 2;
 }
 
@@ -61,6 +64,24 @@ function normalizeDifficulty(q) {
   return 1;
 }
 
+/** Stem + id index, once per bank array. Safe because session code does not mutate questions. */
+const bankMeta = new WeakMap();
+
+function metaForBank(bank) {
+  let meta = bankMeta.get(bank);
+  if (meta) return meta;
+  const byId = new Map();
+  const stemById = new Map();
+  for (const q of bank) {
+    if (!q || q.id == null || byId.has(q.id)) continue;
+    byId.set(q.id, q);
+    stemById.set(q.id, questionStem(q));
+  }
+  meta = { byId, stemById };
+  bankMeta.set(bank, meta);
+  return meta;
+}
+
 /** Normalize question text for near-duplicate detection (ignores "Set 2" style labels). */
 export function questionStem(q) {
   const text = typeof q === 'string' ? q : (q?.question || '');
@@ -90,16 +111,16 @@ export function pickAdaptiveQuestion(bank, {
 
   const used = usedIds instanceof Set ? usedIds : new Set(usedIds);
   const recent = new Set(recentIds);
+  const { stemById } = metaForBank(bank);
   // Block exact id reuse AND near-duplicate wording (e.g. old "Set 2" clones)
-  const usedStems = new Set(
-    [...used].map(id => {
-      const match = bank.find(q => q && q.id === id);
-      return match ? questionStem(match) : '';
-    }).filter(Boolean)
-  );
+  const usedStems = new Set();
+  for (const id of used) {
+    const stem = stemById.get(id);
+    if (stem) usedStems.add(stem);
+  }
   const available = bank.filter(q => {
     if (!q || q.id == null || used.has(q.id)) return false;
-    const s = questionStem(q);
+    const s = stemById.get(q.id);
     if (s && usedStems.has(s)) return false;
     return true;
   });
@@ -212,8 +233,9 @@ export class QuizEngine {
     if (this.missedOnly && this.preferMissedIds.length && Array.isArray(bank)) {
       const picked = [];
       const seen = new Set();
+      const { byId } = metaForBank(bank);
       for (const id of this.preferMissedIds) {
-        const q = bank.find(item => item && item.id === id);
+        const q = byId.get(id);
         if (!q || seen.has(q.id)) continue;
         seen.add(q.id);
         picked.push(q);
@@ -274,9 +296,10 @@ export class QuizEngine {
   seedPreferMissedQuestions() {
     if (!this.adaptive || !this.bank?.length || !this.preferMissedIds.length) return;
 
+    const { byId } = metaForBank(this.bank);
     for (const id of this.preferMissedIds) {
       if (this.questions.length >= this.totalPlanned()) break;
-      const q = this.bank.find(item => item && item.id === id);
+      const q = byId.get(id);
       if (!q || this.usedIds.has(q.id)) continue;
       const stem = questionStem(q);
       if (stem && this.usedStems.has(stem)) continue;
@@ -462,13 +485,42 @@ export class QuizEngine {
   }
 }
 
-export async function loadQuestions(grade, subject) {
-  try {
-    const res = await fetch(`data/${grade}/${subject}.json`);
-    if (!res.ok) throw new Error('Not found');
-    return await res.json();
-  } catch (e) {
-    console.warn(`No questions yet for ${grade}/${subject}`, e);
-    return [];
-  }
+const questionLoads = new Map();
+
+async function loadQuestionBank(key, url, warnLabel) {
+  const pending = questionLoads.get(key);
+  if (pending) return pending;
+  const job = (async () => {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Not found');
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : [];
+      if (!list.length) questionLoads.delete(key);
+      return list;
+    } catch (e) {
+      questionLoads.delete(key);
+      console.warn(warnLabel, e);
+      return [];
+    }
+  })();
+  questionLoads.set(key, job);
+  return job;
+}
+
+export function loadQuestions(grade, subject) {
+  return loadQuestionBank(
+    `grade:${grade}/${subject}`,
+    `data/${grade}/${subject}.json`,
+    `No questions yet for ${grade}/${subject}`
+  );
+}
+
+/** Bible Trivia banks live beside the grade folders, not inside one. */
+export function loadBibleQuestions(level) {
+  return loadQuestionBank(
+    `bible:${level}`,
+    `data/bible/${level}.json`,
+    `No Bible questions for ${level}`
+  );
 }

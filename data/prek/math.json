@@ -12,7 +12,8 @@
     "correct": "9",
     "fact": "5 + 4 = 9. Addition puts two amounts together: start at 5 and count on 4 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-002",
@@ -27,7 +28,8 @@
     "correct": "4",
     "fact": "Numbers go in order on a number line. The number before 5 is 4, which is 1 less than 5.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-003",
@@ -42,7 +44,8 @@
     "correct": "4",
     "fact": "1 + 3 = 4. Addition puts two amounts together: start at 1 and count on 3 more.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-004",
@@ -57,7 +60,8 @@
     "correct": "7",
     "fact": "2 + 5 = 7. Addition puts two amounts together: start at 2 and count on 5 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-005",
@@ -72,7 +76,8 @@
     "correct": "1",
     "fact": "Numbers go in order on a number line. The number before 2 is 1, which is 1 less than 2.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-006",
@@ -87,7 +92,8 @@
     "correct": "5",
     "fact": "Numbers go in order on a number line. The number before 6 is 5, which is 1 less than 6.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-007",
@@ -102,7 +108,8 @@
     "correct": "3",
     "fact": "When you count up by 1, the next number after 2 is 3. Each step to the right on a number line adds 1.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-008",
@@ -115,7 +122,8 @@
     "correct": "9",
     "fact": "9 is farther to the right on the number line than the other number, so it is greater.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-009",
@@ -130,7 +138,8 @@
     "correct": "4",
     "fact": "A square has 4 equal sides and 4 right-angle corners.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-010",
@@ -145,7 +154,8 @@
     "correct": "4",
     "fact": "4 + 0 = 4. Adding zero does not change a number — it is the identity for addition.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-011",
@@ -160,7 +170,8 @@
     "correct": "Square",
     "fact": "A square has four equal sides and four equal corners. A rectangle also has four corners, but only a square’s sides are all the same length.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-012",
@@ -175,7 +186,8 @@
     "correct": "3",
     "fact": "3 + 0 = 3. Adding zero does not change a number — it is the identity for addition.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-013",
@@ -190,7 +202,8 @@
     "correct": "3",
     "fact": "1 + 2 = 3. Addition puts two amounts together: start at 1 and count on 2 more.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-014",
@@ -205,7 +218,8 @@
     "correct": "2",
     "fact": "When you count up by 1, the next number after 1 is 2. Each step to the right on a number line adds 1.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-015",
@@ -220,7 +234,8 @@
     "correct": "1",
     "fact": "0 + 1 = 1. Adding zero does not change a number — it is the identity for addition.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-016",
@@ -235,7 +250,8 @@
     "correct": "6",
     "fact": "2 + 4 = 6. Addition puts two amounts together: start at 2 and count on 4 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-017",
@@ -250,7 +266,8 @@
     "correct": "5",
     "fact": "5 + 0 = 5. Adding zero does not change a number — it is the identity for addition.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-018",
@@ -265,7 +282,8 @@
     "correct": "4",
     "fact": "3 + 1 = 4. Addition puts two amounts together: start at 3 and count on 1 more.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-019",
@@ -280,7 +298,8 @@
     "correct": "2",
     "fact": "0 + 2 = 2. Adding zero does not change a number — it is the identity for addition.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-020",
@@ -295,7 +314,8 @@
     "correct": "5",
     "fact": "0 + 5 = 5. Adding zero does not change a number — it is the identity for addition.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-021",
@@ -310,7 +330,8 @@
     "correct": "6",
     "fact": "Numbers go in order on a number line. The number before 7 is 6, which is 1 less than 7.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-022",
@@ -325,7 +346,8 @@
     "correct": "Triangle",
     "fact": "A triangle has 3 corners (vertices) and 3 sides. If a shape has 3 corners, look for the matching name — here, Triangle.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-023",
@@ -340,7 +362,8 @@
     "correct": "2",
     "fact": "2 + 0 = 2. Adding zero does not change a number — it is the identity for addition.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-024",
@@ -355,7 +378,8 @@
     "correct": "7",
     "fact": "5 + 2 = 7. Addition puts two amounts together: start at 5 and count on 2 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-025",
@@ -368,7 +392,8 @@
     "correct": "3",
     "fact": "3 is farther to the right on the number line than the other number, so it is greater.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-026",
@@ -383,7 +408,8 @@
     "correct": "5",
     "fact": "3 + 2 = 5. Addition puts two amounts together: start at 3 and count on 2 more.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-027",
@@ -398,7 +424,8 @@
     "correct": "4",
     "fact": "0 + 4 = 4. Adding zero does not change a number — it is the identity for addition.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-028",
@@ -413,7 +440,8 @@
     "correct": "8",
     "fact": "5 + 3 = 8. Addition puts two amounts together: start at 5 and count on 3 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-029",
@@ -428,7 +456,8 @@
     "correct": "4",
     "fact": "A rectangle has 4 sides and 4 right angles. Opposite sides are equal.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-030",
@@ -443,7 +472,8 @@
     "correct": "7",
     "fact": "Numbers go in order on a number line. The number before 8 is 7, which is 1 less than 8.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-031",
@@ -458,7 +488,8 @@
     "correct": "10",
     "fact": "5 + 5 = 10. A double is two of the same number added together.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-032",
@@ -473,7 +504,8 @@
     "correct": "7",
     "fact": "3 + 4 = 7. Addition puts two amounts together: start at 3 and count on 4 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-033",
@@ -488,7 +520,8 @@
     "correct": "8",
     "fact": "4 + 4 = 8. A double is two of the same number added together.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-034",
@@ -503,7 +536,8 @@
     "correct": "5",
     "fact": "4 + 1 = 5. Addition puts two amounts together: start at 4 and count on 1 more.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-035",
@@ -516,7 +550,8 @@
     "correct": "6",
     "fact": "6 is farther to the right on the number line than the other number, so it is greater.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-036",
@@ -529,7 +564,8 @@
     "correct": "9",
     "fact": "9 is farther to the right on the number line than the other number, so it is greater.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-037",
@@ -544,7 +580,8 @@
     "correct": "1",
     "fact": "When you count up by 1, the next number after 0 is 1. Each step to the right on a number line adds 1.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-038",
@@ -559,7 +596,8 @@
     "correct": "0",
     "fact": "Numbers go in order on a number line. The number before 1 is 0, which is 1 less than 1.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-039",
@@ -574,7 +612,8 @@
     "correct": "8",
     "fact": "When you count up by 1, the next number after 7 is 8. Each step to the right on a number line adds 1.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-040",
@@ -589,7 +628,8 @@
     "correct": "9",
     "fact": "When you count up by 1, the next number after 8 is 9. Each step to the right on a number line adds 1.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-041",
@@ -604,7 +644,8 @@
     "correct": "5",
     "fact": "When you count up by 1, the next number after 4 is 5. Each step to the right on a number line adds 1.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-042",
@@ -619,7 +660,8 @@
     "correct": "7",
     "fact": "4 + 3 = 7. Addition puts two amounts together: start at 4 and count on 3 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-043",
@@ -634,7 +676,8 @@
     "correct": "8",
     "fact": "Numbers go in order on a number line. The number before 9 is 8, which is 1 less than 9.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-044",
@@ -649,7 +692,8 @@
     "correct": "2",
     "fact": "1 + 1 = 2. A double is two of the same number added together.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-045",
@@ -662,7 +706,8 @@
     "correct": "4",
     "fact": "4 is farther to the right on the number line than the other number, so it is greater.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-046",
@@ -675,7 +720,8 @@
     "correct": "5",
     "fact": "5 is farther to the right on the number line than the other number, so it is greater.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-047",
@@ -690,7 +736,8 @@
     "correct": "7",
     "fact": "When you count up by 1, the next number after 6 is 7. Each step to the right on a number line adds 1.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-048",
@@ -705,7 +752,8 @@
     "correct": "6",
     "fact": "When you count up by 1, the next number after 5 is 6. Each step to the right on a number line adds 1.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-049",
@@ -720,7 +768,8 @@
     "correct": "3",
     "fact": "Numbers go in order on a number line. The number before 4 is 3, which is 1 less than 4.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-050",
@@ -735,7 +784,8 @@
     "correct": "3",
     "fact": "0 + 3 = 3. Adding zero does not change a number — it is the identity for addition.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-051",
@@ -750,7 +800,8 @@
     "correct": "2",
     "fact": "Numbers go in order on a number line. The number before 3 is 2, which is 1 less than 3.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-052",
@@ -765,7 +816,8 @@
     "correct": "5",
     "fact": "2 + 3 = 5. Addition puts two amounts together: start at 2 and count on 3 more.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-053",
@@ -780,7 +832,8 @@
     "correct": "10",
     "fact": "When you count up by 1, the next number after 9 is 10. Each step to the right on a number line adds 1.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-054",
@@ -793,7 +846,8 @@
     "correct": "8",
     "fact": "8 is farther to the right on the number line than the other number, so it is greater.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-055",
@@ -808,7 +862,8 @@
     "correct": "4",
     "fact": "When you count up by 1, the next number after 3 is 4. Each step to the right on a number line adds 1.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-056",
@@ -823,7 +878,8 @@
     "correct": "They are equal",
     "fact": "5 and 5 are the same amount, so they are equal. The equal sign = means “is the same as.”",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-057",
@@ -838,7 +894,8 @@
     "correct": "9",
     "fact": "Numbers go in order on a number line. The number before 10 is 9, which is 1 less than 10.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-058",
@@ -853,7 +910,8 @@
     "correct": "1",
     "fact": "1 + 0 = 1. Adding zero does not change a number — it is the identity for addition.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-059",
@@ -868,7 +926,8 @@
     "correct": "5",
     "fact": "1 + 4 = 5. Addition puts two amounts together: start at 1 and count on 4 more.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-060",
@@ -883,7 +942,8 @@
     "correct": "6",
     "fact": "6 − 0 = 6. Subtracting zero leaves the number unchanged.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "prek-math-061",
@@ -898,7 +958,8 @@
     "correct": "6",
     "fact": "5 + 1 = 6. Addition puts two amounts together: start at 5 and count on 1 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-062",
@@ -913,7 +974,8 @@
     "correct": "6",
     "fact": "1 + 5 = 6. Addition puts two amounts together: start at 1 and count on 5 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-063",
@@ -928,7 +990,8 @@
     "correct": "3",
     "fact": "A triangle has 3 sides and 3 corners. The prefix tri- means three (tricycle, triceratops).",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-064",
@@ -943,7 +1006,8 @@
     "correct": "3",
     "fact": "2 + 1 = 3. Addition puts two amounts together: start at 2 and count on 1 more.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-065",
@@ -958,7 +1022,8 @@
     "correct": "They are equal",
     "fact": "7 and 7 are the same amount, so they are equal. The equal sign = means “is the same as.”",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-066",
@@ -971,7 +1036,8 @@
     "correct": "7",
     "fact": "7 is farther to the right on the number line than the other number, so it is greater.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-067",
@@ -986,7 +1052,8 @@
     "correct": "6",
     "fact": "3 + 3 = 6. A double is two of the same number added together.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-068",
@@ -1001,7 +1068,8 @@
     "correct": "6",
     "fact": "4 + 2 = 6. Addition puts two amounts together: start at 4 and count on 2 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-069",
@@ -1016,7 +1084,8 @@
     "correct": "0",
     "fact": "0 + 0 = 0. Adding zero does not change a number — it is the identity for addition.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-070",
@@ -1031,7 +1100,8 @@
     "correct": "Circle",
     "fact": "A circle is the flat shape of a ball. A sphere is the 3-D ball itself; a circle is the round face you draw on paper.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-071",
@@ -1046,7 +1116,8 @@
     "correct": "9",
     "fact": "4 + 5 = 9. Addition puts two amounts together: start at 4 and count on 5 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-072",
@@ -1061,7 +1132,8 @@
     "correct": "8",
     "fact": "3 + 5 = 8. Addition puts two amounts together: start at 3 and count on 5 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-073",
@@ -1076,7 +1148,8 @@
     "correct": "0",
     "fact": "A circle is a round curve — it has 0 straight sides and 0 corners. Every point on it is the same distance from the center.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "prek-math-074",
@@ -1091,7 +1164,8 @@
     "correct": "4",
     "fact": "2 + 2 = 4. A double is two of the same number added together.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "prek-math-075",
@@ -1106,6 +1180,7 @@
     "correct": "8",
     "fact": "An octagon has 8 sides — like a stop sign.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   }
 ]

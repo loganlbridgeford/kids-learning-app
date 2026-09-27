@@ -12,7 +12,8 @@
     "correct": "Odd",
     "fact": "Even numbers split into two equal groups (they end in 0, 2, 4, 6, or 8). 17 ends in 7, so it is odd.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g2-math-002",
@@ -27,7 +28,8 @@
     "correct": "45",
     "fact": "9 × 5 = 45. Multiplication is repeated addition: 9 groups of 5 (or 5 groups of 9).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-003",
@@ -42,7 +44,8 @@
     "correct": "89",
     "fact": "71 + 18 = 89. Addition puts two amounts together: start at 71 and count on 18 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-004",
@@ -57,7 +60,8 @@
     "correct": "63",
     "fact": "45 + 18 = 63. Addition puts two amounts together: start at 45 and count on 18 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-005",
@@ -72,7 +76,8 @@
     "correct": "49",
     "fact": "99 − 50 = 49. Subtraction takes away: start with 99 and remove 50.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-006",
@@ -87,7 +92,8 @@
     "correct": "5",
     "fact": "15 ÷ 3 = 5. Division asks how many groups of 3 fit into 15 — here exactly 5 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g2-math-007",
@@ -102,7 +108,8 @@
     "correct": "70",
     "fact": "29 + 41 = 70. Addition puts two amounts together: start at 29 and count on 41 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-008",
@@ -117,7 +124,8 @@
     "correct": "18",
     "fact": "9 × 2 = 18. Multiplication is repeated addition: 9 groups of 2 (or 2 groups of 9).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-009",
@@ -132,7 +140,8 @@
     "correct": "44",
     "fact": "Ten more means add one ten. The tens digit goes up by 1: 34 → 44. The ones digit stays 4.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-010",
@@ -147,7 +156,8 @@
     "correct": "5",
     "fact": "10 ÷ 2 = 5. Division asks how many groups of 2 fit into 10 — here exactly 5 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g2-math-011",
@@ -162,7 +172,8 @@
     "correct": "97",
     "fact": "88 + 9 = 97. Addition puts two amounts together: start at 88 and count on 9 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-012",
@@ -177,7 +188,8 @@
     "correct": "73",
     "fact": "56 + 17 = 73. Addition puts two amounts together: start at 56 and count on 17 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-013",
@@ -192,7 +204,8 @@
     "correct": "40",
     "fact": "Ten less means subtract one ten. 50 has 5 tens; take one ten away and you have 4 tens: 40.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-014",
@@ -207,7 +220,8 @@
     "correct": "25",
     "fact": "5 × 5 = 25. Multiplication is repeated addition: 5 groups of 5 (or 5 groups of 5).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-015",
@@ -220,7 +234,8 @@
     "correct": "74",
     "fact": "74 is farther to the right on the number line than the other number, so it is greater.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g2-math-016",
@@ -235,7 +250,8 @@
     "correct": "24",
     "fact": "A day is 24 hours — one full spin of Earth. Clocks count 12 hours twice (a.m. and p.m.) to make those 24.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "number"
   },
   {
     "id": "g2-math-017",
@@ -250,7 +266,8 @@
     "correct": "16",
     "fact": "8 × 2 = 16. Multiplication is repeated addition: 8 groups of 2 (or 2 groups of 8).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-018",
@@ -265,7 +282,8 @@
     "correct": "30",
     "fact": "Look at the ones digit of 32. It is 2 (less than 5), so 32 rounds down to 30.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g2-math-019",
@@ -280,7 +298,8 @@
     "correct": "10",
     "fact": "5 × 2 = 10. Multiplication is repeated addition: 5 groups of 2 (or 2 groups of 5).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-020",
@@ -295,7 +314,8 @@
     "correct": "81",
     "fact": "36 + 45 = 81. Addition puts two amounts together: start at 36 and count on 45 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-021",
@@ -310,7 +330,8 @@
     "correct": "29",
     "fact": "47 − 18 = 29. Subtraction takes away: start with 47 and remove 18.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-022",
@@ -325,7 +346,8 @@
     "correct": "40",
     "fact": "8 × 5 = 40. Multiplication is repeated addition: 8 groups of 5 (or 5 groups of 8).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-023",
@@ -340,7 +362,8 @@
     "correct": "59",
     "fact": "88 − 29 = 59. Subtraction takes away: start with 88 and remove 29.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-024",
@@ -355,7 +378,8 @@
     "correct": "50 + 3",
     "fact": "53 is 5 tens and 3 ones. Expanded form writes the value of each digit: 50 + 3.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-025",
@@ -370,7 +394,8 @@
     "correct": "4",
     "fact": "24 ÷ 6 = 4. Division asks how many groups of 6 fit into 24 — here exactly 4 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g2-math-026",
@@ -385,7 +410,8 @@
     "correct": "8",
     "fact": "80 is 8 tens and 0 ones. Each ten is 10, and 8 × 10 = 80.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-027",
@@ -400,7 +426,8 @@
     "correct": "6",
     "fact": "2 × 3 = 6. Multiplication is repeated addition: 2 groups of 3 (or 3 groups of 2).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-028",
@@ -415,7 +442,8 @@
     "correct": "50",
     "fact": "Look at the ones digit of 47. It is 7 (5 or more), so 47 rounds up to 50.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g2-math-029",
@@ -430,7 +458,8 @@
     "correct": "60",
     "fact": "12 + 48 = 60. Addition puts two amounts together: start at 12 and count on 48 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-030",
@@ -445,7 +474,8 @@
     "correct": "20",
     "fact": "Skip-counting by 5s is 0, 5, 10, 15, 20… Each jump adds 5. After 15 comes 20.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g2-math-031",
@@ -460,7 +490,8 @@
     "correct": "60",
     "fact": "One hour is 60 minutes. That 60 comes from old number systems that liked counting by 60.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "number"
   },
   {
     "id": "g2-math-032",
@@ -475,7 +506,8 @@
     "correct": "3 × 4 = 12",
     "fact": "Equal groups are multiplication: 3 groups of 4 is 4 + 4 + 4 = 12, or 3 × 4.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-033",
@@ -490,7 +522,8 @@
     "correct": "79",
     "fact": "49 + 30 = 79. Addition puts two amounts together: start at 49 and count on 30 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-034",
@@ -505,7 +538,8 @@
     "correct": "32",
     "fact": "8 × 4 = 32. Multiplication is repeated addition: 8 groups of 4 (or 4 groups of 8).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-035",
@@ -520,7 +554,8 @@
     "correct": "7",
     "fact": "21 ÷ 3 = 7. Division asks how many groups of 3 fit into 21 — here exactly 7 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g2-math-036",
@@ -535,7 +570,8 @@
     "correct": "35",
     "fact": "7 × 5 = 35. Multiplication is repeated addition: 7 groups of 5 (or 5 groups of 7).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-037",
@@ -550,7 +586,8 @@
     "correct": "10",
     "fact": "A dime is 10¢. Two dimes make 20¢; ten dimes make a dollar (100¢).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g2-math-038",
@@ -565,7 +602,8 @@
     "correct": "18",
     "fact": "Area of a rectangle is length × width. 6 × 3 = 18 square units — that is the space inside.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-039",
@@ -580,7 +618,8 @@
     "correct": "60",
     "fact": "Place value tells what a digit is worth — here the answer is 60.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g2-math-040",
@@ -595,7 +634,8 @@
     "correct": "9",
     "fact": "3 × 3 = 9. Multiplication is repeated addition: 3 groups of 3 (or 3 groups of 3).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-041",
@@ -610,7 +650,8 @@
     "correct": "8",
     "fact": "Half of 16 means 16 ÷ 2. Two equal groups of 8 make 16, so 1/2 of 16 is 8.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g2-math-042",
@@ -625,7 +666,8 @@
     "correct": "7",
     "fact": "14 ÷ 2 = 7. Division asks how many groups of 2 fit into 14 — here exactly 7 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g2-math-043",
@@ -640,7 +682,8 @@
     "correct": "4",
     "fact": "12 ÷ 3 = 4. Division asks how many groups of 3 fit into 12 — here exactly 4 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g2-math-044",
@@ -655,7 +698,8 @@
     "correct": "65",
     "fact": "27 + 38 = 65. Addition puts two amounts together: start at 27 and count on 38 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-045",
@@ -670,7 +714,8 @@
     "correct": "25",
     "fact": "A quarter is 25¢ — one-fourth of a dollar. Four quarters make 100¢, or $1.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g2-math-046",
@@ -685,7 +730,8 @@
     "correct": "20",
     "fact": "5 × 4 = 20. Multiplication is repeated addition: 5 groups of 4 (or 4 groups of 5).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-047",
@@ -700,7 +746,8 @@
     "correct": "4",
     "fact": "400 is 4 hundreds because each hundred is 100. 4 × 100 = 400.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-048",
@@ -715,7 +762,8 @@
     "correct": "15",
     "fact": "5 × 3 = 15. Multiplication is repeated addition: 5 groups of 3 (or 3 groups of 5).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-049",
@@ -730,7 +778,8 @@
     "correct": "5",
     "fact": "0 + 5 = 5. Adding zero does not change a number — it is the identity for addition.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "addition"
   },
   {
     "id": "g2-math-050",
@@ -745,7 +794,8 @@
     "correct": "72",
     "fact": "13 + 59 = 72. Addition puts two amounts together: start at 13 and count on 59 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-051",
@@ -760,7 +810,8 @@
     "correct": "3:30",
     "fact": "Half past means 30 minutes after the hour. The minute hand points at 6; the hour hand sits halfway to 4.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g2-math-052",
@@ -775,7 +826,8 @@
     "correct": "46",
     "fact": "65 − 19 = 46. Subtraction takes away: start with 65 and remove 19.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-053",
@@ -790,7 +842,8 @@
     "correct": "2 × 6 = 12",
     "fact": "An array is equal rows. 2 rows of 6 is 12 in all — that’s why we write 2 × 6.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-054",
@@ -805,7 +858,8 @@
     "correct": "0, 2, 4, 6, or 8",
     "fact": "If you can split a number into two equal teams with none left over, it is even. Those ones-digits are the even club.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g2-math-055",
@@ -820,7 +874,8 @@
     "correct": "10",
     "fact": "100 is 10 tens (or 1 hundred). 10 × 10 = 100.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-056",
@@ -835,7 +890,8 @@
     "correct": "4",
     "fact": "20 ÷ 5 = 4. Division asks how many groups of 5 fit into 20 — here exactly 4 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g2-math-057",
@@ -850,7 +906,8 @@
     "correct": "27",
     "fact": "9 × 3 = 27. Multiplication is repeated addition: 9 groups of 3 (or 3 groups of 9).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-058",
@@ -865,7 +922,8 @@
     "correct": "36",
     "fact": "9 × 4 = 36. Multiplication is repeated addition: 9 groups of 4 (or 4 groups of 9).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-059",
@@ -880,7 +938,8 @@
     "correct": "4",
     "fact": "2 × 2 = 4. Multiplication is repeated addition: 2 groups of 2 (or 2 groups of 2).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-060",
@@ -895,7 +954,8 @@
     "correct": "4",
     "fact": "16 ÷ 4 = 4. Division asks how many groups of 4 fit into 16 — here exactly 4 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g2-math-061",
@@ -910,7 +970,8 @@
     "correct": "99",
     "fact": "84 + 15 = 99. Addition puts two amounts together: start at 84 and count on 15 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-062",
@@ -925,7 +986,8 @@
     "correct": "34",
     "fact": "58 − 24 = 34. Subtraction takes away: start with 58 and remove 24.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-063",
@@ -940,7 +1002,8 @@
     "correct": "Centimeters",
     "fact": "Pick a unit that fits the object. A pencil is a few centimeters long — not kilometers (too big) or hours (that’s time).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g2-math-064",
@@ -955,7 +1018,8 @@
     "correct": "8",
     "fact": "2 × 4 = 8. Multiplication is repeated addition: 2 groups of 4 (or 4 groups of 2).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-065",
@@ -970,7 +1034,8 @@
     "correct": "36",
     "fact": "63 − 27 = 36. Subtraction takes away: start with 63 and remove 27.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-066",
@@ -985,7 +1050,8 @@
     "correct": "38",
     "fact": "55 − 17 = 38. Subtraction takes away: start with 55 and remove 17.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-067",
@@ -1000,7 +1066,8 @@
     "correct": "79",
     "fact": "55 + 24 = 79. Addition puts two amounts together: start at 55 and count on 24 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-068",
@@ -1015,7 +1082,8 @@
     "correct": "45",
     "fact": "81 − 36 = 45. Subtraction takes away: start with 81 and remove 36.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-069",
@@ -1030,7 +1098,8 @@
     "correct": "46",
     "fact": "75 − 29 = 46. Subtraction takes away: start with 75 and remove 29.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-070",
@@ -1045,7 +1114,8 @@
     "correct": "79",
     "fact": "62 + 17 = 79. Addition puts two amounts together: start at 62 and count on 17 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-071",
@@ -1060,7 +1130,8 @@
     "correct": "8",
     "fact": "4 × 2 = 8. Multiplication is repeated addition: 4 groups of 2 (or 2 groups of 4).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-072",
@@ -1075,7 +1146,8 @@
     "correct": "30",
     "fact": "6 × 5 = 30. Multiplication is repeated addition: 6 groups of 5 (or 5 groups of 6).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-073",
@@ -1090,7 +1162,8 @@
     "correct": "90",
     "fact": "79 + 11 = 90. Addition puts two amounts together: start at 79 and count on 11 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-074",
@@ -1105,7 +1178,8 @@
     "correct": "72",
     "fact": "47 + 25 = 72. Addition puts two amounts together: start at 47 and count on 25 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-075",
@@ -1120,7 +1194,8 @@
     "correct": "4",
     "fact": "A rectangle has 4 sides and 4 square corners (vertices). A triangle has 3; a circle has none.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g2-math-076",
@@ -1135,7 +1210,8 @@
     "correct": "74",
     "fact": "100 − 26 = 74. Subtraction takes away: start with 100 and remove 26.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-077",
@@ -1150,7 +1226,8 @@
     "correct": "3 + 5 = 8",
     "fact": "A fact family uses the same three numbers. 3 + 5 = 8, 5 + 3 = 8, 8 − 5 = 3, and 8 − 3 = 5 all belong together.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-078",
@@ -1165,7 +1242,8 @@
     "correct": "56",
     "fact": "19 + 37 = 56. Addition puts two amounts together: start at 19 and count on 37 more.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-079",
@@ -1180,7 +1258,8 @@
     "correct": "10",
     "fact": "0 + 10 = 10. Adding zero does not change a number — it is the identity for addition.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-080",
@@ -1195,7 +1274,8 @@
     "correct": "38",
     "fact": "85 − 47 = 38. Subtraction takes away: start with 85 and remove 47.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-081",
@@ -1210,7 +1290,8 @@
     "correct": "89",
     "fact": "73 + 16 = 89. Addition puts two amounts together: start at 73 and count on 16 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-082",
@@ -1225,7 +1306,8 @@
     "correct": "60",
     "fact": "Estimate by rounding: 29 is about 30, 31 is about 30, and 30 + 30 = 60. Estimation checks whether an exact answer is reasonable.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-083",
@@ -1240,7 +1322,8 @@
     "correct": "27",
     "fact": "54 − 27 = 27. Subtraction takes away: start with 54 and remove 27.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-084",
@@ -1255,7 +1338,8 @@
     "correct": "38",
     "fact": "60 − 22 = 38. Subtraction takes away: start with 60 and remove 22.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-085",
@@ -1270,7 +1354,8 @@
     "correct": "45",
     "fact": "18 + 27 = 45. Addition puts two amounts together: start at 18 and count on 27 more.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "addition"
   },
   {
     "id": "g2-math-086",
@@ -1285,7 +1370,8 @@
     "correct": "64",
     "fact": "38 + 26 = 64. Addition puts two amounts together: start at 38 and count on 26 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-087",
@@ -1300,7 +1386,8 @@
     "correct": "5 × 3 = 15",
     "fact": "Three fives added is repeated addition, which is multiplication: 5 × 3 = 15.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-088",
@@ -1315,7 +1402,8 @@
     "correct": "25",
     "fact": "43 − 18 = 25. Subtraction takes away: start with 43 and remove 18.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-089",
@@ -1330,7 +1418,8 @@
     "correct": "50",
     "fact": "25 + 25 = 50. A double is two of the same number added together.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "addition"
   },
   {
     "id": "g2-math-090",
@@ -1345,7 +1434,8 @@
     "correct": "50",
     "fact": "Start at 40 and jump one ten to the right. You land on 50. Number lines make tens jumps easy to see.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-091",
@@ -1360,7 +1450,8 @@
     "correct": "32",
     "fact": "50 − 18 = 32. Subtraction takes away: start with 50 and remove 18.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-092",
@@ -1375,7 +1466,8 @@
     "correct": "24",
     "fact": "39 − 15 = 24. Subtraction takes away: start with 39 and remove 15.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-093",
@@ -1390,7 +1482,8 @@
     "correct": "66",
     "fact": "33 + 33 = 66. A double is two of the same number added together.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-094",
@@ -1405,7 +1498,8 @@
     "correct": "12",
     "fact": "Half means divide by 2 — half of that amount is 12.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g2-math-095",
@@ -1420,7 +1514,8 @@
     "correct": "44",
     "fact": "92 − 48 = 44. Subtraction takes away: start with 92 and remove 48.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-096",
@@ -1435,7 +1530,8 @@
     "correct": "90",
     "fact": "40 + 50 = 90. Addition puts two amounts together: start at 40 and count on 50 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-097",
@@ -1450,7 +1546,8 @@
     "correct": "37",
     "fact": "70 − 33 = 37. Subtraction takes away: start with 70 and remove 33.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-098",
@@ -1465,7 +1562,8 @@
     "correct": "71",
     "fact": "52 + 19 = 71. Addition puts two amounts together: start at 52 and count on 19 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-099",
@@ -1480,7 +1578,8 @@
     "correct": "44",
     "fact": "72 − 28 = 44. Subtraction takes away: start with 72 and remove 28.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-100",
@@ -1495,7 +1594,8 @@
     "correct": "80",
     "fact": "44 + 36 = 80. Addition puts two amounts together: start at 44 and count on 36 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-101",
@@ -1510,7 +1610,8 @@
     "correct": "27",
     "fact": "66 − 39 = 27. Subtraction takes away: start with 66 and remove 39.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-102",
@@ -1525,7 +1626,8 @@
     "correct": "56",
     "fact": "34 + 22 = 56. Addition puts two amounts together: start at 34 and count on 22 more.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "addition"
   },
   {
     "id": "g2-math-103",
@@ -1540,7 +1642,8 @@
     "correct": "Can fold so both sides match",
     "fact": "A line of symmetry is a fold line. A square has several; the letter A has one down the middle.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "number"
   },
   {
     "id": "g2-math-104",
@@ -1555,7 +1658,8 @@
     "correct": "24",
     "fact": "8 × 3 = 24. Multiplication is repeated addition: 8 groups of 3 (or 3 groups of 8).",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-105",
@@ -1570,7 +1674,8 @@
     "correct": "45",
     "fact": "90 − 45 = 45. Subtraction takes away: start with 90 and remove 45.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-106",
@@ -1585,7 +1690,8 @@
     "correct": "29",
     "fact": "48 − 19 = 29. Subtraction takes away: start with 48 and remove 19.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-107",
@@ -1600,7 +1706,8 @@
     "correct": "9",
     "fact": "18 ÷ 2 = 9. Division asks how many groups of 2 fit into 18 — here exactly 9 times.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "division"
   },
   {
     "id": "g2-math-108",
@@ -1615,7 +1722,8 @@
     "correct": "81",
     "fact": "67 + 14 = 81. Addition puts two amounts together: start at 67 and count on 14 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-109",
@@ -1630,7 +1738,8 @@
     "correct": "26",
     "fact": "64 − 38 = 26. Subtraction takes away: start with 64 and remove 38.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-110",
@@ -1645,7 +1754,8 @@
     "correct": "38",
     "fact": "23 + 15 = 38. Addition puts two amounts together: start at 23 and count on 15 more.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-111",
@@ -1660,7 +1770,8 @@
     "correct": "100",
     "fact": "99 + 1 makes the next hundred. The ones and tens fill up, so you write 1 hundred: 100.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-112",
@@ -1675,7 +1786,8 @@
     "correct": "20",
     "fact": "Perimeter is the distance around. A square with side 5 has four sides: 5 + 5 + 5 + 5 = 20.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-113",
@@ -1690,7 +1802,8 @@
     "correct": "29",
     "fact": "77 − 48 = 29. Subtraction takes away: start with 77 and remove 48.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-114",
@@ -1705,7 +1818,8 @@
     "correct": "12",
     "fact": "3 × 4 = 12. Multiplication is repeated addition: 3 groups of 4 (or 4 groups of 3).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-115",
@@ -1720,7 +1834,8 @@
     "correct": "81",
     "fact": "46 + 35 = 81. Addition puts two amounts together: start at 46 and count on 35 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-116",
@@ -1735,7 +1850,8 @@
     "correct": "15",
     "fact": "3 × 5 = 15. Multiplication is repeated addition: 3 groups of 5 (or 5 groups of 3).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-117",
@@ -1750,7 +1866,8 @@
     "correct": "12",
     "fact": "4 × 3 = 12. Multiplication is repeated addition: 4 groups of 3 (or 3 groups of 4).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "multiplication"
   },
   {
     "id": "g2-math-118",
@@ -1765,7 +1882,8 @@
     "correct": "80",
     "fact": "58 + 22 = 80. Addition puts two amounts together: start at 58 and count on 22 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   },
   {
     "id": "g2-math-119",
@@ -1780,7 +1898,8 @@
     "correct": "45",
     "fact": "80 − 35 = 45. Subtraction takes away: start with 80 and remove 35.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "subtraction"
   },
   {
     "id": "g2-math-120",
@@ -1795,6 +1914,7 @@
     "correct": "89",
     "fact": "61 + 28 = 89. Addition puts two amounts together: start at 61 and count on 28 more.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "addition"
   }
 ]

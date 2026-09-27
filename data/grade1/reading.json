@@ -12,7 +12,8 @@
     "correct": "Words are made of letters",
     "fact": "Letters are the building blocks (A, B, C). Put letters together and you get a word, like C-A-T.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-002",
@@ -27,7 +28,8 @@
     "correct": "A book about real farm animals with facts",
     "fact": "A book of facts about real farm animals is nonfiction. A talking-animal story is fiction even if it feels true.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-003",
@@ -42,7 +44,8 @@
     "correct": "Something that goes wrong for characters",
     "fact": "The problem is what goes wrong for characters and drives the story — Something that goes wrong for characters.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-004",
@@ -57,7 +60,8 @@
     "correct": "Tell the story again in your own words",
     "fact": "Retell means say the story again in order: who, what happened first, next, and how it ended.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-005",
@@ -72,7 +76,8 @@
     "correct": "A triangle has 3 sides",
     "fact": "Facts can be checked; opinions share feelings or beliefs — A triangle has 3 sides.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-006",
@@ -87,7 +92,8 @@
     "correct": "It teaches true facts about real things",
     "fact": "Nonfiction shares real facts and information — textbooks and biographies are nonfiction.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-007",
@@ -102,7 +108,8 @@
     "correct": "Use picture clues or sound it out",
     "fact": "Stuck on a word? Look at the picture, think about the story, and try the sounds. That’s how readers figure words out.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-008",
@@ -117,7 +124,8 @@
     "correct": "Using clues plus what you know to figure something out",
     "fact": "Inferring means using clues in the text plus what you already know to figure out something the author did not say outright.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-009",
@@ -132,7 +140,8 @@
     "correct": "The most important character",
     "fact": "A character is a person or animal in a story — The most important character.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-010",
@@ -147,7 +156,8 @@
     "correct": "Topics and page numbers in nonfiction",
     "fact": "An index lists topics alphabetically with page numbers so you can find information fast.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-011",
@@ -162,7 +172,8 @@
     "correct": "Notice details and understand the text more clearly",
     "fact": "Supporting details give examples or facts that back up the main idea.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-012",
@@ -177,7 +188,8 @@
     "correct": "The game stopped",
     "fact": "The effect is what happened as a result. In “Because it rained, the game stopped,” the effect is the game stopped.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-013",
@@ -192,7 +204,8 @@
     "correct": "A short rhyming poem for kids",
     "fact": "A nursery rhyme is a short rhyming poem for kids, like “Twinkle, Twinkle.” The beat helps you remember it.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-014",
@@ -207,7 +220,8 @@
     "correct": "Pizza is the best food",
     "fact": "Facts can be checked; opinions share feelings or beliefs — Pizza is the best food.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-015",
@@ -222,7 +236,8 @@
     "correct": "Writing about real information",
     "fact": "Nonfiction shares real facts and information — textbooks and biographies are nonfiction.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-016",
@@ -237,7 +252,8 @@
     "correct": "It may have imaginary events",
     "fact": "Fiction is made-up storytelling — novels and fairy tales are fiction even when they feel realistic.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-017",
@@ -252,7 +268,8 @@
     "correct": "Words that explain a picture",
     "fact": "A caption is text that explains a picture or photograph.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-018",
@@ -267,7 +284,8 @@
     "correct": "How they are alike and different",
     "fact": "When you compare stories, you look for how they are alike and different.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-019",
@@ -282,7 +300,8 @@
     "correct": "Where and when a story happens",
     "fact": "Setting is where and when a story happens — a forest at night, a school on Monday, or a spaceship in the future.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-020",
@@ -297,7 +316,8 @@
     "correct": "A first-person narrator",
     "fact": "A first-person narrator is who the question describes in this reading skill.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-021",
@@ -312,7 +332,8 @@
     "correct": "Upset or angry",
     "fact": "Characters are the people or animals who act in a story.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-022",
@@ -327,7 +348,8 @@
     "correct": "Rhythm or rhyming words",
     "fact": "Poems often use rhythm or rhyming words to create musical language.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-023",
@@ -342,7 +364,8 @@
     "correct": "Finding chapters or sections",
     "fact": "A table of contents lists chapters or sections and their page numbers.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-024",
@@ -357,7 +380,8 @@
     "correct": "A small piece of information",
     "fact": "A detail is a small piece of information that supports the main idea.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-025",
@@ -372,7 +396,8 @@
     "correct": "Realistic fiction could happen in real life; other fiction may be pure fantasy",
     "fact": "All fiction is made up. Realistic fiction could happen in real life; fantasy fiction has magic, talking dragons, or other impossibilities.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-026",
@@ -387,7 +412,8 @@
     "correct": "How the story starts",
     "fact": "The beginning is how the story starts — you meet the characters and see where they are.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-027",
@@ -402,7 +428,8 @@
     "correct": "To learn information and enjoy stories",
     "fact": "We read to learn new things and to enjoy stories. Both are good reasons to open a book.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-028",
@@ -417,7 +444,8 @@
     "correct": "Using your voice to match feelings",
     "fact": "Reading with expression means your voice matches the feelings — not a robot drone. That is part of fluency.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-029",
@@ -432,7 +460,8 @@
     "correct": "Start at the top/left",
     "fact": "English pages start at the top left, then you move right along the line, then down to the next line.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-030",
@@ -447,7 +476,8 @@
     "correct": "A person or animal in a story",
     "fact": "A character is a person or animal in a story — A person or animal in a story.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-031",
@@ -462,7 +492,8 @@
     "correct": "On the cover",
     "fact": "The title is usually on the front cover (and often the spine). It names the book.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-032",
@@ -477,7 +508,8 @@
     "correct": "Illustrator",
     "fact": "The illustrator draws the pictures. The author writes the words; sometimes one person does both.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-033",
@@ -492,7 +524,8 @@
     "correct": "A talking dragon story",
     "fact": "A talking-dragon story is make-believe. Real-life facts belong in nonfiction.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-034",
@@ -507,7 +540,8 @@
     "correct": "Why something happens and what happens because of it",
     "fact": "Cause and effect links why something happens with what happens because of it.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-035",
@@ -522,7 +556,8 @@
     "correct": "First, next, then, last",
     "fact": "Letters build words; words build sentences — First, next, then, last.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-036",
@@ -537,7 +572,8 @@
     "correct": "What someone thinks or feels",
     "fact": "Facts can be checked; opinions share feelings or beliefs — What someone thinks or feels.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-037",
@@ -552,7 +588,8 @@
     "correct": "The order events happen",
     "fact": "Sequence is the order events happen from start to finish.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-038",
@@ -567,7 +604,8 @@
     "correct": "Left to right",
     "fact": "We read English left to right. That’s why your finger starts on the left side of the line.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-039",
@@ -582,7 +620,8 @@
     "correct": "Right side up with the cover facing you",
     "fact": "Hold the book right side up with the front cover facing you. The spine is usually on the left.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-040",
@@ -597,7 +636,8 @@
     "correct": "They help find and understand information",
     "fact": "Nonfiction shares real facts and information — textbooks and biographies are nonfiction.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-041",
@@ -612,7 +652,8 @@
     "correct": "The events in the story",
     "fact": "The plot is the chain of events that make up the story.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-042",
@@ -627,7 +668,8 @@
     "correct": "What the text is mostly about",
     "fact": "Ask “what is this mostly about?” That answer is the main idea. Titles and first sentences often hint at it.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-043",
@@ -642,7 +684,8 @@
     "correct": "It rained",
     "fact": "The cause is why something happened. Rain caused the game to stop — rain is the cause.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-044",
@@ -657,7 +700,8 @@
     "correct": "Protects the book and shows title/art",
     "fact": "The cover protects the pages and shows the title and art so you know which book it is.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-045",
@@ -672,7 +716,8 @@
     "correct": "Word meanings in a book",
     "fact": "A glossary lists word meanings found in that book.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-046",
@@ -687,7 +732,8 @@
     "correct": "A moral or lesson",
     "fact": "Fables often teach a moral or lesson — A moral or lesson.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-047",
@@ -702,7 +748,8 @@
     "correct": "A section of a longer book",
     "fact": "A chapter is a section of a longer book, like one part of the whole story.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-048",
@@ -717,7 +764,8 @@
     "correct": "Scary or tense",
     "fact": "Mood is the feeling you get — scary, happy, calm. If a character is scared, the mood might feel tense.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-049",
@@ -732,7 +780,8 @@
     "correct": "Author writes the book; narrator tells the story",
     "fact": "The author is the real person who wrote the book. The narrator is the voice telling the story — sometimes a character, sometimes not.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-050",
@@ -747,7 +796,8 @@
     "correct": "2",
     "fact": "“2” is the syllable count — clap each beat in the word to check.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-051",
@@ -762,7 +812,8 @@
     "correct": "Reading smoothly with expression",
     "fact": "Fluency is reading accurately with a natural pace and expression — Reading smoothly with expression.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-052",
@@ -777,7 +828,8 @@
     "correct": "Made-up stories",
     "fact": "Fiction is made-up storytelling — novels and fairy tales are fiction even when they feel realistic.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-053",
@@ -792,7 +844,8 @@
     "correct": "Listening when someone reads aloud",
     "fact": "A good reading friend listens when someone reads aloud and waits their turn. That helps everyone enjoy the story.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-054",
@@ -807,7 +860,8 @@
     "correct": "How the problem gets fixed",
     "fact": "The solution is how the characters fix the problem by the end of the story.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-055",
@@ -822,7 +876,8 @@
     "correct": "Guess what might happen next",
     "fact": "Predicting means guessing what may happen next based on clues in the story.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-056",
@@ -837,7 +892,8 @@
     "correct": "Find your place",
     "fact": "Page numbers help you find your place if you stop and come back later.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-057",
@@ -852,7 +908,8 @@
     "correct": "Something true that can be checked",
     "fact": "Facts can be checked; opinions share feelings or beliefs — Something true that can be checked.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-058",
@@ -867,7 +924,8 @@
     "correct": "Look at the cover and title and predict",
     "fact": "Predicting means guessing what may happen next based on clues in the story.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-059",
@@ -882,7 +940,8 @@
     "correct": "A beat in a word",
     "fact": "A syllable is a beat in a word. Clap cat (one), clap ti-ger (two), clap el-e-phant (three).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-060",
@@ -897,7 +956,8 @@
     "correct": "The big lesson or message",
     "fact": "Theme is the big lesson, like “be kind” or “try again.” It is more than just what happened.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-061",
@@ -912,7 +972,8 @@
     "correct": "What the text is mostly about",
     "fact": "The main idea is the most important point the author wants you to understand.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-062",
@@ -927,7 +988,8 @@
     "correct": "Borrowing and reading books",
     "fact": "A library is a place to borrow and read books. You take them home, then bring them back so others can read them too.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-063",
@@ -942,7 +1004,8 @@
     "correct": "Explains or proves the main idea",
     "fact": "A supporting detail gives extra information that backs up the main idea.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-064",
@@ -957,7 +1020,8 @@
     "correct": "Magic or make-believe",
     "fact": "Fairy tales often have magic or make-believe — talking animals, wishes, or a “once upon a time” world that could not happen in real life.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-065",
@@ -972,7 +1036,8 @@
     "correct": "A title for a section of text",
     "fact": "A heading is a title that tells what a section of text is about.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-066",
@@ -987,7 +1052,8 @@
     "correct": "Who is telling the story",
     "fact": "Point of view is who is telling the story. First person = I; second person = you; third person = he/she/they.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-067",
@@ -1002,7 +1068,8 @@
     "correct": "I opened the door.",
     "fact": "First-person sentences use I or we because the narrator is telling their own story.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-068",
@@ -1017,7 +1084,8 @@
     "correct": "A problem between them",
     "fact": "Characters are the people or animals who act in a story.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-069",
@@ -1032,7 +1100,8 @@
     "correct": "Understand the story better",
     "fact": "Pictures show faces, places, and actions. They help you understand the story, especially if a word is new.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-070",
@@ -1047,7 +1116,8 @@
     "correct": "A true story of a real person’s life",
     "fact": "A biography is a true story of a real person’s life, written by someone else. An autobiography is when that person writes it themselves.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-071",
@@ -1062,7 +1132,8 @@
     "correct": "Words a character is saying",
     "fact": "Speech bubbles show what characters say in comics and picture books.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "mixed"
   },
   {
     "id": "g1-read-072",
@@ -1077,7 +1148,8 @@
     "correct": "He ran to school.",
     "fact": "Third-person sentences use he, she, or they to tell about someone else.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-073",
@@ -1092,7 +1164,8 @@
     "correct": "Because of what happens in the story",
     "fact": "A character is a person or animal in a story — Because of what happens in the story.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-074",
@@ -1107,7 +1180,8 @@
     "correct": "Time and place",
     "fact": "Setting is when and where — a castle long ago, or a school today. It shapes what can happen.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-075",
@@ -1122,7 +1196,8 @@
     "correct": "A short retelling of the most important parts",
     "fact": "Retelling means saying the important parts of a story again in order.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-076",
@@ -1137,7 +1212,8 @@
     "correct": "A lesson a story teaches",
     "fact": "Fables often teach a moral or lesson — A lesson a story teaches.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-077",
@@ -1152,7 +1228,8 @@
     "correct": "For rhythm and memory",
     "fact": "Repetition can create rhythm and help young readers remember — For rhythm and memory.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-078",
@@ -1167,7 +1244,8 @@
     "correct": "Happy",
     "fact": "If a story ends happily, the ending is happy — characters solve problems and feel good.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-079",
@@ -1182,7 +1260,8 @@
     "correct": "Author",
     "fact": "The author is the person who writes a book.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   },
   {
     "id": "g1-read-080",
@@ -1197,6 +1276,7 @@
     "correct": "Draw pictures",
     "fact": "To illustrate means to draw pictures that help explain a story or idea.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "mixed"
   }
 ]

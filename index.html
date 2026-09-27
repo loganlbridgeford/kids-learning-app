@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="app-version" content="4.7.1" />
+  <meta name="app-version" content="5.1.0" />
   <meta name="theme-color" content="#4F46E5" />
   <meta name="description" content="Family K–6 quizzes for math, reading, English, science, and history. Progress stays on this device." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -16,34 +16,18 @@
   <title>Knights Learning Quest</title>
 
   <!-- All styles are local so the App Store / home-screen build works offline -->
-  <link rel="stylesheet" href="css/fonts.css?v=4.7.1" />
+  <link rel="stylesheet" href="css/fonts.css?v=5.1.0" />
   <link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css" />
   <link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css" />
-  <link rel="stylesheet" href="css/styles.css?v=4.7.1" />
-  <link rel="stylesheet" href="css/offline-utils.css?v=4.7.1" />
-  <link rel="stylesheet" href="css/tailwind.built.css?v=4.7.1" />
+  <link rel="stylesheet" href="css/styles.css?v=5.1.0" />
+  <link rel="stylesheet" href="css/offline-utils.css?v=5.1.0" />
+  <link rel="stylesheet" href="css/tailwind.built.css?v=5.1.0" />
 </head>
 <body class="min-h-screen">
   <!-- Fixed scene photo (iOS Safari cannot paint background-attachment:fixed) -->
   <div id="app-backdrop" aria-hidden="true"></div>
 
-  <!-- ========== TOP BAR + STILL AMERICAN FLAG (full header background) ========== -->
   <header class="site-header sticky top-0 z-50">
-    <!-- Flag fills the entire header behind the controls -->
-    <div class="us-flag-bg" aria-hidden="true">
-      <img
-        class="us-flag-image"
-        src="assets/images/american-flag-banner.jpg"
-        alt=""
-        width="1248"
-        height="576"
-        decoding="async"
-      />
-      <!-- Soft white wash so the flag shows but never fights the UI -->
-      <div class="us-flag-wash"></div>
-    </div>
-
-    <!-- Opaque header content on top of the flag -->
     <div class="header-bar">
       <div class="header-bar-inner max-w-5xl mx-auto px-5 py-3 flex items-center justify-between gap-2">
         <!-- Logo -->
@@ -83,18 +67,17 @@
   <!-- ========== HOME SCREEN ========== -->
   <div id="home-screen" data-screen class="max-w-5xl mx-auto px-5 py-8">
     <div class="text-center mb-6">
-      <div class="inline-flex items-center gap-2 bg-white px-4 py-1.5 rounded-full shadow-sm border border-slate-100 mb-4">
-        <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
-        <span class="text-emerald-600 text-xs font-semibold tracking-wider">K – 6TH GRADE</span>
-      </div>
       <h1 class="kid-title text-4xl sm:text-5xl font-bold text-slate-800 tracking-tight" id="welcome-message">
         Let's Learn Together!
       </h1>
       <p class="mt-3 text-lg text-slate-600 max-w-lg mx-auto" id="home-subtitle">
-        Choose a grade, pick a subject, then learn or play.
+        Continue, or choose School or Bible.
       </p>
+      <div id="home-streak" class="streak-chip mt-3 hidden">🔥 0-day streak</div>
+      <p id="home-quest-line" class="hidden mt-2 text-sm text-slate-500"></p>
+      <p id="adult-read-note" class="adult-read-note hidden">Best with an adult who can help read.</p>
       <p id="home-best-score" class="hidden mt-2 text-sm font-semibold text-indigo-600">No Test score yet</p>
-      <p class="mt-2 text-[11px] text-slate-400 font-medium cursor-default select-none" id="app-version-label" title="">v4.7.1</p>
+      <p class="mt-2 text-[11px] text-slate-400 font-medium cursor-default select-none" id="app-version-label" title="">v5.1.0</p>
     </div>
 
     <!-- One-tap Continue (filled when this learner has a last session) -->
@@ -115,18 +98,6 @@
       </button>
     </div>
 
-    <div id="daily-quest-card" class="home-quest-card hidden">
-      <div class="flex items-start gap-3">
-        <div class="home-quest-flame" aria-hidden="true">🔥</div>
-        <div class="min-w-0 flex-1">
-          <div class="text-[11px] font-bold tracking-wider text-orange-600">TODAY'S QUEST</div>
-          <div id="daily-quest-title" class="font-bold text-slate-800 text-lg leading-snug">Play one Learn session</div>
-          <div id="daily-quest-sub" class="text-sm text-slate-600 mt-0.5">Keep the flame going.</div>
-          <div id="daily-quest-streak" class="streak-chip mt-2">🔥 0-day streak</div>
-        </div>
-      </div>
-    </div>
-
     <div id="home-practice-misses-wrap" class="hidden max-w-xl mx-auto mb-6 text-center">
       <button type="button" id="home-practice-misses-btn" onclick="startMissedPracticeFromHome()"
               class="text-amber-600 hover:text-amber-700 font-semibold text-sm underline-offset-2 hover:underline">
@@ -134,55 +105,93 @@
       </button>
     </div>
 
-    <div id="home-action-row" class="home-action-row hidden">
-      <button type="button" class="home-action-btn" onclick="openLockerModal()">
-        <i class="fa-solid fa-shirt mr-1"></i> Locker
+    <div class="home-doors">
+      <button type="button" class="home-door home-door-school" onclick="openSchool()">
+        <div class="home-door-kicker">School</div>
+        <div class="home-door-title">Grades and subjects</div>
+        <p>Math, science, reading, social studies, and English.</p>
       </button>
-      <button type="button" class="home-action-btn" onclick="openChapterMap()">
-        <i class="fa-solid fa-map mr-1"></i> Chapters
-      </button>
-      <button type="button" class="home-action-btn" onclick="openTop10Modal()">
-        <i class="fa-solid fa-trophy mr-1"></i> Top 10
-      </button>
-      <button type="button" class="home-action-btn" onclick="openFamilyNightSetup()">
-        <i class="fa-solid fa-people-group mr-1"></i> Family Quiz Night
+      <button type="button" id="bible-home-card" class="home-door home-door-bible" onclick="openBibleHub()">
+        <div class="home-door-kicker">Bible Trivia</div>
+        <div class="home-door-title">Stories, people, and verses</div>
+        <p>Same profile. Every answer points to an ESV passage.</p>
       </button>
     </div>
 
-    <!-- Grade Selector -->
-    <div class="mb-8">
-      <div class="text-center text-sm font-semibold text-slate-500 tracking-wider mb-4">
-        <span id="grade-section-label">OR PICK A GRADE</span>
-      </div>
-      <div id="grade-selector" class="grade-selector-grid">
-        <!-- Filled by JS -->
+    <div id="home-tool-row" class="home-tool-row hidden">
+      <button type="button" onclick="openFamilyNightSetup()">Family Quiz Night</button>
+      <span class="home-tool-dot" aria-hidden="true">·</span>
+      <button type="button" onclick="openTop10Modal()">Top 10</button>
+      <span class="home-tool-dot" aria-hidden="true">·</span>
+      <button type="button" onclick="openHomeMore()">More</button>
+    </div>
+  </div>
+
+  <div id="home-more-sheet" class="home-more-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="home-more-title">
+    <button type="button" class="home-more-backdrop" onclick="closeHomeMore()" aria-label="Close"></button>
+    <div class="home-more-panel">
+      <div class="home-more-handle" aria-hidden="true"></div>
+      <h3 id="home-more-title" class="font-bold text-lg text-slate-800 mb-3">More</h3>
+      <button type="button" class="home-more-item" onclick="openLockerFromMore()">
+        <i class="fa-solid fa-shirt"></i> Locker
+      </button>
+      <button type="button" class="home-more-item" onclick="openChaptersFromMore()">
+        <i class="fa-solid fa-map"></i> Chapters
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== GRADES ========== -->
+  <div id="grades-screen" data-screen class="max-w-5xl mx-auto px-5 py-8 hidden">
+    <div class="flex items-center justify-between mb-6">
+      <button type="button" onclick="showHome()" class="flex items-center text-slate-500 hover:text-slate-700 font-medium">
+        <i class="fa-solid fa-arrow-left mr-2"></i> Home
+      </button>
+    </div>
+    <h2 class="kid-title text-3xl font-bold text-slate-800 mb-2 text-center">Pick a grade</h2>
+    <p class="text-center text-slate-600 mb-2">Then choose a subject.</p>
+    <p class="adult-read-note mx-auto mb-6">Kindergarten and 1st grade are best with an adult who can help read.</p>
+    <div id="grade-selector" class="grade-selector-grid max-w-xl mx-auto">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+
+  <!-- ========== BIBLE TRIVIA ========== -->
+  <div id="bible-screen" data-screen class="max-w-5xl mx-auto px-5 py-8 hidden">
+    <div class="flex items-center justify-between mb-6">
+      <button type="button" onclick="showHome()" class="flex items-center text-slate-500 hover:text-slate-700 font-medium">
+        <i class="fa-solid fa-arrow-left mr-2"></i> Back
+      </button>
+      <div class="text-right">
+        <div class="text-xs text-slate-500 font-medium tracking-wider">SAME PROFILE</div>
+        <div id="bible-best" class="font-bold text-slate-800">Bible Trivia</div>
       </div>
     </div>
 
-    <!-- Quick tips -->
-    <div class="max-w-2xl mx-auto">
-      <div class="bg-white/80 border border-slate-200 rounded-3xl px-6 py-4 text-sm flex flex-wrap gap-x-8 gap-y-2 text-slate-600 justify-center">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-check-circle text-emerald-500"></i>
-          <span class="font-medium">15 questions per session</span>
+    <h2 class="kid-title text-3xl font-bold text-slate-800 mb-2 text-center">Bible Trivia</h2>
+    <p class="text-center text-slate-600 mb-6 max-w-xl mx-auto">Pick a level, then learn or take a timed test. References follow the English Standard Version (ESV).</p>
+
+    <div id="bible-levels" class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5"></div>
+
+    <button type="button" onclick="openBibleNightSetup()"
+            class="section-card w-full bg-white border-2 border-amber-100 rounded-3xl p-6 text-left kid-shadow hover:border-amber-300">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-people-group text-2xl"></i>
         </div>
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-check-circle text-emerald-500"></i>
-          <span class="font-medium">Review what you miss</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-check-circle text-emerald-500"></i>
-          <span class="font-medium">Progress saves on this device</span>
+        <div>
+          <div class="font-bold text-2xl text-slate-800">Parents vs Kids</div>
+          <p class="text-slate-600 text-sm mt-1">Pass the phone. Kids and parents can each get questions at their own level.</p>
         </div>
       </div>
-    </div>
+    </button>
   </div>
 
   <!-- ========== SUBJECTS SCREEN ========== -->
   <div id="subjects-screen" data-screen class="max-w-5xl mx-auto px-5 py-8 hidden">
     <div class="flex items-center justify-between mb-6">
-      <button onclick="goBackToHome()" class="flex items-center text-slate-500 hover:text-slate-700 font-medium">
-        <i class="fa-solid fa-arrow-left mr-2"></i> Back
+      <button type="button" onclick="openSchool()" class="flex items-center text-slate-500 hover:text-slate-700 font-medium">
+        <i class="fa-solid fa-arrow-left mr-2"></i> Grades
       </button>
       <div class="text-right">
         <div class="text-xs text-slate-500 font-medium tracking-wider">GRADE</div>
@@ -197,18 +206,34 @@
     </div>
   </div>
 
+  <!-- ========== CATEGORY ========== -->
+  <div id="category-screen" data-screen class="max-w-5xl mx-auto px-5 py-8 hidden">
+    <div class="flex items-center justify-between mb-6">
+      <button type="button" id="category-back" onclick="backFromCategories()" class="flex items-center text-slate-500 hover:text-slate-700 font-medium">
+        <i class="fa-solid fa-arrow-left mr-2"></i> <span id="category-back-label">Subjects</span>
+      </button>
+      <div class="text-right">
+        <div class="text-xs text-slate-500 font-medium tracking-wider">CATEGORY</div>
+        <div id="category-title" class="font-bold text-xl text-slate-800">—</div>
+      </div>
+    </div>
+    <h2 class="kid-title text-3xl font-bold text-slate-800 mb-2 text-center">Pick a category</h2>
+    <p id="category-note" class="text-center text-slate-600 mb-6">Learn one kind, or mix them all.</p>
+    <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+  </div>
+
   <!-- ========== MODE SELECT SCREEN ========== -->
   <div id="mode-select-screen" data-screen class="max-w-3xl mx-auto px-5 py-8 hidden">
     <div class="flex items-center justify-between mb-6">
       <button onclick="goBackToSubjects()" class="flex items-center text-slate-500 hover:text-slate-700 font-medium">
-        <i class="fa-solid fa-arrow-left mr-2"></i> Subjects
+        <i class="fa-solid fa-arrow-left mr-2"></i> <span id="mode-back-label">Subjects</span>
       </button>
     </div>
 
     <div class="text-center mb-10">
       <div id="mode-subtitle" class="text-sm font-semibold text-indigo-500 tracking-wider mb-1">—</div>
       <h2 id="mode-title" class="kid-title text-4xl font-bold text-slate-800">—</h2>
-      <p class="mt-2 text-slate-600">How do you want to practice today?</p>
+      <p class="mt-2 text-slate-600" id="mode-prompt">How do you want to practice today?</p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -219,8 +244,8 @@
           <i class="fa-solid fa-book-open text-3xl"></i>
         </div>
         <div class="font-bold text-2xl text-slate-800">Learning Mode</div>
-        <p class="mt-2 text-slate-600 text-sm leading-relaxed">
-          15 questions from a full K–6 grade-level bank. Starts easier, ramps up, and avoids recent repeats.
+        <p id="mode-learn-blurb" class="mt-2 text-slate-600 text-sm leading-relaxed">
+          10 questions. No timer. Starts easier and avoids recent repeats.
         </p>
         <div class="mt-5 flex items-center gap-2 text-indigo-600 font-semibold text-sm">
           <i class="fa-solid fa-arrow-right"></i>
@@ -235,7 +260,7 @@
           <i class="fa-solid fa-stopwatch text-3xl"></i>
         </div>
         <div class="font-bold text-2xl text-slate-800">Test / Game Mode</div>
-        <p class="mt-2 text-slate-600 text-sm leading-relaxed">
+        <p id="mode-test-blurb" class="mt-2 text-slate-600 text-sm leading-relaxed">
           Race the clock for 15 adaptive questions! Speed + harder questions = more points. Climb the Top 10 vs every learner.
         </p>
         <div class="mt-5 flex items-center gap-2 text-amber-600 font-semibold text-sm">
@@ -448,7 +473,7 @@
   </div>
 
   <!-- Scripts (version query helps avoid stuck old browser cache) -->
-  <script type="module" src="js/app.js?v=4.7.1"></script>
+  <script type="module" src="js/app.js?v=5.1.0"></script>
 
 <!-- ========== CREATE PROFILE MODAL ========== -->
 <div id="create-profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop">
@@ -797,6 +822,79 @@
   </div>
 </div>
 
+<!-- ========== BIBLE PARENTS VS KIDS ========== -->
+<div id="bible-night-modal" class="fixed inset-0 z-[62] hidden items-center justify-center modal-backdrop p-4">
+  <div class="modal-sheet bg-white rounded-3xl max-w-lg w-full mx-4 kid-shadow">
+    <div class="modal-sheet-head">
+      <h3 class="kid-title text-xl font-bold text-slate-800">Parents vs Kids</h3>
+      <button type="button" onclick="closeBibleNightSetup()" class="modal-close-x" aria-label="Close">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+    <div class="modal-sheet-body">
+      <p class="text-sm text-slate-500 mb-3">Each player answers 10 questions, then passes the phone. Kids and parents can use different levels.</p>
+      <div class="text-xs font-semibold text-slate-500 mb-2">How should the questions work?</div>
+      <div class="flex flex-col gap-2 mb-3 text-sm">
+        <label class="flex items-start gap-2">
+          <input type="radio" name="bible-night-mode" value="split" checked onchange="renderBibleNightOptions()" />
+          <span><strong>Different levels.</strong> Kids get an easier set. Parents get a deeper set.</span>
+        </label>
+        <label class="flex items-start gap-2">
+          <input type="radio" name="bible-night-mode" value="shared" onchange="renderBibleNightOptions()" />
+          <span><strong>Same questions.</strong> Everyone hears one level.</span>
+        </label>
+      </div>
+      <div id="bible-night-split">
+        <label class="block text-xs font-semibold text-slate-500 mb-1">Kid level</label>
+        <select id="bible-night-kid-level" class="w-full mb-3 px-3 py-2 rounded-xl border border-slate-200">
+          <option value="kids" selected>Kids</option>
+          <option value="easy">Easy</option>
+        </select>
+        <label class="block text-xs font-semibold text-slate-500 mb-1">Parent level</label>
+        <select id="bible-night-parent-level" class="w-full mb-3 px-3 py-2 rounded-xl border border-slate-200">
+          <option value="medium">Medium</option>
+          <option value="hard" selected>Hard</option>
+        </select>
+      </div>
+      <div id="bible-night-shared" class="hidden">
+        <label class="block text-xs font-semibold text-slate-500 mb-1">Level for everyone</label>
+        <select id="bible-night-shared-level" class="w-full mb-3 px-3 py-2 rounded-xl border border-slate-200">
+          <option value="kids">Kids</option>
+          <option value="easy" selected>Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+      <div class="text-xs font-semibold text-slate-500 mb-1">Who is playing?</div>
+      <div id="bible-night-players" class="mb-3"></div>
+      <div class="text-xs font-semibold text-slate-500 mb-1">Extra players (no profile needed)</div>
+      <div id="bible-night-guests" class="mb-4">
+        <div class="bible-player-row">
+          <button type="button" class="family-player-chip" data-guest="parent" onclick="toggleFamilyPlayer(this)">👨‍👩‍👧 Parent 1</button>
+          <button type="button" class="bible-role" data-role="parent" onclick="toggleBibleRole(this)">Parent</button>
+        </div>
+        <div class="bible-player-row">
+          <button type="button" class="family-player-chip" data-guest="parent2" onclick="toggleFamilyPlayer(this)">🙋 Parent 2</button>
+          <button type="button" class="bible-role" data-role="parent" onclick="toggleBibleRole(this)">Parent</button>
+        </div>
+        <div class="bible-player-row">
+          <button type="button" class="family-player-chip" data-guest="visitor" onclick="toggleFamilyPlayer(this)">👋 Visitor</button>
+          <button type="button" class="bible-role" data-role="kid" onclick="toggleBibleRole(this)">Kid</button>
+        </div>
+      </div>
+      <div id="bible-night-board-wrap" class="mb-4 hidden">
+        <div class="flex items-center justify-between mb-1">
+          <div class="text-xs font-semibold text-slate-500">PARENTS VS KIDS HIGH SCORES</div>
+          <button type="button" onclick="resetBibleNightScores()" class="text-xs font-semibold text-red-500 hover:text-red-700">Reset scores</button>
+        </div>
+        <div id="bible-night-board" class="text-sm space-y-1"></div>
+      </div>
+      <button type="button" onclick="startBibleNight()"
+              class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-2xl">Start 10 questions</button>
+    </div>
+  </div>
+</div>
+
 <!-- ========== FAMILY QUIZ NIGHT PLAY ========== -->
 <div id="family-night-screen" data-screen class="max-w-3xl mx-auto px-5 py-8 hidden">
   <div class="flex items-center justify-between mb-4">
@@ -804,7 +902,7 @@
       <i class="fa-solid fa-arrow-left mr-2"></i> Stop
     </button>
     <div class="text-right">
-      <div class="text-xs font-semibold tracking-wider text-indigo-500">FAMILY QUIZ NIGHT</div>
+      <div id="family-night-kicker" class="text-xs font-semibold tracking-wider text-indigo-500">FAMILY QUIZ NIGHT</div>
       <div id="family-night-progress" class="font-bold text-slate-700">Question 1 of 10</div>
     </div>
   </div>
@@ -843,7 +941,7 @@
       <p class="text-xl font-bold text-amber-600" id="family-night-winner-score"></p>
     </div>
     <div id="family-night-final-board" class="space-y-2 mb-5 text-left"></div>
-    <button type="button" onclick="closeFamilyNightResults()"
+    <button type="button" id="family-night-done-btn" onclick="closeFamilyNightResults()"
             class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl">Back to Home</button>
   </div>
 </div>

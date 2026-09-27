@@ -12,7 +12,8 @@
     "correct": "A",
     "fact": "Use “a” before consonant sounds and “an” before vowel sounds — here: A.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-002",
@@ -27,7 +28,8 @@
     "correct": "What a great day!",
     "fact": "Exclamations show strong feeling and often end with ! — What a great day!.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-003",
@@ -42,7 +44,8 @@
     "correct": "Talking between characters",
     "fact": "Dialogue is the talking between characters, often shown in quotation marks.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-004",
@@ -57,7 +60,8 @@
     "correct": "Day and night",
     "fact": "Antonyms are opposite meanings — Day and night.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-005",
@@ -73,7 +77,8 @@
     "fact": "A sentence starts with a capital letter. “We went to the park.” already has one; “we play outside.” does not.",
     "difficulty": 1,
     "tier": "onlevel",
-    "match": "exact"
+    "match": "exact",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-006",
@@ -88,7 +93,8 @@
     "correct": "Where is my hat?",
     "fact": "Questions ask for information and usually end with ? — Where is my hat?.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-007",
@@ -103,7 +109,8 @@
     "correct": "A person, place, thing, or idea",
     "fact": "“A person, place, thing, or idea” is a noun — it names a person, place, thing, or idea.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g1-eng-008",
@@ -118,7 +125,8 @@
     "correct": "Sand",
     "fact": "Sun and sand both start with the /s/ sound. Matching first sounds is an early reading skill.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-009",
@@ -133,7 +141,8 @@
     "correct": "Down",
     "fact": "Antonyms are opposite meanings — Down.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-010",
@@ -148,7 +157,8 @@
     "correct": "Jump",
     "fact": "Jump is a verb — an action word. Run, eat, and think are verbs too.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g1-eng-011",
@@ -163,7 +173,8 @@
     "correct": "School",
     "fact": "School is a place. Place words are nouns: school, park, home.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-012",
@@ -178,7 +189,8 @@
     "correct": "Played",
     "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g1-eng-013",
@@ -193,7 +205,8 @@
     "correct": "She is my friend.",
     "fact": "A complete sentence needs a capital start, clear subject, and end mark — She is my friend..",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-014",
@@ -208,7 +221,8 @@
     "correct": "ant, bee, cat",
     "fact": "Alphabetical order follows A→Z — ant, bee, cat.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-015",
@@ -223,7 +237,8 @@
     "correct": "fly",
     "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g1-eng-016",
@@ -238,7 +253,8 @@
     "correct": "Slowly",
     "fact": "An adverb often describes a verb, adjective, or other adverb — “quickly ran” uses the adverb “quickly.”",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g1-eng-017",
@@ -253,7 +269,8 @@
     "correct": "throw",
     "fact": "Throw is the action verb that fits: I can throw the ball. Can is a helping verb; throw is the main action.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g1-eng-018",
@@ -268,7 +285,8 @@
     "correct": "The beginning / start",
     "fact": "A story’s beginning is often called the beginning or start (sometimes the exposition). It introduces characters and setting.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-019",
@@ -283,7 +301,8 @@
     "correct": "I like cats and dogs.",
     "fact": "Joining words or sentences with “and” connects related ideas — I like cats and dogs..",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-020",
@@ -299,7 +318,8 @@
     "fact": "A lowercase letter is the small form: a, not A. Sentences still start with a capital.",
     "difficulty": 1,
     "tier": "foundation",
-    "match": "exact"
+    "match": "exact",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-021",
@@ -314,7 +334,8 @@
     "correct": "Ball",
     "fact": "A noun names a thing you can hold, like a ball or book.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g1-eng-022",
@@ -329,7 +350,8 @@
     "correct": "Teacher",
     "fact": "A noun can name a person, like teacher or doctor.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g1-eng-023",
@@ -344,7 +366,8 @@
     "correct": "Happy and glad",
     "fact": "Synonyms are words with similar meanings — Happy and glad.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-024",
@@ -359,7 +382,8 @@
     "correct": "Because",
     "fact": "Correct spelling uses the right letters in the right order for each word.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "spelling"
   },
   {
     "id": "g1-eng-025",
@@ -374,7 +398,8 @@
     "correct": "Rainbow",
     "fact": "A compound word joins two smaller words, like rain + bow = rainbow.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-026",
@@ -390,7 +415,8 @@
     "fact": "Monday is a day of the week, so it needs a capital. The other words are ordinary.",
     "difficulty": 2,
     "tier": "onlevel",
-    "match": "exact"
+    "match": "exact",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-027",
@@ -405,7 +431,8 @@
     "correct": "Hat",
     "fact": "Hat rhymes with cat — they share the -at sound. Rhyme is about sound, not just the last letter.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-028",
@@ -420,7 +447,8 @@
     "correct": "The book is over there.",
     "fact": "There points to a place: “The book is over there.” Their would be belonging; they’re would be they are.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-029",
@@ -435,7 +463,8 @@
     "correct": "Boxes",
     "fact": "Plurals often add -s/-es, but some words change form — Boxes.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-030",
@@ -450,7 +479,8 @@
     "correct": "Dogs",
     "fact": "Dogs means more than one dog. Most English nouns add -s to make a plural.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-031",
@@ -465,7 +495,8 @@
     "correct": "Sad",
     "fact": "Sad means not happy — it describes a down or unhappy feeling.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-032",
@@ -480,7 +511,8 @@
     "correct": "are",
     "fact": "Use “are” here — it makes the sentence grammatically correct.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-033",
@@ -495,7 +527,8 @@
     "correct": "A period (.)",
     "fact": "A telling sentence ends with a period: We play outside.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-034",
@@ -510,7 +543,8 @@
     "correct": "ran to the park",
     "fact": "The predicate tells what the subject does or is — like ran to the park.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-035",
@@ -525,7 +559,8 @@
     "correct": "babies",
     "fact": "Plurals often add -s/-es, but some words change form — babies.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-036",
@@ -540,7 +575,8 @@
     "correct": "Tree",
     "fact": "Tree rhymes with bee: both end with the long-e sound (tree, bee, me, key).",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-037",
@@ -555,7 +591,8 @@
     "correct": "Sam",
     "fact": "A proper noun is a specific name and is capitalized — “Texas” and “Monday” are proper nouns.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g1-eng-038",
@@ -570,7 +607,8 @@
     "correct": "reads",
     "fact": "Use “reads” here — it makes the sentence grammatically correct.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-039",
@@ -585,7 +623,8 @@
     "correct": "two",
     "fact": "The word two spells the number 2; too and to sound alike but mean different things.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "spelling"
   },
   {
     "id": "g1-eng-040",
@@ -600,7 +639,8 @@
     "correct": "A",
     "fact": "The alphabet has 26 letters and starts with A. A is a vowel: A, E, I, O, U (and sometimes Y).",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-041",
@@ -615,7 +655,8 @@
     "correct": "She",
     "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g1-eng-042",
@@ -630,7 +671,8 @@
     "correct": "Describes a verb",
     "fact": "An adverb often describes a verb, adjective, or other adverb — “quickly ran” uses the adverb “quickly.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g1-eng-043",
@@ -645,7 +687,8 @@
     "correct": "Two and too",
     "fact": "Homophones sound alike but differ in spelling and meaning — “their,” “there,” and “they're.”",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-044",
@@ -660,7 +703,8 @@
     "correct": "The small dog barked.",
     "fact": "A describing sentence uses adjectives so you can picture it: The small dog barked.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-045",
@@ -675,7 +719,8 @@
     "correct": "Describes a noun",
     "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g1-eng-046",
@@ -690,7 +735,8 @@
     "correct": "Moon",
     "fact": "Moon and mouse both start with /m/. Listening for the first sound helps you read and spell.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-047",
@@ -705,7 +751,8 @@
     "correct": "We walked home.",
     "fact": "Past tense tells what already happened: “We walked home.” Many regular verbs add -ed.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-048",
@@ -720,7 +767,8 @@
     "correct": "A word that takes the place of a noun, like he/she/it",
     "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g1-eng-049",
@@ -735,7 +783,8 @@
     "correct": "Two words joined, like sunshine",
     "fact": "A compound word joins two smaller words, like rain + bow = rainbow.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-050",
@@ -750,7 +799,8 @@
     "correct": "Their coats are warm.",
     "fact": "Their marks belonging: “Their coats are warm” = the coats belong to them.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-051",
@@ -765,7 +815,8 @@
     "correct": "An",
     "fact": "Use “a” before consonant sounds and “an” before vowel sounds — here: An.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-052",
@@ -780,7 +831,8 @@
     "correct": "The puppy",
     "fact": "The subject is who or what the sentence is about — The puppy.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-053",
@@ -795,7 +847,8 @@
     "correct": "Florida",
     "fact": "“Florida” is a noun — it names a person, place, thing, or idea.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g1-eng-054",
@@ -810,7 +863,8 @@
     "correct": "Elephant",
     "fact": "Syllables are word beats — clap once per syllable to count them.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-055",
@@ -825,7 +879,8 @@
     "correct": "Dog",
     "fact": "A noun names a person, place, or thing. Dog is a noun; run is a verb.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g1-eng-056",
@@ -840,7 +895,8 @@
     "correct": "over",
     "fact": "Over is a preposition showing position: the bird flew over the tree (above it and across).",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-057",
@@ -855,7 +911,8 @@
     "correct": "sat",
     "fact": "Sat is the past tense of sit. The cat sat on the mat is a classic short-a sentence.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-058",
@@ -870,7 +927,8 @@
     "correct": "Fish",
     "fact": "Fish has one syllable — one beat. Clap it: fish. El-e-phant has three.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-059",
@@ -885,7 +943,8 @@
     "correct": "Red",
     "fact": "The predicate tells what the subject does or is.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g1-eng-060",
@@ -900,7 +959,8 @@
     "correct": "Happy",
     "fact": "Happy is a feeling word (an adjective). Sad, mad, and proud are feeling words too.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g1-eng-061",
@@ -915,7 +975,8 @@
     "correct": "Cats",
     "fact": "Cats is plural — it means more than one cat.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g1-eng-062",
@@ -930,7 +991,8 @@
     "correct": "/b/",
     "fact": "The letter B makes a /b/ sound at the start of words like ball.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-063",
@@ -945,7 +1007,8 @@
     "correct": "Separate items",
     "fact": "“Separate items” shows list punctuation — put a comma between each item, including one before the final \"and.\"",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-064",
@@ -960,7 +1023,8 @@
     "correct": "3",
     "fact": "Dog has three letters: D, O, G. Count the letters, not the sounds, for this kind of question.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-065",
@@ -975,7 +1039,8 @@
     "correct": "An action or state of being",
     "fact": "“An action or state of being” is the verb — it shows the action or state in the sentence.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "parts"
   },
   {
     "id": "g1-eng-066",
@@ -990,7 +1055,8 @@
     "correct": "Under",
     "fact": "A preposition shows position or relationship — “under,” “between,” and “with” are prepositions.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g1-eng-067",
@@ -1005,7 +1071,8 @@
     "correct": "Truck",
     "fact": "Truck and duck both end with the /k/ sound spelled ck.",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-068",
@@ -1020,7 +1087,8 @@
     "correct": "And",
     "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
     "difficulty": 3,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g1-eng-069",
@@ -1035,7 +1103,8 @@
     "correct": "Separate words",
     "fact": "Spaces sit between words so you can tell where one word stops and the next starts.",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-070",
@@ -1050,7 +1119,8 @@
     "correct": "A question mark (?)",
     "fact": "A question ends with a question mark: Where is my hat?",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-071",
@@ -1065,7 +1135,8 @@
     "correct": "Z",
     "fact": "Z is the last letter of the English alphabet.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g1-eng-072",
@@ -1080,7 +1151,8 @@
     "correct": "Someone is talking",
     "fact": "“Someone is talking” is the correct punctuation or sentence fix for “What do quotation marks often show?”",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-073",
@@ -1095,7 +1167,8 @@
     "correct": "I like pizza.",
     "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-074",
@@ -1113,7 +1186,8 @@
     "fact": "A common noun names a general person, place, or thing — “city” and “teacher.”",
     "difficulty": 1,
     "tier": "foundation",
-    "match": "exact"
+    "match": "exact",
+    "category": "parts"
   },
   {
     "id": "g1-eng-075",
@@ -1128,7 +1202,8 @@
     "correct": "Exclamation mark (!)",
     "fact": "An exclamation mark (!) shows strong feeling: Wow!",
     "difficulty": 1,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g1-eng-076",
@@ -1143,7 +1218,8 @@
     "correct": "A",
     "fact": "Apple starts with A. We use a capital A at the start of a sentence or a name.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-077",
@@ -1158,7 +1234,8 @@
     "correct": "I like apples.",
     "fact": "A complete sentence needs a capital start, clear subject, and end mark — I like apples..",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "g1-eng-078",
@@ -1173,7 +1250,8 @@
     "correct": "Small",
     "fact": "Small is the opposite (antonym) of big. Hot and cold are antonyms too.",
     "difficulty": 1,
-    "tier": "foundation"
+    "tier": "foundation",
+    "category": "words"
   },
   {
     "id": "g1-eng-079",
@@ -1188,7 +1266,8 @@
     "correct": "Soft",
     "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
     "difficulty": 2,
-    "tier": "onlevel"
+    "tier": "onlevel",
+    "category": "parts"
   },
   {
     "id": "g1-eng-080",
@@ -1204,6 +1283,295 @@
     "fact": "Names of people and places are capitalized: Mia, Texas. Ordinary words in the middle of a sentence are not.",
     "difficulty": 3,
     "tier": "onlevel",
-    "match": "exact"
+    "match": "exact",
+    "category": "sentences"
+  },
+  {
+    "id": "grade1-english-spelling-003",
+    "question": "Which spelling means a large boat?",
+    "type": "multiple",
+    "options": [
+      "ship",
+      "sihp",
+      "sip",
+      "shiip"
+    ],
+    "correct": "ship",
+    "fact": "The correct spelling is ship. It means a large boat.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-004",
+    "question": "Which spelling means a sweet baked dessert?",
+    "type": "multiple",
+    "options": [
+      "cake",
+      "ckae",
+      "cke",
+      "cakke"
+    ],
+    "correct": "cake",
+    "fact": "The correct spelling is cake. It means a sweet baked dessert.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-005",
+    "question": "Which spelling means water that falls from clouds?",
+    "type": "multiple",
+    "options": [
+      "rain",
+      "rian",
+      "rin",
+      "raiin"
+    ],
+    "correct": "rain",
+    "fact": "The correct spelling is rain. It means water that falls from clouds.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-006",
+    "question": "Which spelling means to take part in a game?",
+    "type": "multiple",
+    "options": [
+      "play",
+      "paly",
+      "pay",
+      "plaay"
+    ],
+    "correct": "play",
+    "fact": "The correct spelling is play. It means to take part in a game.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-007",
+    "question": "Which spelling means to spring up off the ground?",
+    "type": "multiple",
+    "options": [
+      "jump",
+      "jmup",
+      "jmp",
+      "jummp"
+    ],
+    "correct": "jump",
+    "fact": "The correct spelling is jump. It means to spring up off the ground.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-008",
+    "question": "Which spelling means a cloth that stands for a country?",
+    "type": "multiple",
+    "options": [
+      "flag",
+      "falg",
+      "fag",
+      "flaag"
+    ],
+    "correct": "flag",
+    "fact": "The correct spelling is flag. It means a cloth that stands for a country.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-009",
+    "question": "Which spelling means the place where a person lives?",
+    "type": "multiple",
+    "options": [
+      "home",
+      "hmoe",
+      "hme",
+      "homme"
+    ],
+    "correct": "home",
+    "fact": "The correct spelling is home. It means the place where a person lives.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-010",
+    "question": "Which spelling means a white drink from a cow?",
+    "type": "multiple",
+    "options": [
+      "milk",
+      "mlik",
+      "mlk",
+      "millk"
+    ],
+    "correct": "milk",
+    "fact": "The correct spelling is milk. It means a white drink from a cow.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-011",
+    "question": "Which spelling means an animal with feathers?",
+    "type": "multiple",
+    "options": [
+      "bird",
+      "brid",
+      "brd",
+      "birrd"
+    ],
+    "correct": "bird",
+    "fact": "The correct spelling is bird. It means an animal with feathers.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-012",
+    "question": "Which spelling means a point of light in the night sky?",
+    "type": "multiple",
+    "options": [
+      "star",
+      "satr",
+      "sar",
+      "staar"
+    ],
+    "correct": "star",
+    "fact": "The correct spelling is star. It means a point of light in the night sky.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-013",
+    "question": "Which spelling means a small animal that hops and croaks?",
+    "type": "multiple",
+    "options": [
+      "frog",
+      "forg",
+      "fog",
+      "froog"
+    ],
+    "correct": "frog",
+    "fact": "The correct spelling is frog. It means a small animal that hops and croaks.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-014",
+    "question": "Which spelling means the part of the arm that holds things?",
+    "type": "multiple",
+    "options": [
+      "hand",
+      "hnad",
+      "hnd",
+      "hannd"
+    ],
+    "correct": "hand",
+    "fact": "The correct spelling is hand. It means the part of the arm that holds things.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-015",
+    "question": "Which spelling means a man who rules a country?",
+    "type": "multiple",
+    "options": [
+      "king",
+      "knig",
+      "kng",
+      "kinng"
+    ],
+    "correct": "king",
+    "fact": "The correct spelling is king. It means a man who rules a country.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-016",
+    "question": "Which spelling means music that is sung?",
+    "type": "multiple",
+    "options": [
+      "song",
+      "snog",
+      "sng",
+      "sonng"
+    ],
+    "correct": "song",
+    "fact": "The correct spelling is song. It means music that is sung.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-017",
+    "question": "Which spelling means something that floats and carries people?",
+    "type": "multiple",
+    "options": [
+      "boat",
+      "baot",
+      "bat",
+      "boaat"
+    ],
+    "correct": "boat",
+    "fact": "The correct spelling is boat. It means something that floats and carries people.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-018",
+    "question": "Which spelling means the bright body we see in the night sky?",
+    "type": "multiple",
+    "options": [
+      "moon",
+      "mon",
+      "mooon",
+      "maon"
+    ],
+    "correct": "moon",
+    "fact": "The correct spelling is moon. It means the bright body we see in the night sky.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-019",
+    "question": "Which spelling means a body of water with land around it?",
+    "type": "multiple",
+    "options": [
+      "lake",
+      "lkae",
+      "lke",
+      "lakke"
+    ],
+    "correct": "lake",
+    "fact": "The correct spelling is lake. It means a body of water with land around it.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
+  },
+  {
+    "id": "grade1-english-spelling-020",
+    "question": "Which spelling means an activity with rules and a goal?",
+    "type": "multiple",
+    "options": [
+      "game",
+      "gmae",
+      "gme",
+      "gamme"
+    ],
+    "correct": "game",
+    "fact": "The correct spelling is game. It means an activity with rules and a goal.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "spelling"
   }
 ]
