@@ -67,22 +67,18 @@ export function textForSpeech(rawText, { mathContext = false, bibleContext = fal
   // Equals
   t = t.replace(/\s*=\s*/g, ' equals ');
 
-  // Multiplication: 5×4, 5x4, 5 x 4 (digit-bound only)
-  t = t.replace(/(\d+)\s*[×xX]\s*(\d+)/g, '$1 times $2');
-
-  // Division symbols
+  // Explicit math symbols are unambiguous in any subject.
+  t = t.replace(/(\d+)\s*×\s*(\d+)/g, '$1 times $2');
   t = t.replace(/(\d+)\s*÷\s*(\d+)/g, '$1 divided by $2');
 
-  // Slash division in math context or "What is" questions
-  if (mathContext || /\bwhat is\b/i.test(t) || /\d+\s*\/\s*\d+/.test(t)) {
+  // Hyphen, slash, and the letter x are arithmetic only in math.
+  // History keeps "1861-1865" and "3/5 Compromise".
+  if (mathContext) {
+    t = t.replace(/(\d+)\s*[xX]\s*(\d+)/g, '$1 times $2');
     t = t.replace(/(\d+)\s*\/\s*(\d+)/g, '$1 divided by $2');
+    t = t.replace(/(\d+)\s*[−\-–]\s*(\d+)/g, '$1 minus $2');
+    t = t.replace(/(\d+)\s*\+\s*(\d+)/g, '$1 plus $2');
   }
-
-  // Minus (unicode minus, en-dash, hyphen between numbers)
-  t = t.replace(/(\d+)\s*[−\-–]\s*(\d+)/g, '$1 minus $2');
-
-  // Plus between numbers
-  t = t.replace(/(\d+)\s*\+\s*(\d+)/g, '$1 plus $2');
 
   if (bibleContext) t = applyBibleSpeech(t);
 

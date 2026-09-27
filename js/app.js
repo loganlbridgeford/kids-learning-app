@@ -2423,6 +2423,10 @@ window.continueLastPlayed = async function() {
   currentGrade = last.grade;
   currentSubject = last.subject;
   currentCategory = last.category || 'all';
+  if (last.mode === 'practice') {
+    await startMissedPractice();
+    return;
+  }
   currentMode = last.mode === 'test' ? 'test' : 'learn';
   showScreen('mode-select');
   renderModeSelect();
@@ -2671,7 +2675,10 @@ window.startTestMode = async function() {
   await startQuiz('test');
 };
 
+let quizStartToken = 0;
+
 async function startQuiz(mode, options = {}) {
+  const token = ++quizStartToken;
   if (quizEngine) {
     quizEngine.abort();
     quizEngine = null;
@@ -2681,10 +2688,25 @@ async function startQuiz(mode, options = {}) {
   const { preferMissedIds = [], missedOnly = false } = options;
   isMissPracticeSession = missedOnly || preferMissedIds.length > 0;
   if (missedOnly) currentCategory = null;
+  const gradeAtStart = currentGrade;
+  const subjectAtStart = currentSubject;
+  const categoryAtStart = currentCategory;
+  const screenAtStart = currentScreenId;
   const bible = isBibleGrade(currentGrade);
   let bank = bible
     ? await loadBibleQuestions(currentSubject)
     : await loadQuestions(currentGrade, currentSubject);
+  if (token !== quizStartToken) return;
+  // The child may have left while the bank was loading. Do not open the quiz
+  // or score it under a subject they picked afterward.
+  if (
+    currentGrade !== gradeAtStart
+    || currentSubject !== subjectAtStart
+    || currentCategory !== categoryAtStart
+    || currentScreenId !== screenAtStart
+  ) {
+    return;
+  }
   if (mode === 'learn' && !missedOnly && currentCategory && currentCategory !== 'all') {
     const scoped = bank.filter(item => itemCategory(item) === currentCategory);
     if (scoped.length) bank = scoped;
@@ -2700,6 +2722,7 @@ async function startQuiz(mode, options = {}) {
     );
     return;
   }
+  if (token !== quizStartToken) return;
 
   const active = getActiveProfile();
   const recentIds = getRecentQuestionIds(active, currentGrade, currentSubject);
@@ -2754,16 +2777,31 @@ async function startQuiz(mode, options = {}) {
     missedOnly,
     mode: missedOnly ? 'learn' : mode,
     timeLimitPerQuestion: currentTestTimerMs,
-    onQuestion: handleNewQuestion,
-    onAnswer: handleAnswer,
-    onComplete: handleQuizComplete,
+    onQuestion: (payload) => {
+      if (token !== quizStartToken) return;
+      handleNewQuestion(payload);
+    },
+    onAnswer: (payload) => {
+      if (token !== quizStartToken) return;
+      handleAnswer(payload);
+    },
+    onComplete: (payload) => {
+      if (token !== quizStartToken) return;
+      handleQuizComplete(payload);
+    },
   });
+  if (token !== quizStartToken) {
+    quizEngine.abort();
+    quizEngine = null;
+    return;
+  }
 
   if (missedOnly && (!quizEngine.questions || quizEngine.questions.length === 0)) {
     await appAlert(
       'Those missed questions are no longer in this subject bank. Play Learning or Test again to save new misses.',
       'Practice misses'
     );
+    if (token !== quizStartToken) return;
     showHome();
     return;
   }
@@ -3838,26 +3876,29 @@ window.submitFamilyNightAnswer = function(choice) {
 function advanceFamilyNightQuestion() {
   if (!familyNight || familyNight.advancing) return;
   familyNight.advancing = true;
+  const night = familyNight;
   try {
-    if (familyNight.advanceTimer) {
-      clearTimeout(familyNight.advanceTimer);
-      familyNight.advanceTimer = null;
+    if (night.advanceTimer) {
+      clearTimeout(night.advanceTimer);
+      night.advanceTimer = null;
     }
-    const player = familyNight.players[familyNight.playerIndex];
+    const player = night.players[night.playerIndex];
     const deck = familyNightDeck(player);
-    familyNight.qIndex += 1;
-    if (familyNight.qIndex < deck.length) {
+    night.qIndex += 1;
+    if (night.qIndex < deck.length) {
       renderFamilyNightQuestion();
       return;
     }
-    familyNight.playerIndex += 1;
-    if (familyNight.playerIndex < familyNight.players.length) {
+    night.playerIndex += 1;
+    if (night.playerIndex < night.players.length) {
       showFamilyNightHandoff();
       return;
     }
     finishFamilyNight();
   } finally {
-    if (familyNight) familyNight.advancing = false;
+    setTimeout(() => {
+      if (familyNight === night) night.advancing = false;
+    }, 0);
   }
 }
 window.advanceFamilyNightQuestion = advanceFamilyNightQuestion;
@@ -3954,9 +3995,11 @@ async function abortFamilyNight() {
   const ok = await appConfirm(`Stop ${nightName}? This round will not be saved.`, 'Stop');
   if (!ok) {
     if (!familyNight) return true;
-    if (wasLocked) {
+    // School Family Quiz Night moves on by itself. Parents vs Kids waits for Next,
+    // so cancelling Exit must not skip the question they were reading.
+    if (wasLocked && familyNight.kind !== 'bible') {
       familyNight.advanceTimer = setTimeout(() => advanceFamilyNightQuestion(), 400);
-    } else {
+    } else if (!wasLocked) {
       startFamilyNightTimer(savedRemaining);
     }
     return false;

@@ -34,8 +34,16 @@ assert(
   'bible name',
 );
 assert(
-  !textForSpeech('Melchizedek', { bibleContext: false }).includes('Mel kiz'),
-  'school speech stays plain',
+  textForSpeech('1861-1865 and the 3/5 Compromise') === '1861-1865 and the 3/5 Compromise',
+  'history ranges stay literal',
+);
+assert(
+  textForSpeech('12/3', { mathContext: true }).includes('divided by'),
+  'math slash',
+);
+assert(
+  textForSpeech('8-3', { mathContext: true }).includes('minus'),
+  'math hyphen',
 );
 
 const profile = {

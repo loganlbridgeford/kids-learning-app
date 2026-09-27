@@ -10,7 +10,7 @@
       "60"
     ],
     "correct": "50",
-    "fact": "10 × 5 = 50. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "10 × 5 = 50. That is 10 groups of 5. Check by splitting it back: 50 divided by 5 returns 10.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -26,7 +26,7 @@
       "156"
     ],
     "correct": "144",
-    "fact": "12 × 12 = 144. Multiplication is repeated addition: 12 groups of 12 (or 12 groups of 12).",
+    "fact": "12 × 12 = 144. That is 12 groups of 12. Check by splitting it back: 144 divided by 12 returns 12.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -42,7 +42,7 @@
       "88"
     ],
     "correct": "80",
-    "fact": "8 × 10 = 80. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "8 × 10 = 80. That is 8 groups of 10. Check by splitting it back: 80 divided by 10 returns 8.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -58,7 +58,7 @@
       "5"
     ],
     "correct": "7",
-    "fact": "56 ÷ 8 = 7. Division asks how many groups of 8 fit into 56 — here exactly 7 times.",
+    "fact": "56 ÷ 8 = 7. 8 groups of 7 make 56. Check by multiplying: 7 times 8 returns 56.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -74,7 +74,7 @@
       "24"
     ],
     "correct": "72",
-    "fact": "12 × 6 = 72. Multiplication is repeated addition: 12 groups of 6 (or 6 groups of 12).",
+    "fact": "12 × 6 = 72. That is 12 groups of 6. Check by splitting it back: 72 divided by 6 returns 12.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -90,7 +90,7 @@
       "7"
     ],
     "correct": "8",
-    "fact": "64 ÷ 8 = 8. Division asks how many groups of 8 fit into 64 — here exactly 8 times.",
+    "fact": "64 ÷ 8 = 8. 8 groups of 8 make 64. Check by multiplying: 8 times 8 returns 64.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -106,7 +106,7 @@
       "9"
     ],
     "correct": "8",
-    "fact": "56 ÷ 7 = 8. Division asks how many groups of 7 fit into 56 — here exactly 8 times.",
+    "fact": "56 ÷ 7 = 8. 7 groups of 8 make 56. Check by multiplying: 8 times 7 returns 56.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -122,7 +122,7 @@
       "4"
     ],
     "correct": "6",
-    "fact": "42 ÷ 7 = 6. Division asks how many groups of 7 fit into 42 — here exactly 6 times.",
+    "fact": "42 ÷ 7 = 6. 7 groups of 6 make 42. Check by multiplying: 6 times 7 returns 42.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -138,7 +138,7 @@
       "6"
     ],
     "correct": "4",
-    "fact": "16 ÷ 4 = 4. Division asks how many groups of 4 fit into 16 — here exactly 4 times.",
+    "fact": "16 ÷ 4 = 4. 4 groups of 4 make 16. Check by multiplying: 4 times 4 returns 16.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -154,7 +154,7 @@
       "5"
     ],
     "correct": "5",
-    "fact": "15 ÷ 3 = 5. Division asks how many groups of 3 fit into 15 — here exactly 5 times.",
+    "fact": "15 ÷ 3 = 5. 3 groups of 5 make 15. Check by multiplying: 5 times 3 returns 15.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -170,7 +170,7 @@
       "7"
     ],
     "correct": "6",
-    "fact": "54 ÷ 9 = 6. Division asks how many groups of 9 fit into 54 — here exactly 6 times.",
+    "fact": "54 ÷ 9 = 6. 9 groups of 6 make 54. Check by multiplying: 6 times 9 returns 54.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -186,7 +186,7 @@
       "6"
     ],
     "correct": "6",
-    "fact": "48 ÷ 8 = 6. Division asks how many groups of 8 fit into 48 — here exactly 6 times.",
+    "fact": "48 ÷ 8 = 6. 8 groups of 6 make 48. Check by multiplying: 6 times 8 returns 48.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -202,7 +202,7 @@
       "9"
     ],
     "correct": "9",
-    "fact": "18 ÷ 2 = 9. Division asks how many groups of 2 fit into 18 — here exactly 9 times.",
+    "fact": "18 ÷ 2 = 9. 2 groups of 9 make 18. Check by multiplying: 9 times 2 returns 18.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -218,7 +218,7 @@
       "6"
     ],
     "correct": "6",
-    "fact": "12 ÷ 2 = 6. Division asks how many groups of 2 fit into 12 — here exactly 6 times.",
+    "fact": "12 ÷ 2 = 6. 2 groups of 6 make 12. Check by multiplying: 6 times 2 returns 12.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -234,7 +234,7 @@
       "32"
     ],
     "correct": "40",
-    "fact": "5 × 8 = 40. Multiplication is repeated addition: 5 groups of 8 (or 8 groups of 5).",
+    "fact": "5 × 8 = 40. That is 5 groups of 8. Check by splitting it back: 40 divided by 8 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -250,7 +250,7 @@
       "104"
     ],
     "correct": "96",
-    "fact": "8 × 12 = 96. Multiplication is repeated addition: 8 groups of 12 (or 12 groups of 8).",
+    "fact": "8 × 12 = 96. That is 8 groups of 12. Check by splitting it back: 96 divided by 12 returns 8.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -282,7 +282,7 @@
       "1"
     ],
     "correct": "3",
-    "fact": "12 ÷ 4 = 3. Division asks how many groups of 4 fit into 12 — here exactly 3 times.",
+    "fact": "12 ÷ 4 = 3. 4 groups of 3 make 12. Check by multiplying: 3 times 4 returns 12.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -298,7 +298,7 @@
       "18"
     ],
     "correct": "28",
-    "fact": "4 × 7 = 28. Multiplication is repeated addition: 4 groups of 7 (or 7 groups of 4).",
+    "fact": "4 × 7 = 28. That is 4 groups of 7. Check by splitting it back: 28 divided by 7 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -314,7 +314,7 @@
       "15"
     ],
     "correct": "18",
-    "fact": "3 × 6 = 18. Multiplication is repeated addition: 3 groups of 6 (or 6 groups of 3).",
+    "fact": "3 × 6 = 18. That is 3 groups of 6. Check by splitting it back: 18 divided by 6 returns 3.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -330,7 +330,7 @@
       "3"
     ],
     "correct": "5",
-    "fact": "30 ÷ 6 = 5. Division asks how many groups of 6 fit into 30 — here exactly 5 times.",
+    "fact": "30 ÷ 6 = 5. 6 groups of 5 make 30. Check by multiplying: 5 times 6 returns 30.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -346,7 +346,7 @@
       "22"
     ],
     "correct": "56",
-    "fact": "8 × 7 = 56. Multiplication is repeated addition: 8 groups of 7 (or 7 groups of 8).",
+    "fact": "8 × 7 = 56. That is 8 groups of 7. Check by splitting it back: 56 divided by 7 returns 8.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -362,7 +362,7 @@
       "1"
     ],
     "correct": "2",
-    "fact": "20 ÷ 10 = 2. Division asks how many groups of 10 fit into 20 — here exactly 2 times.",
+    "fact": "20 ÷ 10 = 2. 10 groups of 2 make 20. Check by multiplying: 2 times 10 returns 20.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -378,7 +378,7 @@
       "4"
     ],
     "correct": "4",
-    "fact": "36 ÷ 9 = 4. Division asks how many groups of 9 fit into 36 — here exactly 4 times.",
+    "fact": "36 ÷ 9 = 4. 9 groups of 4 make 36. Check by multiplying: 4 times 9 returns 36.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -394,7 +394,7 @@
       "50"
     ],
     "correct": "45",
-    "fact": "5 × 9 = 45. Multiplication is repeated addition: 5 groups of 9 (or 9 groups of 5).",
+    "fact": "5 × 9 = 45. That is 5 groups of 9. Check by splitting it back: 45 divided by 9 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -410,7 +410,7 @@
       "44"
     ],
     "correct": "45",
-    "fact": "18 + 27 = 45. Addition puts two amounts together: start at 18 and count on 27 more.",
+    "fact": "18 + 27 = 45. Line the ones up with the ones and the tens with the tens. Check backward: 45 minus 27 returns 18.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -426,7 +426,7 @@
       "7"
     ],
     "correct": "5",
-    "fact": "35 ÷ 7 = 5. Division asks how many groups of 7 fit into 35 — here exactly 5 times.",
+    "fact": "35 ÷ 7 = 5. 7 groups of 5 make 35. Check by multiplying: 5 times 7 returns 35.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -442,7 +442,7 @@
       "9"
     ],
     "correct": "8",
-    "fact": "32 ÷ 4 = 8. Division asks how many groups of 4 fit into 32 — here exactly 8 times.",
+    "fact": "32 ÷ 4 = 8. 4 groups of 8 make 32. Check by multiplying: 8 times 4 returns 32.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -458,7 +458,7 @@
       "7"
     ],
     "correct": "7",
-    "fact": "70 ÷ 10 = 7. Division asks how many groups of 10 fit into 70 — here exactly 7 times.",
+    "fact": "70 ÷ 10 = 7. 10 groups of 7 make 70. Check by multiplying: 7 times 10 returns 70.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -474,7 +474,7 @@
       "48"
     ],
     "correct": "36",
-    "fact": "12 × 3 = 36. Multiplication is repeated addition: 12 groups of 3 (or 3 groups of 12).",
+    "fact": "12 × 3 = 36. That is 12 groups of 3. Check by splitting it back: 36 divided by 3 returns 12.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -490,7 +490,7 @@
       "28"
     ],
     "correct": "32",
-    "fact": "8 × 4 = 32. Multiplication is repeated addition: 8 groups of 4 (or 4 groups of 8).",
+    "fact": "8 × 4 = 32. That is 8 groups of 4. Check by splitting it back: 32 divided by 4 returns 8.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -506,7 +506,7 @@
       "42"
     ],
     "correct": "42",
-    "fact": "6 × 7 = 42. Multiplication is repeated addition: 6 groups of 7 (or 7 groups of 6).",
+    "fact": "6 × 7 = 42. That is 6 groups of 7. Check by splitting it back: 42 divided by 7 returns 6.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -522,7 +522,7 @@
       "8"
     ],
     "correct": "8",
-    "fact": "40 ÷ 5 = 8. Division asks how many groups of 5 fit into 40 — here exactly 8 times.",
+    "fact": "40 ÷ 5 = 8. 5 groups of 8 make 40. Check by multiplying: 8 times 5 returns 40.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -538,7 +538,7 @@
       "5"
     ],
     "correct": "4",
-    "fact": "28 ÷ 7 = 4. Division asks how many groups of 7 fit into 28 — here exactly 4 times.",
+    "fact": "28 ÷ 7 = 4. 7 groups of 4 make 28. Check by multiplying: 4 times 7 returns 28.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -554,7 +554,7 @@
       "36"
     ],
     "correct": "27",
-    "fact": "9 × 3 = 27. Multiplication is repeated addition: 9 groups of 3 (or 3 groups of 9).",
+    "fact": "9 × 3 = 27. That is 9 groups of 3. Check by splitting it back: 27 divided by 3 returns 9.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -570,7 +570,7 @@
       "30"
     ],
     "correct": "40",
-    "fact": "4 × 10 = 40. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "4 × 10 = 40. That is 4 groups of 10. Check by splitting it back: 40 divided by 10 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -586,7 +586,7 @@
       "32"
     ],
     "correct": "32",
-    "fact": "4 × 8 = 32. Multiplication is repeated addition: 4 groups of 8 (or 8 groups of 4).",
+    "fact": "4 × 8 = 32. That is 4 groups of 8. Check by splitting it back: 32 divided by 8 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -618,7 +618,7 @@
       "42"
     ],
     "correct": "49",
-    "fact": "7 × 7 = 49. Multiplication is repeated addition: 7 groups of 7 (or 7 groups of 7).",
+    "fact": "7 × 7 = 49. That is 7 groups of 7. Check by splitting it back: 49 divided by 7 returns 7.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -634,7 +634,7 @@
       "6"
     ],
     "correct": "5",
-    "fact": "25 ÷ 5 = 5. Division asks how many groups of 5 fit into 25 — here exactly 5 times.",
+    "fact": "25 ÷ 5 = 5. 5 groups of 5 make 25. Check by multiplying: 5 times 5 returns 25.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -650,7 +650,7 @@
       "70"
     ],
     "correct": "70",
-    "fact": "7 × 10 = 70. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "7 × 10 = 70. That is 7 groups of 10. Check by splitting it back: 70 divided by 10 returns 7.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -666,7 +666,7 @@
       "6"
     ],
     "correct": "6",
-    "fact": "30 ÷ 5 = 6. Division asks how many groups of 5 fit into 30 — here exactly 6 times.",
+    "fact": "30 ÷ 5 = 6. 5 groups of 6 make 30. Check by multiplying: 6 times 5 returns 30.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -682,7 +682,7 @@
       "77"
     ],
     "correct": "77",
-    "fact": "11 × 7 = 77. Multiplication is repeated addition: 11 groups of 7 (or 7 groups of 11).",
+    "fact": "11 × 7 = 77. That is 11 groups of 7. Check by splitting it back: 77 divided by 7 returns 11.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -698,7 +698,7 @@
       "91"
     ],
     "correct": "84",
-    "fact": "7 × 12 = 84. Multiplication is repeated addition: 7 groups of 12 (or 12 groups of 7).",
+    "fact": "7 × 12 = 84. That is 7 groups of 12. Check by splitting it back: 84 divided by 12 returns 7.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -714,7 +714,7 @@
       "8"
     ],
     "correct": "9",
-    "fact": "27 ÷ 3 = 9. Division asks how many groups of 3 fit into 27 — here exactly 9 times.",
+    "fact": "27 ÷ 3 = 9. 3 groups of 9 make 27. Check by multiplying: 9 times 3 returns 27.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -730,7 +730,7 @@
       "8"
     ],
     "correct": "16",
-    "fact": "2 × 8 = 16. Multiplication is repeated addition: 2 groups of 8 (or 8 groups of 2).",
+    "fact": "2 × 8 = 16. That is 2 groups of 8. Check by splitting it back: 16 divided by 8 returns 2.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -746,7 +746,7 @@
       "27"
     ],
     "correct": "36",
-    "fact": "3 × 12 = 36. Multiplication is repeated addition: 3 groups of 12 (or 12 groups of 3).",
+    "fact": "3 × 12 = 36. That is 3 groups of 12. Check by splitting it back: 36 divided by 12 returns 3.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -762,7 +762,7 @@
       "20"
     ],
     "correct": "20",
-    "fact": "5 × 4 = 20. Multiplication is repeated addition: 5 groups of 4 (or 4 groups of 5).",
+    "fact": "5 × 4 = 20. That is 5 groups of 4. Check by splitting it back: 20 divided by 4 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -778,7 +778,7 @@
       "40"
     ],
     "correct": "50",
-    "fact": "5 × 10 = 50. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "5 × 10 = 50. That is 5 groups of 10. Check by splitting it back: 50 divided by 10 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -794,7 +794,7 @@
       "4"
     ],
     "correct": "8",
-    "fact": "2 × 4 = 8. Multiplication is repeated addition: 2 groups of 4 (or 4 groups of 2).",
+    "fact": "2 × 4 = 8. That is 2 groups of 4. Check by splitting it back: 8 divided by 4 returns 2.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -810,7 +810,7 @@
       "27"
     ],
     "correct": "55",
-    "fact": "5 × 11 = 55. Multiplication is repeated addition: 5 groups of 11 (or 11 groups of 5).",
+    "fact": "5 × 11 = 55. That is 5 groups of 11. Check by splitting it back: 55 divided by 11 returns 5.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -826,7 +826,7 @@
       "3"
     ],
     "correct": "3",
-    "fact": "27 ÷ 9 = 3. Division asks how many groups of 9 fit into 27 — here exactly 3 times.",
+    "fact": "27 ÷ 9 = 3. 9 groups of 3 make 27. Check by multiplying: 3 times 9 returns 27.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -842,7 +842,7 @@
       "10"
     ],
     "correct": "9",
-    "fact": "36 ÷ 4 = 9. Division asks how many groups of 4 fit into 36 — here exactly 9 times.",
+    "fact": "36 ÷ 4 = 9. 4 groups of 9 make 36. Check by multiplying: 9 times 4 returns 36.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -858,7 +858,7 @@
       "40"
     ],
     "correct": "44",
-    "fact": "11 × 4 = 44. Multiplication is repeated addition: 11 groups of 4 (or 4 groups of 11).",
+    "fact": "11 × 4 = 44. That is 11 groups of 4. Check by splitting it back: 44 divided by 4 returns 11.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -874,7 +874,7 @@
       "23"
     ],
     "correct": "30",
-    "fact": "3 × 10 = 30. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "3 × 10 = 30. That is 3 groups of 10. Check by splitting it back: 30 divided by 10 returns 3.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -890,7 +890,7 @@
       "4"
     ],
     "correct": "3",
-    "fact": "30 ÷ 10 = 3. Division asks how many groups of 10 fit into 30 — here exactly 3 times.",
+    "fact": "30 ÷ 10 = 3. 10 groups of 3 make 30. Check by multiplying: 3 times 10 returns 30.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -906,7 +906,7 @@
       "72"
     ],
     "correct": "64",
-    "fact": "8 × 8 = 64. Multiplication is repeated addition: 8 groups of 8 (or 8 groups of 8).",
+    "fact": "8 × 8 = 64. That is 8 groups of 8. Check by splitting it back: 64 divided by 8 returns 8.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -922,7 +922,7 @@
       "5"
     ],
     "correct": "5",
-    "fact": "40 ÷ 8 = 5. Division asks how many groups of 8 fit into 40 — here exactly 5 times.",
+    "fact": "40 ÷ 8 = 5. 8 groups of 5 make 40. Check by multiplying: 5 times 8 returns 40.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -938,7 +938,7 @@
       "48"
     ],
     "correct": "54",
-    "fact": "9 × 6 = 54. Multiplication is repeated addition: 9 groups of 6 (or 6 groups of 9).",
+    "fact": "9 × 6 = 54. That is 9 groups of 6. Check by splitting it back: 54 divided by 6 returns 9.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -954,7 +954,7 @@
       "24"
     ],
     "correct": "24",
-    "fact": "2 × 12 = 24. Multiplication is repeated addition: 2 groups of 12 (or 12 groups of 2).",
+    "fact": "2 × 12 = 24. That is 2 groups of 12. Check by splitting it back: 24 divided by 12 returns 2.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -970,7 +970,7 @@
       "4"
     ],
     "correct": "4",
-    "fact": "20 ÷ 5 = 4. Division asks how many groups of 5 fit into 20 — here exactly 4 times.",
+    "fact": "20 ÷ 5 = 4. 5 groups of 4 make 20. Check by multiplying: 4 times 5 returns 20.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -986,7 +986,7 @@
       "17"
     ],
     "correct": "35",
-    "fact": "7 × 5 = 35. Multiplication is repeated addition: 7 groups of 5 (or 5 groups of 7).",
+    "fact": "7 × 5 = 35. That is 7 groups of 5. Check by splitting it back: 35 divided by 5 returns 7.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1002,7 +1002,7 @@
       "29"
     ],
     "correct": "90",
-    "fact": "9 × 10 = 90. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "9 × 10 = 90. That is 9 groups of 10. Check by splitting it back: 90 divided by 10 returns 9.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1018,7 +1018,7 @@
       "83"
     ],
     "correct": "73",
-    "fact": "56 + 17 = 73. Addition puts two amounts together: start at 56 and count on 17 more.",
+    "fact": "56 + 17 = 73. Line the ones up with the ones and the tens with the tens. Check backward: 73 minus 17 returns 56.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1034,7 +1034,7 @@
       "7"
     ],
     "correct": "8",
-    "fact": "80 ÷ 10 = 8. Division asks how many groups of 10 fit into 80 — here exactly 8 times.",
+    "fact": "80 ÷ 10 = 8. 10 groups of 8 make 80. Check by multiplying: 8 times 10 returns 80.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -1050,7 +1050,7 @@
       "6"
     ],
     "correct": "12",
-    "fact": "2 × 6 = 12. Multiplication is repeated addition: 2 groups of 6 (or 6 groups of 2).",
+    "fact": "2 × 6 = 12. That is 2 groups of 6. Check by splitting it back: 12 divided by 6 returns 2.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1066,7 +1066,7 @@
       "37"
     ],
     "correct": "38",
-    "fact": "23 + 15 = 38. Addition puts two amounts together: start at 23 and count on 15 more.",
+    "fact": "23 + 15 = 38. Line the ones up with the ones and the tens with the tens. Check backward: 38 minus 15 returns 23.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1082,7 +1082,7 @@
       "10"
     ],
     "correct": "5",
-    "fact": "50 ÷ 10 = 5. Division asks how many groups of 10 fit into 50 — here exactly 5 times.",
+    "fact": "50 ÷ 10 = 5. 10 groups of 5 make 50. Check by multiplying: 5 times 10 returns 50.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -1098,7 +1098,7 @@
       "22"
     ],
     "correct": "20",
-    "fact": "2 × 10 = 20. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "2 × 10 = 20. That is 2 groups of 10. Check by splitting it back: 20 divided by 10 returns 2.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1114,7 +1114,7 @@
       "30"
     ],
     "correct": "25",
-    "fact": "5 × 5 = 25. Multiplication is repeated addition: 5 groups of 5 (or 5 groups of 5).",
+    "fact": "5 × 5 = 25. That is 5 groups of 5. Check by splitting it back: 25 divided by 5 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1130,7 +1130,7 @@
       "48"
     ],
     "correct": "48",
-    "fact": "4 × 12 = 48. Multiplication is repeated addition: 4 groups of 12 (or 12 groups of 4).",
+    "fact": "4 × 12 = 48. That is 4 groups of 12. Check by splitting it back: 48 divided by 12 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1146,7 +1146,7 @@
       "72"
     ],
     "correct": "66",
-    "fact": "6 × 11 = 66. Multiplication is repeated addition: 6 groups of 11 (or 11 groups of 6).",
+    "fact": "6 × 11 = 66. That is 6 groups of 11. Check by splitting it back: 66 divided by 11 returns 6.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1162,7 +1162,7 @@
       "34"
     ],
     "correct": "120",
-    "fact": "10 × 12 = 120. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "10 × 12 = 120. That is 10 groups of 12. Check by splitting it back: 120 divided by 12 returns 10.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1178,7 +1178,7 @@
       "6"
     ],
     "correct": "7",
-    "fact": "21 ÷ 3 = 7. Division asks how many groups of 3 fit into 21 — here exactly 7 times.",
+    "fact": "21 ÷ 3 = 7. 3 groups of 7 make 21. Check by multiplying: 7 times 3 returns 21.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1194,7 +1194,7 @@
       "3"
     ],
     "correct": "4",
-    "fact": "24 ÷ 6 = 4. Division asks how many groups of 6 fit into 24 — here exactly 4 times.",
+    "fact": "24 ÷ 6 = 4. 6 groups of 4 make 24. Check by multiplying: 4 times 6 returns 24.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1210,7 +1210,7 @@
       "3"
     ],
     "correct": "8",
-    "fact": "24 ÷ 3 = 8. Division asks how many groups of 3 fit into 24 — here exactly 8 times.",
+    "fact": "24 ÷ 3 = 8. 3 groups of 8 make 24. Check by multiplying: 8 times 3 returns 24.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1226,7 +1226,7 @@
       "40"
     ],
     "correct": "48",
-    "fact": "6 × 8 = 48. Multiplication is repeated addition: 6 groups of 8 (or 8 groups of 6).",
+    "fact": "6 × 8 = 48. That is 6 groups of 8. Check by splitting it back: 48 divided by 8 returns 6.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1242,7 +1242,7 @@
       "108"
     ],
     "correct": "108",
-    "fact": "9 × 12 = 108. Multiplication is repeated addition: 9 groups of 12 (or 12 groups of 9).",
+    "fact": "9 × 12 = 108. That is 9 groups of 12. Check by splitting it back: 108 divided by 12 returns 9.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1258,7 +1258,7 @@
       "66"
     ],
     "correct": "56",
-    "fact": "19 + 37 = 56. Addition puts two amounts together: start at 19 and count on 37 more.",
+    "fact": "19 + 37 = 56. Line the ones up with the ones and the tens with the tens. Check backward: 56 minus 37 returns 19.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1274,7 +1274,7 @@
       "27"
     ],
     "correct": "36",
-    "fact": "4 × 9 = 36. Multiplication is repeated addition: 4 groups of 9 (or 9 groups of 4).",
+    "fact": "4 × 9 = 36. That is 4 groups of 9. Check by splitting it back: 36 divided by 9 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1290,7 +1290,7 @@
       "12"
     ],
     "correct": "12",
-    "fact": "3 × 4 = 12. Multiplication is repeated addition: 3 groups of 4 (or 4 groups of 3).",
+    "fact": "3 × 4 = 12. That is 3 groups of 4. Check by splitting it back: 12 divided by 4 returns 3.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1306,7 +1306,7 @@
       "90"
     ],
     "correct": "80",
-    "fact": "10 × 8 = 80. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "10 × 8 = 80. That is 10 groups of 8. Check by splitting it back: 80 divided by 8 returns 10.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1322,7 +1322,7 @@
       "5"
     ],
     "correct": "5",
-    "fact": "45 ÷ 9 = 5. Division asks how many groups of 9 fit into 45 — here exactly 5 times.",
+    "fact": "45 ÷ 9 = 5. 9 groups of 5 make 45. Check by multiplying: 5 times 9 returns 45.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -1338,7 +1338,7 @@
       "3"
     ],
     "correct": "2",
-    "fact": "14 ÷ 7 = 2. Division asks how many groups of 7 fit into 14 — here exactly 2 times.",
+    "fact": "14 ÷ 7 = 2. 7 groups of 2 make 14. Check by multiplying: 2 times 7 returns 14.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1354,7 +1354,7 @@
       "1"
     ],
     "correct": "2",
-    "fact": "18 ÷ 9 = 2. Division asks how many groups of 9 fit into 18 — here exactly 2 times.",
+    "fact": "18 ÷ 9 = 2. 9 groups of 2 make 18. Check by multiplying: 2 times 9 returns 18.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1370,7 +1370,7 @@
       "5"
     ],
     "correct": "6",
-    "fact": "18 ÷ 3 = 6. Division asks how many groups of 3 fit into 18 — here exactly 6 times.",
+    "fact": "18 ÷ 3 = 6. 3 groups of 6 make 18. Check by multiplying: 6 times 3 returns 18.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1386,7 +1386,7 @@
       "7"
     ],
     "correct": "5",
-    "fact": "0 + 5 = 5. Adding zero does not change a number — it is the identity for addition.",
+    "fact": "0 + 5 = 5. Line the ones up with the ones and the tens with the tens. Check backward: 5 minus 5 returns 0.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1402,7 +1402,7 @@
       "9"
     ],
     "correct": "7",
-    "fact": "63 ÷ 9 = 7. Division asks how many groups of 9 fit into 63 — here exactly 7 times.",
+    "fact": "63 ÷ 9 = 7. 9 groups of 7 make 63. Check by multiplying: 7 times 9 returns 63.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -1418,7 +1418,7 @@
       "30"
     ],
     "correct": "100",
-    "fact": "10 × 10 = 100. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "10 × 10 = 100. That is 10 groups of 10. Check by splitting it back: 100 divided by 10 returns 10.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1434,7 +1434,7 @@
       "7"
     ],
     "correct": "6",
-    "fact": "36 ÷ 6 = 6. Division asks how many groups of 6 fit into 36 — here exactly 6 times.",
+    "fact": "36 ÷ 6 = 6. 6 groups of 6 make 36. Check by multiplying: 6 times 6 returns 36.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1450,7 +1450,7 @@
       "7"
     ],
     "correct": "7",
-    "fact": "28 ÷ 4 = 7. Division asks how many groups of 4 fit into 28 — here exactly 7 times.",
+    "fact": "28 ÷ 4 = 7. 4 groups of 7 make 28. Check by multiplying: 7 times 4 returns 28.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1466,7 +1466,7 @@
       "2"
     ],
     "correct": "4",
-    "fact": "2 × 2 = 4. Multiplication is repeated addition: 2 groups of 2 (or 2 groups of 2).",
+    "fact": "2 × 2 = 4. That is 2 groups of 2. Check by splitting it back: 4 divided by 2 returns 2.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1482,7 +1482,7 @@
       "8"
     ],
     "correct": "7",
-    "fact": "49 ÷ 7 = 7. Division asks how many groups of 7 fit into 49 — here exactly 7 times.",
+    "fact": "49 ÷ 7 = 7. 7 groups of 7 make 49. Check by multiplying: 7 times 7 returns 49.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -1498,7 +1498,7 @@
       "32"
     ],
     "correct": "110",
-    "fact": "10 × 11 = 110. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "10 × 11 = 110. That is 10 groups of 11. Check by splitting it back: 110 divided by 11 returns 10.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1514,7 +1514,7 @@
       "24"
     ],
     "correct": "24",
-    "fact": "4 × 6 = 24. Multiplication is repeated addition: 4 groups of 6 (or 6 groups of 4).",
+    "fact": "4 × 6 = 24. That is 4 groups of 6. Check by splitting it back: 24 divided by 6 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1530,7 +1530,7 @@
       "88"
     ],
     "correct": "99",
-    "fact": "9 × 11 = 99. Multiplication is repeated addition: 9 groups of 11 (or 11 groups of 9).",
+    "fact": "9 × 11 = 99. That is 9 groups of 11. Check by splitting it back: 99 divided by 11 returns 9.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1546,7 +1546,7 @@
       "7"
     ],
     "correct": "8",
-    "fact": "72 ÷ 9 = 8. Division asks how many groups of 9 fit into 72 — here exactly 8 times.",
+    "fact": "72 ÷ 9 = 8. 9 groups of 8 make 72. Check by multiplying: 8 times 9 returns 72.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -1562,7 +1562,7 @@
       "132"
     ],
     "correct": "121",
-    "fact": "11 × 11 = 121. Multiplication is repeated addition: 11 groups of 11 (or 11 groups of 11).",
+    "fact": "11 × 11 = 121. That is 11 groups of 11. Check by splitting it back: 121 divided by 11 returns 11.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1578,7 +1578,7 @@
       "121"
     ],
     "correct": "110",
-    "fact": "11 × 10 = 110. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "11 × 10 = 110. That is 11 groups of 10. Check by splitting it back: 110 divided by 10 returns 11.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1594,7 +1594,7 @@
       "5"
     ],
     "correct": "4",
-    "fact": "8 ÷ 2 = 4. Division asks how many groups of 2 fit into 8 — here exactly 4 times.",
+    "fact": "8 ÷ 2 = 4. 2 groups of 4 make 8. Check by multiplying: 4 times 2 returns 8.",
     "difficulty": 2,
     "tier": "foundation",
     "category": "division"
@@ -1610,7 +1610,7 @@
       "5"
     ],
     "correct": "4",
-    "fact": "40 ÷ 10 = 4. Division asks how many groups of 10 fit into 40 — here exactly 4 times.",
+    "fact": "40 ÷ 10 = 4. 10 groups of 4 make 40. Check by multiplying: 4 times 10 returns 40.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1626,7 +1626,7 @@
       "6"
     ],
     "correct": "7",
-    "fact": "35 ÷ 5 = 7. Division asks how many groups of 5 fit into 35 — here exactly 7 times.",
+    "fact": "35 ÷ 5 = 7. 5 groups of 7 make 35. Check by multiplying: 7 times 5 returns 35.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1642,7 +1642,7 @@
       "48"
     ],
     "correct": "44",
-    "fact": "4 × 11 = 44. Multiplication is repeated addition: 4 groups of 11 (or 11 groups of 4).",
+    "fact": "4 × 11 = 44. That is 4 groups of 11. Check by splitting it back: 44 divided by 11 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1658,7 +1658,7 @@
       "90"
     ],
     "correct": "81",
-    "fact": "9 × 9 = 81. Multiplication is repeated addition: 9 groups of 9 (or 9 groups of 9).",
+    "fact": "9 × 9 = 81. That is 9 groups of 9. Check by splitting it back: 81 divided by 9 returns 9.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1674,7 +1674,7 @@
       "35"
     ],
     "correct": "132",
-    "fact": "11 × 12 = 132. Multiplication is repeated addition: 11 groups of 12 (or 12 groups of 11).",
+    "fact": "11 × 12 = 132. That is 11 groups of 12. Check by splitting it back: 132 divided by 12 returns 11.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1690,7 +1690,7 @@
       "36"
     ],
     "correct": "33",
-    "fact": "3 × 11 = 33. Multiplication is repeated addition: 3 groups of 11 (or 11 groups of 3).",
+    "fact": "3 × 11 = 33. That is 3 groups of 11. Check by splitting it back: 33 divided by 11 returns 3.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1706,7 +1706,7 @@
       "46"
     ],
     "correct": "56",
-    "fact": "34 + 22 = 56. Addition puts two amounts together: start at 34 and count on 22 more.",
+    "fact": "34 + 22 = 56. Line the ones up with the ones and the tens with the tens. Check backward: 56 minus 22 returns 34.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1722,7 +1722,7 @@
       "36"
     ],
     "correct": "36",
-    "fact": "6 × 6 = 36. Multiplication is repeated addition: 6 groups of 6 (or 6 groups of 6).",
+    "fact": "6 × 6 = 36. That is 6 groups of 6. Check by splitting it back: 36 divided by 6 returns 6.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1738,7 +1738,7 @@
       "24"
     ],
     "correct": "21",
-    "fact": "3 × 7 = 21. Multiplication is repeated addition: 3 groups of 7 (or 7 groups of 3).",
+    "fact": "3 × 7 = 21. That is 3 groups of 7. Check by splitting it back: 21 divided by 7 returns 3.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1754,7 +1754,7 @@
       "6"
     ],
     "correct": "3",
-    "fact": "18 ÷ 6 = 3. Division asks how many groups of 6 fit into 18 — here exactly 3 times.",
+    "fact": "18 ÷ 6 = 3. 6 groups of 3 make 18. Check by multiplying: 3 times 6 returns 18.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1770,7 +1770,7 @@
       "15"
     ],
     "correct": "15",
-    "fact": "3 × 5 = 15. Multiplication is repeated addition: 3 groups of 5 (or 5 groups of 3).",
+    "fact": "3 × 5 = 15. That is 3 groups of 5. Check by splitting it back: 15 divided by 5 returns 3.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1786,7 +1786,7 @@
       "14"
     ],
     "correct": "20",
-    "fact": "10 × 2 = 20. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "10 × 2 = 20. That is 10 groups of 2. Check by splitting it back: 20 divided by 2 returns 10.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1802,7 +1802,7 @@
       "48"
     ],
     "correct": "56",
-    "fact": "7 × 8 = 56. Multiplication is repeated addition: 7 groups of 8 (or 8 groups of 7).",
+    "fact": "7 × 8 = 56. That is 7 groups of 8. Check by splitting it back: 56 divided by 8 returns 7.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1818,7 +1818,7 @@
       "30"
     ],
     "correct": "108",
-    "fact": "12 × 9 = 108. Multiplication is repeated addition: 12 groups of 9 (or 9 groups of 12).",
+    "fact": "12 × 9 = 108. That is 12 groups of 9. Check by splitting it back: 108 divided by 9 returns 12.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1834,7 +1834,7 @@
       "50"
     ],
     "correct": "50",
-    "fact": "25 + 25 = 50. A double is two of the same number added together.",
+    "fact": "25 + 25 = 50. Line the ones up with the ones and the tens with the tens. Check backward: 50 minus 25 returns 25.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1850,7 +1850,7 @@
       "4"
     ],
     "correct": "6",
-    "fact": "24 ÷ 4 = 6. Division asks how many groups of 4 fit into 24 — here exactly 6 times.",
+    "fact": "24 ÷ 4 = 6. 4 groups of 6 make 24. Check by multiplying: 6 times 4 returns 24.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1866,7 +1866,7 @@
       "65"
     ],
     "correct": "60",
-    "fact": "5 × 12 = 60. Multiplication is repeated addition: 5 groups of 12 (or 12 groups of 5).",
+    "fact": "5 × 12 = 60. That is 5 groups of 12. Check by splitting it back: 60 divided by 12 returns 5.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1882,7 +1882,7 @@
       "60"
     ],
     "correct": "60",
-    "fact": "6 × 10 = 60. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "6 × 10 = 60. That is 6 groups of 10. Check by splitting it back: 60 divided by 10 returns 6.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1898,7 +1898,7 @@
       "54"
     ],
     "correct": "54",
-    "fact": "6 × 9 = 54. Multiplication is repeated addition: 6 groups of 9 (or 9 groups of 6).",
+    "fact": "6 × 9 = 54. That is 6 groups of 9. Check by splitting it back: 54 divided by 9 returns 6.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1914,7 +1914,7 @@
       "8"
     ],
     "correct": "8",
-    "fact": "4 × 2 = 8. Multiplication is repeated addition: 4 groups of 2 (or 2 groups of 4).",
+    "fact": "4 × 2 = 8. That is 4 groups of 2. Check by splitting it back: 8 divided by 2 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1930,7 +1930,7 @@
       "66"
     ],
     "correct": "77",
-    "fact": "7 × 11 = 77. Multiplication is repeated addition: 7 groups of 11 (or 11 groups of 7).",
+    "fact": "7 × 11 = 77. That is 7 groups of 11. Check by splitting it back: 77 divided by 11 returns 7.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1946,7 +1946,7 @@
       "3"
     ],
     "correct": "5",
-    "fact": "20 ÷ 4 = 5. Division asks how many groups of 4 fit into 20 — here exactly 5 times.",
+    "fact": "20 ÷ 4 = 5. 4 groups of 5 make 20. Check by multiplying: 5 times 4 returns 20.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1962,7 +1962,7 @@
       "25"
     ],
     "correct": "63",
-    "fact": "7 × 9 = 63. Multiplication is repeated addition: 7 groups of 9 (or 9 groups of 7).",
+    "fact": "7 × 9 = 63. That is 7 groups of 9. Check by splitting it back: 63 divided by 9 returns 7.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1978,7 +1978,7 @@
       "9"
     ],
     "correct": "9",
-    "fact": "3 × 3 = 9. Multiplication is repeated addition: 3 groups of 3 (or 3 groups of 3).",
+    "fact": "3 × 3 = 9. That is 3 groups of 3. Check by splitting it back: 9 divided by 3 returns 3.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -2010,7 +2010,7 @@
       "6"
     ],
     "correct": "7",
-    "fact": "42 ÷ 6 = 7. Division asks how many groups of 6 fit into 42 — here exactly 7 times.",
+    "fact": "42 ÷ 6 = 7. 6 groups of 7 make 42. Check by multiplying: 7 times 6 returns 42.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -2026,7 +2026,7 @@
       "72"
     ],
     "correct": "72",
-    "fact": "6 × 12 = 72. Multiplication is repeated addition: 6 groups of 12 (or 12 groups of 6).",
+    "fact": "6 × 12 = 72. That is 6 groups of 12. Check by splitting it back: 72 divided by 12 returns 6.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -2042,7 +2042,7 @@
       "2"
     ],
     "correct": "3",
-    "fact": "21 ÷ 7 = 3. Division asks how many groups of 7 fit into 21 — here exactly 3 times.",
+    "fact": "21 ÷ 7 = 3. 7 groups of 3 make 21. Check by multiplying: 3 times 7 returns 21.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -2058,7 +2058,7 @@
       "3"
     ],
     "correct": "4",
-    "fact": "32 ÷ 8 = 4. Division asks how many groups of 8 fit into 32 — here exactly 4 times.",
+    "fact": "32 ÷ 8 = 4. 8 groups of 4 make 32. Check by multiplying: 4 times 8 returns 32.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -2074,7 +2074,7 @@
       "26"
     ],
     "correct": "72",
-    "fact": "8 × 9 = 72. Multiplication is repeated addition: 8 groups of 9 (or 9 groups of 8).",
+    "fact": "8 × 9 = 72. That is 8 groups of 9. Check by splitting it back: 72 divided by 9 returns 8.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -2090,7 +2090,7 @@
       "96"
     ],
     "correct": "88",
-    "fact": "8 × 11 = 88. Multiplication is repeated addition: 8 groups of 11 (or 11 groups of 8).",
+    "fact": "8 × 11 = 88. That is 8 groups of 11. Check by splitting it back: 88 divided by 11 returns 8.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -2106,7 +2106,7 @@
       "9"
     ],
     "correct": "8",
-    "fact": "48 ÷ 6 = 8. Division asks how many groups of 6 fit into 48 — here exactly 8 times.",
+    "fact": "48 ÷ 6 = 8. 6 groups of 8 make 48. Check by multiplying: 8 times 6 returns 48.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -2122,7 +2122,7 @@
       "22"
     ],
     "correct": "22",
-    "fact": "2 × 11 = 22. Multiplication is repeated addition: 2 groups of 11 (or 11 groups of 2).",
+    "fact": "2 × 11 = 22. That is 2 groups of 11. Check by splitting it back: 22 divided by 11 returns 2.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -2138,7 +2138,7 @@
       "6"
     ],
     "correct": "6",
-    "fact": "60 ÷ 10 = 6. Division asks how many groups of 10 fit into 60 — here exactly 6 times.",
+    "fact": "60 ÷ 10 = 6. 10 groups of 6 make 60. Check by multiplying: 6 times 10 returns 60.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "division"
@@ -2154,7 +2154,7 @@
       "10"
     ],
     "correct": "10",
-    "fact": "0 + 10 = 10. Adding zero does not change a number — it is the identity for addition.",
+    "fact": "0 + 10 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 10 returns 0.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -2170,7 +2170,7 @@
       "6"
     ],
     "correct": "7",
-    "fact": "14 ÷ 2 = 7. Division asks how many groups of 2 fit into 14 — here exactly 7 times.",
+    "fact": "14 ÷ 2 = 7. 2 groups of 7 make 14. Check by multiplying: 7 times 2 returns 14.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -2186,7 +2186,7 @@
       "2"
     ],
     "correct": "3",
-    "fact": "15 ÷ 5 = 3. Division asks how many groups of 5 fit into 15 — here exactly 3 times.",
+    "fact": "15 ÷ 5 = 3. 5 groups of 3 make 15. Check by multiplying: 3 times 5 returns 15.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -2202,7 +2202,7 @@
       "6"
     ],
     "correct": "6",
-    "fact": "2 × 3 = 6. Multiplication is repeated addition: 2 groups of 3 (or 3 groups of 2).",
+    "fact": "2 × 3 = 6. That is 2 groups of 3. Check by splitting it back: 6 divided by 3 returns 2.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -2218,7 +2218,7 @@
       "9"
     ],
     "correct": "8",
-    "fact": "16 ÷ 2 = 8. Division asks how many groups of 2 fit into 16 — here exactly 8 times.",
+    "fact": "16 ÷ 2 = 8. 2 groups of 8 make 16. Check by multiplying: 8 times 2 returns 16.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -2234,7 +2234,7 @@
       "40"
     ],
     "correct": "35",
-    "fact": "5 × 7 = 35. Multiplication is repeated addition: 5 groups of 7 (or 7 groups of 5).",
+    "fact": "5 × 7 = 35. That is 5 groups of 7. Check by splitting it back: 35 divided by 7 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -2250,7 +2250,7 @@
       "27"
     ],
     "correct": "27",
-    "fact": "3 × 9 = 27. Multiplication is repeated addition: 3 groups of 9 (or 9 groups of 3).",
+    "fact": "3 × 9 = 27. That is 3 groups of 9. Check by splitting it back: 27 divided by 9 returns 3.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -2266,7 +2266,7 @@
       "2"
     ],
     "correct": "3",
-    "fact": "24 ÷ 8 = 3. Division asks how many groups of 8 fit into 24 — here exactly 3 times.",
+    "fact": "24 ÷ 8 = 3. 8 groups of 3 make 24. Check by multiplying: 3 times 8 returns 24.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -2282,7 +2282,7 @@
       "8"
     ],
     "correct": "2",
-    "fact": "16 ÷ 8 = 2. Division asks how many groups of 8 fit into 16 — here exactly 2 times.",
+    "fact": "16 ÷ 8 = 2. 8 groups of 2 make 16. Check by multiplying: 2 times 8 returns 16.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -2298,7 +2298,7 @@
       "9"
     ],
     "correct": "9",
-    "fact": "72 ÷ 8 = 9 because 8 × 9 = 72.",
+    "fact": "72 ÷ 8 = 9. 8 groups of 9 make 72. Check by multiplying: 9 times 8 returns 72.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -2362,7 +2362,7 @@
       "4730"
     ],
     "correct": "473",
-    "fact": "Add ones: 5+8=13 (write 3, carry 1). Tens: 4+2+1=7. Hundreds: 3+1=4. So 473.",
+    "fact": "345 + 128 = 473. Line the ones up with the ones and the tens with the tens. Check backward: 473 minus 128 returns 345.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2490,7 +2490,7 @@
       "30"
     ],
     "correct": "300",
-    "fact": "3 × 100 = 300. Multiplying by 100 tacks on two zeros for a whole number.",
+    "fact": "3 × 100 = 300. That is 3 groups of 100. Check by splitting it back: 300 divided by 100 returns 3.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -2586,7 +2586,7 @@
       "9"
     ],
     "correct": "9",
-    "fact": "81 ÷ 9 = 9 because 9 × 9 = 81. A number divided by itself-as-a-factor lands on that factor.",
+    "fact": "81 ÷ 9 = 9. 9 groups of 9 make 81. Check by multiplying: 9 times 9 returns 81.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -2650,7 +2650,7 @@
       "87"
     ],
     "correct": "77",
-    "fact": "43 + 34 = 77. Line the places up and add the ones, then the tens.",
+    "fact": "43 + 34 = 77. Line the ones up with the ones and the tens with the tens. Check backward: 77 minus 34 returns 43.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2666,7 +2666,7 @@
       "59"
     ],
     "correct": "49",
-    "fact": "32 + 17 = 49. Line the places up and add the ones, then the tens.",
+    "fact": "32 + 17 = 49. Line the ones up with the ones and the tens with the tens. Check backward: 49 minus 17 returns 32.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2682,7 +2682,7 @@
       "88"
     ],
     "correct": "78",
-    "fact": "41 + 37 = 78. Line the places up and add the ones, then the tens.",
+    "fact": "41 + 37 = 78. Line the ones up with the ones and the tens with the tens. Check backward: 78 minus 37 returns 41.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2698,7 +2698,7 @@
       "81"
     ],
     "correct": "71",
-    "fact": "44 + 27 = 71. Line the places up and add the ones, then the tens.",
+    "fact": "44 + 27 = 71. Line the ones up with the ones and the tens with the tens. Check backward: 71 minus 27 returns 44.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2714,7 +2714,7 @@
       "118"
     ],
     "correct": "108",
-    "fact": "71 + 37 = 108. Line the places up and add the ones, then the tens.",
+    "fact": "71 + 37 = 108. Line the ones up with the ones and the tens with the tens. Check backward: 108 minus 37 returns 71.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2730,7 +2730,7 @@
       "112"
     ],
     "correct": "102",
-    "fact": "79 + 23 = 102. Line the places up and add the ones, then the tens.",
+    "fact": "79 + 23 = 102. Line the ones up with the ones and the tens with the tens. Check backward: 102 minus 23 returns 79.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2746,7 +2746,7 @@
       "94"
     ],
     "correct": "84",
-    "fact": "58 + 26 = 84. Line the places up and add the ones, then the tens.",
+    "fact": "58 + 26 = 84. Line the ones up with the ones and the tens with the tens. Check backward: 84 minus 26 returns 58.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2762,7 +2762,7 @@
       "84"
     ],
     "correct": "74",
-    "fact": "47 + 27 = 74. Line the places up and add the ones, then the tens.",
+    "fact": "47 + 27 = 74. Line the ones up with the ones and the tens with the tens. Check backward: 74 minus 27 returns 47.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2778,7 +2778,7 @@
       "31"
     ],
     "correct": "21",
-    "fact": "12 + 9 = 21. Line the places up and add the ones, then the tens.",
+    "fact": "12 + 9 = 21. Line the ones up with the ones and the tens with the tens. Check backward: 21 minus 9 returns 12.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2794,7 +2794,7 @@
       "61"
     ],
     "correct": "51",
-    "fact": "15 + 36 = 51. Line the places up and add the ones, then the tens.",
+    "fact": "15 + 36 = 51. Line the ones up with the ones and the tens with the tens. Check backward: 51 minus 36 returns 15.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2810,7 +2810,7 @@
       "59"
     ],
     "correct": "49",
-    "fact": "45 + 4 = 49. Line the places up and add the ones, then the tens.",
+    "fact": "45 + 4 = 49. Line the ones up with the ones and the tens with the tens. Check backward: 49 minus 4 returns 45.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2826,7 +2826,7 @@
       "96"
     ],
     "correct": "86",
-    "fact": "73 + 13 = 86. Line the places up and add the ones, then the tens.",
+    "fact": "73 + 13 = 86. Line the ones up with the ones and the tens with the tens. Check backward: 86 minus 13 returns 73.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2842,7 +2842,7 @@
       "87"
     ],
     "correct": "77",
-    "fact": "56 + 21 = 77. Line the places up and add the ones, then the tens.",
+    "fact": "56 + 21 = 77. Line the ones up with the ones and the tens with the tens. Check backward: 77 minus 21 returns 56.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2858,7 +2858,7 @@
       "99"
     ],
     "correct": "89",
-    "fact": "59 + 30 = 89. Line the places up and add the ones, then the tens.",
+    "fact": "59 + 30 = 89. Line the ones up with the ones and the tens with the tens. Check backward: 89 minus 30 returns 59.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2874,7 +2874,7 @@
       "49"
     ],
     "correct": "39",
-    "fact": "36 + 3 = 39. Line the places up and add the ones, then the tens.",
+    "fact": "36 + 3 = 39. Line the ones up with the ones and the tens with the tens. Check backward: 39 minus 3 returns 36.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2890,7 +2890,7 @@
       "90"
     ],
     "correct": "80",
-    "fact": "68 + 12 = 80. Line the places up and add the ones, then the tens.",
+    "fact": "68 + 12 = 80. Line the ones up with the ones and the tens with the tens. Check backward: 80 minus 12 returns 68.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2906,7 +2906,7 @@
       "84"
     ],
     "correct": "74",
-    "fact": "72 + 2 = 74. Line the places up and add the ones, then the tens.",
+    "fact": "72 + 2 = 74. Line the ones up with the ones and the tens with the tens. Check backward: 74 minus 2 returns 72.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2922,7 +2922,7 @@
       "37"
     ],
     "correct": "27",
-    "fact": "19 + 8 = 27. Line the places up and add the ones, then the tens.",
+    "fact": "19 + 8 = 27. Line the ones up with the ones and the tens with the tens. Check backward: 27 minus 8 returns 19.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2938,7 +2938,7 @@
       "48"
     ],
     "correct": "38",
-    "fact": "25 + 13 = 38. Line the places up and add the ones, then the tens.",
+    "fact": "25 + 13 = 38. Line the ones up with the ones and the tens with the tens. Check backward: 38 minus 13 returns 25.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2954,7 +2954,7 @@
       "84"
     ],
     "correct": "74",
-    "fact": "71 + 3 = 74. Line the places up and add the ones, then the tens.",
+    "fact": "71 + 3 = 74. Line the ones up with the ones and the tens with the tens. Check backward: 74 minus 3 returns 71.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2970,7 +2970,7 @@
       "105"
     ],
     "correct": "95",
-    "fact": "67 + 28 = 95. Line the places up and add the ones, then the tens.",
+    "fact": "67 + 28 = 95. Line the ones up with the ones and the tens with the tens. Check backward: 95 minus 28 returns 67.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2986,7 +2986,7 @@
       "72"
     ],
     "correct": "62",
-    "fact": "37 + 25 = 62. Line the places up and add the ones, then the tens.",
+    "fact": "37 + 25 = 62. Line the ones up with the ones and the tens with the tens. Check backward: 62 minus 25 returns 37.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3002,7 +3002,7 @@
       "69"
     ],
     "correct": "59",
-    "fact": "26 + 33 = 59. Line the places up and add the ones, then the tens.",
+    "fact": "26 + 33 = 59. Line the ones up with the ones and the tens with the tens. Check backward: 59 minus 33 returns 26.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3018,7 +3018,7 @@
       "83"
     ],
     "correct": "73",
-    "fact": "34 + 39 = 73. Line the places up and add the ones, then the tens.",
+    "fact": "34 + 39 = 73. Line the ones up with the ones and the tens with the tens. Check backward: 73 minus 39 returns 34.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3034,7 +3034,7 @@
       "97"
     ],
     "correct": "87",
-    "fact": "57 + 30 = 87. Line the places up and add the ones, then the tens.",
+    "fact": "57 + 30 = 87. Line the ones up with the ones and the tens with the tens. Check backward: 87 minus 30 returns 57.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3050,7 +3050,7 @@
       "94"
     ],
     "correct": "84",
-    "fact": "75 + 9 = 84. Line the places up and add the ones, then the tens.",
+    "fact": "75 + 9 = 84. Line the ones up with the ones and the tens with the tens. Check backward: 84 minus 9 returns 75.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3066,7 +3066,7 @@
       "118"
     ],
     "correct": "108",
-    "fact": "78 + 30 = 108. Line the places up and add the ones, then the tens.",
+    "fact": "78 + 30 = 108. Line the ones up with the ones and the tens with the tens. Check backward: 108 minus 30 returns 78.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3082,7 +3082,7 @@
       "52"
     ],
     "correct": "42",
-    "fact": "13 + 29 = 42. Line the places up and add the ones, then the tens.",
+    "fact": "13 + 29 = 42. Line the ones up with the ones and the tens with the tens. Check backward: 42 minus 29 returns 13.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3098,7 +3098,7 @@
       "59"
     ],
     "correct": "49",
-    "fact": "17 + 32 = 49. Line the places up and add the ones, then the tens.",
+    "fact": "17 + 32 = 49. Line the ones up with the ones and the tens with the tens. Check backward: 49 minus 32 returns 17.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3114,7 +3114,7 @@
       "123"
     ],
     "correct": "113",
-    "fact": "77 + 36 = 113. Line the places up and add the ones, then the tens.",
+    "fact": "77 + 36 = 113. Line the ones up with the ones and the tens with the tens. Check backward: 113 minus 36 returns 77.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3130,7 +3130,7 @@
       "69"
     ],
     "correct": "59",
-    "fact": "24 + 35 = 59. Line the places up and add the ones, then the tens.",
+    "fact": "24 + 35 = 59. Line the ones up with the ones and the tens with the tens. Check backward: 59 minus 35 returns 24.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3146,7 +3146,7 @@
       "97"
     ],
     "correct": "87",
-    "fact": "51 + 36 = 87. Line the places up and add the ones, then the tens.",
+    "fact": "51 + 36 = 87. Line the ones up with the ones and the tens with the tens. Check backward: 87 minus 36 returns 51.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3162,7 +3162,7 @@
       "83"
     ],
     "correct": "73",
-    "fact": "70 + 3 = 73. Line the places up and add the ones, then the tens.",
+    "fact": "70 + 3 = 73. Line the ones up with the ones and the tens with the tens. Check backward: 73 minus 3 returns 70.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3178,7 +3178,7 @@
       "91"
     ],
     "correct": "81",
-    "fact": "53 + 28 = 81. Line the places up and add the ones, then the tens.",
+    "fact": "53 + 28 = 81. Line the ones up with the ones and the tens with the tens. Check backward: 81 minus 28 returns 53.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3194,7 +3194,7 @@
       "96"
     ],
     "correct": "86",
-    "fact": "79 + 7 = 86. Line the places up and add the ones, then the tens.",
+    "fact": "79 + 7 = 86. Line the ones up with the ones and the tens with the tens. Check backward: 86 minus 7 returns 79.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3210,7 +3210,7 @@
       "111"
     ],
     "correct": "101",
-    "fact": "64 + 37 = 101. Line the places up and add the ones, then the tens.",
+    "fact": "64 + 37 = 101. Line the ones up with the ones and the tens with the tens. Check backward: 101 minus 37 returns 64.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3226,7 +3226,7 @@
       "73"
     ],
     "correct": "63",
-    "fact": "47 + 16 = 63. Line the places up and add the ones, then the tens.",
+    "fact": "47 + 16 = 63. Line the ones up with the ones and the tens with the tens. Check backward: 63 minus 16 returns 47.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3242,7 +3242,7 @@
       "134"
     ],
     "correct": "10",
-    "fact": "72 - 62 = 10. Subtraction tells how many are left after you take some away.",
+    "fact": "72 - 62 = 10. Subtraction tells what is left after you take some away. Check by adding: 10 plus 62 returns 72.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3258,7 +3258,7 @@
       "74"
     ],
     "correct": "4",
-    "fact": "39 - 35 = 4. Subtraction tells how many are left after you take some away.",
+    "fact": "39 - 35 = 4. Subtraction tells what is left after you take some away. Check by adding: 4 plus 35 returns 39.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3274,7 +3274,7 @@
       "29"
     ],
     "correct": "7",
-    "fact": "18 - 11 = 7. Subtraction tells how many are left after you take some away.",
+    "fact": "18 - 11 = 7. Subtraction tells what is left after you take some away. Check by adding: 7 plus 11 returns 18.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3290,7 +3290,7 @@
       "111"
     ],
     "correct": "31",
-    "fact": "71 - 40 = 31. Subtraction tells how many are left after you take some away.",
+    "fact": "71 - 40 = 31. Subtraction tells what is left after you take some away. Check by adding: 31 plus 40 returns 71.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3306,7 +3306,7 @@
       "157"
     ],
     "correct": "3",
-    "fact": "80 - 77 = 3. Subtraction tells how many are left after you take some away.",
+    "fact": "80 - 77 = 3. Subtraction tells what is left after you take some away. Check by adding: 3 plus 77 returns 80.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3322,7 +3322,7 @@
       "94"
     ],
     "correct": "42",
-    "fact": "68 - 26 = 42. Subtraction tells how many are left after you take some away.",
+    "fact": "68 - 26 = 42. Subtraction tells what is left after you take some away. Check by adding: 42 plus 26 returns 68.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3338,7 +3338,7 @@
       "114"
     ],
     "correct": "0",
-    "fact": "57 - 57 = 0. Subtraction tells how many are left after you take some away.",
+    "fact": "57 - 57 = 0. Subtraction tells what is left after you take some away. Check by adding: 0 plus 57 returns 57.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3354,7 +3354,7 @@
       "66"
     ],
     "correct": "32",
-    "fact": "49 - 17 = 32. Subtraction tells how many are left after you take some away.",
+    "fact": "49 - 17 = 32. Subtraction tells what is left after you take some away. Check by adding: 32 plus 17 returns 49.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3370,7 +3370,7 @@
       "92"
     ],
     "correct": "54",
-    "fact": "73 - 19 = 54. Subtraction tells how many are left after you take some away.",
+    "fact": "73 - 19 = 54. Subtraction tells what is left after you take some away. Check by adding: 54 plus 19 returns 73.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3386,7 +3386,7 @@
       "89"
     ],
     "correct": "43",
-    "fact": "66 - 23 = 43. Subtraction tells how many are left after you take some away.",
+    "fact": "66 - 23 = 43. Subtraction tells what is left after you take some away. Check by adding: 43 plus 23 returns 66.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3402,7 +3402,7 @@
       "36"
     ],
     "correct": "16",
-    "fact": "26 - 10 = 16. Subtraction tells how many are left after you take some away.",
+    "fact": "26 - 10 = 16. Subtraction tells what is left after you take some away. Check by adding: 16 plus 10 returns 26.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3418,7 +3418,7 @@
       "73"
     ],
     "correct": "69",
-    "fact": "71 - 2 = 69. Subtraction tells how many are left after you take some away.",
+    "fact": "71 - 2 = 69. Subtraction tells what is left after you take some away. Check by adding: 69 plus 2 returns 71.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3434,7 +3434,7 @@
       "59"
     ],
     "correct": "5",
-    "fact": "32 - 27 = 5. Subtraction tells how many are left after you take some away.",
+    "fact": "32 - 27 = 5. Subtraction tells what is left after you take some away. Check by adding: 5 plus 27 returns 32.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3450,7 +3450,7 @@
       "39"
     ],
     "correct": "3",
-    "fact": "21 - 18 = 3. Subtraction tells how many are left after you take some away.",
+    "fact": "21 - 18 = 3. Subtraction tells what is left after you take some away. Check by adding: 3 plus 18 returns 21.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3466,7 +3466,7 @@
       "141"
     ],
     "correct": "11",
-    "fact": "76 - 65 = 11. Subtraction tells how many are left after you take some away.",
+    "fact": "76 - 65 = 11. Subtraction tells what is left after you take some away. Check by adding: 11 plus 65 returns 76.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3482,7 +3482,7 @@
       "86"
     ],
     "correct": "10",
-    "fact": "48 - 38 = 10. Subtraction tells how many are left after you take some away.",
+    "fact": "48 - 38 = 10. Subtraction tells what is left after you take some away. Check by adding: 10 plus 38 returns 48.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3498,7 +3498,7 @@
       "126"
     ],
     "correct": "10",
-    "fact": "68 - 58 = 10. Subtraction tells how many are left after you take some away.",
+    "fact": "68 - 58 = 10. Subtraction tells what is left after you take some away. Check by adding: 10 plus 58 returns 68.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3514,7 +3514,7 @@
       "122"
     ],
     "correct": "24",
-    "fact": "73 - 49 = 24. Subtraction tells how many are left after you take some away.",
+    "fact": "73 - 49 = 24. Subtraction tells what is left after you take some away. Check by adding: 24 plus 49 returns 73.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3530,7 +3530,7 @@
       "25"
     ],
     "correct": "3",
-    "fact": "14 - 11 = 3. Subtraction tells how many are left after you take some away.",
+    "fact": "14 - 11 = 3. Subtraction tells what is left after you take some away. Check by adding: 3 plus 11 returns 14.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3546,7 +3546,7 @@
       "56"
     ],
     "correct": "38",
-    "fact": "47 - 9 = 38. Subtraction tells how many are left after you take some away.",
+    "fact": "47 - 9 = 38. Subtraction tells what is left after you take some away. Check by adding: 38 plus 9 returns 47.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3562,7 +3562,7 @@
       "89"
     ],
     "correct": "37",
-    "fact": "63 - 26 = 37. Subtraction tells how many are left after you take some away.",
+    "fact": "63 - 26 = 37. Subtraction tells what is left after you take some away. Check by adding: 37 plus 26 returns 63.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3578,7 +3578,7 @@
       "82"
     ],
     "correct": "40",
-    "fact": "61 - 21 = 40. Subtraction tells how many are left after you take some away.",
+    "fact": "61 - 21 = 40. Subtraction tells what is left after you take some away. Check by adding: 40 plus 21 returns 61.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3594,7 +3594,7 @@
       "78"
     ],
     "correct": "26",
-    "fact": "52 - 26 = 26. Subtraction tells how many are left after you take some away.",
+    "fact": "52 - 26 = 26. Subtraction tells what is left after you take some away. Check by adding: 26 plus 26 returns 52.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3610,7 +3610,7 @@
       "90"
     ],
     "correct": "18",
-    "fact": "54 - 36 = 18. Subtraction tells how many are left after you take some away.",
+    "fact": "54 - 36 = 18. Subtraction tells what is left after you take some away. Check by adding: 18 plus 36 returns 54.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3626,7 +3626,7 @@
       "123"
     ],
     "correct": "17",
-    "fact": "70 - 53 = 17. Subtraction tells how many are left after you take some away.",
+    "fact": "70 - 53 = 17. Subtraction tells what is left after you take some away. Check by adding: 17 plus 53 returns 70.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3642,7 +3642,7 @@
       "153"
     ],
     "correct": "1",
-    "fact": "77 - 76 = 1. Subtraction tells how many are left after you take some away.",
+    "fact": "77 - 76 = 1. Subtraction tells what is left after you take some away. Check by adding: 1 plus 76 returns 77.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3658,7 +3658,7 @@
       "84"
     ],
     "correct": "22",
-    "fact": "53 - 31 = 22. Subtraction tells how many are left after you take some away.",
+    "fact": "53 - 31 = 22. Subtraction tells what is left after you take some away. Check by adding: 22 plus 31 returns 53.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3674,7 +3674,7 @@
       "41"
     ],
     "correct": "15",
-    "fact": "28 - 13 = 15. Subtraction tells how many are left after you take some away.",
+    "fact": "28 - 13 = 15. Subtraction tells what is left after you take some away. Check by adding: 15 plus 13 returns 28.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3690,7 +3690,7 @@
       "66"
     ],
     "correct": "12",
-    "fact": "39 - 27 = 12. Subtraction tells how many are left after you take some away.",
+    "fact": "39 - 27 = 12. Subtraction tells what is left after you take some away. Check by adding: 12 plus 27 returns 39.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3706,7 +3706,7 @@
       "49"
     ],
     "correct": "41",
-    "fact": "45 - 4 = 41. Subtraction tells how many are left after you take some away.",
+    "fact": "45 - 4 = 41. Subtraction tells what is left after you take some away. Check by adding: 41 plus 4 returns 45.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3722,7 +3722,7 @@
       "111"
     ],
     "correct": "13",
-    "fact": "62 - 49 = 13. Subtraction tells how many are left after you take some away.",
+    "fact": "62 - 49 = 13. Subtraction tells what is left after you take some away. Check by adding: 13 plus 49 returns 62.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3738,7 +3738,7 @@
       "107"
     ],
     "correct": "1",
-    "fact": "54 - 53 = 1. Subtraction tells how many are left after you take some away.",
+    "fact": "54 - 53 = 1. Subtraction tells what is left after you take some away. Check by adding: 1 plus 53 returns 54.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3754,7 +3754,7 @@
       "35"
     ],
     "correct": "1",
-    "fact": "18 - 17 = 1. Subtraction tells how many are left after you take some away.",
+    "fact": "18 - 17 = 1. Subtraction tells what is left after you take some away. Check by adding: 1 plus 17 returns 18.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3770,7 +3770,7 @@
       "50"
     ],
     "correct": "44",
-    "fact": "47 - 3 = 44. Subtraction tells how many are left after you take some away.",
+    "fact": "47 - 3 = 44. Subtraction tells what is left after you take some away. Check by adding: 44 plus 3 returns 47.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3786,7 +3786,7 @@
       "102"
     ],
     "correct": "4",
-    "fact": "53 - 49 = 4. Subtraction tells how many are left after you take some away.",
+    "fact": "53 - 49 = 4. Subtraction tells what is left after you take some away. Check by adding: 4 plus 49 returns 53.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3802,7 +3802,7 @@
       "17"
     ],
     "correct": "7",
-    "fact": "12 - 5 = 7. Subtraction tells how many are left after you take some away.",
+    "fact": "12 - 5 = 7. Subtraction tells what is left after you take some away. Check by adding: 7 plus 5 returns 12.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3818,7 +3818,7 @@
       "79"
     ],
     "correct": "59",
-    "fact": "69 - 10 = 59. Subtraction tells how many are left after you take some away.",
+    "fact": "69 - 10 = 59. Subtraction tells what is left after you take some away. Check by adding: 59 plus 10 returns 69.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3834,7 +3834,7 @@
       "142"
     ],
     "correct": "4",
-    "fact": "73 - 69 = 4. Subtraction tells how many are left after you take some away.",
+    "fact": "73 - 69 = 4. Subtraction tells what is left after you take some away. Check by adding: 4 plus 69 returns 73.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3850,7 +3850,7 @@
       "42"
     ],
     "correct": "18",
-    "fact": "30 - 12 = 18. Subtraction tells how many are left after you take some away.",
+    "fact": "30 - 12 = 18. Subtraction tells what is left after you take some away. Check by adding: 18 plus 12 returns 30.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3866,7 +3866,7 @@
       "53"
     ],
     "correct": "41",
-    "fact": "47 - 6 = 41. Subtraction tells how many are left after you take some away.",
+    "fact": "47 - 6 = 41. Subtraction tells what is left after you take some away. Check by adding: 41 plus 6 returns 47.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3882,7 +3882,7 @@
       "139"
     ],
     "correct": "9",
-    "fact": "74 - 65 = 9. Subtraction tells how many are left after you take some away.",
+    "fact": "74 - 65 = 9. Subtraction tells what is left after you take some away. Check by adding: 9 plus 65 returns 74.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3898,7 +3898,7 @@
       "16"
     ],
     "correct": "8",
-    "fact": "12 - 4 = 8. Subtraction tells how many are left after you take some away.",
+    "fact": "12 - 4 = 8. Subtraction tells what is left after you take some away. Check by adding: 8 plus 4 returns 12.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3914,7 +3914,7 @@
       "91"
     ],
     "correct": "43",
-    "fact": "67 - 24 = 43. Subtraction tells how many are left after you take some away.",
+    "fact": "67 - 24 = 43. Subtraction tells what is left after you take some away. Check by adding: 43 plus 24 returns 67.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3930,7 +3930,7 @@
       "44"
     ],
     "correct": "6",
-    "fact": "25 - 19 = 6. Subtraction tells how many are left after you take some away.",
+    "fact": "25 - 19 = 6. Subtraction tells what is left after you take some away. Check by adding: 6 plus 19 returns 25.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3946,7 +3946,7 @@
       "23"
     ],
     "correct": "3",
-    "fact": "13 - 10 = 3. Subtraction tells how many are left after you take some away.",
+    "fact": "13 - 10 = 3. Subtraction tells what is left after you take some away. Check by adding: 3 plus 10 returns 13.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3962,7 +3962,7 @@
       "158"
     ],
     "correct": "0",
-    "fact": "79 - 79 = 0. Subtraction tells how many are left after you take some away.",
+    "fact": "79 - 79 = 0. Subtraction tells what is left after you take some away. Check by adding: 0 plus 79 returns 79.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3978,7 +3978,7 @@
       "63"
     ],
     "correct": "1",
-    "fact": "32 - 31 = 1. Subtraction tells how many are left after you take some away.",
+    "fact": "32 - 31 = 1. Subtraction tells what is left after you take some away. Check by adding: 1 plus 31 returns 32.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3994,7 +3994,7 @@
       "34"
     ],
     "correct": "24",
-    "fact": "29 - 5 = 24. Subtraction tells how many are left after you take some away.",
+    "fact": "29 - 5 = 24. Subtraction tells what is left after you take some away. Check by adding: 24 plus 5 returns 29.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -4010,7 +4010,7 @@
       "147"
     ],
     "correct": "9",
-    "fact": "78 - 69 = 9. Subtraction tells how many are left after you take some away.",
+    "fact": "78 - 69 = 9. Subtraction tells what is left after you take some away. Check by adding: 9 plus 69 returns 78.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -4026,7 +4026,7 @@
       "118"
     ],
     "correct": "10",
-    "fact": "64 - 54 = 10. Subtraction tells how many are left after you take some away.",
+    "fact": "64 - 54 = 10. Subtraction tells what is left after you take some away. Check by adding: 10 plus 54 returns 64.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"

@@ -257,10 +257,11 @@ def main() -> int:
                     print(f"ERROR {rel} {qid}: Bible items need 4 options")
                     errors += 1
                 ref = (it.get("ref") or "").strip()
-                if not ref:
+                canon_count = re.match(r"^How many books are in\b", qtext)
+                if not ref and not canon_count:
                     print(f"ERROR {rel} {qid}: missing ESV reference")
                     errors += 1
-                else:
+                elif ref:
                     for segment in re.split(r"\s*;\s*", ref):
                         if not BIBLE_BOOK_RE.match(segment.strip()):
                             print(f"ERROR {rel} {qid}: bad reference {segment!r}")

@@ -26,7 +26,7 @@
       "7"
     ],
     "correct": "8",
-    "fact": "1 + 7 = 8. Addition puts two amounts together: start at 1 and count on 7 more.",
+    "fact": "1 + 7 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 7 returns 1.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -58,7 +58,7 @@
       "12"
     ],
     "correct": "10",
-    "fact": "6 + 4 = 10. Addition puts two amounts together: start at 6 and count on 4 more.",
+    "fact": "6 + 4 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 4 returns 6.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -74,7 +74,7 @@
       "10"
     ],
     "correct": "9",
-    "fact": "5 + 4 = 9. Addition puts two amounts together: start at 5 and count on 4 more.",
+    "fact": "5 + 4 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 4 returns 5.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -90,7 +90,7 @@
       "10"
     ],
     "correct": "10",
-    "fact": "7 + 3 = 10. Addition puts two amounts together: start at 7 and count on 3 more.",
+    "fact": "7 + 3 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 3 returns 7.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -106,7 +106,7 @@
       "14"
     ],
     "correct": "14",
-    "fact": "4 + 10 = 14. Adding 10 increases the tens digit by 1 and leaves the ones digit the same.",
+    "fact": "4 + 10 = 14. Line the ones up with the ones and the tens with the tens. Check backward: 14 minus 10 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -122,7 +122,7 @@
       "5"
     ],
     "correct": "6",
-    "fact": "5 + 1 = 6. Addition puts two amounts together: start at 5 and count on 1 more.",
+    "fact": "5 + 1 = 6. Line the ones up with the ones and the tens with the tens. Check backward: 6 minus 1 returns 5.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -138,7 +138,7 @@
       "10"
     ],
     "correct": "10",
-    "fact": "0 + 10 = 10. Adding zero does not change a number — it is the identity for addition.",
+    "fact": "0 + 10 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 10 returns 0.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -170,7 +170,7 @@
       "9"
     ],
     "correct": "8",
-    "fact": "5 + 3 = 8. Addition puts two amounts together: start at 5 and count on 3 more.",
+    "fact": "5 + 3 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 3 returns 5.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -186,7 +186,7 @@
       "12"
     ],
     "correct": "12",
-    "fact": "5 + 7 = 12. Addition puts two amounts together: start at 5 and count on 7 more.",
+    "fact": "5 + 7 = 12. Line the ones up with the ones and the tens with the tens. Check backward: 12 minus 7 returns 5.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -218,7 +218,7 @@
       "13"
     ],
     "correct": "13",
-    "fact": "5 + 8 = 13. Addition puts two amounts together: start at 5 and count on 8 more.",
+    "fact": "5 + 8 = 13. Line the ones up with the ones and the tens with the tens. Check backward: 13 minus 8 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -234,7 +234,7 @@
       "8"
     ],
     "correct": "6",
-    "fact": "0 + 6 = 6. Adding zero does not change a number — it is the identity for addition.",
+    "fact": "0 + 6 = 6. Line the ones up with the ones and the tens with the tens. Check backward: 6 minus 6 returns 0.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -250,7 +250,7 @@
       "6"
     ],
     "correct": "5",
-    "fact": "1 + 4 = 5. Addition puts two amounts together: start at 1 and count on 4 more.",
+    "fact": "1 + 4 = 5. Line the ones up with the ones and the tens with the tens. Check backward: 5 minus 4 returns 1.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -266,7 +266,7 @@
       "9"
     ],
     "correct": "9",
-    "fact": "0 + 9 = 9. Adding zero does not change a number — it is the identity for addition.",
+    "fact": "0 + 9 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 9 returns 0.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -282,7 +282,7 @@
       "13"
     ],
     "correct": "11",
-    "fact": "4 + 7 = 11. Addition puts two amounts together: start at 4 and count on 7 more.",
+    "fact": "4 + 7 = 11. Line the ones up with the ones and the tens with the tens. Check backward: 11 minus 7 returns 4.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -298,7 +298,7 @@
       "12"
     ],
     "correct": "12",
-    "fact": "4 + 8 = 12. Addition puts two amounts together: start at 4 and count on 8 more.",
+    "fact": "4 + 8 = 12. Line the ones up with the ones and the tens with the tens. Check backward: 12 minus 8 returns 4.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -330,7 +330,7 @@
       "6"
     ],
     "correct": "7",
-    "fact": "0 + 7 = 7. Adding zero does not change a number — it is the identity for addition.",
+    "fact": "0 + 7 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 7 returns 0.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -346,7 +346,7 @@
       "5"
     ],
     "correct": "6",
-    "fact": "4 + 2 = 6. Addition puts two amounts together: start at 4 and count on 2 more.",
+    "fact": "4 + 2 = 6. Line the ones up with the ones and the tens with the tens. Check backward: 6 minus 2 returns 4.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -362,7 +362,7 @@
       "11"
     ],
     "correct": "11",
-    "fact": "2 + 9 = 11. Addition puts two amounts together: start at 2 and count on 9 more.",
+    "fact": "2 + 9 = 11. Line the ones up with the ones and the tens with the tens. Check backward: 11 minus 9 returns 2.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -378,7 +378,7 @@
       "11"
     ],
     "correct": "10",
-    "fact": "3 + 7 = 10. Addition puts two amounts together: start at 3 and count on 7 more.",
+    "fact": "3 + 7 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 7 returns 3.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -394,7 +394,7 @@
       "5"
     ],
     "correct": "6",
-    "fact": "1 + 5 = 6. Addition puts two amounts together: start at 1 and count on 5 more.",
+    "fact": "1 + 5 = 6. Line the ones up with the ones and the tens with the tens. Check backward: 6 minus 5 returns 1.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -426,7 +426,7 @@
       "7"
     ],
     "correct": "6",
-    "fact": "3 + 3 = 6. A double is two of the same number added together.",
+    "fact": "3 + 3 = 6. Line the ones up with the ones and the tens with the tens. Check backward: 6 minus 3 returns 3.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -442,7 +442,7 @@
       "14"
     ],
     "correct": "12",
-    "fact": "2 + 10 = 12. Adding 10 increases the tens digit by 1 and leaves the ones digit the same.",
+    "fact": "2 + 10 = 12. Line the ones up with the ones and the tens with the tens. Check backward: 12 minus 10 returns 2.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -458,7 +458,7 @@
       "9"
     ],
     "correct": "9",
-    "fact": "1 + 8 = 9. Addition puts two amounts together: start at 1 and count on 8 more.",
+    "fact": "1 + 8 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 8 returns 1.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -490,7 +490,7 @@
       "11"
     ],
     "correct": "11",
-    "fact": "1 + 10 = 11. Adding 10 increases the tens digit by 1 and leaves the ones digit the same.",
+    "fact": "1 + 10 = 11. Line the ones up with the ones and the tens with the tens. Check backward: 11 minus 10 returns 1.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -506,7 +506,7 @@
       "16"
     ],
     "correct": "15",
-    "fact": "7 + 8 = 15. Addition puts two amounts together: start at 7 and count on 8 more.",
+    "fact": "7 + 8 = 15. Line the ones up with the ones and the tens with the tens. Check backward: 15 minus 8 returns 7.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -538,7 +538,7 @@
       "8"
     ],
     "correct": "9",
-    "fact": "2 + 7 = 9. Addition puts two amounts together: start at 2 and count on 7 more.",
+    "fact": "2 + 7 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 7 returns 2.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -570,7 +570,7 @@
       "4"
     ],
     "correct": "5",
-    "fact": "5 + 0 = 5. Adding zero does not change a number — it is the identity for addition.",
+    "fact": "5 + 0 = 5. Line the ones up with the ones and the tens with the tens. Check backward: 5 minus 0 returns 5.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -586,7 +586,7 @@
       "9"
     ],
     "correct": "7",
-    "fact": "6 + 1 = 7. Addition puts two amounts together: start at 6 and count on 1 more.",
+    "fact": "6 + 1 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 1 returns 6.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -602,7 +602,7 @@
       "17"
     ],
     "correct": "15",
-    "fact": "6 + 9 = 15. Addition puts two amounts together: start at 6 and count on 9 more.",
+    "fact": "6 + 9 = 15. Line the ones up with the ones and the tens with the tens. Check backward: 15 minus 9 returns 6.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -618,7 +618,7 @@
       "16"
     ],
     "correct": "14",
-    "fact": "5 + 9 = 14. Addition puts two amounts together: start at 5 and count on 9 more.",
+    "fact": "5 + 9 = 14. Line the ones up with the ones and the tens with the tens. Check backward: 14 minus 9 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -634,7 +634,7 @@
       "5"
     ],
     "correct": "6",
-    "fact": "2 + 4 = 6. Addition puts two amounts together: start at 2 and count on 4 more.",
+    "fact": "2 + 4 = 6. Line the ones up with the ones and the tens with the tens. Check backward: 6 minus 4 returns 2.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -650,7 +650,7 @@
       "15"
     ],
     "correct": "14",
-    "fact": "7 + 7 = 14. A double is two of the same number added together.",
+    "fact": "7 + 7 = 14. Line the ones up with the ones and the tens with the tens. Check backward: 14 minus 7 returns 7.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -666,7 +666,7 @@
       "7"
     ],
     "correct": "7",
-    "fact": "7 + 0 = 7. Adding zero does not change a number — it is the identity for addition.",
+    "fact": "7 + 0 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 0 returns 7.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -682,7 +682,7 @@
       "10"
     ],
     "correct": "10",
-    "fact": "5 + 5 = 10. A double is two of the same number added together.",
+    "fact": "5 + 5 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 5 returns 5.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -698,7 +698,7 @@
       "16"
     ],
     "correct": "15",
-    "fact": "5 + 10 = 15. Adding 10 increases the tens digit by 1 and leaves the ones digit the same.",
+    "fact": "5 + 10 = 15. Line the ones up with the ones and the tens with the tens. Check backward: 15 minus 10 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -714,7 +714,7 @@
       "7"
     ],
     "correct": "5",
-    "fact": "2 + 3 = 5. Addition puts two amounts together: start at 2 and count on 3 more.",
+    "fact": "2 + 3 = 5. Line the ones up with the ones and the tens with the tens. Check backward: 5 minus 3 returns 2.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -730,7 +730,7 @@
       "17"
     ],
     "correct": "16",
-    "fact": "6 + 10 = 16. Adding 10 increases the tens digit by 1 and leaves the ones digit the same.",
+    "fact": "6 + 10 = 16. Line the ones up with the ones and the tens with the tens. Check backward: 16 minus 10 returns 6.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -746,7 +746,7 @@
       "9"
     ],
     "correct": "9",
-    "fact": "3 + 6 = 9. Addition puts two amounts together: start at 3 and count on 6 more.",
+    "fact": "3 + 6 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 6 returns 3.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -762,7 +762,7 @@
       "9"
     ],
     "correct": "8",
-    "fact": "4 + 4 = 8. A double is two of the same number added together.",
+    "fact": "4 + 4 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 4 returns 4.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -778,7 +778,7 @@
       "10"
     ],
     "correct": "8",
-    "fact": "6 + 2 = 8. Addition puts two amounts together: start at 6 and count on 2 more.",
+    "fact": "6 + 2 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 2 returns 6.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -794,7 +794,7 @@
       "9"
     ],
     "correct": "9",
-    "fact": "6 + 3 = 9. Addition puts two amounts together: start at 6 and count on 3 more.",
+    "fact": "6 + 3 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 3 returns 6.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -810,7 +810,7 @@
       "15"
     ],
     "correct": "13",
-    "fact": "4 + 9 = 13. Addition puts two amounts together: start at 4 and count on 9 more.",
+    "fact": "4 + 9 = 13. Line the ones up with the ones and the tens with the tens. Check backward: 13 minus 9 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -826,7 +826,7 @@
       "12"
     ],
     "correct": "10",
-    "fact": "2 + 8 = 10. Addition puts two amounts together: start at 2 and count on 8 more.",
+    "fact": "2 + 8 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 8 returns 2.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -842,7 +842,7 @@
       "11"
     ],
     "correct": "11",
-    "fact": "5 + 6 = 11. Addition puts two amounts together: start at 5 and count on 6 more.",
+    "fact": "5 + 6 = 11. Line the ones up with the ones and the tens with the tens. Check backward: 11 minus 6 returns 5.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -858,7 +858,7 @@
       "9"
     ],
     "correct": "8",
-    "fact": "2 + 6 = 8. Addition puts two amounts together: start at 2 and count on 6 more.",
+    "fact": "2 + 6 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 6 returns 2.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -874,7 +874,7 @@
       "6"
     ],
     "correct": "5",
-    "fact": "0 + 5 = 5. Adding zero does not change a number — it is the identity for addition.",
+    "fact": "0 + 5 = 5. Line the ones up with the ones and the tens with the tens. Check backward: 5 minus 5 returns 0.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -970,7 +970,7 @@
       "11"
     ],
     "correct": "9",
-    "fact": "4 + 5 = 9. Addition puts two amounts together: start at 4 and count on 5 more.",
+    "fact": "4 + 5 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 5 returns 4.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -986,7 +986,7 @@
       "6"
     ],
     "correct": "5",
-    "fact": "3 + 2 = 5. Addition puts two amounts together: start at 3 and count on 2 more.",
+    "fact": "3 + 2 = 5. Line the ones up with the ones and the tens with the tens. Check backward: 5 minus 2 returns 3.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1002,7 +1002,7 @@
       "14"
     ],
     "correct": "13",
-    "fact": "3 + 10 = 13. Adding 10 increases the tens digit by 1 and leaves the ones digit the same.",
+    "fact": "3 + 10 = 13. Line the ones up with the ones and the tens with the tens. Check backward: 13 minus 10 returns 3.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1018,7 +1018,7 @@
       "10"
     ],
     "correct": "10",
-    "fact": "1 + 9 = 10. Addition puts two amounts together: start at 1 and count on 9 more.",
+    "fact": "1 + 9 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 9 returns 1.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1034,7 +1034,7 @@
       "9"
     ],
     "correct": "10",
-    "fact": "4 + 6 = 10. Addition puts two amounts together: start at 4 and count on 6 more.",
+    "fact": "4 + 6 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 6 returns 4.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1066,7 +1066,7 @@
       "11"
     ],
     "correct": "12",
-    "fact": "7 + 5 = 12. Addition puts two amounts together: start at 7 and count on 5 more.",
+    "fact": "7 + 5 = 12. Line the ones up with the ones and the tens with the tens. Check backward: 12 minus 5 returns 7.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1082,7 +1082,7 @@
       "11"
     ],
     "correct": "9",
-    "fact": "7 + 2 = 9. Addition puts two amounts together: start at 7 and count on 2 more.",
+    "fact": "7 + 2 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 2 returns 7.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1098,7 +1098,7 @@
       "6"
     ],
     "correct": "5",
-    "fact": "4 + 1 = 5. Addition puts two amounts together: start at 4 and count on 1 more.",
+    "fact": "4 + 1 = 5. Line the ones up with the ones and the tens with the tens. Check backward: 5 minus 1 returns 4.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1114,7 +1114,7 @@
       "16"
     ],
     "correct": "16",
-    "fact": "7 + 9 = 16. Addition puts two amounts together: start at 7 and count on 9 more.",
+    "fact": "7 + 9 = 16. Line the ones up with the ones and the tens with the tens. Check backward: 16 minus 9 returns 7.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1130,7 +1130,7 @@
       "13"
     ],
     "correct": "11",
-    "fact": "7 + 4 = 11. Addition puts two amounts together: start at 7 and count on 4 more.",
+    "fact": "7 + 4 = 11. Line the ones up with the ones and the tens with the tens. Check backward: 11 minus 4 returns 7.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1146,7 +1146,7 @@
       "8"
     ],
     "correct": "8",
-    "fact": "3 + 5 = 8. Addition puts two amounts together: start at 3 and count on 5 more.",
+    "fact": "3 + 5 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 5 returns 3.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1178,7 +1178,7 @@
       "14"
     ],
     "correct": "12",
-    "fact": "3 + 9 = 12. Addition puts two amounts together: start at 3 and count on 9 more.",
+    "fact": "3 + 9 = 12. Line the ones up with the ones and the tens with the tens. Check backward: 12 minus 9 returns 3.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1194,7 +1194,7 @@
       "9"
     ],
     "correct": "7",
-    "fact": "5 + 2 = 7. Addition puts two amounts together: start at 5 and count on 2 more.",
+    "fact": "5 + 2 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 2 returns 5.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1226,7 +1226,7 @@
       "11"
     ],
     "correct": "11",
-    "fact": "6 + 5 = 11. Addition puts two amounts together: start at 6 and count on 5 more.",
+    "fact": "6 + 5 = 11. Line the ones up with the ones and the tens with the tens. Check backward: 11 minus 5 returns 6.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1242,7 +1242,7 @@
       "7"
     ],
     "correct": "8",
-    "fact": "0 + 8 = 8. Adding zero does not change a number — it is the identity for addition.",
+    "fact": "0 + 8 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 8 returns 0.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1258,7 +1258,7 @@
       "8"
     ],
     "correct": "7",
-    "fact": "4 + 3 = 7. Addition puts two amounts together: start at 4 and count on 3 more.",
+    "fact": "4 + 3 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 3 returns 4.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1290,7 +1290,7 @@
       "8"
     ],
     "correct": "6",
-    "fact": "6 + 0 = 6. Adding zero does not change a number — it is the identity for addition.",
+    "fact": "6 + 0 = 6. Line the ones up with the ones and the tens with the tens. Check backward: 6 minus 0 returns 6.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1306,7 +1306,7 @@
       "9"
     ],
     "correct": "7",
-    "fact": "1 + 6 = 7. Addition puts two amounts together: start at 1 and count on 6 more.",
+    "fact": "1 + 6 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 6 returns 1.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1322,7 +1322,7 @@
       "13"
     ],
     "correct": "14",
-    "fact": "6 + 8 = 14. Addition puts two amounts together: start at 6 and count on 8 more.",
+    "fact": "6 + 8 = 14. Line the ones up with the ones and the tens with the tens. Check backward: 14 minus 8 returns 6.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1338,7 +1338,7 @@
       "7"
     ],
     "correct": "7",
-    "fact": "2 + 5 = 7. Addition puts two amounts together: start at 2 and count on 5 more.",
+    "fact": "2 + 5 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 5 returns 2.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1354,7 +1354,7 @@
       "14"
     ],
     "correct": "13",
-    "fact": "6 + 7 = 13. Addition puts two amounts together: start at 6 and count on 7 more.",
+    "fact": "6 + 7 = 13. Line the ones up with the ones and the tens with the tens. Check backward: 13 minus 7 returns 6.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1370,7 +1370,7 @@
       "12"
     ],
     "correct": "11",
-    "fact": "3 + 8 = 11. Addition puts two amounts together: start at 3 and count on 8 more.",
+    "fact": "3 + 8 = 11. Line the ones up with the ones and the tens with the tens. Check backward: 11 minus 8 returns 3.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1386,7 +1386,7 @@
       "15"
     ],
     "correct": "13",
-    "fact": "7 + 6 = 13. Addition puts two amounts together: start at 7 and count on 6 more.",
+    "fact": "7 + 6 = 13. Line the ones up with the ones and the tens with the tens. Check backward: 13 minus 6 returns 7.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1402,7 +1402,7 @@
       "8"
     ],
     "correct": "8",
-    "fact": "7 + 1 = 8. Addition puts two amounts together: start at 7 and count on 1 more.",
+    "fact": "7 + 1 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 1 returns 7.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1418,7 +1418,7 @@
       "13"
     ],
     "correct": "12",
-    "fact": "6 + 6 = 12. A double is two of the same number added together.",
+    "fact": "6 + 6 = 12. Line the ones up with the ones and the tens with the tens. Check backward: 12 minus 6 returns 6.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1434,7 +1434,7 @@
       "8"
     ],
     "correct": "7",
-    "fact": "3 + 4 = 7. Addition puts two amounts together: start at 3 and count on 4 more.",
+    "fact": "3 + 4 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 4 returns 3.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"

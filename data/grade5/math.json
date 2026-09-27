@@ -1354,7 +1354,7 @@
       "0.6"
     ],
     "correct": "60",
-    "fact": "6 × 10 = 60. Multiplying by 10 tacks on a zero (for whole numbers): it shifts every digit one place left.",
+    "fact": "6 × 10 = 60. That is 6 groups of 10. Check by splitting it back: 60 divided by 10 returns 6.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -3200,7 +3200,7 @@
       "145"
     ],
     "correct": "135",
-    "fact": "95 + 40 = 135. Line the places up and add the ones, then the tens.",
+    "fact": "95 + 40 = 135. Line the ones up with the ones and the tens with the tens. Check backward: 135 minus 40 returns 95.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3216,7 +3216,7 @@
       "145"
     ],
     "correct": "135",
-    "fact": "50 + 85 = 135. Line the places up and add the ones, then the tens.",
+    "fact": "50 + 85 = 135. Line the ones up with the ones and the tens with the tens. Check backward: 135 minus 85 returns 50.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3232,7 +3232,7 @@
       "212"
     ],
     "correct": "202",
-    "fact": "163 + 39 = 202. Line the places up and add the ones, then the tens.",
+    "fact": "163 + 39 = 202. Line the ones up with the ones and the tens with the tens. Check backward: 202 minus 39 returns 163.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3248,7 +3248,7 @@
       "179"
     ],
     "correct": "169",
-    "fact": "164 + 5 = 169. Line the places up and add the ones, then the tens.",
+    "fact": "164 + 5 = 169. Line the ones up with the ones and the tens with the tens. Check backward: 169 minus 5 returns 164.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3264,7 +3264,7 @@
       "202"
     ],
     "correct": "192",
-    "fact": "189 + 3 = 192. Line the places up and add the ones, then the tens.",
+    "fact": "189 + 3 = 192. Line the ones up with the ones and the tens with the tens. Check backward: 192 minus 3 returns 189.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3280,7 +3280,7 @@
       "70"
     ],
     "correct": "60",
-    "fact": "51 + 9 = 60. Line the places up and add the ones, then the tens.",
+    "fact": "51 + 9 = 60. Line the ones up with the ones and the tens with the tens. Check backward: 60 minus 9 returns 51.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3296,7 +3296,7 @@
       "150"
     ],
     "correct": "140",
-    "fact": "128 + 12 = 140. Line the places up and add the ones, then the tens.",
+    "fact": "128 + 12 = 140. Line the ones up with the ones and the tens with the tens. Check backward: 140 minus 12 returns 128.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3312,7 +3312,7 @@
       "103"
     ],
     "correct": "93",
-    "fact": "89 + 4 = 93. Line the places up and add the ones, then the tens.",
+    "fact": "89 + 4 = 93. Line the ones up with the ones and the tens with the tens. Check backward: 93 minus 4 returns 89.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3328,7 +3328,7 @@
       "130"
     ],
     "correct": "120",
-    "fact": "40 + 80 = 120. Line the places up and add the ones, then the tens.",
+    "fact": "40 + 80 = 120. Line the ones up with the ones and the tens with the tens. Check backward: 120 minus 80 returns 40.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3344,7 +3344,7 @@
       "184"
     ],
     "correct": "174",
-    "fact": "168 + 6 = 174. Line the places up and add the ones, then the tens.",
+    "fact": "168 + 6 = 174. Line the ones up with the ones and the tens with the tens. Check backward: 174 minus 6 returns 168.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3360,7 +3360,7 @@
       "230"
     ],
     "correct": "220",
-    "fact": "182 + 38 = 220. Line the places up and add the ones, then the tens.",
+    "fact": "182 + 38 = 220. Line the ones up with the ones and the tens with the tens. Check backward: 220 minus 38 returns 182.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -3376,7 +3376,7 @@
       "112"
     ],
     "correct": "94",
-    "fact": "103 - 9 = 94. Subtraction tells how many are left after you take some away.",
+    "fact": "103 - 9 = 94. Subtraction tells what is left after you take some away. Check by adding: 94 plus 9 returns 103.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3392,7 +3392,7 @@
       "232"
     ],
     "correct": "16",
-    "fact": "124 - 108 = 16. Subtraction tells how many are left after you take some away.",
+    "fact": "124 - 108 = 16. Subtraction tells what is left after you take some away. Check by adding: 16 plus 108 returns 124.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3408,7 +3408,7 @@
       "147"
     ],
     "correct": "35",
-    "fact": "91 - 56 = 35. Subtraction tells how many are left after you take some away.",
+    "fact": "91 - 56 = 35. Subtraction tells what is left after you take some away. Check by adding: 35 plus 56 returns 91.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3424,7 +3424,7 @@
       "78"
     ],
     "correct": "10",
-    "fact": "44 - 34 = 10. Subtraction tells how many are left after you take some away.",
+    "fact": "44 - 34 = 10. Subtraction tells what is left after you take some away. Check by adding: 10 plus 34 returns 44.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3440,7 +3440,7 @@
       "64"
     ],
     "correct": "10",
-    "fact": "37 - 27 = 10. Subtraction tells how many are left after you take some away.",
+    "fact": "37 - 27 = 10. Subtraction tells what is left after you take some away. Check by adding: 10 plus 27 returns 37.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3456,7 +3456,7 @@
       "143"
     ],
     "correct": "101",
-    "fact": "122 - 21 = 101. Subtraction tells how many are left after you take some away.",
+    "fact": "122 - 21 = 101. Subtraction tells what is left after you take some away. Check by adding: 101 plus 21 returns 122.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3472,7 +3472,7 @@
       "154"
     ],
     "correct": "30",
-    "fact": "92 - 62 = 30. Subtraction tells how many are left after you take some away.",
+    "fact": "92 - 62 = 30. Subtraction tells what is left after you take some away. Check by adding: 30 plus 62 returns 92.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3488,7 +3488,7 @@
       "65"
     ],
     "correct": "19",
-    "fact": "42 - 23 = 19. Subtraction tells how many are left after you take some away.",
+    "fact": "42 - 23 = 19. Subtraction tells what is left after you take some away. Check by adding: 19 plus 23 returns 42.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3504,7 +3504,7 @@
       "67"
     ],
     "correct": "19",
-    "fact": "43 - 24 = 19. Subtraction tells how many are left after you take some away.",
+    "fact": "43 - 24 = 19. Subtraction tells what is left after you take some away. Check by adding: 19 plus 24 returns 43.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3520,7 +3520,7 @@
       "64"
     ],
     "correct": "14",
-    "fact": "39 - 25 = 14. Subtraction tells how many are left after you take some away.",
+    "fact": "39 - 25 = 14. Subtraction tells what is left after you take some away. Check by adding: 14 plus 25 returns 39.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3536,7 +3536,7 @@
       "202"
     ],
     "correct": "94",
-    "fact": "148 - 54 = 94. Subtraction tells how many are left after you take some away.",
+    "fact": "148 - 54 = 94. Subtraction tells what is left after you take some away. Check by adding: 94 plus 54 returns 148.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3552,7 +3552,7 @@
       "62"
     ],
     "correct": "46",
-    "fact": "54 - 8 = 46. Subtraction tells how many are left after you take some away.",
+    "fact": "54 - 8 = 46. Subtraction tells what is left after you take some away. Check by adding: 46 plus 8 returns 54.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3568,7 +3568,7 @@
       "79"
     ],
     "correct": "65",
-    "fact": "72 - 7 = 65. Subtraction tells how many are left after you take some away.",
+    "fact": "72 - 7 = 65. Subtraction tells what is left after you take some away. Check by adding: 65 plus 7 returns 72.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3584,7 +3584,7 @@
       "72"
     ],
     "correct": "8",
-    "fact": "40 - 32 = 8. Subtraction tells how many are left after you take some away.",
+    "fact": "40 - 32 = 8. Subtraction tells what is left after you take some away. Check by adding: 8 plus 32 returns 40.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3600,7 +3600,7 @@
       "150"
     ],
     "correct": "28",
-    "fact": "89 - 61 = 28. Subtraction tells how many are left after you take some away.",
+    "fact": "89 - 61 = 28. Subtraction tells what is left after you take some away. Check by adding: 28 plus 61 returns 89.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3616,7 +3616,7 @@
       "148"
     ],
     "correct": "64",
-    "fact": "106 - 42 = 64. Subtraction tells how many are left after you take some away.",
+    "fact": "106 - 42 = 64. Subtraction tells what is left after you take some away. Check by adding: 64 plus 42 returns 106.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3632,7 +3632,7 @@
       "85"
     ],
     "correct": "35",
-    "fact": "60 - 25 = 35. Subtraction tells how many are left after you take some away.",
+    "fact": "60 - 25 = 35. Subtraction tells what is left after you take some away. Check by adding: 35 plus 25 returns 60.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3648,7 +3648,7 @@
       "153"
     ],
     "correct": "87",
-    "fact": "120 - 33 = 87. Subtraction tells how many are left after you take some away.",
+    "fact": "120 - 33 = 87. Subtraction tells what is left after you take some away. Check by adding: 87 plus 33 returns 120.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3664,7 +3664,7 @@
       "198"
     ],
     "correct": "82",
-    "fact": "140 - 58 = 82. Subtraction tells how many are left after you take some away.",
+    "fact": "140 - 58 = 82. Subtraction tells what is left after you take some away. Check by adding: 82 plus 58 returns 140.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3680,7 +3680,7 @@
       "207"
     ],
     "correct": "155",
-    "fact": "181 - 26 = 155. Subtraction tells how many are left after you take some away.",
+    "fact": "181 - 26 = 155. Subtraction tells what is left after you take some away. Check by adding: 155 plus 26 returns 181.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3696,7 +3696,7 @@
       "181"
     ],
     "correct": "25",
-    "fact": "103 - 78 = 25. Subtraction tells how many are left after you take some away.",
+    "fact": "103 - 78 = 25. Subtraction tells what is left after you take some away. Check by adding: 25 plus 78 returns 103.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3712,7 +3712,7 @@
       "150"
     ],
     "correct": "42",
-    "fact": "96 - 54 = 42. Subtraction tells how many are left after you take some away.",
+    "fact": "96 - 54 = 42. Subtraction tells what is left after you take some away. Check by adding: 42 plus 54 returns 96.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3728,7 +3728,7 @@
       "97"
     ],
     "correct": "91",
-    "fact": "94 - 3 = 91. Subtraction tells how many are left after you take some away.",
+    "fact": "94 - 3 = 91. Subtraction tells what is left after you take some away. Check by adding: 91 plus 3 returns 94.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3744,7 +3744,7 @@
       "223"
     ],
     "correct": "9",
-    "fact": "116 - 107 = 9. Subtraction tells how many are left after you take some away.",
+    "fact": "116 - 107 = 9. Subtraction tells what is left after you take some away. Check by adding: 9 plus 107 returns 116.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3760,7 +3760,7 @@
       "155"
     ],
     "correct": "137",
-    "fact": "146 - 9 = 137. Subtraction tells how many are left after you take some away.",
+    "fact": "146 - 9 = 137. Subtraction tells what is left after you take some away. Check by adding: 137 plus 9 returns 146.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3776,7 +3776,7 @@
       "202"
     ],
     "correct": "144",
-    "fact": "173 - 29 = 144. Subtraction tells how many are left after you take some away.",
+    "fact": "173 - 29 = 144. Subtraction tells what is left after you take some away. Check by adding: 144 plus 29 returns 173.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3792,7 +3792,7 @@
       "171"
     ],
     "correct": "19",
-    "fact": "95 - 76 = 19. Subtraction tells how many are left after you take some away.",
+    "fact": "95 - 76 = 19. Subtraction tells what is left after you take some away. Check by adding: 19 plus 76 returns 95.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3808,7 +3808,7 @@
       "133"
     ],
     "correct": "111",
-    "fact": "122 - 11 = 111. Subtraction tells how many are left after you take some away.",
+    "fact": "122 - 11 = 111. Subtraction tells what is left after you take some away. Check by adding: 111 plus 11 returns 122.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3824,7 +3824,7 @@
       "251"
     ],
     "correct": "39",
-    "fact": "145 - 106 = 39. Subtraction tells how many are left after you take some away.",
+    "fact": "145 - 106 = 39. Subtraction tells what is left after you take some away. Check by adding: 39 plus 106 returns 145.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3840,7 +3840,7 @@
       "46"
     ],
     "correct": "30",
-    "fact": "38 - 8 = 30. Subtraction tells how many are left after you take some away.",
+    "fact": "38 - 8 = 30. Subtraction tells what is left after you take some away. Check by adding: 30 plus 8 returns 38.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3856,7 +3856,7 @@
       "112"
     ],
     "correct": "32",
-    "fact": "72 - 40 = 32. Subtraction tells how many are left after you take some away.",
+    "fact": "72 - 40 = 32. Subtraction tells what is left after you take some away. Check by adding: 32 plus 40 returns 72.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3872,7 +3872,7 @@
       "215"
     ],
     "correct": "35",
-    "fact": "125 - 90 = 35. Subtraction tells how many are left after you take some away.",
+    "fact": "125 - 90 = 35. Subtraction tells what is left after you take some away. Check by adding: 35 plus 90 returns 125.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3888,7 +3888,7 @@
       "106"
     ],
     "correct": "32",
-    "fact": "69 - 37 = 32. Subtraction tells how many are left after you take some away.",
+    "fact": "69 - 37 = 32. Subtraction tells what is left after you take some away. Check by adding: 32 plus 37 returns 69.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "subtraction"
@@ -3904,7 +3904,7 @@
       "2"
     ],
     "correct": "11",
-    "fact": "22 ÷ 2 = 11. 2 groups of 11 make 22.",
+    "fact": "22 ÷ 2 = 11. 2 groups of 11 make 22. Check by multiplying: 11 times 2 returns 22.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -3920,7 +3920,7 @@
       "10"
     ],
     "correct": "4",
-    "fact": "40 ÷ 10 = 4. 10 groups of 4 make 40.",
+    "fact": "40 ÷ 10 = 4. 10 groups of 4 make 40. Check by multiplying: 4 times 10 returns 40.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -3936,7 +3936,7 @@
       "7"
     ],
     "correct": "3",
-    "fact": "21 ÷ 7 = 3. 7 groups of 3 make 21.",
+    "fact": "21 ÷ 7 = 3. 7 groups of 3 make 21. Check by multiplying: 3 times 7 returns 21.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -3952,7 +3952,7 @@
       "3"
     ],
     "correct": "12",
-    "fact": "36 ÷ 3 = 12. 3 groups of 12 make 36.",
+    "fact": "36 ÷ 3 = 12. 3 groups of 12 make 36. Check by multiplying: 12 times 3 returns 36.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -3968,7 +3968,7 @@
       "10"
     ],
     "correct": "2",
-    "fact": "20 ÷ 10 = 2. 10 groups of 2 make 20.",
+    "fact": "20 ÷ 10 = 2. 10 groups of 2 make 20. Check by multiplying: 2 times 10 returns 20.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -3984,7 +3984,7 @@
       "1"
     ],
     "correct": "5",
-    "fact": "5 ÷ 1 = 5. 1 groups of 5 make 5.",
+    "fact": "5 ÷ 1 = 5. 1 groups of 5 make 5. Check by multiplying: 5 times 1 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -4000,7 +4000,7 @@
       "5"
     ],
     "correct": "10",
-    "fact": "50 ÷ 5 = 10. 5 groups of 10 make 50.",
+    "fact": "50 ÷ 5 = 10. 5 groups of 10 make 50. Check by multiplying: 10 times 5 returns 50.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -4016,7 +4016,7 @@
       "7"
     ],
     "correct": "5",
-    "fact": "35 ÷ 7 = 5. 7 groups of 5 make 35.",
+    "fact": "35 ÷ 7 = 5. 7 groups of 5 make 35. Check by multiplying: 5 times 7 returns 35.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -4032,7 +4032,7 @@
       "2"
     ],
     "correct": "5",
-    "fact": "10 ÷ 2 = 5. 2 groups of 5 make 10.",
+    "fact": "10 ÷ 2 = 5. 2 groups of 5 make 10. Check by multiplying: 5 times 2 returns 10.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -4048,7 +4048,7 @@
       "5"
     ],
     "correct": "7",
-    "fact": "35 ÷ 5 = 7. 5 groups of 7 make 35.",
+    "fact": "35 ÷ 5 = 7. 5 groups of 7 make 35. Check by multiplying: 7 times 5 returns 35.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -4064,7 +4064,7 @@
       "2"
     ],
     "correct": "12",
-    "fact": "24 ÷ 2 = 12. 2 groups of 12 make 24.",
+    "fact": "24 ÷ 2 = 12. 2 groups of 12 make 24. Check by multiplying: 12 times 2 returns 24.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -4080,7 +4080,7 @@
       "4"
     ],
     "correct": "11",
-    "fact": "44 ÷ 4 = 11. 4 groups of 11 make 44.",
+    "fact": "44 ÷ 4 = 11. 4 groups of 11 make 44. Check by multiplying: 11 times 4 returns 44.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -4096,7 +4096,7 @@
       "8"
     ],
     "correct": "5",
-    "fact": "40 ÷ 8 = 5. 8 groups of 5 make 40.",
+    "fact": "40 ÷ 8 = 5. 8 groups of 5 make 40. Check by multiplying: 5 times 8 returns 40.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -4112,7 +4112,7 @@
       "3"
     ],
     "correct": "8",
-    "fact": "24 ÷ 3 = 8. 3 groups of 8 make 24.",
+    "fact": "24 ÷ 3 = 8. 3 groups of 8 make 24. Check by multiplying: 8 times 3 returns 24.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"

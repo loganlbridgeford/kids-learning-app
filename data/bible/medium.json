@@ -1650,8 +1650,8 @@
       "Hoshea"
     ],
     "correct": "Ahab",
-    "fact": "Ahab was struck by an arrow in battle. His blood was washed from the chariot, as Elijah had said.",
-    "ref": "1 Kings 22:20; 1 Kings 22:34",
+    "fact": "Elijah said dogs would lick Ahab's blood, as they had licked Naboth's. Ahab was later struck by an arrow, and dogs licked his blood.",
+    "ref": "1 Kings 21:17-19; 1 Kings 22:38",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -1704,8 +1704,8 @@
       "The temple"
     ],
     "correct": "The flood",
-    "fact": "The flood is in Genesis 6 to 9. God calls Abram later, in Genesis 12, after the nations are scattered.",
-    "ref": "Genesis 12:1",
+    "fact": "The flood comes in Genesis 7. God calls Abram later, in Genesis 12, after the nations are listed.",
+    "ref": "Genesis 7:17; Genesis 12:1",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -1713,17 +1713,17 @@
     "id": "bible-medium-timeline-002",
     "topic": "timeline",
     "level": "medium",
-    "question": "How long was Noah's ark being prepared before the flood came, according to God's word to Noah?",
+    "question": "How long did God say the rain of the flood would last?",
     "type": "multiple",
     "options": [
-      "God named the flood's timing, and the rain lasted forty days",
+      "Forty days and forty nights",
       "Seven days",
       "One night",
-      "A year of hail"
+      "A full year"
     ],
-    "correct": "God named the flood's timing, and the rain lasted forty days",
-    "fact": "God told Noah to come into the ark, and the rain was on the earth forty days and forty nights.",
-    "ref": "Genesis 7:4; Genesis 7:12",
+    "correct": "Forty days and forty nights",
+    "fact": "God told Noah the rain would be on the earth forty days and forty nights. The flood came seven days after that warning.",
+    "ref": "Genesis 7:4; Genesis 7:10",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -1731,17 +1731,17 @@
     "id": "bible-medium-timeline-003",
     "topic": "timeline",
     "level": "medium",
-    "question": "After the water went down, what did Noah send out that did not return?",
+    "question": "The third time Noah sent the dove, what happened?",
     "type": "multiple",
     "options": [
-      "A dove",
-      "A raven",
-      "An eagle",
-      "A sparrow"
+      "It did not return",
+      "It came back with an olive leaf",
+      "It came back with nothing",
+      "It stayed on his hand"
     ],
-    "correct": "A dove",
-    "fact": "Noah sent out a dove. Later the dove did not return, so Noah knew the water had gone.",
-    "ref": "Genesis 8:8-12",
+    "correct": "It did not return",
+    "fact": "Noah sent the dove once more. This time it did not return. An earlier sending had brought an olive leaf back to him.",
+    "ref": "Genesis 8:10-12",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -1776,8 +1776,8 @@
       "Canaan"
     ],
     "correct": "Shem",
-    "fact": "The genealogy from Shem runs down to Abram. Shem is the son of Noah named at the head of that list.",
-    "ref": "Genesis 11:10",
+    "fact": "Shem's family list begins two years after the flood and runs down to Abram. Shem is the son of Noah at the head of that list.",
+    "ref": "Genesis 11:10-26",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -1866,8 +1866,8 @@
       "Elijah"
     ],
     "correct": "Moses",
-    "fact": "Moses went up from the plains of Moab to Mount Nebo, and the Lord showed him the land. Moses died there.",
-    "ref": "Deuteronomy 34:1",
+    "fact": "Moses went up from the plains of Moab to Mount Nebo, and the Lord showed him the land. Moses died there in Moab.",
+    "ref": "Deuteronomy 34:1-5",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -1920,8 +1920,8 @@
       "Jerusalem"
     ],
     "correct": "Bethlehem, among Jesse's sons",
-    "fact": "Samuel anointed David in the midst of his brothers at Jesse's house in Bethlehem.",
-    "ref": "1 Samuel 16:1",
+    "fact": "The Lord sent Samuel to Jesse in Bethlehem. There Samuel anointed David in the midst of his brothers.",
+    "ref": "1 Samuel 16:1-13",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -1956,8 +1956,8 @@
       "Esther"
     ],
     "correct": "The queen of Sheba",
-    "fact": "The queen of Sheba saw Solomon's wisdom and said not even the half had been told her.",
-    "ref": "1 Kings 10:7",
+    "fact": "The queen of Sheba came to test Solomon. After she saw his wisdom she said not even the half had been told her.",
+    "ref": "1 Kings 10:1-7",
     "difficulty": 3,
     "tier": "onlevel"
   },
@@ -2004,12 +2004,12 @@
     "question": "John's baptism came before which public event in Jesus' life?",
     "type": "multiple",
     "options": [
-      "Jesus' own baptism and the start of his preaching",
+      "Jesus' own baptism",
       "The birth in Bethlehem",
       "The ascension",
       "Pentecost"
     ],
-    "correct": "Jesus' own baptism and the start of his preaching",
+    "correct": "Jesus' own baptism",
     "fact": "John was baptizing in the Jordan, and then Jesus came from Galilee to be baptized by John.",
     "ref": "Matthew 3:13",
     "difficulty": 2,
@@ -2046,8 +2046,8 @@
       "Pentecost"
     ],
     "correct": "Jesus' arrest in Gethsemane",
-    "fact": "After the supper they went out to the Mount of Olives, and then to Gethsemane, where Jesus was arrested.",
-    "ref": "Matthew 26:30-36",
+    "fact": "After the supper they went to Gethsemane. A crowd came there and laid hands on Jesus.",
+    "ref": "Matthew 26:36; Matthew 26:50",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -2871,7 +2871,7 @@
       "They are all numbered",
       "They must be cut like Samson's",
       "They are a crown",
-      "They should be covered always"
+      "They will all fall out"
     ],
     "correct": "They are all numbered",
     "fact": "Jesus said even the hairs of your head are all numbered, so do not fear.",

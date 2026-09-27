@@ -26,7 +26,7 @@
       "36"
     ],
     "correct": "45",
-    "fact": "9 × 5 = 45. Multiplication is repeated addition: 9 groups of 5 (or 5 groups of 9).",
+    "fact": "9 × 5 = 45. That is 9 groups of 5. Check by splitting it back: 45 divided by 5 returns 9.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -42,7 +42,7 @@
       "89"
     ],
     "correct": "89",
-    "fact": "71 + 18 = 89. Addition puts two amounts together: start at 71 and count on 18 more.",
+    "fact": "71 + 18 = 89. Line the ones up with the ones and the tens with the tens. Check backward: 89 minus 18 returns 71.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -58,7 +58,7 @@
       "62"
     ],
     "correct": "63",
-    "fact": "45 + 18 = 63. Addition puts two amounts together: start at 45 and count on 18 more.",
+    "fact": "45 + 18 = 63. Line the ones up with the ones and the tens with the tens. Check backward: 63 minus 18 returns 45.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -90,7 +90,7 @@
       "6"
     ],
     "correct": "5",
-    "fact": "15 ÷ 3 = 5. Division asks how many groups of 3 fit into 15 — here exactly 5 times.",
+    "fact": "15 ÷ 3 = 5. 3 groups of 5 make 15. Check by multiplying: 5 times 3 returns 15.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -106,7 +106,7 @@
       "70"
     ],
     "correct": "70",
-    "fact": "29 + 41 = 70. Addition puts two amounts together: start at 29 and count on 41 more.",
+    "fact": "29 + 41 = 70. Line the ones up with the ones and the tens with the tens. Check backward: 70 minus 41 returns 29.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -122,7 +122,7 @@
       "27"
     ],
     "correct": "18",
-    "fact": "9 × 2 = 18. Multiplication is repeated addition: 9 groups of 2 (or 2 groups of 9).",
+    "fact": "9 × 2 = 18. That is 9 groups of 2. Check by splitting it back: 18 divided by 2 returns 9.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -154,7 +154,7 @@
       "7"
     ],
     "correct": "5",
-    "fact": "10 ÷ 2 = 5. Division asks how many groups of 2 fit into 10 — here exactly 5 times.",
+    "fact": "10 ÷ 2 = 5. 2 groups of 5 make 10. Check by multiplying: 5 times 2 returns 10.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -170,7 +170,7 @@
       "107"
     ],
     "correct": "97",
-    "fact": "88 + 9 = 97. Addition puts two amounts together: start at 88 and count on 9 more.",
+    "fact": "88 + 9 = 97. Line the ones up with the ones and the tens with the tens. Check backward: 97 minus 9 returns 88.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -186,7 +186,7 @@
       "73"
     ],
     "correct": "73",
-    "fact": "56 + 17 = 73. Addition puts two amounts together: start at 56 and count on 17 more.",
+    "fact": "56 + 17 = 73. Line the ones up with the ones and the tens with the tens. Check backward: 73 minus 17 returns 56.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -218,7 +218,7 @@
       "20"
     ],
     "correct": "25",
-    "fact": "5 × 5 = 25. Multiplication is repeated addition: 5 groups of 5 (or 5 groups of 5).",
+    "fact": "5 × 5 = 25. That is 5 groups of 5. Check by splitting it back: 25 divided by 5 returns 5.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -264,7 +264,7 @@
       "10"
     ],
     "correct": "16",
-    "fact": "8 × 2 = 16. Multiplication is repeated addition: 8 groups of 2 (or 2 groups of 8).",
+    "fact": "8 × 2 = 16. That is 8 groups of 2. Check by splitting it back: 16 divided by 2 returns 8.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -296,7 +296,7 @@
       "15"
     ],
     "correct": "10",
-    "fact": "5 × 2 = 10. Multiplication is repeated addition: 5 groups of 2 (or 2 groups of 5).",
+    "fact": "5 × 2 = 10. That is 5 groups of 2. Check by splitting it back: 10 divided by 2 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -312,7 +312,7 @@
       "71"
     ],
     "correct": "81",
-    "fact": "36 + 45 = 81. Addition puts two amounts together: start at 36 and count on 45 more.",
+    "fact": "36 + 45 = 81. Line the ones up with the ones and the tens with the tens. Check backward: 81 minus 45 returns 36.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -344,7 +344,7 @@
       "48"
     ],
     "correct": "40",
-    "fact": "8 × 5 = 40. Multiplication is repeated addition: 8 groups of 5 (or 5 groups of 8).",
+    "fact": "8 × 5 = 40. That is 8 groups of 5. Check by splitting it back: 40 divided by 5 returns 8.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -392,7 +392,7 @@
       "3"
     ],
     "correct": "4",
-    "fact": "24 ÷ 6 = 4. Division asks how many groups of 6 fit into 24 — here exactly 4 times.",
+    "fact": "24 ÷ 6 = 4. 6 groups of 4 make 24. Check by multiplying: 4 times 6 returns 24.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -424,7 +424,7 @@
       "4"
     ],
     "correct": "6",
-    "fact": "2 × 3 = 6. Multiplication is repeated addition: 2 groups of 3 (or 3 groups of 2).",
+    "fact": "2 × 3 = 6. That is 2 groups of 3. Check by splitting it back: 6 divided by 3 returns 2.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -456,7 +456,7 @@
       "70"
     ],
     "correct": "60",
-    "fact": "12 + 48 = 60. Addition puts two amounts together: start at 12 and count on 48 more.",
+    "fact": "12 + 48 = 60. Line the ones up with the ones and the tens with the tens. Check backward: 60 minus 48 returns 12.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -520,7 +520,7 @@
       "69"
     ],
     "correct": "79",
-    "fact": "49 + 30 = 79. Addition puts two amounts together: start at 49 and count on 30 more.",
+    "fact": "49 + 30 = 79. Line the ones up with the ones and the tens with the tens. Check backward: 79 minus 30 returns 49.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -536,7 +536,7 @@
       "24"
     ],
     "correct": "32",
-    "fact": "8 × 4 = 32. Multiplication is repeated addition: 8 groups of 4 (or 4 groups of 8).",
+    "fact": "8 × 4 = 32. That is 8 groups of 4. Check by splitting it back: 32 divided by 4 returns 8.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -552,7 +552,7 @@
       "6"
     ],
     "correct": "7",
-    "fact": "21 ÷ 3 = 7. Division asks how many groups of 3 fit into 21 — here exactly 7 times.",
+    "fact": "21 ÷ 3 = 7. 3 groups of 7 make 21. Check by multiplying: 7 times 3 returns 21.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -568,7 +568,7 @@
       "12"
     ],
     "correct": "35",
-    "fact": "7 × 5 = 35. Multiplication is repeated addition: 7 groups of 5 (or 5 groups of 7).",
+    "fact": "7 × 5 = 35. That is 7 groups of 5. Check by splitting it back: 35 divided by 5 returns 7.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -632,7 +632,7 @@
       "12"
     ],
     "correct": "9",
-    "fact": "3 × 3 = 9. Multiplication is repeated addition: 3 groups of 3 (or 3 groups of 3).",
+    "fact": "3 × 3 = 9. That is 3 groups of 3. Check by splitting it back: 9 divided by 3 returns 3.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -664,7 +664,7 @@
       "9"
     ],
     "correct": "7",
-    "fact": "14 ÷ 2 = 7. Division asks how many groups of 2 fit into 14 — here exactly 7 times.",
+    "fact": "14 ÷ 2 = 7. 2 groups of 7 make 14. Check by multiplying: 7 times 2 returns 14.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -680,7 +680,7 @@
       "3"
     ],
     "correct": "4",
-    "fact": "12 ÷ 3 = 4. Division asks how many groups of 3 fit into 12 — here exactly 4 times.",
+    "fact": "12 ÷ 3 = 4. 3 groups of 4 make 12. Check by multiplying: 4 times 3 returns 12.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -696,7 +696,7 @@
       "65"
     ],
     "correct": "65",
-    "fact": "27 + 38 = 65. Addition puts two amounts together: start at 27 and count on 38 more.",
+    "fact": "27 + 38 = 65. Line the ones up with the ones and the tens with the tens. Check backward: 65 minus 38 returns 27.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -728,7 +728,7 @@
       "9"
     ],
     "correct": "20",
-    "fact": "5 × 4 = 20. Multiplication is repeated addition: 5 groups of 4 (or 4 groups of 5).",
+    "fact": "5 × 4 = 20. That is 5 groups of 4. Check by splitting it back: 20 divided by 4 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -760,7 +760,7 @@
       "8"
     ],
     "correct": "15",
-    "fact": "5 × 3 = 15. Multiplication is repeated addition: 5 groups of 3 (or 3 groups of 5).",
+    "fact": "5 × 3 = 15. That is 5 groups of 3. Check by splitting it back: 15 divided by 3 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -776,7 +776,7 @@
       "5"
     ],
     "correct": "5",
-    "fact": "0 + 5 = 5. Adding zero does not change a number — it is the identity for addition.",
+    "fact": "0 + 5 = 5. Line the ones up with the ones and the tens with the tens. Check backward: 5 minus 5 returns 0.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -792,7 +792,7 @@
       "72"
     ],
     "correct": "72",
-    "fact": "13 + 59 = 72. Addition puts two amounts together: start at 13 and count on 59 more.",
+    "fact": "13 + 59 = 72. Line the ones up with the ones and the tens with the tens. Check backward: 72 minus 59 returns 13.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -888,7 +888,7 @@
       "6"
     ],
     "correct": "4",
-    "fact": "20 ÷ 5 = 4. Division asks how many groups of 5 fit into 20 — here exactly 4 times.",
+    "fact": "20 ÷ 5 = 4. 5 groups of 4 make 20. Check by multiplying: 4 times 5 returns 20.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -904,7 +904,7 @@
       "18"
     ],
     "correct": "27",
-    "fact": "9 × 3 = 27. Multiplication is repeated addition: 9 groups of 3 (or 3 groups of 9).",
+    "fact": "9 × 3 = 27. That is 9 groups of 3. Check by splitting it back: 27 divided by 3 returns 9.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -920,7 +920,7 @@
       "13"
     ],
     "correct": "36",
-    "fact": "9 × 4 = 36. Multiplication is repeated addition: 9 groups of 4 (or 4 groups of 9).",
+    "fact": "9 × 4 = 36. That is 9 groups of 4. Check by splitting it back: 36 divided by 4 returns 9.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -936,7 +936,7 @@
       "6"
     ],
     "correct": "4",
-    "fact": "2 × 2 = 4. Multiplication is repeated addition: 2 groups of 2 (or 2 groups of 2).",
+    "fact": "2 × 2 = 4. That is 2 groups of 2. Check by splitting it back: 4 divided by 2 returns 2.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -952,7 +952,7 @@
       "3"
     ],
     "correct": "4",
-    "fact": "16 ÷ 4 = 4. Division asks how many groups of 4 fit into 16 — here exactly 4 times.",
+    "fact": "16 ÷ 4 = 4. 4 groups of 4 make 16. Check by multiplying: 4 times 4 returns 16.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -968,7 +968,7 @@
       "99"
     ],
     "correct": "99",
-    "fact": "84 + 15 = 99. Addition puts two amounts together: start at 84 and count on 15 more.",
+    "fact": "84 + 15 = 99. Line the ones up with the ones and the tens with the tens. Check backward: 99 minus 15 returns 84.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1016,7 +1016,7 @@
       "8"
     ],
     "correct": "8",
-    "fact": "2 × 4 = 8. Multiplication is repeated addition: 2 groups of 4 (or 4 groups of 2).",
+    "fact": "2 × 4 = 8. That is 2 groups of 4. Check by splitting it back: 8 divided by 4 returns 2.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1064,7 +1064,7 @@
       "69"
     ],
     "correct": "79",
-    "fact": "55 + 24 = 79. Addition puts two amounts together: start at 55 and count on 24 more.",
+    "fact": "55 + 24 = 79. Line the ones up with the ones and the tens with the tens. Check backward: 79 minus 24 returns 55.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1112,7 +1112,7 @@
       "89"
     ],
     "correct": "79",
-    "fact": "62 + 17 = 79. Addition puts two amounts together: start at 62 and count on 17 more.",
+    "fact": "62 + 17 = 79. Line the ones up with the ones and the tens with the tens. Check backward: 79 minus 17 returns 62.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1128,7 +1128,7 @@
       "8"
     ],
     "correct": "8",
-    "fact": "4 × 2 = 8. Multiplication is repeated addition: 4 groups of 2 (or 2 groups of 4).",
+    "fact": "4 × 2 = 8. That is 4 groups of 2. Check by splitting it back: 8 divided by 2 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1144,7 +1144,7 @@
       "11"
     ],
     "correct": "30",
-    "fact": "6 × 5 = 30. Multiplication is repeated addition: 6 groups of 5 (or 5 groups of 6).",
+    "fact": "6 × 5 = 30. That is 6 groups of 5. Check by splitting it back: 30 divided by 5 returns 6.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1160,7 +1160,7 @@
       "100"
     ],
     "correct": "90",
-    "fact": "79 + 11 = 90. Addition puts two amounts together: start at 79 and count on 11 more.",
+    "fact": "79 + 11 = 90. Line the ones up with the ones and the tens with the tens. Check backward: 90 minus 11 returns 79.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1176,7 +1176,7 @@
       "82"
     ],
     "correct": "72",
-    "fact": "47 + 25 = 72. Addition puts two amounts together: start at 47 and count on 25 more.",
+    "fact": "47 + 25 = 72. Line the ones up with the ones and the tens with the tens. Check backward: 72 minus 25 returns 47.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1240,7 +1240,7 @@
       "66"
     ],
     "correct": "56",
-    "fact": "19 + 37 = 56. Addition puts two amounts together: start at 19 and count on 37 more.",
+    "fact": "19 + 37 = 56. Line the ones up with the ones and the tens with the tens. Check backward: 56 minus 37 returns 19.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1256,7 +1256,7 @@
       "9"
     ],
     "correct": "10",
-    "fact": "0 + 10 = 10. Adding zero does not change a number — it is the identity for addition.",
+    "fact": "0 + 10 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 10 returns 0.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1288,7 +1288,7 @@
       "79"
     ],
     "correct": "89",
-    "fact": "73 + 16 = 89. Addition puts two amounts together: start at 73 and count on 16 more.",
+    "fact": "73 + 16 = 89. Line the ones up with the ones and the tens with the tens. Check backward: 89 minus 16 returns 73.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1352,7 +1352,7 @@
       "55"
     ],
     "correct": "45",
-    "fact": "18 + 27 = 45. Addition puts two amounts together: start at 18 and count on 27 more.",
+    "fact": "18 + 27 = 45. Line the ones up with the ones and the tens with the tens. Check backward: 45 minus 27 returns 18.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1368,7 +1368,7 @@
       "54"
     ],
     "correct": "64",
-    "fact": "38 + 26 = 64. Addition puts two amounts together: start at 38 and count on 26 more.",
+    "fact": "38 + 26 = 64. Line the ones up with the ones and the tens with the tens. Check backward: 64 minus 26 returns 38.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1416,7 +1416,7 @@
       "60"
     ],
     "correct": "50",
-    "fact": "25 + 25 = 50. A double is two of the same number added together.",
+    "fact": "25 + 25 = 50. Line the ones up with the ones and the tens with the tens. Check backward: 50 minus 25 returns 25.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1480,7 +1480,7 @@
       "56"
     ],
     "correct": "66",
-    "fact": "33 + 33 = 66. A double is two of the same number added together.",
+    "fact": "33 + 33 = 66. Line the ones up with the ones and the tens with the tens. Check backward: 66 minus 33 returns 33.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1528,7 +1528,7 @@
       "80"
     ],
     "correct": "90",
-    "fact": "40 + 50 = 90. Addition puts two amounts together: start at 40 and count on 50 more.",
+    "fact": "40 + 50 = 90. Line the ones up with the ones and the tens with the tens. Check backward: 90 minus 50 returns 40.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1560,7 +1560,7 @@
       "81"
     ],
     "correct": "71",
-    "fact": "52 + 19 = 71. Addition puts two amounts together: start at 52 and count on 19 more.",
+    "fact": "52 + 19 = 71. Line the ones up with the ones and the tens with the tens. Check backward: 71 minus 19 returns 52.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1592,7 +1592,7 @@
       "90"
     ],
     "correct": "80",
-    "fact": "44 + 36 = 80. Addition puts two amounts together: start at 44 and count on 36 more.",
+    "fact": "44 + 36 = 80. Line the ones up with the ones and the tens with the tens. Check backward: 80 minus 36 returns 44.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1624,7 +1624,7 @@
       "56"
     ],
     "correct": "56",
-    "fact": "34 + 22 = 56. Addition puts two amounts together: start at 34 and count on 22 more.",
+    "fact": "34 + 22 = 56. Line the ones up with the ones and the tens with the tens. Check backward: 56 minus 22 returns 34.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1656,7 +1656,7 @@
       "11"
     ],
     "correct": "24",
-    "fact": "8 × 3 = 24. Multiplication is repeated addition: 8 groups of 3 (or 3 groups of 8).",
+    "fact": "8 × 3 = 24. That is 8 groups of 3. Check by splitting it back: 24 divided by 3 returns 8.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1704,7 +1704,7 @@
       "11"
     ],
     "correct": "9",
-    "fact": "18 ÷ 2 = 9. Division asks how many groups of 2 fit into 18 — here exactly 9 times.",
+    "fact": "18 ÷ 2 = 9. 2 groups of 9 make 18. Check by multiplying: 9 times 2 returns 18.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1720,7 +1720,7 @@
       "91"
     ],
     "correct": "81",
-    "fact": "67 + 14 = 81. Addition puts two amounts together: start at 67 and count on 14 more.",
+    "fact": "67 + 14 = 81. Line the ones up with the ones and the tens with the tens. Check backward: 81 minus 14 returns 67.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1752,7 +1752,7 @@
       "48"
     ],
     "correct": "38",
-    "fact": "23 + 15 = 38. Addition puts two amounts together: start at 23 and count on 15 more.",
+    "fact": "23 + 15 = 38. Line the ones up with the ones and the tens with the tens. Check backward: 38 minus 15 returns 23.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1816,7 +1816,7 @@
       "15"
     ],
     "correct": "12",
-    "fact": "3 × 4 = 12. Multiplication is repeated addition: 3 groups of 4 (or 4 groups of 3).",
+    "fact": "3 × 4 = 12. That is 3 groups of 4. Check by splitting it back: 12 divided by 4 returns 3.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1832,7 +1832,7 @@
       "91"
     ],
     "correct": "81",
-    "fact": "46 + 35 = 81. Addition puts two amounts together: start at 46 and count on 35 more.",
+    "fact": "46 + 35 = 81. Line the ones up with the ones and the tens with the tens. Check backward: 81 minus 35 returns 46.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1848,7 +1848,7 @@
       "18"
     ],
     "correct": "15",
-    "fact": "3 × 5 = 15. Multiplication is repeated addition: 3 groups of 5 (or 5 groups of 3).",
+    "fact": "3 × 5 = 15. That is 3 groups of 5. Check by splitting it back: 15 divided by 5 returns 3.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1864,7 +1864,7 @@
       "16"
     ],
     "correct": "12",
-    "fact": "4 × 3 = 12. Multiplication is repeated addition: 4 groups of 3 (or 3 groups of 4).",
+    "fact": "4 × 3 = 12. That is 4 groups of 3. Check by splitting it back: 12 divided by 3 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1880,7 +1880,7 @@
       "90"
     ],
     "correct": "80",
-    "fact": "58 + 22 = 80. Addition puts two amounts together: start at 58 and count on 22 more.",
+    "fact": "58 + 22 = 80. Line the ones up with the ones and the tens with the tens. Check backward: 80 minus 22 returns 58.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1912,7 +1912,7 @@
       "79"
     ],
     "correct": "89",
-    "fact": "61 + 28 = 89. Addition puts two amounts together: start at 61 and count on 28 more.",
+    "fact": "61 + 28 = 89. Line the ones up with the ones and the tens with the tens. Check backward: 89 minus 28 returns 61.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"

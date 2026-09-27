@@ -102,8 +102,8 @@
       "Prochorus"
     ],
     "correct": "Stephen",
-    "fact": "Stephen, full of faith, was among the seven. Later he saw the heavens opened.",
-    "ref": "Acts 6:5",
+    "fact": "Stephen was chosen among the seven. Later he looked up and saw the heavens opened.",
+    "ref": "Acts 6:5; Acts 7:55-56",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -318,8 +318,8 @@
       "Egypt"
     ],
     "correct": "Babylon",
-    "fact": "Assyria took the northern kingdom. Later the king of Babylon carried Judah away.",
-    "ref": "2 Kings 17:6",
+    "fact": "Assyria took the northern kingdom and carried Israel away. Later Babylon burned Jerusalem and carried Judah away.",
+    "ref": "2 Kings 17:6; 2 Kings 25:8-11",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -363,17 +363,17 @@
     "id": "bible-hard-timeline-004",
     "topic": "timeline",
     "level": "hard",
-    "question": "Pentecost comes after the ascension and before whose major journeys?",
+    "question": "After Jesus was taken up, on which day did the Spirit come?",
     "type": "multiple",
     "options": [
-      "Paul's missionary journeys",
+      "Pentecost",
       "The exodus",
       "The flood",
       "Solomon's temple"
     ],
-    "correct": "Paul's missionary journeys",
-    "fact": "The Spirit came at Pentecost. Later Paul was sent out from Antioch.",
-    "ref": "Acts 2:1",
+    "correct": "Pentecost",
+    "fact": "After Jesus was taken up, the disciples waited in Jerusalem. When the day of Pentecost came, the Spirit filled them.",
+    "ref": "Acts 1:9; Acts 2:1-4",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -493,7 +493,7 @@
     "type": "multiple",
     "options": [
       "Not as I will, but as you will",
-      "Take this cup from the world forever",
+      "I refuse to do what you ask",
       "Let the disciples drink it",
       "Call down fire"
     ],
@@ -894,8 +894,8 @@
       "Gamaliel"
     ],
     "correct": "Ananias",
-    "fact": "Ananias sold a possession and kept back part of the price, and his wife Sapphira agreed.",
-    "ref": "Acts 5:1-2",
+    "fact": "Ananias kept back part of the price, and Sapphira agreed. After Peter confronted them, each one fell down dead.",
+    "ref": "Acts 5:1-10",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -921,7 +921,7 @@
     "id": "bible-hard-characters-016",
     "topic": "characters",
     "level": "hard",
-    "question": "Which king said Paul almost persuaded him to be a Christian?",
+    "question": "Which king answered Paul by asking if Paul was trying to make him a Christian?",
     "type": "multiple",
     "options": [
       "Agrippa",
@@ -930,7 +930,7 @@
       "Herod the Great"
     ],
     "correct": "Agrippa",
-    "fact": "Agrippa said to Paul that Paul almost persuaded him to be a Christian.",
+    "fact": "King Agrippa answered Paul with a question about being persuaded to become a Christian. He did not say that he had become one.",
     "ref": "Acts 26:28",
     "difficulty": 2,
     "tier": "onlevel"
@@ -1107,7 +1107,7 @@
       "He will destroy those farmers and lease the vineyard to others",
       "He will forgive them without a change",
       "He will join their plot",
-      "He will abandon the vineyard forever"
+      "He will leave the vineyard empty"
     ],
     "correct": "He will destroy those farmers and lease the vineyard to others",
     "fact": "Jesus said the owner will put those wretches to a miserable death and let out the vineyard to other tenants.",
@@ -1182,8 +1182,8 @@
       "The tribe of Levi alone"
     ],
     "correct": "The northern tribes of Israel",
-    "fact": "When Rehoboam answered harshly, Israel departed to their tents, and only Judah stayed with the house of David.",
-    "ref": "1 Kings 12:16",
+    "fact": "When Rehoboam answered harshly, Israel departed to their tents. The tribe of Judah stayed with the house of David.",
+    "ref": "1 Kings 12:16-20",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -1236,8 +1236,8 @@
       "Rule Judah for forty years"
     ],
     "correct": "Enter the city or shoot an arrow there",
-    "fact": "Isaiah said the king of Assyria would not come into the city or shoot an arrow there.",
-    "ref": "2 Kings 19:32",
+    "fact": "Isaiah sent word to Hezekiah that the king of Assyria would not come into the city or shoot an arrow there.",
+    "ref": "2 Kings 19:20; 2 Kings 19:32",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -1470,8 +1470,8 @@
       "The feeding of the five thousand"
     ],
     "correct": "His ascension",
-    "fact": "The women found the tomb empty, and later Jesus was taken up.",
-    "ref": "Luke 24:6; Acts 1:9",
+    "fact": "The women found the stone rolled away and did not find Jesus' body. Later he was taken up.",
+    "ref": "Luke 24:1-6; Acts 1:9",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -1717,7 +1717,7 @@
     "type": "multiple",
     "options": [
       "God",
-      "A created angel only",
+      "A created angel",
       "Moses",
       "The temple"
     ],
@@ -1758,8 +1758,8 @@
       "The transfiguration"
     ],
     "correct": "The feeding of the five thousand",
-    "fact": "After the people saw the sign of the loaves, they were about to come and take him by force to make him king.",
-    "ref": "John 6:15",
+    "fact": "After Jesus fed about five thousand with the loaves, the people were about to take him by force to make him king.",
+    "ref": "John 6:10-15",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -1776,8 +1776,8 @@
       "Caesar"
     ],
     "correct": "Abraham",
-    "fact": "They answered that Abraham was their father, and Jesus spoke to them about freedom.",
-    "ref": "John 8:33",
+    "fact": "They said Abraham was their father. Jesus then said that if the Son sets you free, you will be free indeed.",
+    "ref": "John 8:33-36",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -1808,7 +1808,7 @@
     "options": [
       "As he has loved them",
       "As Moses loved Israel",
-      "As David loved Jonathan only",
+      "As David loved Jonathan",
       "As the Pharisee loved himself"
     ],
     "correct": "As he has loved them",
@@ -1827,7 +1827,7 @@
       "The Spirit of truth",
       "Elijah",
       "A new high priest",
-      "An angel with a sword only"
+      "A soldier standing guard"
     ],
     "correct": "The Spirit of truth",
     "fact": "Jesus said the Father would give another Helper, the Spirit of truth, to be with them forever.",
@@ -1843,9 +1843,9 @@
     "type": "multiple",
     "options": [
       "This world",
-      "Israel only",
+      "Galilee",
       "The temple",
-      "David's house in that sentence"
+      "David's palace"
     ],
     "correct": "This world",
     "fact": "Jesus told Pilate that his kingdom is not of this world.",
@@ -1989,7 +1989,7 @@
       "Narrow",
       "Wide",
       "Golden",
-      "Closed forever"
+      "Locked shut"
     ],
     "correct": "Narrow",
     "fact": "Jesus said the gate is narrow and the way is hard that leads to life, and those who find it are few.",
@@ -2208,8 +2208,8 @@
       "Mordecai"
     ],
     "correct": "Nehemiah",
-    "fact": "Nehemiah was cupbearer to the king. He asked to be sent to Judah to rebuild the city of his fathers' graves.",
-    "ref": "Nehemiah 1:11",
+    "fact": "Nehemiah was the king's cupbearer. He asked the king to send him to Judah so he could rebuild the city.",
+    "ref": "Nehemiah 1:11; Nehemiah 2:5",
     "difficulty": 3,
     "tier": "onlevel"
   },
@@ -2676,8 +2676,8 @@
       "Mount Carmel"
     ],
     "correct": "Ramoth-gilead",
-    "fact": "Micaiah said he saw Israel scattered, and that Ahab would not return in peace from Ramoth-gilead.",
-    "ref": "1 Kings 22:8; 1 Kings 22:17",
+    "fact": "Micaiah said he saw Israel scattered like sheep with no shepherd. He also said a spirit would entice Ahab to go up and fall at Ramoth-gilead.",
+    "ref": "1 Kings 22:8; 1 Kings 22:17; 1 Kings 22:20",
     "difficulty": 3,
     "tier": "onlevel"
   },

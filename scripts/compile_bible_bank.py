@@ -188,13 +188,20 @@ def main() -> int:
                 check = item.get("check")
                 if not needles and not check:
                     raise ValueError("missing needles")
-                web_text = passage(web, order, pattern, item["ref"])
-                kjv_text = passage(kjv, kjv_order, pattern, item["ref"])
-                for needle in needles:
-                    if not needle_hit(web_text, needle):
-                        raise ValueError(f"WEB missing {needle!r}")
-                    if not needle_hit(kjv_text, needle):
-                        raise ValueError(f"KJV missing {needle!r}")
+                ref = (item.get("ref") or "").strip()
+                canon_count = check in ("books", "ot", "nt")
+                if not ref and not canon_count:
+                    raise ValueError("missing reference")
+                if ref:
+                    web_text = passage(web, order, pattern, ref)
+                    kjv_text = passage(kjv, kjv_order, pattern, ref)
+                    for needle in needles:
+                        if not needle_hit(web_text, needle):
+                            raise ValueError(f"WEB missing {needle!r}")
+                        if not needle_hit(kjv_text, needle):
+                            raise ValueError(f"KJV missing {needle!r}")
+                elif needles:
+                    raise ValueError("needles require a reference")
                 if check:
                     apply_check(check, item["correct"], order, web)
                 stem = fold(item["question"])[:120]
@@ -217,6 +224,7 @@ def main() -> int:
         return 1
 
     OUT.mkdir(parents=True, exist_ok=True)
+    compiled = []
     for level, items in grouped.items():
         counts = Counter(item["topic"] for item in items)
         topic_n = {topic: 0 for topic in TOPICS}
@@ -237,12 +245,20 @@ def main() -> int:
                 "difficulty": item["difficulty"],
                 "tier": "onlevel",
             })
+        compiled.append((level, payload, counts))
+        print(f"{level}: {len(payload)} (target {TARGETS[level]}) {dict(counts)}")
+    mismatches = [
+        f"{level} count {len(payload)} != {TARGETS[level]}"
+        for level, payload, _counts in compiled
+        if len(payload) != TARGETS[level]
+    ]
+    if mismatches:
+        for line in mismatches:
+            print(f"ERROR {line}")
+        return 1
+    for level, payload, _counts in compiled:
         path = OUT / f"{level}.json"
         path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"{level}: {len(payload)} (target {TARGETS[level]}) {dict(counts)}")
-        if len(payload) != TARGETS[level]:
-            print(f"ERROR {level} count {len(payload)} != {TARGETS[level]}")
-            return 1
     print("Compiled Bible banks")
     return 0
 

@@ -195,8 +195,8 @@ q("medium","kings",3,"Which Persian king made a proclamation that the temple in 
   "In the first year of Cyrus king of Persia, the Lord stirred him to make a proclamation about building God's house in Jerusalem.",
   "Ezra 1:1-2",["Cyrus"]),
 q("medium","kings",2,"Which king of Israel was told by Elijah that dogs would lick his blood, and later died in battle?","Ahab",["Jehoram","Ahaziah","Hoshea"],
-  "Ahab was struck by an arrow in battle. His blood was washed from the chariot, as Elijah had said.",
-  "1 Kings 22:20; 1 Kings 22:34",["Ahab"]),
+  "Elijah said dogs would lick Ahab's blood, as they had licked Naboth's. Ahab was later struck by an arrow, and dogs licked his blood.",
+  "1 Kings 21:17-19; 1 Kings 22:38",["Ahab","dogs","Elijah"]),
 q("medium","kings",3,"Who was the good king of Judah that removed Maacah as queen mother because of an idol?","Asa",["Jehoshaphat","Joash","Uzziah"],
   "Asa did what was right and even removed Maacah his mother from being queen mother because of her image.",
   "1 Kings 15:11-13",["Asa"]),
@@ -205,7 +205,7 @@ q("medium","kings",2,"David's son Absalom rebelled against him. In which city wa
   "2 Samuel 5:3",["Hebron"]),
 
 q("medium","timeline",2,"What came first: the call of Abram, or the flood?","The flood",["The call of Abram","The exodus","The temple"],
-  "The flood is in Genesis 6 to 9. God calls Abram later, in Genesis 12, after the nations are scattered.",
-  "Genesis 12:1",["Abram"]),
+  "The flood comes in Genesis 7. God calls Abram later, in Genesis 12, after the nations are listed.",
+  "Genesis 7:17; Genesis 12:1",["flood","Abram"]),
 ]
 
