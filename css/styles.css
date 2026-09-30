@@ -256,14 +256,19 @@ body #app-backdrop {
   margin: 0;
   overflow: visible;
   isolation: isolate;
-  padding-top: env(safe-area-inset-top, 0px);
 }
 
-/* Light bar so the logo stays readable. The scene photo fills everything behind it. */
+/* Light bar so the logo stays readable.
+   The status-bar / notch inset is padding on this painted bar, not on the
+   transparent .site-header. The background then fills that inset (edge to
+   edge under the status bar) while title, profiles, and stars stay in
+   .header-bar-inner, below it. Requires ios.contentInset "never" so this
+   env() value is the only top inset. */
 .header-bar {
   position: relative;
   z-index: 1;
   width: 100%;
+  padding-top: env(safe-area-inset-top, 0px);
   background: rgba(255, 255, 255, 0.92);
   border-bottom: 1px solid rgba(226, 232, 240, 0.95);
   box-shadow: 0 10px 30px -12px rgba(30, 41, 59, 0.28);
