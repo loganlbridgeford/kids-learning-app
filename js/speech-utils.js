@@ -128,3 +128,15 @@ export function choiceSpeechLabel(index, text) {
   const label = CHOICE_LABELS[index] || `Choice ${index + 1}`;
   return `${label}: ${text}`;
 }
+
+/**
+ * How to start the next on-device utterance.
+ * iOS WKWebView ignores speechSynthesis.speak() unless it runs in the tap's
+ * call stack, and cancel() in that same turn drops the utterance that follows.
+ * Delay only when speech is already running (a tap already unlocked the session).
+ * @returns {'now' | 'after-cancel'}
+ */
+export function browserSpeechStartMode({ speaking = false, pending = false, unlocked = false } = {}) {
+  if ((speaking || pending) && unlocked) return 'after-cancel';
+  return 'now';
+}
