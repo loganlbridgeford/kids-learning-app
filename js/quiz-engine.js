@@ -96,10 +96,73 @@ export function questionStem(q) {
     .slice(0, 120);
 }
 
+function answerIsExact(question) {
+  return question?.match === 'exact' || EXACT_MATCH_RE.test(String(question?.question || ''));
+}
+
+function normalizeAnswerText(value, exact) {
+  const text = String(value ?? '').trim().replace(/\s+/g, ' ');
+  if (!text) return '';
+  return exact ? text : text.toLowerCase();
+}
+
+/**
+ * Session key for a correct answer.
+ * Case-insensitive except capitalization items, where "M" and "m" are different answers.
+ */
+export function correctAnswerKey(question) {
+  if (!question || question.correct == null) return '';
+  const exact = answerIsExact(question);
+  const text = normalizeAnswerText(question.correct, exact);
+  return text && exact ? `exact:${text}` : text;
+}
+
+/** Session key for the full choice list. Order does not matter. Empty for typed answers. */
+export function choiceSetKey(question) {
+  if (!question || !Array.isArray(question.options) || question.options.length === 0) return '';
+  const exact = answerIsExact(question);
+  return question.options
+    .map(option => normalizeAnswerText(option, exact))
+    .filter(Boolean)
+    .sort()
+    .join('\u0001');
+}
+
+function sessionUseFor(bank, usedIds) {
+  const { stemById, byId } = metaForBank(bank);
+  const usedStems = new Set();
+  const usedCorrect = new Set();
+  const usedChoices = new Set();
+  for (const id of usedIds) {
+    const stem = stemById.get(id);
+    if (stem) usedStems.add(stem);
+    const q = byId.get(id);
+    if (!q) continue;
+    const correct = correctAnswerKey(q);
+    if (correct) usedCorrect.add(correct);
+    const choices = choiceSetKey(q);
+    if (choices) usedChoices.add(choices);
+  }
+  return { stemById, usedStems, usedCorrect, usedChoices };
+}
+
+/** Keep questions that still satisfy the key set. If none do, keep the pool (graceful reuse). */
+function preferUnusedKey(pool, usedKeys, keyFn) {
+  if (!usedKeys || usedKeys.size === 0) return pool;
+  const fresh = [];
+  for (const q of pool) {
+    const key = keyFn(q);
+    if (!key || !usedKeys.has(key)) fresh.push(q);
+  }
+  return fresh.length > 0 ? fresh : pool;
+}
+
 /**
  * Pick one question near the target difficulty, preferring items not in recentIds.
  * Optionally prefer foundation vs on-level tier (light grade-to-grade overlap).
  * Never repeats an id already in usedIds.
+ * Also prefers a correct-answer string, then a full choice set, not yet used in this
+ * session. Repeats one of those only when every remaining question would repeat it.
  */
 export function pickAdaptiveQuestion(bank, {
   targetDifficulty = 1,
@@ -111,13 +174,8 @@ export function pickAdaptiveQuestion(bank, {
 
   const used = usedIds instanceof Set ? usedIds : new Set(usedIds);
   const recent = new Set(recentIds);
-  const { stemById } = metaForBank(bank);
+  const { stemById, usedStems, usedCorrect, usedChoices } = sessionUseFor(bank, used);
   // Block exact id reuse AND near-duplicate wording (e.g. old "Set 2" clones)
-  const usedStems = new Set();
-  for (const id of used) {
-    const stem = stemById.get(id);
-    if (stem) usedStems.add(stem);
-  }
   const available = bank.filter(q => {
     if (!q || q.id == null || used.has(q.id)) return false;
     const s = stemById.get(q.id);
@@ -126,8 +184,13 @@ export function pickAdaptiveQuestion(bank, {
   });
   if (available.length === 0) return null;
 
-  const fresh = available.filter(q => !recent.has(q.id));
-  let pool = fresh.length > 0 ? fresh : available;
+  // Uniqueness before recency / tier / difficulty, so a repeated "George Washington"
+  // is not chosen while any other unused answer is still in the bank.
+  let pool = preferUnusedKey(available, usedCorrect, correctAnswerKey);
+  pool = preferUnusedKey(pool, usedChoices, choiceSetKey);
+
+  const fresh = pool.filter(q => !recent.has(q.id));
+  pool = fresh.length > 0 ? fresh : pool;
 
   // Light tier preference (foundation early, on-level later) — fall back if empty
   if (preferTier) {
@@ -159,6 +222,7 @@ export function pickSessionQuestions(bank, count = SESSION_QUESTION_COUNT, recen
   const recent = new Set(recentIds);
   const used = new Set();
   const picked = [];
+  const limit = Math.min(count, bank.length);
   // Mild ramp: a couple of easier items, then mostly on-level / challenge
   const plan = [];
   for (let i = 0; i < count; i++) {
@@ -168,7 +232,7 @@ export function pickSessionQuestions(bank, count = SESSION_QUESTION_COUNT, recen
   }
 
   for (const target of plan) {
-    if (picked.length >= Math.min(count, bank.length)) break;
+    if (picked.length >= limit) break;
     const q = pickAdaptiveQuestion(bank, {
       targetDifficulty: target,
       usedIds: used,
@@ -179,13 +243,36 @@ export function pickSessionQuestions(bank, count = SESSION_QUESTION_COUNT, recen
     picked.push(q);
   }
 
-  // If bank was tiny or filtering failed, fill randomly
-  if (picked.length < Math.min(count, bank.length)) {
-    for (const q of shuffle(bank)) {
-      if (used.has(q.id)) continue;
+  // Stem clones (same wording, new id) are skipped above. Backfill those only when
+  // the session is still short, still preferring a new correct answer and choice set.
+  if (picked.length < limit) {
+    const { usedCorrect, usedChoices } = sessionUseFor(bank, used);
+    const rest = shuffle(bank).filter(q => q && q.id != null && !used.has(q.id));
+    const penalty = (q) => {
+      let score = 0;
+      const correct = correctAnswerKey(q);
+      if (correct && usedCorrect.has(correct)) score += 2;
+      const choices = choiceSetKey(q);
+      if (choices && usedChoices.has(choices)) score += 1;
+      return score;
+    };
+    while (picked.length < limit && rest.length > 0) {
+      let best = 0;
+      let bestScore = penalty(rest[0]);
+      for (let i = 1; i < rest.length; i++) {
+        const score = penalty(rest[i]);
+        if (score < bestScore) {
+          best = i;
+          bestScore = score;
+        }
+      }
+      const q = rest.splice(best, 1)[0];
       used.add(q.id);
+      const correct = correctAnswerKey(q);
+      if (correct) usedCorrect.add(correct);
+      const choices = choiceSetKey(q);
+      if (choices) usedChoices.add(choices);
       picked.push(q);
-      if (picked.length >= Math.min(count, bank.length)) break;
     }
   }
 
