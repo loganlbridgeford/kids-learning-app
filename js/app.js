@@ -84,7 +84,7 @@ import {
   RECENT_MEMORY_SIZE,
   answersMatch,
 } from './quiz-engine.js?v=5.1.0';
-import { textForSpeech, choiceSpeechLabel, speakBibleReference } from './speech-utils.js?v=5.1.0';
+import { textForSpeech, choiceSpeechLabel, speakBibleReference, browserSpeechStartMode } from './speech-utils.js?v=5.1.0';
 import {
   playFightCelebration,
   highestStageFromEvents,
@@ -271,10 +271,13 @@ document.addEventListener('DOMContentLoaded', () => {
   showScreen('home');
   renderHome();
   setupVersionTapEasterEgg();
-  // Warm local voices + probe Grok Voice proxy (non-blocking)
+  // Warm local voices + probe Grok Voice proxy (non-blocking).
+  // iOS often returns an empty list until voiceschanged; keep asking.
   if (window.speechSynthesis) {
-    window.speechSynthesis.getVoices();
-    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    const warmVoices = () => window.speechSynthesis.getVoices();
+    warmVoices();
+    window.speechSynthesis.addEventListener?.('voiceschanged', warmVoices);
+    window.speechSynthesis.onvoiceschanged = warmVoices;
   }
   probeGrokVoice().then(ok => {
     if (ok) console.log('%c[Learning Quest] Grok Voice ready (ara)', 'color:#059669;font-weight:bold');
@@ -1420,12 +1423,27 @@ function grokVoiceAllowed() {
   return location.port === '8080' && (host === '127.0.0.1' || host === 'localhost');
 }
 let speechAbort = false;
+/** Bumped whenever a new read-aloud starts or speech is stopped. */
+let speechGen = 0;
+/** True after a speak() that ran inside a tap. Later interrupts may speak off-tap. */
+let speechUnlocked = false;
+/** Keep the utterance alive. iOS drops speech if the JS object is garbage-collected. */
+let retainedUtterance = null;
 /** Options on screen for Read all answers */
 let currentQuizOptions = [];
 
-function stopSpeech() {
-  speechAbort = true;
-  if (window.speechSynthesis) window.speechSynthesis.cancel();
+const SPEECH_BUTTONS = '#read-question-btn, #read-answers-btn, .read-answer-btn';
+/** Wait after cancel() so iOS does not cancel the utterance we queue next. */
+const SPEECH_CANCEL_DELAY_MS = 100;
+
+function releaseSpeechButtons() {
+  document.querySelectorAll(SPEECH_BUTTONS).forEach(btn => {
+    btn.disabled = false;
+    btn.classList.remove('opacity-60');
+  });
+}
+
+function stopGrokPlayback() {
   if (grokAudioEl) {
     try {
       grokAudioEl.pause();
@@ -1437,10 +1455,35 @@ function stopSpeech() {
     URL.revokeObjectURL(grokAudioUrl);
     grokAudioUrl = null;
   }
-  document.querySelectorAll('#read-question-btn, #read-answers-btn, .read-answer-btn').forEach(btn => {
-    btn.disabled = false;
-    btn.classList.remove('opacity-60');
-  });
+}
+
+/** Read-aloud should play when the ringer is muted. Media volume still applies. */
+function usePlaybackAudioSession() {
+  try {
+    const session = navigator.audioSession;
+    if (!session || session.type === 'playback') return;
+    session.type = 'playback';
+  } catch (_) { /* iOS before 16.4 has no Audio Session API */ }
+}
+
+function stopSpeech() {
+  speechGen += 1;
+  speechAbort = true;
+  stopGrokPlayback();
+  const synth = window.speechSynthesis;
+  // cancel() on an idle synth makes the next iOS speak() a no-op.
+  if (synth && (synth.speaking || synth.pending)) synth.cancel();
+  retainedUtterance = null;
+  releaseSpeechButtons();
+}
+
+/** New tap. Does not cancel the synth — that has to stay out of the speak() turn. */
+function beginSpeechRequest() {
+  speechGen += 1;
+  speechAbort = false;
+  stopGrokPlayback();
+  usePlaybackAudioSession();
+  return speechGen;
 }
 
 async function probeGrokVoice() {
@@ -1491,6 +1534,7 @@ function pickNaturalVoice() {
     const n = `${v.name} ${v.lang}`.toLowerCase();
     let s = 0;
     if (v.lang?.toLowerCase().startsWith('en')) s += 10;
+    if (v.localService) s += 6;
     if (/samantha|karen|moira|ava|serena|natural|premium|enhanced|neural|google us|microsoft aria|siri/.test(n)) s += 8;
     if (/female|woman|girl/.test(n)) s += 2;
     if (/compact|novelty|bad|robot/.test(n)) s -= 5;
@@ -1500,19 +1544,80 @@ function pickNaturalVoice() {
 }
 
 function speakWithBrowserVoice(text) {
+  const synth = window.speechSynthesis;
+  if (!synth) return Promise.reject(new Error('no speechSynthesis'));
+
+  const gen = speechGen;
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'en-US';
+  utterance.rate = 0.88;
+  utterance.pitch = 1.05;
+  utterance.volume = 1;
+  const voice = pickNaturalVoice();
+  if (voice) utterance.voice = voice;
+
   return new Promise((resolve, reject) => {
-    if (!window.speechSynthesis) {
-      reject(new Error('no speechSynthesis'));
-      return;
+    let settled = false;
+    let safety = 0;
+    let keepAlive = 0;
+    const finish = (err, release) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(safety);
+      clearInterval(keepAlive);
+      // Drop the reference only after this utterance has ended. Releasing it
+      // early lets iOS garbage-collect speech that is still playing.
+      if (release && retainedUtterance === utterance) retainedUtterance = null;
+      if (err) reject(err);
+      else resolve();
+    };
+
+    utterance.onend = () => finish(undefined, true);
+    utterance.onerror = (e) => {
+      const code = e?.error || 'speech error';
+      // Replaced by the next tap, or stopped because the question changed.
+      if (code === 'canceled' || code === 'interrupted') finish(undefined, true);
+      else finish(new Error(code), true);
+    };
+
+    const start = () => {
+      if (gen !== speechGen) {
+        finish();
+        return;
+      }
+      usePlaybackAudioSession();
+      retainedUtterance = utterance;
+      // iOS often leaves the synth paused, and speak() then never starts.
+      if (synth.paused) synth.resume();
+      synth.speak(utterance);
+      if (synth.paused) synth.resume();
+      keepAlive = setInterval(() => {
+        if (settled || gen !== speechGen) {
+          clearInterval(keepAlive);
+          return;
+        }
+        if (synth.paused) synth.resume();
+      }, 5000);
+      setTimeout(() => {
+        if (!settled && gen === speechGen && synth.paused) synth.resume();
+      }, 50);
+    };
+
+    const mode = browserSpeechStartMode({
+      speaking: synth.speaking,
+      pending: synth.pending,
+      unlocked: speechUnlocked,
+    });
+    if (mode === 'after-cancel') {
+      synth.cancel();
+      setTimeout(start, SPEECH_CANCEL_DELAY_MS);
+    } else {
+      start();
+      speechUnlocked = true;
     }
-    const utterance = new SpeechSynthesisUtterance(text);
-    const voice = pickNaturalVoice();
-    if (voice) utterance.voice = voice;
-    utterance.rate = 0.88;
-    utterance.pitch = 1.05;
-    utterance.onend = () => resolve();
-    utterance.onerror = (e) => reject(e.error || new Error('speech error'));
-    window.speechSynthesis.speak(utterance);
+
+    // onend is unreliable on iOS. Unlock the button even if the event never fires.
+    safety = setTimeout(() => finish(), Math.min(180000, 8000 + text.length * 120));
   });
 }
 
@@ -1523,23 +1628,25 @@ async function speakText(rawText, { mathContext = false, bibleContext = false } 
   });
   if (!spoken) return;
 
-  if (grokAvailable === null) await probeGrokVoice();
-  if (grokAvailable) {
-    await speakWithGrokVoice(spoken);
-    return;
-  }
-  if (await probeGrokVoice()) {
-    await speakWithGrokVoice(spoken);
-    return;
+  // Device builds must call speak() before the first await. iOS drops the
+  // utterance if the tap's call stack has already returned.
+  if (!grokVoiceAllowed()) {
+    grokAvailable = false;
+  } else {
+    if (grokAvailable === null) await probeGrokVoice();
+    if (grokAvailable) {
+      await speakWithGrokVoice(spoken);
+      return;
+    }
   }
   if (!window.speechSynthesis) {
     throw new Error('no TTS');
   }
-  window.speechSynthesis.getVoices();
   await speakWithBrowserVoice(spoken);
 }
 
-async function withSpeechUi(activeBtn, fn) {
+async function withSpeechUi(activeBtn, gen, fn) {
+  releaseSpeechButtons();
   if (activeBtn) {
     activeBtn.disabled = true;
     activeBtn.classList.add('opacity-60');
@@ -1547,64 +1654,64 @@ async function withSpeechUi(activeBtn, fn) {
   try {
     await fn();
   } finally {
-    if (activeBtn && !speechAbort) {
+    if (gen === speechGen && activeBtn) {
       activeBtn.disabled = false;
       activeBtn.classList.remove('opacity-60');
     }
   }
 }
 
+async function reportSpeechFailure(err, title) {
+  console.warn('Read-aloud failed', err);
+  await appAlert(
+    'Could not read that aloud. Try again, or check device sound.',
+    title
+  );
+}
+
 window.readCurrentQuestion = async function() {
   const text = document.getElementById('quiz-question')?.textContent?.trim();
   if (!text) return;
-  stopSpeech();
-  speechAbort = false;
-
+  const gen = beginSpeechRequest();
   const btn = document.getElementById('read-question-btn');
-  await withSpeechUi(btn, async () => {
+  await withSpeechUi(btn, gen, async () => {
     try {
       await speakText(text, { mathContext: currentSubject === 'math' });
     } catch (err) {
-      console.warn('Read-aloud failed', err);
-      await appAlert(
-        'Could not read that aloud. Try again, or check device sound.',
-        'Read question'
-      );
+      if (gen !== speechGen) return;
+      await reportSpeechFailure(err, 'Read question');
     }
   });
 };
 
 window.readAnswerOption = async function(optionText) {
   if (!optionText) return;
-  stopSpeech();
-  speechAbort = false;
-  await withSpeechUi(null, async () => {
-    try {
-      await speakText(String(optionText), { mathContext: currentSubject === 'math' });
-    } catch (err) {
-      console.warn('Read answer failed', err);
-    }
-  });
+  const gen = beginSpeechRequest();
+  try {
+    await speakText(String(optionText), { mathContext: currentSubject === 'math' });
+  } catch (err) {
+    if (gen !== speechGen) return;
+    await reportSpeechFailure(err, 'Read answer');
+  }
 };
 
 window.readAllAnswers = async function() {
   if (!currentQuizOptions.length) return;
-  stopSpeech();
-  speechAbort = false;
-
+  const gen = beginSpeechRequest();
   const btn = document.getElementById('read-answers-btn');
-  await withSpeechUi(btn, async () => {
+  await withSpeechUi(btn, gen, async () => {
     for (let i = 0; i < currentQuizOptions.length; i++) {
-      if (speechAbort) break;
+      if (gen !== speechGen || speechAbort) break;
       const opt = currentQuizOptions[i];
       const line = choiceSpeechLabel(i, String(opt));
       try {
         await speakText(line, { mathContext: currentSubject === 'math' });
       } catch (err) {
-        console.warn('Read all answers failed', err);
+        if (gen !== speechGen) return;
+        await reportSpeechFailure(err, 'Read answers');
         break;
       }
-      if (speechAbort) break;
+      if (gen !== speechGen || speechAbort) break;
       await new Promise(r => setTimeout(r, 350));
     }
   });
@@ -2994,12 +3101,12 @@ function renderBibleFact(question, fact, showFact) {
 
 window.readBibleFact = async function() {
   if (!bibleFactSpeech) return;
-  stopSpeech();
-  speechAbort = false;
+  const gen = beginSpeechRequest();
   try {
     await speakText(bibleFactSpeech, { bibleContext: true });
   } catch (err) {
-    console.warn('Read fact failed', err);
+    if (gen !== speechGen) return;
+    await reportSpeechFailure(err, 'Read aloud');
   }
 };
 
