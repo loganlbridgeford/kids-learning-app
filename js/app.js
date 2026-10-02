@@ -3021,7 +3021,7 @@ function handleNewQuestion({ question, index, total, mode }) {
       return `
       <div class="option-row flex items-stretch gap-2">
         <button type="button" data-answer="${encoded}" onclick="submitAnswer(decodeURIComponent(this.dataset.answer))"
-                class="option-btn flex-1 text-left px-5 py-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl font-semibold text-slate-800 min-h-[44px]">
+                class="option-btn session-action flex-1 text-left px-5 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl font-semibold text-slate-800">
           ${safe}
         </button>
         <button type="button" class="read-answer-btn shrink-0 w-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border border-indigo-100"
@@ -3844,9 +3844,16 @@ function showFamilyNightHandoff() {
     const levelNote = familyNight.kind === 'bible' && player.levelLabel
       ? ` ${player.levelLabel} questions.`
       : '';
-    copy.textContent = next
-      ? `${player.name} answers all ${deck.length} questions on the timer.${levelNote} Everyone else look away, then pass the device to ${next.name}.`
-      : `${player.name} answers all ${deck.length} questions on the timer.${levelNote} Everyone else look away.`;
+    const lead = `${player.name} answers all ${deck.length} questions on the timer.${levelNote} `;
+    const lookAway = next
+      ? `Everyone else look away, then pass the device to ${next.name}.`
+      : 'Everyone else look away.';
+    copy.replaceChildren();
+    copy.append(document.createTextNode(lead));
+    const look = document.createElement('span');
+    look.className = 'family-night-look-away';
+    look.textContent = lookAway;
+    copy.append(look);
   }
   if (prog) prog.textContent = `Player ${familyNight.playerIndex + 1} of ${familyNight.players.length}`;
 }
@@ -3901,7 +3908,7 @@ function renderFamilyNightQuestion() {
     const opts = shuffleChoices(q);
     choices.innerHTML = opts.map(opt => {
       const encoded = encodeURIComponent(String(opt));
-      return `<button type="button" class="w-full text-left px-4 py-3 rounded-2xl border-2 border-slate-200 bg-white font-semibold hover:border-indigo-300"
+      return `<button type="button" class="session-action w-full text-left px-4 rounded-2xl border-2 border-slate-200 bg-white font-semibold hover:border-indigo-300"
         data-answer="${encoded}"
         onclick="submitFamilyNightAnswer(decodeURIComponent(this.dataset.answer))">${formatQuizHtml(String(opt))}</button>`;
     }).join('');
@@ -3970,7 +3977,7 @@ window.submitFamilyNightAnswer = function(choice) {
     if (familyNight.kind === 'bible') {
       const fact = q.fact ? `<div class="text-sm text-slate-700 mt-2">${escapeHtml(String(q.fact))}</div>` : '';
       const ref = q.ref ? `<div class="text-sm font-semibold text-indigo-700 mt-2">Bible (ESV): ${escapeHtml(String(q.ref))}</div>` : '';
-      reveal.innerHTML = `${head}<div class="text-sm text-slate-600 mt-1">Correct: ${escapeHtml(String(q.correct))}</div>${fact}${ref}<button type="button" class="mt-3 w-full py-2.5 rounded-xl bg-indigo-600 text-white font-semibold" onclick="advanceFamilyNightQuestion()">Next</button>`;
+      reveal.innerHTML = `${head}<div class="text-sm text-slate-600 mt-1">Correct: ${escapeHtml(String(q.correct))}</div>${fact}${ref}<button type="button" class="session-action mt-3 w-full rounded-xl bg-indigo-600 text-white font-semibold" onclick="advanceFamilyNightQuestion()">Next</button>`;
     } else {
       reveal.innerHTML = `${head}<div class="text-sm text-slate-600 mt-1">Correct: ${escapeHtml(String(q.correct))}</div>`;
     }
