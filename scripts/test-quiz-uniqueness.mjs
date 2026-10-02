@@ -1,0 +1,150 @@
+#!/usr/bin/env node
+/** One quiz session should not repeat a question or a correct answer — run: node scripts/test-quiz-uniqueness.mjs */
+import { readFileSync } from 'node:fs';
+import {
+  QuizEngine,
+  choiceSetKey,
+  correctAnswerKey,
+  pickAdaptiveQuestion,
+  pickSessionQuestions,
+} from '../js/quiz-engine.js';
+
+function assert(cond, msg) {
+  if (!cond) throw new Error(msg);
+}
+
+function item(partial) {
+  return {
+    type: 'multiple',
+    difficulty: 2,
+    tier: 'onlevel',
+    options: [partial.correct, 'nope', 'no', 'nah'],
+    ...partial,
+  };
+}
+
+function keysOf(questions, keyFn) {
+  return questions.map(keyFn).filter(Boolean);
+}
+
+function assertUnique(values, msg) {
+  assert(new Set(values).size === values.length, msg);
+}
+
+assert(correctAnswerKey({ correct: ' George   Washington ' }) === 'george washington', 'answer key folds case and space');
+assert(
+  correctAnswerKey({ correct: 'M', match: 'exact', question: 'Which is uppercase?' })
+    !== correctAnswerKey({ correct: 'm', match: 'exact', question: 'Which is lowercase?' }),
+  'capitalization answers stay distinct'
+);
+
+const washington = [
+  item({ id: 'pres', question: 'Who was the first President?', correct: 'George Washington', difficulty: 1 }),
+  item({ id: 'father', question: 'Who is often called Father of Our Country?', correct: 'George Washington', difficulty: 1 }),
+  item({ id: 'again', question: 'First President?', correct: 'george washington', difficulty: 1 }),
+  item({ id: 'paris', question: 'What is the capital of France?', correct: 'Paris', difficulty: 3 }),
+  item({ id: 'juneau', question: 'What is the capital of Alaska?', correct: 'Juneau', difficulty: 2 }),
+  item({ id: 'nile', question: 'Which river is the longest in Africa?', correct: 'Nile', difficulty: 2 }),
+];
+
+const first = pickAdaptiveQuestion(washington, { targetDifficulty: 1, usedIds: new Set() });
+assert(first && correctAnswerKey(first) === 'george washington', 'easy band may still pick Washington once');
+const second = pickAdaptiveQuestion(washington, {
+  targetDifficulty: 1,
+  usedIds: new Set([first.id]),
+});
+assert(second && correctAnswerKey(second) !== 'george washington', 'skip a repeated correct answer even when it is the target difficulty');
+assert(second.id === 'juneau' || second.id === 'nile', 'among fresh answers, stay near the target difficulty');
+
+const session = pickSessionQuestions(washington, 4, []);
+assert(session.length === 4, 'session stays full when other answers exist');
+assertUnique(session.map(q => q.id), 'session question ids are unique');
+assertUnique(keysOf(session, correctAnswerKey), 'session correct answers are unique');
+assert(session.filter(q => correctAnswerKey(q) === 'george washington').length === 1, 'Washington once');
+
+const onlyFours = [
+  item({ id: 'a', question: 'What is 1 + 3?', correct: '4', difficulty: 1 }),
+  item({ id: 'b', question: 'What is 2 + 2?', correct: '4', difficulty: 1 }),
+  item({ id: 'c', question: 'What is 6 - 2?', correct: '4', difficulty: 1 }),
+];
+const fours = pickSessionQuestions(onlyFours, 3, []);
+assert(fours.length === 3, 'tiny bank still fills the session');
+assertUnique(fours.map(q => q.id), 'fallback still does not repeat a question id');
+
+const founders = ['George Washington', 'John Adams', 'Thomas Jefferson', 'Benjamin Franklin'];
+const choiceBank = [
+  { id: 'p1', question: 'Who was the first President?', type: 'multiple', options: founders, correct: 'George Washington', difficulty: 2, tier: 'onlevel' },
+  { id: 'p2', question: 'Who was the main author of the Declaration?', type: 'multiple', options: founders, correct: 'Thomas Jefferson', difficulty: 2, tier: 'onlevel' },
+  item({ id: 'u1', question: 'Which ocean is on the east coast of the United States?', correct: 'Atlantic', difficulty: 2 }),
+  item({ id: 'u2', question: 'Which planet is the largest?', correct: 'Jupiter', difficulty: 2 }),
+  item({ id: 'u3', question: 'How many continents are there?', correct: '7', difficulty: 2 }),
+];
+const choices = pickSessionQuestions(choiceBank, 4, []);
+assertUnique(keysOf(choices, choiceSetKey), 'identical choice sets are not reused when others exist');
+assertUnique(keysOf(choices, correctAnswerKey), 'choice-set pass still keeps correct answers unique');
+
+const hard = item({ id: 'hard', question: 'What is 12 × 12?', correct: '144', difficulty: 3 });
+const easy = item({ id: 'easy', question: 'What is 1 + 1?', correct: '2', difficulty: 1 });
+const pickedHard = pickAdaptiveQuestion([hard, easy], { targetDifficulty: 3, usedIds: new Set() });
+assert(pickedHard.id === 'hard', 'fresh answers still follow the target difficulty');
+
+function playSession(bank, sessionCount, extra = {}) {
+  const engine = new QuizEngine({
+    bank,
+    adaptive: true,
+    sessionCount,
+    mode: 'test',
+    gradeKey: 'grade4',
+    timeLimitPerQuestion: 0,
+    onQuestion() {},
+    onAnswer() {},
+    onComplete() {},
+    ...extra,
+  });
+  engine.start();
+  let guard = 0;
+  while (engine.phase !== 'done' && guard < sessionCount + 5) {
+    engine.submit(engine.currentQuestion ? engine.currentQuestion.correct : null);
+    engine.next();
+    guard += 1;
+  }
+  assert(engine.phase === 'done', 'engine finished');
+  return engine.questions;
+}
+
+const played = playSession(washington, 4);
+assert(played.length === 4, 'adaptive session length');
+assertUnique(played.map(q => q.id), 'adaptive ids');
+assertUnique(keysOf(played, correctAnswerKey), 'adaptive correct answers');
+
+const misses = playSession(washington, 4, { preferMissedIds: ['pres', 'father'] });
+assert(misses[0].id === 'pres' && misses[1].id === 'father', 'saved misses stay in the session even when they share an answer');
+assertUnique(keysOf(misses.slice(2), correctAnswerKey), 'later picks avoid that shared answer');
+assert(!misses.slice(2).some(q => correctAnswerKey(q) === 'george washington'), 'Washington is not dealt again after the misses');
+
+function bankSessions(file, count) {
+  const bank = JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
+  for (let i = 0; i < 20; i++) {
+    const questions = playSession(bank, count);
+    assert(questions.length === Math.min(count, bank.length), `${file} session length`);
+    assertUnique(questions.map(q => q.id), `${file} repeated a question id`);
+    const correct = keysOf(questions, correctAnswerKey);
+    assertUnique(correct, `${file} repeated a correct answer`);
+  }
+  return bank;
+}
+
+bankSessions('../data/grade4/history.json', 15);
+bankSessions('../data/grade1/math.json', 15);
+bankSessions('../data/prek/math.json', 15);
+
+const grade4 = JSON.parse(readFileSync(new URL('../data/grade4/history.json', import.meta.url), 'utf8'));
+for (let i = 0; i < 20; i++) {
+  const deck = pickSessionQuestions(grade4, 10, []);
+  assert(deck.length === 10, 'family-night sized deck');
+  assertUnique(deck.map(q => q.id), 'family deck ids');
+  assertUnique(keysOf(deck, correctAnswerKey), 'family deck correct answers');
+  assertUnique(keysOf(deck, choiceSetKey), 'family deck choice sets');
+}
+
+console.log('quiz session uniqueness tests PASSED');
