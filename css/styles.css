@@ -1123,6 +1123,12 @@ body.large-text .read-answer-btn {
   background: #eef2ff;
 }
 
+/* Look-away line on the white handoff card. Red-700 stays readable and pops. */
+.family-night-look-away {
+  color: #b91c1c;
+  font-weight: 800;
+}
+
 .family-night-winner-card {
   position: relative;
   overflow: hidden;

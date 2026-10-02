@@ -3737,9 +3737,16 @@ function showFamilyNightHandoff() {
     const levelNote = familyNight.kind === 'bible' && player.levelLabel
       ? ` ${player.levelLabel} questions.`
       : '';
-    copy.textContent = next
-      ? `${player.name} answers all ${deck.length} questions on the timer.${levelNote} Everyone else look away, then pass the device to ${next.name}.`
-      : `${player.name} answers all ${deck.length} questions on the timer.${levelNote} Everyone else look away.`;
+    const lead = `${player.name} answers all ${deck.length} questions on the timer.${levelNote} `;
+    const lookAway = next
+      ? `Everyone else look away, then pass the device to ${next.name}.`
+      : 'Everyone else look away.';
+    copy.replaceChildren();
+    copy.append(document.createTextNode(lead));
+    const look = document.createElement('span');
+    look.className = 'family-night-look-away';
+    look.textContent = lookAway;
+    copy.append(look);
   }
   if (prog) prog.textContent = `Player ${familyNight.playerIndex + 1} of ${familyNight.players.length}`;
 }
