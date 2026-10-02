@@ -283,7 +283,7 @@
 <div id="quiz-screen" data-screen class="max-w-3xl mx-auto px-5 py-8 hidden">
   <!-- Top bar -->
   <div class="flex items-center justify-between mb-6">
-    <button onclick="exitQuiz()" class="flex items-center text-slate-500 hover:text-slate-700 font-medium">
+    <button onclick="exitQuiz()" class="session-nav flex items-center text-slate-500 hover:text-slate-700 font-medium">
       <i class="fa-solid fa-arrow-left mr-2"></i> Exit
     </button>
     <div class="text-right min-w-0">
@@ -340,7 +340,7 @@
              class="w-full text-center text-2xl font-bold py-4 border-2 border-indigo-200 focus:border-indigo-500 outline-none rounded-2xl"
              placeholder="Type your answer">
       <button onclick="submitInputAnswer()" 
-              class="mt-4 w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl">
+              class="session-action mt-4 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl">
         Check Answer
       </button>
     </div>
@@ -351,7 +351,7 @@
     <div id="quiz-feedback-text" class="text-lg font-semibold mb-3"></div>
     <div id="quiz-fact" class="text-slate-600 text-sm leading-relaxed"></div>
     <button id="quiz-next-btn" onclick="nextQuestion()" 
-            class="mt-5 w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl hidden">
+            class="session-action mt-5 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl hidden">
       Next Question
     </button>
   </div>
@@ -374,7 +374,7 @@
       <div id="success-message" class="text-slate-600 mb-6"></div>
       <div id="success-stars-container" class="flex justify-center gap-1 mb-6"></div>
       <button onclick="document.getElementById('success-modal').classList.add('hidden')"
-              class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl">
+              class="session-action px-8 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl">
         Continue
       </button>
     </div>
@@ -817,7 +817,7 @@
       <div id="family-night-board" class="text-sm space-y-1"></div>
     </div>
     <button type="button" onclick="startFamilyNight()"
-            class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-2xl">Start 10 questions</button>
+            class="session-action w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl">Start 10 questions</button>
     </div>
   </div>
 </div>
@@ -890,7 +890,7 @@
         <div id="bible-night-board" class="text-sm space-y-1"></div>
       </div>
       <button type="button" onclick="startBibleNight()"
-              class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-2xl">Start 10 questions</button>
+              class="session-action w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl">Start 10 questions</button>
     </div>
   </div>
 </div>
@@ -898,7 +898,7 @@
 <!-- ========== FAMILY QUIZ NIGHT PLAY ========== -->
 <div id="family-night-screen" data-screen class="max-w-3xl mx-auto px-5 py-8 hidden">
   <div class="flex items-center justify-between mb-4">
-    <button type="button" onclick="exitFamilyNight()" class="flex items-center text-slate-500 hover:text-slate-700 font-medium">
+    <button type="button" onclick="exitFamilyNight()" class="session-nav flex items-center text-slate-500 hover:text-slate-700 font-medium">
       <i class="fa-solid fa-arrow-left mr-2"></i> Stop
     </button>
     <div class="text-right">
@@ -912,7 +912,7 @@
     <h3 class="kid-title text-2xl font-bold text-indigo-800 mb-2" id="family-night-handoff-title">Your turn</h3>
     <p class="text-slate-600 mb-6" id="family-night-handoff-copy"></p>
     <button type="button" onclick="beginFamilyNightRound()"
-            class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl text-lg">I'm ready</button>
+            class="session-action w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl">I'm ready</button>
   </div>
 
   <div id="family-night-play" class="hidden">
@@ -942,7 +942,7 @@
     </div>
     <div id="family-night-final-board" class="space-y-2 mb-5 text-left"></div>
     <button type="button" id="family-night-done-btn" onclick="closeFamilyNightResults()"
-            class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl">Back to Home</button>
+            class="session-action w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl">Back to Home</button>
   </div>
 </div>
 
