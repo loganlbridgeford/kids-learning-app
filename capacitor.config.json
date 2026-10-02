@@ -3,7 +3,7 @@
   "appName": "Learning Quest",
   "webDir": "www",
   "ios": {
-    "contentInset": "automatic",
+    "contentInset": "never",
     "preferredContentMode": "mobile",
     "scrollEnabled": true,
     "backgroundColor": "#e8eefc"
