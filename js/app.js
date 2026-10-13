@@ -31,7 +31,8 @@ import {
   markDailyLearnComplete,
   markDailyPracticeComplete,
   takeDailyPracticeBonus,
-} from './utils.js?v=5.1.0';
+  localDateKey,
+} from './utils.js?v=5.2.0';
 import {
   applyStarGain,
   simulatePrestige,
@@ -57,7 +58,7 @@ import {
   accessoryEmoji,
   highestUnlockedFightStage,
   streakBoostPerCorrect,
-} from './ranks.js?v=5.1.0';
+} from './ranks.js?v=5.2.0';
 import {
   buildFamilyNightDeck,
   shuffleChoices,
@@ -72,7 +73,7 @@ import {
   getFamilyNightBoard,
   resetFamilyNightBoard,
   subjectLabel,
-} from './family-night.js?v=5.1.0';
+} from './family-night.js?v=5.2.0';
 import {
   QuizEngine,
   loadQuestions,
@@ -83,14 +84,22 @@ import {
   SESSION_QUESTION_COUNT,
   RECENT_MEMORY_SIZE,
   answersMatch,
-} from './quiz-engine.js?v=5.1.0';
-import { textForSpeech, choiceSpeechLabel, speakBibleReference, browserSpeechStartMode } from './speech-utils.js?v=5.1.0';
+} from './quiz-engine.js?v=5.2.0';
+import { textForSpeech, choiceSpeechLabel, speakBibleReference, browserSpeechStartMode } from './speech-utils.js?v=5.2.0';
+import {
+  createAccess,
+  bridgeForWindow,
+  quizPresentation,
+  familyPresentation,
+  quizChargeKey,
+  familyChargeKey,
+} from './access.js?v=5.2.0';
 import {
   playFightCelebration,
   highestStageFromEvents,
   rankUpEventsOrdered,
   rankForId,
-} from './fight-celebration.js?v=5.1.0';
+} from './fight-celebration.js?v=5.2.0';
 
 let state = loadState();
 let currentGrade = null;
@@ -120,6 +129,8 @@ const UNLOCKS_BY_ID = Object.fromEntries(
   UNLOCKS.map(u => [u.id, `${u.minStars}★`])
 );
 let familyNight = null;
+let familyNightSerial = 0;
+let parentGateIntent = null;
 
 // Temporary values while creating a profile
 let selectedGrade = 'prek';
@@ -255,6 +266,29 @@ const AVATARS = [
   '🧝','🧞','🥷','💂','👮','👷','🕵️','🧑‍🚀','🧑‍🎤','🧑‍🎨','🧑‍🔬','🧑‍💻','🧑‍🏫','🧑‍🚒',
 ];
 
+function nextFamilyNightId() {
+  familyNightSerial += 1;
+  return `night-${familyNightSerial}`;
+}
+
+const injectedUnlockBridge = window.__lqUnlockBridge;
+const access = createAccess({
+  storage: localStorage,
+  today: localDateKey,
+  bridge: injectedUnlockBridge && typeof injectedUnlockBridge === 'object'
+    ? injectedUnlockBridge
+    : bridgeForWindow(window),
+  onPaywall() {
+    if (quizEngine && quizEngine.phase === 'showing') quizEngine.holdForAccess();
+    if (familyNight) {
+      familyNight.waitingForAccess = true;
+      familyNight.holdQuestion = true;
+      clearInterval(timerInterval);
+    }
+    openParentGate({ kind: 'paywall' });
+  },
+});
+
 // ---------- INITIALIZATION ----------
 document.addEventListener('DOMContentLoaded', () => {
   const ver = document.getElementById('app-version-label');
@@ -270,6 +304,10 @@ document.addEventListener('DOMContentLoaded', () => {
   renderProfileBar();
   showScreen('home');
   renderHome();
+  access.refresh().then(() => {
+    paintAccessBanner('access-banner-home');
+    paintAccessBanner('access-banner-subjects');
+  });
   setupVersionTapEasterEgg();
   // Warm local voices + probe Grok Voice proxy (non-blocking).
   // iOS often returns an empty list until voiceschanged; keep asking.
@@ -1191,8 +1229,12 @@ window.addMasterTesterProfile = async function() {
   applyActiveCosmetics();
 };
 
-window.openTestLab = async function() {
+window.openTestLab = async function(skipGate) {
   if (!isDevMode()) return;
+  if (skipGate !== true && !isLabParentOk()) {
+    openParentGate({ kind: 'lab' });
+    return;
+  }
   const lab = ensureMasterTester();
   if (state.activeProfileId !== lab.id) {
     state.activeProfileId = lab.id;
@@ -1212,10 +1254,19 @@ window.openTestLab = async function() {
   }
 };
 
-function openLabParentGate() {
+function hideParentGate() {
   const modal = document.getElementById('lab-parent-gate-modal');
+  if (modal) {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+}
+
+function openParentGate(intent) {
+  parentGateIntent = intent;
   const input = document.getElementById('lab-parent-gate-input');
   if (input) input.value = '';
+  const modal = document.getElementById('lab-parent-gate-modal');
   if (modal) {
     modal.classList.remove('hidden');
     modal.classList.add('flex');
@@ -1223,24 +1274,162 @@ function openLabParentGate() {
 }
 
 window.closeLabParentGate = function() {
-  const modal = document.getElementById('lab-parent-gate-modal');
-  if (modal) {
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
+  const intent = parentGateIntent;
+  parentGateIntent = null;
+  hideParentGate();
+  if (intent?.kind !== 'paywall') return;
+  if (access.bannerModel() == null) {
+    resumeUnlockedQuestion();
+    return;
   }
+  dismissLockedPaywall();
 };
 
 window.submitLabParentGate = async function() {
   const input = document.getElementById('lab-parent-gate-input');
-  const val = Number(input?.value);
-  if (val !== 13) {
+  if (Number(input?.value) !== 13) {
     await appAlert('That is not correct. Ask a grown-up for help.', 'Parent check');
     return;
   }
-  setLabParentOk();
-  closeLabParentGate();
-  openTestLab(true);
+  const intent = parentGateIntent;
+  parentGateIntent = null;
+  hideParentGate();
+  switch (intent?.kind) {
+    case 'paywall':
+      await openUnlockPaywall();
+      return;
+    case 'lab':
+      setLabParentOk();
+      openTestLab(true);
+      return;
+    case undefined:
+      return;
+    default: {
+      const never = intent;
+      throw new Error(`unknown parent gate intent ${never.kind}`);
+    }
+  }
 };
+
+function hideUnlockPaywall() {
+  const modal = document.getElementById('unlock-paywall-modal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+async function openUnlockPaywall() {
+  const model = await access.paywallModel();
+  const tomorrow = document.getElementById('unlock-tomorrow');
+  const priceEl = document.getElementById('unlock-price');
+  const note = document.getElementById('unlock-unavailable');
+  const buy = document.getElementById('unlock-buy');
+  if (tomorrow) tomorrow.textContent = model.tomorrowMessage;
+  const price = typeof model.displayPrice === 'string' && model.displayPrice !== '' ? model.displayPrice : '';
+  if (priceEl) {
+    priceEl.textContent = price;
+    priceEl.classList.toggle('hidden', price === '');
+  }
+  if (note) {
+    note.textContent = model.unavailableNote || '';
+    note.classList.toggle('hidden', !model.unavailableNote);
+  }
+  if (buy) {
+    buy.disabled = price === '';
+    buy.textContent = 'Unlock All';
+  }
+  const modal = document.getElementById('unlock-paywall-modal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+window.closeUnlockPaywall = function() {
+  hideUnlockPaywall();
+  if (access.bannerModel() == null) {
+    resumeUnlockedQuestion();
+    return;
+  }
+  dismissLockedPaywall();
+};
+
+window.onUnlockBuy = async function() {
+  await announceUnlockAttempt(await access.purchase());
+};
+
+window.onUnlockRestore = async function() {
+  await announceUnlockAttempt(await access.restore());
+};
+
+window.restorePurchasesFromSettings = async function() {
+  await announceUnlockAttempt(await access.restore());
+};
+
+function resumeUnlockedQuestion() {
+  paintAccessBanner('access-banner-home');
+  paintAccessBanner('access-banner-subjects');
+  access.finishPending(true);
+  if (quizEngine && quizEngine.phase === 'held') quizEngine.releaseHold();
+}
+
+async function announceUnlockAttempt(attempt) {
+  switch (attempt.kind) {
+    case 'open':
+      hideUnlockPaywall();
+      resumeUnlockedQuestion();
+      return;
+    case 'cancelled':
+      return;
+    case 'pending':
+      await appAlert('A grown-up still needs to approve it.', 'Unlock');
+      return;
+    case 'unchanged':
+      await appAlert('No unlock was found for this Apple ID.', 'Unlock');
+      return;
+    case 'unavailable':
+      await appAlert('The unlock is not available right now.', 'Unlock');
+      return;
+    default: {
+      const never = attempt;
+      throw new Error(`unknown unlock attempt ${never.kind}`);
+    }
+  }
+}
+
+function dismissLockedPaywall() {
+  access.finishPending(false);
+  if (familyNight) {
+    familyNight.waitingForAccess = false;
+    clearInterval(timerInterval);
+    showFamilyNightHandoff();
+  }
+  abandonHeldQuiz();
+}
+
+function abandonHeldQuiz() {
+  if (quizEngine && quizEngine.phase === 'held') {
+    clearInterval(timerInterval);
+    stopSpeech();
+    quizEngine.abort();
+    quizEngine = null;
+    lastSessionMissed = [];
+  }
+  if (currentScreenId === 'quiz') goHome();
+}
+
+function paintAccessBanner(elementId) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  const banner = access.bannerModel();
+  if (!banner) {
+    el.classList.add('hidden');
+    el.textContent = '';
+    return;
+  }
+  el.textContent = banner.text;
+  el.classList.remove('hidden');
+  el.onclick = () => openParentGate({ kind: 'paywall' });
+}
 
 window.closeTestLab = function() {
   const modal = document.getElementById('test-lab-modal');
@@ -2474,6 +2663,7 @@ function renderHome() {
   if (toolRow) toolRow.classList.toggle('hidden', !active);
   renderHomeBestScore(active);
   renderGradePills();
+  paintAccessBanner('access-banner-home');
 }
 
 function renderGradePills() {
@@ -2554,6 +2744,7 @@ window.selectGrade = function(gradeKey) {
 function renderSubjects() {
   const title = document.getElementById('subjects-title');
   if (title) title.textContent = GRADE_LABELS[currentGrade] || currentGrade;
+  paintAccessBanner('access-banner-subjects');
 
   const grid = document.getElementById('subjects-grid');
   if (!grid) return;
@@ -2968,8 +3159,15 @@ window.startMissedPracticeFromHome = async function() {
   await startMissedPractice();
 };
 
-function handleNewQuestion({ question, index, total, mode }) {
+function handleNewQuestion(payload) {
   stopSpeech();
+  access.presentQuestion(
+    quizPresentation(currentGrade, quizChargeKey(quizStartToken, payload.index)),
+    () => paintQuizQuestion(payload),
+  );
+}
+
+function paintQuizQuestion({ question, index, total, mode }) {
   const streakChip = document.getElementById('quiz-streak-chip');
   const active = getActiveProfile();
   const boost = active ? streakBoostPerCorrect(active.currentStreak || 0) : 0;
@@ -3795,6 +3993,7 @@ window.startFamilyNight = async function() {
     return;
   }
   familyNight = {
+    nightId: nextFamilyNightId(),
     grade,
     subject,
     players: players.map(p => ({ ...p, score: 0, correct: 0, timeMs: 0 })),
@@ -3860,7 +4059,8 @@ function showFamilyNightHandoff() {
 
 window.beginFamilyNightRound = function() {
   if (!familyNight) return;
-  familyNight.qIndex = 0;
+  if (!familyNight.holdQuestion) familyNight.qIndex = 0;
+  familyNight.holdQuestion = false;
   familyNight.locked = false;
   const { handoff, play, results } = familyNightEls();
   if (handoff) handoff.classList.add('hidden');
@@ -3878,6 +4078,20 @@ function renderFamilyNightQuestion() {
     advanceFamilyNightQuestion();
     return;
   }
+  access.presentQuestion(
+    familyPresentation(
+      familyNight.kind,
+      familyChargeKey(familyNight.nightId, familyNight.playerIndex, familyNight.qIndex),
+    ),
+    () => paintFamilyNightQuestion(q, player),
+  );
+}
+
+function paintFamilyNightQuestion(q, player) {
+  if (!familyNight) return;
+  familyNight.waitingForAccess = false;
+  familyNight.holdQuestion = false;
+  const deck = familyNightDeck(player);
   const prog = document.getElementById('family-night-progress');
   const turnEl = document.getElementById('family-night-turn');
   const qEl = document.getElementById('family-night-q');
@@ -3988,7 +4202,7 @@ window.submitFamilyNightAnswer = function(choice) {
 };
 
 function advanceFamilyNightQuestion() {
-  if (!familyNight || familyNight.advancing) return;
+  if (!familyNight || familyNight.advancing || familyNight.waitingForAccess) return;
   familyNight.advancing = true;
   const night = familyNight;
   try {
@@ -4286,6 +4500,7 @@ window.startBibleNight = async function() {
     }
   }
   familyNight = {
+    nightId: nextFamilyNightId(),
     kind: 'bible',
     grade: 'bible',
     subject: mode === 'shared' ? sharedLevel : 'split',
