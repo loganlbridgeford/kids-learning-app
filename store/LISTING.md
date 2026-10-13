@@ -1,6 +1,6 @@
 # App Store listing — Knights Learning Quest
 
-Paste these into App Store Connect with the 4.7.1 binary. Do not treat an older repo copy as the live listing.
+This draft is for 5.2.0 build 7 and is not submitted. Do not treat an older repo copy as the live listing.
 
 ## Identity
 
@@ -20,13 +20,12 @@ Springboard / home-screen name stays **Learning Quest** (CFBundleDisplayName) so
 
 Family quizzes for preschool through 6th grade. Math, reading, English, science, and history. Top 10 Timed Test scores stay on this device — no account.
 
-## What’s New (4.7.0)
+## What's New (5.2.0)
 
-Top 10 Timed Test scores now live on the home screen. See this device and this learner. Learn stays practice-only. The name in the app now matches Knights Learning Quest.
+Every school subject stays open. This device includes 20 free questions a day, shared by everyone on it. Bible Study stays free. Unlock All is a one-time purchase that removes the daily limit for every learner.
 
 ## Description
-
-Knights Learning Quest is a family quiz app for preschool through 6th grade.
+Knights Learning Quest is a family quiz app for preschool through 6th grade. Every school subject stays open. This device includes 20 free questions a day, shared by everyone on it. Bible Study stays free. Unlock All is a one-time purchase that removes the daily limit for every learner.
 
 Pick a learner, pick a subject, and play Learn or a timed Test. Missed questions come back for practice. Family Quiz Night lets everyone pass the phone and race the clock.
 
