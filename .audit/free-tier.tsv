@@ -19,3 +19,4 @@ ts	phase	decision	why	evidence	result
 2026-10-13T15:30:15Z	scope	iOS 15 stays on the free tier unless someone purchases	AppTransaction is iOS 16 and the deployment target is iOS 15	packages/unlock/ios/Sources/LearningQuestUnlockPlugin/UnlockPlugin.swift	guarded
 2026-10-13T15:30:15Z	verify	Xcode itself was not run	this machine is Linux and has no Xcode	https://github.com/loganlbridgeford/kids-learning-app/pull/7	blocked
 2026-10-13T15:34:28Z	verify	the Xcode gap is this Linux machine, and the PR only records it	the earlier evidence cell pointed at the pull request, which does not prove the machine has no Xcode	uname -s is Linux	supersedes the 15:30:15 Xcode evidence cell
+2026-10-13T15:36:16Z	review	delete the unlock section banner and the phase caption	both comment reviews marked those two as narration. the sandbox 1.0 note stays because Apple documents that sandbox string	index.html unlock-paywall-modal js/quiz-engine.js phase	two comments deleted

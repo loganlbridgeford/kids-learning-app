@@ -357,7 +357,6 @@ export class QuizEngine {
     this.timerId = null;
     this.currentQuestion = null;
     this.answerLocked = false;
-    /** 'idle' | 'showing' | 'held' | 'answered' — prevents skip-ahead and double score */
     this.phase = 'idle';
   }
 
