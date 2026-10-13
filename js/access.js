@@ -4,7 +4,9 @@ import {
   decide,
   familyChargeKey,
   familyPresentation,
+  grandfatherUnlocks,
   isOpen,
+  isPreFreeTierBlob,
   projectAccess,
   quizChargeKey,
   quizPresentation,
@@ -14,6 +16,7 @@ export { familyChargeKey, familyPresentation, quizChargeKey, quizPresentation };
 
 const ACCESS_KEY = 'learningQuest_access_v1';
 const QUOTA_KEY = 'learningQuest_quota_v1';
+const PROFILE_KEY = 'learningQuest_v2';
 const PURCHASES_NOTE = 'Purchases are available in the iPhone and iPad app.';
 
 export function bridgeForWindow(windowObject) {
@@ -37,7 +40,19 @@ export function createAccess(env) {
   });
 
   function applySnapshot(snapshot) {
-    const next = projectAccess(cache, snapshot);
+    remember(projectAccess(cache, snapshot));
+  }
+
+  function keepPaidOnUncertainty() {
+    remember(projectAccess(cache, {
+      entitled: false,
+      verifiedOriginalAppVersion: null,
+      displayPrice: null,
+      originalVersionUncertain: true,
+    }));
+  }
+
+  function remember(next) {
     writeAccess(storage, next);
     cache = next;
   }
@@ -78,6 +93,7 @@ export function createAccess(env) {
       applySnapshot(snapshot);
       displayPrice = snapshot.displayPrice;
     } catch {
+      keepPaidOnUncertainty();
       displayPrice = null;
     }
     if (typeof displayPrice !== 'string' || displayPrice === '') displayPrice = null;
@@ -100,7 +116,7 @@ export function createAccess(env) {
     try {
       applySnapshot(await env.bridge.snapshot());
     } catch {
-      return;
+      keepPaidOnUncertainty();
     }
   }
 
@@ -110,6 +126,8 @@ export function createAccess(env) {
       result = await run();
       if (!result || !result.snapshot) throw new Error('bad unlock result');
     } catch {
+      keepPaidOnUncertainty();
+      if (isOpen(cache)) return { kind: 'open' };
       return { kind: 'unavailable' };
     }
     applySnapshot(result.snapshot);
@@ -189,6 +207,7 @@ function emptySnapshot() {
     entitled: false,
     verifiedOriginalAppVersion: null,
     displayPrice: null,
+    originalVersionUncertain: false,
   };
 }
 
@@ -208,27 +227,39 @@ function parseSnapshot(raw) {
   if (version != null && typeof version !== 'string') throw new Error('bad snapshot');
   const price = source.displayPrice;
   if (price != null && typeof price !== 'string') throw new Error('bad snapshot');
+  if (source.originalVersionUncertain != null && typeof source.originalVersionUncertain !== 'boolean') {
+    throw new Error('bad snapshot');
+  }
   return {
     entitled: source.entitled,
     verifiedOriginalAppVersion: version == null ? null : version,
     displayPrice: price == null || price === '' ? null : price,
+    originalVersionUncertain: source.originalVersionUncertain === true,
   };
 }
 
 function readAccess(storage) {
+  let parsed = null;
   try {
     const raw = storage.getItem(ACCESS_KEY);
-    const parsed = raw ? JSON.parse(raw) : null;
-    if (!parsed || typeof parsed !== 'object') {
-      return { entitled: false, originalAppVersion: null };
-    }
-    return {
-      entitled: parsed.entitled === true,
-      originalAppVersion: typeof parsed.originalAppVersion === 'string' ? parsed.originalAppVersion : null,
-    };
+    parsed = raw ? JSON.parse(raw) : null;
   } catch {
-    return { entitled: false, originalAppVersion: null };
+    parsed = null;
   }
+  if (!parsed || typeof parsed !== 'object') parsed = {};
+  const originalAppVersion = typeof parsed.originalAppVersion === 'string' ? parsed.originalAppVersion : null;
+  const access = {
+    entitled: parsed.entitled === true,
+    grandfathered: parsed.grandfathered === true || grandfatherUnlocks(originalAppVersion),
+    originalAppVersion,
+    priorInstall: parsed.priorInstall === true || isPreFreeTierBlob(storage.getItem(PROFILE_KEY)),
+  };
+  const storedGrandfathered = parsed.grandfathered === true;
+  const storedPrior = parsed.priorInstall === true;
+  if (access.grandfathered !== storedGrandfathered || access.priorInstall !== storedPrior) {
+    writeAccess(storage, access);
+  }
+  return access;
 }
 
 function readQuota(storage) {
@@ -250,7 +281,9 @@ function readQuota(storage) {
 function writeAccess(storage, access) {
   storage.setItem(ACCESS_KEY, JSON.stringify({
     entitled: access.entitled === true,
-    originalAppVersion: access.originalAppVersion,
+    grandfathered: access.grandfathered === true,
+    originalAppVersion: access.originalAppVersion == null ? null : access.originalAppVersion,
+    priorInstall: access.priorInstall === true,
   }));
 }
 

@@ -9,12 +9,13 @@ import {
   familyPresentation,
   grandfatherUnlocks,
   isOpen,
+  isPreFreeTierBlob,
   projectAccess,
   quizPresentation,
 } from '../js/access-rules.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const bannerSentence = '20 free questions a day in every subject. Bible Study always free.';
+const bannerSentence = '20 free questions a day in every subject. Bible Trivia always free.';
 const today = '2026-10-13';
 const locked = { entitled: false, originalAppVersion: null };
 
@@ -45,11 +46,44 @@ assert(bibleFamily.lane === 'unlimited', 'parents vs kids is unlimited');
 assert(bibleFamily.chargeKey === 'family:n:0:1', 'parents vs kids keeps its charge key');
 
 const kept = projectAccess(
-  { entitled: true, originalAppVersion: '6' },
-  { entitled: false, verifiedOriginalAppVersion: null, displayPrice: null },
+  { entitled: true, grandfathered: false, originalAppVersion: '6', priorInstall: false },
+  { entitled: false, verifiedOriginalAppVersion: null, displayPrice: null, originalVersionUncertain: false },
 );
-assert(kept.entitled === false, 'snapshot clears entitlement');
+assert(kept.entitled === true, 'a paid entitlement stays');
+assert(kept.grandfathered === true, 'build 6 is stored as grandfathered');
 assert(kept.originalAppVersion === '6', 'null version keeps the cached string');
+const laterBuild = projectAccess(
+  kept,
+  { entitled: false, verifiedOriginalAppVersion: '7', displayPrice: null, originalVersionUncertain: false },
+);
+assert(laterBuild.grandfathered === true, 'a later build does not clear a granted unlock');
+assert(isOpen(laterBuild) === true, 'a granted unlock stays open');
+const uncertainPrior = projectAccess(
+  { entitled: false, grandfathered: false, originalAppVersion: null, priorInstall: true },
+  { entitled: false, verifiedOriginalAppVersion: null, displayPrice: null, originalVersionUncertain: true },
+);
+assert(uncertainPrior.grandfathered === true, 'an unreadable receipt unlocks a pre-5.2 install');
+const afterSandbox = projectAccess(
+  uncertainPrior,
+  { entitled: false, verifiedOriginalAppVersion: '1.0', displayPrice: null, originalVersionUncertain: false },
+);
+assert(afterSandbox.grandfathered === true, 'a later sandbox version does not lock a granted install');
+const uncertainFresh = projectAccess(
+  { entitled: false, grandfathered: false, originalAppVersion: null, priorInstall: false },
+  { entitled: false, verifiedOriginalAppVersion: null, displayPrice: null, originalVersionUncertain: true },
+);
+assert(uncertainFresh.grandfathered === false, 'an unreadable receipt stays locked without pre-5.2 data');
+assert(isOpen(uncertainFresh) === false, 'a fresh uncertain install stays locked');
+const sandboxPrior = projectAccess(
+  { entitled: false, grandfathered: false, originalAppVersion: null, priorInstall: true },
+  { entitled: false, verifiedOriginalAppVersion: '1.0', displayPrice: null, originalVersionUncertain: false },
+);
+assert(sandboxPrior.grandfathered === false, 'sandbox 1.0 does not unlock a pre-5.2 install');
+assert(isPreFreeTierBlob(JSON.stringify({ profiles: [{ name: 'Ada' }] })) === true, 'a blob with no version is pre-5.2');
+assert(isPreFreeTierBlob(JSON.stringify({ profiles: [], appVersion: '5.1.0' })) === true, '5.1.0 is pre-5.2');
+assert(isPreFreeTierBlob(JSON.stringify({ profiles: [], appVersion: '5.2.0' })) === false, '5.2.0 is not pre-5.2');
+assert(isPreFreeTierBlob('{') === false, 'a broken blob is not pre-5.2 data');
+assert(isPreFreeTierBlob('') === false, 'an empty blob is not pre-5.2 data');
 
 const sandbox = projectAccess(
   { entitled: false, originalAppVersion: null },
@@ -292,7 +326,9 @@ assert(JSON.stringify(heldPaints) === JSON.stringify(['held:extra']), 'open runs
 assert(
   JSON.stringify(JSON.parse(holdStorage.getItem('learningQuest_access_v1'))) === JSON.stringify({
     entitled: true,
+    grandfathered: false,
     originalAppVersion: null,
+    priorInstall: false,
   }),
   'open purchase stores entitlement',
 );
@@ -328,10 +364,8 @@ assert(priced.tomorrowMessage === 'Come back tomorrow for 20 more free questions
 assert(priced.unavailableNote === null, 'a priced paywall has no unavailable note');
 
 const offlineStorage = memoryStorage({
-  learningQuest_access_v1: JSON.stringify({ entitled: false, originalAppVersion: '6' }),
   learningQuest_quota_v1: JSON.stringify({ day: today, chargedKeys: ['quiz:1:0'] }),
 });
-const offlineBeforeAccess = offlineStorage.getItem('learningQuest_access_v1');
 const offlineBeforeQuota = offlineStorage.getItem('learningQuest_quota_v1');
 const offline = createAccess({
   storage: offlineStorage,
@@ -355,11 +389,69 @@ const offline = createAccess({
 const unavailable = await offline.restore();
 assert(unavailable.kind === 'unavailable', 'a thrown restore is unavailable');
 await offline.refresh();
-assert(offlineStorage.getItem('learningQuest_access_v1') === offlineBeforeAccess, 'failed refresh keeps access');
+assert(offline.bannerModel() !== null, 'a fresh offline install stays locked');
 assert(offlineStorage.getItem('learningQuest_quota_v1') === offlineBeforeQuota, 'failed refresh keeps the ledger');
 const unpriced = await offline.paywallModel();
 assert(unpriced.displayPrice === null, 'offline paywall has no price');
 assert(unpriced.unavailableNote === 'Purchases are available in the iPhone and iPad app.', 'offline paywall note');
+
+const priorStorage = memoryStorage({
+  learningQuest_v2: JSON.stringify({ profiles: [{ id: 'p_ada', name: 'Ada' }] }),
+});
+const prior = createAccess({
+  storage: priorStorage,
+  today: () => today,
+  bridge: {
+    async snapshot() {
+      throw new Error('offline');
+    },
+    async purchase() {
+      throw new Error('offline');
+    },
+    async restore() {
+      throw new Error('offline');
+    },
+    listen() {
+      return { remove() {} };
+    },
+  },
+  onPaywall() {},
+});
+assert(prior.bannerModel() !== null, 'pre-5.2 data stays locked until the receipt fails');
+await prior.refresh();
+assert(prior.bannerModel() === null, 'a failed receipt opens a pre-5.2 install');
+const priorRestore = await prior.restore();
+assert(priorRestore.kind === 'open', 'a thrown restore stays open for a pre-5.2 install');
+const priorRecord = JSON.parse(priorStorage.getItem('learningQuest_access_v1'));
+assert(priorRecord.grandfathered === true, 'the pre-5.2 grant is stored');
+assert(priorRecord.priorInstall === true, 'the pre-5.2 mark is stored');
+priorStorage.setItem('learningQuest_v2', JSON.stringify({ profiles: [], appVersion: '5.2.0' }));
+const priorAgain = createAccess({
+  storage: priorStorage,
+  today: () => today,
+  bridge: {
+    async snapshot() {
+      return {
+        entitled: false,
+        verifiedOriginalAppVersion: '7',
+        displayPrice: null,
+        originalVersionUncertain: false,
+      };
+    },
+    async purchase() {
+      throw new Error('offline');
+    },
+    async restore() {
+      throw new Error('offline');
+    },
+    listen() {
+      return { remove() {} };
+    },
+  },
+  onPaywall() {},
+});
+await priorAgain.refresh();
+assert(priorAgain.bannerModel() === null, 'a stored grant stays open after a build 7 receipt');
 
 const browser = bridgeForWindow({ location: { search: '?unlockPrice=9.99' } });
 const browserSnap = await browser.snapshot();
@@ -408,7 +500,14 @@ const storekitText = fs.readFileSync(storekitPath, 'utf8');
 assert(swiftText.split(productId).length - 1 === 1, 'swift product id appears once');
 assert(storekitText.split(productId).length - 1 === 1, 'storekit product id appears once');
 assert(swiftText.includes('GRANDFATHER_MAX_BUILD') === false, 'swift does not name the grandfather build');
+assert(swiftText.includes('originalVersionUncertain') === true, 'swift reports an unreadable receipt');
+assert(swiftText.includes('#available(iOS 16') === false, 'swift always reads AppTransaction');
 assert(storekitText.includes('Unlock All') === true, 'storekit display name is Unlock All');
 assert(storekitText.includes('4.99') === true, 'storekit reference price is 4.99');
+const projectText = fs.readFileSync(path.join(root, 'ios/App/App.xcodeproj/project.pbxproj'), 'utf8');
+assert(projectText.includes('IPHONEOS_DEPLOYMENT_TARGET = 16.0;') === true, 'the app target is iOS 16');
+assert(projectText.includes('IPHONEOS_DEPLOYMENT_TARGET = 15.0;') === false, 'the app target is not iOS 15');
+const pluginPackage = fs.readFileSync(path.join(root, 'packages/unlock/Package.swift'), 'utf8');
+assert(pluginPackage.includes('.iOS(.v16)') === true, 'the unlock package requires iOS 16');
 
 console.log('access rules ok');

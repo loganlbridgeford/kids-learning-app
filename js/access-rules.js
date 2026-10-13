@@ -1,5 +1,6 @@
 export const FREE_QUESTIONS_PER_DAY = 20;
 export const GRANDFATHER_MAX_BUILD = 6;
+export const FREE_TIER_VERSION = '5.2.0';
 
 export const TOMORROW_MESSAGE = `Come back tomorrow for ${FREE_QUESTIONS_PER_DAY} more free questions.`;
 
@@ -36,16 +37,37 @@ export function grandfatherUnlocks(originalAppVersion) {
 }
 
 export function isOpen(access) {
-  return access.entitled === true || grandfatherUnlocks(access.originalAppVersion);
+  return access.entitled === true
+    || access.grandfathered === true
+    || grandfatherUnlocks(access.originalAppVersion);
+}
+
+export function isPreFreeTierBlob(raw) {
+  if (typeof raw !== 'string' || raw === '') return false;
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return false;
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return false;
+  const version = parsed.appVersion;
+  if (typeof version !== 'string' || version === '') return true;
+  return versionOlderThan(version, FREE_TIER_VERSION);
 }
 
 export function projectAccess(cache, snapshot) {
-  const version = typeof snapshot.verifiedOriginalAppVersion === 'string'
-    ? snapshot.verifiedOriginalAppVersion
-    : cache.originalAppVersion;
+  const reported = snapshot.verifiedOriginalAppVersion;
+  const version = typeof reported === 'string' ? reported : cache.originalAppVersion;
+  const grandfathered = cache.grandfathered === true
+    || grandfatherUnlocks(cache.originalAppVersion)
+    || grandfatherUnlocks(typeof reported === 'string' ? reported : null)
+    || (snapshot.originalVersionUncertain === true && cache.priorInstall === true);
   return {
-    entitled: snapshot.entitled === true,
-    originalAppVersion: version,
+    entitled: cache.entitled === true || snapshot.entitled === true,
+    grandfathered,
+    originalAppVersion: version == null ? null : version,
+    priorInstall: cache.priorInstall === true,
   };
 }
 
@@ -72,7 +94,27 @@ export function decide({ access, quota, today, presentation }) {
 
 export function bannerText(access) {
   if (isOpen(access)) return null;
-  return `${FREE_QUESTIONS_PER_DAY} free questions a day in every subject. Bible Study always free.`;
+  return `${FREE_QUESTIONS_PER_DAY} free questions a day in every subject. Bible Trivia always free.`;
+}
+
+function versionOlderThan(version, floor) {
+  const left = versionParts(version);
+  const right = versionParts(floor);
+  if (!left || !right) return false;
+  const width = Math.max(left.length, right.length);
+  for (let index = 0; index < width; index += 1) {
+    const a = left[index] || 0;
+    const b = right[index] || 0;
+    if (a < b) return true;
+    if (a > b) return false;
+  }
+  return false;
+}
+
+function versionParts(version) {
+  const parts = String(version).split('.');
+  if (parts.length === 0 || parts.some((part) => !/^[0-9]+$/.test(part))) return null;
+  return parts.map((part) => Number(part));
 }
 
 function requireChargeKey(chargeKey) {

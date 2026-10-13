@@ -24,23 +24,15 @@ public class UnlockPlugin: CAPPlugin, CAPBridgedPlugin {
                 case .unverified:
                     break
                 }
-                do {
-                    let snapshot = try await plugin.makeSnapshot()
-                    plugin.notifyListeners("accessChanged", data: snapshot)
-                } catch {
-                    continue
-                }
+                let snapshot = await plugin.makeSnapshot()
+                plugin.notifyListeners("accessChanged", data: snapshot)
             }
         }
     }
 
     @objc func snapshot(_ call: CAPPluginCall) {
         Task {
-            do {
-                call.resolve(try await self.makeSnapshot())
-            } catch {
-                call.reject(error.localizedDescription)
-            }
+            call.resolve(await self.makeSnapshot())
         }
     }
 
@@ -48,12 +40,12 @@ public class UnlockPlugin: CAPPlugin, CAPBridgedPlugin {
         Task { @MainActor in
             do {
                 if await self.hasEntitlement() {
-                    call.resolve(try await self.answer(status: "purchased"))
+                    call.resolve(await self.answer(status: "purchased"))
                     return
                 }
                 let products = try await Product.products(for: [self.productId])
                 guard let product = products.first else {
-                    call.resolve(try await self.answer(status: "failed"))
+                    call.resolve(await self.answer(status: "failed"))
                     return
                 }
                 let result = try await product.purchase()
@@ -62,16 +54,16 @@ public class UnlockPlugin: CAPPlugin, CAPBridgedPlugin {
                     switch verification {
                     case .verified(let transaction):
                         await transaction.finish()
-                        call.resolve(try await self.answer(status: "purchased"))
+                        call.resolve(await self.answer(status: "purchased"))
                     case .unverified:
-                        call.resolve(try await self.answer(status: "failed"))
+                        call.resolve(await self.answer(status: "failed"))
                     }
                 case .userCancelled:
-                    call.resolve(try await self.answer(status: "cancelled"))
+                    call.resolve(await self.answer(status: "cancelled"))
                 case .pending:
-                    call.resolve(try await self.answer(status: "pending"))
+                    call.resolve(await self.answer(status: "pending"))
                 @unknown default:
-                    call.resolve(try await self.answer(status: "failed"))
+                    call.resolve(await self.answer(status: "failed"))
                 }
             } catch {
                 call.reject(error.localizedDescription)
@@ -83,30 +75,29 @@ public class UnlockPlugin: CAPPlugin, CAPBridgedPlugin {
         Task {
             do {
                 try await AppStore.sync()
-                call.resolve(try await self.answer(status: "purchased"))
+                call.resolve(await self.answer(status: "purchased"))
             } catch {
                 call.reject(error.localizedDescription)
             }
         }
     }
 
-    private func answer(status: String) async throws -> [String: Any] {
-        var payload = try await makeSnapshot()
+    private func answer(status: String) async -> [String: Any] {
+        var payload = await makeSnapshot()
         payload["status"] = status
         return payload
     }
 
-    private func makeSnapshot() async throws -> [String: Any] {
-        let products = try await Product.products(for: [productId])
+    private func makeSnapshot() async -> [String: Any] {
+        let products = (try? await Product.products(for: [productId])) ?? []
         let price: Any = products.first?.displayPrice ?? NSNull()
-        var payload: [String: Any] = [
+        let version = await originalVersionResult()
+        return [
             "entitled": await hasEntitlement(),
             "displayPrice": price,
+            "verifiedOriginalAppVersion": version.value ?? NSNull(),
+            "originalVersionUncertain": version.uncertain,
         ]
-        if #available(iOS 16, *) {
-            payload["verifiedOriginalAppVersion"] = try await verifiedOriginalVersion() ?? NSNull()
-        }
-        return payload
     }
 
     private func hasEntitlement() async -> Bool {
@@ -123,14 +114,17 @@ public class UnlockPlugin: CAPPlugin, CAPBridgedPlugin {
         return false
     }
 
-    @available(iOS 16, *)
-    private func verifiedOriginalVersion() async throws -> String? {
-        let result = try await AppTransaction.shared
-        switch result {
-        case .verified(let appTransaction):
-            return appTransaction.originalAppVersion
-        case .unverified:
-            return nil
+    private func originalVersionResult() async -> (value: String?, uncertain: Bool) {
+        do {
+            let result = try await AppTransaction.shared
+            switch result {
+            case .verified(let appTransaction):
+                return (appTransaction.originalAppVersion, false)
+            case .unverified:
+                return (nil, true)
+            }
+        } catch {
+            return (nil, true)
         }
     }
 }

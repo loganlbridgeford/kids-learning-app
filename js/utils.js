@@ -64,7 +64,10 @@ export function loadState() {
 
 export function saveState(state) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const stamped = state && typeof state === 'object'
+      ? { ...state, appVersion: APP_VERSION }
+      : state;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stamped));
   } catch (e) {
     console.error('Failed to save state', e);
   }

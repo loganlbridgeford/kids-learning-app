@@ -22,10 +22,10 @@ Family quizzes for preschool through 6th grade. Math, reading, English, science,
 
 ## What's New (5.2.0)
 
-Every school subject stays open. This device includes 20 free questions a day, shared by everyone on it. Bible Study stays free. Unlock All is a one-time purchase that removes the daily limit for every learner.
+Every school subject stays open. This device includes 20 free questions a day, shared by everyone on it. Bible Trivia stays free. Unlock All is a one-time purchase that removes the daily limit for every learner.
 
 ## Description
-Knights Learning Quest is a family quiz app for preschool through 6th grade. Every school subject stays open. This device includes 20 free questions a day, shared by everyone on it. Bible Study stays free. Unlock All is a one-time purchase that removes the daily limit for every learner.
+Knights Learning Quest is a family quiz app for preschool through 6th grade. Every school subject stays open. This device includes 20 free questions a day, shared by everyone on it. Bible Trivia stays free. Unlock All is a one-time purchase that removes the daily limit for every learner.
 
 Pick a learner, pick a subject, and play Learn or a timed Test. Missed questions come back for practice. Family Quiz Night lets everyone pass the phone and race the clock.
 
