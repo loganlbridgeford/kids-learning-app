@@ -25,6 +25,8 @@ function assert(cond, msg) {
 
 assert(grandfatherUnlocks('6') === true, 'build 6 unlocks');
 assert(grandfatherUnlocks('7') === false, 'build 7 stays locked');
+assert(grandfatherUnlocks('8') === false, 'build 8 stays locked');
+assert(isOpen({ entitled: false, grandfathered: false, originalAppVersion: '8' }) === false, 'build 8 is not open');
 assert(grandfatherUnlocks('1.0') === false, 'sandbox 1.0 stays locked');
 assert(grandfatherUnlocks('06') === true, 'build 06 unlocks');
 assert(grandfatherUnlocks(null) === false, 'null version stays locked');
