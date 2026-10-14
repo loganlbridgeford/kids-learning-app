@@ -1,6 +1,6 @@
 {
   "name": "learning-quest",
-  "version": "5.1.0",
+  "version": "5.2.0",
   "private": true,
   "description": "Knights Learning Quest — family K–6 quizzes for math, reading, English, science, and history",
   "scripts": {
@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "@capacitor/core": "^8.5.0",
-    "@capacitor/ios": "^8.5.0"
+    "@capacitor/ios": "^8.5.0",
+    "learning-quest-unlock": "file:packages/unlock"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.5.0",

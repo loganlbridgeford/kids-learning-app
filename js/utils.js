@@ -6,7 +6,7 @@ import { PRESTIGE_THRESHOLD } from './ranks.js';
 const STORAGE_KEY = 'learningQuest_v2';
 
 /** Bump when shipping UX changes so parents can confirm they have the latest app */
-export const APP_VERSION = '5.1.0';
+export const APP_VERSION = '5.2.0';
 
 /** How many scores to keep on each subject leaderboard (all profiles) */
 export const LEADERBOARD_SIZE = 10;
@@ -64,7 +64,10 @@ export function loadState() {
 
 export function saveState(state) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const stamped = state && typeof state === 'object'
+      ? { ...state, appVersion: APP_VERSION }
+      : state;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stamped));
   } catch (e) {
     console.error('Failed to save state', e);
   }

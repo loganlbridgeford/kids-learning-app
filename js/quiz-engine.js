@@ -357,7 +357,6 @@ export class QuizEngine {
     this.timerId = null;
     this.currentQuestion = null;
     this.answerLocked = false;
-    /** 'idle' | 'showing' | 'answered' — prevents skip-ahead and double score */
     this.phase = 'idle';
   }
 
@@ -462,6 +461,27 @@ export class QuizEngine {
       targetDifficulty: this.targetDifficulty,
     });
 
+    if (this.phase !== 'showing') return;
+
+    if (this.mode === 'test' && this.timeLimit > 0) {
+      clearTimeout(this.timerId);
+      this.timerId = setTimeout(() => {
+        this.submit(null);
+      }, this.timeLimit);
+    }
+  }
+
+  holdForAccess() {
+    if (this.phase !== 'showing') return;
+    clearTimeout(this.timerId);
+    this.timerId = null;
+    this.phase = 'held';
+  }
+
+  releaseHold() {
+    if (this.phase !== 'held') return;
+    this.phase = 'showing';
+    this.questionStart = Date.now();
     if (this.mode === 'test' && this.timeLimit > 0) {
       clearTimeout(this.timerId);
       this.timerId = setTimeout(() => {

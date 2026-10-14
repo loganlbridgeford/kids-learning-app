@@ -1101,6 +1101,32 @@ body.large-text .read-answer-btn {
   opacity: 0.45;
 }
 
+.access-banner {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  margin: 0.75rem auto 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid #c7d2fe;
+  border-radius: 1rem;
+  background: #eef2ff;
+  color: #312e81;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+}
+
+.access-banner.hidden {
+  display: none;
+}
+
+.access-banner:hover {
+  background: #e0e7ff;
+}
+
 .streak-chip {
   display: inline-flex;
   align-items: center;
