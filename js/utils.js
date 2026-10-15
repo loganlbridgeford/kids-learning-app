@@ -5,6 +5,7 @@ import { PRESTIGE_THRESHOLD } from './ranks.js';
 
 const STORAGE_KEY = 'learningQuest_v2';
 
+/** Bump when shipping UX changes so parents can confirm they have the latest app */
 export const APP_VERSION = '5.2.1';
 
 /** How many scores to keep on each subject leaderboard (all profiles) */
