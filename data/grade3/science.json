@@ -1,35 +1,35 @@
 [
   {
     "id": "g3-sci-001",
-    "question": "Refraction is light…",
+    "question": "What is matter made of?",
     "type": "multiple",
     "options": [
-      "Removing oxygen",
-      "Stopping motion",
-      "Bending as it changes medium",
-      "Creating fossils"
+      "Molecules",
+      "Fossils",
+      "Tides",
+      "Habitats"
     ],
-    "correct": "Bending as it changes medium",
-    "fact": "Refraction is when light bends as it passes into a new medium like water or glass.",
-    "difficulty": 3,
+    "correct": "Molecules",
+    "fact": "Matter is made of molecules.",
+    "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
   },
   {
     "id": "g3-sci-002",
-    "question": "Refraction is when light…",
+    "question": "What is the hot center of Earth called?",
     "type": "multiple",
     "options": [
-      "Bends as it changes medium",
-      "Removes oxygen",
-      "Creates fossils",
-      "Stops all motion"
+      "The core",
+      "The crust",
+      "The moon",
+      "A cloud"
     ],
-    "correct": "Bends as it changes medium",
-    "fact": "Refraction is when light bends as it passes into a new medium like water or glass.",
+    "correct": "The core",
+    "fact": "The core is the hot center of Earth.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "earth"
   },
   {
     "id": "g3-sci-003",
@@ -49,16 +49,16 @@
   },
   {
     "id": "g3-sci-004",
-    "question": "A hypothesis is…",
+    "question": "A prediction is…",
     "type": "multiple",
     "options": [
+      "A testable guess",
       "A lab coat",
-      "A lab tool name",
-      "A final proven law",
-      "A testable idea or prediction"
+      "A proven law",
+      "A rock type"
     ],
-    "correct": "A testable idea or prediction",
-    "fact": "A hypothesis is a testable idea or prediction: “If I do this, then that will happen.” Scientists test it; they do not just believe it.",
+    "correct": "A testable guess",
+    "fact": "A prediction is a guess scientists can test.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -90,7 +90,7 @@
       "Ocean waves"
     ],
     "correct": "Earth’s tilt as it orbits the sun",
-    "fact": "Seasons come from Earth’s tilt as it orbits the sun — not from Earth getting closer or farther. Tilted toward the sun = summer.",
+    "fact": "Seasons come from Earth's tilt as it orbits the sun.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -113,19 +113,19 @@
   },
   {
     "id": "g3-sci-008",
-    "question": "Mass vs weight: which is true?",
+    "question": "What is Earth's outer layer called?",
     "type": "multiple",
     "options": [
-      "Weight changes on any planet",
-      "Mass exists on Earth",
-      "They mean exactly the same everywhere",
-      "Mass is amount of matter; weight depends on gravity"
+      "The crust",
+      "The core",
+      "A comet",
+      "A tide"
     ],
-    "correct": "Mass is amount of matter; weight depends on gravity",
-    "fact": "Mass is how much matter is in an object (it stays the same). Weight is the pull of gravity on that mass — lighter on the moon.",
-    "difficulty": 3,
+    "correct": "The crust",
+    "fact": "The crust is Earth's outer layer.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "earth"
   },
   {
     "id": "g3-sci-009",
@@ -161,32 +161,32 @@
   },
   {
     "id": "g3-sci-012",
-    "question": "Nonrenewable resource?",
+    "question": "Which one is solar energy?",
     "type": "multiple",
     "options": [
-      "Wind",
       "Sunlight",
-      "Coal",
-      "Moving river water"
+      "A bone",
+      "A comet",
+      "A tooth"
     ],
-    "correct": "Coal",
-    "fact": "Coal is a nonrenewable resource — it takes millions of years to form and cannot be replaced quickly.",
-    "difficulty": 2,
+    "correct": "Sunlight",
+    "fact": "Sunlight is solar energy.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g3-sci-013",
-    "question": "Chemical change example?",
+    "question": "What can heat do to liquid water?",
     "type": "multiple",
     "options": [
-      "Baking soda + vinegar making new gas",
-      "Freezing juice",
-      "Melting chocolate",
-      "Tearing paper"
+      "Make it boil into a gas",
+      "Turn it into a rock",
+      "Turn it into a bone",
+      "Turn it into a magnet"
     ],
-    "correct": "Baking soda + vinegar making new gas",
-    "fact": "A chemical change makes a new substance. Baking soda plus vinegar fizzes because a new gas (carbon dioxide) forms.",
+    "correct": "Make it boil into a gas",
+    "fact": "Boiling turns liquid water into a gas.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -250,71 +250,71 @@
       "Hunting large prey"
     ],
     "correct": "Breaking down dead material and recycling nutrients",
-    "fact": "Decomposers break down dead material and return nutrients to the soil — Breaking down dead material and recycling nutrients.",
+    "fact": "Decomposers break down dead material and return nutrients to the soil.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g3-sci-018",
-    "question": "Physical change example?",
+    "question": "Which one is a simple machine?",
     "type": "multiple",
     "options": [
-      "Iron rusting completely",
-      "Wood burning into new substances",
-      "Ice melting",
-      "Baking cake chemistry"
+      "A lever",
+      "A cloud",
+      "A bone",
+      "A tide"
     ],
-    "correct": "Ice melting",
-    "fact": "Ice melting is a physical change: water is still water, just a different state. No new substance is made.",
+    "correct": "A lever",
+    "fact": "A lever is a simple machine.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "matter"
+  },
+  {
+    "id": "g3-sci-019",
+    "question": "Which Earth layer is rock and magma?",
+    "type": "multiple",
+    "options": [
+      "The mantle",
+      "The moon",
+      "A cloud",
+      "A leaf"
+    ],
+    "correct": "The mantle",
+    "fact": "The mantle is rock and magma.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "earth"
+  },
+  {
+    "id": "g3-sci-020",
+    "question": "What do we call it when pollen moves to a flower?",
+    "type": "multiple",
+    "options": [
+      "Pollination",
+      "Evaporation",
+      "Friction",
+      "A tide"
+    ],
+    "correct": "Pollination",
+    "fact": "Pollination moves pollen to a flower.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
-    "id": "g3-sci-019",
-    "question": "Mass is…",
-    "type": "multiple",
-    "options": [
-      "Amount of matter",
-      "Same as weight on every planet",
-      "volume of air",
-      "moonlight"
-    ],
-    "correct": "Amount of matter",
-    "fact": "Mass is the amount of matter in an object — how much stuff it contains.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "matter"
-  },
-  {
-    "id": "g3-sci-020",
-    "question": "A niche is…",
-    "type": "multiple",
-    "options": [
-      "A type of planet",
-      "a lab beaker",
-      "a constellation",
-      "An organism’s role in its ecosystem"
-    ],
-    "correct": "An organism’s role in its ecosystem",
-    "fact": "A niche is an organism’s role in its ecosystem — what it eats, what eats it, and how it uses the habitat.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "living"
-  },
-  {
     "id": "g3-sci-021",
-    "question": "Winter is usually the coldest season because…",
+    "question": "Winter is colder because that part of Earth leans…",
     "type": "multiple",
     "options": [
-      "Sunlight hits at a weaker angle and days are shorter",
-      "Earth turns off the sun",
-      "The moon hides the sun all winter",
-      "Oceans freeze solid everywhere"
+      "Away from the sun",
+      "Into the moon",
+      "Onto a cloud",
+      "Into the ocean"
     ],
-    "correct": "Sunlight hits at a weaker angle and days are shorter",
-    "fact": "In winter your hemisphere leans away from the sun. The light is spread out and days are shorter, so less heat builds up.",
+    "correct": "Away from the sun",
+    "fact": "In winter, that part of Earth leans away from the sun.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -353,32 +353,32 @@
   },
   {
     "id": "g3-sci-025",
-    "question": "What do seeds need to start growing?",
+    "question": "What do seeds need to sprout?",
     "type": "multiple",
     "options": [
-      "Water, warmth, and air",
-      "Just soil",
-      "Just sunlight",
-      "Just fertilizer"
+      "Water, the right temperature, air, and light",
+      "Only toys",
+      "Only rocks",
+      "Only magnets"
     ],
-    "correct": "Water, warmth, and air",
-    "fact": "Most seeds sprout with water, warmth, and air. Soil holds them later and feeds the seedling, but a seed can start on a wet paper towel.",
-    "difficulty": 1,
+    "correct": "Water, the right temperature, air, and light",
+    "fact": "Seeds need water, the right temperature, air, and light to sprout.",
+    "difficulty": 2,
     "tier": "foundation",
     "category": "living"
   },
   {
     "id": "g3-sci-027",
-    "question": "In spring, many trees grow new leaves because…",
+    "question": "Why do some tree leaves change color in autumn?",
     "type": "multiple",
     "options": [
-      "Days get longer and the air warms",
-      "They eat snow",
-      "Birds glue leaves on",
-      "The moon pulls leaves out"
+      "Decay, and the tree is dormant",
+      "Birds paint them",
+      "The moon pulls the color",
+      "They eat snow"
     ],
-    "correct": "Days get longer and the air warms",
-    "fact": "Longer days and warmer soil wake trees from winter rest. Buds open so leaves can catch sunlight and make food again.",
+    "correct": "Decay, and the tree is dormant",
+    "fact": "Autumn leaves change color because of decay. The tree is dormant.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
@@ -410,7 +410,7 @@
       "Steam / water vapor"
     ],
     "correct": "Steam / water vapor",
-    "fact": "When water boils (100°C / 212°F), it turns into steam — water as a gas. That is a physical change, not a new substance.",
+    "fact": "Boiling turns liquid water into steam. Steam is water as a gas.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "matter"
@@ -449,19 +449,19 @@
   },
   {
     "id": "g3-sci-032",
-    "question": "Which is renewable?",
+    "question": "Which one is an energy source from the sun?",
     "type": "multiple",
     "options": [
-      "Natural gas",
       "Sunlight",
-      "Coal",
-      "Oil"
+      "A bone",
+      "A comet",
+      "A tooth"
     ],
     "correct": "Sunlight",
-    "fact": "Sunlight is renewable: Earth keeps receiving it. Coal and oil are nonrenewable because they take millions of years to form.",
-    "difficulty": 2,
+    "fact": "Sunlight is an energy source from the sun.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "earth"
+    "category": "matter"
   },
   {
     "id": "g3-sci-033",
@@ -497,19 +497,19 @@
   },
   {
     "id": "g3-sci-035",
-    "question": "Renewable resource?",
+    "question": "Which one do houses use for energy?",
     "type": "multiple",
     "options": [
-      "Natural gas",
-      "Coal",
-      "Sunlight",
-      "Oil"
+      "Electricity",
+      "A bone",
+      "A comet",
+      "A tooth"
     ],
-    "correct": "Sunlight",
-    "fact": "A renewable resource can be replaced in a human lifetime — sunlight, wind, and (if managed well) trees. Oil is not renewable.",
-    "difficulty": 2,
+    "correct": "Electricity",
+    "fact": "Houses use electricity for energy.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "earth"
+    "category": "matter"
   },
   {
     "id": "g3-sci-036",
@@ -545,19 +545,19 @@
   },
   {
     "id": "g3-sci-038",
-    "question": "Best example of a physical change?",
+    "question": "Which one is also a simple machine?",
     "type": "multiple",
     "options": [
-      "A cake batter baking into cake",
-      "Iron rusting into a new substance",
-      "Wood burning into ash and new gases",
-      "Ice melting into water"
+      "A pulley",
+      "A comet",
+      "A fossil",
+      "A bone"
     ],
-    "correct": "Ice melting into water",
-    "fact": "Melting, freezing, tearing, and dissolving are usually physical changes. The stuff is the same; only form or mix changes.",
+    "correct": "A pulley",
+    "fact": "A pulley is a simple machine.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g3-sci-039",
@@ -577,48 +577,48 @@
   },
   {
     "id": "g3-sci-040",
-    "question": "A shadow forms when light is…",
+    "question": "What causes weathering?",
     "type": "multiple",
     "options": [
-      "Blocked by an object",
-      "Converted to sound",
-      "Absorbed by plants",
-      "Turned into water"
+      "Water or wind",
+      "A magnet",
+      "A beaker",
+      "A tooth"
     ],
-    "correct": "Blocked by an object",
-    "fact": "A shadow forms when light cannot pass through an object — Blocked by an object.",
+    "correct": "Water or wind",
+    "fact": "Water or wind can cause weathering.",
     "difficulty": 1,
     "tier": "foundation",
-    "category": "matter"
+    "category": "earth"
   },
   {
     "id": "g3-sci-041",
-    "question": "An ecosystem includes…",
+    "question": "What shape is Earth?",
     "type": "multiple",
     "options": [
-      "Living and nonliving things interacting",
-      "weather maps",
-      "Video games",
-      "Buildings with no nature"
+      "A sphere",
+      "A cube",
+      "A triangle",
+      "A flat line"
     ],
-    "correct": "Living and nonliving things interacting",
-    "fact": "An ecosystem is all the living things plus nonliving parts (water, soil, air, sunlight) interacting in a place.",
+    "correct": "A sphere",
+    "fact": "Earth is a sphere.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g3-sci-042",
-    "question": "Volume of sound is how…",
+    "question": "What carries sound to your ear?",
     "type": "multiple",
     "options": [
-      "Magnetic it is",
-      "Colorful it is",
-      "Loud or soft it is",
-      "High or low it is"
+      "Sound waves",
+      "Magnets",
+      "Tides",
+      "Fossils"
     ],
-    "correct": "Loud or soft it is",
-    "fact": "Sound starts when something vibrates and the air carries those vibrations — Loud or soft it is.",
+    "correct": "Sound waves",
+    "fact": "Sound waves carry vibrations to your ear.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -657,16 +657,16 @@
   },
   {
     "id": "g3-sci-045",
-    "question": "An adaptation is…",
+    "question": "Which animal has a backbone?",
     "type": "multiple",
     "options": [
-      "A type of cloud",
-      "A trait that helps survival",
-      "A fossil fuel",
-      "A lab mistake"
+      "A vertebrate",
+      "A cloud",
+      "A magnet",
+      "A fossil"
     ],
-    "correct": "A trait that helps survival",
-    "fact": "An adaptation is a trait that helps a plant or animal survive in its environment.",
+    "correct": "A vertebrate",
+    "fact": "A vertebrate is an animal with a backbone.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -698,7 +698,7 @@
       "A pencil"
     ],
     "correct": "Rain, sun, wind, or snow",
-    "fact": "Rain, sun, wind, and snow are weather — what the air is doing right now. Climate is the long-term pattern.",
+    "fact": "Rain, sun, wind, and snow are weather.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -737,32 +737,32 @@
   },
   {
     "id": "g3-sci-051",
-    "question": "Which is nonrenewable?",
+    "question": "Which one is an energy source from moving air?",
     "type": "multiple",
     "options": [
-      "Coal",
-      "Moving river water",
-      "Sunlight",
-      "Wind"
+      "Wind",
+      "A bone",
+      "A fossil",
+      "A comet"
     ],
-    "correct": "Coal",
-    "fact": "Coal is a nonrenewable resource — it takes millions of years to form and cannot be replaced quickly.",
-    "difficulty": 2,
+    "correct": "Wind",
+    "fact": "Wind is an energy source.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g3-sci-052",
-    "question": "About energy, which is best?",
+    "question": "What is energy?",
     "type": "multiple",
     "options": [
-      "Energy is a type of rock",
-      "Energy appears from nowhere unlimited with no source",
-      "Energy can change forms (light, heat, motion)",
-      "Energy exists in magnets"
+      "The ability to do work",
+      "A type of rock",
+      "A kind of bone",
+      "A moon phase"
     ],
-    "correct": "Energy can change forms (light, heat, motion)",
-    "fact": "Energy is the ability to do work — like moving, heating, or lighting something.",
+    "correct": "The ability to do work",
+    "fact": "Energy is the ability to do work.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "matter"
@@ -794,7 +794,7 @@
       "Where an organism lives and gets what it needs"
     ],
     "correct": "Where an organism lives and gets what it needs",
-    "fact": "A habitat is where an organism lives and gets what it needs to survive. Change the habitat and the living things may have to move or adapt.",
+    "fact": "A habitat is where a living thing lives and gets what it needs.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -822,27 +822,27 @@
     "options": [
       "Makes bones longer overnight",
       "Filters air",
-      "Breaks down food for energy and nutrients",
+      "Breaks food down",
       "Pumps blood"
     ],
-    "correct": "Breaks down food for energy and nutrients",
-    "fact": "Digestion breaks food into smaller bits your body can absorb for energy and building materials.",
+    "correct": "Breaks food down",
+    "fact": "Digestion breaks food down.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
   },
   {
     "id": "g3-sci-057",
-    "question": "Inherited trait example?",
+    "question": "Which animal group is known for instincts?",
     "type": "multiple",
     "options": [
-      "Eye color often",
-      "A temporary cast",
-      "A learned dance",
-      "A haircut choice"
+      "Amphibians",
+      "Magnets",
+      "Clouds",
+      "Fossils"
     ],
-    "correct": "Eye color often",
-    "fact": "Inherited traits like eye color are passed from parents to children through genes.",
+    "correct": "Amphibians",
+    "fact": "Amphibians have instincts.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -865,17 +865,17 @@
   },
   {
     "id": "g3-sci-059",
-    "question": "A barometer measures…",
+    "question": "What helps make the wind?",
     "type": "multiple",
     "options": [
-      "Length",
-      "Loudness",
-      "Mass",
-      "Air pressure"
+      "Air pressure",
+      "A fossil",
+      "A bone",
+      "A magnet"
     ],
     "correct": "Air pressure",
-    "fact": "A barometer measures air pressure, which helps forecast weather changes.",
-    "difficulty": 3,
+    "fact": "Air pressure helps make the wind.",
+    "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
@@ -890,58 +890,58 @@
       "How rocks form"
     ],
     "correct": "How energy moves between organisms",
-    "fact": "A food chain is a simple path of energy. Real ecosystems are food webs — many chains linked together.",
+    "fact": "A food chain shows how energy moves from one living thing to another.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
   },
   {
     "id": "g3-sci-061",
-    "question": "Reflection is when light…",
+    "question": "Which one is an inclined plane?",
     "type": "multiple",
     "options": [
-      "Turns into gravity",
-      "Bounces off a surface",
-      "Becomes a solid",
-      "Stops existing"
+      "A ramp",
+      "A bone",
+      "A comet",
+      "A cloud"
     ],
-    "correct": "Bounces off a surface",
-    "fact": "Reflection is when light bounces off a surface like a mirror.",
+    "correct": "A ramp",
+    "fact": "A ramp is an inclined plane. It is a simple machine.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
   },
   {
     "id": "g3-sci-062",
-    "question": "An inherited trait is…",
+    "question": "What hard covering protects a tooth?",
     "type": "multiple",
     "options": [
-      "A temporary cast on a broken bone",
-      "Passed from parents to offspring",
-      "Learned at school",
-      "A haircut you choose"
+      "Enamel",
+      "A leaf",
+      "A cloud",
+      "A tide"
     ],
-    "correct": "Passed from parents to offspring",
-    "fact": "Inherited traits like eye color are passed from parents to children through genes.",
-    "difficulty": 3,
+    "correct": "Enamel",
+    "fact": "Enamel is the hard covering of a tooth.",
+    "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g3-sci-063",
-    "question": "Pitch is how…",
+    "question": "Which part of the ear is the eardrum?",
     "type": "multiple",
     "options": [
-      "Loud a sound is",
-      "Bright a light is",
-      "High or low a sound is",
-      "Heavy an object is"
+      "The eardrum",
+      "A tooth",
+      "A leaf",
+      "A cloud"
     ],
-    "correct": "High or low a sound is",
-    "fact": "Pitch is how high or low a sound is — faster vibrations usually mean higher pitch.",
+    "correct": "The eardrum",
+    "fact": "The eardrum is a part of the ear.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g3-sci-064",
@@ -1009,17 +1009,17 @@
   },
   {
     "id": "g3-sci-069",
-    "question": "Best tool for liquid volume?",
+    "question": "Which one is a science tool?",
     "type": "multiple",
     "options": [
-      "Barometer",
-      "Graduated cylinder",
-      "Triple-beam balance",
-      "Thermometer"
+      "A beaker",
+      "A fossil",
+      "A comet",
+      "A habitat"
     ],
-    "correct": "Graduated cylinder",
-    "fact": "A graduated cylinder measures liquid volume more accurately than a kitchen cup. Scientists read the meniscus at eye level.",
-    "difficulty": 3,
+    "correct": "A beaker",
+    "fact": "A beaker is a science tool.",
+    "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
   },
@@ -1028,30 +1028,30 @@
     "question": "Freezing turns liquid water into…",
     "type": "multiple",
     "options": [
-      "Plasma",
+      "A rock",
       "Salt",
       "Water vapor",
       "Solid ice"
     ],
     "correct": "Solid ice",
-    "fact": "Freezing is a physical change: H₂O is still water, just in solid form as ice.",
+    "fact": "Freezing turns liquid water into solid ice.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "matter"
   },
   {
     "id": "g3-sci-071",
-    "question": "Ozone high in the atmosphere helps by…",
+    "question": "Which gas is part of the air?",
     "type": "multiple",
     "options": [
-      "Forming fossils",
-      "Creating gravity",
-      "Blocking some harmful UV rays",
-      "Making oceans salty"
+      "Nitrogen",
+      "Iron",
+      "Marble",
+      "Granite"
     ],
-    "correct": "Blocking some harmful UV rays",
-    "fact": "Ozone high in the atmosphere helps by blocking some harmful UV rays from the sun.",
-    "difficulty": 3,
+    "correct": "Nitrogen",
+    "fact": "Nitrogen is part of the air.",
+    "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
@@ -1066,7 +1066,7 @@
       "Sunlight, water, and carbon dioxide"
     ],
     "correct": "Sunlight, water, and carbon dioxide",
-    "fact": "Photosynthesis needs sunlight, water, and carbon dioxide. Chlorophyll in green leaves captures the light.",
+    "fact": "Photosynthesis uses sunlight, water, and carbon dioxide.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "matter"
@@ -1121,17 +1121,17 @@
   },
   {
     "id": "g3-sci-076",
-    "question": "Biodiversity means…",
+    "question": "What is a variety of species?",
     "type": "multiple",
     "options": [
-      "one species everywhere",
-      "weather variety",
-      "Variety of living things in an area",
-      "rock types"
+      "Many kinds of living things",
+      "One rock",
+      "One magnet",
+      "One tide"
     ],
-    "correct": "Variety of living things in an area",
-    "fact": "Biodiversity is the variety of living things in an area. More kinds of plants and animals usually make an ecosystem stronger.",
-    "difficulty": 3,
+    "correct": "Many kinds of living things",
+    "fact": "A variety of species means many kinds of living things.",
+    "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
@@ -1153,17 +1153,17 @@
   },
   {
     "id": "g3-sci-078",
-    "question": "Best example of a chemical change?",
+    "question": "What do we call matter that is mixed together?",
     "type": "multiple",
     "options": [
-      "Melting chocolate",
-      "Freezing juice",
-      "Tearing paper",
-      "Vinegar + baking soda making new gas bubbles"
+      "A mixture",
+      "A planet",
+      "A bone",
+      "A tide"
     ],
-    "correct": "Vinegar + baking soda making new gas bubbles",
-    "fact": "Vinegar and baking soda make new gas bubbles — a chemical change. Melting ice is only a physical change; it is still water.",
-    "difficulty": 3,
+    "correct": "A mixture",
+    "fact": "A mixture is matter mixed together.",
+    "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
   },
@@ -1194,7 +1194,7 @@
       "Hot, cold, warm"
     ],
     "correct": "Solid, liquid, gas",
-    "fact": "Solid, liquid, and gas are the states you meet every day. Plasma is a fourth state, but it is rare on Earth’s surface.",
+    "fact": "Solid, liquid, and gas are three states of matter.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "matter"
@@ -1210,7 +1210,7 @@
       "The moon blocks all sunlight"
     ],
     "correct": "Some gases trap heat in the atmosphere",
-    "fact": "Some gases in the atmosphere trap heat, like a blanket — the greenhouse effect. Earth needs some of it; extra gases can overheat the climate.",
+    "fact": "Some gases in the atmosphere trap heat. That is the greenhouse effect.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "matter"
@@ -1265,17 +1265,17 @@
   },
   {
     "id": "g3-sci-088",
-    "question": "A learned behavior is…",
+    "question": "Which one helps you breathe?",
     "type": "multiple",
     "options": [
-      "Having a heart",
-      "Number of legs",
-      "Fur color",
-      "Gained through experience or teaching"
+      "The diaphragm",
+      "A leaf",
+      "A comet",
+      "A fossil"
     ],
-    "correct": "Gained through experience or teaching",
-    "fact": "A learned behavior is something an animal picks up through experience or teaching, not from birth.",
-    "difficulty": 3,
+    "correct": "The diaphragm",
+    "fact": "The diaphragm is part of the breathing system.",
+    "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
@@ -1322,7 +1322,7 @@
       "Photosynthesize"
     ],
     "correct": "Blend in to hide or hunt",
-    "fact": "Camouflage helps animals blend in — blend in to hide or hunt.",
+    "fact": "Camouflage helps an animal blend in so it can hide or hunt.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1354,7 +1354,7 @@
       "a lightning bolt"
     ],
     "correct": "Water",
-    "fact": "Rain is liquid water falling from clouds when droplets grow heavy enough. That water came from evaporated lakes, oceans, and plants.",
+    "fact": "Rain is liquid water falling from clouds.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -1380,29 +1380,29 @@
     "question": "Recycling helps by…",
     "type": "multiple",
     "options": [
-      "Creating more landfill trash",
-      "Reusing materials and reducing waste",
+      "Making more trash",
+      "Turning old things into new things",
       "Stopping rainfall",
       "Removing all oxygen"
     ],
-    "correct": "Reusing materials and reducing waste",
-    "fact": "Recycling turns used materials into new products instead of throwing them away.",
+    "correct": "Turning old things into new things",
+    "fact": "Recycling turns old things into new things.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g3-sci-097",
-    "question": "Extinction means…",
+    "question": "Which animal lives on the prairie?",
     "type": "multiple",
     "options": [
-      "A species grows faster",
-      "Seasons reverse",
-      "A species dies out completely",
-      "Ice melts"
+      "A bison",
+      "A shark",
+      "A manatee",
+      "A seahorse"
     ],
-    "correct": "A species dies out completely",
-    "fact": "Extinction means every member of a species has died out.",
+    "correct": "A bison",
+    "fact": "A bison lives on the prairie.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1425,32 +1425,32 @@
   },
   {
     "id": "g3-sci-100",
-    "question": "Fossils are…",
+    "question": "Earthquakes happen along a what?",
     "type": "multiple",
     "options": [
-      "Weather forecasts",
-      "Living animals today",
-      "Planet names",
-      "Remains or traces of ancient life"
+      "A fault",
+      "A leaf",
+      "A comet",
+      "A beaker"
     ],
-    "correct": "Remains or traces of ancient life",
-    "fact": "Fossils are remains or traces of ancient plants and animals preserved in rock.",
+    "correct": "A fault",
+    "fact": "Earthquakes happen along a fault.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g3-sci-101",
-    "question": "Adaptation helps organisms…",
+    "question": "Which animal has no backbone?",
     "type": "multiple",
     "options": [
-      "Build roads",
-      "Do homework",
-      "Bake cakes",
-      "Survive in their environment"
+      "An invertebrate",
+      "A cloud",
+      "A magnet",
+      "A bone"
     ],
-    "correct": "Survive in their environment",
-    "fact": "An adaptation is a trait that helps a plant or animal survive in its environment.",
+    "correct": "An invertebrate",
+    "fact": "An invertebrate is an animal with no backbone.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1479,10 +1479,10 @@
       "They create sunlight",
       "Make sunlight",
       "They stop rainfall",
-      "They recycle nutrients into ecosystems"
+      "They break down dead material"
     ],
-    "correct": "They recycle nutrients into ecosystems",
-    "fact": "Decomposers break down dead material and return nutrients to the soil — They recycle nutrients into ecosystems.",
+    "correct": "They break down dead material",
+    "fact": "Decomposers break down dead material and return nutrients to the soil.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
@@ -1525,31 +1525,31 @@
     "type": "multiple",
     "options": [
       "Stop growth",
-      "Organize and understand relationships",
+      "Organize them",
       "Remove habitats",
       "Make them extinct"
     ],
-    "correct": "Organize and understand relationships",
-    "fact": "Scientists classify living things to organize them and understand how they are related.",
+    "correct": "Organize them",
+    "fact": "Scientists classify living things to organize them.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g3-sci-107",
-    "question": "Reflection is light…",
+    "question": "Which one is a constellation?",
     "type": "multiple",
     "options": [
-      "Stopping",
-      "Bouncing off a surface",
-      "Turning into gravity",
-      "Becoming a solid"
+      "The Big Dipper",
+      "A beaker",
+      "A bone",
+      "A tide"
     ],
-    "correct": "Bouncing off a surface",
-    "fact": "Reflection is when light bounces off a surface like a mirror.",
+    "correct": "The Big Dipper",
+    "fact": "The Big Dipper is a constellation.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "earth"
   },
   {
     "id": "g3-sci-108",
@@ -1562,7 +1562,7 @@
       "moonlight"
     ],
     "correct": "Evaporation, condensation, precipitation",
-    "fact": "The water cycle is evaporation, condensation, and precipitation (and often collection). The same water keeps moving around Earth.",
+    "fact": "The water cycle is evaporation, condensation, and precipitation. The same water keeps moving around Earth.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "earth"
@@ -1770,7 +1770,7 @@
       "Roots"
     ],
     "correct": "Leaves",
-    "fact": "Leaves contain chlorophyll, which catches sunlight so the plant can make sugar from carbon dioxide and water.",
+    "fact": "Leaves catch sunlight so a plant can make sugar from carbon dioxide and water.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1857,17 +1857,17 @@
   },
   {
     "id": "g3-sci-fill007",
-    "question": "Which is a renewable energy source?",
+    "question": "Which one is an energy source from moving water?",
     "type": "multiple",
     "options": [
-      "Gasoline",
-      "Oil",
-      "Wind",
-      "Coal"
+      "Moving water",
+      "A bone",
+      "A fossil",
+      "A comet"
     ],
-    "correct": "Wind",
-    "fact": "Wind keeps blowing, so we can use it again and again. Coal and oil take millions of years to form.",
-    "difficulty": 2,
+    "correct": "Moving water",
+    "fact": "Moving water is an energy source.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
   },
@@ -1953,32 +1953,32 @@
   },
   {
     "id": "grade3-science-living-041",
-    "question": "How many legs does an insect have?",
+    "question": "Which three parts does an insect body have?",
     "type": "multiple",
     "options": [
-      "6",
-      "8",
-      "4",
-      "2"
+      "Head, thorax, and abdomen",
+      "Only wings",
+      "Only fins",
+      "Only scales"
     ],
-    "correct": "6",
-    "fact": "Insects have six legs and three body parts: the head, the thorax, and the abdomen.",
+    "correct": "Head, thorax, and abdomen",
+    "fact": "An insect's body has a head, a thorax, and an abdomen.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "grade3-science-living-042",
-    "question": "How many legs does a spider have?",
+    "question": "Are spiders insects?",
     "type": "multiple",
     "options": [
-      "8",
-      "6",
-      "4",
-      "10"
+      "No",
+      "Yes",
+      "Only in winter",
+      "Only in the ocean"
     ],
-    "correct": "8",
-    "fact": "Spiders have eight legs. They are not insects. Insects have six legs.",
+    "correct": "No",
+    "fact": "Spiders are not insects. A spider has two body parts.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -2033,16 +2033,16 @@
   },
   {
     "id": "grade3-science-living-046",
-    "question": "What green substance in leaves captures sunlight?",
+    "question": "Which ones are decomposers?",
     "type": "multiple",
     "options": [
-      "Chlorophyll",
-      "Blood",
-      "Sand",
-      "Feathers"
+      "Fungi and bacteria",
+      "Clouds and tides",
+      "Magnets and beakers",
+      "Bones and teeth"
     ],
-    "correct": "Chlorophyll",
-    "fact": "Chlorophyll is the green substance in leaves. It captures sunlight so the plant can make food.",
+    "correct": "Fungi and bacteria",
+    "fact": "Fungi and bacteria are decomposers.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -2289,16 +2289,16 @@
   },
   {
     "id": "grade3-science-earth-050",
-    "question": "A trace of an ancient living thing saved in rock is called what?",
+    "question": "What comes out when a volcano erupts?",
     "type": "multiple",
     "options": [
-      "A fossil",
-      "A magnet",
-      "A tide",
-      "A comet"
+      "Lava",
+      "A seed",
+      "A bone",
+      "A beaker"
     ],
-    "correct": "A fossil",
-    "fact": "A fossil is the preserved trace of an ancient living thing, such as a shell, a bone, or a footprint in rock.",
+    "correct": "Lava",
+    "fact": "Lava comes out when a volcano erupts.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
