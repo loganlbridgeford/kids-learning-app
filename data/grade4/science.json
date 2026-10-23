@@ -10,7 +10,7 @@
       "Rock layers"
     ],
     "correct": "Steam / water vapor",
-    "fact": "When water boils (100°C / 212°F), it turns into steam — water as a gas. That is a physical change, not a new substance.",
+    "fact": "When water boils at 212°F, it turns into steam. Steam is water as a gas.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
@@ -65,19 +65,19 @@
   },
   {
     "id": "g4-sci-008",
-    "question": "Protons have…",
+    "question": "Opposite charges do what?",
     "type": "multiple",
     "options": [
-      "Positive charge",
-      "No charge",
-      "Negative charge",
-      "energy with no mass"
+      "Attract",
+      "Always repel",
+      "Stop all motion",
+      "Remove all mass"
     ],
-    "correct": "Positive charge",
-    "fact": "Protons have a positive charge and live in an atom’s nucleus. The number of protons is the atomic number.",
+    "correct": "Attract",
+    "fact": "Opposite charges attract.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g4-sci-009",
@@ -129,32 +129,32 @@
   },
   {
     "id": "g4-sci-012",
-    "question": "Photosynthesis mainly happens in…",
+    "question": "What do we call the tiny plant inside a seed?",
     "type": "multiple",
     "options": [
-      "Animal stomachs",
-      "Chloroplasts in plant cells",
-      "moonlight",
-      "static electricity"
+      "The embryo",
+      "The bark",
+      "A cloud",
+      "A magnet"
     ],
-    "correct": "Chloroplasts in plant cells",
-    "fact": "Photosynthesis happens in chloroplasts inside plant cells. The green pigment chlorophyll captures sunlight.",
+    "correct": "The embryo",
+    "fact": "A seed has an embryo, stored food, and a seed coat.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "earth"
+    "category": "living"
   },
   {
     "id": "g4-sci-013",
-    "question": "Which sense organs help balance with your ears?",
+    "question": "What is the purpose of a flower?",
     "type": "multiple",
     "options": [
-      "Inner ears help balance",
-      "fingernails",
-      "moonlight",
-      "static electricity"
+      "To produce seeds",
+      "To make thunder",
+      "To melt rocks",
+      "To start the wind"
     ],
-    "correct": "Inner ears help balance",
-    "fact": "Structures in your inner ears sense motion and help you keep your balance, along with your eyes and muscles.",
+    "correct": "To produce seeds",
+    "fact": "A flower's purpose is to produce seeds.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
@@ -177,19 +177,19 @@
   },
   {
     "id": "g4-sci-016",
-    "question": "What do plants need to grow?",
+    "question": "Which trees are needleleaf?",
     "type": "multiple",
     "options": [
-      "Water, light, and air",
-      "moonlight",
-      "Plastic",
-      "static electricity"
+      "Conifers",
+      "Palms",
+      "Only mosses",
+      "Only mushrooms"
     ],
-    "correct": "Water, light, and air",
-    "fact": "Plants need water, light, and air (carbon dioxide). Soil holds roots and provides minerals, but the energy comes from sunlight.",
+    "correct": "Conifers",
+    "fact": "Needleleaf trees are conifers. They are evergreen.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g4-sci-017",
@@ -250,14 +250,14 @@
       "Coal"
     ],
     "correct": "Sunlight",
-    "fact": "A renewable resource can be replaced in a human lifetime — sunlight, wind, and (if managed well) trees. Oil is not renewable.",
+    "fact": "Sunlight is a renewable energy source. It cannot be used up.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g4-sci-021",
-    "question": "Producer in a food web is usually…",
+    "question": "A producer in a food chain is usually…",
     "type": "multiple",
     "options": [
       "A plant",
@@ -266,7 +266,7 @@
       "A shark"
     ],
     "correct": "A plant",
-    "fact": "In a food web the producer is usually a plant or algae. Everything else is a consumer or decomposer.",
+    "fact": "A producer in a food chain is usually a plant. It makes its own food.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -305,16 +305,16 @@
   },
   {
     "id": "g4-sci-026",
-    "question": "Cell is…",
+    "question": "Which animal has a backbone?",
     "type": "multiple",
     "options": [
-      "A type of rock",
-      "Basic unit of life",
-      "A weather tool",
-      "A constellation"
+      "A vertebrate",
+      "A cloud",
+      "A magnet",
+      "A mushroom"
     ],
-    "correct": "Basic unit of life",
-    "fact": "A cell is the basic unit of life. Every living thing is made of one cell or many cells.",
+    "correct": "A vertebrate",
+    "fact": "A vertebrate has a backbone and an inside skeleton.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -330,23 +330,23 @@
       "moonlight"
     ],
     "correct": "Evaporation, condensation, precipitation",
-    "fact": "The water cycle is evaporation, condensation, and precipitation (and often collection). The same water keeps moving around Earth.",
+    "fact": "The water cycle is evaporation, condensation, and precipitation. Water runoff is also part of the water cycle.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "earth"
   },
   {
     "id": "g4-sci-028",
-    "question": "Electrons have…",
+    "question": "Which two parts of an atom does this lesson name?",
     "type": "multiple",
     "options": [
-      "Positive charge",
-      "No charge",
-      "mass with no charge",
-      "Negative charge"
+      "Nucleus and electrons",
+      "Bones and muscles",
+      "Petals and roots",
+      "Tides and clouds"
     ],
-    "correct": "Negative charge",
-    "fact": "Electrons have a negative charge and move around the nucleus. Their flow in a wire is electric current.",
+    "correct": "Nucleus and electrons",
+    "fact": "An atom has a nucleus and electrons.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "matter"
@@ -378,7 +378,7 @@
       "How energy moves between organisms"
     ],
     "correct": "How energy moves between organisms",
-    "fact": "A food chain is a simple path of energy. Real ecosystems are food webs — many chains linked together.",
+    "fact": "A food chain shows how energy moves from one living thing to another.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -401,16 +401,16 @@
   },
   {
     "id": "g4-sci-034",
-    "question": "Organ that pumps blood?",
+    "question": "Which animals are the only ones with feathers?",
     "type": "multiple",
     "options": [
-      "Heart",
-      "Stomach",
-      "Lungs",
-      "Brain"
+      "Birds",
+      "Frogs",
+      "Fish",
+      "Snakes"
     ],
-    "correct": "Heart",
-    "fact": "The heart is a muscle that pumps blood. Blood carries oxygen and nutrients to every part of your body.",
+    "correct": "Birds",
+    "fact": "Birds are the only animals with feathers.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
@@ -426,26 +426,26 @@
       "Migration"
     ],
     "correct": "Photosynthesis",
-    "fact": "That process is photosynthesis. The everyday idea: plants eat light, drink water, and breathe in carbon dioxide to make sugar.",
+    "fact": "That process is called photosynthesis. Green plants use it to make food.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "matter"
   },
   {
     "id": "g4-sci-037",
-    "question": "What do plants need for photosynthesis?",
+    "question": "Which of these is one purpose for plants?",
     "type": "multiple",
     "options": [
-      "soil and darkness",
-      "heat and metal",
-      "oxygen and salt",
-      "Sunlight, water, and carbon dioxide"
+      "Give off oxygen",
+      "Make gold",
+      "Stop the sun",
+      "Remove all water"
     ],
-    "correct": "Sunlight, water, and carbon dioxide",
-    "fact": "Photosynthesis needs sunlight, water, and carbon dioxide. Chlorophyll in green leaves captures the light.",
+    "correct": "Give off oxygen",
+    "fact": "Plants give off oxygen. That is one purpose for plants.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g4-sci-038",
@@ -554,7 +554,7 @@
       "Wind"
     ],
     "correct": "Coal",
-    "fact": "Coal is a nonrenewable resource — it takes millions of years to form and cannot be replaced quickly.",
+    "fact": "Coal is a nonrenewable fuel. Once it is burned up, it cannot be used again.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -629,31 +629,31 @@
     "type": "multiple",
     "options": [
       "Energy of motion",
-      "stored energy",
-      "chemical energy in food labels",
-      "nuclear energy"
+      "A kind of rock",
+      "A moon phase",
+      "A bird beak"
     ],
     "correct": "Energy of motion",
-    "fact": "Kinetic energy is energy of motion. A rolling ball and a running dog both have kinetic energy.",
+    "fact": "Kinetic energy is energy of motion.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
   },
   {
     "id": "g4-sci-052",
-    "question": "What is recycling?",
+    "question": "What do we call wise care of Earth's resources?",
     "type": "multiple",
     "options": [
-      "Burning books",
-      "Turning used things into new things",
-      "Throwing trash everywhere",
-      "Eating rocks"
+      "Conservation",
+      "A hurricane",
+      "A fossil",
+      "A moon phase"
     ],
-    "correct": "Turning used things into new things",
-    "fact": "Recycling turns used materials into new products instead of throwing them away.",
+    "correct": "Conservation",
+    "fact": "Conservation is wise care of Earth's resources.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "living"
+    "category": "earth"
   },
   {
     "id": "g4-sci-053",
@@ -673,16 +673,16 @@
   },
   {
     "id": "g4-sci-054",
-    "question": "Adaptation helps organisms…",
+    "question": "How many jointed legs does an insect have?",
     "type": "multiple",
     "options": [
-      "Survive in their environment",
-      "Bake cakes",
-      "Build roads",
-      "Do homework"
+      "Six",
+      "Two",
+      "Eight",
+      "One"
     ],
-    "correct": "Survive in their environment",
-    "fact": "An adaptation is a trait that helps a plant or animal survive in its environment.",
+    "correct": "Six",
+    "fact": "An insect has six jointed legs.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -737,16 +737,16 @@
   },
   {
     "id": "g4-sci-058",
-    "question": "Chemical change example?",
+    "question": "What is the melting point of water?",
     "type": "multiple",
     "options": [
-      "Tearing paper",
-      "Baking soda + vinegar making new gas",
-      "Melting chocolate",
-      "Freezing juice"
+      "32°F",
+      "212°F",
+      "0°F",
+      "100°F"
     ],
-    "correct": "Baking soda + vinegar making new gas",
-    "fact": "A chemical change makes a new substance. Baking soda plus vinegar fizzes because a new gas (carbon dioxide) forms.",
+    "correct": "32°F",
+    "fact": "Water's melting point is 32°F.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -769,19 +769,19 @@
   },
   {
     "id": "g4-sci-062",
-    "question": "pH of acids is…",
+    "question": "What is the boiling point of water?",
     "type": "multiple",
     "options": [
-      "Greater than 7",
-      "Less than 7",
-      "Exactly 7",
-      "Exactly 14"
+      "212°F",
+      "32°F",
+      "0°F",
+      "50°F"
     ],
-    "correct": "Less than 7",
-    "fact": "Acids have a pH less than 7 on the pH scale.",
+    "correct": "212°F",
+    "fact": "Water's boiling point is 212°F.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g4-sci-063",
@@ -794,7 +794,7 @@
       "Living and nonliving things interacting"
     ],
     "correct": "Living and nonliving things interacting",
-    "fact": "An ecosystem is all the living things plus nonliving parts (water, soil, air, sunlight) interacting in a place.",
+    "fact": "An ecosystem is made of living things and nonliving things.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -849,16 +849,16 @@
   },
   {
     "id": "g4-sci-067",
-    "question": "The heart’s main job is to…",
+    "question": "What is an insect's outside skeleton called?",
     "type": "multiple",
     "options": [
-      "Pump blood through the body",
-      "Digest food",
-      "Make bones grow",
-      "Filter air like a mask"
+      "An exoskeleton",
+      "A lung",
+      "A petal",
+      "A cloud"
     ],
-    "correct": "Pump blood through the body",
-    "fact": "The heart is a muscle that pushes blood in a loop. Blood carries oxygen and nutrients to cells and hauls carbon dioxide away.",
+    "correct": "An exoskeleton",
+    "fact": "An insect has an exoskeleton. That is an outside skeleton.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -913,19 +913,19 @@
   },
   {
     "id": "g4-sci-071",
-    "question": "An amphibian, such as a frog, typically…",
+    "question": "What kind of skin do amphibians have?",
     "type": "multiple",
     "options": [
-      "Lives part of its life in water and part on land",
-      "Has feathers and builds a nest of sticks",
-      "Breathes with gills its whole life like most fish",
-      "Is a mammal that makes milk"
+      "Smooth and moist",
+      "Dry and scaly",
+      "Feathers",
+      "A shell only"
     ],
-    "correct": "Lives part of its life in water and part on land",
-    "fact": "Frogs start as eggs and tadpoles in water, then grow legs and can live on land. Amphibians have moist skin and usually lay eggs in water.",
+    "correct": "Smooth and moist",
+    "fact": "Amphibians have smooth, moist skin.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "earth"
+    "category": "living"
   },
   {
     "id": "g4-sci-072",
@@ -993,19 +993,19 @@
   },
   {
     "id": "g4-sci-077",
-    "question": "Nucleus of a cell…",
+    "question": "What is the center of an atom called?",
     "type": "multiple",
     "options": [
-      "stores water",
-      "digests food",
-      "makes shadows",
-      "Controls the cell / holds genetic material"
+      "The nucleus",
+      "A sepal",
+      "A fault",
+      "A cloud"
     ],
-    "correct": "Controls the cell / holds genetic material",
-    "fact": "The nucleus is the cell’s control center. It holds DNA, the genetic instructions.",
+    "correct": "The nucleus",
+    "fact": "The center of an atom is the nucleus.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g4-sci-078",
@@ -1057,35 +1057,35 @@
   },
   {
     "id": "g4-sci-082",
-    "question": "What do seeds need to start growing?",
+    "question": "What does a seed need to germinate?",
     "type": "multiple",
     "options": [
-      "Water, warmth, and air",
-      "Just soil",
-      "Just sunlight",
-      "Just fertilizer"
+      "Water, oxygen, and the right temperature",
+      "Only sunlight",
+      "Only soil",
+      "Only wind"
     ],
-    "correct": "Water, warmth, and air",
-    "fact": "Most seeds sprout with water, warmth, and air. Soil holds them later and feeds the seedling, but a seed can start on a wet paper towel.",
+    "correct": "Water, oxygen, and the right temperature",
+    "fact": "A seed needs water, oxygen, and the right temperature to germinate.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g4-sci-083",
-    "question": "Physical change example?",
+    "question": "What do we call the liquid that dissolves another substance?",
     "type": "multiple",
     "options": [
-      "Iron rusting completely",
-      "Ice melting",
-      "Baking cake chemistry",
-      "Wood burning into new substances"
+      "A solvent",
+      "A fossil",
+      "A beak",
+      "A moon"
     ],
-    "correct": "Ice melting",
-    "fact": "Ice melting is a physical change: water is still water, just a different state. No new substance is made.",
+    "correct": "A solvent",
+    "fact": "A solvent is the liquid that dissolves a solute.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g4-sci-084",
@@ -1121,16 +1121,16 @@
   },
   {
     "id": "g4-sci-087",
-    "question": "Law of conservation of energy says…",
+    "question": "What is energy?",
     "type": "multiple",
     "options": [
-      "Energy exists in magnets",
-      "Energy can change forms but is not created/destroyed in ordinary systems",
-      "Energy appears from nowhere unlimited",
-      "Energy is a type of rock"
+      "The ability to do work",
+      "A kind of rock",
+      "A moon phase",
+      "A bird beak"
     ],
-    "correct": "Energy can change forms but is not created/destroyed in ordinary systems",
-    "fact": "The law of conservation of energy says energy can change forms but is not created or destroyed in ordinary systems.",
+    "correct": "The ability to do work",
+    "fact": "Energy is the ability to do work.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "matter"
@@ -1153,19 +1153,19 @@
   },
   {
     "id": "g4-sci-089",
-    "question": "Food web is…",
+    "question": "Which forest has the highest level of biodiversity?",
     "type": "multiple",
     "options": [
-      "plant names",
-      "A single straight chain",
-      "Many connected food chains",
-      "moonlight"
+      "The tropical rainforest",
+      "The polar ice",
+      "A parking lot",
+      "The moon"
     ],
-    "correct": "Many connected food chains",
-    "fact": "A food web is many food chains woven together. Most animals eat more than one thing, so energy has more than one path.",
+    "correct": "The tropical rainforest",
+    "fact": "Tropical rainforests have the highest level of biodiversity.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "living"
+    "category": "earth"
   },
   {
     "id": "g4-sci-090",
@@ -1281,32 +1281,32 @@
   },
   {
     "id": "g4-sci-097",
-    "question": "What helps boats float?",
+    "question": "Which simple machine can help lift a load?",
     "type": "multiple",
     "options": [
-      "Sinking on purpose",
-      "Having no air",
-      "Being less dense / buoyant design",
-      "Being made of lead"
+      "A pulley",
+      "A cloud",
+      "A petal",
+      "A bone"
     ],
-    "correct": "Being less dense / buoyant design",
-    "fact": "Boats float when they are less dense than water, or shaped so they displace enough water (buoyancy). A steel ship floats because of its hollow shape.",
+    "correct": "A pulley",
+    "fact": "A pulley is a machine that can help overcome weight.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g4-sci-099",
-    "question": "What do lungs do?",
+    "question": "Mammals and birds breathe oxygen with what?",
     "type": "multiple",
     "options": [
-      "Take in oxygen and release carbon dioxide",
-      "Store vitamins",
-      "Digest proteins",
-      "Make red blood cells"
+      "Lungs",
+      "Gills",
+      "Feathers",
+      "Roots"
     ],
-    "correct": "Take in oxygen and release carbon dioxide",
-    "fact": "Lungs take in oxygen and release carbon dioxide when you breathe. They are the main organs of the respiratory system.",
+    "correct": "Lungs",
+    "fact": "Mammals and birds breathe oxygen with lungs.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -1329,19 +1329,19 @@
   },
   {
     "id": "g4-sci-101",
-    "question": "Recycling helps by…",
+    "question": "Stewardship means what?",
     "type": "multiple",
     "options": [
-      "Removing all oxygen",
-      "Stopping rainfall",
-      "Reusing materials and reducing waste",
-      "Creating more landfill trash"
+      "Care of natural resources",
+      "A blizzard",
+      "A comet",
+      "A gizzard"
     ],
-    "correct": "Reusing materials and reducing waste",
-    "fact": "Recycling turns used materials into new products instead of throwing them away.",
+    "correct": "Care of natural resources",
+    "fact": "Stewardship is care of natural resources.",
     "difficulty": 1,
     "tier": "foundation",
-    "category": "living"
+    "category": "earth"
   },
   {
     "id": "g4-sci-102",
@@ -1377,35 +1377,35 @@
   },
   {
     "id": "g4-sci-105",
-    "question": "pH of bases is…",
+    "question": "Which weather tool detects air pressure changes?",
     "type": "multiple",
     "options": [
-      "Greater than 7",
-      "Exactly 0",
-      "Less than 7",
-      "Exactly 1"
+      "A barometer",
+      "A telescope",
+      "A beak",
+      "A seed coat"
     ],
-    "correct": "Greater than 7",
-    "fact": "Bases have a pH greater than 7 on the pH scale.",
+    "correct": "A barometer",
+    "fact": "A barometer detects changes in air pressure.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "living"
+    "category": "earth"
   },
   {
     "id": "g4-sci-106",
-    "question": "What does the life cycle of a frog start as?",
+    "question": "How many stages are in complete metamorphosis?",
     "type": "multiple",
     "options": [
-      "Butterfly",
-      "Puppy",
-      "Egg (then tadpole)",
-      "moonlight"
+      "Four",
+      "Two",
+      "One",
+      "Ten"
     ],
-    "correct": "Egg (then tadpole)",
-    "fact": "Frogs begin life as eggs in water, hatch into tadpoles with tails, then grow legs as adults.",
+    "correct": "Four",
+    "fact": "Complete metamorphosis has four stages: egg, larva, pupa, and adult.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "earth"
+    "category": "living"
   },
   {
     "id": "g4-sci-107",
@@ -1425,19 +1425,19 @@
   },
   {
     "id": "g4-sci-108",
-    "question": "Speed formula is often…",
+    "question": "Who discovered the laws of motion?",
     "type": "multiple",
     "options": [
-      "Time ÷ distance",
-      "Force − friction",
-      "Mass × gravity",
-      "Distance ÷ time"
+      "Isaac Newton",
+      "A meteorologist",
+      "A flower",
+      "A fish"
     ],
-    "correct": "Distance ÷ time",
-    "fact": "Speed equals distance divided by time — how far you go per unit of time.",
+    "correct": "Isaac Newton",
+    "fact": "Isaac Newton discovered the laws of motion.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g4-sci-110",
@@ -1482,26 +1482,26 @@
       "Plant food-making"
     ],
     "correct": "Breaking rocks into smaller pieces",
-    "fact": "Weathering breaks rocks into smaller pieces through wind, water, ice, or chemical change.",
+    "fact": "Weathering is when forces of nature break rocks down.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g4-sci-113",
-    "question": "Fossil fuels such as coal and oil…",
+    "question": "Fossil fuels such as coal and oil are…",
     "type": "multiple",
     "options": [
-      "Form over millions of years and are nonrenewable",
-      "Grow back every spring",
-      "Are made of pure oxygen",
-      "Fall from clouds as rain"
+      "Nonrenewable and cannot be used again once burned",
+      "Easy to replace in a day",
+      "The same as sunlight",
+      "Made of feathers"
     ],
-    "correct": "Form over millions of years and are nonrenewable",
-    "fact": "Coal, oil, and natural gas stored ancient plant and plankton energy. Once we burn them, they are gone on a human timescale.",
+    "correct": "Nonrenewable and cannot be used again once burned",
+    "fact": "Fossil fuels are nonrenewable. Once they are burned up, they cannot be used again.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "earth"
   },
   {
     "id": "g4-sci-115",
@@ -1594,7 +1594,7 @@
       "Swim"
     ],
     "correct": "Make food using sunlight",
-    "fact": "Photosynthesis is how green plants use sunlight, water, and carbon dioxide to make sugar food — and release oxygen.",
+    "fact": "Photosynthesis is how green plants use sunlight to make food. They also give off oxygen.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1674,7 +1674,7 @@
       "Stopping rain"
     ],
     "correct": "Breaking down dead material",
-    "fact": "Decomposers (fungi, bacteria, worms) break down dead plants and animals and recycle nutrients back into soil.",
+    "fact": "Decomposers such as mushrooms and mold break down dead material.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1777,35 +1777,35 @@
   },
   {
     "id": "g4-sci-134",
-    "question": "Why do coats help us in winter?",
+    "question": "Which word names a kind of feather?",
     "type": "multiple",
     "options": [
-      "They trap heat near our bodies",
-      "Keep you cool in summer",
-      "moonlight",
-      "To block all sunlight"
+      "Down",
+      "A gill",
+      "A root",
+      "A fault"
     ],
-    "correct": "They trap heat near our bodies",
-    "fact": "Coats trap a layer of warm air next to your body so heat escapes more slowly. That is insulation, like a bird’s feathers.",
+    "correct": "Down",
+    "fact": "Down is a kind of feather. Birds are the only animals with feathers.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g4-sci-135",
-    "question": "Why might a desert animal be light-colored?",
+    "question": "Which desert is the hottest in the world?",
     "type": "multiple",
     "options": [
-      "To fly to space",
-      "To make honey",
-      "To turn into ice",
-      "To stay cooler and blend in"
+      "The Sahara",
+      "The moon",
+      "A rainforest",
+      "A swamp"
     ],
-    "correct": "To stay cooler and blend in",
-    "fact": "Light colors reflect more sunlight, so a desert animal can stay cooler — and pale fur can also blend into sand.",
+    "correct": "The Sahara",
+    "fact": "The Sahara is the hottest desert in the world.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "earth"
   },
   {
     "id": "g4-sci-136",
@@ -1857,19 +1857,19 @@
   },
   {
     "id": "g4-sci-140",
-    "question": "Inherited trait example?",
+    "question": "Which gas is in the air besides oxygen?",
     "type": "multiple",
     "options": [
-      "A temporary cast",
-      "Eye color often",
-      "A haircut choice",
-      "A learned dance"
+      "Nitrogen",
+      "Iron",
+      "Marble",
+      "Granite"
     ],
-    "correct": "Eye color often",
-    "fact": "Inherited traits like eye color are passed from parents to children through genes.",
+    "correct": "Nitrogen",
+    "fact": "Air is made of oxygen, nitrogen, and other gases.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "living"
+    "category": "earth"
   },
   {
     "id": "g4-sci-fill001",
@@ -1905,7 +1905,7 @@
   },
   {
     "id": "g4-sci-fill003",
-    "question": "A producer in a food web is usually a…",
+    "question": "A producer in a food chain is usually a…",
     "type": "multiple",
     "options": [
       "Plant that makes its own food",
@@ -1914,7 +1914,7 @@
       "Mushroom that decomposes"
     ],
     "correct": "Plant that makes its own food",
-    "fact": "Producers (mostly plants) use sunlight to make sugar. Everything else in the web depends on that energy.",
+    "fact": "A producer in a food chain is usually a plant that makes its own food.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -1953,32 +1953,32 @@
   },
   {
     "id": "g4-sci-fill006",
-    "question": "Inherited traits are…",
+    "question": "Fossils are found in which kind of rock?",
     "type": "multiple",
     "options": [
-      "Learned in school",
-      "Passed from parents through genes",
-      "Caused by weather",
-      "Chosen each morning"
+      "Sedimentary rock",
+      "Only ice",
+      "Only feathers",
+      "Only clouds"
     ],
-    "correct": "Passed from parents through genes",
-    "fact": "Eye color and dimples are inherited. Riding a bike is learned — it is not in your DNA.",
+    "correct": "Sedimentary rock",
+    "fact": "Fossils are found in sedimentary rock that has hardened.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "living"
+    "category": "earth"
   },
   {
     "id": "g4-sci-fill007",
-    "question": "The heart’s job is to…",
+    "question": "How many body parts does an insect have?",
     "type": "multiple",
     "options": [
-      "Make bone",
-      "Pump blood through the body",
-      "Filter air",
-      "Digest food"
+      "Three",
+      "One",
+      "Eight",
+      "Ten"
     ],
-    "correct": "Pump blood through the body",
-    "fact": "The heart is a muscle that pushes blood so oxygen and nutrients reach cells.",
+    "correct": "Three",
+    "fact": "An insect has three body parts: the head, the thorax, and the abdomen.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -2017,16 +2017,16 @@
   },
   {
     "id": "g4-sci-fill010",
-    "question": "Which is a chemical change?",
+    "question": "Which of these is a simple machine?",
     "type": "multiple",
     "options": [
-      "Water freezing",
-      "Paper tearing",
-      "Wood burning into ash and smoke",
-      "Ice melting"
+      "A lever",
+      "A cloud",
+      "A petal",
+      "A moon phase"
     ],
-    "correct": "Wood burning into ash and smoke",
-    "fact": "Burning makes new substances (ash, gases). Melting and tearing are physical — the material is the same stuff.",
+    "correct": "A lever",
+    "fact": "A lever is a simple machine. It can help overcome weight.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -2129,16 +2129,16 @@
   },
   {
     "id": "g4-sci-fill017",
-    "question": "The skeletal system’s main jobs include…",
+    "question": "A vertebrate has what kind of skeleton?",
     "type": "multiple",
     "options": [
-      "Digesting lunch",
-      "Making bile",
-      "Pumping blood",
-      "Support, protection, and helping you move"
+      "An inside skeleton",
+      "No skeleton",
+      "Only feathers",
+      "Only bark"
     ],
-    "correct": "Support, protection, and helping you move",
-    "fact": "Bones hold you up, protect organs (skull, ribs), and work with muscles as levers so you can move.",
+    "correct": "An inside skeleton",
+    "fact": "A vertebrate has a backbone and an inside skeleton.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -2198,27 +2198,27 @@
     "options": [
       "A wild insult",
       "Impossible to check",
-      "Testable with an experiment or observation",
-      "The same as the conclusion before you start"
+      "Testable",
+      "Already the conclusion"
     ],
-    "correct": "Testable with an experiment or observation",
-    "fact": "If you cannot gather evidence for or against it, it is not a scientific hypothesis.",
+    "correct": "Testable",
+    "fact": "A hypothesis should be testable.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g4-sci-fill022",
-    "question": "The digestive system breaks food down so that…",
+    "question": "What helps a bird break up its food?",
     "type": "multiple",
     "options": [
-      "Nutrients can enter the blood and reach cells",
-      "Lungs fill with food",
-      "Bones grow ears",
-      "The brain stores sandwiches"
+      "A gizzard",
+      "A barometer",
+      "A magnet",
+      "A moon"
     ],
-    "correct": "Nutrients can enter the blood and reach cells",
-    "fact": "Chewing, stomach acid, and intestines turn food into molecules small enough to absorb.",
+    "correct": "A gizzard",
+    "fact": "A gizzard helps a bird break up its food.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -2234,7 +2234,7 @@
       "Coal"
     ],
     "correct": "Coal",
-    "fact": "Coal formed from ancient plants buried and cooked for millions of years. Once we burn it, it is gone on human timescales.",
+    "fact": "Coal is a fossil fuel. It is nonrenewable.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
