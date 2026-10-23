@@ -64,3 +64,7 @@ The printed max of 13.47 is `g5-eng-039` (“Semicolon can join…”). The long
 The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The word lists are the Dolch 220 and the Dolch nouns as printed at https://en.wikipedia.org/wiki/Dolch_word_list from Dolch 1936 and Dolch 1948. Curriculum words were left outside the Dolch lists.
 
 The schema test is run once after grade 6. The result goes in the pull request body.
+
+## Second pass
+
+`g5-eng-035` asked which sentence uses italics or quotes for a short story in academic style. The grade 5 page puts a short story in quotation marks and underlines a book. The stem is now “Which sentence marks a short story title correctly?” The keyed answer stays I read “The Lottery” last night. The fact still says short stories take quotation marks and a book title is underlined. The other items left for Logan stayed.
