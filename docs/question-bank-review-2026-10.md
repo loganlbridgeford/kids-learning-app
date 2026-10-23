@@ -1,0 +1,232 @@
+# Question bank review, October 2026
+
+This note is for Logan. It covers the six open question-bank pull requests. The counts come from the review receipts on those branches. Counts overlap. One question can sit in more than one column, and a later recheck can touch a question that was already counted.
+
+Kindergarten is the `prek` files. The stored grade id is still `prek`. Kid-facing text says Kindergarten.
+
+## What shipped
+
+None of these pull requests are merged.
+
+- [Pull request 11](https://github.com/loganlbridgeford/kids-learning-app/pull/11), `question-bank/wrong-fact-pilot`. Kindergarten math.
+- [Pull request 12](https://github.com/loganlbridgeford/kids-learning-app/pull/12), `question-bank/math`. Math for grades 1 through 6.
+- [Pull request 13](https://github.com/loganlbridgeford/kids-learning-app/pull/13), `question-bank/science`. Science, kindergarten through grade 6.
+- [Pull request 14](https://github.com/loganlbridgeford/kids-learning-app/pull/14), `question-bank/english`. English, kindergarten through grade 6.
+- [Pull request 15](https://github.com/loganlbridgeford/kids-learning-app/pull/15), `question-bank/history`. History, kindergarten through grade 6. On screen this subject is Social Studies.
+- [Pull request 16](https://github.com/loganlbridgeford/kids-learning-app/pull/16), `question-bank/reading`. Reading, kindergarten through grade 6.
+
+`wrongFact` is the optional string beside `fact`. A correct Learn answer and a correct Test answer still show the fun fact. A wrong answer shows Why.
+
+## Counts
+
+There are 35 banks and 5,552 questions. Kindergarten math is the receipt on pull request 11. Math for grades 1 through 6 is the receipts on pull request 12. The other subjects are the receipts on pull requests 13 through 16.
+
+A cell written as `2 + 3` means the receipt's first count, plus a later recheck noted in that same receipt. The note under the table says which questions those added numbers are.
+
+Kindergarten math does not use the same count labels. That receipt says the bank has 75 questions, a K5 pass replaced 5, and a later recheck rewrote 2 fun facts. It does not give totals for accuracy fixes, `wrongFact` added, or reading-level rewrites, so those cells say "not listed." The 5 replacements are curriculum-fit changes: side-count items became subtraction and the number zero. `wrongFact` was left off the 5 new items and the 2 rewritten facts because each fact states the answer.
+
+| Grade | Subject | Questions reviewed | Accuracy fixes | Fun facts rewritten | wrongFact added | Reading-level rewrites | Curriculum-fit changes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Kindergarten | Math | 75 | not listed | 2 | not listed | not listed | 5 |
+| 1 | Math | 90 | 82 | 65 | 0 | 0 | 0 |
+| 2 | Math | 120 | 2 + 3 | 11 + 2 | 3 | 5 | 5 |
+| 3 | Math | 291 | 1 | 1 | 0 | 0 | 0 |
+| 4 | Math | 293 | 0 | 0 | 1 | 0 | 0 |
+| 5 | Math | 276 | 10 + 1 | 10 | 0 | 0 | 0 |
+| 6 | Math | 262 | 0 + 1 | 0 | 1 | 0 | 0 |
+| Kindergarten | Science | 75 | 0 | 43 | 0 | 0 | 43 |
+| 1 | Science | 80 | 0 | 55 | 32 | 58 | 42 |
+| 2 | Science | 100 | 0 + 1 | 53 | 0 | 11 | 42 |
+| 3 | Science | 150 | 2 | 58 | 0 | 4 | 52 |
+| 4 | Science | 152 | 1 | 49 | 0 | 4 | 46 |
+| 5 | Science | 165 | 1 | 46 | 0 | 2 | 46 |
+| 6 | Science | 170 | 0 + 3 | 160 | 0 | 0 | 160 |
+| Kindergarten | English | 93 | 0 | 7 | 0 | 2 | 7 |
+| 1 | English | 98 | 8 + 3 | 31 + 1 | 3 | 12 | 23 |
+| 2 | English | 119 | 7 | 24 | 0 | 12 | 17 |
+| 3 | English | 203 | 1 | 14 | 0 | 3 | 13 |
+| 4 | English | 212 | 5 + 2 | 12 + 2 | 1 | 15 | 7 |
+| 5 | English | 217 | 18 | 47 | 2 | 11 | 39 |
+| 6 | English | 242 | 3 | 28 | 0 | 0 | 27 |
+| Kindergarten | History | 78 | 0 | 50 | 0 | 0 | 50 |
+| 1 | History | 85 | 1 | 10 | 2 | 0 | 9 |
+| 2 | History | 123 | 1 | 25 | 2 | 0 | 24 |
+| 3 | History | 228 | 0 | 0 | 3 | 0 | 0 |
+| 4 | History | 234 | 1 | 1 | 1 | 0 | 0 |
+| 5 | History | 252 | 1 | 162 | 0 | 0 | 161 |
+| 6 | History | 234 | 0 | 46 | 0 | 0 | 46 |
+| Kindergarten | Reading | 75 | 4 | 55 | 6 | 33 | 41 |
+| 1 | Reading | 80 | 11 | 61 | 0 | 40 | 50 |
+| 2 | Reading | 100 | 16 | 36 | 0 | 24 | 25 |
+| 3 | Reading | 120 | 31 + 1 | 60 | 0 | 0 | 47 |
+| 4 | Reading | 140 | 25 | 50 | 0 | 0 | 30 |
+| 5 | Reading | 160 | 24 | 48 | 0 | 0 | 29 |
+| 6 | Reading | 160 | 0 + 3 | 69 | 0 | 0 | 69 |
+
+Grade 5 history also left 45 questions unverified. Grade 6 history left 173 unverified. Those are not in the change columns.
+
+Later rechecks, from the receipt notes:
+
+- Kindergarten math: `prek-math-056` and `prek-math-065`. The fun fact had been "Twins can be the same age." The facts now say "5 and 5 are the same." and "7 and 7 are the same."
+- Grade 2 math: two wrong facts (`g2-math-054`, `g2-math-063`) and one dual answer (`g2-math-038`). `g2-math-054` had already been rewritten once, so it is inside the 11 and inside the added 2.
+- Grade 5 math: `g5-math-195`. Two choices were the same amount.
+- Grade 6 math: `g6-math-046`. Two choices were the same amount.
+- Kindergarten science: `prek-sci-051` lost a `wrongFact` because the fun fact already says a lamb is a baby sheep. That did not add a column.
+- Grade 2 science: `g2-sci-066`. The answer had called recycling "Reusing materials."
+- Grade 6 science: `g6-scie-n063`, `g6-scie-n075`, and `g6-scie-n076`. Those three were already inside the 160 fun-fact rewrites.
+- Grade 1 English: `g1-eng-020` and `g1-eng-051` had two right answers. `g1-eng-077` had a fact that did not match the question.
+- Grade 3 English: the recheck changed no question text.
+- Grade 4 English: `g4-eng-027` and `g4-eng-127`. The facts had named the wrong skill.
+- Grade 5 English: the stem of `g5-eng-035` was rewritten. That item is already inside the 18 accuracy fixes. The stem is now "Which sentence marks a short story title correctly?"
+- Grade 6 English: the fact on `g6-engl-n089` was hard to read ("To or at at the end.") and was rewritten. That item is already inside the 28 fun-fact rewrites.
+- Grade 1 history: the fun fact on `g1-hist-057` had pasted the answer into the sentence. It was repaired. It stays inside the 10.
+- Grade 2 history: the stem of `g2-hist-019` no longer says "(simple)." It stays inside the 1 accuracy fix.
+- Grade 5 history: 13 fun facts had pasted a capital into the middle of the sentence. They were cleaned. They stay inside the 162.
+- Grade 6 history: 12 fun facts had the same pasted-capital problem. They stay inside the 46.
+- Grade 3 reading: `g3-read-101`. "Frogs eat bugs" did not support "Frogs live in ponds." The detail is now "Frogs lay eggs in ponds."
+- Grade 6 reading: `g6-read-n022`, `g6-read-n056`, and `g6-read-n123`.
+
+## Before and after
+
+| Id | Before | After |
+| --- | --- | --- |
+| prek-math-009 | Which shape has 4 sides that match? Answer Square. | What is 5 minus 5? Answer 0. The fact says "5 minus 5 is 0." |
+| prek-math-056, prek-math-065 | Fun fact: "Twins can be the same age." | "5 and 5 are the same." and "7 and 7 are the same." |
+| g1-math-001 | What number comes after 3? Choices included 5. | What number is just after 3? |
+| g5-math-036 | The fact said 1 divided by 2 equals 4. | The fact says one half of 8 is 4: split 8 into 2 groups of 4, then take 1. |
+| g2-math-038 | Perimeter of a 6 by 3 rectangle. The area and the perimeter were both 18. | Perimeter of a 5 by 4 rectangle. The distance around is 18. The area is 20. |
+| g5-math-195 | Choices included 9 and 27/3. 27/3 equals 9. | 27/3 is now 18. Only 6 is the area. |
+| g6-math-046 | Choices included 1/9 and 2/18. Those are the same amount. | 2/18 is now 12. Only 4 is the quotient. |
+| g4-sci-035 | The fact said plants eat light. | Photosynthesis is how green plants make food. |
+| g5-eng-035 | The stem asked which sentence uses italics or quotes for a short story in academic style. | "Which sentence marks a short story title correctly?" |
+| g2-sci-066 | Recycling was "Reusing materials." | "Turning used materials into new things." |
+
+## Abeka sources
+
+Kindergarten was rechecked against K5, not K4. Kindergarten math used the K5 Numbers section. Kindergarten science used the K5 Science section. Kindergarten English, reading, and history used the K5 language, phonics, reading, and Social Studies lines. The receipts say so.
+
+Every receipt cites the page that links to the single-grade files: https://www.abeka.com/homeschool/scopeandsequence.aspx
+
+Kindergarten math also cites:
+
+- Homeschool K5 scope and sequence (2025): https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/Detailed_IndividualPDFs/2025/k5-ScopeandSequence2025.pdf
+- Christian school K5 scope and sequence (2026): https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/SchoolSS/2026/k5.pdf
+
+Kindergarten history also cites the Christian school scope (2025): https://static.abeka.com/ABeka/InteractivePDF/SchoolCatalog/2025-Scope-and-Sequence/CS-Scope-and-Sequence-2025.pdf
+
+Kindergarten science, reading, and history cite the same 2025 homeschool K5 file as kindergarten math. The kindergarten science receipt says the Christian school scope file was not opened.
+
+English cites the 2026 single-grade files:
+
+- K5: https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/2026/k5.pdf
+- Grade 1: https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/2026/grade1.pdf
+- Grade 2: https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/2026/grade2.pdf
+- Grade 3: https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/2026/grade3.pdf
+- Grade 4: https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/2026/grade4.pdf
+- Grade 5: https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/2026/grade5.pdf
+- Grade 6: https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/2026/grade6.pdf
+
+Math for grades 1 through 6, science for grades 1 through 6, and reading for grades 1 through 6 cite the 2025 single-grade files. The pattern is `g1-ScopeandSequence2025.pdf` through `g6-ScopeandSequence2025.pdf` in https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/Detailed_IndividualPDFs/2025/
+
+Several of those receipts also cite the combined homeschool book (2025): https://static.abeka.com/Abeka/InteractivePDF/ScopeSequence/HomeschoolSS/HomeschoolScopeandSequence2025.pdf
+
+History for grades 1 through 6 cites that same combined book, not the single-grade files. The receipts name the course on the page they used: Grade 1 History and Geography, Grade 2 Our America, Grade 3 Our American Heritage, Grade 4 The History of Our United States, Grade 5 Eastern Hemisphere, and Grade 6 New World History and Geography.
+
+Two source files are unverified because the receipts say they were not extracted on the review machine:
+
+- Grade 3 and grade 4 math single-grade files. Those reviews used the combined book.
+- The combined book, for grade 5 and grade 6 math. Those reviews used the single-grade arithmetic files.
+
+Unverified questions were left as written. The large sets are grade 5 history (45) and grade 6 history (173). Grade 5 history left map and research words the page does not define, details beyond the printed line, and capital cities the geography study says to memorize but does not print. Grade 6 history left New World, United States, map, and economics items because the page does not print the specific claim. They are not the ancient-world set, which was moved out.
+
+Smaller sets are marked unverified in the other receipts. The usual reason is that the page names a nearby skill, or names the lesson, and does not print the detail in the question. Those items were not rewritten. The open choices are in the last section.
+
+## Readability
+
+The grade level is the Flesch-Kincaid grade level from Kincaid and others, 1975. The word lists are the Dolch 220 and the Dolch nouns as printed at https://en.wikipedia.org/wiki/Dolch_word_list from Dolch 1936 and Dolch 1948.
+
+Each receipt printed two grade scores. Printed digits count each numeral as one syllable. Spoken numerals use the spoken syllable count, so 17 counts as three. It also printed three Dolch shares: pre-primer and primer, the Dolch 220 service words, and the Dolch 220 plus the noun list.
+
+The table uses the printed-digit score. Grade 2 math uses the scores printed after the two fact edits.
+
+| Grade | Subject | Printed mean | Printed median | Dolch pre-primer and primer | Dolch 220 | Dolch 220 plus nouns |
+| --- | --- | --- | --- | --- | --- | --- |
+| Kindergarten | Math | -0.68 | -0.47 | 41.0% | 65.6% | 65.9% |
+| 1 | Math | 0.30 | -0.07 | 39.5% | 49.1% | 49.1% |
+| 2 | Math | 0.80 | 0.53 | 43.8% | 56.2% | 57.6% |
+| 3 | Math | 0.62 | 0.53 | 37.8% | 55.8% | 57.6% |
+| 4 | Math | 0.04 | 0.08 | 38.8% | 55.7% | 57.8% |
+| 5 | Math | 0.17 | 0.53 | 36.2% | 54.6% | 55.4% |
+| 6 | Math | 0.69 | 0.54 | 38.1% | 53.5% | 54.7% |
+| Kindergarten | Science | 1.51 | 1.47 | 37.3% | 52.1% | 65.0% |
+| 1 | Science | 2.34 | 2.28 | 34.1% | 49.7% | 56.7% |
+| 2 | Science | 4.81 | 4.45 | 32.0% | 44.0% | 48.7% |
+| 3 | Science | 5.83 | 5.68 | 29.5% | 41.9% | 46.8% |
+| 4 | Science | 6.19 | 6.13 | 30.0% | 43.1% | 47.7% |
+| 5 | Science | 6.83 | 6.74 | 28.6% | 40.1% | 44.5% |
+| 6 | Science | 4.66 | 4.73 | 36.3% | 46.8% | 55.0% |
+| Kindergarten | English | 0.96 | 1.20 | 40.6% | 51.6% | 62.5% |
+| 1 | English | 2.41 | 2.56 | 36.4% | 47.4% | 54.4% |
+| 2 | English | 3.43 | 3.27 | 37.6% | 49.4% | 53.2% |
+| 3 | English | 3.21 | 2.66 | 37.1% | 48.1% | 51.8% |
+| 4 | English | 4.29 | 3.83 | 36.5% | 46.9% | 50.5% |
+| 5 | English | 5.24 | 4.96 | 34.4% | 44.8% | 47.1% |
+| 6 | English | 4.71 | 4.49 | 35.9% | 46.4% | 48.6% |
+| Kindergarten | History | 2.85 | 2.58 | 40.9% | 50.8% | 56.5% |
+| 1 | History | 6.16 | 6.80 | 31.7% | 41.9% | 44.5% |
+| 2 | History | 6.61 | 6.28 | 32.5% | 42.6% | 44.6% |
+| 3 | History | 7.58 | 7.26 | 32.1% | 40.9% | 41.9% |
+| 4 | History | 8.06 | 7.98 | 29.3% | 39.5% | 40.7% |
+| 5 | History | 5.78 | 5.62 | 34.1% | 45.2% | 46.8% |
+| 6 | History | 8.04 | 7.90 | 30.7% | 41.4% | 42.9% |
+| Kindergarten | Reading | 0.25 | -0.04 | 44.1% | 54.4% | 62.6% |
+| 1 | Reading | 1.82 | 1.70 | 41.4% | 52.8% | 58.3% |
+| 2 | Reading | 5.66 | 6.27 | 36.7% | 48.1% | 51.0% |
+| 3 | Reading | 6.26 | 6.78 | 35.5% | 46.0% | 47.8% |
+| 4 | Reading | 6.79 | 7.12 | 35.9% | 45.7% | 47.3% |
+| 5 | Reading | 7.05 | 7.19 | 35.1% | 45.1% | 46.6% |
+| 6 | Reading | 7.69 | 7.67 | 35.6% | 46.6% | 48.0% |
+
+Spoken scores match the printed scores when the bank has no numerals. On math, spoken scores sit higher because the numerals are spoken aloud. Grade 1 math has a printed mean of 0.30 and a spoken mean of 2.57. Grade 3 math has a spoken max of 14.68 on a subtraction fact whose printed score is not in the hardest printed list. History spoken scores sit a little above the printed scores.
+
+The receipts left the high scores when the long words are the lesson words. Examples they name: centimeters and kilometers, protractor, evaporation and condensation, personification, semicolon, and short history lines such as July 4. Reading for grades 2 through 6 has a median around 6 to 8 because the stems are short and the topic words are long. Those questions were left.
+
+## Verification
+
+This section uses the rerun on the local scratch branch `scratch/question-bank-verify-2`. That branch was not pushed.
+
+Scratch HEAD: `5088ea2c69e2ce03b04e283a78ac7716165e66db`
+
+The merge order was `origin/main`, then pull requests 11, 12, 13, 14, 15, and 16. Git reported no conflicts.
+
+Pins:
+
+- Pull request 11, `question-bank/wrong-fact-pilot`: `09f6bcd69096b6819117981a0c932b696c36a850`
+- Pull request 12, `question-bank/math`: `20f917b315017fe331b43727fcfdf0c528f24fec`
+- Pull request 13, `question-bank/science`: `4b3af2302cf60d5169c9849fd67fd3d7646eecb4`
+- Pull request 14, `question-bank/english`: `67034b1dc259aa6b89873daff95f3b62644c51be`
+- Pull request 15, `question-bank/history`: `4d4fef9cc0e5f1e34035a625f7b012c5817fc9f5`
+- Pull request 16, `question-bank/reading`: `82a9de0187c8a7f0a4a82c066da81b67a30277e3`
+
+All 8 `scripts/test-*.mjs` scripts exited 0. That includes the schema test (35 banks, 5,552 questions), the access test, the uniqueness test, and the prek profile test.
+
+Headless Chrome opened the static `index.html` from that scratch worktree. The matrix was 105 cells: 7 grades times 5 subjects times Learn, Test, and Family Quiz Night. All 105 loaded a question. Pass 105. Fail 0. Every wrong answer showed Why. Every Learn and Test correct answer showed Fun Fact. A profile saved as `prek` still loaded, and the picker said Kindergarten. Console errors: none.
+
+A correct answer in Family Quiz Night shows Yes and Correct and no fun fact. That behavior is unchanged from before this review. It is an open question below. It is not a failed cell.
+
+## Left for Logan
+
+Family Quiz Night, on a correct answer, shows Yes and Correct and does not show the fun fact. Wrong family answers do show Why. Say if a correct family answer should show the fun fact too. The code was left as it is.
+
+Memorial Day was left alone. The grade 2 page says May 30. The bank says the last Monday in May. The grade 5 and grade 6 history receipts both say this.
+
+Grade 5 history left 45 questions unverified. Grade 6 history left 173 questions unverified. The pages do not print those claims, so no replacement was written over them.
+
+Other decisions already in the receipts:
+
+- Kindergarten math. Adding 1 is still the only addition drill. K5 also lists combination families 1 through 10. Say if 2 + 3 and the other families should come back. Time, coins, the calendar, one half, and skip counting are on the K5 pages and are not in this bank. Side counts, corner counts, the stop-sign octagon, adding zero, and subtracting zero stay out. `docs/abeka-grade-fit.md` lists one fourth for Kindergarten. The 2025 and 2026 K5 pages list one half. That doc was not edited. `scripts/_qa-prek-g1.md` and `scripts/_ship-fn-flow.md` still say Pre-K. Say if those old notes should say Kindergarten. `prek-math-075` asks what color comes next in red, blue, red, blue. Say if that color pattern should change. Many other fun facts are short tips, such as "Count on your hands." The specific reason is in `wrongFact`.
+- Grades 1 through 6 math. Say if the grade 1 check word "returns" should become "is," and if the nine additions with zero and the number before 1 should leave. Say if grade 2 should put back 8 times 4, 9 times 4, 24 divided by 6, and 16 divided by 4, and if area should come back. The 24-hour day, the 60-minute hour, expanded form, arrays, and the number line are unverified. Say if grade 3 rounding to the nearest hundred should leave, and if the greater-than items should drop the sum and the difference from the choices. Say if grade 4 nearest thousand, a straight angle, and the 180 degree triangle should leave, and if the measure conversions should wait. Say if grade 5 even and odd should leave, if the measure ratios should wait, and if "2ths" should become "halves." Say if grade 6 should drop the statistical question, absolute value, quadrants, inequalities, surface area, and the cube net. Say if mode and volume should stay as grade 5 review, and if the Pythagorean sentence on `g6-math-168` should come off.
+- Science. Say if the kindergarten questions "Who cares for the animals?" and "Who designed your body?" should leave the science bank, and if magnets, rest, exercise, and the germs line should leave. They sit on the same K5 file, outside the Science heading. The unverified kindergarten rows can be cut if the bank should use only words the K5 science page names. Say if grade 1 health-reader items (sleep, washing hands, breathing) and unnamed examples (fish, cows, apples, rain, snow, the moon) should leave. Say if grade 2 photosynthesis, metamorphosis, and adaptation should leave, and if the Mars color, Pluto, elephant trunks, and magnet iron should leave. Say if grade 3 igneous, sedimentary, and metamorphic should leave, along with the unverified examples (Mars is red, 365 days, 24 hours, Pluto, iron, copper, rubber, feathers, mammal hair and milk, and the frog and snake details). The grade 3 bank stays at 150 questions. The scope page calls the science text a 120-lesson course followed by health, and no true duplicate was dropped. Say if grade 4 fossil-fuel questions should mention time at all. The page does not. It lists creation in six days and the worldwide Flood, and it says fossil fuels cannot be used again once burned. The unverified grade 4 examples are Mars is red, 365 days, 23.5 degrees, Pluto, iron, copper, rubber, and the salt and sugar mixtures. Say if the grade 5 speed equation and F = m times a should leave, if pH questions should keep the number 7, and if oxygen and carbon dioxide should come back from the health book. Say if grade 6 should keep the Portuguese man-of-war grouped with jellyfish, put the bald cypress and the cedar of Lebanon back with the scope-line groupings, use Choosing Good Health for body topics, use harder choices on the recognition questions, and drop water's H2O formula and density = mass / volume. The unverified ordinary meanings are one day, about one year, third planet, moon-phase lighting, light-year as distance, backbone, deciduous, and evergreen.
+- English. Kindergarten did not put back the sight words to, do, and of, because they were not in the bank before the K4 pass. Spelling of number words stayed out of this English bank. The K5 reading pages also name ch, th, ou, blends such as st and bl, and words that end with two different consonants. Those were not added. Unverified and left in place: spaces between words, first letter, last letter, and counting letters. Grades 1 and 6 leave articles a and an unverified. The grade 1 through grade 6 language pages that were checked do not name them. Grade 5 leaves tone, formal wording, central idea, paraphrase with a citation, and whom unverified. Grade 6 also leaves paraphrase and dangling or misplaced modifiers unverified.
+- History. Kindergarten now follows K5 Social Studies. The earlier pass followed K4. Say if skills, health, or music on the same K5 file should come back, and if you want a biography line the page does not print. Claims that were not put back include the White House, 50 stars, 13 stripes, and flag-color meanings. Grade 1 holidays on the page are Presidents' Day and Thanksgiving. Veterans Day, Memorial Day, Flag Day, and Labor Day are named in grade 2. New Year's Day, Christmas, and Martin Luther King Jr. Day are not on the grade 1 lines. The flag-color fact is still valor, purity, and justice. The page does not print those words. Grade 2: three branches, the Bill of Rights, the Constitution, Jamestown, and Sacagawea are later-grade lines. Martin Luther King Jr. and Rosa Parks are not on the grade 2 people list. Jackie Robinson and Jim Thorpe are. The page says five oceans. The bank still has "What is culture (simple)?" Grade 3 is a biography course, Our American Heritage, and the bank also has a large civics set. Say if those civics items should be swapped for the named biographies. Grade 4: the ocean fact now includes the Arctic coast of Alaska. Say if this grade should name only the Atlantic and Pacific.
+- Reading. Say if the skills that left a grade should come back. Kindergarten lost real versus pretend, main character, predict, and syllables. Grade 1 lost fiction, nonfiction, biography, main idea, predict, fact and opinion, point of view, mood, and theme. Grade 2 lost point of view, metaphor, simile, theme, mood, and biography. Grade 3 lost metaphor, first and third person, narrator, mood, theme, hyperbole, and foreshadowing. Grade 4 lost personification, flashback, irony, protagonist, and antagonist. Foreshadowing stayed. Grade 5 lost antagonist, tone, motif, and allusion. Grade 6 lost satire, propaganda, sources, websites, motif, allusion, and antagonist. Syllable counting left the grade 4 and grade 5 reading banks. Say if it should stay with phonics instead. Grades 2 through 6 ask if the short definition stems should become short passages, because the median grade level is about 6 to 8. Items marked unverified and left in place include, by grade: kindergarten left to right, top left, "words are made of letters," and "ask a grown-up"; grade 1 caption, nursery rhyme, retell, and the cover and left-to-right items; and, in the upper grades, inform, entertain, persuade, caption, glossary, illustrator, chronological order, conflict, and (grade 6) memoir, round and flat characters, and omniscient or limited point of view.
