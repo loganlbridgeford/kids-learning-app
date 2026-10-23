@@ -1,7 +1,7 @@
 [
   {
     "id": "g1-math-001",
-    "question": "What number comes after 3?",
+    "question": "What number is just after 3?",
     "type": "multiple",
     "options": [
       "3",
@@ -26,14 +26,14 @@
       "7"
     ],
     "correct": "8",
-    "fact": "1 + 7 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 7 returns 1.",
+    "fact": "1 + 7 = 8. Check backward: 8 minus 7 returns 1.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
   },
   {
     "id": "g1-math-003",
-    "question": "What number comes after 1?",
+    "question": "What number is just after 1?",
     "type": "multiple",
     "options": [
       "2",
@@ -58,7 +58,7 @@
       "12"
     ],
     "correct": "10",
-    "fact": "6 + 4 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 4 returns 6.",
+    "fact": "6 + 4 = 10. Check backward: 10 minus 4 returns 6.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -74,7 +74,7 @@
       "10"
     ],
     "correct": "9",
-    "fact": "5 + 4 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 4 returns 5.",
+    "fact": "5 + 4 = 9. Check backward: 9 minus 4 returns 5.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -90,7 +90,7 @@
       "10"
     ],
     "correct": "10",
-    "fact": "7 + 3 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 3 returns 7.",
+    "fact": "7 + 3 = 10. Check backward: 10 minus 3 returns 7.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -122,7 +122,7 @@
       "5"
     ],
     "correct": "6",
-    "fact": "5 + 1 = 6. Line the ones up with the ones and the tens with the tens. Check backward: 6 minus 1 returns 5.",
+    "fact": "5 + 1 = 6. Check backward: 6 minus 1 returns 5.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -145,7 +145,7 @@
   },
   {
     "id": "g1-math-010",
-    "question": "What number comes before 3?",
+    "question": "What number is just before 3?",
     "type": "multiple",
     "options": [
       "2",
@@ -170,7 +170,7 @@
       "9"
     ],
     "correct": "8",
-    "fact": "5 + 3 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 3 returns 5.",
+    "fact": "5 + 3 = 8. Check backward: 8 minus 3 returns 5.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -186,14 +186,14 @@
       "12"
     ],
     "correct": "12",
-    "fact": "5 + 7 = 12. Line the ones up with the ones and the tens with the tens. Check backward: 12 minus 7 returns 5.",
+    "fact": "5 + 7 = 12. Check backward: 12 minus 7 returns 5.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
   },
   {
     "id": "g1-math-013",
-    "question": "What number comes before 5?",
+    "question": "What number is just before 5?",
     "type": "multiple",
     "options": [
       "5",
@@ -218,7 +218,7 @@
       "13"
     ],
     "correct": "13",
-    "fact": "5 + 8 = 13. Line the ones up with the ones and the tens with the tens. Check backward: 13 minus 8 returns 5.",
+    "fact": "5 + 8 = 13. Check backward: 13 minus 8 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -234,7 +234,7 @@
       "8"
     ],
     "correct": "6",
-    "fact": "0 + 6 = 6. Line the ones up with the ones and the tens with the tens. Check backward: 6 minus 6 returns 0.",
+    "fact": "0 + 6 = 6. Check backward: 6 minus 6 returns 0.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -250,7 +250,7 @@
       "6"
     ],
     "correct": "5",
-    "fact": "1 + 4 = 5. Line the ones up with the ones and the tens with the tens. Check backward: 5 minus 4 returns 1.",
+    "fact": "1 + 4 = 5. Check backward: 5 minus 4 returns 1.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -266,7 +266,7 @@
       "9"
     ],
     "correct": "9",
-    "fact": "0 + 9 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 9 returns 0.",
+    "fact": "0 + 9 = 9. Check backward: 9 minus 9 returns 0.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -282,7 +282,7 @@
       "13"
     ],
     "correct": "11",
-    "fact": "4 + 7 = 11. Line the ones up with the ones and the tens with the tens. Check backward: 11 minus 7 returns 4.",
+    "fact": "4 + 7 = 11. Check backward: 11 minus 7 returns 4.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -298,14 +298,14 @@
       "12"
     ],
     "correct": "12",
-    "fact": "4 + 8 = 12. Line the ones up with the ones and the tens with the tens. Check backward: 12 minus 8 returns 4.",
+    "fact": "4 + 8 = 12. Check backward: 12 minus 8 returns 4.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
   },
   {
     "id": "g1-math-020",
-    "question": "What number comes before 8?",
+    "question": "What number is just before 8?",
     "type": "multiple",
     "options": [
       "6",
@@ -330,7 +330,7 @@
       "6"
     ],
     "correct": "7",
-    "fact": "0 + 7 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 7 returns 0.",
+    "fact": "0 + 7 = 7. Check backward: 7 minus 7 returns 0.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -346,7 +346,7 @@
       "5"
     ],
     "correct": "6",
-    "fact": "4 + 2 = 6. Line the ones up with the ones and the tens with the tens. Check backward: 6 minus 2 returns 4.",
+    "fact": "4 + 2 = 6. Check backward: 6 minus 2 returns 4.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -362,7 +362,7 @@
       "11"
     ],
     "correct": "11",
-    "fact": "2 + 9 = 11. Line the ones up with the ones and the tens with the tens. Check backward: 11 minus 9 returns 2.",
+    "fact": "2 + 9 = 11. Check backward: 11 minus 9 returns 2.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -378,7 +378,7 @@
       "11"
     ],
     "correct": "10",
-    "fact": "3 + 7 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 7 returns 3.",
+    "fact": "3 + 7 = 10. Check backward: 10 minus 7 returns 3.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -394,14 +394,14 @@
       "5"
     ],
     "correct": "6",
-    "fact": "1 + 5 = 6. Line the ones up with the ones and the tens with the tens. Check backward: 6 minus 5 returns 1.",
+    "fact": "1 + 5 = 6. Check backward: 6 minus 5 returns 1.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
   },
   {
     "id": "g1-math-026",
-    "question": "What number comes after 5?",
+    "question": "What number is just after 5?",
     "type": "multiple",
     "options": [
       "7",
@@ -426,7 +426,7 @@
       "7"
     ],
     "correct": "6",
-    "fact": "3 + 3 = 6. Line the ones up with the ones and the tens with the tens. Check backward: 6 minus 3 returns 3.",
+    "fact": "3 + 3 = 6. Check backward: 6 minus 3 returns 3.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -458,14 +458,14 @@
       "9"
     ],
     "correct": "9",
-    "fact": "1 + 8 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 8 returns 1.",
+    "fact": "1 + 8 = 9. Check backward: 9 minus 8 returns 1.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
   },
   {
     "id": "g1-math-030",
-    "question": "What number comes after 9?",
+    "question": "What number is just after 9?",
     "type": "multiple",
     "options": [
       "8",
@@ -506,14 +506,14 @@
       "16"
     ],
     "correct": "15",
-    "fact": "7 + 8 = 15. Line the ones up with the ones and the tens with the tens. Check backward: 15 minus 8 returns 7.",
+    "fact": "7 + 8 = 15. Check backward: 15 minus 8 returns 7.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
   },
   {
     "id": "g1-math-033",
-    "question": "What number comes after 2?",
+    "question": "What number is just after 2?",
     "type": "multiple",
     "options": [
       "3",
@@ -538,14 +538,14 @@
       "8"
     ],
     "correct": "9",
-    "fact": "2 + 7 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 7 returns 2.",
+    "fact": "2 + 7 = 9. Check backward: 9 minus 7 returns 2.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
   },
   {
     "id": "g1-math-035",
-    "question": "What number comes after 4?",
+    "question": "What number is just after 4?",
     "type": "multiple",
     "options": [
       "3",
@@ -570,7 +570,7 @@
       "4"
     ],
     "correct": "5",
-    "fact": "5 + 0 = 5. Line the ones up with the ones and the tens with the tens. Check backward: 5 minus 0 returns 5.",
+    "fact": "5 + 0 = 5. Check backward: 5 minus 0 returns 5.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -586,7 +586,7 @@
       "9"
     ],
     "correct": "7",
-    "fact": "6 + 1 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 1 returns 6.",
+    "fact": "6 + 1 = 7. Check backward: 7 minus 1 returns 6.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -602,7 +602,7 @@
       "17"
     ],
     "correct": "15",
-    "fact": "6 + 9 = 15. Line the ones up with the ones and the tens with the tens. Check backward: 15 minus 9 returns 6.",
+    "fact": "6 + 9 = 15. Check backward: 15 minus 9 returns 6.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -618,7 +618,7 @@
       "16"
     ],
     "correct": "14",
-    "fact": "5 + 9 = 14. Line the ones up with the ones and the tens with the tens. Check backward: 14 minus 9 returns 5.",
+    "fact": "5 + 9 = 14. Check backward: 14 minus 9 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -634,7 +634,7 @@
       "5"
     ],
     "correct": "6",
-    "fact": "2 + 4 = 6. Line the ones up with the ones and the tens with the tens. Check backward: 6 minus 4 returns 2.",
+    "fact": "2 + 4 = 6. Check backward: 6 minus 4 returns 2.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -650,7 +650,7 @@
       "15"
     ],
     "correct": "14",
-    "fact": "7 + 7 = 14. Line the ones up with the ones and the tens with the tens. Check backward: 14 minus 7 returns 7.",
+    "fact": "7 + 7 = 14. Check backward: 14 minus 7 returns 7.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -666,7 +666,7 @@
       "7"
     ],
     "correct": "7",
-    "fact": "7 + 0 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 0 returns 7.",
+    "fact": "7 + 0 = 7. Check backward: 7 minus 0 returns 7.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -682,7 +682,7 @@
       "10"
     ],
     "correct": "10",
-    "fact": "5 + 5 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 5 returns 5.",
+    "fact": "5 + 5 = 10. Check backward: 10 minus 5 returns 5.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -714,7 +714,7 @@
       "7"
     ],
     "correct": "5",
-    "fact": "2 + 3 = 5. Line the ones up with the ones and the tens with the tens. Check backward: 5 minus 3 returns 2.",
+    "fact": "2 + 3 = 5. Check backward: 5 minus 3 returns 2.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -746,7 +746,7 @@
       "9"
     ],
     "correct": "9",
-    "fact": "3 + 6 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 6 returns 3.",
+    "fact": "3 + 6 = 9. Check backward: 9 minus 6 returns 3.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -762,7 +762,7 @@
       "9"
     ],
     "correct": "8",
-    "fact": "4 + 4 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 4 returns 4.",
+    "fact": "4 + 4 = 8. Check backward: 8 minus 4 returns 4.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -778,7 +778,7 @@
       "10"
     ],
     "correct": "8",
-    "fact": "6 + 2 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 2 returns 6.",
+    "fact": "6 + 2 = 8. Check backward: 8 minus 2 returns 6.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -794,7 +794,7 @@
       "9"
     ],
     "correct": "9",
-    "fact": "6 + 3 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 3 returns 6.",
+    "fact": "6 + 3 = 9. Check backward: 9 minus 3 returns 6.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -810,7 +810,7 @@
       "15"
     ],
     "correct": "13",
-    "fact": "4 + 9 = 13. Line the ones up with the ones and the tens with the tens. Check backward: 13 minus 9 returns 4.",
+    "fact": "4 + 9 = 13. Check backward: 13 minus 9 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -826,7 +826,7 @@
       "12"
     ],
     "correct": "10",
-    "fact": "2 + 8 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 8 returns 2.",
+    "fact": "2 + 8 = 10. Check backward: 10 minus 8 returns 2.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -842,7 +842,7 @@
       "11"
     ],
     "correct": "11",
-    "fact": "5 + 6 = 11. Line the ones up with the ones and the tens with the tens. Check backward: 11 minus 6 returns 5.",
+    "fact": "5 + 6 = 11. Check backward: 11 minus 6 returns 5.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -858,7 +858,7 @@
       "9"
     ],
     "correct": "8",
-    "fact": "2 + 6 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 6 returns 2.",
+    "fact": "2 + 6 = 8. Check backward: 8 minus 6 returns 2.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -874,14 +874,14 @@
       "6"
     ],
     "correct": "5",
-    "fact": "0 + 5 = 5. Line the ones up with the ones and the tens with the tens. Check backward: 5 minus 5 returns 0.",
+    "fact": "0 + 5 = 5. Check backward: 5 minus 5 returns 0.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
   },
   {
     "id": "g1-math-056",
-    "question": "What number comes before 2?",
+    "question": "What number is just before 2?",
     "type": "multiple",
     "options": [
       "0",
@@ -897,7 +897,7 @@
   },
   {
     "id": "g1-math-057",
-    "question": "What number comes before 4?",
+    "question": "What number is just before 4?",
     "type": "multiple",
     "options": [
       "5",
@@ -913,7 +913,7 @@
   },
   {
     "id": "g1-math-058",
-    "question": "What number comes after 8?",
+    "question": "What number is just after 8?",
     "type": "multiple",
     "options": [
       "9",
@@ -929,7 +929,7 @@
   },
   {
     "id": "g1-math-059",
-    "question": "What number comes before 6?",
+    "question": "What number is just before 6?",
     "type": "multiple",
     "options": [
       "5",
@@ -945,7 +945,7 @@
   },
   {
     "id": "g1-math-060",
-    "question": "What number comes after 7?",
+    "question": "What number is just after 7?",
     "type": "multiple",
     "options": [
       "8",
@@ -970,7 +970,7 @@
       "11"
     ],
     "correct": "9",
-    "fact": "4 + 5 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 5 returns 4.",
+    "fact": "4 + 5 = 9. Check backward: 9 minus 5 returns 4.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -986,7 +986,7 @@
       "6"
     ],
     "correct": "5",
-    "fact": "3 + 2 = 5. Line the ones up with the ones and the tens with the tens. Check backward: 5 minus 2 returns 3.",
+    "fact": "3 + 2 = 5. Check backward: 5 minus 2 returns 3.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1018,7 +1018,7 @@
       "10"
     ],
     "correct": "10",
-    "fact": "1 + 9 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 9 returns 1.",
+    "fact": "1 + 9 = 10. Check backward: 10 minus 9 returns 1.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1034,14 +1034,14 @@
       "9"
     ],
     "correct": "10",
-    "fact": "4 + 6 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 6 returns 4.",
+    "fact": "4 + 6 = 10. Check backward: 10 minus 6 returns 4.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
   },
   {
     "id": "g1-math-066",
-    "question": "What number comes after 6?",
+    "question": "What number is just after 6?",
     "type": "multiple",
     "options": [
       "5",
@@ -1066,7 +1066,7 @@
       "11"
     ],
     "correct": "12",
-    "fact": "7 + 5 = 12. Line the ones up with the ones and the tens with the tens. Check backward: 12 minus 5 returns 7.",
+    "fact": "7 + 5 = 12. Check backward: 12 minus 5 returns 7.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1082,7 +1082,7 @@
       "11"
     ],
     "correct": "9",
-    "fact": "7 + 2 = 9. Line the ones up with the ones and the tens with the tens. Check backward: 9 minus 2 returns 7.",
+    "fact": "7 + 2 = 9. Check backward: 9 minus 2 returns 7.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1098,7 +1098,7 @@
       "6"
     ],
     "correct": "5",
-    "fact": "4 + 1 = 5. Line the ones up with the ones and the tens with the tens. Check backward: 5 minus 1 returns 4.",
+    "fact": "4 + 1 = 5. Check backward: 5 minus 1 returns 4.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1114,7 +1114,7 @@
       "16"
     ],
     "correct": "16",
-    "fact": "7 + 9 = 16. Line the ones up with the ones and the tens with the tens. Check backward: 16 minus 9 returns 7.",
+    "fact": "7 + 9 = 16. Check backward: 16 minus 9 returns 7.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1130,7 +1130,7 @@
       "13"
     ],
     "correct": "11",
-    "fact": "7 + 4 = 11. Line the ones up with the ones and the tens with the tens. Check backward: 11 minus 4 returns 7.",
+    "fact": "7 + 4 = 11. Check backward: 11 minus 4 returns 7.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1146,7 +1146,7 @@
       "8"
     ],
     "correct": "8",
-    "fact": "3 + 5 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 5 returns 3.",
+    "fact": "3 + 5 = 8. Check backward: 8 minus 5 returns 3.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1178,7 +1178,7 @@
       "14"
     ],
     "correct": "12",
-    "fact": "3 + 9 = 12. Line the ones up with the ones and the tens with the tens. Check backward: 12 minus 9 returns 3.",
+    "fact": "3 + 9 = 12. Check backward: 12 minus 9 returns 3.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1194,14 +1194,14 @@
       "9"
     ],
     "correct": "7",
-    "fact": "5 + 2 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 2 returns 5.",
+    "fact": "5 + 2 = 7. Check backward: 7 minus 2 returns 5.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
   },
   {
     "id": "g1-math-076",
-    "question": "What number comes before 7?",
+    "question": "What number is just before 7?",
     "type": "multiple",
     "options": [
       "5",
@@ -1226,7 +1226,7 @@
       "11"
     ],
     "correct": "11",
-    "fact": "6 + 5 = 11. Line the ones up with the ones and the tens with the tens. Check backward: 11 minus 5 returns 6.",
+    "fact": "6 + 5 = 11. Check backward: 11 minus 5 returns 6.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1242,7 +1242,7 @@
       "7"
     ],
     "correct": "8",
-    "fact": "0 + 8 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 8 returns 0.",
+    "fact": "0 + 8 = 8. Check backward: 8 minus 8 returns 0.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1258,14 +1258,14 @@
       "8"
     ],
     "correct": "7",
-    "fact": "4 + 3 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 3 returns 4.",
+    "fact": "4 + 3 = 7. Check backward: 7 minus 3 returns 4.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
   },
   {
     "id": "g1-math-080",
-    "question": "What number comes after 0?",
+    "question": "What number is just after 0?",
     "type": "multiple",
     "options": [
       "3",
@@ -1290,7 +1290,7 @@
       "8"
     ],
     "correct": "6",
-    "fact": "6 + 0 = 6. Line the ones up with the ones and the tens with the tens. Check backward: 6 minus 0 returns 6.",
+    "fact": "6 + 0 = 6. Check backward: 6 minus 0 returns 6.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1306,7 +1306,7 @@
       "9"
     ],
     "correct": "7",
-    "fact": "1 + 6 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 6 returns 1.",
+    "fact": "1 + 6 = 7. Check backward: 7 minus 6 returns 1.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1322,7 +1322,7 @@
       "13"
     ],
     "correct": "14",
-    "fact": "6 + 8 = 14. Line the ones up with the ones and the tens with the tens. Check backward: 14 minus 8 returns 6.",
+    "fact": "6 + 8 = 14. Check backward: 14 minus 8 returns 6.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1338,7 +1338,7 @@
       "7"
     ],
     "correct": "7",
-    "fact": "2 + 5 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 5 returns 2.",
+    "fact": "2 + 5 = 7. Check backward: 7 minus 5 returns 2.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1354,7 +1354,7 @@
       "14"
     ],
     "correct": "13",
-    "fact": "6 + 7 = 13. Line the ones up with the ones and the tens with the tens. Check backward: 13 minus 7 returns 6.",
+    "fact": "6 + 7 = 13. Check backward: 13 minus 7 returns 6.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1370,7 +1370,7 @@
       "12"
     ],
     "correct": "11",
-    "fact": "3 + 8 = 11. Line the ones up with the ones and the tens with the tens. Check backward: 11 minus 8 returns 3.",
+    "fact": "3 + 8 = 11. Check backward: 11 minus 8 returns 3.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1386,7 +1386,7 @@
       "15"
     ],
     "correct": "13",
-    "fact": "7 + 6 = 13. Line the ones up with the ones and the tens with the tens. Check backward: 13 minus 6 returns 7.",
+    "fact": "7 + 6 = 13. Check backward: 13 minus 6 returns 7.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1402,7 +1402,7 @@
       "8"
     ],
     "correct": "8",
-    "fact": "7 + 1 = 8. Line the ones up with the ones and the tens with the tens. Check backward: 8 minus 1 returns 7.",
+    "fact": "7 + 1 = 8. Check backward: 8 minus 1 returns 7.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1418,7 +1418,7 @@
       "13"
     ],
     "correct": "12",
-    "fact": "6 + 6 = 12. Line the ones up with the ones and the tens with the tens. Check backward: 12 minus 6 returns 6.",
+    "fact": "6 + 6 = 12. Check backward: 12 minus 6 returns 6.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
@@ -1434,7 +1434,7 @@
       "8"
     ],
     "correct": "7",
-    "fact": "3 + 4 = 7. Line the ones up with the ones and the tens with the tens. Check backward: 7 minus 4 returns 3.",
+    "fact": "3 + 4 = 7. Check backward: 7 minus 4 returns 3.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
