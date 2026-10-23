@@ -1,16 +1,16 @@
 [
   {
     "id": "g6-read-153",
-    "question": "Satire is writing that…",
+    "question": "A parody imitates a text mainly to…",
     "type": "multiple",
     "options": [
-      "Uses humor or exaggeration to criticize something",
-      "Lists facts with no opinion",
-      "Is usually a love poem",
-      "Retells a fable for toddlers"
+      "Make fun of that text's style",
+      "Copy it as a report",
+      "List its page numbers",
+      "Translate it"
     ],
-    "correct": "Uses humor or exaggeration to criticize something",
-    "fact": "Satire pokes fun at a problem so readers notice it — think a cartoon that exaggerates a rule until it looks silly. The joke has a point.",
+    "correct": "Make fun of that text's style",
+    "fact": "A parody copies the style of a text in order to make fun of it.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -113,48 +113,48 @@
   },
   {
     "id": "g6-read-n007",
-    "question": "A claim in an argument is…",
+    "question": "Which line is an opinion?",
     "type": "multiple",
     "options": [
-      "A random joke",
-      "The illustrator’s name",
-      "The position the author wants you to accept",
-      "The page number"
+      "Winter is the best season",
+      "A year has twelve months",
+      "Ice is cold",
+      "A week has seven days"
     ],
-    "correct": "The position the author wants you to accept",
-    "fact": "School should start later is a claim. Reasons and evidence have to come next or the claim stays weak.",
+    "correct": "Winter is the best season",
+    "fact": "An opinion is a judgment. Best is a judgment. The other lines can be checked.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n008",
-    "question": "In a sixth-grade argument essay, strong evidence looks like…",
+    "question": "Text evidence for a brave act would be…",
     "type": "multiple",
     "options": [
-      "Facts, quotes, or examples that actually back the claim",
-      "A random detail from another unit",
-      "An insult",
-      "The author’s favorite color"
+      "A line that shows the brave act",
+      "The cover color",
+      "Your guess",
+      "The page count"
     ],
-    "correct": "Facts, quotes, or examples that actually back the claim",
-    "fact": "Evidence has to be relevant. Sleep studies help a start-time claim; a leftover volcano fact does not.",
+    "correct": "A line that shows the brave act",
+    "fact": "Text evidence is a detail from the text that supports your answer.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n009",
-    "question": "Reasoning in an argument is…",
+    "question": "You read that the hero hid the map. You infer he…",
     "type": "multiple",
     "options": [
-      "A caption under a photo",
-      "The dedication page",
-      "The explanation that links evidence to the claim",
-      "A list of chapter titles"
+      "Does not want it found",
+      "Is the illustrator",
+      "Wrote the glossary",
+      "Counted the pages"
     ],
-    "correct": "The explanation that links evidence to the claim",
-    "fact": "Evidence does not speak for itself. Reasoning says why those facts mean the claim is true.",
+    "correct": "Does not want it found",
+    "fact": "An inference uses clues. Hiding the map is a clue that he does not want it found.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -289,16 +289,16 @@
   },
   {
     "id": "g6-read-n018",
-    "question": "Second-person point of view addresses…",
+    "question": "A narrator who says I is using…",
     "type": "multiple",
     "options": [
-      "I and me",
-      "You, as if the reader is in the scene",
-      "They and them",
-      "No one"
+      "First person",
+      "A map key",
+      "A glossary",
+      "A stanza label"
     ],
-    "correct": "You, as if the reader is in the scene",
-    "fact": "Choose-your-path books and some how-to texts say you. The reader is treated as the character.",
+    "correct": "First person",
+    "fact": "First person uses I. That narrator is a character in the story.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -353,16 +353,16 @@
   },
   {
     "id": "g6-read-n022",
-    "question": "Mood is the feeling a text creates in the reader; tone is…",
+    "question": "A howling wind and an empty street can make the reader feel…",
     "type": "multiple",
     "options": [
-      "The number of pages",
-      "The font size",
-      "The author’s attitude toward the subject",
-      "The publisher’s city"
+      "Uneasy",
+      "Hungry for math",
+      "Sure the book is a dictionary",
+      "Ready to count pages"
     ],
-    "correct": "The author’s attitude toward the subject",
-    "fact": "A spooky setting can create a tense mood. Sarcastic word choice shows a mocking tone.",
+    "correct": "Uneasy",
+    "fact": "Mood is the feeling the text creates. A howling wind and an empty street can feel uneasy.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -433,16 +433,16 @@
   },
   {
     "id": "g6-read-n027",
-    "question": "After the climax, the new normal at the end of a story is called the…",
+    "question": "The conclusion of a plot is the…",
     "type": "multiple",
     "options": [
-      "resolution",
-      "exposition",
-      "rising action",
-      "dedication"
+      "End, after the falling action",
+      "First event",
+      "Caption",
+      "Barcode"
     ],
-    "correct": "resolution",
-    "fact": "Resolution is how the main conflict settles — not always a perfectly happy ending, but a new normal.",
+    "correct": "End, after the falling action",
+    "fact": "The conclusion is the end of the plot, after the falling action, when the story settles.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -657,64 +657,64 @@
   },
   {
     "id": "g6-read-n045",
-    "question": "To paraphrase a sentence is to…",
+    "question": "Which is a summary of \"The scouts hiked, then they camped\"?",
     "type": "multiple",
     "options": [
-      "Change the author’s claim to the opposite",
-      "Copy it word for word",
-      "Leave the idea out",
-      "Say the same idea in new words"
+      "Scouts hiked and camped",
+      "The tents were green",
+      "It was July",
+      "The hill was steep"
     ],
-    "correct": "Say the same idea in new words",
-    "fact": "New wording, same meaning. You still give credit if the idea is not yours.",
+    "correct": "Scouts hiked and camped",
+    "fact": "A summary keeps the important events in fewer words. The scouts hiked and then camped.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n046",
-    "question": "A primary source is…",
+    "question": "Who writes an autobiography?",
     "type": "multiple",
     "options": [
-      "A modern encyclopedia summary",
-      "A record created at the time by someone connected to the event",
-      "A historical novel",
-      "A textbook written a century later"
+      "The person who lived the life",
+      "A talking animal",
+      "A map maker",
+      "A joke book"
     ],
-    "correct": "A record created at the time by someone connected to the event",
-    "fact": "Diaries, speeches, photographs, and laws from the time are primary. Later overviews are secondary.",
+    "correct": "The person who lived the life",
+    "fact": "An autobiography is a true life story written by the person who lived it.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n047",
-    "question": "A secondary source is…",
+    "question": "A made-up story set in a real past time is…",
     "type": "multiple",
     "options": [
-      "A soldier’s letter from the battlefield",
-      "A photograph taken during the event",
-      "A speech recorded that day",
-      "An account written later that interprets primary material"
+      "Historical fiction",
+      "A phone book",
+      "A glossary",
+      "A map key"
     ],
-    "correct": "An account written later that interprets primary material",
-    "fact": "A 2020 textbook chapter about 1863 is secondary. It sits one step away from the original moment.",
+    "correct": "Historical fiction",
+    "fact": "Historical fiction is a made-up story set in a real time from the past.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n048",
-    "question": "Loaded words and missing counterarguments in an article are clues of…",
+    "question": "Which sentence can be checked as a fact?",
     "type": "multiple",
     "options": [
-      "bias",
-      "correct spelling",
-      "page numbering",
-      "a cited source"
+      "A day has 24 hours",
+      "Blue is the best color",
+      "Dogs are nicer than cats",
+      "Rain is unpleasant"
     ],
-    "correct": "bias",
-    "fact": "Bias leans the reader. Ask what was left out, not just whether the grammar is clean.",
+    "correct": "A day has 24 hours",
+    "fact": "A fact can be checked. A day has 24 hours. The other lines are opinions.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -769,16 +769,16 @@
   },
   {
     "id": "g6-read-n052",
-    "question": "A motif is…",
+    "question": "A bell rings each time the hero tells the truth. The bell is…",
     "type": "multiple",
     "options": [
-      "A repeating image or idea that helps build theme",
-      "The same thing as the plot’s climax",
-      "The author’s middle name",
-      "A type of caption"
+      "A symbol of truth",
+      "A page number",
+      "A glossary word",
+      "A caption"
     ],
-    "correct": "A repeating image or idea that helps build theme",
-    "fact": "Repeated locked doors, or repeated mentions of winter, can become a motif that supports the theme.",
+    "correct": "A symbol of truth",
+    "fact": "A symbol stands for an idea. The bell stands for truth because it rings when the hero tells the truth.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -817,64 +817,64 @@
   },
   {
     "id": "g6-read-n055",
-    "question": "An unreliable narrator…",
+    "question": "The narrator is…",
     "type": "multiple",
     "options": [
-      "Cannot be fully trusted because of bias, age, or self-deception",
-      "In every case tells the exact truth",
-      "Is the same as a textbook author",
-      "In no case uses the word I"
+      "The voice telling the story",
+      "The printer",
+      "The barcode",
+      "The page number"
     ],
-    "correct": "Cannot be fully trusted because of bias, age, or self-deception",
-    "fact": "Kids, braggarts, and people hiding guilt can distort what they tell you. Watch for gaps and contradictions.",
+    "correct": "The voice telling the story",
+    "fact": "The narrator is the voice telling the story. That voice may be a character or an outsider.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n056",
-    "question": "Satire uses humor, irony, or exaggeration to…",
+    "question": "Irony in this scene means the readers…",
     "type": "multiple",
     "options": [
-      "Criticize a human folly or a social problem",
-      "Replace all characters with numbers",
-      "Teach phonics",
-      "List sports statistics"
+      "Know something the character does not",
+      "Skip the chapter",
+      "Rename the book",
+      "Count the stanzas"
     ],
-    "correct": "Criticize a human folly or a social problem",
-    "fact": "Satire makes you laugh and then think. It aims at pride, greed, or a foolish rule — not just at random jokes.",
+    "correct": "Know something the character does not",
+    "fact": "Irony can mean the readers know a fact the character does not.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n057",
-    "question": "A propaganda technique like bandwagon tries to…",
+    "question": "\"Hold your horses\" means…",
     "type": "multiple",
     "options": [
-      "Give balanced evidence from both sides",
-      "Define a science term",
-      "Cite a primary diary",
-      "Convince you to join because “everyone else is”"
+      "Wait a moment",
+      "Grab a real horse",
+      "Run faster",
+      "Close the book"
     ],
-    "correct": "Convince you to join because “everyone else is”",
-    "fact": "If the main reason is everybody’s doing it, you are looking at bandwagon — not a careful argument.",
+    "correct": "Wait a moment",
+    "fact": "An idiom's meaning is not the meaning of the separate words. Hold your horses means wait a moment.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n058",
-    "question": "Name-calling as propaganda…",
+    "question": "Which detail supports the idea that the path is icy?",
     "type": "multiple",
     "options": [
-      "Quotes a reliable study",
-      "Gives two fair counterarguments",
-      "Defines a word in a glossary",
-      "Attacks a person with loaded labels instead of reasons"
+      "The narrator slips on the path",
+      "The book is heavy",
+      "The font is blue",
+      "The author is tall"
     ],
-    "correct": "Attacks a person with loaded labels instead of reasons",
-    "fact": "Calling someone a fool or a traitor is not evidence. Ask what the person actually did or said.",
+    "correct": "The narrator slips on the path",
+    "fact": "A supporting detail fits the idea. Slipping on the path supports the idea that the path is icy.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -897,48 +897,48 @@
   },
   {
     "id": "g6-read-n060",
-    "question": "A heading in an article helps you…",
+    "question": "The climax is the…",
     "type": "multiple",
     "options": [
-      "Count the pages",
-      "Preview what the next section is about",
-      "Find the ISBN",
-      "Name the illustrator"
+      "Moment of highest tension",
+      "First sentence",
+      "Caption",
+      "Glossary"
     ],
-    "correct": "Preview what the next section is about",
-    "fact": "Headings are signposts. They let you skim, predict, and find information faster.",
+    "correct": "Moment of highest tension",
+    "fact": "The climax is the moment of highest tension, before the story starts to settle.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n061",
-    "question": "A sidebar usually…",
+    "question": "A limerick is a…",
     "type": "multiple",
     "options": [
-      "Gives extra facts in a box beside the main text",
-      "Replaces the climax of a novel",
-      "Is the author’s phone number",
-      "Lists verbs"
+      "Short funny poem with a set rhythm",
+      "Map key",
+      "Glossary",
+      "Barcode"
     ],
-    "correct": "Gives extra facts in a box beside the main text",
-    "fact": "Sidebars hold definitions, mini-bios, or bonus facts without breaking the main flow.",
+    "correct": "Short funny poem with a set rhythm",
+    "fact": "A limerick is a short funny poem with a strong rhythm and rhyme.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n062",
-    "question": "A footnote…",
+    "question": "Buzz and crash are examples of…",
     "type": "multiple",
     "options": [
-      "Is a type of character",
-      "In every case starts a chapter",
-      "Adds a comment or source at the bottom of the page",
-      "Is the same as a theme"
+      "Onomatopoeia",
+      "A caption",
+      "A glossary",
+      "A title"
     ],
-    "correct": "Adds a comment or source at the bottom of the page",
-    "fact": "A small number in the text points you down to extra information or a citation.",
+    "correct": "Onomatopoeia",
+    "fact": "Onomatopoeia is a word that imitates a sound. Buzz and crash imitate sounds.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -961,32 +961,32 @@
   },
   {
     "id": "g6-read-n064",
-    "question": "An index helps you…",
+    "question": "Falling action comes…",
     "type": "multiple",
     "options": [
-      "Find pages where a topic is mentioned",
-      "Read the story aloud in order",
-      "a random last sentence",
-      "the dedication page"
+      "After the climax",
+      "Before the title",
+      "Inside the caption",
+      "On the barcode"
     ],
-    "correct": "Find pages where a topic is mentioned",
-    "fact": "Indexes are alphabetical. Look up Civil War and you get page numbers, not a full essay.",
+    "correct": "After the climax",
+    "fact": "Falling action comes after the climax, as the story moves toward the conclusion.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n065",
-    "question": "A table of contents shows…",
+    "question": "Rising action is the…",
     "type": "multiple",
     "options": [
-      "Every vocabulary word’s definition",
-      "A random last sentence",
-      "Chapter or section titles in order with starting pages",
-      "The author’s childhood address"
+      "Buildup of events toward the climax",
+      "Last word",
+      "Caption",
+      "Page number"
     ],
-    "correct": "Chapter or section titles in order with starting pages",
-    "fact": "Use it to see the book’s plan and jump to a section — not to look up a single term (that is the index).",
+    "correct": "Buildup of events toward the climax",
+    "fact": "Rising action is the buildup of events that leads to the climax.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1034,7 +1034,7 @@
       "Must be the villain"
     ],
     "correct": "Is a character in the story using I",
-    "fact": "I and we signal first person. You are stuck with that one character’s limited view — and possible bias.",
+    "fact": "I and we signal first person. You see the story through that one character's view.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1057,96 +1057,96 @@
   },
   {
     "id": "g6-read-n070",
-    "question": "An argumentative article should include…",
+    "question": "A story in which a long journey stands for a life of faith is an…",
     "type": "multiple",
     "options": [
-      "No facts at all",
-      "A made-up fairy-tale ending",
-      "Jokes",
-      "A claim plus reasons and evidence"
+      "Allegory",
+      "Index",
+      "Caption",
+      "Barcode"
     ],
-    "correct": "A claim plus reasons and evidence",
-    "fact": "A claim is the author’s position. Reasons explain why; evidence backs the reasons.",
+    "correct": "Allegory",
+    "fact": "An allegory is a story in which events stand for bigger ideas. This journey stands for a life of faith.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n071",
-    "question": "Media literacy asks you to notice…",
+    "question": "To check an inference, you should…",
     "type": "multiple",
     "options": [
-      "Who made a message, why, and what was left out",
-      "How loud the music is",
-      "The color of a website’s buttons",
-      "Whether the file name is short"
+      "Point to a clue in the text",
+      "Ignore the passage",
+      "Only guess",
+      "Change the title"
     ],
-    "correct": "Who made a message, why, and what was left out",
-    "fact": "Every ad, video, and post has a maker and a purpose. Asking those questions is media literacy.",
+    "correct": "Point to a clue in the text",
+    "fact": "An inference should rest on a clue in the text. If you cannot point to a clue, it is only a guess.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n072",
-    "question": "A loaded word is chosen mainly to…",
+    "question": "Dialect is…",
     "type": "multiple",
     "options": [
-      "Name the city of publication",
-      "Trigger a strong feeling, not just give information",
-      "Number the pages",
-      "Define a science term calmly"
+      "The way a group's speech is written",
+      "A page number",
+      "A barcode",
+      "A caption"
     ],
-    "correct": "Trigger a strong feeling, not just give information",
-    "fact": "Scheme versus plan, or brat versus child, can push you before the facts arrive. That is loaded language.",
+    "correct": "The way a group's speech is written",
+    "fact": "Dialect is the way a group speaks, shown in the spelling and words an author uses.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n073",
-    "question": "When you evaluate an argument, ask…",
+    "question": "A careful reader matches a reason to…",
     "type": "multiple",
     "options": [
-      "Does the evidence actually support the claim?",
-      "Is the font pretty?",
-      "How many adjectives are there?",
-      "Who published the cover art?"
+      "Evidence in the text",
+      "The font color",
+      "The margin width",
+      "The author's shoe size"
     ],
-    "correct": "Does the evidence actually support the claim?",
-    "fact": "Pretty language is not proof. Match each reason to evidence and look for missing counterarguments.",
+    "correct": "Evidence in the text",
+    "fact": "A reason should be backed by evidence in the text, not by pretty language alone.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n074",
-    "question": "A counterargument is…",
+    "question": "Compare and contrast shows…",
     "type": "multiple",
     "options": [
-      "A caption under a map",
-      "An insult in the last line",
-      "A fair look at the other side before the author responds",
-      "The table of contents"
+      "How things are alike and different",
+      "Only the page count",
+      "Only the font",
+      "Only the barcode"
     ],
-    "correct": "A fair look at the other side before the author responds",
-    "fact": "Strong arguments admit what critics say, then explain why the author’s claim still stands.",
+    "correct": "How things are alike and different",
+    "fact": "To compare is to find likenesses. To contrast is to find differences.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n076",
-    "question": "A subplot is…",
+    "question": "The plot is the…",
     "type": "multiple",
     "options": [
-      "The climax allowed",
-      "The publisher’s address",
-      "A smaller storyline that runs beside the main conflict",
-      "A type of index"
+      "Chain of events in the story",
+      "Author's shoe size",
+      "Barcode",
+      "Margin width"
     ],
-    "correct": "A smaller storyline that runs beside the main conflict",
-    "fact": "A friendship brewing in the background can be a subplot. It should still connect to the main story’s meaning.",
+    "correct": "Chain of events in the story",
+    "fact": "The plot is the chain of events that make up the story.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1194,23 +1194,23 @@
       "The same as the publisher"
     ],
     "correct": "The main character the story follows",
-    "fact": "The protagonist is who the conflict happens to. An antagonist works against that character’s goal.",
+    "fact": "The protagonist is the main character the story follows.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n080",
-    "question": "The antagonist is…",
+    "question": "The protagonist is the character the story…",
     "type": "multiple",
     "options": [
-      "The table of contents",
-      "In every case a monster",
-      "The force or person working against the protagonist’s goal",
-      "A footnote"
+      "Mostly follows",
+      "Prints",
+      "Numbers",
+      "Shelves"
     ],
-    "correct": "The force or person working against the protagonist’s goal",
-    "fact": "An antagonist can be a rival, a storm, a law, or the hero’s own fear — whatever blocks the goal.",
+    "correct": "Mostly follows",
+    "fact": "The protagonist is the main character, the one the story mostly follows.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1329,16 +1329,16 @@
   },
   {
     "id": "g6-read-n088",
-    "question": "Allusion is a brief reference to…",
+    "question": "\"Raining cats and dogs\" means…",
     "type": "multiple",
     "options": [
-      "The printer’s name",
-      "A made-up measurement",
-      "The page margin",
-      "A well-known person, story, or event the reader is expected to recognize"
+      "It is raining hard",
+      "Pets are falling",
+      "The sun is out",
+      "The book is closed"
     ],
-    "correct": "A well-known person, story, or event the reader is expected to recognize",
-    "fact": "Calling a hard trip an odyssey alludes to Homer. The extra meaning arrives if you know the older story.",
+    "correct": "It is raining hard",
+    "fact": "An idiom is a saying whose meaning is not the meaning of each word. Raining cats and dogs means hard rain.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1377,32 +1377,32 @@
   },
   {
     "id": "g6-read-n091",
-    "question": "A text feature unique to many websites is…",
+    "question": "An excerpt is…",
     "type": "multiple",
     "options": [
-      "A hand-numbered plate",
-      "A paper dust jacket",
-      "A stitched binding",
-      "A hyperlink that jumps to another page or section"
+      "A selected passage from a longer text",
+      "The barcode",
+      "The page count",
+      "The margin"
     ],
-    "correct": "A hyperlink that jumps to another page or section",
-    "fact": "Links, menus, and search boxes are digital text features. They change how you navigate information.",
+    "correct": "A selected passage from a longer text",
+    "fact": "An excerpt is a passage taken from a longer text.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n092",
-    "question": "When you synthesize two articles, you…",
+    "question": "When you compare two articles, you…",
     "type": "multiple",
     "options": [
-      "Ignore dates and authors",
-      "Choose the prettier title and stop",
-      "Copy the longer one",
-      "Combine ideas from both to form a fuller understanding"
+      "Look at how they are alike and different",
+      "Erase both titles",
+      "Count only the ads",
+      "Skip both texts"
     ],
-    "correct": "Combine ideas from both to form a fuller understanding",
-    "fact": "Synthesis is more than summary. You put pieces together: where they agree, clash, and fill each other’s gaps.",
+    "correct": "Look at how they are alike and different",
+    "fact": "Comparing two articles means looking at how they are alike and how they are different.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1425,32 +1425,32 @@
   },
   {
     "id": "g6-read-n094",
-    "question": "Skimming is useful when you…",
+    "question": "A summary of a long chapter should be…",
     "type": "multiple",
     "options": [
-      "Must catch every statistic for a quote",
-      "Are reciting a poem from memory",
-      "Need the gist quickly — titles, headings, first sentences",
-      "Are proofreading commas"
+      "Short and about the main events",
+      "A copy of every line",
+      "Only the last word",
+      "A list of ads"
     ],
-    "correct": "Need the gist quickly — titles, headings, first sentences",
-    "fact": "Skim to preview or decide if a text is worth a slow read. Scan when you hunt one fact.",
+    "correct": "Short and about the main events",
+    "fact": "A summary retells the main events in fewer words.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n095",
-    "question": "Scanning is useful when you…",
+    "question": "Sequence structure puts events…",
     "type": "multiple",
     "options": [
-      "Are analyzing tone word by word",
-      "Hunt a specific name, date, or number",
-      "Want to enjoy every image in order",
-      "Need to memorize the theme"
+      "In time order",
+      "In a rhyme",
+      "In a cast list",
+      "In a barcode"
     ],
-    "correct": "Hunt a specific name, date, or number",
-    "fact": "Your eyes jump until the target pops out. Scanning is search, not deep comprehension.",
+    "correct": "In time order",
+    "fact": "Sequence structure tells events in the order they happen.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1489,16 +1489,16 @@
   },
   {
     "id": "g6-read-n098",
-    "question": "A stereotype in a story is…",
+    "question": "A legend is more often tied to…",
     "type": "multiple",
     "options": [
-      "A type of meter",
-      "A primary source",
-      "A flat, oversimplified picture of a group of people",
-      "A carefully individualized character"
+      "A person or place from the past",
+      "A barcode",
+      "A page count",
+      "A blank margin"
     ],
-    "correct": "A flat, oversimplified picture of a group of people",
-    "fact": "If every member of a group acts the same, you may be looking at a stereotype rather than a person.",
+    "correct": "A person or place from the past",
+    "fact": "A legend is a traditional story tied to a person or place from the past.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1569,16 +1569,16 @@
   },
   {
     "id": "g6-read-n103",
-    "question": "A heading that asks a question often…",
+    "question": "The main idea is…",
     "type": "multiple",
     "options": [
-      "Replaces the glossary",
-      "Means the article has no facts",
-      "Is the climax of a play",
-      "Signals that the section will answer it"
+      "What the text is mostly about",
+      "One tiny detail",
+      "The barcode",
+      "The margin width"
     ],
-    "correct": "Signals that the section will answer it",
-    "fact": "Why do volcanoes erupt? as a heading is a promise: the next paragraphs should explain.",
+    "correct": "What the text is mostly about",
+    "fact": "The main idea is what the text is mostly about.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1601,32 +1601,32 @@
   },
   {
     "id": "g6-read-n105",
-    "question": "A monologue is…",
+    "question": "Dialogue is…",
     "type": "multiple",
     "options": [
-      "A silent scene with no words",
-      "A list of props",
-      "A long speech by one character",
-      "The intermission"
+      "Words characters say",
+      "The page number",
+      "The barcode",
+      "The margin"
     ],
-    "correct": "A long speech by one character",
-    "fact": "One character holds the floor. An aside is a short remark to the audience; a soliloquy is thinking aloud, often alone.",
+    "correct": "Words characters say",
+    "fact": "Dialogue is the words characters say.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n106",
-    "question": "A soliloquy is…",
+    "question": "Stage directions tell actors…",
     "type": "multiple",
     "options": [
-      "A character thinking aloud, usually alone on stage",
-      "The program’s ad page",
-      "A fight scene with no words",
-      "A type of index"
+      "How to move or speak",
+      "The ticket price",
+      "The snack menu",
+      "The theater address"
     ],
-    "correct": "A character thinking aloud, usually alone on stage",
-    "fact": "Hamlet’s “To be or not to be” is a soliloquy. We hear a private mind; other characters typically do not.",
+    "correct": "How to move or speak",
+    "fact": "Stage directions tell actors how to move or speak. They are usually not said aloud.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1665,32 +1665,32 @@
   },
   {
     "id": "g6-read-n109",
-    "question": "A reliable website for school research usually…",
+    "question": "A biography is a life story written by…",
     "type": "multiple",
     "options": [
-      "Names an author or organization and shows sources or a date",
-      "Has the brightest ads",
-      "Uses exclamation points",
-      "Hides who wrote it"
+      "Someone other than the subject",
+      "A talking fox",
+      "A map key",
+      "A joke list"
     ],
-    "correct": "Names an author or organization and shows sources or a date",
-    "fact": "Ask: who wrote this, when, and how do they know? Museums, encyclopedias, and .gov/.edu pages are often stronger starts.",
+    "correct": "Someone other than the subject",
+    "fact": "A biography is a true life story written by someone other than the person who lived it.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n110",
-    "question": "Paraphrase vs. quote: you should quote when…",
+    "question": "A summary should keep…",
     "type": "multiple",
     "options": [
-      "The original wording itself matters",
-      "You want to avoid giving credit",
-      "The sentence is boring",
-      "You lost the author’s name"
+      "The important ideas in fewer words",
+      "Every sentence copied",
+      "Only your favorite color",
+      "The first word only"
     ],
-    "correct": "The original wording itself matters",
-    "fact": "Quote a striking phrase or a precise definition. Paraphrase ordinary information — and still cite it.",
+    "correct": "The important ideas in fewer words",
+    "fact": "A summary keeps the important ideas in fewer words. It is not a full copy.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1754,23 +1754,23 @@
       "What bigger idea might that repetition be pointing to?"
     ],
     "correct": "What bigger idea might that repetition be pointing to?",
-    "fact": "Repetition is rarely an accident. It often builds motif, mood, or theme.",
+    "fact": "Repetition is rarely an accident. It can point to a mood or a bigger idea.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n115",
-    "question": "Why do teachers mark down a claim that has no facts under it?",
+    "question": "An opinion with no supporting facts is…",
     "type": "multiple",
     "options": [
-      "Readers have no reason to believe it",
-      "Claims are banned in essays",
-      "Evidence belongs in math class",
-      "Titles replace reasons"
+      "Weak as evidence",
+      "Always a poem",
+      "Always a map",
+      "Always a glossary"
     ],
-    "correct": "Readers have no reason to believe it",
-    "fact": "Anyone can state an opinion. Facts, examples, and quotes are what make a claim stand.",
+    "correct": "Weak as evidence",
+    "fact": "An opinion is a belief. Without facts, it is weak as evidence.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1793,64 +1793,64 @@
   },
   {
     "id": "g6-read-n117",
-    "question": "A preface or foreword usually…",
+    "question": "The introduction of a plot is where the story…",
     "type": "multiple",
     "options": [
-      "Is the last chapter’s climax",
-      "Lists page numbers",
-      "Is a type of antagonist",
-      "Comes before the main text and explains purpose or background"
+      "Sets up the characters and problem",
+      "Prints the barcode",
+      "Lists the glossary",
+      "Ends the conflict"
     ],
-    "correct": "Comes before the main text and explains purpose or background",
-    "fact": "Authors (or a guest writer) use a preface to say why the book exists and how to read it.",
+    "correct": "Sets up the characters and problem",
+    "fact": "The introduction sets up the characters and the problem before the rising action.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n118",
-    "question": "An afterword usually…",
+    "question": "The moral of a fable is…",
     "type": "multiple",
     "options": [
-      "Is the table of contents",
-      "Introduces chapter one",
-      "Names the antagonist",
-      "Adds later thoughts after the main story or argument ends"
+      "The lesson it teaches",
+      "The page number",
+      "The barcode",
+      "The margin"
     ],
-    "correct": "Adds later thoughts after the main story or argument ends",
-    "fact": "Afterwords can update facts, thank people, or reflect on what the story has come to mean.",
+    "correct": "The lesson it teaches",
+    "fact": "The moral is the lesson a fable teaches.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n119",
-    "question": "When two narrators disagree about the same event, you should…",
+    "question": "Two narrators describe one race differently. You should compare…",
     "type": "multiple",
     "options": [
-      "Ignore both",
-      "Compare their motives, knowledge, and possible bias",
-      "Believe whoever talks first",
-      "Count their adjectives and pick the winner"
+      "What each one knows and notices",
+      "Their shoe sizes",
+      "The font only",
+      "The barcode"
     ],
-    "correct": "Compare their motives, knowledge, and possible bias",
-    "fact": "People remember differently and sometimes lie. Point of view is a filter, not a camera.",
+    "correct": "What each one knows and notices",
+    "fact": "Point of view changes what a narrator knows and notices. Compare those views.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n120",
-    "question": "A heading plus a map plus a caption together help you…",
+    "question": "A rhyme scheme is the…",
     "type": "multiple",
     "options": [
-      "Build a fuller picture than any one feature alone",
-      "Find the rhyme scheme",
-      "Replace the need to read any sentences",
-      "Name the antagonist"
+      "Pattern of ending sounds in a poem",
+      "Barcode",
+      "Page count",
+      "Margin width"
     ],
-    "correct": "Build a fuller picture than any one feature alone",
-    "fact": "Nonfiction is a team sport: words, headings, and visuals should be read together, not as decoration.",
+    "correct": "Pattern of ending sounds in a poem",
+    "fact": "A rhyme scheme is the pattern of ending sounds in the lines of a poem.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1866,71 +1866,71 @@
       "Copies the last page"
     ],
     "correct": "Explains how or why the text works, not just what happens",
-    "fact": "Retell: the hero hid. Analyze: the locked-door motif shows her fear of being seen.",
+    "fact": "To retell is to say what happens. To analyze is to explain how or why the text works.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n122",
-    "question": "A bibliography or works-cited list…",
+    "question": "A fable often ends with…",
     "type": "multiple",
     "options": [
-      "Names the sources the author used",
-      "Defines every bold word",
-      "Lists the cast of a play",
-      "Is the climax of a novel"
+      "A moral",
+      "A barcode",
+      "A page count",
+      "A blank cover"
     ],
-    "correct": "Names the sources the author used",
-    "fact": "It lets you check the author’s work and find the original materials yourself.",
+    "correct": "A moral",
+    "fact": "A fable often ends with a moral, the lesson the story teaches.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n123",
-    "question": "If a news headline uses all caps and a huge claim, a careful reader…",
+    "question": "A huge claim with no facts under it is…",
     "type": "multiple",
     "options": [
-      "Slows down and checks the actual evidence in the article",
-      "Reads the first word",
-      "Assumes it must be true",
-      "Forwards it immediately"
+      "An opinion you should check",
+      "Automatically true",
+      "A glossary",
+      "A stanza"
     ],
-    "correct": "Slows down and checks the actual evidence in the article",
-    "fact": "Headlines sell. The body of the piece — sources, dates, and numbers — is where the truth test happens.",
+    "correct": "An opinion you should check",
+    "fact": "A claim with no facts is an opinion. Check it against evidence before you believe it.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n124",
-    "question": "A character foil is…",
+    "question": "A cautious hero and a reckless friend can be…",
     "type": "multiple",
     "options": [
-      "A contrasting character who makes the protagonist’s traits stand out",
-      "A caption",
-      "The page margin",
-      "A type of setting"
+      "Contrasted",
+      "Given one barcode",
+      "Printed as a margin",
+      "Used as a page number"
     ],
-    "correct": "A contrasting character who makes the protagonist’s traits stand out",
-    "fact": "A reckless friend can foil a cautious hero. The contrast teaches you both people more clearly.",
+    "correct": "Contrasted",
+    "fact": "To contrast is to find differences. A cautious hero and a reckless friend are different.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n125",
-    "question": "Ambiguity in an ending means…",
+    "question": "If an ending can be read two ways, you should…",
     "type": "multiple",
     "options": [
-      "There is no theme",
-      "More than one reasonable interpretation is left open",
-      "The book has no characters",
-      "a random last sentence"
+      "Use details from the text to support your reading",
+      "Ignore the story",
+      "Change the title",
+      "Count the pages only"
     ],
-    "correct": "More than one reasonable interpretation is left open",
-    "fact": "Some authors refuse a neat bow. You still have to support your reading with details from the text.",
+    "correct": "Use details from the text to support your reading",
+    "fact": "An inference about an ending should use details from the text.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1953,48 +1953,48 @@
   },
   {
     "id": "g6-read-n127",
-    "question": "When you cite a text in an essay, you should…",
+    "question": "To support an answer, quote or detail should…",
     "type": "multiple",
     "options": [
-      "Give enough information for a reader to find the original",
-      "Hide the author’s name",
-      "Change the quote’s meaning",
-      "Skip page numbers if they are inconvenient"
+      "Come from the text and fit the point",
+      "Come from a guess",
+      "Replace the story",
+      "Be the barcode"
     ],
-    "correct": "Give enough information for a reader to find the original",
-    "fact": "Author, title, and location (page or site) let someone else check your work. That is the point of citing.",
+    "correct": "Come from the text and fit the point",
+    "fact": "Support should come from the text and fit the point you are making.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n128",
-    "question": "A text structured as question and answer…",
+    "question": "Cause and effect structure shows…",
     "type": "multiple",
     "options": [
-      "Is in every case a novel’s climax",
-      "Hides all answers on purpose",
-      "Raises a question and then supplies an explanation",
-      "Cannot be nonfiction"
+      "Reasons and results",
+      "Only rhymes",
+      "Only cast lists",
+      "Only barcodes"
     ],
-    "correct": "Raises a question and then supplies an explanation",
-    "fact": "FAQ pages and some science articles use Q&A so readers can jump to the part they need.",
+    "correct": "Reasons and results",
+    "fact": "Cause and effect structure shows why something happens and what happens because of it.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n129",
-    "question": "The difference between tone and mood is mainly…",
+    "question": "Mood is the feeling created…",
     "type": "multiple",
     "options": [
-      "They are exact synonyms in every textbook",
-      "Tone is the writer’s attitude; mood is the feeling created in you",
-      "Mood is for poems; tone is for ads",
-      "Tone is the setting; mood is the plot"
+      "In the reader",
+      "By the barcode",
+      "By the page number",
+      "By the margin width"
     ],
-    "correct": "Tone is the writer’s attitude; mood is the feeling created in you",
-    "fact": "A calm tone can still create an uneasy mood if the facts are frightening. Keep the two jobs separate.",
+    "correct": "In the reader",
+    "fact": "Mood is the feeling the text creates in the reader.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -2097,128 +2097,128 @@
   },
   {
     "id": "g6-read-n136",
-    "question": "A pun is…",
+    "question": "\"Break a leg\" means…",
     "type": "multiple",
     "options": [
-      "A stage direction",
-      "A joke that plays on two meanings or similar sounds of a word",
-      "A type of index",
-      "A primary source"
+      "Good luck",
+      "Break a bone",
+      "Sit down",
+      "Close the book"
     ],
-    "correct": "A joke that plays on two meanings or similar sounds of a word",
-    "fact": "Lettuce celebrate uses lettuce/let us. Puns are wordplay — sometimes groan-worthy on purpose.",
+    "correct": "Good luck",
+    "fact": "An idiom's meaning is not the meaning of the separate words. Break a leg means good luck.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n137",
-    "question": "An oxymoron is…",
+    "question": "Personification gives human traits to…",
     "type": "multiple",
     "options": [
-      "A long speech in a play",
-      "A list of sources",
-      "Two opposite words placed together, like deafening silence",
-      "A map legend"
+      "Something that is not human",
+      "Only the author",
+      "Only the barcode",
+      "Only the page number"
     ],
-    "correct": "Two opposite words placed together, like deafening silence",
-    "fact": "The clash is the point. Bittersweet and living dead force you to hold two ideas at once.",
+    "correct": "Something that is not human",
+    "fact": "Personification gives human traits to something that is not human, as when the wind whispers.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n138",
-    "question": "A paradox is…",
+    "question": "A metaphor says…",
     "type": "multiple",
     "options": [
-      "A cast list",
-      "The climax’s page number",
-      "A statement that seems impossible but hints at a truth",
-      "A type of caption"
+      "One thing is another",
+      "Two things use like",
+      "A fact was checked",
+      "A caption was read"
     ],
-    "correct": "A statement that seems impossible but hints at a truth",
-    "fact": "You have to lose yourself to find yourself sounds broken until you think about growing up.",
+    "correct": "One thing is another",
+    "fact": "A metaphor compares by saying one thing is another, without like or as.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n139",
-    "question": "When you annotate a text, you…",
+    "question": "As you read, a useful inference starts with…",
     "type": "multiple",
     "options": [
-      "Mark questions, key ideas, and reactions in the margins",
-      "Cover the pictures",
-      "Copy the whole chapter by hand",
-      "Skip every heading"
+      "A clue on the page",
+      "A guess with no clue",
+      "The barcode",
+      "The margin width"
     ],
-    "correct": "Mark questions, key ideas, and reactions in the margins",
-    "fact": "Annotations are thinking on paper. They make rereading and essay evidence much faster.",
+    "correct": "A clue on the page",
+    "fact": "An inference starts with a clue on the page plus what you already know.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n140",
-    "question": "A text’s thesis in nonfiction is closest to…",
+    "question": "The main idea of a nonfiction piece is…",
     "type": "multiple",
     "options": [
-      "The last word",
-      "The prettiest sentence",
-      "The central claim the whole piece is built to support",
-      "a random last sentence"
+      "The central point the piece is about",
+      "One tiny example",
+      "The barcode",
+      "The font name"
     ],
-    "correct": "The central claim the whole piece is built to support",
-    "fact": "If you cannot state the thesis in one sentence, you may still be listing topics instead of the point.",
+    "correct": "The central point the piece is about",
+    "fact": "The main idea is the central point the piece is mostly about.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n141",
-    "question": "When an author uses statistics, a careful reader asks…",
+    "question": "A percent in an article is useful when you also know…",
     "type": "multiple",
     "options": [
-      "Who measured this, when, and does it actually fit the claim?",
-      "Whether the number is even",
-      "How big the number’s font is",
-      "If the number rhymes"
+      "What it measures",
+      "The author's shoe size",
+      "The margin width",
+      "The font color only"
     ],
-    "correct": "Who measured this, when, and does it actually fit the claim?",
-    "fact": "A percent without a source or a date can mislead. Numbers need context the same way quotes do.",
+    "correct": "What it measures",
+    "fact": "A number supports a point only when you know what it measures.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n142",
-    "question": "A testimonial as propaganda is…",
+    "question": "A famous person saying a sentence is not automatically…",
     "type": "multiple",
     "options": [
-      "Giving two fair sides",
-      "Citing a controlled study",
-      "Defining a word",
-      "Using a famous or admired person to sell an idea"
+      "Proof the sentence is true",
+      "A group of words",
+      "Printed ink",
+      "A complete sentence"
     ],
-    "correct": "Using a famous or admired person to sell an idea",
-    "fact": "A celebrity saying “I use this” is not the same as evidence it works. Ask what they actually know.",
+    "correct": "Proof the sentence is true",
+    "fact": "A person's fame is not proof. You still need evidence that the sentence is true.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n143",
-    "question": "Card stacking as propaganda means…",
+    "question": "If a text shows only facts that help one side, you should…",
     "type": "multiple",
     "options": [
-      "Showing only the facts that help one side",
-      "Shuffling a deck in a story",
-      "Citing both sides equally",
-      "Listing every counterargument fairly"
+      "Notice what was left out",
+      "Believe every line",
+      "Skip the conclusion",
+      "Change the title"
     ],
-    "correct": "Showing only the facts that help one side",
-    "fact": "If the article never mentions a downside, you may be looking at card stacking. Hunt for what was left out.",
+    "correct": "Notice what was left out",
+    "fact": "A careful reader notices what was left out before deciding the text is fair.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -2385,32 +2385,32 @@
   },
   {
     "id": "g6-read-n154",
-    "question": "An epilogue is…",
+    "question": "The ending of the plot is called the…",
     "type": "multiple",
     "options": [
-      "A type of antagonist",
-      "The ISBN",
-      "The first chapter",
-      "A short section after the main ending that shows later results"
+      "Conclusion",
+      "Caption",
+      "Glossary",
+      "Barcode"
     ],
-    "correct": "A short section after the main ending that shows later results",
-    "fact": "Epilogues answer “what happened after.” They are optional; some stories are stronger without them.",
+    "correct": "Conclusion",
+    "fact": "The conclusion is the ending of the plot.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g6-read-n155",
-    "question": "A prologue is…",
+    "question": "Before rising action, the plot's opening setup is the…",
     "type": "multiple",
     "options": [
-      "The last page’s moral",
-      "A short section before chapter one that sets up the story",
-      "A glossary",
-      "A cast list in a play"
+      "Introduction",
+      "Barcode",
+      "Caption",
+      "Glossary"
     ],
-    "correct": "A short section before chapter one that sets up the story",
-    "fact": "Prologues can show an earlier crime, a future glimpse, or a narrator’s warning. Then chapter one begins.",
+    "correct": "Introduction",
+    "fact": "The introduction is the opening of the plot, where the story is set up.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2433,16 +2433,16 @@
   },
   {
     "id": "g6-read-n157",
-    "question": "A text that presents both benefits and drawbacks of a plan is using…",
+    "question": "A text that shows benefits and drawbacks is using…",
     "type": "multiple",
     "options": [
-      "Bandwagon",
-      "A more balanced argument (sometimes pro/con structure)",
-      "Name-calling",
-      "Card stacking"
+      "Compare and contrast",
+      "A rhyme scheme",
+      "A cast list",
+      "A barcode"
     ],
-    "correct": "A more balanced argument (sometimes pro/con structure)",
-    "fact": "Listing both sides does not mean the author has no claim. Watch which side gets stronger evidence.",
+    "correct": "Compare and contrast",
+    "fact": "Compare and contrast shows likenesses and differences, including benefits and drawbacks.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2465,16 +2465,16 @@
   },
   {
     "id": "g6-read-n159",
-    "question": "A reader’s schema is…",
+    "question": "A prediction uses…",
     "type": "multiple",
     "options": [
-      "The background knowledge you bring to a text",
-      "The publisher’s address",
-      "The page margin",
-      "A type of antagonist"
+      "Clues plus what you know",
+      "Only the barcode",
+      "Only the margin",
+      "Only a wild guess"
     ],
-    "correct": "The background knowledge you bring to a text",
-    "fact": "If you already know what a tide is, a coastal story makes more sense. Good readers notice when they need more schema.",
+    "correct": "Clues plus what you know",
+    "fact": "A prediction uses clues in the text plus what you already know.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2497,16 +2497,16 @@
   },
   {
     "id": "g6-read-n161",
-    "question": "A cliffhanger ending of a chapter is meant to…",
+    "question": "A hint early in the story about a later event is…",
     "type": "multiple",
     "options": [
-      "Raise tension so you want to keep reading",
-      "List sources",
-      "a random last sentence",
-      "Define a glossary word"
+      "Foreshadowing",
+      "A glossary",
+      "A caption",
+      "A barcode"
     ],
-    "correct": "Raise tension so you want to keep reading",
-    "fact": "A door opens; a name is spoken; the chapter stops. The unresolved question is the hook.",
+    "correct": "Foreshadowing",
+    "fact": "Foreshadowing is a hint about something that happens later.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2529,16 +2529,16 @@
   },
   {
     "id": "g6-read-n163",
-    "question": "When headings in an article are all questions, the author probably wants you to…",
+    "question": "A section that explains why something happened is using…",
     "type": "multiple",
     "options": [
-      "Treat it as a novel’s climax",
-      "Read each section as an answer to that question",
-      "Ignore the facts",
-      "Skip the questions"
+      "Cause and effect",
+      "A cast list",
+      "A rhyme",
+      "A barcode"
     ],
-    "correct": "Read each section as an answer to that question",
-    "fact": "Turn the heading into your purpose: I am reading to find out why bees are declining.",
+    "correct": "Cause and effect",
+    "fact": "Cause and effect explains why something happened and what followed.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
