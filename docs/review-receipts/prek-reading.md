@@ -126,6 +126,10 @@ The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The
 
 `node .cursor/skills/question-bank-review/flags.mjs data/prek/reading.json` reported 75 questions and 38 whose fact text does not contain the option string. Those 38 facts already say why in other words, such as “Sun and run end with the same sound” for the option Run. `wrongFact` was not added on those lines.
 
+## Live check
+
+On 23 October 2026, Learning Mode was opened in the app for Kindergarten reading. A wrong answer on `prek-read-017` showed **Why:** “Pictures help you see the story.” A correct answer on `prek-read-015` showed **Fun Fact:** “Chin starts with ch. Sh and ch can come at the start of a word.” Neither item has `wrongFact`, so both lines use `fact`. The labels were Why on the wrong answer and Fun Fact on the correct answer.
+
 ## For Logan
 
 - The bank id stays `prek`. The app already labels that grade Kindergarten.
