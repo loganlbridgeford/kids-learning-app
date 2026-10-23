@@ -59,6 +59,7 @@
     ],
     "correct": "Original colonies",
     "fact": "The original 13 colonies were British settlements that became the first states after the Revolution.",
+    "wrongFact": "The 13 stripes stand for the 13 original colonies.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "us"
@@ -1371,6 +1372,7 @@
     ],
     "correct": "State",
     "fact": "A U.S. state has its own government and capital city but is part of the United States.",
+    "wrongFact": "A governor usually leads a state.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -1756,6 +1758,7 @@
     ],
     "correct": "The city where state government works",
     "fact": "A U.S. state has its own government and capital city but is part of the United States.",
+    "wrongFact": "A state capital is the city where the state government works.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "geography",
