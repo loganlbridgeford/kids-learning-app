@@ -33,17 +33,17 @@
   },
   {
     "id": "g1-eng-003",
-    "question": "What is dialogue?",
+    "question": "Which contraction means \"do not\"?",
     "type": "multiple",
     "options": [
-      "page numbers",
-      "the setting",
-      "Talking between characters",
-      "the cover"
+      "don't",
+      "dont",
+      "do'nt",
+      "donot"
     ],
-    "correct": "Talking between characters",
-    "fact": "Dialogue is the talking between characters, often shown in quotation marks.",
-    "difficulty": 3,
+    "correct": "don't",
+    "fact": "Don't means do not. The apostrophe shows that a letter was left out.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
@@ -98,19 +98,19 @@
   },
   {
     "id": "g1-eng-007",
-    "question": "A noun is…",
+    "question": "Which contraction means \"it is\"?",
     "type": "multiple",
     "options": [
-      "punctuation",
-      "an action",
-      "A person, place, thing, or idea",
-      "a describing word"
+      "it's",
+      "its",
+      "its'",
+      "itis"
     ],
-    "correct": "A person, place, thing, or idea",
-    "fact": "“A person, place, thing, or idea” is a noun — it names a person, place, thing, or idea.",
+    "correct": "it's",
+    "fact": "It's means it is. The apostrophe stands for the missing i.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g1-eng-008",
@@ -162,16 +162,16 @@
   },
   {
     "id": "g1-eng-011",
-    "question": "Which is a place?",
+    "question": "Which word shows that the hat belongs to the cat?",
     "type": "multiple",
     "options": [
-      "Jump",
-      "Soft",
-      "School",
-      "Quick"
+      "cat's",
+      "cats",
+      "cat",
+      "cate"
     ],
-    "correct": "School",
-    "fact": "School is a place. Place words are nouns: school, park, home.",
+    "correct": "cat's",
+    "fact": "Cat's ends with 's. It shows that the hat belongs to the cat.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
@@ -187,7 +187,7 @@
       "Play"
     ],
     "correct": "Played",
-    "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
+    "fact": "Played tells what already happened. It is the past tense of play.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -199,11 +199,11 @@
     "options": [
       "She is my friend.",
       "she is my friend",
-      "a run-on sentence",
+      "friend is she",
       "my friend likes pizza."
     ],
     "correct": "She is my friend.",
-    "fact": "A complete sentence needs a capital start, clear subject, and end mark — She is my friend..",
+    "fact": "A complete sentence needs a capital start, clear subject, and end mark — She is my friend.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -242,19 +242,19 @@
   },
   {
     "id": "g1-eng-016",
-    "question": "Which word is an adverb?",
+    "question": "Which word adds the suffix -ing to jump?",
     "type": "multiple",
     "options": [
-      "Slow",
-      "Slowly",
-      "Turtle",
-      "Path"
+      "jumping",
+      "jump",
+      "jumps",
+      "jumpped"
     ],
-    "correct": "Slowly",
-    "fact": "An adverb often describes a verb, adjective, or other adverb — “quickly ran” uses the adverb “quickly.”",
-    "difficulty": 3,
+    "correct": "jumping",
+    "fact": "Jumping is the root word jump plus the suffix -ing.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g1-eng-017",
@@ -283,7 +283,7 @@
       "the author"
     ],
     "correct": "The beginning / start",
-    "fact": "A story’s beginning is often called the beginning or start (sometimes the exposition). It introduces characters and setting.",
+    "fact": "The beginning is the start of a story. It tells who is there and where they are.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -299,7 +299,7 @@
       "Cats and."
     ],
     "correct": "I like cats and dogs.",
-    "fact": "Joining words or sentences with “and” connects related ideas — I like cats and dogs..",
+    "fact": "Joining words or sentences with “and” connects related ideas — I like cats and dogs.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -312,7 +312,7 @@
       "B",
       "a",
       "C",
-      "a run-on sentence"
+      "b"
     ],
     "correct": "a",
     "fact": "A lowercase letter is the small form: a, not A. Sentences still start with a capital.",
@@ -323,35 +323,35 @@
   },
   {
     "id": "g1-eng-021",
-    "question": "Which word is a thing you can hold?",
+    "question": "Which word adds the prefix un- to happy?",
     "type": "multiple",
     "options": [
-      "Loud",
-      "Run",
-      "Happy",
-      "Ball"
+      "unhappy",
+      "happy",
+      "happily",
+      "happyer"
     ],
-    "correct": "Ball",
-    "fact": "A noun names a thing you can hold, like a ball or book.",
-    "difficulty": 1,
+    "correct": "unhappy",
+    "fact": "Unhappy adds the prefix un- to the root word happy. Un- means not.",
+    "difficulty": 2,
     "tier": "foundation",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g1-eng-022",
-    "question": "Which word is a person?",
+    "question": "What is the root word in \"playing\"?",
     "type": "multiple",
     "options": [
-      "Yellow",
-      "Run",
-      "Teacher",
-      "Desk"
+      "play",
+      "playing",
+      "ing",
+      "pl"
     ],
-    "correct": "Teacher",
-    "fact": "A noun can name a person, like teacher or doctor.",
-    "difficulty": 1,
+    "correct": "play",
+    "fact": "The root word in playing is play. The suffix -ing comes after it.",
+    "difficulty": 2,
     "tier": "foundation",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g1-eng-023",
@@ -383,7 +383,8 @@
     "fact": "Correct spelling uses the right letters in the right order for each word.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "spelling"
+    "category": "spelling",
+    "wrongFact": "Because is spelled b-e-c-a-u-s-e. Becaus, Becouse, and Becuz leave out a letter or use the wrong vowel."
   },
   {
     "id": "g1-eng-025",
@@ -512,7 +513,8 @@
     "fact": "Use “are” here — it makes the sentence grammatically correct.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "sentences"
+    "category": "sentences",
+    "wrongFact": "They means more than one person. Are goes with they."
   },
   {
     "id": "g1-eng-033",
@@ -522,7 +524,7 @@
       "Nothing",
       "A period (.)",
       "A question mark",
-      "a run-on sentence"
+      "A letter"
     ],
     "correct": "A period (.)",
     "fact": "A telling sentence ends with a period: We play outside.",
@@ -532,17 +534,17 @@
   },
   {
     "id": "g1-eng-034",
-    "question": "Which is a complete predicate idea?",
+    "question": "Where do we split \"rabbit\" into syllables?",
     "type": "multiple",
     "options": [
-      "Blue ball",
-      "Happy",
-      "ran to the park",
-      "The girl"
+      "rab-bit",
+      "ra-bbit",
+      "rabb-it",
+      "ra-bb-it"
     ],
-    "correct": "ran to the park",
-    "fact": "The predicate tells what the subject does or is — like ran to the park.",
-    "difficulty": 3,
+    "correct": "rab-bit",
+    "fact": "Rabbit has two b letters in the middle. We split the word between those two consonants.",
+    "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
@@ -580,7 +582,7 @@
   },
   {
     "id": "g1-eng-037",
-    "question": "Which is a proper noun (special name)?",
+    "question": "Which word is a proper name?",
     "type": "multiple",
     "options": [
       "Sam",
@@ -589,10 +591,10 @@
       "city"
     ],
     "correct": "Sam",
-    "fact": "A proper noun is a specific name and is capitalized — “Texas” and “Monday” are proper nouns.",
+    "fact": "Sam is a proper name. A proper name starts with a capital letter.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "sentences"
   },
   {
     "id": "g1-eng-038",
@@ -608,7 +610,8 @@
     "fact": "Use “reads” here — it makes the sentence grammatically correct.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "sentences"
+    "category": "sentences",
+    "wrongFact": "She is one person. Reads tells what she does now."
   },
   {
     "id": "g1-eng-039",
@@ -618,7 +621,7 @@
       "tue",
       "two",
       "to",
-      "a run-on sentence"
+      "tow"
     ],
     "correct": "two",
     "fact": "The word two spells the number 2; too and to sound alike but mean different things.",
@@ -644,35 +647,35 @@
   },
   {
     "id": "g1-eng-041",
-    "question": "Choose the pronoun: ___ is my sister.",
+    "question": "Which contraction means \"we are\"?",
     "type": "multiple",
     "options": [
-      "Happy",
-      "Blue",
-      "She",
-      "Run"
+      "we're",
+      "were",
+      "we'are",
+      "weare"
     ],
-    "correct": "She",
-    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
-    "difficulty": 2,
+    "correct": "we're",
+    "fact": "We're means we are. The apostrophe stands for the missing a.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g1-eng-042",
-    "question": "An adverb often…",
+    "question": "Which contraction means \"I am\"?",
     "type": "multiple",
     "options": [
-      "Is a title",
-      "Names a person",
-      "Describes a verb",
-      "Is a noun"
+      "I'm",
+      "Im",
+      "I'am",
+      "Iam"
     ],
-    "correct": "Describes a verb",
-    "fact": "An adverb often describes a verb, adjective, or other adverb — “quickly ran” uses the adverb “quickly.”",
-    "difficulty": 2,
+    "correct": "I'm",
+    "fact": "I'm means I am. The apostrophe stands for the missing a.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g1-eng-043",
@@ -685,7 +688,7 @@
       "Run and jump"
     ],
     "correct": "Two and too",
-    "fact": "Homophones sound alike but differ in spelling and meaning — “their,” “there,” and “they're.”",
+    "fact": "Two and too sound the same. Two is a number. Too means also. They are homophones.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -708,19 +711,19 @@
   },
   {
     "id": "g1-eng-045",
-    "question": "An adjective…",
+    "question": "What does a describing word do?",
     "type": "multiple",
     "options": [
-      "Joins clauses",
-      "Replaces a noun",
-      "Describes a noun",
-      "Ends questions"
+      "Tells more about a thing",
+      "Names a day",
+      "Ends a sentence",
+      "Means the opposite"
     ],
-    "correct": "Describes a noun",
-    "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
+    "correct": "Tells more about a thing",
+    "fact": "A describing word tells more about a thing. Blue tells more about the sky.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g1-eng-046",
@@ -756,19 +759,19 @@
   },
   {
     "id": "g1-eng-048",
-    "question": "What is a pronoun?",
+    "question": "Which suffix shows that play already happened?",
     "type": "multiple",
     "options": [
-      "an action",
-      "a number",
-      "A word that takes the place of a noun, like he/she/it",
-      "a noun"
+      "-ed",
+      "-ing",
+      "-s",
+      "-er"
     ],
-    "correct": "A word that takes the place of a noun, like he/she/it",
-    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "correct": "-ed",
+    "fact": "The suffix -ed shows the past. Played tells what already happened.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g1-eng-049",
@@ -778,7 +781,7 @@
       "Two words joined, like sunshine",
       "a number",
       "one letter",
-      "a run-on sentence"
+      "A color"
     ],
     "correct": "Two words joined, like sunshine",
     "fact": "A compound word joins two smaller words, like rain + bow = rainbow.",
@@ -810,7 +813,7 @@
       "Some",
       "An",
       "A",
-      "a run-on sentence"
+      "The"
     ],
     "correct": "An",
     "fact": "Use “a” before consonant sounds and “an” before vowel sounds — here: An.",
@@ -836,7 +839,7 @@
   },
   {
     "id": "g1-eng-053",
-    "question": "Proper noun example?",
+    "question": "Which word is a proper name of a place?",
     "type": "multiple",
     "options": [
       "river",
@@ -845,10 +848,10 @@
       "state"
     ],
     "correct": "Florida",
-    "fact": "“Florida” is a noun — it names a person, place, thing, or idea.",
+    "fact": "Florida is the proper name of a place. It starts with a capital F.",
     "difficulty": 1,
     "tier": "foundation",
-    "category": "parts"
+    "category": "sentences"
   },
   {
     "id": "g1-eng-054",
@@ -868,35 +871,35 @@
   },
   {
     "id": "g1-eng-055",
-    "question": "Which word is a naming word (noun)?",
+    "question": "Which words mean almost the same?",
     "type": "multiple",
     "options": [
-      "Dog",
-      "Happy",
-      "Run",
-      "Quickly"
+      "Big and large",
+      "Hot and cold",
+      "Up and down",
+      "Day and night"
     ],
-    "correct": "Dog",
-    "fact": "A noun names a person, place, or thing. Dog is a noun; run is a verb.",
-    "difficulty": 1,
+    "correct": "Big and large",
+    "fact": "Big and large mean almost the same. They are synonyms.",
+    "difficulty": 2,
     "tier": "foundation",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g1-eng-056",
-    "question": "Complete: The bird flew ___ the tree.",
+    "question": "Which month should start with a capital letter?",
     "type": "multiple",
     "options": [
-      "happy",
-      "blue",
-      "over",
-      "softlyest"
+      "january",
+      "apple",
+      "dog",
+      "run"
     ],
-    "correct": "over",
-    "fact": "Over is a preposition showing position: the bird flew over the tree (above it and across).",
-    "difficulty": 2,
+    "correct": "january",
+    "fact": "January is a month. The name of a month starts with a capital letter.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "words"
+    "category": "sentences"
   },
   {
     "id": "g1-eng-057",
@@ -941,7 +944,7 @@
       "Red"
     ],
     "correct": "Red",
-    "fact": "The predicate tells what the subject does or is.",
+    "fact": "Red is a color word.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
@@ -957,10 +960,10 @@
       "Chair"
     ],
     "correct": "Happy",
-    "fact": "Happy is a feeling word (an adjective). Sad, mad, and proud are feeling words too.",
+    "fact": "Happy is a feeling word. It tells how a person feels.",
     "difficulty": 1,
     "tier": "foundation",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g1-eng-061",
@@ -996,19 +999,19 @@
   },
   {
     "id": "g1-eng-063",
-    "question": "What does a comma often do in a list?",
+    "question": "Which contraction means \"cannot\"?",
     "type": "multiple",
     "options": [
-      "Make a plural",
-      "Separate items",
-      "End a question",
-      "Start a book"
+      "can't",
+      "cant",
+      "ca'nt",
+      "can'not"
     ],
-    "correct": "Separate items",
-    "fact": "“Separate items” shows list punctuation — put a comma between each item, including one before the final \"and.\"",
+    "correct": "can't",
+    "fact": "Can't means cannot. The apostrophe shows that letters were left out.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "sentences"
+    "category": "words"
   },
   {
     "id": "g1-eng-064",
@@ -1028,35 +1031,35 @@
   },
   {
     "id": "g1-eng-065",
-    "question": "A verb is…",
+    "question": "Which word shows that jump already happened?",
     "type": "multiple",
     "options": [
-      "a noun",
-      "An action or state of being",
-      "A joining word",
-      "an adjective"
+      "jumped",
+      "jump",
+      "jumping",
+      "jumps"
     ],
-    "correct": "An action or state of being",
-    "fact": "“An action or state of being” is the verb — it shows the action or state in the sentence.",
+    "correct": "jumped",
+    "fact": "Jumped tells what already happened. The ending -ed shows the past.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "parts"
   },
   {
     "id": "g1-eng-066",
-    "question": "Which word is a preposition of place?",
+    "question": "Which smaller words make \"sunshine\"?",
     "type": "multiple",
     "options": [
-      "Sing",
-      "Under",
-      "Happy",
-      "Quickly"
+      "sun and shine",
+      "sand and box",
+      "sit and nap",
+      "cup and cake"
     ],
-    "correct": "Under",
-    "fact": "A preposition shows position or relationship — “under,” “between,” and “with” are prepositions.",
-    "difficulty": 2,
+    "correct": "sun and shine",
+    "fact": "Sunshine joins sun and shine. A compound word joins two smaller words.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g1-eng-067",
@@ -1076,19 +1079,19 @@
   },
   {
     "id": "g1-eng-068",
-    "question": "Which word is a conjunction?",
+    "question": "Which word rhymes with \"log\"?",
     "type": "multiple",
     "options": [
-      "Blue",
       "Dog",
-      "And",
-      "Quickly"
+      "Sun",
+      "Cup",
+      "Map"
     ],
-    "correct": "And",
-    "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
-    "difficulty": 3,
+    "correct": "Dog",
+    "fact": "Dog rhymes with log. They sound the same at the end.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g1-eng-069",
@@ -1114,7 +1117,7 @@
       "A question mark (?)",
       "A period",
       "An exclamation",
-      "a run-on sentence"
+      "A letter"
     ],
     "correct": "A question mark (?)",
     "fact": "A question ends with a question mark: Where is my hat?",
@@ -1128,8 +1131,8 @@
     "type": "multiple",
     "options": [
       "Z",
-      "a run-on sentence",
-      "a fragment",
+      "X",
+      "W",
       "Y"
     ],
     "correct": "Z",
@@ -1140,26 +1143,26 @@
   },
   {
     "id": "g1-eng-072",
-    "question": "What do quotation marks often show?",
+    "question": "Which word has two syllables?",
     "type": "multiple",
     "options": [
-      "Someone is talking",
-      "A math problem",
-      "a run-on sentence",
-      "a fragment"
+      "Rabbit",
+      "Cat",
+      "Dog",
+      "Fish"
     ],
-    "correct": "Someone is talking",
-    "fact": "“Someone is talking” is the correct punctuation or sentence fix for “What do quotation marks often show?”",
-    "difficulty": 1,
+    "correct": "Rabbit",
+    "fact": "Rabbit has two syllables. Clap it as rab-bit. Cat has one syllable.",
+    "difficulty": 2,
     "tier": "foundation",
-    "category": "sentences"
+    "category": "words"
   },
   {
     "id": "g1-eng-073",
     "question": "Which is a complete sentence?",
     "type": "multiple",
     "options": [
-      "a run-on sentence",
+      "like I pizza",
       "like pizza",
       "I like pizza.",
       "pizza"
@@ -1178,29 +1181,27 @@
       "m",
       "t",
       "s",
-      "a run-on sentence",
-      "a fragment",
       "M"
     ],
     "correct": "M",
-    "fact": "A common noun names a general person, place, or thing — “city” and “teacher.”",
+    "fact": "M is an uppercase letter. The lowercase letter is m.",
     "difficulty": 1,
     "tier": "foundation",
     "match": "exact",
-    "category": "parts"
+    "category": "sentences"
   },
   {
     "id": "g1-eng-075",
     "question": "Which mark shows strong feeling?",
     "type": "multiple",
     "options": [
-      "Exclamation mark (!)",
-      "Comma",
-      "Period",
-      "Question"
+      "An exclamation point (!)",
+      "A period",
+      "A question mark",
+      "A letter"
     ],
-    "correct": "Exclamation mark (!)",
-    "fact": "An exclamation mark (!) shows strong feeling: Wow!",
+    "correct": "An exclamation point (!)",
+    "fact": "An exclamation point shows strong feeling. It looks like this: !",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
@@ -1232,7 +1233,7 @@
       "I likes apples."
     ],
     "correct": "I like apples.",
-    "fact": "A complete sentence needs a capital start, clear subject, and end mark — I like apples..",
+    "fact": "A complete sentence needs a capital start, clear subject, and end mark — I like apples.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -1255,7 +1256,7 @@
   },
   {
     "id": "g1-eng-079",
-    "question": "Which word is an adjective (describing word)?",
+    "question": "Which word is a describing word?",
     "type": "multiple",
     "options": [
       "Boy",
@@ -1264,10 +1265,10 @@
       "Soft"
     ],
     "correct": "Soft",
-    "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
+    "fact": "Soft is a describing word. It tells more about a thing.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g1-eng-080",
@@ -1275,9 +1276,9 @@
     "type": "multiple",
     "options": [
       "My friend Mia lives in Texas.",
-      "a run-on sentence",
+      "my friend mia lives in texas.",
       "my friend likes pizza.",
-      "a period"
+      "MY FRIEND MIA LIVES IN TEXAS"
     ],
     "correct": "My friend Mia lives in Texas.",
     "fact": "Names of people and places are capitalized: Mia, Texas. Ordinary words in the middle of a sentence are not.",
