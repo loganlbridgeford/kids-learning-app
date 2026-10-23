@@ -30,7 +30,7 @@ The 5 curriculum changes replace work the Grade 2 arithmetic list does not name.
 | g2-math-030 | Skip-count by 5s: what comes after 15? Choices included 25. | What comes just after 15? |
 | g2-math-034 | What is 8 × 4? | What is 10 × 3? The 10 table is on the page. |
 | g2-math-025 | What is 24 ÷ 6? | What is 30 ÷ 5? Division tables are 2, 3, 5, and 10. |
-| g2-math-038 | Area of rectangle 6 by 3? | Perimeter of rectangle 6 by 3? The distance around is still 18. |
+| g2-math-038 | Area of rectangle 6 by 3? | Perimeter of rectangle 5 by 4? The distance around is 18. The area is 20. |
 | g2-math-054 | Fact called the endings "the even club" and did not list them. | Fact says even numbers split in two. wrongFact lists 0, 2, 4, 6, or 8. |
 
 `g2-math-058` moved from 9 × 4 to 10 × 4. `g2-math-060` moved from 16 ÷ 4 to 16 ÷ 2.
@@ -87,7 +87,6 @@ question schema tests PASSED (35 banks, 5552 questions, 4 Bible files unchanged)
 - Three items have `wrongFact`: half past 3, even endings, and a line of symmetry. The rest omit it because the fact already says why.
 - Say if 8 × 4, 9 × 4, 24 ÷ 6, and 16 ÷ 4 should come back. The tables on the page do not include 4, 6, 8, or 9.
 - Say if area should come back. The section names perimeter and does not name area.
-- `g2-math-038` is a 6 by 3 rectangle. The perimeter is 18 and the area is also 18, so the keyed number does not show which one the child used.
 - The 24-hour day, the 60-minute hour, expanded form, arrays, and the number line are under Unverified.
 
 ## Second pass
@@ -117,6 +116,8 @@ The other 11 changed questions were left as written. Each has one correct option
 - Dolch 220 plus the noun list: 57.6%
 
 The printed max of 6.90 is still `g2-math-063`. The words are centimeters and kilometers, the units the item is teaching. It stays. `g2-math-054` prints at 4.57. The new words are equal and groups.
+
+`g2-math-038` was "Perimeter of rectangle 6 by 3?" The perimeter is 18 and the area is 18, so both ways land on the keyed number. The stem is now "Perimeter of rectangle 5 by 4?" Two sides of 5 and two sides of 4 are 5 + 4 + 5 + 4 = 18. The area is 20. The choices are 18, 9, 20, and 10. Only 18 is the distance around. 20 is the area, 9 is 5 + 4, and 10 is 5 + 5.
 
 `node scripts/test-question-schema.mjs`
 

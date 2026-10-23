@@ -28,7 +28,7 @@ The flag list printed one other item, `g5-math-184`. The fact says `5×5` and th
 | g5-math-036 | Fact: 1 ÷ 2 = 4, and groups of 2 fit into 1. | Fact: (1/2) × 8 = 4. Split 8 into 2 groups of 4, then take 1. |
 | g5-math-039 | Fact: 3 ÷ 4 = 6, and groups of 4 fit into 3. | Fact: (3/4) × 8 = 6. Split 8 into 4 groups of 2, then take 3. |
 | g5-math-184 | What does 5² mean? Fact says 5×5 = 25. | Left as written. The fact names the answer. |
-| g5-math-195 | Area of a 2/3 m by 9 m rectangle. Choices include 9 and 27/3. | Left as written. Both equal 9. The keyed answer is 6. |
+| g5-math-195 | Choices included 9 and 27/3. 27/3 equals 9. | 27/3 is now 18. The area is still 6. 9, 18, and 11 do not equal 6. |
 
 ## Abeka scope
 
@@ -90,5 +90,8 @@ Shots are in `/opt/cursor/artifacts/grade5-math/learn-wrong-why.png` and `/opt/c
 
 - Say if even and odd should leave. It is not printed in the Grade 5 arithmetic section.
 - Say if the measure ratios should wait until the numbers are on a page we can cite.
-- `g5-math-195` has two choices that are both 9. Neither is the answer. Say if one should change.
 - The pieces facts say "2ths" next to a correct equation. Say if that word should become "halves."
+
+## One answer
+
+`g5-math-195` asks for the area of a 2/3 m by 9 m rectangle. (2/3) × 9 = 6. The choices were 9, 6, 27/3, and 11. 27/3 equals 9, so two choices were the same amount. 27/3 is now 18, from 2 × 9 before dividing by 3. The stem is still "A rectangle is 2/3 m by 9 m. Area?" The choices are 9, 6, 18, and 11. Only 6 is the area.

@@ -591,16 +591,16 @@
   },
   {
     "id": "g2-math-038",
-    "question": "Perimeter of rectangle 6 by 3?",
+    "question": "Perimeter of rectangle 5 by 4?",
     "type": "multiple",
     "options": [
       "18",
       "9",
-      "24",
-      "12"
+      "20",
+      "10"
     ],
     "correct": "18",
-    "fact": "Perimeter is the distance around. A rectangle 6 by 3 has two sides of 6 and two sides of 3: 6 + 3 + 6 + 3 = 18.",
+    "fact": "Perimeter is the distance around. A rectangle 5 by 4 has two sides of 5 and two sides of 4: 5 + 4 + 5 + 4 = 18.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "number"

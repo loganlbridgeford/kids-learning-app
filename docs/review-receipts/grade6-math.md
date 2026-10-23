@@ -28,7 +28,7 @@ Eight other facts do not contain the option string. Each one already says why. A
 | g6-math-142 | Fact: negative numbers sit to the left of zero. No `wrongFact`. | Same fact. wrongFact: x < 0 means all numbers to the left of zero, not only −1. |
 | g6-math-111 | Fact: −5 + −4 = −9. Option text is -9. | Left as written. The fact names the sum. |
 | g6-math-191 | Which is a statistical question? Fact says many heights, not one fact. | Left as written. See Unverified. |
-| g6-math-046 | 2/3 ÷ 1/6. Choices include 1/9 and 2/18. | Left as written. Both equal 1/9. The keyed answer is 4. |
+| g6-math-046 | Choices included 1/9 and 2/18. 2/18 equals 1/9. | 2/18 is now 12. The quotient is still 4. 1/9, 12, and 1/4 do not equal 4. |
 
 ## Abeka scope
 
@@ -113,4 +113,7 @@ Shots are in `/opt/cursor/artifacts/grade6-math/learn-wrong-why.png` and `/opt/c
 - Say if the statistical question, absolute value, quadrants, inequalities, surface area, and the cube net should leave. They are not printed on the Grade 6 arithmetic page.
 - Say if mode and volume should stay as Grade 5 review.
 - Say if the Pythagorean sentence on `g6-math-168` should come off. The area equation is already right.
-- `g6-math-046` has two choices that are both 1/9. Neither is the answer. Say if one should change.
+
+## One answer
+
+`g6-math-046` asks "What is 2/3 ÷ 1/6?" Keep-change-flip gives (2/3) × (6/1) = 4. The choices were 1/9, 2/18, 4, and 1/4. 2/18 equals 1/9, so two choices were the same amount. 2/18 is now 12, from 2 × 6 before dividing by 3. The choices are 1/9, 12, 4, and 1/4. Only 4 is the quotient.
