@@ -58,23 +58,23 @@
       "a random last sentence"
     ],
     "correct": "Something that goes wrong for characters",
-    "fact": "Characters are the people or animals who act in a story.",
+    "fact": "The problem is what goes wrong for the characters.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-007",
-    "question": "Tone is…",
+    "question": "\"It is raining cats and dogs\" means…",
     "type": "multiple",
     "options": [
-      "page size",
-      "reader feeling identical",
-      "Author’s attitude",
-      "the title"
+      "It is raining hard",
+      "Cats are falling",
+      "Dogs are falling",
+      "The sun is out"
     ],
-    "correct": "Author’s attitude",
-    "fact": "Tone is the author’s attitude toward the subject — serious, sarcastic, hopeful. Mood is how the reader feels.",
+    "correct": "It is raining hard",
+    "fact": "An idiom is a saying whose meaning is not the meaning of each word. Raining cats and dogs means it is raining hard.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -90,7 +90,7 @@
       "the title"
     ],
     "correct": "Similarities",
-    "fact": "Similarities. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "fact": "To compare is to find how things are alike.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -113,16 +113,16 @@
   },
   {
     "id": "g4-read-010",
-    "question": "What does an index help you find?",
+    "question": "The sentence says the classroom is a zoo. What is that?",
     "type": "multiple",
     "options": [
-      "Topics and page numbers in nonfiction",
-      "the illustrator’s pets",
-      "stickers",
-      "the page number"
+      "A metaphor",
+      "A fact",
+      "A caption",
+      "A glossary"
     ],
-    "correct": "Topics and page numbers in nonfiction",
-    "fact": "An index lists topics alphabetically with page numbers so you can find information fast.",
+    "correct": "A metaphor",
+    "fact": "A metaphor compares by saying one thing is another. The classroom is a zoo compares the room to a zoo.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -138,7 +138,7 @@
       "Because books melt"
     ],
     "correct": "Because of what happens in the story",
-    "fact": "Characters are the people or animals who act in a story.",
+    "fact": "A character may change because of what happens in the story.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -218,7 +218,7 @@
       "a random last sentence"
     ],
     "correct": "A first-person narrator",
-    "fact": "A first-person narrator is who the question describes in this reading skill.",
+    "fact": "The narrator uses I, so that character is telling the story in first person.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -241,16 +241,16 @@
   },
   {
     "id": "g4-read-018",
-    "question": "Scanning helps…",
+    "question": "You say the storm is close. What is text evidence?",
     "type": "multiple",
     "options": [
-      "Rewrite the theme",
-      "Read every line slowly",
-      "Change the ending",
-      "Find a specific fact quickly"
+      "A line that says thunder is near",
+      "Your guess",
+      "The cover color",
+      "The page count"
     ],
-    "correct": "Find a specific fact quickly",
-    "fact": "Scanning is racing your eyes to find one name, date, or number — not reading every word.",
+    "correct": "A line that says thunder is near",
+    "fact": "Text evidence is words from the text that support your answer. A line about thunder can show the storm is close.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -305,32 +305,32 @@
   },
   {
     "id": "g4-read-022",
-    "question": "Cliffhanger…",
+    "question": "Dark clouds and a distant rumble come before the storm in the story. That hint is…",
     "type": "multiple",
     "options": [
-      "Creates suspense at a break",
-      "Lists sources",
-      "Numbers pages",
-      "Defines glossary words"
+      "Foreshadowing",
+      "A glossary",
+      "A caption",
+      "The title"
     ],
-    "correct": "Creates suspense at a break",
-    "fact": "A cliffhanger ends a chapter or episode on suspense so you want to keep reading. The hero is left in trouble on purpose.",
+    "correct": "Foreshadowing",
+    "fact": "Foreshadowing is a hint about what may happen later. Clouds and a rumble hint at the storm.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-023",
-    "question": "Paraphrase…",
+    "question": "Which is a summary of \"The team practiced, then they won\"?",
     "type": "multiple",
     "options": [
-      "Change facts randomly",
-      "Delete main idea",
-      "Restate in your own words",
-      "Copy without credit"
+      "A team practiced and won",
+      "The team wore blue",
+      "It was Friday",
+      "The field was muddy"
     ],
-    "correct": "Restate in your own words",
-    "fact": "To paraphrase is to restate an idea in your own words. You still give credit; you just do not copy the original sentence.",
+    "correct": "A team practiced and won",
+    "fact": "A summary keeps the important events in fewer words. The team practiced and then won.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -385,16 +385,16 @@
   },
   {
     "id": "g4-read-028",
-    "question": "Flashback…",
+    "question": "First the seeds were planted. Next the rain came. What happened first?",
     "type": "multiple",
     "options": [
-      "jumps to future",
-      "glossary definition",
-      "photo caption",
-      "Shows earlier time"
+      "The seeds were planted",
+      "The rain came",
+      "The book ended",
+      "The title changed"
     ],
-    "correct": "Shows earlier time",
-    "fact": "A flashback jumps back to an earlier time so you learn what happened before the main story.",
+    "correct": "The seeds were planted",
+    "fact": "Sequence is the order of events. First means the seeds were planted before the rain.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -433,16 +433,16 @@
   },
   {
     "id": "g4-read-032",
-    "question": "What is a heading?",
+    "question": "A poem groups its lines into a…",
     "type": "multiple",
     "options": [
-      "A title for a section of text",
-      "A type of fiction dragon",
-      "A library late fee",
-      "A character’s shoe"
+      "Stanza",
+      "Caption",
+      "Index",
+      "Barcode"
     ],
-    "correct": "A title for a section of text",
-    "fact": "A heading is a title that tells what a section of text is about.",
+    "correct": "Stanza",
+    "fact": "A stanza is a group of lines in a poem.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -554,7 +554,7 @@
       "the title"
     ],
     "correct": "A moral and animal characters",
-    "fact": "Characters are the people or animals who act in a story.",
+    "fact": "A fable often has a moral and animal characters.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -618,7 +618,7 @@
       "the publisher city"
     ],
     "correct": "The writer",
-    "fact": "“The writer” fits the author’s purpose — writers inform, persuade, or entertain readers.",
+    "fact": "The author is the person who writes the text.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -641,32 +641,32 @@
   },
   {
     "id": "g4-read-045",
-    "question": "Bias in a text…",
+    "question": "A poster says \"Vote for the cleanup day.\" The purpose is to…",
     "type": "multiple",
     "options": [
-      "A glossary",
-      "Slant favoring one side unfairly",
-      "a random last sentence",
-      "Perfectly neutral pure facts"
+      "Persuade",
+      "List rhymes",
+      "Name a stanza",
+      "Count pages"
     ],
-    "correct": "Slant favoring one side unfairly",
-    "fact": "Bias in a text is a slant that unfairly favors one side. Loaded words and missing facts are clues.",
+    "correct": "Persuade",
+    "fact": "To persuade means to try to get the reader to act. This poster asks people to vote for the cleanup day.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-046",
-    "question": "Protagonist is…",
+    "question": "Who is the story mostly about?",
     "type": "multiple",
     "options": [
-      "the villain",
-      "the narrator",
-      "Main character",
-      "the author"
+      "The main character",
+      "The page number",
+      "The barcode",
+      "The margin"
     ],
-    "correct": "Main character",
-    "fact": "Characters are the people or animals who act in a story.",
+    "correct": "The main character",
+    "fact": "The main character is the most important character, the one the story is mostly about.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -714,7 +714,7 @@
       "page vs cover"
     ],
     "correct": "Struggle inside a character",
-    "fact": "Characters are the people or animals who act in a story.",
+    "fact": "Internal conflict is a struggle inside a character, such as a hard feeling or choice.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -730,7 +730,7 @@
       "the price"
     ],
     "correct": "Who is telling the story",
-    "fact": "Point of view is who is telling the story. First person = I; second person = you; third person = he/she/they.",
+    "fact": "Point of view is who is telling the story. First person uses I. Third person uses he, she, or they.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -810,7 +810,7 @@
       "Hints at future events"
     ],
     "correct": "Hints at future events",
-    "fact": "Hints at future events. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "fact": "Foreshadowing is a hint about an event that comes later.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -858,7 +858,7 @@
       "Short and focused on important parts"
     ],
     "correct": "Short and focused on important parts",
-    "fact": "“Short and focused on important parts” describes the reading strategy asked about in “A good summary is…?”",
+    "fact": "A good summary is short and keeps the important parts of the text.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -874,7 +874,7 @@
       "An index"
     ],
     "correct": "Extreme exaggeration",
-    "fact": "Extreme exaggeration. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "fact": "Hyperbole is extreme exaggeration, not a fact.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1073,16 +1073,16 @@
   },
   {
     "id": "g4-read-074",
-    "question": "Evaluate a source by checking…",
+    "question": "Which sentence can be checked as a fact?",
     "type": "multiple",
     "options": [
-      "font size",
-      "number of ads",
-      "Author, date, evidence, bias",
-      "colorfulness"
+      "A week has seven days",
+      "Summer is the best season",
+      "Dogs are better than cats",
+      "Blue is the prettiest"
     ],
-    "correct": "Author, date, evidence, bias",
-    "fact": "Evaluate a source by checking the author, date, evidence, and possible bias. “I found it online” is not enough.",
+    "correct": "A week has seven days",
+    "fact": "A fact can be checked. A week has seven days. The other lines are opinions.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1114,39 +1114,39 @@
       "the title"
     ],
     "correct": "Magical or impossible elements",
-    "fact": "Magical or impossible elements. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "fact": "Fantasy often has magic or events that could not happen in real life.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-077",
-    "question": "Primary source…",
+    "question": "Who writes an autobiography?",
     "type": "multiple",
     "options": [
-      "Created at the time by someone involved",
-      "Rumor with no evidence",
-      "Modern textbook summary",
-      "Film made a century later"
+      "The person who lived the life",
+      "A talking animal",
+      "A map maker",
+      "A joke book"
     ],
-    "correct": "Created at the time by someone involved",
-    "fact": "Created at the time by someone involved. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "correct": "The person who lived the life",
+    "fact": "An autobiography is a true life story written by the person who lived it.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-078",
-    "question": "Allusion is…",
+    "question": "\"Hold your horses\" means…",
     "type": "multiple",
     "options": [
-      "a comma splice",
-      "a misspelling",
-      "Reference to a well-known text/person/event",
-      "a font choice"
+      "Wait a moment",
+      "Grab a real horse",
+      "Run faster",
+      "Close the book"
     ],
-    "correct": "Reference to a well-known text/person/event",
-    "fact": "An allusion is a quick reference to a well-known story, person, or event — saying someone “met their Waterloo” points to Napoleon.",
+    "correct": "Wait a moment",
+    "fact": "An idiom's meaning is not the meaning of the separate words. Hold your horses means wait a moment.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1169,16 +1169,16 @@
   },
   {
     "id": "g4-read-080",
-    "question": "How many syllables in “rainbow”?",
+    "question": "\"I am ready,\" said Ana. Which words are dialogue?",
     "type": "multiple",
     "options": [
-      "1",
-      "3",
-      "2",
-      "4"
+      "I am ready",
+      "said Ana",
+      "The page",
+      "The title"
     ],
-    "correct": "2",
-    "fact": "“2” is the syllable count — clap each beat in the word to check.",
+    "correct": "I am ready",
+    "fact": "Dialogue is the words a character says. Ana says, \"I am ready.\"",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1194,23 +1194,23 @@
       "Skip all pictures"
     ],
     "correct": "Look at the cover and title and predict",
-    "fact": "Predicting means guessing what may happen next based on clues in the story.",
+    "fact": "Before you read, the cover and title are clues you can use to predict.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-082",
-    "question": "Antagonist is…",
+    "question": "The boat has a hole and is filling with water. What is the problem?",
     "type": "multiple",
     "options": [
-      "Force opposing the protagonist",
-      "the setting",
-      "the publisher",
-      "the title"
+      "The boat has a hole",
+      "The boat is blue",
+      "The book is long",
+      "The title is short"
     ],
-    "correct": "Force opposing the protagonist",
-    "fact": "The antagonist is the force opposing the protagonist (main character). It can be a villain, nature, society, or the hero’s own fear.",
+    "correct": "The boat has a hole",
+    "fact": "The problem is what goes wrong. A hole that lets in water is the problem for the boat.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1249,16 +1249,16 @@
   },
   {
     "id": "g4-read-086",
-    "question": "Heading helps…",
+    "question": "A chart shows 6 birds and 2 cats. How many birds?",
     "type": "multiple",
     "options": [
-      "Delete pages",
-      "Know what a section is about",
-      "Remove details",
-      "Hide facts"
+      "6",
+      "2",
+      "8",
+      "0"
     ],
-    "correct": "Know what a section is about",
-    "fact": "A heading is a title that tells what a section of text is about.",
+    "correct": "6",
+    "fact": "A chart can show how many. This chart shows 6 birds.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -1274,7 +1274,7 @@
       "A quiet nap"
     ],
     "correct": "A problem between them",
-    "fact": "Characters are the people or animals who act in a story.",
+    "fact": "An argument between characters is a conflict, a problem between them.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1297,16 +1297,16 @@
   },
   {
     "id": "g4-read-091",
-    "question": "If a story ends happily, the ending is…",
+    "question": "The gate is locked. Then Mia finds the key. What is the solution?",
     "type": "multiple",
     "options": [
-      "Happy",
-      "a random last sentence",
-      "Missing",
-      "the dedication page"
+      "Mia finds the key",
+      "The gate is locked",
+      "The book is red",
+      "The title is long"
     ],
-    "correct": "Happy",
-    "fact": "If a story ends happily, the ending is happy — characters solve problems and feel good.",
+    "correct": "Mia finds the key",
+    "fact": "The solution is how the problem is fixed. Finding the key opens the locked gate.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -1402,7 +1402,7 @@
       "The writer of the text"
     ],
     "correct": "The writer of the text",
-    "fact": "“The writer of the text” fits the author’s purpose — writers inform, persuade, or entertain readers.",
+    "fact": "The author is the writer of the text.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1425,16 +1425,16 @@
   },
   {
     "id": "g4-read-099",
-    "question": "Claim in argument…",
+    "question": "Which line is an opinion?",
     "type": "multiple",
     "options": [
-      "quotation mark",
-      "Writer’s main position",
-      "Just a heading",
-      "a random last sentence"
+      "Reading is the best hobby",
+      "A book has pages",
+      "A poem can rhyme",
+      "A play has scenes"
     ],
-    "correct": "Writer’s main position",
-    "fact": "A claim is the writer’s main position in an argument. Reasons and evidence should support that claim.",
+    "correct": "Reading is the best hobby",
+    "fact": "An opinion is a judgment. Best is a judgment. The other lines can be checked.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1450,23 +1450,23 @@
       "Presents an issue and fixes"
     ],
     "correct": "Presents an issue and fixes",
-    "fact": "Presents an issue and fixes. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "fact": "Problem and solution structure shows a problem and how it is fixed.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-101",
-    "question": "Secondary source…",
+    "question": "A report about real planets is…",
     "type": "multiple",
     "options": [
-      "Created later interpreting events",
-      "Photo during event",
-      "Original letter",
-      "Diary from the day"
+      "Nonfiction",
+      "A fairy tale",
+      "A play",
+      "A joke"
     ],
-    "correct": "Created later interpreting events",
-    "fact": "Created later interpreting events. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "correct": "Nonfiction",
+    "fact": "Nonfiction gives real information. A report about real planets is nonfiction.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1498,7 +1498,7 @@
       "Theme is a caption"
     ],
     "correct": "Main idea=what about; theme=broader message",
-    "fact": "The main idea is the most important point the author wants you to understand.",
+    "fact": "The main idea is what the text is about. The theme is the bigger message.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1537,16 +1537,16 @@
   },
   {
     "id": "g4-read-106",
-    "question": "Personification…",
+    "question": "Which sentence uses a simile?",
     "type": "multiple",
     "options": [
-      "captions",
-      "Gives human traits to nonhumans",
-      "numbers pages",
-      "defines words"
+      "The kite is like a bird",
+      "The kite is red",
+      "The kite is big",
+      "The kite is new"
     ],
-    "correct": "Gives human traits to nonhumans",
-    "fact": "Personification gives human traits to nonhuman things — “the wind whispered.”",
+    "correct": "The kite is like a bird",
+    "fact": "A simile uses like or as to compare. Like a bird compares the kite to a bird.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1594,7 +1594,7 @@
       "A challenge characters face"
     ],
     "correct": "A challenge characters face",
-    "fact": "Characters are the people or animals who act in a story.",
+    "fact": "The conflict is the challenge the characters face.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -1617,16 +1617,16 @@
   },
   {
     "id": "g4-read-113",
-    "question": "What are speech bubbles in some books?",
+    "question": "What is dialogue?",
     "type": "multiple",
     "options": [
-      "Words a character is saying",
-      "page numbers",
-      "stickers",
-      "the title"
+      "Words characters say",
+      "A page number",
+      "A map key",
+      "A barcode"
     ],
-    "correct": "Words a character is saying",
-    "fact": "Speech bubbles show what characters say in comics and picture books.",
+    "correct": "Words characters say",
+    "fact": "Dialogue is the words characters say. Those words often sit inside quotation marks.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1649,16 +1649,16 @@
   },
   {
     "id": "g4-read-115",
-    "question": "Plagiarism…",
+    "question": "To support an answer, you should…",
     "type": "multiple",
     "options": [
-      "Citing correctly",
-      "Writing original ideas",
-      "Summarizing with attribution",
-      "Using words/ideas without credit"
+      "Use words from the text",
+      "Invent a new ending",
+      "Ignore the passage",
+      "Only guess"
     ],
-    "correct": "Using words/ideas without credit",
-    "fact": "Plagiarism is using someone else’s words or ideas without giving proper credit. Quote, paraphrase, and cite so it is honest.",
+    "correct": "Use words from the text",
+    "fact": "Text evidence means words from the passage that support your answer.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1754,23 +1754,23 @@
       "Short and focused on important parts"
     ],
     "correct": "Short and focused on important parts",
-    "fact": "“Short and focused on important parts” describes the reading strategy asked about in “A summary should be…?”",
+    "fact": "A summary should be short and stay on the important parts.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-123",
-    "question": "Resolution is…",
+    "question": "The problem is a lost map. Finding the map is the…",
     "type": "multiple",
     "options": [
-      "How the problem is worked out",
-      "How books are printed",
-      "How fonts are chosen",
-      "How shelves are sorted"
+      "Solution",
+      "Setting",
+      "Title",
+      "Caption"
     ],
-    "correct": "How the problem is worked out",
-    "fact": "The resolution is how the story's problems are solved at the end.",
+    "correct": "Solution",
+    "fact": "The solution is how the problem is fixed. Finding the lost map fixes the problem.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1818,23 +1818,23 @@
       "Definitely a tree"
     ],
     "correct": "Upset or angry",
-    "fact": "Characters are the people or animals who act in a story.",
+    "fact": "Crossed arms and a frown are clues. You can infer the character is upset or angry.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-127",
-    "question": "Skimming helps…",
+    "question": "A summary of a long chapter should be…",
     "type": "multiple",
     "options": [
-      "Get the gist quickly",
-      "Memorize every word",
-      "Skip titles on purpose",
-      "Ignore headings"
+      "Short and about the main events",
+      "A copy of every line",
+      "Only the last word",
+      "A list of ads"
     ],
-    "correct": "Get the gist quickly",
-    "fact": "Get the gist quickly. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "correct": "Short and about the main events",
+    "fact": "A summary retells the main events in fewer words. It is shorter than the whole chapter.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1850,23 +1850,23 @@
       "The most important character"
     ],
     "correct": "The most important character",
-    "fact": "The most important character is who the question describes in this reading skill.",
+    "fact": "The main character is the most important character in the story.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-129",
-    "question": "Motif is…",
+    "question": "A bell rings each time the hero is brave. The bell is…",
     "type": "multiple",
     "options": [
-      "One-time random prop with no meaning",
-      "a random last sentence",
-      "spine color",
-      "Repeated element supporting theme"
+      "A symbol of bravery",
+      "A page number",
+      "A glossary word",
+      "A caption"
     ],
-    "correct": "Repeated element supporting theme",
-    "fact": "A motif repeats; theme is the message those repeats help build.",
+    "correct": "A symbol of bravery",
+    "fact": "A symbol stands for an idea. The bell stands for bravery because it rings at each brave act.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1921,16 +1921,16 @@
   },
   {
     "id": "g4-read-135",
-    "question": "What is a table of contents for?",
+    "question": "A recipe says bake for 15 minutes. How long do you bake?",
     "type": "multiple",
     "options": [
-      "Hiding the ending",
-      "Removing titles",
-      "Finding chapters or sections",
-      "the page number"
+      "15 minutes",
+      "5 minutes",
+      "15 hours",
+      "15 days"
     ],
-    "correct": "Finding chapters or sections",
-    "fact": "A table of contents lists chapters or sections and their page numbers.",
+    "correct": "15 minutes",
+    "fact": "A recipe gives steps and times. Bake for 15 minutes means the food bakes for 15 minutes.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1953,16 +1953,16 @@
   },
   {
     "id": "g4-read-137",
-    "question": "Dramatic irony…",
+    "question": "The boy packs a raincoat before the hike. What might happen?",
     "type": "multiple",
     "options": [
-      "Characters know everything readers know",
-      "Readers know something characters do not",
-      "illustrator knows theme",
-      "No one knows anything"
+      "It may rain",
+      "He may fly",
+      "The book may end",
+      "The title may change"
     ],
-    "correct": "Readers know something characters do not",
-    "fact": "Dramatic irony: we know the secret; the character does not.",
+    "correct": "It may rain",
+    "fact": "A prediction uses clues. Packing a raincoat is a clue that it may rain.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -2081,32 +2081,32 @@
   },
   {
     "id": "g4-read-fill005",
-    "question": "An argumentative article should include…",
+    "question": "A persuasive paragraph should include…",
     "type": "multiple",
     "options": [
-      "A claim plus reasons and evidence",
-      "No facts at all",
-      "Jokes",
-      "A made-up ending"
+      "Reasons that support the author's view",
+      "Only a joke",
+      "A cast list",
+      "A barcode"
     ],
-    "correct": "A claim plus reasons and evidence",
-    "fact": "A claim is the author’s position. Reasons explain why; evidence (facts, examples) backs the reasons.",
+    "correct": "Reasons that support the author's view",
+    "fact": "Persuasive text gives reasons so the reader will agree. Those reasons should support the author's view.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-fill006",
-    "question": "Mood is the feeling the text creates in the reader; tone is…",
+    "question": "A dark forest and a creaking door can make the reader feel…",
     "type": "multiple",
     "options": [
-      "The number of pages",
-      "The publisher’s city",
-      "The font size",
-      "The author’s attitude toward the subject"
+      "Tense",
+      "Joyful",
+      "Bored",
+      "Proud"
     ],
-    "correct": "The author’s attitude toward the subject",
-    "fact": "A spooky setting can create a tense mood. A sarcastic word choice shows a mocking tone.",
+    "correct": "Tense",
+    "fact": "Mood is the feeling the text creates. A dark forest and a creaking door can make the reader feel tense.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2129,16 +2129,16 @@
   },
   {
     "id": "g4-read-fill008",
-    "question": "A myth often tries to…",
+    "question": "A legend is a story that…",
     "type": "multiple",
     "options": [
-      "Report yesterday’s news",
-      "Explain a natural event or teach a cultural value",
-      "List math facts",
-      "Be a true science lab report"
+      "Tells of a hero from long ago",
+      "Is a phone book",
+      "Is a map key",
+      "Is a glossary"
     ],
-    "correct": "Explain a natural event or teach a cultural value",
-    "fact": "Myths are traditional stories — gods, heroes, origins of the world — that carried a culture’s explanations and values.",
+    "correct": "Tells of a hero from long ago",
+    "fact": "A legend is a traditional story about a hero or event from long ago.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
