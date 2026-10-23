@@ -39,7 +39,7 @@ Grade 5 language names semicolons, a colon in a scripture reference, a colon in 
 
 Checked as first named in grade 6, or not named on the grade 5 pages, so they were taken out of this bank:
 
-- A colon before a list, a hyphen in twenty-one, and connotation are on the grade 6 page.
+- A colon before a list, a hyphen inside a compound number such as twenty-one, and connotation are on the grade 6 page. Grade 5 spelling does name hyphenated compound words. That is a different item from twenty-one, so no hyphenated-compound question was added.
 - The grade 5 pages do not name thesis statements, passive or active voice, parallel structure, subjunctive mood, gerunds, infinitives, denotation, allusion, plagiarism, ellipsis, syntax, or past perfect.
 
 Words has 57 questions, Sentences has 60, Parts of speech has 50, and Spelling has 50. Each card stays visible.
