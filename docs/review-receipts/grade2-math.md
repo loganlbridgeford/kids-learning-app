@@ -87,4 +87,39 @@ question schema tests PASSED (35 banks, 5552 questions, 4 Bible files unchanged)
 - Three items have `wrongFact`: half past 3, even endings, and a line of symmetry. The rest omit it because the fact already says why.
 - Say if 8 × 4, 9 × 4, 24 ÷ 6, and 16 ÷ 4 should come back. The tables on the page do not include 4, 6, 8, or 9.
 - Say if area should come back. The section names perimeter and does not name area.
+- `g2-math-038` is a 6 by 3 rectangle. The perimeter is 18 and the area is also 18, so the keyed number does not show which one the child used.
 - The 24-hour day, the 60-minute hour, expanded form, arrays, and the number line are under Unverified.
+
+## Second pass
+
+Rechecked the 13 questions that differ from `question-bank/wrong-fact-pilot`. The other 107 were not opened. Unverified lines above were left as written.
+
+Two facts were wrong.
+
+| Id | Before | After |
+| --- | --- | --- |
+| g2-math-054 | Even numbers split in two. | Even numbers split into two equal groups. |
+| g2-math-063 | A pencil is a few centimeters long. | A new pencil is about 19 centimeters long. |
+
+Odd numbers also split in two. Two equal groups is the even test. That sentence still does not list 0, 2, 4, 6, or 8, so `wrongFact` stays.
+
+A new pencil is about 19 centimeters (7.5 inches). It is not a few centimeters long. The fact names centimeters, so `wrongFact` stays off. The flag list still prints `g2-math-063` because the option says `Centimeters`.
+
+The other 11 changed questions were left as written. Each has one correct option. Each fact is true and on the question. `wrongFact` stays on half past 3 and the line of symmetry. Those facts do not name the keyed choice, and the two sentences are not the same.
+
+`node .cursor/skills/question-bank-review/readability.mjs data/grade2/math.json` after these two edits:
+
+- Printed digits: mean 0.80, median 0.53, min -1.79, max 6.90
+- Spoken numerals: mean 4.51, median 5.10, min -0.05, max 9.37
+- Alphabetic tokens: 1811
+- Dolch pre-primer and primer: 43.8%
+- Dolch 220 service words: 56.2%
+- Dolch 220 plus the noun list: 57.6%
+
+The printed max of 6.90 is still `g2-math-063`. The words are centimeters and kilometers, the units the item is teaching. It stays. `g2-math-054` prints at 4.57. The new words are equal and groups.
+
+`node scripts/test-question-schema.mjs`
+
+```
+question schema tests PASSED (35 banks, 5552 questions, 4 Bible files unchanged)
+```
