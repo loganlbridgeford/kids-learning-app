@@ -89,7 +89,7 @@ Command: `node .cursor/skills/question-bank-review/readability.mjs data/grade2/h
 
 - Printed digits: mean 6.61, median 6.28, min 0.53, max 15.57
 - Spoken numerals: mean 6.81, median 6.58, min 0.53, max 15.57
-- Alphabetic tokens: 3842
+- Alphabetic tokens: 3841
 - Dolch pre-primer and primer: 32.5%
 - Dolch 220 service words: 42.6%
 - Dolch 220 plus the noun list: 44.6%
@@ -100,8 +100,17 @@ The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The
 
 `node .cursor/skills/question-bank-review/flags.mjs data/grade2/history.json` reported 123 questions and 69 missing an explanation. Each of those 69 facts already says why. The script only passes a fact that contains the option text exactly. Two items use `wrongFact` because the fun fact does not say why that option is right.
 
+## Second pass
+
+Checked the 27 questions that differ from `question-bank/wrong-fact-pilot`.
+
+`g2-hist-019` asked "Who were the Pilgrims (simple)?" The stem is now "Who were the Pilgrims?" The fact is still that the Pilgrims were English settlers who came seeking religious freedom.
+
+`g2-hist-048` was not in this diff. Memorial Day stays the last Monday in May.
+
 ## For Logan
 
 - Three branches, the Bill of Rights, the Constitution, Jamestown, and Sacagawea are later-grade lines. Say if Grade 2 should keep them as a preview.
 - Martin Luther King Jr. and Rosa Parks are not on the Grade 2 people list. Jackie Robinson and Jim Thorpe are. Say if the civil-rights questions should stay.
 - The page says five oceans. The new count question uses 5.
+- This bank still has "What is culture (simple)?" That question was not in the pilot diff.

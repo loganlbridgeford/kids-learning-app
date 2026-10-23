@@ -209,9 +209,9 @@ Capital cities the geography study says to memorize, but does not print: `grade5
 
 Command: `node .cursor/skills/question-bank-review/readability.mjs data/grade5/history.json`
 
-- Printed digits: mean 5.78, median 5.62, min 1.00, max 12.04
-- Spoken numerals: mean 5.89, median 5.62, min 1.00, max 12.04
-- Alphabetic tokens: 8193
+- Printed digits: mean 5.78, median 5.62, min 0.11, max 12.04
+- Spoken numerals: mean 5.89, median 5.62, min 0.11, max 12.04
+- Alphabetic tokens: 8189
 - Dolch pre-primer and primer: 34.1%
 - Dolch 220 service words: 45.2%
 - Dolch 220 plus the noun list: 46.8%
@@ -228,6 +228,12 @@ The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The
 
 - Wrong answer (A sports team): Why: A seafaring people is how this course remembers the Phoenicians.
 - Correct answer: Fun Fact: A seafaring people is how this course remembers the Phoenicians.
+
+## Second pass
+
+Checked the 162 questions that differ from `question-bank/wrong-fact-pilot`. The region, people, and memory-work pairings match the Eastern Hemisphere page. No year or person was added. The 45 unverified items were left. `g5-hist-060` was not changed again.
+
+13 fun facts had pasted a capital from the answer into the middle of the sentence. Examples: "is A sphere," "as Empire builders," "makers of Money," and "cradle of Civilization." Those sentences now read normally. The answers are the same. The new minimum of 0.11 is `grade5-history-geography-037`, a short sphere sentence.
 
 ## For Logan
 

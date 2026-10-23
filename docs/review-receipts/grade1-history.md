@@ -67,18 +67,26 @@ Category counts: Community 44, Holidays and symbols 20, Maps 21.
 
 Command: `node .cursor/skills/question-bank-review/readability.mjs data/grade1/history.json`
 
-- Printed digits: mean 6.17, median 6.80, min 0.16, max 15.57
-- Spoken numerals: mean 6.29, median 6.82, min 0.53, max 15.57
-- Alphabetic tokens: 2581
+- Printed digits: mean 6.16, median 6.80, min 0.16, max 15.57
+- Spoken numerals: mean 6.28, median 6.82, min 0.53, max 15.57
+- Alphabetic tokens: 2573
 - Dolch pre-primer and primer: 31.7%
-- Dolch 220 service words: 41.8%
-- Dolch 220 plus the noun list: 44.4%
+- Dolch 220 service words: 41.9%
+- Dolch 220 plus the noun list: 44.5%
 
 The max of 15.57 is `g1-hist-054` ("July 4 celebrates America's independence"). The formula scores a short line high when a few long words are most of the sentence. Curriculum words such as independence, continent, and president stay.
 
 The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The word lists are the Dolch 220 and the Dolch nouns as printed at https://en.wikipedia.org/wiki/Dolch_word_list from Dolch 1936 and Dolch 1948.
 
 `node .cursor/skills/question-bank-review/flags.mjs data/grade1/history.json` reported 85 questions and 52 missing an explanation. Each of those 52 facts already says why. The script only passes a fact that contains the option text exactly. "Give thanks" is the option and "give thanks" is in the fact. Two items use `wrongFact` because the fun fact does not say why that option is right.
+
+## Second pass
+
+Checked the 12 questions that differ from `question-bank/wrong-fact-pilot`.
+
+`g1-hist-057` showed a broken fun fact. The old sentence pasted the answer after a dash. The fact is now "Classroom rules help us stay safe and be fair." `wrongFact` is still a different sentence: "Teachers and students often make classroom rules together."
+
+The other 11 edited items still have one correct answer and a true fact on a Grade 1 line. Memorial Day was not given the Grade 2 page's May 30 date.
 
 ## For Logan
 

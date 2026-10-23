@@ -94,8 +94,8 @@ Command: `node .cursor/skills/question-bank-review/readability.mjs data/grade6/h
 
 - Printed digits: mean 8.04, median 7.90, min 1.61, max 16.11
 - Spoken numerals: mean 8.35, median 8.23, min 1.61, max 16.11
-- Alphabetic tokens: 9234
-- Dolch pre-primer and primer: 30.6%
+- Alphabetic tokens: 9232
+- Dolch pre-primer and primer: 30.7%
 - Dolch 220 service words: 41.4%
 - Dolch 220 plus the noun list: 42.9%
 
@@ -104,6 +104,12 @@ The max of 16.11 is `g6-hist-n040`. A short line with long history words scores 
 The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The word lists are the Dolch 220 and the Dolch nouns as printed at https://en.wikipedia.org/wiki/Dolch_word_list from Dolch 1936 and Dolch 1948.
 
 `node .cursor/skills/question-bank-review/flags.mjs data/grade6/history.json` reported 234 questions and 135 missing an explanation. None of the 46 replacements are in that list. Each of those 135 facts already says why. The script only passes a fact that contains the option text exactly. No `wrongFact` was added.
+
+## Second pass
+
+Checked the 46 questions that differ from `question-bank/wrong-fact-pilot`. They are New World, Canada, or United States lines from the Grade 6 page. None of them is the ancient-world course that belongs in Grade 5. The 173 unverified items were left.
+
+12 fun facts had pasted a capital from the answer into the middle of the sentence. Examples: "is A constitutional monarchy," "lovers of Religious freedom," and "includes Three branches." Those sentences now read normally. The answers are the same. Curriculum words such as constitutional monarchy stayed. Memorial Day was not reset to May 30.
 
 ## For Logan
 
