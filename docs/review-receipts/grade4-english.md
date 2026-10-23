@@ -64,3 +64,10 @@ The printed max of 12.59 is `g4-eng-040` (“Personification…”). The long ch
 The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The word lists are the Dolch 220 and the Dolch nouns as printed at https://en.wikipedia.org/wiki/Dolch_word_list from Dolch 1936 and Dolch 1948. Curriculum words were left outside the Dolch lists.
 
 The schema test is run once after grade 6. The result goes in the pull request body.
+
+## Second pass
+
+Checked the 28 questions that differ from `origin/question-bank/wrong-fact-pilot`. Two facts named the wrong skill.
+
+- `g4-eng-027` asks what an idiom is. The fact defined literal language. It now says an idiom does not mean the words by themselves, and “Break a leg” means good luck. Idioms are on the grade 4 reading page cited above.
+- `g4-eng-127` asks what a run-on is. The fact defined a complete sentence. It now says a run-on joins two sentences the wrong way, and they need a period, or a comma with and or but. The grade 4 language page names run-on sentences. It does not name a semicolon, so the fact does not use one.

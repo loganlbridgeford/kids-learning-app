@@ -73,3 +73,11 @@ The printed max of 5.73 is `g1-eng-026` (“Which should be capitalized?” mond
 The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The word lists are the Dolch 220 and the Dolch nouns as printed at https://en.wikipedia.org/wiki/Dolch_word_list from Dolch 1936 and Dolch 1948. Curriculum words were left outside the Dolch lists.
 
 The schema test is run once after grade 6. The result goes in the pull request body.
+
+## Second pass
+
+Checked the 43 questions that differ from `origin/question-bank/wrong-fact-pilot`. Three clear errors were fixed. The unverified items above stayed.
+
+- `g1-eng-020` asked which letter is lowercase. Both a and b were lowercase. The last choice is now D.
+- `g1-eng-051` asked for the article before apple. The was also a correct article, so that choice is now And. The a and an items stay unverified, as noted above.
+- `g1-eng-077` asked which sentence uses I correctly. The fact only listed the parts of a complete sentence, and “I likes apples.” matches that list. The fact now says I like apples uses I, me is not that word, and I likes does not match one person. The grade 1 language page names the word I.

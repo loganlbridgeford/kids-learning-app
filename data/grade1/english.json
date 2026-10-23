@@ -312,7 +312,7 @@
       "B",
       "a",
       "C",
-      "b"
+      "D"
     ],
     "correct": "a",
     "fact": "A lowercase letter is the small form: a, not A. Sentences still start with a capital.",
@@ -813,7 +813,7 @@
       "Some",
       "An",
       "A",
-      "The"
+      "And"
     ],
     "correct": "An",
     "fact": "Use “a” before consonant sounds and “an” before vowel sounds — here: An.",
@@ -1233,7 +1233,7 @@
       "I likes apples."
     ],
     "correct": "I like apples.",
-    "fact": "A complete sentence needs a capital start, clear subject, and end mark — I like apples.",
+    "fact": "I like apples. uses the word I. Me is not that word, and I likes does not match one person.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"

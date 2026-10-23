@@ -62,3 +62,9 @@ The printed max of 12.87 is `g6-engl-n104` (“more interesting”). The long ch
 The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The word lists are the Dolch 220 and the Dolch nouns as printed at https://en.wikipedia.org/wiki/Dolch_word_list from Dolch 1936 and Dolch 1948. Curriculum words were left outside the Dolch lists.
 
 The schema test is run once after this grade. The result goes in the pull request body.
+
+## Second pass
+
+Checked the 28 questions that differ from `origin/question-bank/wrong-fact-pilot`. One fact was hard to read and was fixed.
+
+- `g6-engl-n089` said “To or at at the end.” The fact now says Where are you going? is already complete, and not to add to or at on the end. The grade 6 language page names unnecessary prepositions.
