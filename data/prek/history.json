@@ -1,16 +1,16 @@
 [
   {
     "id": "prek-hist-001",
-    "question": "A holiday is a what?",
+    "question": "Which person do we learn about?",
     "type": "multiple",
     "options": [
-      "A special day",
-      "A raindrop",
+      "Christopher Columbus",
       "A shoe",
-      "A pencil"
+      "A hat",
+      "A cup"
     ],
-    "correct": "A special day",
-    "fact": "A holiday is a special day.",
+    "correct": "Christopher Columbus",
+    "fact": "We learn about Christopher Columbus.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
@@ -33,16 +33,16 @@
   },
   {
     "id": "prek-hist-003",
-    "question": "A holiday song is for a what?",
+    "question": "Which people do we learn about?",
     "type": "multiple",
     "options": [
-      "A special day",
-      "A truck",
-      "A crayon",
-      "A nap"
+      "The Pilgrims",
+      "A shoe",
+      "A hat",
+      "A cup"
     ],
-    "correct": "A special day",
-    "fact": "A holiday song is for a special day.",
+    "correct": "The Pilgrims",
+    "fact": "We learn about the Pilgrims.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
@@ -65,20 +65,19 @@
   },
   {
     "id": "prek-hist-005",
-    "question": "Who helps a sick animal?",
+    "question": "Who helps kids learn at school?",
     "type": "multiple",
     "options": [
-      "A veterinarian",
-      "A letter carrier",
-      "A pastor",
-      "A dentist"
+      "A teacher",
+      "A firefighter",
+      "A dentist",
+      "A pastor"
     ],
-    "correct": "A veterinarian",
-    "fact": "A pet may need help.",
+    "correct": "A teacher",
+    "fact": "A teacher helps kids learn at school.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "community",
-    "wrongFact": "A veterinarian helps a sick animal."
+    "category": "community"
   },
   {
     "id": "prek-hist-006",
@@ -98,32 +97,32 @@
   },
   {
     "id": "prek-hist-007",
-    "question": "We obey traffic signs to do what?",
+    "question": "Who helps lead a city?",
     "type": "multiple",
     "options": [
-      "Stay safe",
-      "Hide a toy",
-      "Stop rest",
-      "Break a rule"
+      "A mayor",
+      "A dentist",
+      "A nurse",
+      "A pastor"
     ],
-    "correct": "Stay safe",
-    "fact": "We obey traffic signs to stay safe.",
-    "difficulty": 2,
+    "correct": "A mayor",
+    "fact": "A mayor helps lead a city.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-008",
-    "question": "We sing a holiday song on a what?",
+    "question": "Which person do we learn about?",
     "type": "multiple",
     "options": [
-      "A holiday",
-      "A sidewalk",
-      "A pencil",
-      "A napkin"
+      "George Washington",
+      "A sock",
+      "A pen",
+      "A ball"
     ],
-    "correct": "A holiday",
-    "fact": "We sing a holiday song on a holiday.",
+    "correct": "George Washington",
+    "fact": "We learn about George Washington.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
@@ -163,33 +162,33 @@
   },
   {
     "id": "prek-hist-011",
-    "question": "Playground rules help us stay what?",
+    "question": "Who grows food on a farm?",
     "type": "multiple",
     "options": [
-      "Safe",
-      "Lost",
-      "Mean",
-      "Hungry"
+      "A farmer",
+      "A dentist",
+      "A pastor",
+      "A nurse"
     ],
-    "correct": "Safe",
-    "fact": "Playground rules help us stay safe.",
-    "difficulty": 2,
+    "correct": "A farmer",
+    "fact": "A farmer grows food on a farm.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-012",
-    "question": "A patriotic song is about our what?",
+    "question": "Which person do we learn about?",
     "type": "multiple",
     "options": [
-      "Country",
-      "Shoe",
-      "Cup",
-      "Hat"
+      "Abraham Lincoln",
+      "A kite",
+      "A drum",
+      "A book"
     ],
-    "correct": "Country",
-    "fact": "A patriotic song is about our country.",
-    "difficulty": 2,
+    "correct": "Abraham Lincoln",
+    "fact": "We learn about Abraham Lincoln.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
@@ -199,12 +198,12 @@
     "type": "multiple",
     "options": [
       "A cat",
-      "A letter carrier",
+      "A postal employee",
       "A cup",
       "A hat"
     ],
-    "correct": "A letter carrier",
-    "fact": "A letter carrier delivers letters.",
+    "correct": "A postal employee",
+    "fact": "A postal employee delivers letters.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
@@ -243,39 +242,39 @@
   },
   {
     "id": "prek-hist-016",
-    "question": "Home rules help us stay what?",
+    "question": "Who sells things in a store?",
     "type": "multiple",
     "options": [
-      "Safe at home",
-      "Lost outside",
-      "Hiding from family",
-      "Breaking a toy"
+      "A salesperson",
+      "A firefighter",
+      "A dentist",
+      "A pastor"
     ],
-    "correct": "Safe at home",
-    "fact": "Home rules help us stay safe at home.",
-    "difficulty": 2,
+    "correct": "A salesperson",
+    "fact": "A salesperson sells things in a store.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-017",
-    "question": "Which song is about our country?",
+    "question": "Which person do we learn about?",
     "type": "multiple",
     "options": [
-      "A patriotic song",
-      "A sock",
-      "A cup",
-      "A hat"
+      "George Washington Carver",
+      "A coat",
+      "A bed",
+      "A cup"
     ],
-    "correct": "A patriotic song",
-    "fact": "A patriotic song is about our country.",
+    "correct": "George Washington Carver",
+    "fact": "We learn about George Washington Carver.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-018",
-    "question": "A letter carrier brings what to your home?",
+    "question": "A postal employee brings what to your home?",
     "type": "multiple",
     "options": [
       "Letters",
@@ -284,23 +283,23 @@
       "Pets"
     ],
     "correct": "Letters",
-    "fact": "A letter carrier brings letters to your home.",
+    "fact": "A postal employee brings letters to your home.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-019",
-    "question": "Which helper takes care of animals?",
+    "question": "Who bakes bread?",
     "type": "multiple",
     "options": [
-      "A veterinarian",
+      "A baker",
       "A pastor",
-      "A letter carrier",
-      "A dentist"
+      "A dentist",
+      "A nurse"
     ],
-    "correct": "A veterinarian",
-    "fact": "A veterinarian takes care of animals.",
+    "correct": "A baker",
+    "fact": "A baker bakes bread.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
@@ -323,16 +322,16 @@
   },
   {
     "id": "prek-hist-021",
-    "question": "A neighbor is a person who lives where?",
+    "question": "Who brings food to a table?",
     "type": "multiple",
     "options": [
-      "Near you",
-      "On the moon",
-      "In a cup",
-      "Under a hat"
+      "A server",
+      "A firefighter",
+      "A dentist",
+      "A pastor"
     ],
-    "correct": "Near you",
-    "fact": "A neighbor lives near you.",
+    "correct": "A server",
+    "fact": "A server brings food to a table.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
@@ -355,67 +354,67 @@
   },
   {
     "id": "prek-hist-023",
-    "question": "Good manners are what?",
+    "question": "A teacher works at a what?",
     "type": "multiple",
     "options": [
-      "Kind ways to act",
-      "A way to be mean",
-      "A lost shoe",
-      "A rainy day"
+      "A school",
+      "A shoe",
+      "A hat",
+      "A cup"
     ],
-    "correct": "Kind ways to act",
-    "fact": "Good manners are kind ways to act.",
+    "correct": "A school",
+    "fact": "A teacher works at a school.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-024",
-    "question": "Telling the truth is called what?",
+    "question": "How many oceans do we learn about?",
     "type": "multiple",
     "options": [
-      "Truthfulness",
-      "A fire",
-      "A boat",
-      "A map"
+      "4",
+      "1",
+      "9",
+      "20"
     ],
-    "correct": "Truthfulness",
-    "fact": "Telling the truth is truthfulness.",
-    "difficulty": 1,
+    "correct": "4",
+    "fact": "We learn about 4 oceans.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-025",
-    "question": "Courtesy means we are what?",
+    "question": "How many continents do we learn about?",
     "type": "multiple",
     "options": [
-      "Polite",
-      "Mean",
-      "Lost",
-      "Late on purpose"
+      "7",
+      "2",
+      "3",
+      "10"
     ],
-    "correct": "Polite",
-    "fact": "Courtesy means we are polite.",
+    "correct": "7",
+    "fact": "We learn about 7 continents.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-026",
-    "question": "A helpful person does what?",
+    "question": "Which direction do we learn about?",
     "type": "multiple",
     "options": [
-      "Helps others",
-      "Breaks toys",
-      "Yells",
-      "Hides"
+      "North",
+      "A hat",
+      "A cup",
+      "A pen"
     ],
-    "correct": "Helps others",
-    "fact": "A helpful person helps others.",
-    "difficulty": 2,
+    "correct": "North",
+    "fact": "We learn about north.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-027",
@@ -436,144 +435,144 @@
   },
   {
     "id": "prek-hist-028",
-    "question": "Which song is for a special day?",
+    "question": "Which person do we learn about?",
     "type": "multiple",
     "options": [
-      "A holiday song",
+      "Pocahontas",
       "A truck",
       "A crayon",
       "A nap"
     ],
-    "correct": "A holiday song",
-    "fact": "A holiday song is for a special day.",
+    "correct": "Pocahontas",
+    "fact": "We learn about Pocahontas.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-029",
-    "question": "We can sing a patriotic song about our what?",
+    "question": "Which landmark do we learn about?",
     "type": "multiple",
     "options": [
-      "Country",
-      "Lunch",
-      "Pencil",
-      "Pillow"
+      "The Statue of Liberty",
+      "A sock",
+      "A cup",
+      "A hat"
     ],
-    "correct": "Country",
-    "fact": "We can sing a patriotic song about our country.",
+    "correct": "The Statue of Liberty",
+    "fact": "We learn about the Statue of Liberty.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-030",
-    "question": "Respect means we do what?",
+    "question": "Which direction do we learn about?",
     "type": "multiple",
     "options": [
-      "Treat people well",
-      "Push in line",
-      "Grab toys",
-      "Yell"
+      "South",
+      "A shoe",
+      "A ball",
+      "A top"
     ],
-    "correct": "Treat people well",
-    "fact": "Respect means we treat people well.",
-    "difficulty": 2,
+    "correct": "South",
+    "fact": "We learn about south.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-031",
-    "question": "Generosity means we do what?",
+    "question": "Which direction do we learn about?",
     "type": "multiple",
     "options": [
-      "Share",
-      "Grab",
-      "Hide",
-      "Hit"
+      "East",
+      "A pig",
+      "A hat",
+      "A cup"
     ],
-    "correct": "Share",
-    "fact": "Generosity means we share.",
-    "difficulty": 2,
+    "correct": "East",
+    "fact": "We learn about east.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-032",
-    "question": "Cheerfulness is a way of acting that is what?",
+    "question": "Which direction do we learn about?",
     "type": "multiple",
     "options": [
-      "Glad",
-      "Mean",
-      "Scary",
-      "Lost"
+      "West",
+      "A cake",
+      "A bell",
+      "A star"
     ],
-    "correct": "Glad",
-    "fact": "Cheerfulness is a glad way to act.",
+    "correct": "West",
+    "fact": "We learn about west.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-033",
-    "question": "Thoughtfulness means we think of which people?",
+    "question": "A globe is a model of what?",
     "type": "multiple",
     "options": [
-      "Others",
-      "Only a toy",
-      "Only a cloud",
-      "Only a shoe"
+      "Earth",
+      "A shoe",
+      "A hat",
+      "A cup"
     ],
-    "correct": "Others",
-    "fact": "Thoughtfulness means we think of others.",
-    "difficulty": 2,
+    "correct": "Earth",
+    "fact": "A globe is a model of Earth.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-034",
-    "question": "Obedience means we do what?",
+    "question": "Which line on a globe do we learn about?",
     "type": "multiple",
     "options": [
-      "What we should",
-      "What is unkind",
-      "Only a dance",
-      "Only a puzzle"
+      "The equator",
+      "A shoe",
+      "A hat",
+      "A map"
     ],
-    "correct": "What we should",
-    "fact": "Obedience means we do what we should.",
+    "correct": "The equator",
+    "fact": "We learn about the equator.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-035",
-    "question": "A bus is a way to do what?",
+    "question": "The United States has how many states?",
     "type": "multiple",
     "options": [
-      "Ride",
-      "Cook",
-      "Sleep",
-      "Draw"
+      "50",
+      "13",
+      "4",
+      "7"
     ],
-    "correct": "Ride",
-    "fact": "A bus is a way to ride.",
-    "difficulty": 1,
+    "correct": "50",
+    "fact": "The United States has 50 states.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-036",
-    "question": "A holiday song is a what?",
+    "question": "Which symbol do we learn about?",
     "type": "multiple",
     "options": [
-      "A song",
+      "The U.S. flag",
       "A shoe",
       "A map",
       "A boat"
     ],
-    "correct": "A song",
-    "fact": "A holiday song is a song.",
+    "correct": "The U.S. flag",
+    "fact": "We learn about the U.S. flag.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
@@ -596,99 +595,99 @@
   },
   {
     "id": "prek-hist-038",
-    "question": "A car can take you where?",
+    "question": "Which place do we learn about?",
     "type": "multiple",
     "options": [
-      "Down the road",
-      "Into a book",
-      "Up a rainbow",
-      "Under a hat"
+      "Italy",
+      "A sock",
+      "A pen",
+      "A ball"
     ],
-    "correct": "Down the road",
-    "fact": "A car can take you down the road.",
-    "difficulty": 2,
+    "correct": "Italy",
+    "fact": "We learn about Italy.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-039",
-    "question": "A boat goes on what?",
+    "question": "Which place do we learn about?",
     "type": "multiple",
     "options": [
-      "Water",
-      "A cloud",
-      "A book",
-      "A hat"
+      "Peru",
+      "A kite",
+      "A drum",
+      "A book"
     ],
-    "correct": "Water",
-    "fact": "A boat goes on water.",
-    "difficulty": 2,
+    "correct": "Peru",
+    "fact": "We learn about Peru.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-040",
-    "question": "Kindness looks like what?",
+    "question": "Which place do we learn about?",
     "type": "multiple",
     "options": [
-      "Helping others",
-      "Breaking toys",
-      "Being mean",
-      "Hiding"
+      "China",
+      "A coat",
+      "A bed",
+      "A cup"
     ],
-    "correct": "Helping others",
-    "fact": "Kindness is helping others.",
+    "correct": "China",
+    "fact": "We learn about China.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-041",
-    "question": "Washing helps us stay what?",
+    "question": "Which place do we learn about?",
     "type": "multiple",
     "options": [
-      "Clean",
-      "Lost",
-      "Mean",
-      "Late"
+      "The Bahamas",
+      "A cake",
+      "A bell",
+      "A star"
     ],
-    "correct": "Clean",
-    "fact": "Washing helps us stay clean.",
+    "correct": "The Bahamas",
+    "fact": "We learn about The Bahamas.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-042",
-    "question": "Good food helps your body do what?",
+    "question": "Which place do we learn about?",
     "type": "multiple",
     "options": [
-      "Stay well",
-      "Skip rest",
-      "Break a toy",
-      "Hide"
+      "Alaska",
+      "A hat",
+      "A pig",
+      "A top"
     ],
-    "correct": "Stay well",
-    "fact": "Good food helps your body stay well.",
+    "correct": "Alaska",
+    "fact": "We learn about Alaska.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-043",
-    "question": "Which one helps your body stay well?",
+    "question": "Which place do we learn about?",
     "type": "multiple",
     "options": [
-      "Rest",
-      "A broken toy",
-      "A loud yell",
-      "A lost shoe"
+      "Hawaii",
+      "A desk",
+      "A sock",
+      "A ball"
     ],
-    "correct": "Rest",
-    "fact": "Rest helps your body stay well.",
-    "difficulty": 2,
+    "correct": "Hawaii",
+    "fact": "We learn about Hawaii.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-044",
@@ -708,51 +707,51 @@
   },
   {
     "id": "prek-hist-045",
-    "question": "On a special day we may sing a what?",
+    "question": "Which symbol do we learn about?",
     "type": "multiple",
     "options": [
-      "A holiday song",
+      "The Liberty Bell",
       "A lost sock",
       "A math page",
       "A rain puddle"
     ],
-    "correct": "A holiday song",
-    "fact": "On a special day we may sing a holiday song.",
+    "correct": "The Liberty Bell",
+    "fact": "We learn about the Liberty Bell.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-046",
-    "question": "A song about our country is called what?",
+    "question": "Which landmark do we learn about?",
     "type": "multiple",
     "options": [
-      "A patriotic song",
+      "Mount Rushmore",
       "A kitchen rule",
       "A traffic sign",
       "A checkup"
     ],
-    "correct": "A patriotic song",
-    "fact": "A song about our country is a patriotic song.",
+    "correct": "Mount Rushmore",
+    "fact": "We learn about Mount Rushmore.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-047",
-    "question": "Which one helps your body along with rest and good food?",
+    "question": "Which places do we learn about?",
     "type": "multiple",
     "options": [
-      "Exercise",
-      "A broken rule",
-      "A lost hat",
-      "A mean word"
+      "American territories",
+      "A lost kite",
+      "A broken toy",
+      "A loud game"
     ],
-    "correct": "Exercise",
-    "fact": "Exercise helps your body stay well.",
-    "difficulty": 2,
+    "correct": "American territories",
+    "fact": "We learn about American territories.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-048",
@@ -804,19 +803,19 @@
   },
   {
     "id": "prek-hist-051",
-    "question": "Which safety do we learn about in the kitchen?",
+    "question": "Which map do we learn about?",
     "type": "multiple",
     "options": [
-      "Kitchen safety",
-      "A lost kite",
-      "A broken toy",
-      "A loud game"
+      "A map of the world",
+      "A pillow",
+      "A crayon",
+      "A song"
     ],
-    "correct": "Kitchen safety",
-    "fact": "Kitchen safety helps us stay safe.",
-    "difficulty": 2,
+    "correct": "A map of the world",
+    "fact": "We learn about a map of the world.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-052",
@@ -836,192 +835,192 @@
   },
   {
     "id": "prek-hist-053",
-    "question": "Which one goes on water?",
+    "question": "Which map do we learn about?",
     "type": "multiple",
     "options": [
-      "A boat",
+      "A map of the United States",
       "A pillow",
       "A crayon",
       "A song"
     ],
-    "correct": "A boat",
-    "fact": "A boat goes on water.",
-    "difficulty": 2,
+    "correct": "A map of the United States",
+    "fact": "We learn about a map of the United States.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "prek-hist-054",
     "question": "Which helper brings letters?",
     "type": "multiple",
     "options": [
-      "A letter carrier",
+      "A postal employee",
       "A dentist",
       "A pastor",
-      "A veterinarian"
+      "A firefighter"
     ],
-    "correct": "A letter carrier",
-    "fact": "A letter carrier brings letters.",
+    "correct": "A postal employee",
+    "fact": "A postal employee brings letters.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-055",
-    "question": "Songs for a holiday are called what?",
+    "question": "Which symbol do we learn about?",
     "type": "multiple",
     "options": [
-      "Holiday songs",
-      "Traffic signs",
-      "Checkups",
-      "Letters"
+      "The bald eagle",
+      "A traffic sign",
+      "A checkup",
+      "A letter"
     ],
-    "correct": "Holiday songs",
-    "fact": "Holiday songs are songs for a holiday.",
+    "correct": "The bald eagle",
+    "fact": "We learn about the bald eagle.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-012",
-    "question": "Our country can have a patriotic what?",
+    "question": "Which place do we learn about?",
     "type": "multiple",
     "options": [
-      "Song",
-      "Shoe",
-      "Map",
-      "Boat"
+      "Washington, D.C.",
+      "A shoe",
+      "A map",
+      "A boat"
     ],
-    "correct": "Song",
-    "fact": "Our country can have a patriotic song.",
+    "correct": "Washington, D.C.",
+    "fact": "We learn about Washington, D.C.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-013",
-    "question": "A special day can have a what?",
+    "question": "What words do we learn about on our currency?",
     "type": "multiple",
     "options": [
-      "A holiday song",
+      "In God We Trust",
       "A flat tire",
       "A broken toy",
       "A mean word"
     ],
-    "correct": "A holiday song",
-    "fact": "A special day can have a holiday song.",
+    "correct": "In God We Trust",
+    "fact": "In God We Trust is on our currency.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-014",
-    "question": "A day with a holiday song is a what?",
+    "question": "Which people do we learn about?",
     "type": "multiple",
     "options": [
-      "A special day",
+      "Native Americans",
       "A lost hat",
       "A crayon",
       "A drum"
     ],
-    "correct": "A special day",
-    "fact": "A day with a holiday song is a special day.",
+    "correct": "Native Americans",
+    "fact": "We learn about Native Americans.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-015",
-    "question": "Which one do we sing about our country?",
+    "question": "The U.S. flag is a what?",
     "type": "multiple",
     "options": [
-      "A patriotic song",
-      "A napkin",
+      "A symbol",
+      "A shoe",
       "A pencil",
       "A cloud"
     ],
-    "correct": "A patriotic song",
-    "fact": "We sing a patriotic song about our country.",
+    "correct": "A symbol",
+    "fact": "The U.S. flag is a symbol.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-016",
-    "question": "A holiday song is for which kind of day?",
+    "question": "The Statue of Liberty is a what?",
     "type": "multiple",
     "options": [
-      "A special day",
-      "A lost day",
-      "A mean day",
-      "A hidden day"
+      "A landmark",
+      "A napkin",
+      "A pencil",
+      "A pillow"
     ],
-    "correct": "A special day",
-    "fact": "A holiday song is for a special day.",
+    "correct": "A landmark",
+    "fact": "The Statue of Liberty is a landmark.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-017",
-    "question": "Patriotic songs are about our what?",
+    "question": "The Liberty Bell is a what?",
     "type": "multiple",
     "options": [
-      "Country",
-      "Kitchen",
-      "Teeth",
-      "Pets"
+      "A symbol",
+      "A kitchen",
+      "A tooth",
+      "A pet"
     ],
-    "correct": "Country",
-    "fact": "Patriotic songs are about our country.",
+    "correct": "A symbol",
+    "fact": "The Liberty Bell is a symbol.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-018",
-    "question": "We can learn a song for a special day. That song is a what?",
+    "question": "Mount Rushmore is a what?",
     "type": "multiple",
     "options": [
-      "A holiday song",
-      "A traffic sign",
-      "A checkup",
-      "A letter"
+      "A landmark",
+      "A pillow",
+      "A crayon",
+      "A snack"
     ],
-    "correct": "A holiday song",
-    "fact": "A holiday song is a song for a special day.",
+    "correct": "A landmark",
+    "fact": "Mount Rushmore is a landmark.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-019",
-    "question": "A patriotic song is for our what?",
+    "question": "The bald eagle is a what?",
     "type": "multiple",
     "options": [
-      "Country",
-      "Pillow",
-      "Crayon",
-      "Snack"
+      "A symbol",
+      "A traffic sign",
+      "A checkup",
+      "A letter"
     ],
-    "correct": "Country",
-    "fact": "A patriotic song is for our country.",
+    "correct": "A symbol",
+    "fact": "The bald eagle is a symbol.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-020",
-    "question": "We may sing a holiday song. It is for a what?",
+    "question": "Washington, D.C. is a what?",
     "type": "multiple",
     "options": [
-      "A special day",
+      "A place we learn about",
       "A broken toy",
       "A loud yell",
       "A lost shoe"
     ],
-    "correct": "A special day",
-    "fact": "A holiday song is for a special day.",
+    "correct": "A place we learn about",
+    "fact": "Washington, D.C. is a place we learn about.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
@@ -1044,20 +1043,19 @@
   },
   {
     "id": "prek-history-maps-008",
-    "question": "We learn about the land of Africa. Which one is that place?",
+    "question": "Which place do we learn about?",
     "type": "multiple",
     "options": [
-      "The land of Africa",
+      "Kenya",
       "A desk",
       "A sock",
       "A ball"
     ],
-    "correct": "The land of Africa",
-    "fact": "We learn about the land of Africa.",
+    "correct": "Kenya",
+    "fact": "We learn about Kenya.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "maps",
-    "image": "assets/images/maps/oceans.svg"
+    "category": "maps"
   },
   {
     "id": "prek-history-maps-009",
@@ -1180,20 +1178,19 @@
   },
   {
     "id": "prek-history-maps-016",
-    "question": "The land of Africa is a what?",
+    "question": "Kenya is a what?",
     "type": "multiple",
     "options": [
-      "A place we learn about",
+      "A country",
       "A toy",
       "A color",
       "A snack"
     ],
-    "correct": "A place we learn about",
-    "fact": "The land of Africa is a place we learn about.",
+    "correct": "A country",
+    "fact": "Kenya is a country.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "maps",
-    "image": "assets/images/maps/continents.svg"
+    "category": "maps"
   },
   {
     "id": "prek-history-maps-017",
