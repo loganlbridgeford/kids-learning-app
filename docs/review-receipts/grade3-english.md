@@ -47,7 +47,7 @@ Checked as first named later, so they were taken out of this bank:
 
 Words has 53 questions, Sentences has 50, Parts of speech has 50, and Spelling has 50. Each card stays visible.
 
-`node .cursor/skills/question-bank-review/flags.mjs data/grade3/english.json` reported 203 questions and 61 missing an explanation. Those facts already say why. The script looks for the exact correct string. `wrongFact` was not added to them.
+`node .cursor/skills/question-bank-review/flags.mjs data/grade3/english.json` reported 203 questions and 62 missing an explanation. Those facts already say why. The script looks for the exact correct string. `wrongFact` was not added to them.
 
 ## Readability
 
