@@ -1,80 +1,80 @@
 [
   {
     "id": "prek-read-001",
-    "question": "What does “retell” mean?",
+    "question": "What sound do you hear last in cat?",
     "type": "multiple",
     "options": [
-      "Throw the book",
-      "Tell the story again in your own words",
-      "Cover the pictures",
-      "Skip to the end"
+      "/k/",
+      "/a/",
+      "/t/",
+      "/m/"
     ],
-    "correct": "Tell the story again in your own words",
-    "fact": "Retell means tell the story again — who was in it and what happened, from start to finish.",
+    "correct": "/t/",
+    "fact": "The last sound in cat is /t/. Cat ends with t.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-002",
-    "question": "Which could happen in real life?",
+    "question": "Which word rhymes with sun?",
     "type": "multiple",
     "options": [
-      "A pig flying a car",
-      "A talking dragon dentist",
-      "A child feeding a real hen",
-      "Magic socks ruling Earth"
+      "Run",
+      "Pig",
+      "Mop",
+      "Bed"
     ],
-    "correct": "A child feeding a real hen",
-    "fact": "If it could happen to a real kid or animal, it can be a real-life story. Dragons and flying pigs are pretend.",
+    "correct": "Run",
+    "fact": "Sun and run end with the same sound. They rhyme.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-003",
-    "question": "What are two common reasons people read?",
+    "question": "Which word has one vowel?",
     "type": "multiple",
     "options": [
-      "To learn information and enjoy stories",
-      "To hide from letters",
-      "To make books angry",
-      "To avoid pictures"
+      "Cat",
+      "Cake",
+      "Rain",
+      "Boat"
     ],
-    "correct": "To learn information and enjoy stories",
-    "fact": "People read to learn and to enjoy stories. Both reasons are why we open books.",
+    "correct": "Cat",
+    "fact": "Cat has one vowel, a. Cake, rain, and boat each have two vowels.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-004",
-    "question": "What is the difference between letters and words?",
+    "question": "What are words made of?",
     "type": "multiple",
     "options": [
-      "Letters are made of whole books",
-      "A talking dragon",
-      "Words are made of letters",
-      "A blank page"
+      "Letters",
+      "Books",
+      "Pigs",
+      "Hats"
     ],
-    "correct": "Words are made of letters",
-    "fact": "Letters like A and B build words. The word cat is three letters put together.",
+    "correct": "Letters",
+    "fact": "Words are made of letters. Cat is the letters c, a, and t.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-005",
-    "question": "Which book is more likely real / true information?",
+    "question": "In the word me, what does e say?",
     "type": "multiple",
     "options": [
-      "A dragon dentist comedy",
-      "A story where pigs fly cars",
-      "A tale of magic socks ruling Earth",
-      "A book about real farm animals with facts"
+      "Its long sound",
+      "Its short sound",
+      "No sound",
+      "The sound /m/"
     ],
-    "correct": "A book about real farm animals with facts",
-    "fact": "A book of real animal facts is true information. A talking-dragon book is a made-up story.",
+    "correct": "Its long sound",
+    "fact": "Me has one vowel at the end. That e says its long sound.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -118,7 +118,7 @@
     "options": [
       "A tree",
       "The person who said “I”",
-      "The illustrator’s dog",
+      "A hat",
       "Nobody"
     ],
     "correct": "The person who said “I”",
@@ -129,7 +129,7 @@
   },
   {
     "id": "prek-read-009",
-    "question": "Mia frowns and crosses her arms. How does Mia feel?",
+    "question": "Mia yells and stomps. How does Mia feel?",
     "type": "multiple",
     "options": [
       "Silly",
@@ -138,39 +138,39 @@
       "Hungry"
     ],
     "correct": "Mad",
-    "fact": "Faces and bodies show feelings. A frown often means mad or upset.",
+    "fact": "A yell and a stomp can show that Mia feels mad.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-010",
-    "question": "You are learning to read. What helps?",
+    "question": "Which mark ends a telling sentence?",
     "type": "multiple",
     "options": [
-      "Skip every word",
-      "Rip the page",
-      "Point to each word and say it",
-      "Read the last page first"
+      ".",
+      "?",
+      "!",
+      "none"
     ],
-    "correct": "Point to each word and say it",
-    "fact": "Pointing as you say each word helps your eyes and voice stay together.",
+    "correct": ".",
+    "fact": "A telling sentence ends with a period. The mark is a dot.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-011",
-    "question": "What are speech bubbles in some books?",
+    "question": "Which word is the sight word to?",
     "type": "multiple",
     "options": [
-      "Words a character is saying",
-      "stickers",
-      "page numbers",
-      "the title"
+      "To",
+      "Top",
+      "Tot",
+      "Ton"
     ],
-    "correct": "Words a character is saying",
-    "fact": "Speech bubbles show what characters say in comics and picture books.",
+    "correct": "To",
+    "fact": "To is a sight word. We learn to, do, and of by heart.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -187,22 +187,23 @@
     ],
     "correct": "Sam",
     "fact": "The name in the sentence is who the story is about.",
+    "wrongFact": "Sam is the name in the sentence, so it is about Sam.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-013",
-    "question": "You finish a page. What do you do?",
+    "question": "The dog's hat. Whose hat is it?",
     "type": "multiple",
     "options": [
-      "Start at the back",
-      "Close your eyes",
-      "Turn the page",
-      "Skip the pictures"
+      "The dog",
+      "The cat",
+      "The hen",
+      "Sam"
     ],
-    "correct": "Turn the page",
-    "fact": "In English books we go page by page, from the front toward the back.",
+    "correct": "The dog",
+    "fact": "The 's on dog means the hat belongs to the dog.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -219,22 +220,23 @@
     ],
     "correct": "The kids ran inside",
     "fact": "Last means the thing that happened at the end.",
+    "wrongFact": "The kids ran inside after the rain, so that happened last.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-015",
-    "question": "If a story ends happily, the ending is…",
+    "question": "Which word starts with ch?",
     "type": "multiple",
     "options": [
-      "A talking dragon",
-      "Missing",
-      "Happy",
-      "A blank page"
+      "Chin",
+      "Ship",
+      "Duck",
+      "Cat"
     ],
-    "correct": "Happy",
-    "fact": "If a story ends happily, the ending is happy — characters solve problems and feel good.",
+    "correct": "Chin",
+    "fact": "Chin starts with ch. Sh and ch can come at the start of a word.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -257,32 +259,32 @@
   },
   {
     "id": "prek-read-017",
-    "question": "What do pictures in a story help you do?",
+    "question": "What do pictures help you do?",
     "type": "multiple",
     "options": [
-      "Delete the words",
-      "Stop reading",
-      "Hide the title",
-      "Understand the story better"
+      "Hide the book",
+      "Rip the page",
+      "Skip the cat",
+      "See the story"
     ],
-    "correct": "Understand the story better",
-    "fact": "Pictures help you see what is happening — smiles, rain, or a big surprise.",
+    "correct": "See the story",
+    "fact": "Pictures help you see the story.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-018",
-    "question": "What do page numbers help you do?",
+    "question": "Which word ends with the same letter twice?",
     "type": "multiple",
     "options": [
-      "Remove pictures",
-      "Find your place",
-      "Rename the author",
-      "Change the story ending"
+      "Hill",
+      "Cat",
+      "Sun",
+      "Me"
     ],
-    "correct": "Find your place",
-    "fact": "Page numbers tell you which page you’re on, like a trail of numbers through the book.",
+    "correct": "Hill",
+    "fact": "Hill ends with ll. We say that last sound only once.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -315,13 +317,14 @@
     ],
     "correct": "A grown-up gets the kitten down",
     "fact": "In a story, someone can help when there is trouble.",
+    "wrongFact": "A grown-up can get the kitten down from the tree.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-021",
-    "question": "The picture shows kids, balloons, and a cake. What is happening?",
+    "question": "The picture shows a cake and balloons. What is it?",
     "type": "multiple",
     "options": [
       "A snow day",
@@ -330,23 +333,23 @@
       "A bus ride"
     ],
     "correct": "A birthday party",
-    "fact": "Pictures give clues. Cake and balloons often mean a party.",
+    "fact": "Cake and balloons often mean a party.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-022",
-    "question": "Which book tells true things?",
+    "question": "Which word rhymes with pig?",
     "type": "multiple",
     "options": [
-      "A talking-dragon story",
-      "Magic socks",
-      "A book of real farm-animal facts",
-      "Pigs flying cars"
+      "Dig",
+      "Sun",
+      "Hat",
+      "Mop"
     ],
-    "correct": "A book of real farm-animal facts",
-    "fact": "True books tell about real people, animals, or things.",
+    "correct": "Dig",
+    "fact": "Pig and dig end with the same sound. They rhyme.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -385,48 +388,48 @@
   },
   {
     "id": "prek-read-025",
-    "question": "What does “illustrate” mean?",
+    "question": "In the word go, what does o say?",
     "type": "multiple",
     "options": [
-      "Erase words",
-      "Close libraries",
-      "Hide chapters",
-      "Draw pictures"
+      "Its long sound",
+      "Its short sound",
+      "No sound",
+      "The sound /g/"
     ],
-    "correct": "Draw pictures",
-    "fact": "To illustrate means to draw pictures that help explain a story or idea.",
+    "correct": "Its long sound",
+    "fact": "Go has one vowel at the end. That o says its long sound.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-026",
-    "question": "Which part is the front of the book?",
+    "question": "Which word has two vowels?",
     "type": "multiple",
     "options": [
-      "The last page",
-      "The middle",
-      "The cover that faces you",
-      "The floor under the shelf"
+      "Cake",
+      "Cat",
+      "Hen",
+      "Pig"
     ],
-    "correct": "The cover that faces you",
-    "fact": "Hold the book so the front cover is right-side up and facing you.",
+    "correct": "Cake",
+    "fact": "Cake has two vowels, a and e. Cat, hen, and pig each have one vowel.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-027",
-    "question": "What should you do before reading a new book?",
+    "question": "In the word fly, what does y say?",
     "type": "multiple",
     "options": [
-      "Skip all pictures",
-      "Look at the cover and title and predict",
-      "Start at the last word",
-      "Rip pages"
+      "Long i",
+      "Long e",
+      "Short a",
+      "No sound"
     ],
-    "correct": "Look at the cover and title and predict",
-    "fact": "Predicting means guessing what may happen next based on clues in the story.",
+    "correct": "Long i",
+    "fact": "Fly has y as its only vowel at the end. That y says long i.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -452,93 +455,93 @@
     "question": "What does a story tell?",
     "type": "multiple",
     "options": [
-      "The price tag",
+      "A price",
       "Who is in it and what they do",
-      "The page count",
-      "The author’s birthday"
+      "A page number",
+      "A birthday"
     ],
     "correct": "Who is in it and what they do",
-    "fact": "A story has someone (who) and something that happens (what).",
+    "fact": "A story tells who is in it and what they do.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-030",
-    "question": "What does a fairy tale often have?",
+    "question": "Which word ends with sh?",
     "type": "multiple",
     "options": [
-      "weather charts",
-      "Magic or make-believe",
-      "tax forms",
-      "the title"
+      "Fish",
+      "Cat",
+      "Chin",
+      "Duck"
     ],
-    "correct": "Magic or make-believe",
-    "fact": "Fairy tales often have magic or make-believe — talking animals, wishes, or a “once upon a time” world that could not happen in real life.",
+    "correct": "Fish",
+    "fact": "Fish ends with sh. Sh can come at the end of a word.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-031",
-    "question": "After a story, how can you tell it again?",
+    "question": "Which line is in the right order?",
     "type": "multiple",
     "options": [
-      "Skip the people",
-      "Say who was in it and what happened",
-      "Cover the pictures",
-      "Start at the last word"
+      "I see a cat.",
+      "Cat a see I.",
+      "See cat a I.",
+      "A I cat see."
     ],
-    "correct": "Say who was in it and what happened",
-    "fact": "Telling it again is retelling: who, what happened, from start to finish.",
+    "correct": "I see a cat.",
+    "fact": "The words go in this order: I see a cat.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-032",
-    "question": "A book says “Jump, jump, jump.” Why say jump so many times?",
+    "question": "Ben has a red hat. What color is the hat?",
     "type": "multiple",
     "options": [
-      "To hide the pictures",
-      "So you can join in and remember",
-      "To make the book angry",
-      "To skip the story"
+      "Red",
+      "Blue",
+      "Green",
+      "Yellow"
     ],
-    "correct": "So you can join in and remember",
-    "fact": "Repeating words lets kids say them with the reader.",
+    "correct": "Red",
+    "fact": "The words say the hat is red.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-033",
-    "question": "The pictures are dark and the child hides. How might the child feel?",
+    "question": "It is dark. The child hides. How does the child feel?",
     "type": "multiple",
     "options": [
       "Silly",
       "Scared",
-      "Bored with math",
-      "Hungry for stickers"
+      "Sleepy",
+      "Hungry"
     ],
     "correct": "Scared",
-    "fact": "Dark pictures and hiding can show that a character feels scared.",
+    "fact": "The child hides in the dark, so the child feels scared.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-034",
-    "question": "What is a cover for?",
+    "question": "Which sentence starts with a capital letter?",
     "type": "multiple",
     "options": [
-      "Hides all words",
-      "Removes characters",
-      "Protects the book and shows title/art",
-      "Stops reading left to right"
+      "The cat ran.",
+      "the cat ran.",
+      "cat ran the.",
+      "ran cat the."
     ],
-    "correct": "Protects the book and shows title/art",
-    "fact": "The cover is the outside of the book. It shows the name and a picture so you can pick it out.",
+    "correct": "The cat ran.",
+    "fact": "A sentence starts with a capital letter. The starts with T.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -561,16 +564,16 @@
   },
   {
     "id": "prek-read-036",
-    "question": "Who is the main character?",
+    "question": "Which word is two words put together?",
     "type": "multiple",
     "options": [
-      "a background tree",
-      "A talking dragon",
-      "The most important character",
-      "A blank page"
+      "Cupcake",
+      "Cat",
+      "Sun",
+      "The"
     ],
-    "correct": "The most important character",
-    "fact": "The most important character is who the question describes in this reading skill.",
+    "correct": "Cupcake",
+    "fact": "Cupcake is the compound word cup plus cake.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -581,12 +584,12 @@
     "type": "multiple",
     "options": [
       "Author",
-      "Illustrator",
-      "A talking dragon",
-      "A blank page"
+      "A hen",
+      "A hat",
+      "A bus"
     ],
     "correct": "Author",
-    "fact": "The author is the person who writes the words of a book. The illustrator is a different person, the one who draws the pictures.",
+    "fact": "The author is the person who writes the book.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -609,23 +612,23 @@
   },
   {
     "id": "prek-read-039",
-    "question": "If you compare two stories, you look for…",
+    "question": "Which mark ends an asking sentence?",
     "type": "multiple",
     "options": [
-      "How they are alike and different",
-      "the page size",
-      "A talking dragon",
-      "the glue"
+      "?",
+      ".",
+      "!",
+      "none"
     ],
-    "correct": "How they are alike and different",
-    "fact": "When you compare stories, you look for how they are alike and different.",
+    "correct": "?",
+    "fact": "An asking sentence ends with a question mark (?).",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-040",
-    "question": "Every page is about farms. What is this book about?",
+    "question": "All the pages are about farms. What is the book about?",
     "type": "multiple",
     "options": [
       "The ocean",
@@ -634,23 +637,23 @@
       "A lunch menu"
     ],
     "correct": "Farms",
-    "fact": "If most pages are about the same thing, that is what the book is about.",
+    "fact": "The pages are about farms, so the book is about farms.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-041",
-    "question": "How many syllables in “rainbow”?",
+    "question": "The pig is in the mud. Where is the pig?",
     "type": "multiple",
     "options": [
-      "3",
-      "1",
-      "4",
-      "2"
+      "In the mud",
+      "In a tree",
+      "On a bus",
+      "In a hat"
     ],
-    "correct": "2",
-    "fact": "“2” is the syllable count — clap each beat in the word to check.",
+    "correct": "In the mud",
+    "fact": "The words say the pig is in the mud.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -673,32 +676,32 @@
   },
   {
     "id": "prek-read-043",
-    "question": "What do we call the person who draws the pictures?",
+    "question": "What sound do you hear last in sun?",
     "type": "multiple",
     "options": [
-      "Bus driver",
-      "Principal",
-      "A talking dragon",
-      "Illustrator"
+      "/n/",
+      "/s/",
+      "/u/",
+      "/m/"
     ],
-    "correct": "Illustrator",
-    "fact": "The illustrator is the person who draws the pictures. The author writes the words.",
+    "correct": "/n/",
+    "fact": "The last sound in sun is /n/. Sun ends with n.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-044",
-    "question": "What is a nursery rhyme?",
+    "question": "Which word rhymes with mop?",
     "type": "multiple",
     "options": [
-      "A short rhyming poem for kids",
-      "A calendar",
-      "A long science textbook",
-      "the title"
+      "Top",
+      "Sun",
+      "Pig",
+      "Bed"
     ],
-    "correct": "A short rhyming poem for kids",
-    "fact": "A nursery rhyme is a short poem that rhymes, like “Humpty Dumpty.” Kids learn them by heart.",
+    "correct": "Top",
+    "fact": "Mop and top end with the same sound. They rhyme.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -721,32 +724,32 @@
   },
   {
     "id": "prek-read-046",
-    "question": "Who can a picture-book story be about?",
+    "question": "Sam's dog. Whose dog is it?",
     "type": "multiple",
     "options": [
-      "Page numbers",
-      "A kid, an animal, or a family",
-      "Barcodes",
-      "The price tag"
+      "Sam",
+      "The hen",
+      "The cat",
+      "Ben"
     ],
-    "correct": "A kid, an animal, or a family",
-    "fact": "Stories are about characters: people or animals who do things.",
+    "correct": "Sam",
+    "fact": "The 's on Sam means the dog belongs to Sam.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-047",
-    "question": "If you predict, you…",
+    "question": "Which word is the sight word of?",
     "type": "multiple",
     "options": [
-      "Guess what might happen next",
-      "Stop reading",
-      "count pages",
-      "Erase the ending"
+      "Of",
+      "Off",
+      "On",
+      "Odd"
     ],
-    "correct": "Guess what might happen next",
-    "fact": "Predicting means guessing what may happen next based on clues in the story.",
+    "correct": "Of",
+    "fact": "Of is a sight word. We learn to read of by heart.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -769,16 +772,16 @@
   },
   {
     "id": "prek-read-049",
-    "question": "Which words help show sequence?",
+    "question": "Mom has a big box. Who has the box?",
     "type": "multiple",
     "options": [
-      "Big, bigger",
-      "Red, blue, green",
-      "First, next, then, last",
-      "Loud, soft"
+      "Mom",
+      "Dad",
+      "The dog",
+      "Sam"
     ],
-    "correct": "First, next, then, last",
-    "fact": "Sequence order tells events in the order they happened — first, next, last.",
+    "correct": "Mom",
+    "fact": "The words say Mom has the box.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -795,70 +798,71 @@
     ],
     "correct": "Happy",
     "fact": "What happens in a story can change how someone feels.",
+    "wrongFact": "Ben feels happy because he found his teddy.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-051",
-    "question": "What is the beginning of a story?",
+    "question": "The hen is ___. Which word finishes it?",
     "type": "multiple",
     "options": [
-      "How the story starts",
-      "the middle",
-      "How it ends",
-      "the blurb"
+      "Red",
+      "Run",
+      "The",
+      "See"
     ],
-    "correct": "How the story starts",
-    "fact": "The beginning is the start of the story — the first thing that happens.",
+    "correct": "Red",
+    "fact": "The hen is red. Red finishes the sentence.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-052",
-    "question": "Which one is a made-up story?",
+    "question": "Which word has ck after a short vowel?",
     "type": "multiple",
     "options": [
-      "A phone book",
-      "A dictionary",
-      "A talking-dragon story",
-      "A book of real bee facts"
+      "Duck",
+      "Cake",
+      "Rain",
+      "Go"
     ],
-    "correct": "A talking-dragon story",
-    "fact": "Talking dragons are pretend. Pretend stories are fun, but they did not happen.",
+    "correct": "Duck",
+    "fact": "Ck follows a short vowel. Duck has a short u, then ck.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-053",
-    "question": "Who makes the pictures in a book?",
+    "question": "What sound do you hear first in hat?",
     "type": "multiple",
     "options": [
-      "The bus driver",
-      "The illustrator",
-      "The principal",
-      "The parking lot"
+      "/h/",
+      "/a/",
+      "/t/",
+      "/s/"
     ],
-    "correct": "The illustrator",
-    "fact": "The author writes the words. The illustrator draws the pictures.",
+    "correct": "/h/",
+    "fact": "The first sound in hat is /h/, like hen.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-054",
-    "question": "Which comes first when reading a page of words?",
+    "question": "Where do you start to read a page?",
     "type": "multiple",
     "options": [
-      "Start in the middle",
-      "Start at the top/left",
-      "Start at the bottom/right",
-      "Skip all words"
+      "In the middle",
+      "At the top left",
+      "At the bottom",
+      "Skip the words"
     ],
-    "correct": "Start at the top/left",
-    "fact": "Start at the top left of the page, then go across, then down to the next line.",
+    "correct": "At the top left",
+    "fact": "Start at the top left of the page. Then go across.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -874,103 +878,104 @@
       "The page is blank"
     ],
     "correct": "His shoe is missing",
-    "fact": "Trouble in a story is what goes wrong for the character.",
+    "fact": "Trouble is what goes wrong in the story.",
+    "wrongFact": "Max cannot find his shoe, so the trouble is a missing shoe.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-056",
-    "question": "Which book is about a real person?",
+    "question": "Which word rhymes with bed?",
     "type": "multiple",
     "options": [
-      "A talking-animal comedy",
-      "A blank notebook",
-      "A true book about a real kid’s grandma",
-      "A dragon dentist tale"
+      "Red",
+      "Sun",
+      "Pig",
+      "Mop"
     ],
-    "correct": "A true book about a real kid’s grandma",
-    "fact": "Some true books tell a real person’s life.",
+    "correct": "Red",
+    "fact": "Bed and red end with the same sound. They rhyme.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-057",
-    "question": "The balloon popped. What might you hear?",
+    "question": "The dog ran. What did the dog do?",
     "type": "multiple",
     "options": [
-      "A quiet snowflake",
-      "A loud bang",
-      "A library card",
-      "A bookmark"
+      "Ran",
+      "Sat",
+      "Hid",
+      "Ate"
     ],
-    "correct": "A loud bang",
-    "fact": "When a balloon pops, it makes a bang.",
+    "correct": "Ran",
+    "fact": "The words say the dog ran.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-058",
-    "question": "Talking foxes and talking hens in a story are usually…",
+    "question": "The picture shows a red hen. Which sentence matches?",
     "type": "multiple",
     "options": [
-      "Weather charts",
-      "Tax forms",
-      "Make-believe",
-      "Page numbers"
+      "The hen is red.",
+      "The cat is blue.",
+      "The dog ran.",
+      "I see a bus."
     ],
-    "correct": "Make-believe",
-    "fact": "Real foxes and hens do not talk. Talking animals mean pretend.",
+    "correct": "The hen is red.",
+    "fact": "The picture is a red hen, so the sentence is The hen is red.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-059",
-    "question": "What is sequence in a story?",
+    "question": "Which mark can end a shout?",
     "type": "multiple",
     "options": [
-      "The order events happen",
-      "Page numbers",
-      "character names",
-      "the title"
+      "!",
+      ".",
+      "?",
+      "none"
     ],
-    "correct": "The order events happen",
-    "fact": "Sequence is the order events happen from start to finish.",
+    "correct": "!",
+    "fact": "A shout can end with an exclamation point (!).",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-060",
-    "question": "What is a library for?",
+    "question": "What sound do you hear last in mop?",
     "type": "multiple",
     "options": [
-      "Borrowing and reading books",
-      "parking cars",
-      "buying candy",
-      "flying kites"
+      "/p/",
+      "/m/",
+      "/o/",
+      "/t/"
     ],
-    "correct": "Borrowing and reading books",
-    "fact": "A library is a place full of books you can borrow. Librarians help you find a good one.",
+    "correct": "/p/",
+    "fact": "The last sound in mop is /p/. Mop ends with p.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-061",
-    "question": "Two friends both want the same red crayon. What is going on?",
+    "question": "Which word is the sight word the?",
     "type": "multiple",
     "options": [
-      "A quiet nap",
-      "A blank page",
-      "They both want the same thing",
-      "A happy picnic with no trouble"
+      "The",
+      "Then",
+      "Them",
+      "This"
     ],
-    "correct": "They both want the same thing",
-    "fact": "Two people wanting one thing is a little problem in a story.",
+    "correct": "The",
+    "fact": "The is a sight word. We learn the, a, and I by heart.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -987,22 +992,23 @@
     ],
     "correct": "At the beach",
     "fact": "Where is the place the story happens.",
+    "wrongFact": "The story says the crab is at the beach.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-063",
-    "question": "How many words are in “I see a cat”?",
+    "question": "I see a ___. Which word finishes it?",
     "type": "multiple",
     "options": [
-      "1",
-      "2",
-      "4",
-      "8"
+      "Cat",
+      "Run",
+      "The",
+      "See"
     ],
-    "correct": "4",
-    "fact": "Words have spaces between them. I / see / a / cat is four words.",
+    "correct": "Cat",
+    "fact": "I see a cat. Cat finishes the sentence.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1018,119 +1024,119 @@
       "Stop reading"
     ],
     "correct": "See what a real bee looks like",
-    "fact": "Photos in true books help you understand the real thing.",
+    "fact": "A photo of a bee shows what a real bee looks like.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-065",
-    "question": "What is a character?",
+    "question": "What sound do you hear first in pig?",
     "type": "multiple",
     "options": [
-      "A talking dragon",
-      "A person or animal in a story",
-      "A blank page",
-      "the library shelf"
+      "/p/",
+      "/i/",
+      "/g/",
+      "/b/"
     ],
-    "correct": "A person or animal in a story",
-    "fact": "Characters are the people or animals who act in a story. The main character is often called the protagonist.",
+    "correct": "/p/",
+    "fact": "The first sound in pig is /p/, like pan.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-066",
-    "question": "What is a syllable?",
+    "question": "Which two words make sunset?",
     "type": "multiple",
     "options": [
-      "A library building",
-      "A beat in a word",
-      "A whole paragraph",
-      "A full chapter"
+      "Sun and set",
+      "Cat and hat",
+      "Pig and pen",
+      "Bed and red"
     ],
-    "correct": "A beat in a word",
-    "fact": "A syllable is a beat in a word. Clap cat (one), clap ti-ger (two), clap el-e-phant (three).",
+    "correct": "Sun and set",
+    "fact": "Sunset is the compound word sun plus set.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-067",
-    "question": "Short words under a picture are there to…",
+    "question": "What sound do you hear last in bed?",
     "type": "multiple",
     "options": [
-      "Pay a library fine",
-      "Name a shoe",
-      "Tell you about the picture",
-      "Call the author"
+      "/d/",
+      "/b/",
+      "/e/",
+      "/t/"
     ],
-    "correct": "Tell you about the picture",
-    "fact": "Words next to a picture help you know what you are looking at.",
+    "correct": "/d/",
+    "fact": "The last sound in bed is /d/. Bed ends with d.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-068",
-    "question": "What is a poem often known for?",
+    "question": "What do many poems have?",
     "type": "multiple",
     "options": [
-      "page numbers",
-      "Rhythm or rhyming words",
-      "no words",
-      "long chapters"
+      "Rhymes",
+      "A bus",
+      "A hat",
+      "A map"
     ],
-    "correct": "Rhythm or rhyming words",
-    "fact": "Poems often use rhythm or rhyming words to create musical language.",
+    "correct": "Rhymes",
+    "fact": "Many poems have rhyming words.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-069",
-    "question": "Which book is make-believe?",
+    "question": "Which word has the short a sound?",
     "type": "multiple",
     "options": [
-      "A phone book",
-      "A dictionary",
-      "A talking dragon story",
-      "the title"
+      "Cat",
+      "Cake",
+      "Rain",
+      "Day"
     ],
-    "correct": "A talking dragon story",
-    "fact": "A talking-dragon story is make-believe. It is fun, but it did not really happen.",
+    "correct": "Cat",
+    "fact": "Cat has the short a sound. Cake, rain, and day have a long a.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-070",
-    "question": "A story is about a lost hat that gets found. What happened?",
+    "question": "A hat is lost. Then it is found. What happened?",
     "type": "multiple",
     "options": [
-      "The price tag changed",
-      "The font grew",
-      "Someone lost a hat, then found it",
-      "The page count changed"
+      "The price changed",
+      "The page got big",
+      "The hat was lost, then found",
+      "The book got wet"
     ],
-    "correct": "Someone lost a hat, then found it",
-    "fact": "What happened is the story: lost, then found.",
+    "correct": "The hat was lost, then found",
+    "fact": "The hat was lost, then found.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-071",
-    "question": "How do you hold a book to read the front?",
+    "question": "What sound do you hear first in bed?",
     "type": "multiple",
     "options": [
-      "Right side up with the cover facing you",
-      "Backwards",
-      "Upside down",
-      "the title"
+      "/b/",
+      "/e/",
+      "/d/",
+      "/p/"
     ],
-    "correct": "Right side up with the cover facing you",
-    "fact": "Hold the book so the picture on the front is right side up and facing you.",
+    "correct": "/b/",
+    "fact": "The first sound in bed is /b/, like bus.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1169,32 +1175,32 @@
   },
   {
     "id": "prek-read-074",
-    "question": "Where is the title of a book usually found?",
+    "question": "Where is the title?",
     "type": "multiple",
     "options": [
       "On the cover",
-      "inside shoes",
-      "on the last page",
-      "on a lunchbox"
+      "In a shoe",
+      "On a bus",
+      "In a hat"
     ],
     "correct": "On the cover",
-    "fact": "The title — the name of the book — is usually on the front cover.",
+    "fact": "The title is the name of the book. It is on the cover.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "prek-read-075",
-    "question": "Which is a good reading friend skill?",
+    "question": "Which word ends with ch?",
     "type": "multiple",
     "options": [
-      "Hiding the book",
-      "Closing eyes to the pictures",
-      "Listening when someone reads aloud",
-      "Talking over the reader"
+      "Church",
+      "Cat",
+      "Ship",
+      "Duck"
     ],
-    "correct": "Listening when someone reads aloud",
-    "fact": "A good reading friend listens and doesn’t cover the pictures. Taking turns makes reading more fun.",
+    "correct": "Church",
+    "fact": "Church ends with ch. Ch can come at the end of a word.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
