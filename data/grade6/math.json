@@ -2267,6 +2267,7 @@
     ],
     "correct": "All numbers left of 0",
     "fact": "Negative numbers sit to the left of zero.",
+    "wrongFact": "x < 0 means all numbers to the left of zero, not only −1.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
