@@ -33,32 +33,32 @@
   },
   {
     "id": "g2-read-003",
-    "question": "Third-person POV uses…",
+    "question": "The rain fell. Then the game stopped. What is the effect?",
     "type": "multiple",
     "options": [
-      "a random last sentence",
-      "the dedication page",
-      "a word from another story",
-      "He / she / they"
+      "The game stopped",
+      "The rain fell",
+      "The sun rose",
+      "A dog sat"
     ],
-    "correct": "He / she / they",
-    "fact": "Third-person point of view (POV) uses he/she/they. The storyteller is not a character in the story.",
+    "correct": "The game stopped",
+    "fact": "The rain fell, so the game stopped. The game stopped is the effect.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g2-read-004",
-    "question": "What is a table of contents for?",
+    "question": "The recipe says add milk, then stir. What do you do first?",
     "type": "multiple",
     "options": [
-      "Removing titles",
-      "the page number",
-      "Hiding the ending",
-      "Finding chapters or sections"
+      "Add milk",
+      "Stir",
+      "Eat",
+      "Skip the milk"
     ],
-    "correct": "Finding chapters or sections",
-    "fact": "A table of contents lists chapters or sections and their page numbers.",
+    "correct": "Add milk",
+    "fact": "The recipe says add milk first, then stir.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -122,7 +122,7 @@
       "the title"
     ],
     "correct": "Similarities",
-    "fact": "Similarities. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "fact": "To compare is to find how things are alike.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -138,7 +138,7 @@
       "A challenge characters face"
     ],
     "correct": "A challenge characters face",
-    "fact": "Characters are the people or animals who act in a story.",
+    "fact": "The conflict is the challenge the characters face.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -177,48 +177,48 @@
   },
   {
     "id": "g2-read-012",
-    "question": "Resolution is…",
+    "question": "The dog is lost. Then the girl finds him. What is the solution?",
     "type": "multiple",
     "options": [
-      "How books are printed",
-      "How fonts are chosen",
-      "How shelves are sorted",
-      "How the problem is worked out"
+      "The girl finds him",
+      "The dog is lost",
+      "The girl hides",
+      "The page ends"
     ],
-    "correct": "How the problem is worked out",
-    "fact": "The resolution is how the story's problems are solved at the end.",
+    "correct": "The girl finds him",
+    "fact": "The lost dog is the problem. Finding him is the solution.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g2-read-013",
-    "question": "A biography is…",
+    "question": "Which could happen in real life?",
     "type": "multiple",
     "options": [
-      "A true account of a person’s life",
-      "A blank journal",
-      "A poem with no facts",
-      "A made-up animal comedy"
+      "A boy walks to school",
+      "A pig flies a jet",
+      "A hat talks",
+      "A tree runs"
     ],
-    "correct": "A true account of a person’s life",
-    "fact": "A biography tells a real person’s life story with facts. It is nonfiction, even when it reads like a story.",
+    "correct": "A boy walks to school",
+    "fact": "A boy can walk to school. A flying pig is make-believe.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
   },
   {
     "id": "g2-read-014",
-    "question": "A table of contents helps you…",
+    "question": "A map key shows a tree means a park. What does the tree mean?",
     "type": "multiple",
     "options": [
-      "Find chapters and page numbers in order",
-      "Define every hard word",
-      "See who drew the pictures",
-      "Retell the ending first"
+      "A park",
+      "A school",
+      "A boat",
+      "A storm"
     ],
-    "correct": "Find chapters and page numbers in order",
-    "fact": "The contents list is the book’s map: chapter titles plus the page each one starts on.",
+    "correct": "A park",
+    "fact": "The key says a tree stands for a park.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -257,16 +257,16 @@
   },
   {
     "id": "g2-read-017",
-    "question": "A summary should be…",
+    "question": "The page is all about frogs in a pond. What is the main idea?",
     "type": "multiple",
     "options": [
-      "One random sentence",
-      "Short and focused on important parts",
-      "Longer than the book",
-      "pictures"
+      "Frogs in a pond",
+      "How to bake bread",
+      "A trip to the moon",
+      "One green leaf"
     ],
-    "correct": "Short and focused on important parts",
-    "fact": "“Short and focused on important parts” describes the reading strategy asked about in “A summary should be…?”",
+    "correct": "Frogs in a pond",
+    "fact": "The page is mostly about frogs in a pond. That is the main idea.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -282,7 +282,7 @@
       "the dedication page"
     ],
     "correct": "The most important character",
-    "fact": "The most important character is who the question describes in this reading skill.",
+    "fact": "The main character is the most important character in the story.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -298,7 +298,7 @@
       "the title"
     ],
     "correct": "Something that goes wrong for characters",
-    "fact": "Characters are the people or animals who act in a story.",
+    "fact": "The problem is what goes wrong for the characters.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -337,16 +337,16 @@
   },
   {
     "id": "g2-read-022",
-    "question": "Biography is…",
+    "question": "A story says, \"Be kind to a friend.\" What is the moral?",
     "type": "multiple",
     "options": [
-      "True account of a person’s life",
-      "Talking animal comedy",
-      "Blank notebook",
-      "the title"
+      "Be kind",
+      "Frogs are green",
+      "The bus is late",
+      "Count to ten"
     ],
-    "correct": "True account of a person’s life",
-    "fact": "Biography = a true account of a person’s life. Look for real names, dates, and events, not invented magic.",
+    "correct": "Be kind",
+    "fact": "The moral is the lesson. This lesson is to be kind to a friend.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -369,16 +369,16 @@
   },
   {
     "id": "g2-read-024",
-    "question": "Personification…",
+    "question": "The wind blew. The hat came off. What is the cause?",
     "type": "multiple",
     "options": [
-      "writes captions",
-      "defines dictionary words",
-      "numbers pages",
-      "Gives human qualities to nonhuman things"
+      "The wind",
+      "The hat came off",
+      "A bird sang",
+      "The hat was red"
     ],
-    "correct": "Gives human qualities to nonhuman things",
-    "fact": "Personification gives human traits to nonhuman things — “the wind whispered.”",
+    "correct": "The wind",
+    "fact": "The wind is why the hat came off. The wind is the cause.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -401,16 +401,16 @@
   },
   {
     "id": "g2-read-026",
-    "question": "First-person uses…",
+    "question": "Sam lost his shoe. He looked under the bed. What might happen next?",
     "type": "multiple",
     "options": [
-      "I / we",
-      "a random last sentence",
-      "the dedication page",
-      "a word from another story"
+      "He finds the shoe",
+      "The shoe reads a book",
+      "The bed flies away",
+      "Sam turns into a hat"
     ],
-    "correct": "I / we",
-    "fact": "First-person narration uses I or we. The narrator is a character inside the story, so you only get that person’s view.",
+    "correct": "He finds the shoe",
+    "fact": "He is looking for the shoe, so you can predict he finds it.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -433,16 +433,16 @@
   },
   {
     "id": "g2-read-028",
-    "question": "Third-person uses…",
+    "question": "One cookie is big. One cookie is small. How are they different?",
     "type": "multiple",
     "options": [
-      "a random last sentence",
-      "He / she / they",
-      "the dedication page",
-      "the title"
+      "Size",
+      "Both are cookies",
+      "Both are round",
+      "Both are food"
     ],
-    "correct": "He / she / they",
-    "fact": "Third-person point of view (POV) uses he/she/they. The storyteller is not a character in the story.",
+    "correct": "Size",
+    "fact": "Big and small are different sizes. That is a contrast.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -497,16 +497,16 @@
   },
   {
     "id": "g2-read-032",
-    "question": "A metaphor…",
+    "question": "The story happens in a barn at night. What is the setting?",
     "type": "multiple",
     "options": [
-      "Is a true fact",
-      "Compares by saying one thing is another",
-      "uses like or as",
-      "Is a glossary"
+      "A barn at night",
+      "A boat at noon",
+      "A school",
+      "The moon"
     ],
-    "correct": "Compares by saying one thing is another",
-    "fact": "A metaphor compares by saying one thing is another — “time is money.”",
+    "correct": "A barn at night",
+    "fact": "The setting is a barn at night. That is where and when.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -545,16 +545,16 @@
   },
   {
     "id": "g2-read-035",
-    "question": "Heading helps…",
+    "question": "The graph shows more rainy days than sunny days. What does it show?",
     "type": "multiple",
     "options": [
-      "Remove details",
-      "Hide facts",
-      "Delete pages",
-      "Know what a section is about"
+      "More rainy days",
+      "More sunny days",
+      "No days",
+      "Only snow"
     ],
-    "correct": "Know what a section is about",
-    "fact": "A heading is a title that tells what a section of text is about.",
+    "correct": "More rainy days",
+    "fact": "The graph shows more rainy days than sunny days.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -577,16 +577,16 @@
   },
   {
     "id": "g2-read-037",
-    "question": "If a story ends happily, the ending is…",
+    "question": "First the class lined up. Then they walked in. What happened last?",
     "type": "multiple",
     "options": [
-      "Happy",
-      "Missing",
-      "a random last sentence",
-      "the title"
+      "They walked in",
+      "They lined up",
+      "They sat on the bus",
+      "They flew"
     ],
-    "correct": "Happy",
-    "fact": "If a story ends happily, the ending is happy — characters solve problems and feel good.",
+    "correct": "They walked in",
+    "fact": "They walked in last. That was after they lined up.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -618,55 +618,55 @@
       "the library shelf"
     ],
     "correct": "A person or animal in a story",
-    "fact": "Characters are the people or animals who act in a story. The main character is often called the protagonist.",
+    "fact": "A character is a person or animal in a story.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g2-read-040",
-    "question": "If a character feels scared, the mood might be…",
+    "question": "Which is a fact?",
     "type": "multiple",
     "options": [
-      "a random last sentence",
-      "math-related",
-      "Scary or tense",
-      "the dedication page"
+      "A week has 7 days",
+      "Cake is the best",
+      "Blue is the prettiest",
+      "Dogs are nicer than cats"
     ],
-    "correct": "Scary or tense",
-    "fact": "Characters are the people or animals who act in a story.",
+    "correct": "A week has 7 days",
+    "fact": "A week has 7 days. That can be checked. The other lines are opinions.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g2-read-041",
-    "question": "A heading in nonfiction…",
+    "question": "The sign says, \"Walk in the hall.\" What should you do?",
     "type": "multiple",
     "options": [
-      "Names what a section is about",
-      "Tells the whole story ending",
-      "Is on the back cover",
-      "Must be a complete paragraph"
+      "Walk",
+      "Run",
+      "Sit on the sign",
+      "Eat the sign"
     ],
-    "correct": "Names what a section is about",
-    "fact": "Headings split a nonfiction book into chunks so you can scan for the part you need.",
+    "correct": "Walk",
+    "fact": "The sign says to walk in the hall.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g2-read-042",
-    "question": "Hyperbole…",
+    "question": "Which is an opinion?",
     "type": "multiple",
     "options": [
-      "A chapter title",
-      "Extreme exaggeration",
-      "An index",
-      "Tiny understatement"
+      "Soup is the best lunch",
+      "Soup is a food",
+      "A cat is an animal",
+      "Ice is cold"
     ],
-    "correct": "Extreme exaggeration",
-    "fact": "Extreme exaggeration. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "correct": "Soup is the best lunch",
+    "fact": "\"Soup is the best lunch\" is what someone thinks. It is an opinion.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -826,7 +826,7 @@
       "the publisher city"
     ],
     "correct": "The writer of the text",
-    "fact": "“The writer of the text” fits the author’s purpose — writers inform, persuade, or entertain readers.",
+    "fact": "The author is the person who writes the text.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -890,7 +890,7 @@
       "the title"
     ],
     "correct": "Differences",
-    "fact": "Differences. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "fact": "To contrast is to find how things are different.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -922,23 +922,23 @@
       "the dedication page"
     ],
     "correct": "A moral and animal characters",
-    "fact": "Characters are the people or animals who act in a story.",
+    "fact": "A fable often has a moral and animal characters.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g2-read-059",
-    "question": "What are speech bubbles in some books?",
+    "question": "First they plant. Next they water. What happens first?",
     "type": "multiple",
     "options": [
-      "Words a character is saying",
-      "stickers",
-      "page numbers",
-      "the title"
+      "They plant",
+      "They water",
+      "They pick",
+      "They sleep"
     ],
-    "correct": "Words a character is saying",
-    "fact": "Speech bubbles show what characters say in comics and picture books.",
+    "correct": "They plant",
+    "fact": "First means the start. They plant first.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1025,64 +1025,64 @@
   },
   {
     "id": "g2-read-065",
-    "question": "A simile…",
+    "question": "Which is make-believe?",
     "type": "multiple",
     "options": [
-      "Is nonfiction",
-      "Is a table of contents",
-      "Compares using like or as",
-      "Gives objects human traits"
+      "A talking tree",
+      "A real hen",
+      "A boy on a bus",
+      "A red hat"
     ],
-    "correct": "Compares using like or as",
-    "fact": "A simile compares two things using “like” or “as” — “brave as a lion.”",
+    "correct": "A talking tree",
+    "fact": "A talking tree is make-believe. A real hen is not.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g2-read-066",
-    "question": "First-person POV uses…",
+    "question": "The text is mostly about how to feed a dog. What is the main idea?",
     "type": "multiple",
     "options": [
-      "the author bio",
-      "a random last sentence",
-      "I / we",
-      "the dedication page"
+      "How to feed a dog",
+      "How to fly a kite",
+      "One red bowl",
+      "The price of a hat"
     ],
-    "correct": "I / we",
-    "fact": "First-person narration uses I or we. The narrator is a character inside the story, so you only get that person’s view.",
+    "correct": "How to feed a dog",
+    "fact": "The text is mostly about how to feed a dog. That is the main idea.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
   },
   {
     "id": "g2-read-067",
-    "question": "What is the theme of a story (simple idea)?",
+    "question": "Which sentence is an opinion?",
     "type": "multiple",
     "options": [
-      "the font size",
-      "the price tag",
-      "The big lesson or message",
-      "the page count"
+      "Pizza is the best food",
+      "Water is wet",
+      "A dog is an animal",
+      "The sun is hot"
     ],
-    "correct": "The big lesson or message",
-    "fact": "Theme is the big idea or message about life that a story explores — not just “what happened,” but “what it means.”",
+    "correct": "Pizza is the best food",
+    "fact": "\"Pizza is the best food\" is what someone thinks. It is an opinion.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g2-read-068",
-    "question": "A heading helps you…",
+    "question": "A recipe says bake for 10 minutes. How long do you bake?",
     "type": "multiple",
     "options": [
-      "Hide facts",
-      "Know what a section is about",
-      "Remove details",
-      "Delete pages"
+      "10 minutes",
+      "2 minutes",
+      "1 hour",
+      "All day"
     ],
-    "correct": "Know what a section is about",
-    "fact": "A heading is a title that tells what a section of text is about.",
+    "correct": "10 minutes",
+    "fact": "The recipe says bake for 10 minutes.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1210,7 +1210,7 @@
       "The writer"
     ],
     "correct": "The writer",
-    "fact": "“The writer” fits the author’s purpose — writers inform, persuade, or entertain readers.",
+    "fact": "The author is the writer of the book.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1226,7 +1226,7 @@
       "the title"
     ],
     "correct": "Magical or impossible elements",
-    "fact": "Magical or impossible elements. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "fact": "Fantasy often has magic or events that could not happen.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1281,16 +1281,16 @@
   },
   {
     "id": "g2-read-081",
-    "question": "Text evidence is…",
+    "question": "A chart shows 3 dogs and 1 cat. How many dogs does it show?",
     "type": "multiple",
     "options": [
-      "a random last sentence",
-      "The title",
-      "An opinion with no support",
-      "Words from the text that support an answer"
+      "3",
+      "1",
+      "4",
+      "0"
     ],
-    "correct": "Words from the text that support an answer",
-    "fact": "Text evidence is words from the passage that support your answer. If you cannot point to a line, the answer is only a guess.",
+    "correct": "3",
+    "fact": "The chart shows 3 dogs.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1329,16 +1329,16 @@
   },
   {
     "id": "g2-read-084",
-    "question": "An index helps you…",
+    "question": "The sign says \"Stop.\" What should you do?",
     "type": "multiple",
     "options": [
-      "Rename characters",
-      "Rewrite the theme",
-      "Find topics and page numbers",
-      "Change the plot"
+      "Stop",
+      "Run",
+      "Climb the sign",
+      "Read a map"
     ],
-    "correct": "Find topics and page numbers",
-    "fact": "An index lists topics alphabetically with page numbers so you can find information fast.",
+    "correct": "Stop",
+    "fact": "The sign says stop, so you stop.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1457,16 +1457,16 @@
   },
   {
     "id": "g2-read-092",
-    "question": "What does a fairy tale often have?",
+    "question": "A fable ends with \"Tell the truth.\" What is the moral?",
     "type": "multiple",
     "options": [
-      "weather charts",
-      "Magic or make-believe",
-      "tax forms",
-      "the title"
+      "Tell the truth",
+      "Run a race",
+      "Count the pigs",
+      "Close the book"
     ],
-    "correct": "Magic or make-believe",
-    "fact": "Fairy tales often have magic or make-believe — talking animals, wishes, or a “once upon a time” world that could not happen in real life.",
+    "correct": "Tell the truth",
+    "fact": "The moral is the lesson. This lesson is to tell the truth.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1505,16 +1505,16 @@
   },
   {
     "id": "g2-read-095",
-    "question": "A good summary is…",
+    "question": "A red hat and a blue hat are both hats. How are they alike?",
     "type": "multiple",
     "options": [
-      "One random sentence",
-      "pictures with no meaning",
-      "Short and focused on important parts",
-      "Longer than the whole book"
+      "Both are hats",
+      "One is red",
+      "One is blue",
+      "One is a shoe"
     ],
-    "correct": "Short and focused on important parts",
-    "fact": "“Short and focused on important parts” describes the reading strategy asked about in “A good summary is…?”",
+    "correct": "Both are hats",
+    "fact": "Both are hats. That is how they are alike.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1546,7 +1546,7 @@
       "Presents an issue and fixes"
     ],
     "correct": "Presents an issue and fixes",
-    "fact": "Presents an issue and fixes. Readers use that skill to understand a text — not just say the words, but know what they are doing.",
+    "fact": "Problem and solution means a story shows a problem and how it is fixed.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
