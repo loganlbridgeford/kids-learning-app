@@ -1,19 +1,19 @@
 [
   {
     "id": "prek-eng-001",
-    "question": "Which word rhymes with “pig”?",
+    "question": "Choose the best describing sentence.",
     "type": "multiple",
     "options": [
-      "Wig",
-      "Sun",
-      "Cup",
-      "Dog"
+      "The.",
+      "Barked.",
+      "Dog.",
+      "The small dog barked."
     ],
-    "correct": "Wig",
-    "fact": "Wig rhymes with pig. They sound the same at the end.",
-    "difficulty": 1,
+    "correct": "The small dog barked.",
+    "fact": "A describing sentence uses words like small or red so you can picture the thing.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "words"
+    "category": "sentences"
   },
   {
     "id": "prek-eng-002",
@@ -161,17 +161,17 @@
   },
   {
     "id": "prek-eng-011",
-    "question": "Which blend do you hear at the start of “sun”?",
+    "question": "Which is a compound word?",
     "type": "multiple",
     "options": [
-      "su",
-      "sa",
-      "si",
-      "so"
+      "Blue",
+      "Rainbow",
+      "Cat",
+      "Run"
     ],
-    "correct": "su",
-    "fact": "A blend puts a consonant and a vowel together. Sun starts with su.",
-    "difficulty": 1,
+    "correct": "Rainbow",
+    "fact": "A compound word joins two smaller words, like rain + bow = rainbow.",
+    "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
@@ -387,16 +387,16 @@
   },
   {
     "id": "prek-eng-025",
-    "question": "Which letter is the lowercase b?",
+    "question": "Which mark shows strong feeling?",
     "type": "multiple",
     "options": [
-      "b",
-      "B",
-      "D",
-      "P"
+      "An exclamation point (!)",
+      "A period (.)",
+      "A question mark (?)",
+      "A letter"
     ],
-    "correct": "b",
-    "fact": "The lowercase b is the little letter. B is the capital.",
+    "correct": "An exclamation point (!)",
+    "fact": "An exclamation point shows strong feeling. It looks like this: !",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -773,20 +773,19 @@
   },
   {
     "id": "prek-eng-049",
-    "question": "Which word is a color word?",
+    "question": "What do we put at the end of a question?",
     "type": "multiple",
     "options": [
-      "Sing",
-      "Run",
-      "Red",
-      "Jump"
+      "A period",
+      "A question mark (?)",
+      "An exclamation point",
+      "A letter"
     ],
-    "correct": "Red",
-    "fact": "A stop sign is red.",
-    "wrongFact": "Red is a color.",
+    "correct": "A question mark (?)",
+    "fact": "A question ends with a question mark. It looks like this: ?",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "words"
+    "category": "sentences"
   },
   {
     "id": "prek-eng-050",
@@ -950,20 +949,19 @@
   },
   {
     "id": "prek-eng-060",
-    "question": "Which word is a color?",
+    "question": "Which sentence is an exclamation?",
     "type": "multiple",
     "options": [
-      "Blue",
-      "Run",
-      "Sit",
-      "Top"
+      "It is a day.",
+      "What a great day!",
+      "Days are long.",
+      "What day is it?"
     ],
-    "correct": "Blue",
-    "fact": "The sky can look blue.",
-    "wrongFact": "Blue is a color.",
-    "difficulty": 1,
+    "correct": "What a great day!",
+    "fact": "An exclamation shows strong feeling and ends with an exclamation point. What a great day! does that.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "words"
+    "category": "sentences"
   },
   {
     "id": "prek-eng-061",
@@ -1400,32 +1398,32 @@
   },
   {
     "id": "prek-english-spelling-015",
-    "question": "Which spelling means a net a spider makes?",
+    "question": "Which spelling means an animal with fins?",
     "type": "multiple",
     "options": [
-      "web",
-      "wab",
-      "webe",
-      "webeee"
+      "fish",
+      "fsih",
+      "fsh",
+      "fissh"
     ],
-    "correct": "web",
-    "fact": "The correct spelling is web. It means a net a spider makes. The vowel letter you write in web is e. The other letters are consonants around it.",
+    "correct": "fish",
+    "fact": "The correct spelling is fish. An animal with fins is a fish. The letters sh in fish make one sound.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "spelling"
   },
   {
     "id": "prek-english-spelling-016",
-    "question": "Which spelling means a hard shell with a seed inside?",
+    "question": "Which spelling means the pages we read?",
     "type": "multiple",
     "options": [
-      "nut",
-      "nat",
-      "nute",
-      "nuteee"
+      "book",
+      "bok",
+      "boook",
+      "baok"
     ],
-    "correct": "nut",
-    "fact": "The correct spelling is nut. It means a hard shell with a seed inside. The vowel letter you write in nut is u. The other letters are consonants around it.",
+    "correct": "book",
+    "fact": "The correct spelling is book. The pages we read are a book. The special sound oo in book uses the letter o two times.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "spelling"
