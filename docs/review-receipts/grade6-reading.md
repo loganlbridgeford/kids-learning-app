@@ -130,3 +130,11 @@ The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The
 - The median grade level is about 8 because the topic words are long and the stems are short. Say if those definitions should become short passages.
 - Satire, propaganda, sources, websites, motif, allusion, and antagonist left grade 6. Say if any should come back.
 - Memoir, round and flat characters, and omniscient or limited point of view stayed and are called out under Unverified.
+
+## Second pass
+
+On 23 October 2026 the questions that differ from `question-bank/wrong-fact-pilot` were checked again. Three clear errors were fixed. Definitions were left as definitions.
+
+- `g6-read-n022`: The fact said the wind and the street can feel uneasy. Mood is the reader's feeling. The fact now says they can make the reader feel uneasy.
+- `g6-read-n056`: The stem said "this scene" and no scene was on the card. It now asks what irony can mean. It stays a definition.
+- `g6-read-n123`: A claim with no facts is not always an opinion. The answer is now that the claim is not yet shown to be true.

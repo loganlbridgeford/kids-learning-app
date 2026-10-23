@@ -362,7 +362,7 @@
       "Ready to count pages"
     ],
     "correct": "Uneasy",
-    "fact": "Mood is the feeling the text creates. A howling wind and an empty street can feel uneasy.",
+    "fact": "Mood is the feeling the text creates. A howling wind and an empty street can make the reader feel uneasy.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -833,7 +833,7 @@
   },
   {
     "id": "g6-read-n056",
-    "question": "Irony in this scene means the readers…",
+    "question": "Irony can mean the readers…",
     "type": "multiple",
     "options": [
       "Know something the character does not",
@@ -1892,13 +1892,13 @@
     "question": "A huge claim with no facts under it is…",
     "type": "multiple",
     "options": [
-      "An opinion you should check",
+      "Not yet shown to be true",
       "Automatically true",
       "A glossary",
       "A stanza"
     ],
-    "correct": "An opinion you should check",
-    "fact": "A claim with no facts is an opinion. Check it against evidence before you believe it.",
+    "correct": "Not yet shown to be true",
+    "fact": "A claim with no facts has not been shown. Check it against evidence before you believe it.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"

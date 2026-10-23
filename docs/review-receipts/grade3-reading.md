@@ -126,3 +126,9 @@ The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The
 - The median grade level is about 7 because the topic words are long and the stems are short. Say if those definitions should become short passages.
 - Metaphor, first and third person, narrator, mood, theme, hyperbole, and foreshadowing left grade 3. They show up on the grade 4 pages. Say if any should come back.
 - Inform, entertain, persuade, context clues, glossary, caption, illustrator, chronological, graphic feature, and conflict are called out under Unverified.
+
+## Second pass
+
+On 23 October 2026 the questions that differ from `question-bank/wrong-fact-pilot` were checked again. One clear error was fixed.
+
+- `g3-read-101`: "Frogs eat bugs" does not support the main idea "Frogs live in ponds." The detail is now "Frogs lay eggs in ponds." The fact says that detail supports the main idea.
