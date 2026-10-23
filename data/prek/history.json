@@ -1,192 +1,194 @@
 [
   {
     "id": "prek-hist-001",
-    "question": "A holiday is…",
+    "question": "A holiday is a what?",
     "type": "multiple",
     "options": [
+      "A special day",
       "A raindrop",
-      "A special day to celebrate or remember",
-      "A worksheet",
-      "A shoe type"
+      "A shoe",
+      "A pencil"
     ],
-    "correct": "A special day to celebrate or remember",
-    "fact": "A holiday is a special day set aside to celebrate or remember. Some honor history (July 4); others mark seasons or traditions (Thanksgiving).",
+    "correct": "A special day",
+    "fact": "A holiday is a special day.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-002",
-    "question": "Who is on the quarter?",
+    "question": "A firefighter puts out a what?",
     "type": "multiple",
     "options": [
-      "George Washington",
-      "A wizard",
-      "A coach",
-      "A dinosaur"
+      "A fire",
+      "A song",
+      "A cake",
+      "A hat"
     ],
-    "correct": "George Washington",
-    "fact": "George Washington, the first U.S. President, has been on the quarter since 1932. He also appears on the $1 bill.",
+    "correct": "A fire",
+    "fact": "A firefighter puts out a fire.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-003",
-    "question": "Veterans Day honors…",
+    "question": "A holiday song is for a what?",
     "type": "multiple",
     "options": [
-      "People who served in the military",
-      "Presidents and athletes",
-      "presidents",
-      "a sports team"
+      "A special day",
+      "A truck",
+      "A crayon",
+      "A nap"
     ],
-    "correct": "People who served in the military",
-    "fact": "Veterans Day (November 11) honors everyone who has served in the U.S. military — living veterans, not only those who died.",
+    "correct": "A special day",
+    "fact": "A holiday song is for a special day.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-004",
-    "question": "Who was the first President?",
+    "question": "Which place do we learn about?",
     "type": "multiple",
     "options": [
-      "George Washington",
-      "Abraham Lincoln",
-      "Thomas Jefferson",
-      "John Adams"
+      "Canada",
+      "A shoe",
+      "A hat",
+      "A cup"
     ],
-    "correct": "George Washington",
-    "fact": "George Washington was the first U.S. President (1789–1797). He led the Continental Army and later set many traditions for the office.",
+    "correct": "Canada",
+    "fact": "We learn about Canada.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-005",
-    "question": "Earth is…",
+    "question": "Who helps a sick animal?",
     "type": "multiple",
     "options": [
-      "A cartoon",
-      "A pencil",
-      "Our planet",
-      "A star"
+      "A veterinarian",
+      "A letter carrier",
+      "A pastor",
+      "A dentist"
     ],
-    "correct": "Our planet",
-    "fact": "Earth is the planet we live on — the third planet from the sun.",
+    "correct": "A veterinarian",
+    "fact": "A pet may need help.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "community",
+    "wrongFact": "A veterinarian helps a sick animal."
   },
   {
     "id": "prek-hist-006",
-    "question": "Statue of Liberty is near…",
+    "question": "Who looks at your teeth?",
     "type": "multiple",
     "options": [
-      "New York",
-      "Dallas",
-      "Denver",
-      "Seattle"
+      "A dentist",
+      "A firefighter",
+      "A pastor",
+      "A letter carrier"
     ],
-    "correct": "New York",
-    "fact": "The Statue of Liberty stands in New York Harbor as a symbol of freedom and welcome.",
+    "correct": "A dentist",
+    "fact": "A dentist looks at your teeth.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-007",
-    "question": "Rules and laws help…",
+    "question": "We obey traffic signs to do what?",
     "type": "multiple",
     "options": [
-      "Hide maps",
-      "Keep people safe and fair",
-      "Stop learning",
-      "Make chaos"
+      "Stay safe",
+      "Hide a toy",
+      "Stop rest",
+      "Break a rule"
     ],
-    "correct": "Keep people safe and fair",
-    "fact": "Rules and laws help keep people safe and treat one another fairly — like traffic laws or playground rules.",
+    "correct": "Stay safe",
+    "fact": "We obey traffic signs to stay safe.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-008",
-    "question": "Stars on the flag stand for…",
+    "question": "We sing a holiday song on a what?",
     "type": "multiple",
     "options": [
-      "States",
-      "Presidents",
-      "1",
-      "5"
+      "A holiday",
+      "A sidewalk",
+      "A pencil",
+      "A napkin"
     ],
-    "correct": "States",
-    "fact": "Each star on the U.S. flag stands for one state. There are 50 stars because there are 50 states.",
+    "correct": "A holiday",
+    "fact": "We sing a holiday song on a holiday.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-009",
-    "question": "The Liberty Bell is a symbol of…",
+    "question": "A nurse helps people who are what?",
     "type": "multiple",
     "options": [
-      "Candy",
-      "Weather",
-      "Freedom",
-      "Sports scores"
+      "Sick",
+      "A crayon",
+      "A hat",
+      "A drum"
     ],
-    "correct": "Freedom",
-    "fact": "The Liberty Bell in Philadelphia became a symbol of American freedom. It is tied to Independence Hall and the nation’s founding.",
+    "correct": "Sick",
+    "fact": "A nurse helps people who are sick.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-010",
-    "question": "The United States is…",
+    "question": "Who helps sick people with a checkup?",
     "type": "multiple",
     "options": [
-      "A school desk",
-      "a city",
-      "A country made of states",
-      "a continent"
+      "A doctor",
+      "A letter carrier",
+      "A pastor",
+      "A firefighter"
     ],
-    "correct": "A country made of states",
-    "fact": "The United States is a country made of states that share one national government, one Constitution, and one president — while each state also has its own government.",
+    "correct": "A doctor",
+    "fact": "People go for a checkup.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "community"
+    "category": "community",
+    "wrongFact": "A doctor helps sick people with a checkup."
   },
   {
     "id": "prek-hist-011",
-    "question": "What is one purpose of a town’s local rules?",
+    "question": "Playground rules help us stay what?",
     "type": "multiple",
     "options": [
-      "To help people stay safe and get along",
-      "To ban all helpers",
-      "To cause confusion on purpose",
-      "To stop all learning"
+      "Safe",
+      "Lost",
+      "Mean",
+      "Hungry"
     ],
-    "correct": "To help people stay safe and get along",
-    "fact": "Town rules exist so neighbors stay safe and get along — speed limits, quiet hours, and park rules are everyday examples.",
+    "correct": "Safe",
+    "fact": "Playground rules help us stay safe.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-012",
-    "question": "How many stars are on the current U.S. flag?",
+    "question": "A patriotic song is about our what?",
     "type": "multiple",
     "options": [
-      "100",
-      "25",
-      "13",
-      "50"
+      "Country",
+      "Shoe",
+      "Cup",
+      "Hat"
     ],
-    "correct": "50",
-    "fact": "There are 50 stars on the current U.S. flag — one for each state. Hawaii’s star was added in 1960.",
+    "correct": "Country",
+    "fact": "A patriotic song is about our country.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "holidays"
@@ -196,237 +198,237 @@
     "question": "Who delivers letters?",
     "type": "multiple",
     "options": [
-      "chefs",
-      "Mail carriers",
-      "astronauts",
-      "firefighters"
+      "A cat",
+      "A letter carrier",
+      "A cup",
+      "A hat"
     ],
-    "correct": "Mail carriers",
-    "fact": "Mail carriers pick up and deliver letters and packages to homes and businesses.",
+    "correct": "A letter carrier",
+    "fact": "A letter carrier delivers letters.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-014",
-    "question": "Where does the President live?",
+    "question": "Which helper is a pastor?",
     "type": "multiple",
     "options": [
-      "The Capitol",
-      "Mount Rushmore",
-      "A lighthouse",
-      "The White House"
+      "A pastor",
+      "A firefighter",
+      "A dentist",
+      "A veterinarian"
     ],
-    "correct": "The White House",
-    "fact": "The President lives in the White House at 1600 Pennsylvania Avenue in Washington, D.C.",
+    "correct": "A pastor",
+    "fact": "A pastor is a community helper.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-015",
-    "question": "National bird?",
+    "question": "A dentist helps you care for your what?",
     "type": "multiple",
     "options": [
-      "Bald eagle",
-      "Parrot",
-      "Penguin",
-      "Flamingo"
+      "Teeth",
+      "Shoes",
+      "Kites",
+      "Maps"
     ],
-    "correct": "Bald eagle",
-    "fact": "Congress chose the bald eagle as a national symbol in 1782. It appears on the Great Seal and many coins.",
+    "correct": "Teeth",
+    "fact": "A dentist helps you care for your teeth.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-016",
-    "question": "Courts help…",
+    "question": "Home rules help us stay what?",
     "type": "multiple",
     "options": [
-      "plant gardens",
-      "Decide if laws were followed fairly",
-      "sell tickets",
-      "paint houses"
+      "Safe at home",
+      "Lost outside",
+      "Hiding from family",
+      "Breaking a toy"
     ],
-    "correct": "Decide if laws were followed fairly",
-    "fact": "Courts decide legal questions fairly. Judges and juries listen to both sides and apply the law, including whether a law matches the Constitution.",
+    "correct": "Safe at home",
+    "fact": "Home rules help us stay safe at home.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-017",
-    "question": "Thanksgiving is a time to…",
+    "question": "Which song is about our country?",
     "type": "multiple",
     "options": [
-      "plant trees",
-      "wear costumes",
-      "Give thanks",
-      "hide eggs"
+      "A patriotic song",
+      "A sock",
+      "A cup",
+      "A hat"
     ],
-    "correct": "Give thanks",
-    "fact": "Thanksgiving is a U.S. holiday when people give thanks and often share a meal with family.",
+    "correct": "A patriotic song",
+    "fact": "A patriotic song is about our country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-018",
-    "question": "Congress helps…",
+    "question": "A letter carrier brings what to your home?",
     "type": "multiple",
     "options": [
-      "Make laws",
-      "bake pies",
-      "coach teams",
-      "fly kites"
+      "Letters",
+      "Fires",
+      "Teeth",
+      "Pets"
     ],
-    "correct": "Make laws",
-    "fact": "Congress is the lawmaking branch of the U.S. government with the Senate and House.",
+    "correct": "Letters",
+    "fact": "A letter carrier brings letters to your home.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-019",
-    "question": "A state is…",
+    "question": "Which helper takes care of animals?",
     "type": "multiple",
     "options": [
-      "A pencil",
-      "a river",
-      "A single room",
-      "A part of the United States"
+      "A veterinarian",
+      "A pastor",
+      "A letter carrier",
+      "A dentist"
     ],
-    "correct": "A part of the United States",
-    "fact": "A state is a part of the United States with its own government and capital.",
+    "correct": "A veterinarian",
+    "fact": "A veterinarian takes care of animals.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-020",
-    "question": "Mount Rushmore shows faces of…",
+    "question": "A family is the people who do what?",
     "type": "multiple",
     "options": [
-      "Planets",
-      "Animals",
-      "Presidents",
-      "Cars"
+      "Care for you",
+      "Fix a road",
+      "Fly a plane",
+      "Paint a sign"
     ],
-    "correct": "Presidents",
-    "fact": "Mount Rushmore in South Dakota shows four presidents: Washington, Jefferson, Theodore Roosevelt, and Lincoln.",
+    "correct": "Care for you",
+    "fact": "A family is the people who care for you.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-021",
-    "question": "Present means…",
+    "question": "A neighbor is a person who lives where?",
     "type": "multiple",
     "options": [
-      "a color",
-      "Happening now",
-      "long ago",
-      "next year"
+      "Near you",
+      "On the moon",
+      "In a cup",
+      "Under a hat"
     ],
-    "correct": "Happening now",
-    "fact": "Present means now — what is happening at this moment.",
+    "correct": "Near you",
+    "fact": "A neighbor lives near you.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-022",
-    "question": "Why study maps with history?",
+    "question": "We learn about England. Which one is England?",
     "type": "multiple",
     "options": [
-      "To erase countries",
-      "To replace books with socks",
-      "To understand where events happened",
-      "To ban travel"
+      "England",
+      "A sock",
+      "A pen",
+      "A ball"
     ],
-    "correct": "To understand where events happened",
-    "fact": "Maps show where events happened. Geography helps explain why people settled, fought, traded, or traveled certain routes.",
+    "correct": "England",
+    "fact": "We learn about England.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-023",
-    "question": "July 4 fireworks celebrate…",
+    "question": "Good manners are what?",
     "type": "multiple",
     "options": [
-      "Thanksgiving",
-      "Independence",
-      "Tooth fairy day",
-      "Halloween"
+      "Kind ways to act",
+      "A way to be mean",
+      "A lost shoe",
+      "A rainy day"
     ],
-    "correct": "Independence",
-    "fact": "July 4 celebrates America's independence — the day the colonies declared freedom from Britain.",
+    "correct": "Kind ways to act",
+    "fact": "Good manners are kind ways to act.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-024",
-    "question": "Future means…",
+    "question": "Telling the truth is called what?",
     "type": "multiple",
     "options": [
-      "yesterday",
-      "last year",
-      "Already finished",
-      "Has not happened yet"
+      "Truthfulness",
+      "A fire",
+      "A boat",
+      "A map"
     ],
-    "correct": "Has not happened yet",
-    "fact": "Future means something that has not happened yet — it is still to come.",
+    "correct": "Truthfulness",
+    "fact": "Telling the truth is truthfulness.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-025",
-    "question": "Who is on the penny?",
+    "question": "Courtesy means we are what?",
     "type": "multiple",
     "options": [
-      "A pirate",
-      "Abraham Lincoln",
-      "A robot",
-      "A dragon"
+      "Polite",
+      "Mean",
+      "Lost",
+      "Late on purpose"
     ],
-    "correct": "Abraham Lincoln",
-    "fact": "Abraham Lincoln's portrait is on the U.S. penny.",
+    "correct": "Polite",
+    "fact": "Courtesy means we are polite.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-026",
-    "question": "Indigenous peoples…",
+    "question": "A helpful person does what?",
     "type": "multiple",
     "options": [
-      "Are fictional",
-      "Lived in America long before the U.S. formed",
-      "Live on Mars",
-      "Arrived yesterday"
+      "Helps others",
+      "Breaks toys",
+      "Yells",
+      "Hides"
     ],
-    "correct": "Lived in America long before the U.S. formed",
-    "fact": "Indigenous peoples lived in America long before the United States was formed.",
+    "correct": "Helps others",
+    "fact": "A helpful person helps others.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-027",
-    "question": "Oceans are…",
+    "question": "We learn about Israel. Which one is Israel?",
     "type": "multiple",
     "options": [
-      "Large bodies of salt water",
-      "Sand piles",
-      "Tiny puddles",
-      "Juice rivers"
+      "Israel",
+      "A kite",
+      "A drum",
+      "A book"
     ],
-    "correct": "Large bodies of salt water",
-    "fact": "Oceans are huge bodies of salt water. The Atlantic and Pacific are the two that border the United States.",
+    "correct": "Israel",
+    "fact": "We learn about Israel.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "maps",
@@ -434,144 +436,144 @@
   },
   {
     "id": "prek-hist-028",
-    "question": "Stripes on the flag stand for…",
+    "question": "Which song is for a special day?",
     "type": "multiple",
     "options": [
-      "The months",
-      "The presidents",
-      "The 50 states",
-      "The 13 original colonies"
+      "A holiday song",
+      "A truck",
+      "A crayon",
+      "A nap"
     ],
-    "correct": "The 13 original colonies",
-    "fact": "The flag’s 13 stripes stand for the 13 original colonies that became the first U.S. states.",
+    "correct": "A holiday song",
+    "fact": "A holiday song is for a special day.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-029",
-    "question": "Memorial Day honors…",
+    "question": "We can sing a patriotic song about our what?",
     "type": "multiple",
     "options": [
-      "athletes",
-      "teachers",
-      "inventors",
-      "People who died serving the country"
+      "Country",
+      "Lunch",
+      "Pencil",
+      "Pillow"
     ],
-    "correct": "People who died serving the country",
-    "fact": "Memorial Day, on the last Monday in May, honors Americans who died while serving in the military.",
+    "correct": "Country",
+    "fact": "We can sing a patriotic song about our country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-030",
-    "question": "What is one useful result of recycling?",
+    "question": "Respect means we do what?",
     "type": "multiple",
     "options": [
-      "Materials can be reused and less trash goes to landfills",
-      "Toys disappear into space",
-      "Trash is required to grow",
-      "Recycling erases maps"
+      "Treat people well",
+      "Push in line",
+      "Grab toys",
+      "Yell"
     ],
-    "correct": "Materials can be reused and less trash goes to landfills",
-    "fact": "Recycling means materials can be used again, so less trash goes to landfills and fewer new resources have to be taken from nature.",
+    "correct": "Treat people well",
+    "fact": "Respect means we treat people well.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-031",
-    "question": "A tradition is…",
+    "question": "Generosity means we do what?",
     "type": "multiple",
     "options": [
-      "A lost sock",
-      "A broken rule",
-      "A one-time accident",
-      "A special practice passed down over time"
+      "Share",
+      "Grab",
+      "Hide",
+      "Hit"
     ],
-    "correct": "A special practice passed down over time",
-    "fact": "A tradition is a special practice passed down from one generation to the next.",
+    "correct": "Share",
+    "fact": "Generosity means we share.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-032",
-    "question": "Past means…",
+    "question": "Cheerfulness is a way of acting that is what?",
     "type": "multiple",
     "options": [
-      "A type of candy",
-      "Tomorrow",
-      "Is happening now",
-      "Already happened"
+      "Glad",
+      "Mean",
+      "Scary",
+      "Lost"
     ],
-    "correct": "Already happened",
-    "fact": "Past means something that already happened — it is behind us in time.",
+    "correct": "Glad",
+    "fact": "Cheerfulness is a glad way to act.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-033",
-    "question": "Good citizenship can include…",
+    "question": "Thoughtfulness means we think of which people?",
     "type": "multiple",
     "options": [
-      "Ignoring helpers",
-      "Littering",
-      "Following rules and helping others",
-      "Breaking laws for fun"
+      "Others",
+      "Only a toy",
+      "Only a cloud",
+      "Only a shoe"
     ],
-    "correct": "Following rules and helping others",
-    "fact": "Good citizenship includes following rules, being honest, helping others, and taking care of shared places.",
+    "correct": "Others",
+    "fact": "Thoughtfulness means we think of others.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-034",
-    "question": "History is…",
+    "question": "Obedience means we do what?",
     "type": "multiple",
     "options": [
-      "live scores",
-      "tomorrow’s weather",
-      "lunch menus",
-      "The story of the past"
+      "What we should",
+      "What is unkind",
+      "Only a dance",
+      "Only a puzzle"
     ],
-    "correct": "The story of the past",
-    "fact": "History is the story of the past — people, events, and how societies changed over time.",
+    "correct": "What we should",
+    "fact": "Obedience means we do what we should.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-035",
-    "question": "The President leads…",
+    "question": "A bus is a way to do what?",
     "type": "multiple",
     "options": [
-      "One bakery",
-      "The country",
-      "One sports team",
-      "One classroom"
+      "Ride",
+      "Cook",
+      "Sleep",
+      "Draw"
     ],
-    "correct": "The country",
-    "fact": "The President leads the country as head of the executive branch — carrying out laws, commanding the military, and representing the U.S. at home and abroad.",
+    "correct": "Ride",
+    "fact": "A bus is a way to ride.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-036",
-    "question": "Treat the American flag with…",
+    "question": "A holiday song is a what?",
     "type": "multiple",
     "options": [
-      "Trash",
-      "Respect",
-      "Presidents",
-      "Scissors"
+      "A song",
+      "A shoe",
+      "A map",
+      "A boat"
     ],
-    "correct": "Respect",
-    "fact": "Showing respect for the flag means handling it carefully. That respect is meant for the country and the people the flag represents.",
+    "correct": "A song",
+    "fact": "A holiday song is a song.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
@@ -587,167 +589,167 @@
       "Doctors and nurses"
     ],
     "correct": "Doctors and nurses",
-    "fact": "Doctors and nurses help when you are sick by checking symptoms and giving care.",
+    "fact": "Doctors and nurses help when you are sick.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-038",
-    "question": "A monument helps us…",
+    "question": "A car can take you where?",
     "type": "multiple",
     "options": [
-      "Stop reading",
-      "Remember people or events",
-      "Hide maps",
-      "Forget the past"
+      "Down the road",
+      "Into a book",
+      "Up a rainbow",
+      "Under a hat"
     ],
-    "correct": "Remember people or events",
-    "fact": "Monuments help us remember important people or events from history.",
+    "correct": "Down the road",
+    "fact": "A car can take you down the road.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-039",
-    "question": "Freedom of speech means…",
+    "question": "A boat goes on what?",
     "type": "multiple",
     "options": [
-      "A sports score",
-      "A weather report",
-      "People can share ideas respectfully",
-      "The government picks every word people say"
+      "Water",
+      "A cloud",
+      "A book",
+      "A hat"
     ],
-    "correct": "People can share ideas respectfully",
-    "fact": "Freedom of speech means people may share ideas without the government choosing their words. It is one of the First Amendment freedoms.",
+    "correct": "Water",
+    "fact": "A boat goes on water.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-040",
-    "question": "Kindness in a community looks like…",
+    "question": "Kindness looks like what?",
     "type": "multiple",
     "options": [
+      "Helping others",
       "Breaking toys",
-      "Helping and including others",
-      "Being mean on purpose",
-      "Ignoring friends"
+      "Being mean",
+      "Hiding"
     ],
-    "correct": "Helping and including others",
-    "fact": "Kindness is helping and including others — sharing, inviting someone to play, or standing up for a friend.",
+    "correct": "Helping others",
+    "fact": "Kindness is helping others.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-041",
-    "question": "Who helps students at school besides teachers?",
+    "question": "Washing helps us stay what?",
     "type": "multiple",
     "options": [
-      "Principals and helpers",
-      "Astronauts",
-      "Movie stars",
-      "Professional athletes"
+      "Clean",
+      "Lost",
+      "Mean",
+      "Late"
     ],
-    "correct": "Principals and helpers",
-    "fact": "Besides teachers, principals, nurses, librarians, and custodians help at school. Astronauts and movie stars have other jobs.",
+    "correct": "Clean",
+    "fact": "Washing helps us stay clean.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-042",
-    "question": "Who helps kids learn at school?",
+    "question": "Good food helps your body do what?",
     "type": "multiple",
     "options": [
-      "Bus drivers",
-      "Chefs",
-      "Teachers",
-      "bus seats"
+      "Stay well",
+      "Skip rest",
+      "Break a toy",
+      "Hide"
     ],
-    "correct": "Teachers",
-    "fact": "Teachers help kids learn at school. They plan lessons, explain new ideas, and coach students through practice.",
+    "correct": "Stay well",
+    "fact": "Good food helps your body stay well.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-043",
-    "question": "N, S, E, W are…",
+    "question": "Which one helps your body stay well?",
     "type": "multiple",
     "options": [
-      "holidays",
-      "presidents",
-      "Cardinal directions",
-      "Fruit types"
+      "Rest",
+      "A broken toy",
+      "A loud yell",
+      "A lost shoe"
     ],
-    "correct": "Cardinal directions",
-    "fact": "The four cardinal directions are north, south, east, and west. Learn those first; northeast and southwest are in between.",
+    "correct": "Rest",
+    "fact": "Rest helps your body stay well.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-044",
-    "question": "A globe is a…",
+    "question": "We learn about Japan. Which one is Japan?",
     "type": "multiple",
     "options": [
-      "Flat napkin",
-      "Type of shoe",
-      "Musical instrument",
-      "Round model of Earth"
+      "Japan",
+      "A coat",
+      "A bed",
+      "A cup"
     ],
-    "correct": "Round model of Earth",
-    "fact": "A globe is a round model of Earth showing continents and oceans.",
+    "correct": "Japan",
+    "fact": "We learn about Japan.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-045",
-    "question": "America’s birthday holiday is…",
+    "question": "On a special day we may sing a what?",
     "type": "multiple",
     "options": [
-      "Valentine’s Day",
-      "Thanksgiving",
-      "Halloween",
-      "The Fourth of July"
+      "A holiday song",
+      "A lost sock",
+      "A math page",
+      "A rain puddle"
     ],
-    "correct": "The Fourth of July",
-    "fact": "Independence Day is July 4 — the date in 1776 when the Declaration of Independence was adopted. People call it America’s birthday.",
+    "correct": "A holiday song",
+    "fact": "On a special day we may sing a holiday song.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-046",
-    "question": "What colors are on the U.S. flag?",
+    "question": "A song about our country is called what?",
     "type": "multiple",
     "options": [
-      "Orange and purple",
-      "Green, black, and gold",
-      "Red, white, and blue",
-      "Brown and pink"
+      "A patriotic song",
+      "A kitchen rule",
+      "A traffic sign",
+      "A checkup"
     ],
-    "correct": "Red, white, and blue",
-    "fact": "Red, white, and blue are the colors of the U.S. flag — red for valor, white for purity, blue for justice.",
+    "correct": "A patriotic song",
+    "fact": "A song about our country is a patriotic song.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-047",
-    "question": "A timeline shows…",
+    "question": "Which one helps your body along with rest and good food?",
     "type": "multiple",
     "options": [
-      "Events in order",
-      "Nothing",
-      "Colorful stickers",
-      "Events mixed up"
+      "Exercise",
+      "A broken rule",
+      "A lost hat",
+      "A mean word"
     ],
-    "correct": "Events in order",
-    "fact": "A timeline shows events in the order they happened from earlier to later.",
+    "correct": "Exercise",
+    "fact": "Exercise helps your body stay well.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
@@ -763,55 +765,55 @@
       "Police officers"
     ],
     "correct": "Police officers",
-    "fact": "Police officers help keep communities safe, respond to emergencies, and enforce laws. A badge shows they serve in that public job.",
+    "fact": "Police officers help keep people safe.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-049",
-    "question": "U.S. capital city?",
+    "question": "We learn about Australia. Which one is Australia?",
     "type": "multiple",
     "options": [
-      "New York City",
-      "Washington, D.C.",
-      "Los Angeles",
-      "Chicago"
+      "Australia",
+      "A cake",
+      "A bell",
+      "A star"
     ],
-    "correct": "Washington, D.C.",
-    "fact": "The capital of the United States is Washington, D.C. — named for George Washington and built as a special federal city.",
+    "correct": "Australia",
+    "fact": "We learn about Australia.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-050",
-    "question": "A map helps you…",
+    "question": "We learn about Mexico. Which one is Mexico?",
     "type": "multiple",
     "options": [
-      "Cook food",
-      "Sleep better",
-      "Brush teeth",
-      "Find places"
+      "Mexico",
+      "A tree",
+      "A shoe",
+      "A bell"
     ],
-    "correct": "Find places",
-    "fact": "A map helps you find places and see how they relate — distances, directions, and landmarks.",
+    "correct": "Mexico",
+    "fact": "We learn about Mexico.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-051",
-    "question": "Voting is a way adults…",
+    "question": "Which safety do we learn about in the kitchen?",
     "type": "multiple",
     "options": [
-      "Choose leaders",
-      "Erase history",
-      "Build rain",
-      "Stop school"
+      "Kitchen safety",
+      "A lost kite",
+      "A broken toy",
+      "A loud game"
     ],
-    "correct": "Choose leaders",
-    "fact": "Voting is how adults choose leaders and decide on laws in a democracy.",
+    "correct": "Kitchen safety",
+    "fact": "Kitchen safety helps us stay safe.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
@@ -827,231 +829,231 @@
       "Firefighters"
     ],
     "correct": "Firefighters",
-    "fact": "Firefighters respond to fires and emergencies to put out flames and keep people safe.",
+    "fact": "Firefighters put out fires.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-053",
-    "question": "A citizen is…",
+    "question": "Which one goes on water?",
     "type": "multiple",
     "options": [
-      "A type of tree",
-      "A member of a country or community",
-      "A spaceship",
-      "A dessert"
+      "A boat",
+      "A pillow",
+      "A crayon",
+      "A song"
     ],
-    "correct": "A member of a country or community",
-    "fact": "A citizen is a legal member of a country or community. Citizens have rights (like voting when old enough) and duties (like obeying laws).",
+    "correct": "A boat",
+    "fact": "A boat goes on water.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-054",
-    "question": "A mayor often helps lead a…",
+    "question": "Which helper brings letters?",
     "type": "multiple",
     "options": [
-      "Whole galaxy alone",
-      "one desk",
-      "one kite",
-      "City"
+      "A letter carrier",
+      "A dentist",
+      "A pastor",
+      "A veterinarian"
     ],
-    "correct": "City",
-    "fact": "A mayor often helps lead a city and works with the city council.",
+    "correct": "A letter carrier",
+    "fact": "A letter carrier brings letters.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-055",
-    "question": "The Pledge of Allegiance is a promise to…",
+    "question": "Songs for a holiday are called what?",
     "type": "multiple",
     "options": [
-      "cook dinner",
-      "watch TV",
-      "play sports",
-      "Be loyal to the country and flag"
+      "Holiday songs",
+      "Traffic signs",
+      "Checkups",
+      "Letters"
     ],
-    "correct": "Be loyal to the country and flag",
-    "fact": "The Pledge of Allegiance is a promise to be loyal to the United States and its flag.",
+    "correct": "Holiday songs",
+    "fact": "Holiday songs are songs for a holiday.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-012",
-    "question": "New Year's Day in the United States falls on which date?",
+    "question": "Our country can have a patriotic what?",
     "type": "multiple",
     "options": [
-      "January 1",
-      "July 4",
-      "December 25",
-      "November 11"
+      "Song",
+      "Shoe",
+      "Map",
+      "Boat"
     ],
-    "correct": "January 1",
-    "fact": "New Year's Day is January 1. It marks the first day of the calendar year.",
+    "correct": "Song",
+    "fact": "Our country can have a patriotic song.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-013",
-    "question": "Christmas Day is celebrated on which date?",
+    "question": "A special day can have a what?",
     "type": "multiple",
     "options": [
-      "December 25",
-      "January 1",
-      "July 4",
-      "October 31"
+      "A holiday song",
+      "A flat tire",
+      "A broken toy",
+      "A mean word"
     ],
-    "correct": "December 25",
-    "fact": "Christmas Day is December 25. Many families mark the day with worship, gifts, or a shared meal.",
+    "correct": "A holiday song",
+    "fact": "A special day can have a holiday song.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-014",
-    "question": "Martin Luther King Jr. Day honors a leader who worked for what?",
+    "question": "A day with a holiday song is a what?",
     "type": "multiple",
     "options": [
-      "Fair treatment for people",
-      "A new ocean map",
-      "The first airplane",
-      "A recipe for bread"
+      "A special day",
+      "A lost hat",
+      "A crayon",
+      "A drum"
     ],
-    "correct": "Fair treatment for people",
-    "fact": "Martin Luther King Jr. Day honors a pastor and leader who worked so people would be treated fairly under the law.",
+    "correct": "A special day",
+    "fact": "A day with a holiday song is a special day.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-015",
-    "question": "Presidents Day especially remembers George Washington and which other president?",
+    "question": "Which one do we sing about our country?",
     "type": "multiple",
     "options": [
-      "Abraham Lincoln",
-      "King George",
-      "A pharaoh",
-      "A sports captain"
+      "A patriotic song",
+      "A napkin",
+      "A pencil",
+      "A cloud"
     ],
-    "correct": "Abraham Lincoln",
-    "fact": "Presidents Day honors presidents of the United States. George Washington and Abraham Lincoln are the two most often named.",
+    "correct": "A patriotic song",
+    "fact": "We sing a patriotic song about our country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-016",
-    "question": "Memorial Day honors people who did what?",
+    "question": "A holiday song is for which kind of day?",
     "type": "multiple",
     "options": [
-      "Died while serving the country",
-      "Drew the first maps",
-      "Invented paper",
-      "Started a new school year"
+      "A special day",
+      "A lost day",
+      "A mean day",
+      "A hidden day"
     ],
-    "correct": "Died while serving the country",
-    "fact": "Memorial Day honors men and women who died while serving in the United States military. Veterans Day honors everyone who served.",
+    "correct": "A special day",
+    "fact": "A holiday song is for a special day.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-017",
-    "question": "Flag Day in the United States is on which date?",
+    "question": "Patriotic songs are about our what?",
     "type": "multiple",
     "options": [
-      "June 14",
-      "July 4",
-      "January 1",
-      "May 1"
+      "Country",
+      "Kitchen",
+      "Teeth",
+      "Pets"
     ],
-    "correct": "June 14",
-    "fact": "Flag Day is June 14. It remembers June 14, 1777, when Congress adopted the Stars and Stripes.",
+    "correct": "Country",
+    "fact": "Patriotic songs are about our country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-018",
-    "question": "Labor Day honors which group of people?",
+    "question": "We can learn a song for a special day. That song is a what?",
     "type": "multiple",
     "options": [
-      "Workers",
-      "Map makers",
-      "Ocean fish",
-      "Cloud shapes"
+      "A holiday song",
+      "A traffic sign",
+      "A checkup",
+      "A letter"
     ],
-    "correct": "Workers",
-    "fact": "Labor Day, on the first Monday in September, honors people who work.",
+    "correct": "A holiday song",
+    "fact": "A holiday song is a song for a special day.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-019",
-    "question": "How many stripes are on the United States flag?",
+    "question": "A patriotic song is for our what?",
     "type": "multiple",
     "options": [
-      "13",
-      "50",
-      "10",
-      "7"
+      "Country",
+      "Pillow",
+      "Crayon",
+      "Snack"
     ],
-    "correct": "13",
-    "fact": "The United States flag has 13 stripes for the first 13 colonies and 50 stars for the 50 states.",
+    "correct": "Country",
+    "fact": "A patriotic song is for our country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-020",
-    "question": "How many stars are on the United States flag today?",
+    "question": "We may sing a holiday song. It is for a what?",
     "type": "multiple",
     "options": [
-      "50",
-      "13",
-      "48",
-      "20"
+      "A special day",
+      "A broken toy",
+      "A loud yell",
+      "A lost shoe"
     ],
-    "correct": "50",
-    "fact": "The flag has 50 stars, one for each state. The 13 stripes remember the original colonies.",
+    "correct": "A special day",
+    "fact": "A holiday song is for a special day.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-maps-007",
-    "question": "A globe is shaped like what?",
+    "question": "We learn about The Netherlands. Which one is The Netherlands?",
     "type": "multiple",
     "options": [
-      "A ball, like Earth",
-      "A stop sign",
-      "A book page",
-      "A pair of shoes"
+      "The Netherlands",
+      "A hat",
+      "A pig",
+      "A top"
     ],
-    "correct": "A ball, like Earth",
-    "fact": "A globe is round because Earth is round. A flat map has to stretch that round shape onto paper.",
+    "correct": "The Netherlands",
+    "fact": "We learn about The Netherlands.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-history-maps-008",
-    "question": "On many maps, the color blue stands for what?",
+    "question": "We learn about the land of Africa. Which one is that place?",
     "type": "multiple",
     "options": [
-      "Water",
-      "Deserts",
-      "Cities",
-      "Roads"
+      "The land of Africa",
+      "A desk",
+      "A sock",
+      "A ball"
     ],
-    "correct": "Water",
-    "fact": "On many maps, blue stands for water such as oceans, lakes, and rivers.",
+    "correct": "The land of Africa",
+    "fact": "We learn about the land of Africa.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1059,16 +1061,16 @@
   },
   {
     "id": "prek-history-maps-009",
-    "question": "A map key, also called a legend, tells you what?",
+    "question": "Canada is a what?",
     "type": "multiple",
     "options": [
-      "What the symbols mean",
-      "The time of day",
-      "How to cook a meal",
-      "The words of a song"
+      "A country",
+      "A toy",
+      "A color",
+      "A snack"
     ],
-    "correct": "What the symbols mean",
-    "fact": "A map key explains the symbols. It might show that a star marks a capital or that a line marks a road.",
+    "correct": "A country",
+    "fact": "Canada is a country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1076,16 +1078,16 @@
   },
   {
     "id": "prek-history-maps-010",
-    "question": "The four main directions are north, south, east, and what?",
+    "question": "England is a what?",
     "type": "multiple",
     "options": [
-      "West",
-      "Up",
-      "Down",
-      "Center"
+      "A country",
+      "A shoe",
+      "A hat",
+      "A cup"
     ],
-    "correct": "West",
-    "fact": "The four main directions are north, south, east, and west. A compass rose shows them on a map.",
+    "correct": "A country",
+    "fact": "England is a country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1093,16 +1095,16 @@
   },
   {
     "id": "prek-history-maps-011",
-    "question": "If you face north, which direction is on your right?",
+    "question": "Israel is a what?",
     "type": "multiple",
     "options": [
-      "East",
-      "West",
-      "South",
-      "Down"
+      "A country",
+      "A drum",
+      "A kite",
+      "A book"
     ],
-    "correct": "East",
-    "fact": "When you face north, east is on your right and west is on your left.",
+    "correct": "A country",
+    "fact": "Israel is a country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1110,16 +1112,16 @@
   },
   {
     "id": "prek-history-maps-012",
-    "question": "If you face north, which direction is on your left?",
+    "question": "Japan is a what?",
     "type": "multiple",
     "options": [
-      "West",
-      "East",
-      "South",
-      "Up"
+      "A country",
+      "A coat",
+      "A bed",
+      "A pen"
     ],
-    "correct": "West",
-    "fact": "When you face north, west is on your left and east is on your right.",
+    "correct": "A country",
+    "fact": "Japan is a country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1127,16 +1129,16 @@
   },
   {
     "id": "prek-history-maps-013",
-    "question": "Which direction is the opposite of north?",
+    "question": "Australia is a what?",
     "type": "multiple",
     "options": [
-      "South",
-      "East",
-      "West",
-      "Up"
+      "A country",
+      "A cake",
+      "A bell",
+      "A star"
     ],
-    "correct": "South",
-    "fact": "South is the opposite of north. East is the opposite of west.",
+    "correct": "A country",
+    "fact": "Australia is a country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1144,16 +1146,16 @@
   },
   {
     "id": "prek-history-maps-014",
-    "question": "Which direction is the opposite of east?",
+    "question": "Mexico is a what?",
     "type": "multiple",
     "options": [
-      "West",
-      "North",
-      "South",
-      "Down"
+      "A country",
+      "A tree",
+      "A sock",
+      "A boat"
     ],
-    "correct": "West",
-    "fact": "West is the opposite of east. A compass rose shows both of them.",
+    "correct": "A country",
+    "fact": "Mexico is a country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1161,16 +1163,16 @@
   },
   {
     "id": "prek-history-maps-015",
-    "question": "On a compass rose, the letter N stands for which direction?",
+    "question": "The Netherlands is a what?",
     "type": "multiple",
     "options": [
-      "North",
-      "South",
-      "East",
-      "West"
+      "A country",
+      "A pig",
+      "A top",
+      "A hat"
     ],
-    "correct": "North",
-    "fact": "N stands for north. On most maps the north arrow points toward the top of the page.",
+    "correct": "A country",
+    "fact": "The Netherlands is a country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1178,16 +1180,16 @@
   },
   {
     "id": "prek-history-maps-016",
-    "question": "How many continents does a usual world map show?",
+    "question": "The land of Africa is a what?",
     "type": "multiple",
     "options": [
-      "7",
-      "4",
-      "5",
-      "8"
+      "A place we learn about",
+      "A toy",
+      "A color",
+      "A snack"
     ],
-    "correct": "7",
-    "fact": "A usual world map shows seven continents: Africa, Antarctica, Asia, Australia, Europe, North America, and South America.",
+    "correct": "A place we learn about",
+    "fact": "The land of Africa is a place we learn about.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1195,16 +1197,16 @@
   },
   {
     "id": "prek-history-maps-017",
-    "question": "Which continent is directly south of North America?",
+    "question": "Which one is true about Canada?",
     "type": "multiple",
     "options": [
-      "South America",
-      "Europe",
-      "Asia",
-      "Australia"
+      "Canada is a country",
+      "Canada is a shoe",
+      "Canada is a hat",
+      "Canada is a cup"
     ],
-    "correct": "South America",
-    "fact": "South America is the continent directly south of North America. They are connected by Central America.",
+    "correct": "Canada is a country",
+    "fact": "Canada is a country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1212,16 +1214,16 @@
   },
   {
     "id": "prek-history-maps-018",
-    "question": "Which ocean is on the west side of North America?",
+    "question": "Which one is true about Japan?",
     "type": "multiple",
     "options": [
-      "The Pacific Ocean",
-      "The Atlantic Ocean",
-      "The Indian Ocean",
-      "The Arctic Ocean"
+      "Japan is a country",
+      "Japan is a pillow",
+      "Japan is a button",
+      "Japan is a ladder"
     ],
-    "correct": "The Pacific Ocean",
-    "fact": "The Pacific Ocean lies on the west side of North America. The Atlantic Ocean is on the east side.",
+    "correct": "Japan is a country",
+    "fact": "Japan is a country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1229,16 +1231,16 @@
   },
   {
     "id": "prek-history-maps-019",
-    "question": "Which ocean is on the east side of North America?",
+    "question": "Which one is true about Mexico?",
     "type": "multiple",
     "options": [
-      "The Atlantic Ocean",
-      "The Pacific Ocean",
-      "The Indian Ocean",
-      "The Southern Ocean"
+      "Mexico is a country",
+      "Mexico is a window",
+      "Mexico is a basket",
+      "Mexico is a candle"
     ],
-    "correct": "The Atlantic Ocean",
-    "fact": "The Atlantic Ocean lies on the east side of North America, between the Americas and Europe and Africa.",
+    "correct": "Mexico is a country",
+    "fact": "Mexico is a country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1246,16 +1248,16 @@
   },
   {
     "id": "prek-history-maps-020",
-    "question": "Which continent is farthest south on a world map?",
+    "question": "Which one is true about England?",
     "type": "multiple",
     "options": [
-      "Antarctica",
-      "Europe",
-      "Asia",
-      "North America"
+      "England is a country",
+      "England is a marble",
+      "England is a ribbon",
+      "England is a shovel"
     ],
-    "correct": "Antarctica",
-    "fact": "Antarctica is the continent at the southern end of Earth. World maps usually draw it along the bottom.",
+    "correct": "England is a country",
+    "fact": "England is a country.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
