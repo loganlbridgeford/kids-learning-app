@@ -90,6 +90,16 @@ access rules ok
 
 The same Node warning appears for `js/access.js`. `FREE_QUESTIONS_PER_DAY` is still 20. Entitled and grandfathered access still skip the cap.
 
+## Live app
+
+Served `index.html` and drove it in Chrome. Profile Ada, 1st Grade, Math, Learning Mode.
+
+Learn, question 2, wrong, `g1-math-077`. The screen said "Not quite. The correct answer is 11." and "Why: 6 + 5 = 11. Check backward: 11 minus 5 returns 6." The tens sentence is gone. This item has no `wrongFact`, so the Why line is the fact.
+
+Learn, question 3, correct, `g1-math-003`. The screen said "Fun Fact: When you count up by 1, the next number after 1 is 2. Each step to the right on a number line adds 1." It did not say Why. The stem on screen was "What number is just after 1?"
+
+Shots are in `/opt/cursor/artifacts/grade1-math/learn-wrong.png` and `/opt/cursor/artifacts/grade1-math/learn-correct.png`.
+
 ## For Logan
 
 - `wrongFact` is omitted on this bank because each fact already states the sum or the next number. A wrong answer shows that fact on the Why line. A correct answer shows the same fact on the Fun Fact line.

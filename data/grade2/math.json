@@ -383,16 +383,16 @@
   },
   {
     "id": "g2-math-025",
-    "question": "What is 24 ÷ 6?",
+    "question": "What is 30 ÷ 5?",
     "type": "multiple",
     "options": [
-      "4",
-      "5",
       "6",
-      "3"
+      "5",
+      "7",
+      "4"
     ],
-    "correct": "4",
-    "fact": "24 ÷ 6 = 4. 6 groups of 4 make 24. Check by multiplying: 4 times 6 returns 24.",
+    "correct": "6",
+    "fact": "30 ÷ 5 = 6. 5 groups of 6 make 30. Check by multiplying: 6 times 5 returns 30.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -463,7 +463,7 @@
   },
   {
     "id": "g2-math-030",
-    "question": "Skip-count by 5s: what comes after 15?",
+    "question": "Skip-count by 5s: what comes just after 15?",
     "type": "multiple",
     "options": [
       "20",
@@ -504,7 +504,7 @@
       "34"
     ],
     "correct": "3 × 4 = 12",
-    "fact": "Equal groups are multiplication: 3 groups of 4 is 4 + 4 + 4 = 12, or 3 × 4.",
+    "fact": "3 groups of 4 is 3 × 4 = 12.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -527,16 +527,16 @@
   },
   {
     "id": "g2-math-034",
-    "question": "What is 8 × 4?",
+    "question": "What is 10 × 3?",
     "type": "multiple",
     "options": [
-      "12",
-      "32",
-      "40",
-      "24"
+      "30",
+      "13",
+      "33",
+      "20"
     ],
-    "correct": "32",
-    "fact": "8 × 4 = 32. That is 8 groups of 4. Check by splitting it back: 32 divided by 4 returns 8.",
+    "correct": "30",
+    "fact": "10 × 3 = 30. That is 10 groups of 3. Check by splitting it back: 30 divided by 3 returns 10.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -591,7 +591,7 @@
   },
   {
     "id": "g2-math-038",
-    "question": "Area of rectangle 6 by 3?",
+    "question": "Perimeter of rectangle 6 by 3?",
     "type": "multiple",
     "options": [
       "18",
@@ -600,10 +600,10 @@
       "12"
     ],
     "correct": "18",
-    "fact": "Area of a rectangle is length × width. 6 × 3 = 18 square units — that is the space inside.",
+    "fact": "Perimeter is the distance around. A rectangle 6 by 3 has two sides of 6 and two sides of 3: 6 + 3 + 6 + 3 = 18.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "multiplication"
+    "category": "number"
   },
   {
     "id": "g2-math-039",
@@ -776,7 +776,7 @@
       "5"
     ],
     "correct": "5",
-    "fact": "0 + 5 = 5. Line the ones up with the ones and the tens with the tens. Check backward: 5 minus 5 returns 0.",
+    "fact": "0 + 5 = 5. Check backward: 5 minus 5 returns 0.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -809,6 +809,7 @@
     ],
     "correct": "3:30",
     "fact": "Half past means 30 minutes after the hour. The minute hand points at 6; the hour hand sits halfway to 4.",
+    "wrongFact": "Half past 3 is 3:30.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
@@ -856,7 +857,8 @@
       "5"
     ],
     "correct": "0, 2, 4, 6, or 8",
-    "fact": "If you can split a number into two equal teams with none left over, it is even. Those ones-digits are the even club.",
+    "fact": "Even numbers split in two.",
+    "wrongFact": "Even numbers end in 0, 2, 4, 6, or 8.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
@@ -911,16 +913,16 @@
   },
   {
     "id": "g2-math-058",
-    "question": "What is 9 × 4?",
+    "question": "What is 10 × 4?",
     "type": "multiple",
     "options": [
-      "36",
-      "45",
-      "27",
-      "13"
+      "40",
+      "14",
+      "44",
+      "30"
     ],
-    "correct": "36",
-    "fact": "9 × 4 = 36. That is 9 groups of 4. Check by splitting it back: 36 divided by 4 returns 9.",
+    "correct": "40",
+    "fact": "10 × 4 = 40. That is 10 groups of 4. Check by splitting it back: 40 divided by 4 returns 10.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -943,16 +945,16 @@
   },
   {
     "id": "g2-math-060",
-    "question": "What is 16 ÷ 4?",
+    "question": "What is 16 ÷ 2?",
     "type": "multiple",
     "options": [
+      "8",
       "6",
-      "5",
-      "4",
-      "3"
+      "7",
+      "9"
     ],
-    "correct": "4",
-    "fact": "16 ÷ 4 = 4. 4 groups of 4 make 16. Check by multiplying: 4 times 4 returns 16.",
+    "correct": "8",
+    "fact": "16 ÷ 2 = 8. 2 groups of 8 make 16. Check by multiplying: 8 times 2 returns 16.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1000,7 +1002,7 @@
       "Hours"
     ],
     "correct": "Centimeters",
-    "fact": "Pick a unit that fits the object. A pencil is a few centimeters long — not kilometers (too big) or hours (that’s time).",
+    "fact": "Pick a unit that fits. A pencil is a few centimeters long.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
@@ -1304,7 +1306,7 @@
       "2"
     ],
     "correct": "60",
-    "fact": "Estimate by rounding: 29 is about 30, 31 is about 30, and 30 + 30 = 60. Estimation checks whether an exact answer is reasonable.",
+    "fact": "Round 29 to 30 and 31 to 30. 30 + 30 = 60.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1640,7 +1642,8 @@
       "Cannot be a square"
     ],
     "correct": "Can fold so both sides match",
-    "fact": "A line of symmetry is a fold line. A square has several; the letter A has one down the middle.",
+    "fact": "A line of symmetry is a fold line.",
+    "wrongFact": "Both sides match when you fold on that line.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
