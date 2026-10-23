@@ -11,6 +11,8 @@ description: >-
 
 Review one bank file. Write the receipt at `docs/review-receipts/<grade>-<subject>.md`.
 
+The youngest grade is Kindergarten. The stored id stays `prek`. Kid-facing text says Kindergarten. Kindergarten follows Abeka K5, not K4.
+
 Include a Bible bank only when the user says to include Bible. Otherwise do not open or edit `data/bible`.
 
 ## wrongFact

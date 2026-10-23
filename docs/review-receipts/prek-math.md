@@ -1,51 +1,50 @@
-# Pre-K math review
+# Kindergarten math review
 
-Reviewed all 75 questions in `data/prek/math.json` on 23 October 2026.
+Reviewed `data/prek/math.json` again on 23 October 2026 against Abeka K5. The stored grade id stays `prek`. Kid-facing text says Kindergarten.
 
 ## Counts
 
-These counts overlap. One question can be an accuracy fix and a curriculum change.
+The bank still has 75 questions. This pass replaced 5 questions. It did not add rows.
 
-- Questions reviewed: 75
-- Accuracy fixes: 59
-- Fun facts rewritten: 75
-- wrongFact added: 58
-- Reading-level rewrites: 75
-- Curriculum-fit changes: 33
+The 5 replacements undo a K4 cut. K4 had no zero and no subtraction, so those items had been rewritten into side counts. K5 names both topics, and it does not name side counts, so the side-count slots took the restored items.
 
-17 questions omit `wrongFact`. Each one is an add-1 fact, and the fun fact already states the sum, as in "1 plus 1 is 2."
+- Questions in the bank: 75
+- Questions changed in this pass: 5
+- Questions left as they were: 70
+- wrongFact omitted on the 5 new items, because each fact already states the answer
 
-The 59 accuracy fixes are 36 facts that taught tens and ones for a one-digit sum, 19 before-or-after questions whose choices included another number on the same side of the target, the circle question whose keyed answer was 0 sides, the ball question whose fact said a circle is not the ball, and 2 equal questions whose choices were not statements.
-
-The 33 curriculum-fit changes left a skill the K4 numbers list does not name. That set is 16 sums where neither addend is 1, 11 sums with 0, 2 questions about 0, the question whose answer was the number before 1, subtraction of 0, a circle side count, and a stop-sign octagon.
-
-## Before and after
+## What changed
 
 | Id | Before | After |
 | --- | --- | --- |
-| prek-math-001 | What is 5 + 4? The fact told the child to line up tens. | What is 1 + 1? Fact says "1 plus 1 is 2." No wrongFact. |
-| prek-math-002 | What number comes before 5? 3 was also a choice. | What number is just before 5? wrongFact says "4 is just before 5." |
-| prek-math-060 | What is 6 minus 0? | What is next? 1, 2, 3, ___ |
-| prek-math-073 | How many sides does a circle have? Correct answer 0. | Which shape is round? Correct answer Circle. |
-| prek-math-075 | How many sides does a stop sign have? The fact named an octagon. | What is next? Red, Blue, Red, Blue, ___ |
+| prek-math-009 | Which shape has 4 sides that match? Answer Square. | What is 5 − 5? Answer 0. Fact says "5 minus 5 is 0." |
+| prek-math-011 | Which shape has 4 sides that are not all the same? Answer Rectangle. | What is 4 − 1? Answer 3. |
+| prek-math-022 | Which shape has 3 corners? Answer Triangle. | What is 3 − 3? Answer 0. |
+| prek-math-029 | How many sides does a rectangle have? Answer 4. | Which number is zero? Answer 0. |
+| prek-math-063 | How many sides does a triangle have? Answer 3. | What is 2 − 1? Answer 1. |
 
-## Abeka scope
+Question ids were not renamed. `prek-math-001` is still `prek-math-001`.
 
-The K4 numbers list used here is the same in both public files below.
+## Abeka K5 scope
 
-- Homeschool K4 scope and sequence (2025), Numbers section: https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/Detailed_IndividualPDFs/2025/k4-ScopeandSequence2025.pdf
-- Page that links to the single-grade files: https://www.abeka.com/homeschool/scopeandsequence.aspx
-- Christian school scope and sequence (2025), Kindergarten 4-year-olds, Numbers: https://static.abeka.com/ABeka/InteractivePDF/SchoolCatalog/2025-Scope-and-Sequence/CS-Scope-and-Sequence-2025.pdf
+Checked the Numbers section in both public files.
 
-Checked lines from those pages: count objects, recognize numbers 1 to 20, count by ones to 100, compare larger and smaller, before and after 1 to 20, more or less, largest and smallest, recognize + and =, add 1 to numbers 1 to 9, and recognize circle, square, rectangle, and triangle. Patterns may use colors, shapes, and numbers.
+- Homeschool K5 scope and sequence (2025): https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/Detailed_IndividualPDFs/2025/k5-ScopeandSequence2025.pdf
+- Christian school K5 scope and sequence (2026): https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/SchoolSS/2026/k5.pdf
 
-Unverified:
+Checked lines. Count by ones to 100. Compare larger and smaller, and more and less. Recognize numbers 1-100. Before and after 1-100. Largest and smallest 1-100. Add number combination families 1-10. Subtract one or all of a number from numbers 1-10. The printed subtraction sentence is 5 − 5 = 0. Number formation 0-9. Recognize circle, square, rectangle, and triangle.
 
-- The pages do not say to count a shape's sides. Side-count questions for the rectangle and the triangle stay so a text item can tell those shapes apart.
-- The pages list square and rectangle as two shapes. They do not discuss a square being a rectangle. The rectangle stem says the sides are not all the same, so the Square choice does not also fit.
-- The pages do not mention 0. Questions about 0 were removed.
-- The K4 numbers section does not list subtraction. The one subtraction item was removed.
-- Count by ones to 100 is listed. Before and after items stop at 20, which is the before-and-after band on the page. There is no multiple-choice item for rote counting to 100.
+Before and after, including 17 and 18, stays. `prek-math-069` asks what number is just before 18, and the only match among the choices is 17. Nearby items use 17 and 18 as distractors. Their keyed answers are still the single just-before or just-after number. K5 sets that band at 1-100, so these items stay.
+
+Unverified, and left out.
+
+- The geometry line says recognize the four shapes. It does not say to count sides or corners. Side-count and corner-count questions are gone.
+- The four shapes do not include a stop sign or an octagon. That item stays out.
+- The pages name the digit 0 and the sentence 5 − 5 = 0. They do not say to add zero, and they do not say to subtract zero. Facts such as 4 + 0 and 6 − 0 stay out.
+- Combination families 1-10 are on the page. The bank still drills adding 1, which sits inside that list. The other families were not put back in this pass.
+- Time, coins, the calendar, one half, and counting by twos, fives, and tens are on the page. This pass did not add them.
+
+Circle recognition stays on `prek-math-070` (a ball) and `prek-math-073` (round). Those ask the child to recognize the circle. They do not count sides.
 
 ## Readability
 
@@ -53,20 +52,28 @@ Command: `node .cursor/skills/question-bank-review/readability.mjs data/prek/mat
 
 Printed digits count each numeral as one syllable. Spoken numerals use the spoken syllable count, so 17 counts as three.
 
-- Printed digits: mean -0.59, median -0.07, min -2.10, max 1.57
-- Spoken numerals: mean 0.61, median -0.04, min -2.10, max 5.52
-- Alphabetic tokens: 932
-- Dolch pre-primer and primer: 40.2%
-- Dolch 220 service words: 64.4%
-- Dolch 220 plus the noun list: 64.8%
+- Printed digits: mean -0.68, median -0.47, min -2.10, max 1.70
+- Spoken numerals: mean 0.61, median -0.07, min -2.10, max 5.52
+- Alphabetic tokens: 851
+- Dolch pre-primer and primer: 41.0%
+- Dolch 220 service words: 65.6%
+- Dolch 220 plus the noun list: 65.9%
 
-The spoken max of 5.52 is `prek-math-069` ("just before 18"). The digits 17 and 18 carry the syllables. The same item's printed-digit grade is in the low band with the other before-and-after items.
+The spoken max of 5.52 is still `prek-math-069` ("just before 18"). The printed max of 1.70 is `prek-math-029` ("Which number is zero?").
 
-The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The word lists are the Dolch 220 and the Dolch nouns as printed at https://en.wikipedia.org/wiki/Dolch_word_list from Dolch 1936 and Dolch 1948. Words outside the pre-primer and primer lists are mostly the K4 topic words (`number`, `before`, `after`, `rectangle`, `triangle`) and the word `just`, which keeps "just before" from having a second answer.
+The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The word lists are the Dolch 220 and the Dolch nouns as printed at https://en.wikipedia.org/wiki/Dolch_word_list from Dolch 1936 and Dolch 1948.
 
 `node .cursor/skills/question-bank-review/flags.mjs data/prek/math.json` reported 75 questions and 0 missing an explanation.
 
 ## Tests
+
+`node scripts/test-prek-profile.mjs`
+
+```
+prek profile load test PASSED
+```
+
+The command also prints the existing Node warning that `js/utils.js` has no `"type": "module"` in `package.json`. `package.json` was not changed.
 
 `node scripts/test-question-schema.mjs`
 
@@ -80,7 +87,7 @@ question schema tests PASSED (35 banks, 5552 questions, 4 Bible files unchanged)
 quiz session uniqueness tests PASSED
 ```
 
-The command also prints an existing Node warning that `js/quiz-engine.js` has no `"type": "module"` in `package.json`. `package.json` was not changed.
+The same Node warning appears for `js/quiz-engine.js`.
 
 `node scripts/test-access.mjs`
 
@@ -88,36 +95,27 @@ The command also prints an existing Node warning that `js/quiz-engine.js` has no
 access rules ok
 ```
 
-The same Node warning appears for `js/access.js`. `FREE_QUESTIONS_PER_DAY` is still 20. Entitled and grandfathered access still skip the cap.
+The same Node warning appears for `js/access.js`. `FREE_QUESTIONS_PER_DAY` is still 20.
 
 ## Live app
 
-Served `index.html` and drove it in Chrome. Profile Ada, Kindergarten, Math.
+Served `index.html` on 127.0.0.1:8765 and drove it in headless Chrome. A profile saved with grade `prek`, name Ada, and progress key `prek-math` was written to `learningQuest_v2` before reload.
 
-Learn, question 1, wrong, `prek-math-049`. The screen said "Not quite. The correct answer is 3." and "Why: 3 is just before 4." It did not show the fun fact "Count steps as you walk."
+Home header said "Kindergarten · Explorer". The continue card said "Kindergarten". School grade pills were Kindergarten, 1st Grade, 2nd Grade, 3rd Grade, 4th Grade, 5th Grade, and 6th Grade. The Kindergarten pill said "Kindergarten · yours". The subject screen title was Kindergarten. The create-profile button for id `prek` said Kindergarten. In Manage, the grade select value was `prek` and the selected label was Kindergarten. Visible text did not include Pre-K, PreK, or pre-k.
 
-Learn, question 2, wrong, `prek-math-034`. This item has no `wrongFact`. The screen said "Why: 3 plus 1 is 4." which is the fun fact.
+Practice my misses, Kindergarten math, two saved misses.
 
-Learn, question 3, correct, `prek-math-065`. The screen said "Fun Fact: Twins can be the same age." It did not say the wrongFact "7 and 7 are the same amount."
+Wrong, `prek-math-002`. The screen said "Not quite. The correct answer is 4." and "Why: 4 is just before 5." It did not show Fun Fact.
 
-Test, question 1, wrong, `prek-math-007`. The screen said "Why: 3 is just after 2."
+Correct, `prek-math-009`. The question was "What is 5 − 5?" The screen said "Correct!" and "Fun Fact: 5 minus 5 is 0." It did not show Why.
 
-Test, question 2, correct, `prek-math-061`. This item has no `wrongFact`. The screen said "Fun Fact: 1 plus 5 is 6." A later correct Test item that does have `wrongFact` (`prek-math-057`) also showed only its fun fact. The script checked that text. The saved Test correct shot is the no-`wrongFact` item.
-
-Family Quiz Night, Kindergarten math, wrong, `prek-math-005`. The screen said "Why: 1 is just before 2." and stayed on Next.
-
-Family Quiz Night, correct, `prek-math-021`. The screen said "Yes! +200 points" and "Correct: 6." It did not show Why or the fun fact.
-
-Free cap. 10 Learn questions, then 2 Family Quiz Night questions, then Test. The 20th question shown was Test question 8 (`prek-math-024`). The next Test question opened the parent check, then Unlock All, with the line "Come back tomorrow for 20 more free questions." The stored quota length stayed 20. The header still said "Question 8 of 15" because the 21st question did not paint.
-
-Paid and grandfathered. With 20 charges already stored, an entitled profile opened "What number is just after 2?" and a grandfathered profile opened "What is 1 + 2?" The quota length stayed 20. Neither screen showed the paywall.
-
-Shots are in `/opt/cursor/artifacts/prek-math/`.
+Shots are in `/opt/cursor/artifacts/kindergarten-math/`.
 
 ## For Logan
 
-- Family Quiz Night wrong answers now wait on Next so the why line can be read. Correct answers still advance on their own.
-- Wrong school screens use the label Why. Correct screens still use Fun Fact.
-- Spoken grades for 17 and 18 are high. The on-screen digits are not. Say if teens should wait.
-- Side counts, zero, and subtraction are called out under Unverified. Say if any of those should come back.
-- A square is a rectangle in later geometry. K4 lists them separately, and the stem keeps Square from also being right.
+- The youngest grade label is already Kindergarten in `GRADE_LABELS`. The stored id stays `prek`.
+- Side counts, corner counts, the stop-sign octagon, adding zero, and subtracting zero stay out. The public K5 pages do not name them.
+- Adding 1 is still the addition drill. K5 also lists combination families 1-10. Say if 2 + 3 and the other families should come back.
+- Time, coins, the calendar, one half, and skip counting are on the K5 pages and are not in this bank.
+- `docs/abeka-grade-fit.md` lists one fourth for Kindergarten. The 2025 and 2026 K5 pages list one half. This pass did not add a fourth, and it did not edit that doc.
+- `scripts/_qa-prek-g1.md` and `scripts/_ship-fn-flow.md` still say Pre-K. They are old notes, not the app, and they mention other subjects. Say if those notes should say Kindergarten.

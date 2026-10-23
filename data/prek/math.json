@@ -132,20 +132,19 @@
   },
   {
     "id": "prek-math-009",
-    "question": "Which shape has 4 sides that match?",
+    "question": "What is 5 − 5?",
     "type": "multiple",
     "options": [
-      "Triangle",
-      "Square",
-      "Circle",
-      "Rectangle"
+      "0",
+      "5",
+      "10",
+      "1"
     ],
-    "correct": "Square",
-    "fact": "A cracker can be a square.",
-    "wrongFact": "A square has 4 sides that match.",
+    "correct": "0",
+    "fact": "5 minus 5 is 0.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "shape"
+    "category": "subtraction"
   },
   {
     "id": "prek-math-010",
@@ -166,20 +165,19 @@
   },
   {
     "id": "prek-math-011",
-    "question": "Which shape has 4 sides that are not all the same?",
+    "question": "What is 4 − 1?",
     "type": "multiple",
     "options": [
-      "Rectangle",
-      "Triangle",
-      "Circle",
-      "Square"
+      "3",
+      "4",
+      "5",
+      "2"
     ],
-    "correct": "Rectangle",
-    "fact": "A door can be a rectangle.",
-    "wrongFact": "A rectangle has 4 sides that do not all match.",
+    "correct": "3",
+    "fact": "4 minus 1 is 3.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "shape"
+    "category": "subtraction"
   },
   {
     "id": "prek-math-012",
@@ -350,20 +348,19 @@
   },
   {
     "id": "prek-math-022",
-    "question": "Which shape has 3 corners?",
+    "question": "What is 3 − 3?",
     "type": "multiple",
     "options": [
-      "Rectangle",
-      "Square",
-      "Triangle",
-      "Circle"
+      "0",
+      "3",
+      "6",
+      "1"
     ],
-    "correct": "Triangle",
-    "fact": "A pizza slice can be a triangle.",
-    "wrongFact": "A triangle has 3 corners.",
+    "correct": "0",
+    "fact": "3 minus 3 is 0.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "shape"
+    "category": "subtraction"
   },
   {
     "id": "prek-math-023",
@@ -461,20 +458,19 @@
   },
   {
     "id": "prek-math-029",
-    "question": "How many sides does a rectangle have?",
+    "question": "Which number is zero?",
     "type": "multiple",
     "options": [
-      "3",
-      "4",
+      "1",
+      "0",
       "5",
-      "6"
+      "10"
     ],
-    "correct": "4",
-    "fact": "A book can be a rectangle.",
-    "wrongFact": "A rectangle has 4 sides.",
+    "correct": "0",
+    "fact": "Zero is written 0.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "shape"
+    "category": "number"
   },
   {
     "id": "prek-math-030",
@@ -1020,20 +1016,19 @@
   },
   {
     "id": "prek-math-063",
-    "question": "How many sides does a triangle have?",
+    "question": "What is 2 − 1?",
     "type": "multiple",
     "options": [
+      "1",
       "2",
       "3",
-      "4",
-      "5"
+      "0"
     ],
-    "correct": "3",
-    "fact": "A tent can be a triangle.",
-    "wrongFact": "A triangle has 3 sides.",
+    "correct": "1",
+    "fact": "2 minus 1 is 1.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "shape"
+    "category": "subtraction"
   },
   {
     "id": "prek-math-064",
