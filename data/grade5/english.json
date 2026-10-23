@@ -43,6 +43,7 @@
     ],
     "correct": "accept",
     "fact": "Use “accept” here — it makes the sentence grammatically correct.",
+    "wrongFact": "Accept means to receive something. Except means to leave it out. Please accept my apology means please receive it.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -90,7 +91,7 @@
       "When spelling is perfect"
     ],
     "correct": "When the referent is unclear",
-    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "fact": "An ambiguous pronoun has an unclear referent. The reader cannot tell which person or thing the pronoun replaces.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "parts"
@@ -145,16 +146,16 @@
   },
   {
     "id": "g5-eng-010",
-    "question": "What is connotation?",
+    "question": "Which word fits: “A large ___ of rain fell.”",
     "type": "multiple",
     "options": [
-      "syllable stress",
-      "correct spelling",
-      "The emotional associations of a word",
-      "the dictionary definition"
+      "amount",
+      "number",
+      "fewer",
+      "less"
     ],
-    "correct": "The emotional associations of a word",
-    "fact": "Connotation is the feeling attached to a word, beyond the dictionary meaning. Home feels warmer than house.",
+    "correct": "amount",
+    "fact": "Amount is for a quantity you cannot count one by one, such as rain. Number and fewer are for things you can count.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -202,23 +203,23 @@
       "a picture"
     ],
     "correct": "A complete thought (subject + predicate)",
-    "fact": "The predicate tells what the subject does or is.",
+    "fact": "A sentence needs a subject and a predicate that make a complete thought. One word or a picture is not a sentence.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "sentences"
   },
   {
     "id": "g5-eng-014",
-    "question": "Choose the best thesis statement.",
+    "question": "Which word is a proper adjective?",
     "type": "multiple",
     "options": [
-      "Sleep is a thing.",
-      "This essay is about sleep.",
-      "School start times should be later because teens need more sleep to learn well.",
-      "I will talk about schools and also sports and lunch."
+      "American",
+      "country",
+      "big",
+      "slowly"
     ],
-    "correct": "School start times should be later because teens need more sleep to learn well.",
-    "fact": "A strong thesis takes a clear position and hints at why: later start times because teens need more sleep to learn.",
+    "correct": "American",
+    "fact": "A proper adjective comes from a proper noun and begins with a capital letter. American comes from America.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -305,16 +306,16 @@
   },
   {
     "id": "g5-eng-020",
-    "question": "Which sentence uses perfect parallel structure in a series of verbs?",
+    "question": "Which sentence uses between correctly?",
     "type": "multiple",
     "options": [
-      "The coach asked us to stretch, sprint, and cooling down.",
-      "The coach asked us to stretch, sprinting, and cool down.",
-      "The coach asked us stretching, to sprint, and cool down.",
-      "The coach asked us to stretch, sprint, and cool down."
+      "The prize was shared between the two winners.",
+      "The prize was shared between the five winners.",
+      "The prize was shared between winners five.",
+      "Between the prize was shared winners."
     ],
-    "correct": "The coach asked us to stretch, sprint, and cool down.",
-    "fact": "Stretch, sprint, and cool down are all verb forms in the same pattern — that is parallel structure.",
+    "correct": "The prize was shared between the two winners.",
+    "fact": "Between is for two people or things. The prize was shared between the two winners. Five winners would take among.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -385,16 +386,16 @@
   },
   {
     "id": "g5-eng-025",
-    "question": "What is a rhetorical question?",
+    "question": "Which word is an interjection?",
     "type": "multiple",
     "options": [
-      "A question asked for effect, not a literal answer",
-      "A question with no words",
-      "A question that requires a number",
-      "A question in math class"
+      "Wow",
+      "And",
+      "Under",
+      "Slowly"
     ],
-    "correct": "A question asked for effect, not a literal answer",
-    "fact": "A rhetorical question is asked for effect, not a real answer: “Who wouldn’t want a day off?”",
+    "correct": "Wow",
+    "fact": "An interjection shows a burst of feeling. Wow stands apart from the rest of the sentence.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -417,48 +418,48 @@
   },
   {
     "id": "g5-eng-027",
-    "question": "Which sentence uses a restrictive clause correctly without unnecessary commas?",
+    "question": "Which sentence uses a comma after well?",
     "type": "multiple",
     "options": [
-      "Students who study regularly, improve faster.",
-      "Students who, study regularly improve faster.",
-      "Students who study regularly improve faster.",
-      "a noun"
+      "Well, we can start now.",
+      "Well we can start now.",
+      "Well we, can start now.",
+      ",Well we can start now."
     ],
-    "correct": "Students who study regularly improve faster.",
-    "fact": "A restrictive clause tells which one and takes no commas: Students who study regularly improve. Those commas would change the meaning.",
+    "correct": "Well, we can start now.",
+    "fact": "Well, yes, no, and why take a comma when they open a sentence. Well, we can start now.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g5-eng-028",
-    "question": "What is an allusion?",
+    "question": "Which sentence is a fact?",
     "type": "multiple",
     "options": [
-      "A long summary of the whole plot",
-      "A type of misspelling",
-      "A brief reference to a well-known text, person, or event",
-      "A list of vocabulary words"
+      "The book has 120 pages.",
+      "The book is the best ever.",
+      "Everyone should love this book.",
+      "This book is boring."
     ],
-    "correct": "A brief reference to a well-known text, person, or event",
-    "fact": "Allusion: A brief reference to a well-known text, person, or event. That spelling, grammar, or word-meaning rule is what this sentence is testing.",
+    "correct": "The book has 120 pages.",
+    "fact": "A fact can be checked. The book has 120 pages can be counted. Best and boring are opinions.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g5-eng-029",
-    "question": "What is a counterargument?",
+    "question": "Which sentence is an opinion?",
     "type": "multiple",
     "options": [
-      "A page number",
-      "An opposing claim a writer addresses",
-      "A works-cited title",
-      "The writer’s thesis"
+      "This story is the best one in the book.",
+      "Water freezes at 32 degrees Fahrenheit.",
+      "The story has three chapters.",
+      "The author wrote the story in 2020."
     ],
-    "correct": "An opposing claim a writer addresses",
-    "fact": "Counterargument: An opposing claim a writer addresses. That spelling, grammar, or word-meaning rule is what this sentence is testing.",
+    "correct": "This story is the best one in the book.",
+    "fact": "An opinion tells what someone thinks. Best cannot be measured the way a chapter count can.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -471,7 +472,7 @@
       ".",
       ";",
       "!",
-      "a run-on sentence"
+      "a comma"
     ],
     "correct": ".",
     "fact": "A statement (declarative sentence) ends with a period. Questions end with ? and strong feelings often with !",
@@ -529,16 +530,16 @@
   },
   {
     "id": "g5-eng-034",
-    "question": "Which sentence is written in passive voice?",
+    "question": "Which sentence uses well correctly?",
     "type": "multiple",
     "options": [
-      "The announcement was made by the principal.",
-      "The principal made the announcement.",
-      "The principal is making announcements.",
-      "Make the announcement."
+      "She sings well.",
+      "She sings good.",
+      "She sings goodly.",
+      "She sings bestest."
     ],
-    "correct": "The announcement was made by the principal.",
-    "fact": "Passive voice puts the receiver first: “The announcement was made by the principal.” Active: “The principal made the announcement.”",
+    "correct": "She sings well.",
+    "fact": "Well tells how an action is done. She sings well. Good would describe the song, not the singing.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -554,7 +555,7 @@
       "I read “The Lottery” last night."
     ],
     "correct": "I read “The Lottery” last night.",
-    "fact": "Short stories and poems take quotation marks: “The Lottery.” Full books and movies are usually italicized.",
+    "fact": "Short stories take quotation marks. I read “The Lottery” last night puts the story title in quotes. Underline a book title.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -625,7 +626,7 @@
   },
   {
     "id": "g5-eng-041",
-    "question": "Which relative pronoun best completes: “The author ___ wrote the novel spoke today.”",
+    "question": "Which pronoun is the subject in “The author ___ wrote the novel spoke today.”",
     "type": "multiple",
     "options": [
       "whom",
@@ -634,7 +635,7 @@
       "whose"
     ],
     "correct": "who",
-    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "fact": "Who is the subject form. The author who wrote the novel did the writing. Whom is the object form.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -657,16 +658,16 @@
   },
   {
     "id": "g5-eng-043",
-    "question": "Plagiarism is…",
+    "question": "A thesaurus helps you find…",
     "type": "multiple",
     "options": [
-      "Using others’ words/ideas without credit",
-      "Citing sources correctly",
-      "Summarizing with attribution",
-      "Writing original ideas"
+      "Synonyms",
+      "Page numbers",
+      "Rhyme schemes",
+      "Capital letters"
     ],
-    "correct": "Using others’ words/ideas without credit",
-    "fact": "Plagiarism is using others’ words or ideas without credit. Always quote or paraphrase and name the source.",
+    "correct": "Synonyms",
+    "fact": "A thesaurus lists words with similar meanings. Writers use it to choose a more exact synonym.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -721,16 +722,16 @@
   },
   {
     "id": "g5-eng-048",
-    "question": "Which sentence correctly uses an ellipsis in quoted text (standard school use)?",
+    "question": "Which greeting uses a colon?",
     "type": "multiple",
     "options": [
-      "“I came…..….. I saw,” she read.",
-      "“I came I saw I conquered,” she read with no mark.",
-      "“I came . . . . . . I saw,” she read with six dots randomly.",
-      "“I came… I saw… I conquered,” she read."
+      "Dear Ms. Lopez:",
+      "Dear Ms. Lopez,",
+      "Dear ms. Lopez.",
+      "dear Ms. Lopez!"
     ],
-    "correct": "“I came… I saw… I conquered,” she read.",
-    "fact": "An ellipsis (…) shows omitted words or a trailing-off pause. In school quotes it means “some words left out.”",
+    "correct": "Dear Ms. Lopez:",
+    "fact": "A business-letter greeting ends with a colon. Dear Ms. Lopez: is that greeting. A friendly letter uses a comma.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -743,7 +744,7 @@
       "A place",
       "Possession",
       "They are",
-      "a run-on sentence"
+      "An action"
     ],
     "correct": "Possession",
     "fact": "Their is a possessive pronoun — it means belonging to them. There is a place; they’re means they are.",
@@ -881,16 +882,16 @@
   },
   {
     "id": "g5-eng-058",
-    "question": "Thesis statement is…",
+    "question": "Which sentence uses alliteration?",
     "type": "multiple",
     "options": [
-      "A citation",
-      "a title",
-      "Main claim of an essay",
-      "a run-on sentence"
+      "Seven seals swam silently.",
+      "The cat sat down.",
+      "I like pie.",
+      "Run now!"
     ],
-    "correct": "Main claim of an essay",
-    "fact": "A thesis is the main claim of an essay — one clear sentence that says what you will prove or explain.",
+    "correct": "Seven seals swam silently.",
+    "fact": "Alliteration repeats a beginning sound. Seven, seals, swam, and silently all start with s.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -906,55 +907,55 @@
       "us"
     ],
     "correct": "us",
-    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "fact": "Us is the object form. Please give the tickets to us. We, I, and they are subject forms.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
   },
   {
     "id": "g5-eng-060",
-    "question": "Which sentence uses parallel structure?",
+    "question": "Which sentence uses fewer correctly?",
     "type": "multiple",
     "options": [
-      "She likes hiking, swim, and biked.",
-      "She likes hiking, swimming, and biking.",
-      "She likes hike, swimming, and to bike.",
-      "She likes hiking, to swim, and biking."
+      "We have fewer apples than yesterday.",
+      "We have fewer water than yesterday.",
+      "We have fewer milk than yesterday.",
+      "We have fewer rain than yesterday."
     ],
-    "correct": "She likes hiking, swimming, and biking.",
-    "fact": "Matching forms in a series is parallel structure. Readers trip when the pattern suddenly changes.",
+    "correct": "We have fewer apples than yesterday.",
+    "fact": "Fewer is for things you can count, such as apples. Water, milk, and rain take less, not fewer.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g5-eng-061",
-    "question": "What does audience awareness mean for a writer?",
+    "question": "Which word is onomatopoeia?",
     "type": "multiple",
     "options": [
-      "Removing all explanations",
-      "Using the longest words possible",
-      "Ignoring who will read the piece",
-      "Choosing language and detail appropriate for readers"
+      "Buzz",
+      "Happy",
+      "Under",
+      "Because"
     ],
-    "correct": "Choosing language and detail appropriate for readers",
-    "fact": "Audience awareness mean for a writer: Choosing language and detail appropriate for readers. That spelling, grammar, or word-meaning rule is what this sentence is testing.",
+    "correct": "Buzz",
+    "fact": "Onomatopoeia is a word that copies a sound. Buzz sounds like the bee.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g5-eng-062",
-    "question": "Choose the correctly ordered adjectives (opinion-size-color pattern often taught).",
+    "question": "Which word is a predicate adjective in “The soup is hot”?",
     "type": "multiple",
     "options": [
-      "a blue lovely small notebook",
-      "a small blue lovely notebook",
-      "a lovely small blue notebook",
-      "a blue small lovely notebook"
+      "hot",
+      "soup",
+      "The",
+      "is"
     ],
-    "correct": "a lovely small blue notebook",
-    "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
+    "correct": "hot",
+    "fact": "A predicate adjective follows a linking verb and describes the subject. Hot describes soup after is.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "parts"
@@ -977,16 +978,16 @@
   },
   {
     "id": "g5-eng-064",
-    "question": "Which sentence is conditional?",
+    "question": "Which sentence uses among correctly?",
     "type": "multiple",
     "options": [
-      "If you practice daily, your writing will improve.",
-      "Practice daily!",
-      "You practice daily.",
-      "Your writing improved."
+      "We shared the prize among the three winners.",
+      "We shared the prize among the two winners.",
+      "We shared the prize among winner.",
+      "Among we shared the prize winners."
     ],
-    "correct": "If you practice daily, your writing will improve.",
-    "fact": "A conditional often uses if: “If you practice daily, your writing will improve.” One part depends on the other.",
+    "correct": "We shared the prize among the three winners.",
+    "fact": "Among is for three or more. We shared the prize among the three winners. Two winners would take between.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -1009,16 +1010,16 @@
   },
   {
     "id": "g5-eng-066",
-    "question": "What is the best definition of plagiarism?",
+    "question": "An allegory is…",
     "type": "multiple",
     "options": [
-      "Paraphrasing and naming the source",
-      "Using someone else’s words or ideas without proper credit",
-      "Writing an original story",
-      "Quoting a source with a citation"
+      "A story whose events stand for bigger ideas",
+      "A capital letter",
+      "A comma rule",
+      "A rhyme scheme"
     ],
-    "correct": "Using someone else’s words or ideas without proper credit",
-    "fact": "If you use someone else’s words or ideas, you must give credit. Skipping that credit is plagiarism.",
+    "correct": "A story whose events stand for bigger ideas",
+    "fact": "An allegory is a story whose events stand for bigger ideas. The surface story points to another meaning.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
@@ -1089,16 +1090,16 @@
   },
   {
     "id": "g5-eng-071",
-    "question": "Which sentence correctly uses the subjunctive mood (common school example)?",
+    "question": "Which sentence uses may for permission?",
     "type": "multiple",
     "options": [
-      "I wish I were already finished.",
-      "I wish I am already finished.",
-      "I wish I be already finished.",
-      "a run-on sentence"
+      "May I borrow your pencil?",
+      "I may this pencil.",
+      "May borrow I pencil?",
+      "Pencil may I."
     ],
-    "correct": "I wish I were already finished.",
-    "fact": "A common school subjunctive is “I wish I were…” (not was) for something not true right now.",
+    "correct": "May I borrow your pencil?",
+    "fact": "May asks for permission. May I borrow your pencil? asks if borrowing is allowed. Can would ask if someone is able.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -1125,7 +1126,7 @@
     "type": "multiple",
     "options": [
       "punctuation",
-      "a run-on sentence",
+      "a capital letter",
       "a syllable",
       "A phrase whose meaning isn't literal"
     ],
@@ -1205,7 +1206,7 @@
     "type": "multiple",
     "options": [
       "Independent + dependent clause",
-      "a run-on sentence",
+      "A question mark",
       "Two fragments",
       "one word"
     ],
@@ -1217,7 +1218,7 @@
   },
   {
     "id": "g5-eng-079",
-    "question": "Relative pronoun example?",
+    "question": "Which word is an interrogative pronoun?",
     "type": "multiple",
     "options": [
       "Who",
@@ -1226,7 +1227,7 @@
       "Softly"
     ],
     "correct": "Who",
-    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "fact": "Who can ask a question, so it is an interrogative pronoun. Who wrote the story?",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1265,32 +1266,32 @@
   },
   {
     "id": "g5-eng-082",
-    "question": "Active voice example?",
+    "question": "Which sentence shows a feeling instead of naming it?",
     "type": "multiple",
     "options": [
-      "The game was won by the team.",
-      "The team won the game.",
-      "Win the game!",
-      "Was the game won?"
+      "Her hands shook as she opened the letter.",
+      "She was very nervous.",
+      "She felt bad.",
+      "She had a feeling."
     ],
-    "correct": "The team won the game.",
-    "fact": "Active voice puts the doer first — “The team won the game.”",
+    "correct": "Her hands shook as she opened the letter.",
+    "fact": "Showing a feeling uses an action. Shaking hands shows nervous. She was nervous only names the feeling.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g5-eng-083",
-    "question": "What is a gerund?",
+    "question": "Which word is the object of the preposition in “The book is on the desk”?",
     "type": "multiple",
     "options": [
-      "An adjective ending in -er",
-      "A type of conjunction",
-      "A past-tense verb",
-      "A verb form ending in -ing that functions as a noun"
+      "desk",
+      "book",
+      "is",
+      "The"
     ],
-    "correct": "A verb form ending in -ing that functions as a noun",
-    "fact": "A noun names a person, place, thing, or idea — “dog,” “school,” and “freedom” are nouns.",
+    "correct": "desk",
+    "fact": "The object of a preposition is the noun after the preposition. On the desk uses desk as that object.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "parts"
@@ -1348,7 +1349,7 @@
     "question": "Subordinating conjunction example?",
     "type": "multiple",
     "options": [
-      "a run-on sentence",
+      "A period",
       "Because",
       "But as coordinating",
       "And"
@@ -1386,7 +1387,7 @@
       "A complete sentence"
     ],
     "correct": "An incomplete sentence",
-    "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
+    "fact": "A fragment is an incomplete sentence. It is missing a subject, a verb, or a complete thought.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -1425,32 +1426,32 @@
   },
   {
     "id": "g5-eng-094",
-    "question": "What is the denotation of a word?",
+    "question": "Which sentence sets off a name in direct address?",
     "type": "multiple",
     "options": [
-      "Its part of speech",
-      "The feelings it suggests",
-      "Its number of syllables",
-      "Its dictionary meaning"
+      "Mia, please close the door.",
+      "Mia please close the door.",
+      "Please close, the door Mia.",
+      "please close the door."
     ],
-    "correct": "Its dictionary meaning",
-    "fact": "Denotation of a word: Its dictionary meaning. That spelling, grammar, or word-meaning rule is what this sentence is testing.",
+    "correct": "Mia, please close the door.",
+    "fact": "A comma sets off a name used to speak to someone. Mia, please close the door speaks to Mia.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g5-eng-095",
-    "question": "Passive voice example?",
+    "question": "Which sentence uses can for ability?",
     "type": "multiple",
     "options": [
-      "Are the kids eating?",
-      "The kids ate the cake.",
-      "The cake was eaten by the kids.",
-      "Eat the cake."
+      "I can lift this box.",
+      "I can this box.",
+      "Can lift I box.",
+      "I can permission the box."
     ],
-    "correct": "The cake was eaten by the kids.",
-    "fact": "Passive voice emphasizes what happened — “The game was won by the team.”",
+    "correct": "I can lift this box.",
+    "fact": "Can means able. I can lift this box says the speaker is able to lift it.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -1473,16 +1474,16 @@
   },
   {
     "id": "g5-eng-097",
-    "question": "What is a participle phrase often used for?",
+    "question": "Which word is the past participle of write?",
     "type": "multiple",
     "options": [
-      "To describe a noun with a verb-based modifier",
-      "To remove subjects",
-      "To replace the thesis",
-      "To end every paragraph"
+      "written",
+      "wrote",
+      "writing",
+      "writes"
     ],
-    "correct": "To describe a noun with a verb-based modifier",
-    "fact": "A participial phrase starts with an -ing or -ed form and describes a noun: Running late, Maya waved.",
+    "correct": "written",
+    "fact": "The past participle of write is written. It follows a helping verb, as in has written.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "parts"
@@ -1505,16 +1506,16 @@
   },
   {
     "id": "g5-eng-099",
-    "question": "What is syntax?",
+    "question": "Which kind of title is underlined?",
     "type": "multiple",
     "options": [
-      "The way words and phrases are arranged in sentences",
-      "vocabulary definitions",
-      "handwriting style",
-      "correct spelling"
+      "A book",
+      "A short poem",
+      "A song",
+      "A chapter"
     ],
-    "correct": "The way words and phrases are arranged in sentences",
-    "fact": "Syntax is the way words and phrases are arranged in sentences. Change the order and you change the meaning or the grammar.",
+    "correct": "A book",
+    "fact": "Underline a book title. Short poems, songs, and chapters go in quotation marks.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -1553,16 +1554,16 @@
   },
   {
     "id": "g5-eng-102",
-    "question": "Denotation is…",
+    "question": "Which word is a predicate nominative in “Mia is the captain”?",
     "type": "multiple",
     "options": [
-      "Dictionary meaning",
-      "punctuation",
-      "Emotional vibe",
-      "slang"
+      "captain",
+      "Mia",
+      "is",
+      "the"
     ],
-    "correct": "Dictionary meaning",
-    "fact": "Denotation is the dictionary meaning — the literal definition, without extra emotion.",
+    "correct": "captain",
+    "fact": "A predicate nominative renames the subject after a linking verb. Captain renames Mia.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1723,6 +1724,7 @@
     ],
     "correct": "effect",
     "fact": "Use “effect” here — it makes the sentence grammatically correct.",
+    "wrongFact": "Effect is a noun and means the result. Affect is a verb and means to change something. The effect of the storm is the flooding.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -1889,16 +1891,16 @@
   },
   {
     "id": "g5-eng-123",
-    "question": "Which sentence uses a hyphen correctly?",
+    "question": "Which mark belongs between the hour and the minute in 3:30?",
     "type": "multiple",
     "options": [
-      "We need twenty-one volunteers.",
-      "We need twenty - one volunteers.",
-      "We need twenty one-volunteers.",
-      "We need twentyone volunteers."
+      "A colon",
+      "A semicolon",
+      "A comma",
+      "A period"
     ],
-    "correct": "We need twenty-one volunteers.",
-    "fact": "Hyphenate compound numbers from twenty-one to ninety-nine: twenty-one volunteers.",
+    "correct": "A colon",
+    "fact": "A colon sits between the hour and the minute. The time 3:30 uses a colon.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -1941,7 +1943,7 @@
     "type": "multiple",
     "options": [
       "We visited the Grand Canyon in Arizona.",
-      "a run-on sentence",
+      "A color",
       "A title",
       "my friend likes pizza."
     ],
@@ -1949,7 +1951,6 @@
     "fact": "“We visited the Grand Canyon in Arizona.” uses capital letters correctly — sentences and proper names start with capitals.",
     "difficulty": 1,
     "tier": "foundation",
-    "match": "exact",
     "category": "sentences"
   },
   {
@@ -1963,7 +1964,7 @@
       "Them"
     ],
     "correct": "She",
-    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "fact": "She is the subject form. She and I built the model. Her and them are object forms.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1986,16 +1987,16 @@
   },
   {
     "id": "g5-eng-129",
-    "question": "Which sentence is written in active voice?",
+    "question": "Which sentence uses the verb correctly?",
     "type": "multiple",
     "options": [
-      "The puzzle was solved by the students.",
-      "The puzzle has been solved.",
-      "The students solved the puzzle.",
-      "Solving the puzzle was done by students."
+      "She brought the books.",
+      "She brung the books.",
+      "She bringed the books.",
+      "She brang the books."
     ],
-    "correct": "The students solved the puzzle.",
-    "fact": "Active voice puts the doer first: “The students solved the puzzle.” It is usually clearer and shorter.",
+    "correct": "She brought the books.",
+    "fact": "The past form of bring is brought. Brung, bringed, and brang are not the standard past form.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -2011,30 +2012,30 @@
       "Becaus"
     ],
     "correct": "Because",
-    "fact": "Correct spelling uses the right letters in the right order for each word.",
+    "fact": "The correct spelling is Because. Becuz, Becouse, and Becaus leave out a letter or swap one.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
   },
   {
     "id": "g5-eng-131",
-    "question": "Connotation is…",
+    "question": "Which sentence uses number correctly?",
     "type": "multiple",
     "options": [
-      "Dictionary definition",
-      "Syllable count",
-      "Emotional association of a word",
-      "Spelling"
+      "A number of students arrived late.",
+      "A number of rain arrived late.",
+      "A number of milk spilled.",
+      "A number of snow fell."
     ],
-    "correct": "Emotional association of a word",
-    "fact": "Connotation is the emotional extra a word carries. Slim and scrawny can describe the same body; one feels kinder.",
+    "correct": "A number of students arrived late.",
+    "fact": "Number is for things you can count, such as students. Rain, milk, and snow take amount.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g5-eng-132",
-    "question": "Which sentence uses an adverb clause?",
+    "question": "Which sentence has a dependent clause that tells when?",
     "type": "multiple",
     "options": [
       "The lights dimmed.",
@@ -2066,16 +2067,16 @@
   },
   {
     "id": "g5-eng-134",
-    "question": "Which choice is an infinitive phrase?",
+    "question": "Which word is a demonstrative pronoun?",
     "type": "multiple",
     "options": [
-      "finish",
-      "finished the outline",
-      "finishing the outline",
-      "to finish the outline"
+      "this",
+      "she",
+      "and",
+      "under"
     ],
-    "correct": "to finish the outline",
-    "fact": "An infinitive is to + verb. “To finish the outline” is an infinitive phrase — it names an action as a thing.",
+    "correct": "this",
+    "fact": "This points to something nearby, so it is a demonstrative pronoun. She is a personal pronoun.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -2155,23 +2156,23 @@
       "Either we revise tonight or we present unfinished work."
     ],
     "correct": "Either we revise tonight or we present unfinished work.",
-    "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
+    "fact": "Either pairs with or. Either we revise tonight or we present unfinished work.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
   },
   {
     "id": "g5-eng-140",
-    "question": "Which sentence uses the past perfect correctly?",
+    "question": "Which sentence is in the future tense?",
     "type": "multiple",
     "options": [
-      "She have finished her homework before dinner.",
-      "She finish her homework before dinner.",
-      "She finishing her homework before dinner.",
-      "She had finished her homework before dinner."
+      "We will finish the project tomorrow.",
+      "We finished the project yesterday.",
+      "We finish the project every day.",
+      "We finishing the project."
     ],
-    "correct": "She had finished her homework before dinner.",
-    "fact": "Past perfect (had + past participle) shows the earlier of two past actions: she had finished before dinner.",
+    "correct": "We will finish the project tomorrow.",
+    "fact": "Future tense uses will for an action that has not happened yet. We will finish the project tomorrow.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -2290,32 +2291,32 @@
   },
   {
     "id": "g5-eng-148",
-    "question": "What is cohesion in a paragraph?",
+    "question": "A paragraph with unity…",
     "type": "multiple",
     "options": [
-      "Sentences are random",
-      "big words appear",
-      "Ideas connect logically with clear links",
-      "Evidence is missing on purpose"
+      "Stays on one main idea",
+      "Jumps to a new topic in every sentence",
+      "Has no sentences",
+      "Is only a title"
     ],
-    "correct": "Ideas connect logically with clear links",
-    "fact": "A paragraph groups sentences about one main idea, often starting with a topic sentence.",
+    "correct": "Stays on one main idea",
+    "fact": "A paragraph with unity stays on one main idea. A new topic in every sentence breaks that unity.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g5-eng-149",
-    "question": "Which sentence uses a colon correctly?",
+    "question": "Which reference uses a colon correctly?",
     "type": "multiple",
     "options": [
-      "Bring these items a pencil: a notebook, and a ruler.",
-      "Bring: these items a pencil a notebook and a ruler.",
-      "Bring these items: a pencil, a notebook, and a ruler.",
-      "Bring these items a pencil a notebook: and a ruler."
+      "John 3:16",
+      "John 3;16",
+      "John 3,16",
+      "John 3.16"
     ],
-    "correct": "Bring these items: a pencil, a notebook, and a ruler.",
-    "fact": "Use a colon after a complete sentence that sets up a list: “Bring these items: a pencil, a notebook, and a ruler.”",
+    "correct": "John 3:16",
+    "fact": "A colon sits between the chapter and the verse. John 3:16 puts the colon between 3 and 16.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -2338,16 +2339,16 @@
   },
   {
     "id": "g5-eng-151",
-    "question": "Parallel structure means…",
+    "question": "Which sentence uses less correctly?",
     "type": "multiple",
     "options": [
-      "fragments",
-      "Mixing random verb forms",
-      "Same pattern in a list",
-      "Avoiding commas"
+      "We have less juice than yesterday.",
+      "We have less apples than yesterday.",
+      "We have less pencils than yesterday.",
+      "We have less books than yesterday."
     ],
-    "correct": "Same pattern in a list",
-    "fact": "Parallel structure means the same pattern in a list: hiking, swimming, and biking (all -ing), not hiking, to swim, and bikes.",
+    "correct": "We have less juice than yesterday.",
+    "fact": "Less is for a quantity you do not count one by one, such as juice. Apples, pencils, and books take fewer.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -2370,7 +2371,7 @@
   },
   {
     "id": "g5-eng-153",
-    "question": "Which sentence uses an adjective clause?",
+    "question": "Which sentence has a dependent clause that describes a noun?",
     "type": "multiple",
     "options": [
       "The book is overdue.",
@@ -2379,7 +2380,7 @@
       "Borrowed books pile up."
     ],
     "correct": "The book that I borrowed is overdue.",
-    "fact": "“The book that I borrowed is overdue.” That I borrowed describes the book — an adjective clause.",
+    "fact": "“The book that I borrowed is overdue.” That I borrowed has a subject and a verb, but it cannot stand alone. It describes book.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "parts"
@@ -2434,16 +2435,16 @@
   },
   {
     "id": "g5-eng-158",
-    "question": "Colon often introduces…",
+    "question": "Which word shows that the bowls belong to more than one dog?",
     "type": "multiple",
     "options": [
-      "a question",
-      "a fragment",
-      "a title of a dog",
-      "A list or explanation"
+      "dogs'",
+      "dog's",
+      "dogs",
+      "dog"
     ],
-    "correct": "A list or explanation",
-    "fact": "A colon often introduces a list or an explanation: Bring these: pencils, paper, and glue.",
+    "correct": "dogs'",
+    "fact": "A plural that already ends in s adds an apostrophe to show ownership. Dogs' bowls belong to more than one dog.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -2455,11 +2456,11 @@
     "options": [
       "Two sentences joined incorrectly",
       "A title",
-      "a run-on sentence",
+      "A comma by itself",
       "A short complete sentence"
     ],
     "correct": "Two sentences joined incorrectly",
-    "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
+    "fact": "A run-on joins two sentences the wrong way. They need a period, a semicolon, or a joining word.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -2471,7 +2472,7 @@
     "options": [
       "A conjunction",
       "A pure adverb",
-      "a run-on sentence",
+      "A period",
       "A noun phrase renaming another noun"
     ],
     "correct": "A noun phrase renaming another noun",
@@ -2514,16 +2515,16 @@
   },
   {
     "id": "g5-eng-fill003",
-    "question": "Which sentence is parallel?",
+    "question": "Which sentence uses nor correctly?",
     "type": "multiple",
     "options": [
-      "She likes hiking, swimming, and biking.",
-      "Hiking she likes swim bike.",
-      "She likes hike, swimming, and to biked.",
-      "She likes hiking, to swim, and bikes."
+      "She did not call, nor did she write.",
+      "She called, nor she wrote.",
+      "Nor she did write a call.",
+      "She nor called."
     ],
-    "correct": "She likes hiking, swimming, and biking.",
-    "fact": "Matching forms in a list — all -ing — is parallel structure. Mixed forms make the sentence stumble.",
+    "correct": "She did not call, nor did she write.",
+    "fact": "Nor joins one negative idea to another. She did not call, nor did she write.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -2546,16 +2547,16 @@
   },
   {
     "id": "g5-eng-fill005",
-    "question": "When two describing phrases do not match in form — hiking, to swim, and bikes — the error is…",
+    "question": "Which sentence completes the pair both…and?",
     "type": "multiple",
     "options": [
-      "a missing thesis",
-      "a works-cited error",
-      "faulty parallelism",
-      "a caption"
+      "Both Mia and Luis finished the poster.",
+      "Both Mia or Luis finished the poster.",
+      "Both Mia but Luis finished the poster.",
+      "Both Mia nor Luis finished the poster."
     ],
-    "correct": "faulty parallelism",
-    "fact": "Lists should keep the same grammatical pattern. All -ing or all to + verb, not a mix.",
+    "correct": "Both Mia and Luis finished the poster.",
+    "fact": "Both pairs with and. Both Mia and Luis finished the poster.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
