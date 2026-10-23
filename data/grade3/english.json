@@ -17,16 +17,16 @@
   },
   {
     "id": "g3-eng-002",
-    "question": "A complex sentence has…",
+    "question": "Which marks go around a person’s exact words?",
     "type": "multiple",
     "options": [
-      "Two fragments",
-      "a list of nouns",
-      "An independent clause + a dependent clause",
-      "one word"
+      "Quotation marks",
+      "A period only",
+      "A comma only",
+      "An apostrophe only"
     ],
-    "correct": "An independent clause + a dependent clause",
-    "fact": "A complex sentence has an independent clause plus a dependent clause: “Because it rained, we stayed in.”",
+    "correct": "Quotation marks",
+    "fact": "Quotation marks go before and after exact words. Mom said, “Wash your hands.”",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -97,16 +97,16 @@
   },
   {
     "id": "g3-eng-007",
-    "question": "What does the idiom “break a leg” usually mean?",
+    "question": "Which word means they are?",
     "type": "multiple",
     "options": [
-      "Stop walking",
-      "Injure your leg",
-      "Good luck",
-      "Run faster"
+      "they're",
+      "their",
+      "there",
+      "they"
     ],
-    "correct": "Good luck",
-    "fact": "“Break a leg” is an idiom. People say it to wish a performer good luck, not to talk about a real injury.",
+    "correct": "they're",
+    "fact": "They're means they are. Their shows belonging. There points to a place.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -225,16 +225,16 @@
   },
   {
     "id": "g3-eng-017",
-    "question": "Comparative: This book is ___ than that one.",
+    "question": "Which word adds -er to long when comparing two books?",
     "type": "multiple",
     "options": [
+      "longer",
       "longest",
       "more longer",
-      "longerly",
-      "longer"
+      "longerly"
     ],
     "correct": "longer",
-    "fact": "Comparatives/superlatives compare amounts or qualities — longer.",
+    "fact": "Longer adds the suffix -er to long. Use -er when you compare two things.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -353,32 +353,32 @@
   },
   {
     "id": "g3-eng-027",
-    "question": "Hyperbole is…",
+    "question": "Which word shows belonging in “Their coats are warm”?",
     "type": "multiple",
     "options": [
-      "An index",
-      "Extreme exaggeration",
-      "A chapter title",
-      "A tiny understatement"
+      "Their",
+      "There",
+      "They're",
+      "They"
     ],
-    "correct": "Extreme exaggeration",
-    "fact": "Hyperbole is extreme exaggeration for effect: “I’ve told you a million times.” Nobody counted to a million.",
+    "correct": "Their",
+    "fact": "Their shows belonging. Their coats are the coats that belong to them.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-028",
-    "question": "What is an idiom?",
+    "question": "Which word points to a place in “The book is over there”?",
     "type": "multiple",
     "options": [
-      "A syllable",
-      "A word with the opposite meaning",
-      "A phrase whose meaning isn’t literal",
-      "A punctuation mark"
+      "there",
+      "their",
+      "they're",
+      "they"
     ],
-    "correct": "A phrase whose meaning isn’t literal",
-    "fact": "An idiom does not mean exactly what the words say. “It’s raining cats and dogs” means it is raining hard.",
+    "correct": "there",
+    "fact": "There points to a place. Their shows belonging. They're means they are.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -433,16 +433,16 @@
   },
   {
     "id": "g3-eng-033",
-    "question": "Personification…",
+    "question": "Which verb is the past of “eat”?",
     "type": "multiple",
     "options": [
-      "Gives human qualities to nonhuman things",
-      "numbers pages",
-      "defines words",
-      "writes captions"
+      "ate",
+      "eated",
+      "eats",
+      "eating"
     ],
-    "correct": "Gives human qualities to nonhuman things",
-    "fact": "Personification gives human qualities to nonhuman things: “The alarm clock screamed.” Clocks do not really scream.",
+    "correct": "ate",
+    "fact": "Ate is the past of eat. Eat does not add -ed. It is an irregular verb.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -801,32 +801,32 @@
   },
   {
     "id": "g3-eng-059",
-    "question": "A metaphor…",
+    "question": "Which mark follows the greeting in “Dear Sam”?",
     "type": "multiple",
     "options": [
-      "uses like or as",
-      "Compares by saying one thing is another",
-      "Is a glossary",
-      "Is a fact"
+      "A comma",
+      "A question mark",
+      "A colon",
+      "An exclamation point"
     ],
-    "correct": "Compares by saying one thing is another",
-    "fact": "A metaphor compares by saying one thing is another: “The classroom was a zoo.” It does not use like or as.",
+    "correct": "A comma",
+    "fact": "A comma follows the greeting of a friendly letter. Dear Sam, is that greeting.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-060",
-    "question": "Which is a fragment?",
+    "question": "Which word is a pronoun in “They are my friends”?",
     "type": "multiple",
     "options": [
-      "We danced after the rain.",
-      "After the rain.",
-      "The rain stopped.",
-      "Rain fell hard."
+      "They",
+      "are",
+      "my",
+      "friends"
     ],
-    "correct": "After the rain.",
-    "fact": "A fragment is an incomplete sentence missing a subject, verb, or complete thought.",
+    "correct": "They",
+    "fact": "They is a pronoun. It takes the place of the people’s names.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -1058,16 +1058,16 @@
   },
   {
     "id": "g3-eng-075",
-    "question": "Superlative: the ___ runner on the team.",
+    "question": "Which word adds -est to fast for the top runner?",
     "type": "multiple",
     "options": [
       "fastest",
+      "faster",
       "more fastest",
-      "most fastly",
-      "faster"
+      "most fastly"
     ],
     "correct": "fastest",
-    "fact": "Comparatives/superlatives compare amounts or qualities — fastest.",
+    "fact": "Fastest adds the suffix -est to fast. Use -est when one is above the others.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1491,16 +1491,16 @@
   },
   {
     "id": "g3-eng-102",
-    "question": "Parallel structure means…",
+    "question": "Which conjunction offers a choice?",
     "type": "multiple",
     "options": [
-      "Mixing random verb forms",
-      "Writing fragments",
-      "Same pattern in a list/series",
-      "Avoiding all commas"
+      "or",
+      "and",
+      "but",
+      "the"
     ],
-    "correct": "Same pattern in a list/series",
-    "fact": "Parallel structure means the same pattern in a list: hiking, swimming, and biking (all -ing), not hiking, to swim, and bikes.",
+    "correct": "or",
+    "fact": "Or offers a choice. And adds things together. But shows a difference.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -1555,32 +1555,32 @@
   },
   {
     "id": "g3-eng-106",
-    "question": "A fragment is…",
+    "question": "Which word is the helping verb in “She is running”?",
     "type": "multiple",
     "options": [
-      "An incomplete sentence",
-      "A complete sentence",
-      "A paragraph",
-      "A novel"
+      "is",
+      "running",
+      "She",
+      "fast"
     ],
-    "correct": "An incomplete sentence",
-    "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
+    "correct": "is",
+    "fact": "Is is a helping verb. It helps the main verb running.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g3-eng-107",
-    "question": "A preposition example?",
+    "question": "Which noun does “she” stand for in “Mia is here, and she is kind”?",
     "type": "multiple",
     "options": [
-      "Under",
-      "Soft",
-      "Happy",
-      "Jump"
+      "Mia",
+      "kind",
+      "here",
+      "and"
     ],
-    "correct": "Under",
-    "fact": "A preposition shows position or relationship — “under,” “between,” and “with” are prepositions.",
+    "correct": "Mia",
+    "fact": "She stands for Mia. The noun a pronoun stands for is its antecedent.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1606,13 +1606,13 @@
     "question": "A root word is…",
     "type": "multiple",
     "options": [
-      "The base before prefixes/suffixes",
-      "a prefix",
-      "punctuation",
-      "a suffix"
+      "The base word",
+      "A prefix",
+      "A suffix",
+      "A period"
     ],
-    "correct": "The base before prefixes/suffixes",
-    "fact": "“The base before prefixes/suffixes” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "correct": "The base word",
+    "fact": "A root word is the base word. A prefix or a suffix can be added to it.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -1699,16 +1699,16 @@
   },
   {
     "id": "g3-eng-115",
-    "question": "Prepositional phrase?",
+    "question": "Which verb is the past of “go”?",
     "type": "multiple",
     "options": [
-      "happy dog",
-      "quickly ran",
-      "She laughed",
-      "under the table"
+      "went",
+      "goed",
+      "going",
+      "goes"
     ],
-    "correct": "under the table",
-    "fact": "A preposition shows position or relationship — “under,” “between,” and “with” are prepositions.",
+    "correct": "went",
+    "fact": "Went is the past of go. Go does not add -ed. It is an irregular verb.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
