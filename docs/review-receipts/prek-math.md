@@ -119,3 +119,16 @@ Shots are in `/opt/cursor/artifacts/kindergarten-math/`.
 - Time, coins, the calendar, one half, and skip counting are on the K5 pages and are not in this bank.
 - `docs/abeka-grade-fit.md` lists one fourth for Kindergarten. The 2025 and 2026 K5 pages list one half. This pass did not add a fourth, and it did not edit that doc.
 - `scripts/_qa-prek-g1.md` and `scripts/_ship-fn-flow.md` still say Pre-K. They are old notes, not the app, and they mention other subjects. Say if those notes should say Kindergarten.
+
+## Second pass
+
+Rechecked the 75 questions whose text, options, answer, fact, or wrongFact differ from `origin/main`. The bank still has 75 questions. This pass changed 2.
+
+`prek-math-056` and `prek-math-065` used the fun fact "Twins can be the same age." The questions ask about 5 and 5, and about 7 and 7. The facts now say "5 and 5 are the same." and "7 and 7 are the same." Each fact states the answer, so `wrongFact` is left off. `node .cursor/skills/question-bank-review/flags.mjs data/prek/math.json` lists those two because it looks for the option words "They are the same" inside the fact. The facts already say why.
+
+Left for Logan:
+
+- The other fun facts are short true tips, such as "Count steps as you walk." and "Line up toys to see more." The specific reason is in `wrongFact`.
+- "Count on your hands." is the tip on just before 15, just after 10, and just before 18, as well as on smaller numbers.
+- `prek-math-075` asks what color comes next in red, blue, red, blue. The answer Red is right. The cited K5 number lines cover counting, comparing, before and after, addition families, subtraction of one or all, zero, and the four shapes. The workbook line names number sequences. Say if the color pattern should change.
+- Side counts, the stop-sign octagon, adding zero, and subtracting zero stay out.
