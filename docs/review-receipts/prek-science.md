@@ -98,6 +98,20 @@ access rules ok
 
 Both commands also print an existing Node warning that `js/quiz-engine.js` and `js/access.js` have no `"type": "module"` in `package.json`. `package.json` was not changed. `FREE_QUESTIONS_PER_DAY` is still 20. Bible files were not edited.
 
+## Live app
+
+Served `index.html` on port 8765 and drove it in Chrome. No learner profile. School, Kindergarten, Science, Learning Mode.
+
+Learn, question 2, wrong, `prek-sci-064`. The screen said "Not quite. The correct answer is They change color." and "Why: Many leaves change color in the fall." It did not show the fun fact "Fall comes after summer."
+
+Learn, question 3, correct, `prek-sci-045`. This item has a `wrongFact` ("A snake is a reptile."). The screen said "Fun Fact: A snake has no legs." It did not say Why and it did not show the wrongFact.
+
+Shots:
+
+- `/opt/cursor/artifacts/prek-science/learn-wrong-why.png`
+- `/opt/cursor/artifacts/prek-science/learn-correct-fun-fact.png`
+- `/opt/cursor/artifacts/prek-science/drive-log.txt`
+
 ## For Logan
 
 - Say if pre-K science should follow K5 God's World instead of the K4 language list. K5 would put five senses, weather, seasons, seeds, animals, and the seashore in this bank, and Grade 1 would stay Discovering God's World.
