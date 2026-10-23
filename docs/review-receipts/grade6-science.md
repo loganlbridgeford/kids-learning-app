@@ -239,8 +239,18 @@ The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The
 
 `node .cursor/skills/question-bank-review/flags.mjs data/grade6/science.json` reported 170 questions and 63 missing an explanation. Those 63 facts already say why.
 
+## Second pass
+
+23 October 2026. Rechecked the 160 questions that differ from `question-bank/wrong-fact-pilot`, including the rewritten facts.
+
+- `g6-scie-n063` no longer calls a hydra a sea animal. A hydra lives in fresh water. The page only lists the name under strange sea specimens.
+- `g6-scie-n075` no longer groups the bald cypress with redwoods. A bald cypress can grow knees. The scope line nests bald cypress under redwoods.
+- `g6-scie-n076` no longer groups the cedar of Lebanon with cypresses. It is a cedar. The scope line nests it under cypresses.
+
 ## For Logan
 
+- Say if the Portuguese man-of-war should stay grouped with jellyfish. The page nests it there. It is a siphonophore, not a true jellyfish. `g6-scie-n055` was left as written.
+- Say if the bald cypress and the cedar of Lebanon should go back to those scope-line groupings.
 - Say if Choosing Good Health should supply body topics. This review used the science section only.
 - Say if the recognition questions should use harder choices. The page names many of these words and does not define them.
 - Say if water's H₂O formula and density = mass / volume should leave. The page names compounds and measuring density.

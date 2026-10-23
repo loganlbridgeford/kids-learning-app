@@ -1265,16 +1265,16 @@
   },
   {
     "id": "g6-scie-n063",
-    "question": "Which sea animal is a hydra?",
+    "question": "Where does a hydra live?",
     "type": "multiple",
     "options": [
-      "A hydra",
+      "In fresh water",
       "A song",
       "A shoe",
       "A pencil"
     ],
-    "correct": "A hydra",
-    "fact": "A hydra is a sea animal on this page.",
+    "correct": "In fresh water",
+    "fact": "A hydra lives in fresh water.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1457,32 +1457,32 @@
   },
   {
     "id": "g6-scie-n075",
-    "question": "The bald cypress is grouped with which trees?",
+    "question": "What can a bald cypress grow?",
     "type": "multiple",
     "options": [
-      "Redwoods",
+      "Knees",
       "A song",
       "A shoe",
       "A pencil"
     ],
-    "correct": "Redwoods",
-    "fact": "The bald cypress is grouped with redwoods.",
+    "correct": "Knees",
+    "fact": "A bald cypress can grow knees.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-scie-n076",
-    "question": "The cedar of Lebanon is grouped with what?",
+    "question": "The cedar of Lebanon is a kind of what?",
     "type": "multiple",
     "options": [
-      "Cypresses",
+      "A cedar",
       "A song",
       "A shoe",
       "A pencil"
     ],
-    "correct": "Cypresses",
-    "fact": "The cedar of Lebanon is grouped with cypresses.",
+    "correct": "A cedar",
+    "fact": "The cedar of Lebanon is a cedar tree.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"

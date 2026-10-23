@@ -115,6 +115,12 @@ The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The
 
 `node .cursor/skills/question-bank-review/flags.mjs data/grade2/science.json` reported 100 questions and 61 missing an explanation. Those 61 facts already say why.
 
+## Second pass
+
+23 October 2026. Rechecked the 53 questions that differ from `question-bank/wrong-fact-pilot`.
+
+`g2-sci-066` called recycling "Reusing materials." The Grade 2 page lists repurposing, reusing, and recycling as separate words. The answer is now "Turning used materials into new things," which matches the fun fact.
+
 ## For Logan
 
 - Say if photosynthesis, metamorphosis, and adaptation should leave. The page teaches those ideas with other words.

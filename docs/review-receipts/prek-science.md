@@ -179,6 +179,12 @@ Shots:
 - `/opt/cursor/artifacts/kindergarten-science/learn-correct-fun-fact.png`
 - `/opt/cursor/artifacts/kindergarten-science/drive-log.txt`
 
+## Second pass
+
+23 October 2026. Rechecked the 75 questions that differ from `question-bank/wrong-fact-pilot`.
+
+`prek-sci-051` lost its `wrongFact`. The fun fact already says a lamb is a baby sheep. The Why line said the same thing.
+
 ## For Logan
 
 - Say if "Who cares for the animals?" and "Who designed your body?" should leave the science bank. Both sentences are on the K5 science page.
