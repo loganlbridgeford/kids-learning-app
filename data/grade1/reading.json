@@ -5,44 +5,44 @@
     "type": "multiple",
     "options": [
       "Words are made of letters",
-      "a random last sentence",
-      "the dedication page",
-      "Letters are made of whole books"
+      "A hat",
+      "A bus",
+      "Letters are made of books"
     ],
     "correct": "Words are made of letters",
-    "fact": "Letters are the building blocks (A, B, C). Put letters together and you get a word, like C-A-T.",
+    "fact": "Letters make words. Cat is the letters c, a, and t.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-002",
-    "question": "Which book is more likely real / true information?",
+    "question": "Which word rhymes with cake?",
     "type": "multiple",
     "options": [
-      "A story where pigs fly cars",
-      "A book about real farm animals with facts",
-      "A dragon dentist comedy",
-      "A tale of magic socks ruling Earth"
+      "Make",
+      "Cat",
+      "Sun",
+      "Hill"
     ],
-    "correct": "A book about real farm animals with facts",
-    "fact": "A book of facts about real farm animals is nonfiction. A talking-animal story is fiction even if it feels true.",
+    "correct": "Make",
+    "fact": "Cake and make end with the same sound. They rhyme.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-003",
-    "question": "What is a problem in a story?",
+    "question": "Because the bell rang, the class lined up. What happened because the bell rang?",
     "type": "multiple",
     "options": [
-      "the author name",
-      "the title",
-      "a random last sentence",
-      "Something that goes wrong for characters"
+      "The class lined up",
+      "The sun set",
+      "The book closed",
+      "The dog sat"
     ],
-    "correct": "Something that goes wrong for characters",
-    "fact": "The problem is what goes wrong for characters and drives the story — Something that goes wrong for characters.",
+    "correct": "The class lined up",
+    "fact": "The bell rang, so the class lined up. Lined up is the effect.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -65,32 +65,32 @@
   },
   {
     "id": "g1-read-005",
-    "question": "Which is a fact?",
+    "question": "Which word means the same as big?",
     "type": "multiple",
     "options": [
-      "Recess should be longer",
-      "A triangle has 3 sides",
-      "Purple is the nicest color",
-      "Cats are the best pets"
+      "Large",
+      "Tiny",
+      "Sad",
+      "Wet"
     ],
-    "correct": "A triangle has 3 sides",
-    "fact": "Facts can be checked; opinions share feelings or beliefs — A triangle has 3 sides.",
+    "correct": "Large",
+    "fact": "Big and large mean the same thing. They are synonyms.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-006",
-    "question": "How can you tell a book is nonfiction?",
+    "question": "Which word means the opposite of hot?",
     "type": "multiple",
     "options": [
-      "It has dragons",
-      "It rhymes",
-      "It has a hard cover",
-      "It teaches true facts about real things"
+      "Cold",
+      "Warm",
+      "Fast",
+      "Soft"
     ],
-    "correct": "It teaches true facts about real things",
-    "fact": "Nonfiction shares real facts and information — textbooks and biographies are nonfiction.",
+    "correct": "Cold",
+    "fact": "Cold is the opposite of hot. They are antonyms.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -116,13 +116,13 @@
     "question": "What is inferring?",
     "type": "multiple",
     "options": [
-      "Copying a sentence",
-      "Closing the book",
-      "Counting words",
-      "Using clues plus what you know to figure something out"
+      "Copy a line",
+      "Close the book",
+      "Count the words",
+      "Use clues to figure it out"
     ],
-    "correct": "Using clues plus what you know to figure something out",
-    "fact": "Inferring means using clues in the text plus what you already know to figure out something the author did not say outright.",
+    "correct": "Use clues to figure it out",
+    "fact": "Inferring means you use clues to figure out what the page did not say.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -133,60 +133,60 @@
     "type": "multiple",
     "options": [
       "The most important character",
-      "a random last sentence",
-      "a background tree",
-      "the dedication page"
+      "A tree",
+      "The sun",
+      "A hat"
     ],
     "correct": "The most important character",
-    "fact": "A character is a person or animal in a story — The most important character.",
+    "fact": "The main character is the most important character in the story.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
   },
   {
     "id": "g1-read-010",
-    "question": "What does an index help you find?",
+    "question": "I'm is the short way to write what?",
     "type": "multiple",
     "options": [
-      "stickers",
-      "Topics and page numbers in nonfiction",
-      "the illustrator’s pets",
-      "the page number"
+      "I am",
+      "I may",
+      "I see",
+      "I had"
     ],
-    "correct": "Topics and page numbers in nonfiction",
-    "fact": "An index lists topics alphabetically with page numbers so you can find information fast.",
+    "correct": "I am",
+    "fact": "I'm is the contraction for I am.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-011",
-    "question": "What can asking questions while reading help a reader do?",
+    "question": "What is the root word in playing?",
     "type": "multiple",
     "options": [
-      "Notice details and understand the text more clearly",
-      "Skip the meaning on purpose",
-      "Ignore every picture on purpose",
-      "Stop thinking about the story"
+      "Play",
+      "Ing",
+      "Pay",
+      "Plan"
     ],
-    "correct": "Notice details and understand the text more clearly",
-    "fact": "Supporting details give examples or facts that back up the main idea.",
+    "correct": "Play",
+    "fact": "Playing is the root word play plus the suffix ing.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-012",
-    "question": "What is an effect in a cause-and-effect sentence?",
+    "question": "Because it rained, the game stopped. What is the effect?",
     "type": "multiple",
     "options": [
-      "The sun",
-      "It rained",
       "The game stopped",
-      "The bleachers"
+      "It rained",
+      "The sun",
+      "A hat"
     ],
     "correct": "The game stopped",
-    "fact": "The effect is what happened as a result. In “Because it rained, the game stopped,” the effect is the game stopped.",
+    "fact": "The game stopped because it rained. The game stopped is the effect.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -209,48 +209,48 @@
   },
   {
     "id": "g1-read-014",
-    "question": "Which is an opinion?",
+    "question": "Which word is a compound word?",
     "type": "multiple",
     "options": [
-      "Water freezes at 32°F",
-      "Dogs are mammals",
-      "There are 7 days in a week",
-      "Pizza is the best food"
+      "Cupcake",
+      "Cat",
+      "Running",
+      "The"
     ],
-    "correct": "Pizza is the best food",
-    "fact": "Facts can be checked; opinions share feelings or beliefs — Pizza is the best food.",
+    "correct": "Cupcake",
+    "fact": "Cupcake puts cup and cake together. It is a compound word.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-015",
-    "question": "Nonfiction is…",
+    "question": "Add the suffix s to cat. What is the new word?",
     "type": "multiple",
     "options": [
-      "fairy tales",
-      "pure fantasy",
-      "dragon poems",
-      "Writing about real information"
+      "Cats",
+      "Cating",
+      "Uncat",
+      "Catly"
     ],
-    "correct": "Writing about real information",
-    "fact": "Nonfiction shares real facts and information — textbooks and biographies are nonfiction.",
+    "correct": "Cats",
+    "fact": "Cat plus the suffix s makes cats.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-016",
-    "question": "How can you tell a book is fiction?",
+    "question": "Which word rhymes with light?",
     "type": "multiple",
     "options": [
-      "It may have imaginary events",
-      "It has no characters",
-      "It lists true facts",
-      "It is a dictionary"
+      "Night",
+      "Book",
+      "Fish",
+      "Jump"
     ],
-    "correct": "It may have imaginary events",
-    "fact": "Fiction is made-up storytelling — novels and fairy tales are fiction even when they feel realistic.",
+    "correct": "Night",
+    "fact": "Light and night end with the same sound. They rhyme.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -273,16 +273,16 @@
   },
   {
     "id": "g1-read-018",
-    "question": "If you compare two stories, you look for…",
+    "question": "The dog was wet. What can you infer?",
     "type": "multiple",
     "options": [
-      "the page size",
-      "the glue",
-      "How they are alike and different",
-      "a random last sentence"
+      "It was in the rain",
+      "It was a book",
+      "It was a hat",
+      "It was a rock"
     ],
-    "correct": "How they are alike and different",
-    "fact": "When you compare stories, you look for how they are alike and different.",
+    "correct": "It was in the rain",
+    "fact": "A wet dog lets you infer it was in the rain. The sentence did not say rain.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -305,32 +305,32 @@
   },
   {
     "id": "g1-read-020",
-    "question": "Who tells a story written as “I went to the park”?",
+    "question": "Un plus happy makes what word?",
     "type": "multiple",
     "options": [
-      "the illustrator",
-      "A first-person narrator",
-      "No one",
-      "a random last sentence"
+      "Unhappy",
+      "Happy",
+      "Happying",
+      "Rehappy"
     ],
-    "correct": "A first-person narrator",
-    "fact": "A first-person narrator is who the question describes in this reading skill.",
+    "correct": "Unhappy",
+    "fact": "The prefix un before happy makes unhappy. It means not happy.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-021",
-    "question": "If a character’s arms are crossed and they frown, you might infer they are…",
+    "question": "The boy frowns and crosses his arms. How does he feel?",
     "type": "multiple",
     "options": [
-      "Upset or angry",
-      "Definitely invisible",
-      "Definitely a tree",
-      "Definitely swimming"
+      "Upset",
+      "Glad",
+      "Sleepy",
+      "Hungry"
     ],
-    "correct": "Upset or angry",
-    "fact": "Characters are the people or animals who act in a story.",
+    "correct": "Upset",
+    "fact": "A frown and crossed arms can show that he is upset.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -353,80 +353,80 @@
   },
   {
     "id": "g1-read-023",
-    "question": "What is a table of contents for?",
+    "question": "First we read. Next we draw. What happens first?",
     "type": "multiple",
     "options": [
-      "Removing titles",
-      "Hiding the ending",
-      "Finding chapters or sections",
-      "the page number"
+      "We read",
+      "We draw",
+      "We sleep",
+      "We run"
     ],
-    "correct": "Finding chapters or sections",
-    "fact": "A table of contents lists chapters or sections and their page numbers.",
+    "correct": "We read",
+    "fact": "First means the start. We read happens first.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-024",
-    "question": "What is a detail?",
+    "question": "Which word sounds like see and means the ocean?",
     "type": "multiple",
     "options": [
-      "A small piece of information",
-      "the shelf",
-      "a random last sentence",
-      "The whole library"
+      "Sea",
+      "Say",
+      "Sit",
+      "Sun"
     ],
-    "correct": "A small piece of information",
-    "fact": "A detail is a small piece of information that supports the main idea.",
+    "correct": "Sea",
+    "fact": "Sea and see sound the same. Sea means the ocean.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-025",
-    "question": "What is the difference between fiction and realistic fiction?",
+    "question": "How many syllables are in basket?",
     "type": "multiple",
     "options": [
-      "Realistic fiction could happen in real life; other fiction may be pure fantasy",
-      "They are identical",
-      "Fantasy is nonfiction",
-      "Realistic fiction is a story"
+      "2",
+      "1",
+      "3",
+      "4"
     ],
-    "correct": "Realistic fiction could happen in real life; other fiction may be pure fantasy",
-    "fact": "All fiction is made up. Realistic fiction could happen in real life; fantasy fiction has magic, talking dragons, or other impossibilities.",
+    "correct": "2",
+    "fact": "Basket has two beats: bas-ket.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-026",
-    "question": "What is the beginning of a story?",
+    "question": "The hen is in a barn at night. What is the setting?",
     "type": "multiple",
     "options": [
-      "the middle",
-      "How it ends",
-      "the blurb",
-      "How the story starts"
+      "A barn at night",
+      "A boat at noon",
+      "A school",
+      "A bus"
     ],
-    "correct": "How the story starts",
-    "fact": "The beginning is how the story starts — you meet the characters and see where they are.",
+    "correct": "A barn at night",
+    "fact": "The setting is a barn at night. That is where and when.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
   },
   {
     "id": "g1-read-027",
-    "question": "What are two common reasons people read?",
+    "question": "Don't is the short way to write what?",
     "type": "multiple",
     "options": [
-      "To learn information and enjoy stories",
-      "To hide from letters",
-      "To make books angry",
-      "To avoid pictures"
+      "Do not",
+      "Do note",
+      "Did not",
+      "Donut"
     ],
-    "correct": "To learn information and enjoy stories",
-    "fact": "We read to learn new things and to enjoy stories. Both are good reasons to open a book.",
+    "correct": "Do not",
+    "fact": "Don't is the contraction for do not.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -468,13 +468,13 @@
     "question": "What is a character?",
     "type": "multiple",
     "options": [
-      "a random last sentence",
-      "the library shelf",
+      "A hat",
+      "A bus",
       "A person or animal in a story",
-      "the dedication page"
+      "The sun"
     ],
     "correct": "A person or animal in a story",
-    "fact": "A character is a person or animal in a story — A person or animal in a story.",
+    "fact": "A character is a person or animal in a story.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -497,32 +497,32 @@
   },
   {
     "id": "g1-read-032",
-    "question": "What do we call the person who draws the pictures?",
+    "question": "Which word means the same as small?",
     "type": "multiple",
     "options": [
-      "Principal",
-      "Illustrator",
-      "Bus driver",
-      "a random last sentence"
+      "Little",
+      "Huge",
+      "Fast",
+      "Loud"
     ],
-    "correct": "Illustrator",
-    "fact": "The illustrator draws the pictures. The author writes the words; sometimes one person does both.",
+    "correct": "Little",
+    "fact": "Small and little mean the same thing.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-033",
-    "question": "Which book is make-believe?",
+    "question": "Which word means the same as begin?",
     "type": "multiple",
     "options": [
-      "A talking dragon story",
-      "A dictionary",
-      "A phone book",
-      "the title"
+      "Start",
+      "Stop",
+      "End",
+      "Sit"
     ],
-    "correct": "A talking dragon story",
-    "fact": "A talking-dragon story is make-believe. Real-life facts belong in nonfiction.",
+    "correct": "Start",
+    "fact": "Begin and start mean the same thing.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -532,13 +532,13 @@
     "question": "What is cause and effect?",
     "type": "multiple",
     "options": [
-      "alphabetical order",
-      "rhyming pairs",
-      "syllable claps",
-      "Why something happens and what happens because of it"
+      "ABC order",
+      "Rhyming words",
+      "Clapping beats",
+      "Why it happens, and what happens next"
     ],
-    "correct": "Why something happens and what happens because of it",
-    "fact": "Cause and effect links why something happens with what happens because of it.",
+    "correct": "Why it happens, and what happens next",
+    "fact": "The cause is why. The effect is what happens next.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -554,23 +554,23 @@
       "Big, bigger"
     ],
     "correct": "First, next, then, last",
-    "fact": "Letters build words; words build sentences — First, next, then, last.",
+    "fact": "First, next, then, and last tell the order of events.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-036",
-    "question": "What is an opinion?",
+    "question": "The boy dropped the cup. Then the cup broke. What happened last?",
     "type": "multiple",
     "options": [
-      "A measurable fact",
-      "a random last sentence",
-      "A barcode",
-      "What someone thinks or feels"
+      "The cup broke",
+      "The boy dropped the cup",
+      "The boy sat",
+      "The sun rose"
     ],
-    "correct": "What someone thinks or feels",
-    "fact": "Facts can be checked; opinions share feelings or beliefs — What someone thinks or feels.",
+    "correct": "The cup broke",
+    "fact": "The cup broke last. That was after the drop.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -609,32 +609,32 @@
   },
   {
     "id": "g1-read-039",
-    "question": "How do you hold a book to read the front?",
+    "question": "She can read the page. What does read mean here?",
     "type": "multiple",
     "options": [
-      "Upside down",
-      "Backwards",
-      "Right side up with the cover facing you",
-      "the title"
+      "To look at words",
+      "The color red",
+      "A plant",
+      "A road"
     ],
-    "correct": "Right side up with the cover facing you",
-    "fact": "Hold the book right side up with the front cover facing you. The spine is usually on the left.",
+    "correct": "To look at words",
+    "fact": "Here, read means to look at words. It is not the color red.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-040",
-    "question": "How do text features help nonfiction readers?",
+    "question": "Add ing to jump. What word do you get?",
     "type": "multiple",
     "options": [
-      "They help find and understand information",
-      "They hide titles",
-      "They remove facts",
-      "the title"
+      "Jumping",
+      "Jumps",
+      "Unjump",
+      "Jumply"
     ],
-    "correct": "They help find and understand information",
-    "fact": "Nonfiction shares real facts and information — textbooks and biographies are nonfiction.",
+    "correct": "Jumping",
+    "fact": "Jump plus the suffix ing makes jumping.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -644,29 +644,29 @@
     "question": "What is the plot?",
     "type": "multiple",
     "options": [
-      "the publisher city",
-      "a random last sentence",
-      "the author’s name",
+      "The title",
+      "A hat",
+      "The sun",
       "The events in the story"
     ],
     "correct": "The events in the story",
-    "fact": "The plot is the chain of events that make up the story.",
+    "fact": "The plot is what happens in the story.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-042",
-    "question": "What is the main idea?",
+    "question": "The girl lost her hat. She looked and looked. Then she found it. What happened in the middle?",
     "type": "multiple",
     "options": [
-      "A tiny unimportant word",
-      "one tiny detail",
-      "What the text is mostly about",
-      "a random last sentence"
+      "She looked",
+      "She lost her hat",
+      "She found it",
+      "She sat down"
     ],
-    "correct": "What the text is mostly about",
-    "fact": "Ask “what is this mostly about?” That answer is the main idea. Titles and first sentences often hint at it.",
+    "correct": "She looked",
+    "fact": "She looked in the middle, after the hat was lost and before she found it.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -689,32 +689,32 @@
   },
   {
     "id": "g1-read-044",
-    "question": "What is a cover for?",
+    "question": "Which word means the opposite of up?",
     "type": "multiple",
     "options": [
-      "Hides all words",
-      "Removes characters",
-      "Stops reading left to right",
-      "Protects the book and shows title/art"
+      "Down",
+      "Over",
+      "High",
+      "Top"
     ],
-    "correct": "Protects the book and shows title/art",
-    "fact": "The cover protects the pages and shows the title and art so you know which book it is.",
+    "correct": "Down",
+    "fact": "Down is the opposite of up.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-045",
-    "question": "What is a glossary?",
+    "question": "Rain plus bow makes what word?",
     "type": "multiple",
     "options": [
-      "Word meanings in a book",
-      "A bus route",
-      "A lunch menu",
-      "A type of dragon"
+      "Rainbow",
+      "Rain",
+      "Bow",
+      "Raining"
     ],
-    "correct": "Word meanings in a book",
-    "fact": "A glossary lists word meanings found in that book.",
+    "correct": "Rainbow",
+    "fact": "Rainbow is the compound word rain plus bow.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -737,48 +737,48 @@
   },
   {
     "id": "g1-read-047",
-    "question": "What is a chapter?",
+    "question": "The cat sat on a mat. Who is the character?",
     "type": "multiple",
     "options": [
-      "A shelf label",
-      "A section of a longer book",
-      "A cover sticker",
-      "A single letter"
+      "The cat",
+      "The mat",
+      "The sun",
+      "The page"
     ],
-    "correct": "A section of a longer book",
-    "fact": "A chapter is a section of a longer book, like one part of the whole story.",
+    "correct": "The cat",
+    "fact": "The cat is the character. A character is who is in the story.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-048",
-    "question": "If a character feels scared, the mood might be…",
+    "question": "Because Sam was hungry, he ate a bun. What is the cause?",
     "type": "multiple",
     "options": [
-      "a random last sentence",
-      "Scary or tense",
-      "math-related",
-      "the dedication page"
+      "Sam was hungry",
+      "He ate a bun",
+      "The bun was red",
+      "Sam ran"
     ],
-    "correct": "Scary or tense",
-    "fact": "Mood is the feeling you get — scary, happy, calm. If a character is scared, the mood might feel tense.",
+    "correct": "Sam was hungry",
+    "fact": "Sam was hungry, so he ate. Hungry is the cause.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-049",
-    "question": "What is the difference between author and narrator?",
+    "question": "How many syllables are in tiger?",
     "type": "multiple",
     "options": [
-      "They are the same person",
-      "Author draws",
-      "Narrator prints the book",
-      "Author writes the book; narrator tells the story"
+      "2",
+      "1",
+      "3",
+      "4"
     ],
-    "correct": "Author writes the book; narrator tells the story",
-    "fact": "The author is the real person who wrote the book. The narrator is the voice telling the story — sometimes a character, sometimes not.",
+    "correct": "2",
+    "fact": "Tiger has two beats: ti-ger.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -804,29 +804,29 @@
     "question": "What is fluency?",
     "type": "multiple",
     "options": [
-      "reading aloud",
-      "Reading smoothly with expression",
-      "Skipping every word",
-      "Reading one letter"
+      "Read one letter",
+      "Read smoothly, with feeling",
+      "Skip each word",
+      "Shout each word"
     ],
-    "correct": "Reading smoothly with expression",
-    "fact": "Fluency is reading accurately with a natural pace and expression — Reading smoothly with expression.",
+    "correct": "Read smoothly, with feeling",
+    "fact": "Fluency means you read smoothly and with feeling.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-052",
-    "question": "Fiction is…",
+    "question": "Which sentence shows a shout?",
     "type": "multiple",
     "options": [
-      "Dictionaries",
-      "Made-up stories",
-      "Phone books",
-      "the title"
+      "Look out!",
+      "The cat sat.",
+      "Can you see?",
+      "I see a cat."
     ],
-    "correct": "Made-up stories",
-    "fact": "Fiction is made-up storytelling — novels and fairy tales are fiction even when they feel realistic.",
+    "correct": "Look out!",
+    "fact": "Look out! ends with an exclamation point. Read it like a shout.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -849,80 +849,80 @@
   },
   {
     "id": "g1-read-054",
-    "question": "What is a solution in a story?",
+    "question": "The boy is at the park. What is the setting?",
     "type": "multiple",
     "options": [
-      "How the problem gets fixed",
-      "How the book is printed",
-      "How tall the shelf is",
-      "How many stickers you have"
+      "The park",
+      "The moon",
+      "A boat",
+      "A store"
     ],
-    "correct": "How the problem gets fixed",
-    "fact": "The solution is how the characters fix the problem by the end of the story.",
+    "correct": "The park",
+    "fact": "The setting is the park. That is where the boy is.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-055",
-    "question": "If you predict, you…",
+    "question": "Which word rhymes with train?",
     "type": "multiple",
     "options": [
-      "Erase the ending",
-      "Stop reading",
-      "Guess what might happen next",
-      "count pages"
+      "Rain",
+      "Truck",
+      "Book",
+      "Fish"
     ],
-    "correct": "Guess what might happen next",
-    "fact": "Predicting means guessing what may happen next based on clues in the story.",
+    "correct": "Rain",
+    "fact": "Train and rain end with the same sound. They rhyme.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
   },
   {
     "id": "g1-read-056",
-    "question": "What do page numbers help you do?",
+    "question": "It's is the short way to write what?",
     "type": "multiple",
     "options": [
-      "Change the story ending",
-      "Find your place",
-      "Remove pictures",
-      "Rename the author"
+      "It is",
+      "It was",
+      "I see",
+      "It sat"
     ],
-    "correct": "Find your place",
-    "fact": "Page numbers help you find your place if you stop and come back later.",
+    "correct": "It is",
+    "fact": "It's is the contraction for it is.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
   },
   {
     "id": "g1-read-057",
-    "question": "What is a fact?",
+    "question": "The prefix re before read makes what word?",
     "type": "multiple",
     "options": [
-      "a feeling",
-      "Page numbers",
-      "Something true that can be checked",
-      "the title"
+      "Reread",
+      "Reading",
+      "Unread",
+      "Reader"
     ],
-    "correct": "Something true that can be checked",
-    "fact": "Facts can be checked; opinions share feelings or beliefs — Something true that can be checked.",
+    "correct": "Reread",
+    "fact": "Reread means read again. Re is the prefix.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-058",
-    "question": "What should you do before reading a new book?",
+    "question": "A girl packs a bag and walks to the bus. What can you infer?",
     "type": "multiple",
     "options": [
-      "Look at the cover and title and predict",
-      "Rip pages",
-      "Start at the last word",
-      "Skip all pictures"
+      "She is going somewhere",
+      "She is asleep",
+      "The bag is a cat",
+      "She is a bus"
     ],
-    "correct": "Look at the cover and title and predict",
-    "fact": "Predicting means guessing what may happen next based on clues in the story.",
+    "correct": "She is going somewhere",
+    "fact": "A packed bag and a walk to the bus let you infer she is going somewhere.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -945,144 +945,144 @@
   },
   {
     "id": "g1-read-060",
-    "question": "What is the theme of a story (simple idea)?",
+    "question": "Which word means the opposite of day?",
     "type": "multiple",
     "options": [
-      "the price tag",
-      "The big lesson or message",
-      "the page count",
-      "the font size"
+      "Night",
+      "Sun",
+      "Light",
+      "Noon"
     ],
-    "correct": "The big lesson or message",
-    "fact": "Theme is the big lesson, like “be kind” or “try again.” It is more than just what happened.",
+    "correct": "Night",
+    "fact": "Night is the opposite of day.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-061",
-    "question": "Main idea is…",
+    "question": "Sun plus set makes what word?",
     "type": "multiple",
     "options": [
-      "What the text is mostly about",
-      "A tiny unimportant detail",
-      "a random last sentence",
-      "one tiny detail"
+      "Sunset",
+      "Sun",
+      "Setting",
+      "Sunny"
     ],
-    "correct": "What the text is mostly about",
-    "fact": "The main idea is the most important point the author wants you to understand.",
+    "correct": "Sunset",
+    "fact": "Sunset is the compound word sun plus set.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-062",
-    "question": "What is a library for?",
+    "question": "The boy runs. Then he stops. Then he sits. What happens last?",
     "type": "multiple",
     "options": [
-      "buying candy",
-      "parking cars",
-      "flying kites",
-      "Borrowing and reading books"
+      "He sits",
+      "He runs",
+      "He stops",
+      "He jumps"
     ],
-    "correct": "Borrowing and reading books",
-    "fact": "A library is a place to borrow and read books. You take them home, then bring them back so others can read them too.",
+    "correct": "He sits",
+    "fact": "He sits last. The order is runs, stops, then sits.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-063",
-    "question": "A supporting detail…",
+    "question": "Which words sound the same?",
     "type": "multiple",
     "options": [
-      "Contradicts the title",
-      "Is the font",
-      "Explains or proves the main idea",
-      "Is a barcode"
+      "See and sea",
+      "Cat and cot",
+      "Big and bag",
+      "Hop and hip"
     ],
-    "correct": "Explains or proves the main idea",
-    "fact": "A supporting detail gives extra information that backs up the main idea.",
+    "correct": "See and sea",
+    "fact": "See and sea sound the same. They are homonyms.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
   },
   {
     "id": "g1-read-064",
-    "question": "What does a fairy tale often have?",
+    "question": "Play plus ed makes what word?",
     "type": "multiple",
     "options": [
-      "Magic or make-believe",
-      "weather charts",
-      "tax forms",
-      "the title"
+      "Played",
+      "Playing",
+      "Plays",
+      "Unplay"
     ],
-    "correct": "Magic or make-believe",
-    "fact": "Fairy tales often have magic or make-believe — talking animals, wishes, or a “once upon a time” world that could not happen in real life.",
+    "correct": "Played",
+    "fact": "Play plus the suffix ed makes played.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-065",
-    "question": "What is a heading?",
+    "question": "The hen sat in a nest. Where is the hen?",
     "type": "multiple",
     "options": [
-      "A title for a section of text",
-      "A library late fee",
-      "A character’s shoe",
-      "A type of fiction dragon"
+      "In a nest",
+      "On a bus",
+      "In a hat",
+      "At a park"
     ],
-    "correct": "A title for a section of text",
-    "fact": "A heading is a title that tells what a section of text is about.",
+    "correct": "In a nest",
+    "fact": "The words say the hen sat in a nest.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-066",
-    "question": "What is point of view?",
+    "question": "Which word means the same as glad?",
     "type": "multiple",
     "options": [
-      "the price",
-      "the setting weather",
-      "Who is telling the story",
-      "the page size"
+      "Happy",
+      "Sad",
+      "Mad",
+      "Wet"
     ],
-    "correct": "Who is telling the story",
-    "fact": "Point of view is who is telling the story. First person = I; second person = you; third person = he/she/they.",
+    "correct": "Happy",
+    "fact": "Glad and happy mean the same thing.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-067",
-    "question": "Which sentence is first person?",
+    "question": "Because the sun was hot, the ice melted. What is the effect?",
     "type": "multiple",
     "options": [
-      "They opened the door.",
-      "The door opened.",
-      "She opened the door.",
-      "I opened the door."
+      "The ice melted",
+      "The sun was hot",
+      "The ice was big",
+      "A dog ran"
     ],
-    "correct": "I opened the door.",
-    "fact": "First-person sentences use I or we because the narrator is telling their own story.",
+    "correct": "The ice melted",
+    "fact": "The ice melted because the sun was hot. Melted is the effect.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-068",
-    "question": "If two characters argue, the conflict is…",
+    "question": "Ann had a red cap. Who had the cap?",
     "type": "multiple",
     "options": [
-      "A happy picnic",
-      "A blank page",
-      "A problem between them",
-      "A quiet nap"
+      "Ann",
+      "The cap",
+      "Red",
+      "A boy"
     ],
-    "correct": "A problem between them",
-    "fact": "Characters are the people or animals who act in a story.",
+    "correct": "Ann",
+    "fact": "The words say Ann had the cap.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1105,64 +1105,64 @@
   },
   {
     "id": "g1-read-070",
-    "question": "What is a biography?",
+    "question": "Which word has the suffix ed?",
     "type": "multiple",
     "options": [
-      "A talking animal comedy",
-      "A blank notebook",
-      "A true story of a real person’s life",
-      "the title"
+      "Jumped",
+      "Jump",
+      "Jumping",
+      "Jumps"
     ],
-    "correct": "A true story of a real person’s life",
-    "fact": "A biography is a true story of a real person’s life, written by someone else. An autobiography is when that person writes it themselves.",
+    "correct": "Jumped",
+    "fact": "Jumped is jump plus the suffix ed.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-071",
-    "question": "What are speech bubbles in some books?",
+    "question": "Do not can be written as what contraction?",
     "type": "multiple",
     "options": [
-      "stickers",
-      "page numbers",
-      "Words a character is saying",
-      "the title"
+      "Don't",
+      "Doesn't",
+      "Didn't",
+      "Can't"
     ],
-    "correct": "Words a character is saying",
-    "fact": "Speech bubbles show what characters say in comics and picture books.",
+    "correct": "Don't",
+    "fact": "Do not can be written as the contraction don't.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
   },
   {
     "id": "g1-read-072",
-    "question": "Which sentence is third person?",
+    "question": "The leaf is green. What color is the leaf?",
     "type": "multiple",
     "options": [
-      "I ran to school.",
-      "He ran to school.",
-      "Me ran to school.",
-      "We ran to school."
+      "Green",
+      "Red",
+      "Blue",
+      "Black"
     ],
-    "correct": "He ran to school.",
-    "fact": "Third-person sentences use he, she, or they to tell about someone else.",
+    "correct": "Green",
+    "fact": "The words say the leaf is green.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-073",
-    "question": "Why might a character change?",
+    "question": "The boy fell. He cried. How does he feel?",
     "type": "multiple",
     "options": [
-      "Because books melt",
-      "Because of what happens in the story",
-      "Because page numbers change",
-      "Because covers get dusty"
+      "Sad",
+      "Glad",
+      "Sleepy",
+      "Hungry"
     ],
-    "correct": "Because of what happens in the story",
-    "fact": "A character is a person or animal in a story — Because of what happens in the story.",
+    "correct": "Sad",
+    "fact": "He cried after he fell, so he feels sad.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1185,16 +1185,16 @@
   },
   {
     "id": "g1-read-075",
-    "question": "What is a summary?",
+    "question": "Which word means the opposite of stop?",
     "type": "multiple",
     "options": [
-      "Copying every word",
-      "listing page numbers",
-      "A short retelling of the most important parts",
-      "describing the cover color"
+      "Go",
+      "Stay",
+      "Sit",
+      "End"
     ],
-    "correct": "A short retelling of the most important parts",
-    "fact": "Retelling means saying the important parts of a story again in order.",
+    "correct": "Go",
+    "fact": "Go is the opposite of stop.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1217,32 +1217,32 @@
   },
   {
     "id": "g1-read-077",
-    "question": "Why do authors repeat words in kids’ books?",
+    "question": "Foot plus ball makes what word?",
     "type": "multiple",
     "options": [
-      "To remove meaning",
-      "To hide pictures",
-      "To confuse readers",
-      "For rhythm and memory"
+      "Football",
+      "Foot",
+      "Ball",
+      "Footing"
     ],
-    "correct": "For rhythm and memory",
-    "fact": "Repetition can create rhythm and help young readers remember — For rhythm and memory.",
+    "correct": "Football",
+    "fact": "Football is the compound word foot plus ball.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-078",
-    "question": "If a story ends happily, the ending is…",
+    "question": "The girl lost her dog. She called and called. Why did she call?",
     "type": "multiple",
     "options": [
-      "a random last sentence",
-      "Missing",
-      "Happy",
-      "the title"
+      "Her dog was lost",
+      "She was a bird",
+      "The page ended",
+      "A hat sang"
     ],
-    "correct": "Happy",
-    "fact": "If a story ends happily, the ending is happy — characters solve problems and feel good.",
+    "correct": "Her dog was lost",
+    "fact": "She called because her dog was lost.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1253,28 +1253,92 @@
     "type": "multiple",
     "options": [
       "Author",
-      "a random last sentence",
-      "Illustrator",
-      "the title"
+      "A hen",
+      "A hat",
+      "A bus"
     ],
     "correct": "Author",
-    "fact": "The author is the person who writes the words of a book. The illustrator is a different person, the one who draws the pictures.",
+    "fact": "The author is the person who writes the book.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g1-read-080",
-    "question": "What does “illustrate” mean?",
+    "question": "Which word rhymes with boat?",
     "type": "multiple",
     "options": [
-      "Hide chapters",
-      "Draw pictures",
-      "Close libraries",
-      "Erase words"
+      "Coat",
+      "Book",
+      "Fish",
+      "Jump"
     ],
-    "correct": "Draw pictures",
-    "fact": "To illustrate means to draw pictures that help explain a story or idea.",
+    "correct": "Coat",
+    "fact": "Boat and coat end with the same sound. They rhyme.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "mixed"
+  },
+  {
+    "id": "g1-read-081",
+    "question": "A goat in the story can talk. What kind of story is it?",
+    "type": "multiple",
+    "options": [
+      "Fiction",
+      "A true owl report",
+      "A map",
+      "A chart"
+    ],
+    "correct": "Fiction",
+    "fact": "Fiction is a made-up story. A talking goat is made up, so the story is fiction.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "mixed"
+  },
+  {
+    "id": "g1-read-082",
+    "question": "This book tells true facts about real owls. What kind of book is it?",
+    "type": "multiple",
+    "options": [
+      "Nonfiction",
+      "Fiction",
+      "A talking-goat tale",
+      "A made-up poem"
+    ],
+    "correct": "Nonfiction",
+    "fact": "Nonfiction tells true facts. A book of true facts about real owls is nonfiction.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "mixed"
+  },
+  {
+    "id": "g1-read-083",
+    "question": "The page tells how to feed a dog. What is the main idea?",
+    "type": "multiple",
+    "options": [
+      "How to feed a dog",
+      "A dog can run",
+      "The boy has a hat",
+      "Birds can fly"
+    ],
+    "correct": "How to feed a dog",
+    "fact": "The main idea is what the page is mostly about. This page is mostly about feeding a dog, so the main idea is How to feed a dog.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "mixed"
+  },
+  {
+    "id": "g1-read-084",
+    "question": "Which sentence is an opinion?",
+    "type": "multiple",
+    "options": [
+      "Dogs are the best pets.",
+      "A dog is an animal.",
+      "A week has seven days.",
+      "Cats have fur."
+    ],
+    "correct": "Dogs are the best pets.",
+    "fact": "An opinion tells what someone thinks. Dogs are the best pets. That sentence is an opinion because it uses the word best. The other sentences can be checked, so they are facts.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
