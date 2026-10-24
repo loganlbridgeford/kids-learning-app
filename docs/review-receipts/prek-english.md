@@ -1,5 +1,38 @@
 # Kindergarten English review
 
+## K5 phonics added 24 October 2026
+
+Eight questions were added to `data/prek/english.json`. The bank now has 101 questions. Other grades were left as they were. The sight words to, do, and of stay out. Number-word spelling stays out. `wrongFact` was left off the new items. Each new fact already says why the answer is right.
+
+The sound choices are the sounds a child hears: ch, th, ou, st, and bl. The other choices are different sounds. Each question has one answer.
+
+The choice on screen stays ch. The speaker sends the utterance string chuh. th, ou, st, and bl are sent as thuh, ouh, stuh, and bluh. A device voice says the bare spelling ch as the letter names C and H.
+
+Source opened: https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/2026/k5.pdf
+
+The reading pages in that file name the patterns used here:
+
+- ch in church, at the start (`prek-eng-076`) and at the end (`prek-eng-077`). The phonics page in the same file says ch can come at the beginning or end of a word.
+- th in thick (`prek-eng-078`) and th in this (`prek-eng-079`).
+- ou in out (`prek-eng-080`).
+- The consonant blends st in stop (`prek-eng-081`) and bl in block (`prek-eng-082`).
+- Words that end with two different consonants (`prek-eng-083`). The phonics page in the same file names band for that pattern.
+
+`node .cursor/skills/question-bank-review/flags.mjs data/prek/english.json` reported 101 questions and 19 missing an explanation. Those 19 are older facts. None of the eight new facts is on that list.
+
+Command: `node .cursor/skills/question-bank-review/readability.mjs data/prek/english.json`
+
+- Printed digits: mean 0.82, median 1.18, min -2.03, max 3.31
+- Spoken numerals: mean 0.83, median 1.18, min -2.03, max 3.31
+- Alphabetic tokens: 2713
+- Dolch pre-primer and primer: 40.2%
+- Dolch 220 service words: 51.3%
+- Dolch 220 plus the noun list: 61.7%
+
+The printed max is still `prek-eng-054`. The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The word lists are the Dolch 220 and the Dolch nouns as printed at https://en.wikipedia.org/wiki/Dolch_word_list from Dolch 1936 and Dolch 1948.
+
+## 23 October 2026 review
+
 Reviewed all 93 questions in `data/prek/english.json` on 23 October 2026. The file id stays `prek`. The question count is still 93. No duplicate was dropped, and no new slot was added. Seven questions changed. The other 86 were left as they were.
 
 ## Counts
