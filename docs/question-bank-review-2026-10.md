@@ -244,7 +244,27 @@ Reading skills that were removed, and that Logan did not ask to bring back, are 
 
 Items marked unverified were left in place. Kindergarten still has left to right, top left, "words are made of letters," and "ask a grown-up." Grade 1 still has the caption, the nursery rhyme, retell, and the cover and left-to-right items. The upper grades still have inform, entertain, persuade, the caption, the glossary, the illustrator, chronological order, and conflict. Grade 6 also still has the memoir, round and flat characters, and omniscient or limited point of view.
 
-The unverified grade 5 and grade 6 labels are decided. The code change is on [pull request 20](https://github.com/loganlbridgeford/kids-learning-app/pull/20). Moves and cuts were not applied. The list is in the section Unverified grade 5 and grade 6 history, later in this file. Logan still has to approve every move or cut in that section. `grade6-history-world-040` is still open. No opened page states that Canada shares the longest border with the United States.
+Logan decided to keep all 119 flagged history questions. That is the 20 grade 5 move-or-cut questions and the 99 grade 6 move-or-cut questions. The cuts were not applied. None of those questions were deleted, and none were moved to another grade. The code change is on [pull request 20](https://github.com/loganlbridgeford/kids-learning-app/pull/20) (`dfac328a810be09c8ffc473697387d2cc1c74d49`), branch `question-bank/history-unverified`. The list is in the section Unverified grade 5 and grade 6 history, later in this file.
+
+`grade6-history-world-040` fits. Canada shares the longest border with the United States. The source is https://www.international.gc.ca/country-pays/us-eu/relations.aspx?lang=eng That page says Canada and the U.S. share a land border that, at close to 9,000 km, is the longest international border in the world. The question was left as written.
+
+Four Bill of Rights items were checked and left as written. `g6-hist-079` already says the right to a lawyer is not in the First Amendment, and the fact already names the Sixth Amendment. `g6-hist-n072` is about jury service. `g6-hist-n121` is about due process. `grade6-history-us-048` says the Bill of Rights is the first 10 amendments.
+
+Eleven grade 6 questions were rewritten in plainer words on pull request 20. The topic stayed, and the answer is still the accurate one.
+
+| Id | Before | After |
+| --- | --- | --- |
+| `g6-hist-n045` | Judicial review is the courts’ power to… Decide whether a law follows the Constitution. | Judicial review lets a court check a law. What does the court check? Whether the law follows the Constitution. |
+| `g6-hist-n087` | Marbury v. Madison (1803) is important because it established… Judicial review — courts can strike down laws that break the Constitution. | Marbury v. Madison is a famous court case. What did it set up? Judicial review, so a court can throw out a law that breaks the Constitution. |
+| `g6-hist-n089` | The Electoral College formally elects… The President and Vice President. | The Electoral College picks the winners of a national election. Who does it pick? The President and the Vice President. |
+| `g6-hist-n091` | The 12th Amendment (1804) changed presidential elections by… Having electors cast separate votes for President and Vice President. | What did the 12th Amendment change? Electors vote separately for President and for Vice President. |
+| `g6-hist-n092` | The word “gerrymander” comes from an 1812 Massachusetts district shaped like a salamander under Governor… Elbridge Gerry. | Which governor gave us the word gerrymander? Elbridge Gerry. |
+| `g6-hist-n084` | The Elastic Clause lets Congress… Make laws “necessary and proper” to carry out its listed powers. | The elastic clause lets Congress pass extra laws. What kind of laws? Laws that are needed to carry out powers the Constitution already lists. |
+| `g6-hist-n085` | A reserved power is one that… The Constitution leaves to the states (or the people). | A reserved power is set aside. Who is it for? The states or the people. |
+| `g6-hist-n086` | A concurrent power is one that… Both the national government and the states may use, like taxing. | A concurrent power is shared. Who gets to use it? Both the national government and the states. |
+| `g6-hist-n073` | Naturalization is the process by which… An immigrant becomes a U.S. citizen. | Naturalization is one way to become a citizen. What is that way? The steps for a person from another country to become a U.S. citizen. |
+| `g6-hist-n116` | Mercantilism was the idea that colonies should… Supply the parent country with raw goods and buy its finished products. | Mercantilism was a trade idea for colonies. What should colonies do? Send raw goods to the parent country and buy the finished goods it made. |
+| `g6-hist-n095` | Interest on a loan is… The extra money you pay for the privilege of borrowing. | What is interest on a loan? The extra money you pay when you borrow. |
 
 ## Unverified grade 5 and grade 6 history
 
@@ -252,7 +272,7 @@ This section records the later pass over the questions the history receipts had 
 
 Grade 5 has 45 unverified questions. 23 fit, 2 were fixed, and 20 are move or cut. None were unlabeled. The bank stays at 252 questions. The two fixes are `g5-hist-083` and `g5-hist-113`.
 
-Grade 6 has 173 unverified questions. 73 fit, 0 were fixed, and 99 are move or cut. One question was unlabeled: `grade6-history-world-040`. No opened page states that Canada shares the longest border with the United States, so that question was left as it was. The bank stays at 234 questions.
+Grade 6 has 173 unverified questions. 73 fit, 0 were fixed, and 99 are move or cut. The earlier pass left `grade6-history-world-040` unlabeled. It now fits. Global Affairs Canada says Canada and the U.S. share a land border of close to 9,000 km, the longest international border in the world: https://www.international.gc.ca/country-pays/us-eu/relations.aspx?lang=eng The question was left as written. The bank stays at 234 questions.
 
 Moves and cuts were not applied. No question was deleted.
 
