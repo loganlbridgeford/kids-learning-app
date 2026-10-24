@@ -17,19 +17,19 @@
   },
   {
     "id": "g3-hist-002",
-    "question": "What is a human resource example?",
+    "question": "Who do we learn about for the discovery of America?",
     "type": "multiple",
     "options": [
-      "Workers and their skills",
-      "a sports team",
-      "wind with no people",
-      "a weather report"
+      "Thomas Edison",
+      "Christopher Columbus",
+      "Clara Barton",
+      "Amelia Earhart"
     ],
-    "correct": "Workers and their skills",
-    "fact": "Human resources are people and their skills. A teacher’s knowledge and a carpenter’s hands are human resources.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "civics"
+    "correct": "Christopher Columbus",
+    "fact": "We learn about Christopher Columbus for the discovery of America.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-003",
@@ -59,6 +59,7 @@
     ],
     "correct": "Original colonies",
     "fact": "The original 13 colonies were British settlements that became the first states after the Revolution.",
+    "wrongFact": "The 13 stripes stand for the 13 original colonies.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "us"
@@ -97,19 +98,19 @@
   },
   {
     "id": "g3-hist-008",
-    "question": "What is one purpose of community laws?",
+    "question": "Who do we learn about for the founding of Jamestown?",
     "type": "multiple",
     "options": [
-      "To help keep people safe and treat others fairly",
-      "To create chaos on purpose",
-      "To hide all maps",
-      "To stop all learning"
+      "John Smith",
+      "Clara Barton",
+      "William Penn",
+      "Daniel Boone"
     ],
-    "correct": "To help keep people safe and treat others fairly",
-    "fact": "Community laws help keep people safe and treat others fairly — speed limits, stealing laws, and park rules are everyday examples.",
-    "difficulty": 1,
-    "tier": "foundation",
-    "category": "civics"
+    "correct": "John Smith",
+    "fact": "We learn about John Smith for the founding of Jamestown.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-009",
@@ -129,19 +130,19 @@
   },
   {
     "id": "g3-hist-010",
-    "question": "What can studying history help us understand?",
+    "question": "Who helped save Jamestown?",
     "type": "multiple",
     "options": [
-      "What happened in the past and how it shaped today",
-      "How to forget every map",
-      "How to stop asking questions",
-      "How to erase all records"
+      "John Smith",
+      "Emily Roebling",
+      "Pocahontas",
+      "Booker T. Washington"
     ],
-    "correct": "What happened in the past and how it shaped today",
-    "fact": "Studying history helps us understand what happened in the past and how it shaped today’s laws, borders, and holidays.",
-    "difficulty": 1,
+    "correct": "Pocahontas",
+    "fact": "Pocahontas helped save Jamestown.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-011",
@@ -161,115 +162,115 @@
   },
   {
     "id": "g3-hist-012",
-    "question": "Who appoints Supreme Court justices?",
+    "question": "Who was a Pilgrim leader at the founding of Plymouth Colony?",
     "type": "multiple",
     "options": [
-      "governors alone",
-      "The President (with Senate confirmation)",
-      "teachers",
-      "a sports team"
+      "Thomas Edison",
+      "Myles Standish",
+      "William Penn",
+      "Patrick Henry"
     ],
-    "correct": "The President (with Senate confirmation)",
-    "fact": "Courts help settle disagreements using laws — The President (with Senate confirmation).",
-    "difficulty": 3,
+    "correct": "Myles Standish",
+    "fact": "Myles Standish was a Pilgrim leader at the founding of Plymouth Colony.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-013",
-    "question": "What is a secondary source example?",
+    "question": "Who is called an instrument of God who helped the Pilgrims?",
     "type": "multiple",
     "options": [
-      "A photo taken during the event",
-      "A diary from the day of an event",
-      "A modern textbook about the past",
-      "An original letter"
+      "David Brainerd",
+      "Booker T. Washington",
+      "Squanto",
+      "Pocahontas"
     ],
-    "correct": "A modern textbook about the past",
-    "fact": "A secondary source is made later and interprets the past — a textbook, biography, or documentary about an event the author did not live through.",
-    "difficulty": 3,
+    "correct": "Squanto",
+    "fact": "Squanto is called an instrument of God who helped the Pilgrims.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-014",
-    "question": "Which branch interprets laws?",
+    "question": "Who was the founder of Pennsylvania?",
     "type": "multiple",
     "options": [
-      "Legislative",
-      "a sports team",
-      "Judicial (courts)",
-      "Executive"
+      "John Smith",
+      "Daniel Boone",
+      "William Penn",
+      "Patrick Henry"
     ],
-    "correct": "Judicial (courts)",
-    "fact": "The judicial branch interprets laws — the Supreme Court heads this branch.",
+    "correct": "William Penn",
+    "fact": "William Penn was a Quaker and the founder of Pennsylvania.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-015",
-    "question": "What is an urban area?",
+    "question": "Which group is William Penn linked to?",
     "type": "multiple",
     "options": [
-      "a farm field",
-      "a forest",
-      "A city area with many people and buildings",
-      "a single cabin"
+      "Pilgrims",
+      "Olympic athletes",
+      "Astronauts",
+      "Quaker"
     ],
-    "correct": "A city area with many people and buildings",
-    "fact": "An urban area is a city: many people, buildings, streets, and jobs packed closer together than in the countryside.",
+    "correct": "Quaker",
+    "fact": "William Penn was a Quaker and the founder of Pennsylvania.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-016",
-    "question": "What is the Electoral College used for?",
+    "question": "Who was a missionary to Native Americans?",
     "type": "multiple",
     "options": [
-      "Choosing class pets",
-      "Choosing state birds",
-      "Choosing holidays",
-      "Choosing the President"
+      "Clara Barton",
+      "David Brainerd",
+      "Thomas Edison",
+      "Paul Revere"
     ],
-    "correct": "Choosing the President",
-    "fact": "Elections choose leaders; the Electoral College is part of choosing the U.S. president — Choosing the President.",
-    "difficulty": 3,
+    "correct": "David Brainerd",
+    "fact": "David Brainerd was a missionary to Native Americans.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-017",
-    "question": "Martin Luther King Jr. is known for…",
+    "question": "Which speech do we learn about with Martin Luther King Jr.?",
     "type": "multiple",
     "options": [
-      "Inventing airplanes",
-      "Leading nonviolent civil rights protests",
-      "Writing sports rules",
-      "Being the first president"
+      "Tear Down This Wall",
+      "I Have a Dream",
+      "Make America Great Again",
+      "The Blue-Backed Speller"
     ],
-    "correct": "Leading nonviolent civil rights protests",
-    "fact": "Martin Luther King Jr. led the civil rights movement using peaceful protests to fight for equal rights.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "civics"
+    "correct": "I Have a Dream",
+    "fact": "I Have a Dream is a speech we learn about with Martin Luther King Jr.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-018",
-    "question": "What is immigration?",
+    "question": "Who warned the colonists of a British invasion?",
     "type": "multiple",
     "options": [
-      "Visiting for one afternoon",
-      "Moving to a new country to live",
-      "Moving a chair across a room",
-      "Changing a light bulb"
+      "Patrick Henry",
+      "James Armistead",
+      "Paul Revere",
+      "George Washington"
     ],
-    "correct": "Moving to a new country to live",
-    "fact": "Immigration means moving to a new country to live. Families immigrate for work, safety, or to join relatives — and they bring culture with them.",
+    "correct": "Paul Revere",
+    "fact": "Paul Revere warned the colonists of a British invasion.",
     "difficulty": 1,
     "tier": "foundation",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-019",
@@ -289,35 +290,35 @@
   },
   {
     "id": "g3-hist-020",
-    "question": "What is a rural area?",
+    "question": "Paul Revere was part of which group?",
     "type": "multiple",
     "options": [
-      "an ocean",
-      "Countryside / less crowded land",
-      "a desert with no people by definition",
-      "a giant skyscraper city"
+      "The Red Cross",
+      "Sons of Liberty",
+      "Pilgrim leaders",
+      "Olympic athletes"
     ],
-    "correct": "Countryside / less crowded land",
-    "fact": "A rural area is countryside — less crowded land, more space between homes, often with farms or forests.",
+    "correct": "Sons of Liberty",
+    "fact": "Paul Revere was part of the Sons of Liberty.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-021",
-    "question": "Checks and balances help…",
+    "question": "Who was a statesman who encouraged freedom from English rule?",
     "type": "multiple",
     "options": [
-      "Keep any branch from becoming too powerful",
-      "Remove all courts",
-      "Make elections shorter",
-      "End all states"
+      "Paul Revere",
+      "Patrick Henry",
+      "John Adams",
+      "Dolley Madison"
     ],
-    "correct": "Keep any branch from becoming too powerful",
-    "fact": "Checks and balances let each branch stop the others from getting too strong — for example, the President can veto a bill, and Congress can override that veto.",
-    "difficulty": 3,
+    "correct": "Patrick Henry",
+    "fact": "Patrick Henry was a statesman who encouraged freedom from English rule.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-022",
@@ -337,19 +338,19 @@
   },
   {
     "id": "g3-hist-023",
-    "question": "What does “We the People” remind us of?",
+    "question": "Who was a hero and a spy during the American War for Independence?",
     "type": "multiple",
     "options": [
-      "Government power comes from the citizens",
-      "History matters",
-      "Kings rule with no limits",
-      "Maps are unnecessary"
+      "George Washington",
+      "Paul Revere",
+      "John Adams",
+      "James Armistead"
     ],
-    "correct": "Government power comes from the citizens",
-    "fact": "“We the People” in the Preamble means the government’s power comes from citizens, not from a king.",
-    "difficulty": 3,
+    "correct": "James Armistead",
+    "fact": "James Armistead was a hero and a spy during the American War for Independence.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-024",
@@ -385,19 +386,19 @@
   },
   {
     "id": "g3-hist-026",
-    "question": "The three branches of the U.S. government are…",
+    "question": "Who was a writer, an inventor, and an ambassador?",
     "type": "multiple",
     "options": [
-      "Legislative, executive, and judicial",
-      "Army, navy, and air force",
-      "Cities, towns, and farms",
-      "Kings, queens, and knights"
+      "Thomas Edison",
+      "Noah Webster",
+      "Benjamin Franklin",
+      "Benjamin Banneker"
     ],
-    "correct": "Legislative, executive, and judicial",
-    "fact": "Congress makes laws, the President carries them out, and the courts interpret them. Splitting the jobs keeps any one group from doing everything.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "civics"
+    "correct": "Benjamin Franklin",
+    "fact": "Benjamin Franklin was a writer, an inventor, and an ambassador.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-029",
@@ -417,83 +418,83 @@
   },
   {
     "id": "g3-hist-030",
-    "question": "How many branches of government?",
+    "question": "Benjamin Franklin is studied with which convention?",
     "type": "multiple",
     "options": [
-      "Five",
-      "Four",
-      "Three",
-      "Two"
+      "The Alamo",
+      "The Brooklyn Bridge",
+      "The Wilderness Road",
+      "Constitutional Convention"
     ],
-    "correct": "Three",
-    "fact": "The U.S. government has three branches — legislative, executive, and judicial — so power is shared.",
-    "difficulty": 1,
-    "tier": "foundation",
-    "category": "civics"
+    "correct": "Constitutional Convention",
+    "fact": "Benjamin Franklin is studied with the Constitutional Convention.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-031",
-    "question": "What is a natural resource example?",
+    "question": "Who was a general during the War for Independence?",
     "type": "multiple",
     "options": [
-      "Video games",
-      "Paper money",
-      "Water, trees, or soil",
-      "Plastic toys"
+      "George Washington",
+      "Ulysses S. Grant",
+      "Dwight D. Eisenhower",
+      "Chappie James"
     ],
-    "correct": "Water, trees, or soil",
-    "fact": "Natural resources come from nature: water, trees, soil, oil, and sunlight. People use them to meet needs.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "civics"
+    "correct": "George Washington",
+    "fact": "George Washington was a general during the War for Independence. He was the first president, and Mount Vernon is listed with him.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-032",
-    "question": "What is a producer (simple economics)?",
+    "question": "Which place is listed with George Washington?",
     "type": "multiple",
     "options": [
-      "someone who buys everything",
-      "a mapmaker",
-      "a weather reporter",
-      "Someone who makes goods or provides services"
+      "Monticello",
+      "Mount Vernon",
+      "Lincoln Memorial",
+      "The Alamo"
     ],
-    "correct": "Someone who makes goods or provides services",
-    "fact": "In economics, a producer makes goods or provides services — a baker, a farmer, or a nurse.",
+    "correct": "Mount Vernon",
+    "fact": "Mount Vernon is listed with George Washington.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-033",
-    "question": "What is the Supreme Court?",
+    "question": "Who was the second president?",
     "type": "multiple",
     "options": [
-      "A school cafeteria",
-      "The highest court in the United States",
-      "a weather report",
-      "a grocery list"
+      "George Washington",
+      "Thomas Jefferson",
+      "John Adams",
+      "Abraham Lincoln"
     ],
-    "correct": "The highest court in the United States",
-    "fact": "Courts help settle disagreements using laws — The highest court in the United States.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "civics"
+    "correct": "John Adams",
+    "fact": "John Adams was the second president.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-034",
-    "question": "What is bias in a source?",
+    "question": "Who was the third president?",
     "type": "multiple",
     "options": [
-      "A slant that unfairly favors one side",
-      "A glossary",
-      "A page number",
-      "A perfectly neutral list of pure facts"
+      "John Adams",
+      "Thomas Jefferson",
+      "Theodore Roosevelt",
+      "Barack Obama"
     ],
-    "correct": "A slant that unfairly favors one side",
-    "fact": "Bias is a slant that unfairly favors one side. Every source has a point of view; good readers look for missing voices and loaded words.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "civics"
+    "correct": "Thomas Jefferson",
+    "fact": "Thomas Jefferson was the third president. He is also studied with the Declaration of Independence, Monticello, and the Jefferson Memorial.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-035",
@@ -513,19 +514,19 @@
   },
   {
     "id": "g3-hist-036",
-    "question": "How many senators does each state have?",
+    "question": "Which of these places is listed with Thomas Jefferson?",
     "type": "multiple",
     "options": [
-      "3",
-      "Depends on population",
-      "1",
-      "2"
+      "Mount Vernon",
+      "The Alamo",
+      "Monticello",
+      "Plymouth Colony"
     ],
-    "correct": "2",
-    "fact": "Each state elects two senators. That is why the Senate has 100 members — 50 states × 2.",
-    "difficulty": 3,
+    "correct": "Monticello",
+    "fact": "Monticello is listed with Thomas Jefferson.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-037",
@@ -561,35 +562,35 @@
   },
   {
     "id": "g3-hist-039",
-    "question": "Which branch carries out laws?",
+    "question": "Which memorial is listed with Thomas Jefferson?",
     "type": "multiple",
     "options": [
-      "Legislative",
-      "a sports team",
-      "Executive (President)",
-      "Judicial"
+      "Lincoln Memorial",
+      "Jefferson Memorial",
+      "Mount Vernon",
+      "The Alamo"
     ],
-    "correct": "Executive (President)",
-    "fact": "The executive branch carries out laws — the president leads this branch.",
+    "correct": "Jefferson Memorial",
+    "fact": "Jefferson Memorial is listed with Thomas Jefferson.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-040",
-    "question": "Cardinal directions are…",
+    "question": "Who was an African-American inventor and a surveyor of Washington, D.C.?",
     "type": "multiple",
     "options": [
-      "North, south, east, west",
-      "Up, down, left",
-      "Red, blue, green",
-      "One, two, three"
+      "George Washington Carver",
+      "Booker T. Washington",
+      "Benjamin Banneker",
+      "Barack Obama"
     ],
-    "correct": "North, south, east, west",
-    "fact": "N, S, E, and W are the four cardinal directions on a compass.",
-    "difficulty": 1,
+    "correct": "Benjamin Banneker",
+    "fact": "Benjamin Banneker was an African-American inventor and a surveyor of Washington, D.C.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-041",
@@ -641,51 +642,51 @@
   },
   {
     "id": "g3-hist-044",
-    "question": "A citizen’s responsibilities can include…",
+    "question": "Who was a first lady who saved a portrait of George Washington during the War of 1812?",
     "type": "multiple",
     "options": [
-      "Following laws and helping the community",
-      "Ignoring rules",
-      "does not voting when grown",
-      "Hiding from neighbors"
+      "Clara Barton",
+      "Pocahontas",
+      "Amelia Earhart",
+      "Dolley Madison"
     ],
-    "correct": "Following laws and helping the community",
-    "fact": "Rights (like free speech) come with duties: obey laws, be honest, and look out for others. Older citizens also vote.",
+    "correct": "Dolley Madison",
+    "fact": "Dolley Madison was a first lady who saved a portrait of George Washington during the War of 1812.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-045",
-    "question": "What is a primary job of community helpers?",
+    "question": "Who was a pioneer of the Wilderness Road?",
     "type": "multiple",
     "options": [
-      "Help people stay safe and healthy",
-      "Make communities worse",
-      "Stop learning",
-      "Hide all rules"
+      "Daniel Boone",
+      "Thomas Edison",
+      "Peter Cartwright",
+      "William Penn"
     ],
-    "correct": "Help people stay safe and healthy",
-    "fact": "Community helpers work to keep people safe, healthy, and supported.",
-    "difficulty": 1,
+    "correct": "Daniel Boone",
+    "fact": "Daniel Boone was a pioneer of the Wilderness Road.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-046",
-    "question": "What is a national government?",
+    "question": "Daniel Boone is studied with which war?",
     "type": "multiple",
     "options": [
-      "one family",
-      "Government of the whole country",
-      "one street",
-      "one classroom"
+      "Civil War",
+      "French and Indian War",
+      "War of 1812",
+      "World War II"
     ],
-    "correct": "Government of the whole country",
-    "fact": "The U.S. government divides power so no single part controls everything — Government of the whole country.",
+    "correct": "French and Indian War",
+    "fact": "Daniel Boone is studied with the French and Indian War.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-047",
@@ -721,67 +722,67 @@
   },
   {
     "id": "g3-hist-049",
-    "question": "The President lives and works in…",
+    "question": "Who was a circuit-riding preacher during the expansion of America?",
     "type": "multiple",
     "options": [
-      "The White House in Washington, D.C.",
-      "The U.S. Capitol",
-      "Mount Rushmore",
-      "Independence Hall"
+      "Thomas Edison",
+      "Peter Cartwright",
+      "Emily Roebling",
+      "Clara Barton"
     ],
-    "correct": "The White House in Washington, D.C.",
-    "fact": "Every President since John Adams has lived at 1600 Pennsylvania Avenue. The Capitol, nearby, is where Congress meets.",
+    "correct": "Peter Cartwright",
+    "fact": "Peter Cartwright was a circuit-riding preacher during the expansion of America.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-050",
-    "question": "Who were the Pilgrims (simple)?",
+    "question": "Who were explorers of the Louisiana Purchase?",
     "type": "multiple",
     "options": [
-      "inventors of airplanes",
-      "modern astronauts",
-      "Civil War generals",
-      "Early English settlers seeking religious freedom"
+      "Daniel Boone",
+      "Orville and Wilbur Wright",
+      "Lewis and Clark",
+      "John Glenn and Neil Armstrong"
     ],
-    "correct": "Early English settlers seeking religious freedom",
-    "fact": "The Pilgrims sailed on the Mayflower in 1620 seeking a new home — Early English settlers seeking religious freedom.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "civics"
+    "correct": "Lewis and Clark",
+    "fact": "Lewis and Clark were explorers of the Louisiana Purchase.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-051",
-    "question": "House of Representatives seats depend mainly on…",
+    "question": "Who was a guide and interpreter for the Lewis and Clark expedition?",
     "type": "multiple",
     "options": [
-      "Equal number for every state",
-      "State population",
-      "Ocean coastline length",
-      "Number of mountains"
+      "Emily Roebling",
+      "Sacagawea",
+      "Clara Barton",
+      "Laura Ingalls Wilder"
     ],
-    "correct": "State population",
-    "fact": "The House of Representatives is part of Congress; states send representatives based on population.",
-    "difficulty": 3,
+    "correct": "Sacagawea",
+    "fact": "Sacagawea was a guide and interpreter for the Lewis and Clark expedition.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-052",
-    "question": "What is Mount Rushmore?",
+    "question": "Who is studied for an American dictionary?",
     "type": "multiple",
     "options": [
-      "A ship",
-      "a sports team",
-      "A battlefield",
-      "A mountain with four presidents carved on it"
+      "Benjamin Franklin",
+      "Noah Webster",
+      "Thomas Jefferson",
+      "Benjamin Banneker"
     ],
-    "correct": "A mountain with four presidents carved on it",
-    "fact": "Mount Rushmore shows carved faces of U.S. presidents in South Dakota.",
-    "difficulty": 1,
-    "tier": "foundation",
-    "category": "civics"
+    "correct": "Noah Webster",
+    "fact": "Noah Webster is studied for The Blue-Backed Speller and an American dictionary.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-053",
@@ -801,67 +802,67 @@
   },
   {
     "id": "g3-hist-054",
-    "question": "What is culture (simple)?",
+    "question": "Which speller is listed with Noah Webster?",
     "type": "multiple",
     "options": [
-      "Shared ways of life like food, language, and traditions",
-      "one sport",
-      "one weather type",
-      "one toy brand"
+      "The Declaration of Independence",
+      "The Blue-Backed Speller",
+      "I Have a Dream",
+      "Mount Vernon"
     ],
-    "correct": "Shared ways of life like food, language, and traditions",
-    "fact": "Culture is a group’s shared way of life — food, language, beliefs, arts, and traditions passed from one generation to the next.",
+    "correct": "The Blue-Backed Speller",
+    "fact": "The Blue-Backed Speller is listed with Noah Webster.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-055",
-    "question": "What do we call the first ten amendments?",
+    "question": "Who were well-loved American authors during the expansion of America?",
     "type": "multiple",
     "options": [
-      "The Magna Carta",
-      "The Bill of Rights",
-      "The Federalist Papers",
-      "The Declaration"
+      "Lewis and Clark",
+      "John Greenleaf Whittier and Louisa May Alcott",
+      "Orville and Wilbur Wright",
+      "Jim Thorpe and Jesse Owens"
     ],
-    "correct": "The Bill of Rights",
-    "fact": "The Bill of Rights is the first ten amendments — it protects freedoms like speech, religion, and fair trials.",
+    "correct": "John Greenleaf Whittier and Louisa May Alcott",
+    "fact": "John Greenleaf Whittier and Louisa May Alcott were well-loved American authors during the expansion of America.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-056",
-    "question": "What is citizenship?",
+    "question": "Who were pioneering soldiers and leaders studied with the Alamo?",
     "type": "multiple",
     "options": [
-      "Owning a video game",
-      "Belonging to a country with rights and responsibilities",
-      "Knowing a secret handshake",
-      "Having a bicycle"
+      "Robert E. Lee and Ulysses S. Grant",
+      "Lewis and Clark",
+      "Davy Crockett and Sam Houston",
+      "George Washington"
     ],
-    "correct": "Belonging to a country with rights and responsibilities",
-    "fact": "A citizen is a legal member of a country with rights and responsibilities like voting and following laws.",
+    "correct": "Davy Crockett and Sam Houston",
+    "fact": "Davy Crockett and Sam Houston were pioneering soldiers and leaders studied with the Alamo.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-057",
-    "question": "What makes a website more trustworthy?",
+    "question": "Who was the 16th president?",
     "type": "multiple",
     "options": [
-      "No sources at all",
-      "Clear author, date, evidence, and limited bias",
-      "opinions with no facts",
-      "bright colors and ads"
+      "Theodore Roosevelt",
+      "Dwight D. Eisenhower",
+      "Abraham Lincoln",
+      "Ronald Reagan"
     ],
-    "correct": "Clear author, date, evidence, and limited bias",
-    "fact": "A more trustworthy site names its author, shows a date, gives evidence, and does not hide strong bias. Anyone can post online — check those clues.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "civics"
+    "correct": "Abraham Lincoln",
+    "fact": "Abraham Lincoln was the 16th president.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-058",
@@ -929,67 +930,67 @@
   },
   {
     "id": "g3-hist-062",
-    "question": "What is a timeline used for?",
+    "question": "What happened to Abraham Lincoln?",
     "type": "multiple",
     "options": [
-      "Putting events in order",
-      "Coloring",
-      "Naming pets",
-      "a sports team"
+      "He invented the telephone",
+      "He was assassinated",
+      "He flew across the Atlantic",
+      "He founded Pennsylvania"
     ],
-    "correct": "Putting events in order",
-    "fact": "A timeline shows events in the order they happened from earlier to later.",
-    "difficulty": 1,
-    "tier": "foundation",
-    "category": "civics"
+    "correct": "He was assassinated",
+    "fact": "Abraham Lincoln was assassinated.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-063",
-    "question": "What does recycling do for shared community resources?",
+    "question": "Which memorial is listed with Abraham Lincoln?",
     "type": "multiple",
     "options": [
-      "It reuses materials and reduces waste",
-      "It erases history books",
-      "It bans all helpers",
-      "It creates more pollution on purpose"
+      "Jefferson Memorial",
+      "Mount Vernon",
+      "Brooklyn Bridge",
+      "Lincoln Memorial"
     ],
-    "correct": "It reuses materials and reduces waste",
-    "fact": "Recycling reuses materials so communities throw away less and save resources — old bottles can become new ones.",
+    "correct": "Lincoln Memorial",
+    "fact": "Lincoln Memorial is listed with Abraham Lincoln.",
     "difficulty": 1,
     "tier": "foundation",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-064",
-    "question": "How many branches of U.S. government are there?",
+    "question": "Abraham Lincoln is studied with which war?",
     "type": "multiple",
     "options": [
-      "One",
-      "Four",
-      "Two",
-      "Three"
+      "The French and Indian War",
+      "The Civil War",
+      "The War of 1812",
+      "The Vietnam War"
     ],
-    "correct": "Three",
-    "fact": "The U.S. government has three branches — legislative, executive, and judicial — so power is shared, not piled on one person.",
+    "correct": "The Civil War",
+    "fact": "The Civil War is a war Abraham Lincoln is studied with.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-065",
-    "question": "Freedom of speech and religion are protected by…",
+    "question": "Abraham Lincoln ended what?",
     "type": "multiple",
     "options": [
-      "a sports rulebook",
-      "a school lunch menu",
-      "a weather app",
-      "The First Amendment (Bill of Rights)"
+      "The telephone",
+      "The airplane",
+      "Slavery",
+      "The dictionary"
     ],
-    "correct": "The First Amendment (Bill of Rights)",
-    "fact": "Freedom of speech means people may share ideas without the government choosing their words. It is one of the First Amendment freedoms.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "civics"
+    "correct": "Slavery",
+    "fact": "Slavery is what Abraham Lincoln ended.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-066",
@@ -1009,19 +1010,19 @@
   },
   {
     "id": "g3-hist-067",
-    "question": "Regions can be grouped by…",
+    "question": "Who were generals during the Civil War?",
     "type": "multiple",
     "options": [
-      "one letter of the alphabet",
-      "Shared features like climate or culture",
-      "shoe size",
-      "A mountain"
+      "Robert E. Lee and Ulysses S. Grant",
+      "George Washington",
+      "Dwight D. Eisenhower",
+      "Lewis and Clark"
     ],
-    "correct": "Shared features like climate or culture",
-    "fact": "Regions group places that share features, such as climate, language, or landforms. “The Southwest” is a region, not one state.",
+    "correct": "Robert E. Lee and Ulysses S. Grant",
+    "fact": "Robert E. Lee and Ulysses S. Grant were generals during the Civil War.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-068",
@@ -1073,19 +1074,19 @@
   },
   {
     "id": "g3-hist-071",
-    "question": "What is a consumer (simple economics)?",
+    "question": "Who is studied with the American Red Cross Society?",
     "type": "multiple",
     "options": [
-      "A mountain",
-      "A factory machine",
-      "A pencil",
-      "Someone who buys or uses goods and services"
+      "Dolley Madison",
+      "Clara Barton",
+      "Emily Roebling",
+      "Amelia Earhart"
     ],
-    "correct": "Someone who buys or uses goods and services",
-    "fact": "A consumer is someone who buys or uses goods and services. When you buy lunch or use a library, you are a consumer.",
+    "correct": "Clara Barton",
+    "fact": "Clara Barton is studied with the American Red Cross Society. She is called Angel of the Battlefield.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-072",
@@ -1105,35 +1106,35 @@
   },
   {
     "id": "g3-hist-073",
-    "question": "What is a landform example?",
+    "question": "Clara Barton is called what?",
     "type": "multiple",
     "options": [
-      "a sports team",
-      "Mountain, valley, or plain",
-      "a weather report",
-      "a grocery list"
+      "First lady",
+      "Angel of the Battlefield",
+      "Circuit-riding preacher",
+      "Pioneering astronaut"
     ],
-    "correct": "Mountain, valley, or plain",
-    "fact": "A landform is a natural shape of the land — a mountain, valley, plain, plateau, or peninsula.",
-    "difficulty": 1,
-    "tier": "foundation",
-    "category": "civics"
+    "correct": "Angel of the Battlefield",
+    "fact": "Clara Barton is called Angel of the Battlefield.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "us"
   },
   {
     "id": "g3-hist-074",
-    "question": "Why do people trade?",
+    "question": "Who was a preacher and an evangelist?",
     "type": "multiple",
     "options": [
-      "To erase history",
-      "To get goods and services they need or want",
-      "To stop communities",
-      "To ban maps"
+      "Thomas Edison",
+      "Clara Barton",
+      "D. L. Moody",
+      "Emily Roebling"
     ],
-    "correct": "To get goods and services they need or want",
-    "fact": "People trade to get goods or services they do not make themselves — To get goods and services they need or want.",
+    "correct": "D. L. Moody",
+    "fact": "D. L. Moody was a preacher and an evangelist.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-075",
@@ -1153,19 +1154,19 @@
   },
   {
     "id": "g3-hist-077",
-    "question": "The Mayflower Compact (1620) was important because the settlers agreed to…",
+    "question": "Who do we learn about with the Brooklyn Bridge?",
     "type": "multiple",
     "options": [
-      "Make and follow rules for their own colony",
-      "Elect a king of England",
-      "Return to the Netherlands at once",
-      "Join the Union army"
+      "Alexander Graham Bell",
+      "Clara Barton",
+      "Emily Roebling",
+      "Dolley Madison"
     ],
-    "correct": "Make and follow rules for their own colony",
-    "fact": "Before landing, Mayflower passengers promised to form a “civil body politic” and obey laws they made together — an early written agreement to self-govern.",
+    "correct": "Emily Roebling",
+    "fact": "We learn about Emily Roebling with the Brooklyn Bridge.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-078",
@@ -1185,35 +1186,35 @@
   },
   {
     "id": "g3-hist-079",
-    "question": "In economics, a want is different from a need because…",
+    "question": "Who is studied as an inventor of the telephone?",
     "type": "multiple",
     "options": [
-      "You would like it, but you can live without it",
-      "It is required to stay alive",
-      "It is usually free",
-      "Governments have wants"
+      "Thomas Edison",
+      "Alexander Graham Bell",
+      "Benjamin Franklin",
+      "Orville and Wilbur Wright"
     ],
-    "correct": "You would like it, but you can live without it",
-    "fact": "Food and shelter are needs. A new video game is a want. Families budget because they cannot buy every want.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "civics"
+    "correct": "Alexander Graham Bell",
+    "fact": "Alexander Graham Bell is studied as an inventor of the telephone.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-080",
-    "question": "What is the Bill of Rights mainly about?",
+    "question": "Who was an inventor of the battery and the light bulb?",
     "type": "multiple",
     "options": [
-      "Listing state capitals",
-      "Counting mountains",
-      "Naming rivers",
-      "Protecting important freedoms"
+      "Alexander Graham Bell",
+      "Benjamin Franklin",
+      "Thomas Edison",
+      "George Washington Carver"
     ],
-    "correct": "Protecting important freedoms",
-    "fact": "The Bill of Rights is the first ten amendments — it protects freedoms like speech, religion, and fair trials.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "civics"
+    "correct": "Thomas Edison",
+    "fact": "Thomas Edison was an inventor of the battery and the light bulb.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-081",
@@ -1233,35 +1234,35 @@
   },
   {
     "id": "g3-hist-082",
-    "question": "How can Congress respond to a veto?",
+    "question": "Who was a teacher and the founder of Tuskegee Institute?",
     "type": "multiple",
     "options": [
-      "Appoint a king",
-      "a sports team",
-      "Delete the courts",
-      "Override with a two-thirds vote in both houses"
+      "George Washington Carver",
+      "Benjamin Banneker",
+      "Booker T. Washington",
+      "Martin Luther King Jr."
     ],
-    "correct": "Override with a two-thirds vote in both houses",
-    "fact": "Congress is the lawmaking branch of the U.S. government with the Senate and House.",
-    "difficulty": 3,
+    "correct": "Booker T. Washington",
+    "fact": "Booker T. Washington was a teacher and the founder of Tuskegee Institute.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-083",
-    "question": "What does saving money allow someone to do later?",
+    "question": "Who was a soldier and the 26th president?",
     "type": "multiple",
     "options": [
-      "Pay for a need or goal in the future",
-      "Throw money away",
-      "End every kind of trade",
-      "Hide learning from others"
+      "George Washington",
+      "Theodore Roosevelt",
+      "Abraham Lincoln",
+      "Dwight D. Eisenhower"
     ],
-    "correct": "Pay for a need or goal in the future",
-    "fact": "Saving money means keeping some now so you can pay for a need or goal later — a bike, an emergency, or college.",
-    "difficulty": 1,
+    "correct": "Theodore Roosevelt",
+    "fact": "Theodore Roosevelt was a soldier and the 26th president.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-084",
@@ -1281,35 +1282,35 @@
   },
   {
     "id": "g3-hist-085",
-    "question": "Which branch makes laws?",
+    "question": "Who was a baseball player and an evangelist?",
     "type": "multiple",
     "options": [
-      "Legislative (Congress)",
-      "Judicial",
-      "Military",
-      "Executive"
+      "Billy Sunday",
+      "Laura Ingalls Wilder",
+      "Emily Roebling",
+      "John Adams"
     ],
-    "correct": "Legislative (Congress)",
-    "fact": "The legislative branch makes laws — Congress is the legislative branch.",
+    "correct": "Billy Sunday",
+    "fact": "Billy Sunday was a baseball player and an evangelist.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-086",
-    "question": "What is scarcity (simple)?",
+    "question": "Who was an author of stories about pioneer life in the Midwest?",
     "type": "multiple",
     "options": [
-      "rainy days",
-      "Having unlimited everything",
-      "Not having enough of something for everyone who wants it",
-      "wanting anything"
+      "Clara Barton",
+      "Laura Ingalls Wilder",
+      "Amelia Earhart",
+      "Dolley Madison"
     ],
-    "correct": "Not having enough of something for everyone who wants it",
-    "fact": "Scarcity means there is not enough of something for everyone who wants it. That is why people have to choose and budget.",
-    "difficulty": 3,
+    "correct": "Laura Ingalls Wilder",
+    "fact": "Laura Ingalls Wilder was an author of stories about pioneer life in the Midwest.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-087",
@@ -1345,35 +1346,35 @@
   },
   {
     "id": "g3-hist-090",
-    "question": "Goods are…",
+    "question": "Who were inventors of the airplane?",
     "type": "multiple",
     "options": [
-      "Things people make or grow to use or sell",
-      "Feelings",
-      "Invisible wishes",
-      "A mountain"
+      "Thomas Edison",
+      "Alexander Graham Bell",
+      "John Glenn and Neil Armstrong",
+      "Orville and Wilbur Wright"
     ],
-    "correct": "Things people make or grow to use or sell",
-    "fact": "Goods are things people make or grow to use or sell, like food or clothing.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "civics"
+    "correct": "Orville and Wilbur Wright",
+    "fact": "Orville and Wilbur Wright were inventors of the airplane.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-091",
-    "question": "A governor usually leads a…",
+    "question": "Who was an inventor and the director of agriculture at Tuskegee Institute?",
     "type": "multiple",
     "options": [
-      "Classroom",
-      "Single house",
-      "State",
-      "Sports team"
+      "Booker T. Washington",
+      "George Washington Carver",
+      "Benjamin Banneker",
+      "Thomas Edison"
     ],
-    "correct": "State",
-    "fact": "A U.S. state has its own government and capital city but is part of the United States.",
+    "correct": "George Washington Carver",
+    "fact": "George Washington Carver was an inventor and the director of agriculture at Tuskegee Institute.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-092",
@@ -1473,19 +1474,19 @@
   },
   {
     "id": "g3-hist-098",
-    "question": "What can the President do to a bill he disagrees with?",
+    "question": "Who were Olympic athletes?",
     "type": "multiple",
     "options": [
-      "Veto it",
-      "Delete the Constitution",
-      "Elect a king",
-      "Ignore Congress with no process"
+      "Orville and Wilbur Wright",
+      "Jim Thorpe and Jesse Owens",
+      "Lewis and Clark",
+      "Billy Sunday"
     ],
-    "correct": "Veto it",
-    "fact": "If the President disagrees with a bill, he or she can veto it — send it back to Congress unsigned.",
+    "correct": "Jim Thorpe and Jesse Owens",
+    "fact": "Jim Thorpe and Jesse Owens were Olympic athletes.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-099",
@@ -1537,19 +1538,19 @@
   },
   {
     "id": "g3-hist-102",
-    "question": "What was the Mayflower?",
+    "question": "Who were missionaries to the Quechua?",
     "type": "multiple",
     "options": [
-      "A mountain",
-      "A court building",
-      "A ship that brought Pilgrims in 1620",
-      "A type of flag"
+      "David Brainerd",
+      "D. L. Moody",
+      "Jim and Elisabeth Elliot",
+      "Peter Cartwright"
     ],
-    "correct": "A ship that brought Pilgrims in 1620",
-    "fact": "The Pilgrims sailed on the Mayflower in 1620 seeking a new home — A ship that brought Pilgrims in 1620.",
+    "correct": "Jim and Elisabeth Elliot",
+    "fact": "Jim and Elisabeth Elliot were missionaries to the Quechua.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-103",
@@ -1585,19 +1586,19 @@
   },
   {
     "id": "g3-hist-105",
-    "question": "What is a capital resource example?",
+    "question": "Who was a general and the 34th president?",
     "type": "multiple",
     "options": [
-      "Tools and machines used to make things",
-      "feelings",
-      "a state capital",
-      "a sports team"
+      "Theodore Roosevelt",
+      "George Washington",
+      "Dwight D. Eisenhower",
+      "Ulysses S. Grant"
     ],
-    "correct": "Tools and machines used to make things",
-    "fact": "Capital resources are tools, machines, and buildings used to make other things — a tractor, a factory, or a laptop.",
-    "difficulty": 3,
+    "correct": "Dwight D. Eisenhower",
+    "fact": "Dwight D. Eisenhower was a general and the 34th president.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-106",
@@ -1618,35 +1619,35 @@
   },
   {
     "id": "g3-hist-107",
-    "question": "What is a symbol?",
+    "question": "Who was a pilot and the first woman to fly across the Atlantic Ocean?",
     "type": "multiple",
     "options": [
-      "a number with no story",
-      "Something that stands for an idea or group",
-      "Nothing",
-      "a blank page"
+      "Chappie James",
+      "Orville and Wilbur Wright",
+      "Amelia Earhart",
+      "Emily Roebling"
     ],
-    "correct": "Something that stands for an idea or group",
-    "fact": "A symbol is something that stands for a bigger idea or group — a flag can stand for a country, a heart for love.",
-    "difficulty": 1,
+    "correct": "Amelia Earhart",
+    "fact": "Amelia Earhart was a pilot and the first woman to fly across the Atlantic Ocean.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-108",
-    "question": "What is a primary source example?",
+    "question": "Who is named with Martin Luther King Jr.?",
     "type": "multiple",
     "options": [
-      "A made-up story",
-      "A letter or photo from the time",
-      "A textbook summary written later",
-      "A rumor with no evidence"
+      "Emily Roebling",
+      "Rosa Parks",
+      "Clara Barton",
+      "Dolley Madison"
     ],
-    "correct": "A letter or photo from the time",
-    "fact": "A primary source was created at the time: a letter, photo, diary, speech, or artifact from the event itself.",
-    "difficulty": 3,
+    "correct": "Rosa Parks",
+    "fact": "Rosa Parks is named with Martin Luther King Jr.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-109",
@@ -1666,19 +1667,19 @@
   },
   {
     "id": "g3-hist-110",
-    "question": "Why are both local and national governments useful?",
+    "question": "Which words about segregation are listed with Martin Luther King Jr.?",
     "type": "multiple",
     "options": [
-      "History is optional",
-      "They handle different community needs",
-      "one level should exist",
-      "Maps replace all laws"
+      "Slavery ends",
+      "Segregation ends",
+      "The French and Indian War",
+      "New technology"
     ],
-    "correct": "They handle different community needs",
-    "fact": "The U.S. government divides power so no single part controls everything — They handle different community needs.",
-    "difficulty": 3,
+    "correct": "Segregation ends",
+    "fact": "Segregation ends is listed with Martin Luther King Jr.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-111",
@@ -1730,19 +1731,19 @@
   },
   {
     "id": "g3-hist-114",
-    "question": "How long is one presidential term?",
+    "question": "Who were pioneering astronauts?",
     "type": "multiple",
     "options": [
-      "2 years",
-      "6 years",
-      "8 years",
-      "4 years"
+      "Orville and Wilbur Wright",
+      "Amelia Earhart",
+      "John Glenn and Neil Armstrong",
+      "Chappie James"
     ],
-    "correct": "4 years",
-    "fact": "One presidential term is four years. The 22nd Amendment later limited a president to two elected terms.",
-    "difficulty": 1,
+    "correct": "John Glenn and Neil Armstrong",
+    "fact": "John Glenn and Neil Armstrong were pioneering astronauts.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-115",
@@ -1756,6 +1757,7 @@
     ],
     "correct": "The city where state government works",
     "fact": "A U.S. state has its own government and capital city but is part of the United States.",
+    "wrongFact": "A state capital is the city where the state government works.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "geography",
@@ -1763,35 +1765,35 @@
   },
   {
     "id": "g3-hist-116",
-    "question": "What is climate vs weather (simple)?",
+    "question": "Who was a governor and the 40th president?",
     "type": "multiple",
     "options": [
-      "Climate is today’s hour",
-      "Weather is day-to-day; climate is the usual pattern over time",
-      "They mean exactly the same",
-      "Weather changes"
+      "Theodore Roosevelt",
+      "Barack Obama",
+      "Ronald Reagan",
+      "George W. Bush"
     ],
-    "correct": "Weather is day-to-day; climate is the usual pattern over time",
-    "fact": "Weather is what the air is doing today (rain or sun). Climate is the usual pattern over many years (a desert climate is usually dry).",
-    "difficulty": 3,
+    "correct": "Ronald Reagan",
+    "fact": "Ronald Reagan was a governor and the 40th president.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-117",
-    "question": "What does the First Amendment protect?",
+    "question": "Which saying is listed with Ronald Reagan?",
     "type": "multiple",
     "options": [
-      "voting age rules",
-      "Speech, religion, press, assembly, petition",
-      "state borders",
-      "the right to a fair trial"
+      "I Have a Dream",
+      "Tear Down This Wall",
+      "Make America Great Again",
+      "The Blue-Backed Speller"
     ],
-    "correct": "Speech, religion, press, assembly, petition",
-    "fact": "The First Amendment protects five freedoms: speech, religion, the press, assembly, and petitioning the government.",
+    "correct": "Tear Down This Wall",
+    "fact": "Tear Down This Wall is a saying listed with Ronald Reagan.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-118",
@@ -1876,35 +1878,35 @@
   },
   {
     "id": "g3-hist-123",
-    "question": "What is a democracy (kid definition)?",
+    "question": "Who was a pilot during World War II, the Korean War, and the Vietnam War?",
     "type": "multiple",
     "options": [
-      "No rules at all",
-      "soldiers make every rule",
-      "A government where people have a voice",
-      "Rule by one king with no limits"
+      "Amelia Earhart",
+      "Dwight D. Eisenhower",
+      "Chappie James",
+      "George Washington"
     ],
-    "correct": "A government where people have a voice",
-    "fact": "A democracy is a system where citizens have a voice in choosing leaders and making decisions.",
+    "correct": "Chappie James",
+    "fact": "Chappie James was a pilot during World War II, the Korean War, and the Vietnam War.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-124",
-    "question": "What do “We the People” emphasize?",
+    "question": "Chappie James is listed as what kind of general?",
     "type": "multiple",
     "options": [
-      "Power of government comes from citizens",
-      "Maps are illegal",
-      "Kings rule without limits",
-      "History is banned"
+      "A Civil War general",
+      "A 4-Star General",
+      "A Pilgrim leader",
+      "A first president"
     ],
-    "correct": "Power of government comes from citizens",
-    "fact": "“We the People” in the Preamble means the government’s power comes from citizens, not from a king.",
+    "correct": "A 4-Star General",
+    "fact": "A 4-Star General is how Chappie James is listed.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-125",
@@ -1924,19 +1926,19 @@
   },
   {
     "id": "g3-hist-126",
-    "question": "What is a ballot?",
+    "question": "Who was president during 9/11?",
     "type": "multiple",
     "options": [
-      "A way to record a vote",
-      "A sports ball",
-      "A weather tool",
-      "A type of sandwich"
+      "Barack Obama",
+      "Ronald Reagan",
+      "George W. Bush",
+      "Abraham Lincoln"
     ],
-    "correct": "A way to record a vote",
-    "fact": "A ballot is the paper or screen you use to record your vote in an election.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "civics"
+    "correct": "George W. Bush",
+    "fact": "George W. Bush was president during 9/11.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-127",
@@ -1956,19 +1958,19 @@
   },
   {
     "id": "g3-hist-128",
-    "question": "Services are…",
+    "question": "Which war is listed with George W. Bush?",
     "type": "multiple",
     "options": [
-      "Helpful work people do for others",
-      "Toys on a shelf",
-      "Apples in a basket",
-      "Cars in a lot"
+      "Civil War",
+      "War on Terror",
+      "Vietnam War",
+      "French and Indian War"
     ],
-    "correct": "Helpful work people do for others",
-    "fact": "Services are helpful work people do for others, like teaching or fixing cars.",
+    "correct": "War on Terror",
+    "fact": "War on Terror is listed with George W. Bush.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-129",
@@ -2004,35 +2006,35 @@
   },
   {
     "id": "g3-hist-131",
-    "question": "What is a local government?",
+    "question": "Which words about technology are listed with George W. Bush?",
     "type": "multiple",
     "options": [
-      "Government of the whole world",
-      "a game scoreboard",
-      "a classroom pet rule",
-      "Government of a city/town/county"
+      "The telephone",
+      "The light bulb",
+      "New technology",
+      "The airplane"
     ],
-    "correct": "Government of a city/town/county",
-    "fact": "The U.S. government divides power so no single part controls everything — Government of a city/town/county.",
+    "correct": "New technology",
+    "fact": "New technology is listed with George W. Bush.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-132",
-    "question": "What is a claim in argument writing?",
+    "question": "Who was the first African-American president?",
     "type": "multiple",
     "options": [
-      "The writer’s main position",
-      "a heading",
-      "A page number",
-      "a quotation mark"
+      "Booker T. Washington",
+      "Benjamin Banneker",
+      "George Washington Carver",
+      "Barack Obama"
     ],
-    "correct": "The writer’s main position",
-    "fact": "A claim is the writer’s main position — the point they want you to accept, which they then support with reasons and evidence.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "civics"
+    "correct": "Barack Obama",
+    "fact": "Barack Obama was the first African-American president.",
+    "difficulty": 1,
+    "tier": "foundation",
+    "category": "us"
   },
   {
     "id": "g3-hist-133",
@@ -2068,35 +2070,35 @@
   },
   {
     "id": "g3-hist-135",
-    "question": "A mayor usually leads a…",
+    "question": "Which law is listed with Barack Obama?",
     "type": "multiple",
     "options": [
-      "one school",
-      "Whole country alone",
-      "City or town",
-      "Whole world alone"
+      "The Bill of Rights",
+      "Patient Protection and Affordable Care Act",
+      "The Declaration of Independence",
+      "The Blue-Backed Speller"
     ],
-    "correct": "City or town",
-    "fact": "A mayor often helps lead a city and works with the city council.",
+    "correct": "Patient Protection and Affordable Care Act",
+    "fact": "The Patient Protection and Affordable Care Act is listed with Barack Obama.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-fill001",
-    "question": "The 19th Amendment (1920) is remembered because it…",
+    "question": "Barack Obama appointed which justice?",
     "type": "multiple",
     "options": [
-      "Guaranteed women the right to vote nationwide",
-      "Abolished slavery",
-      "Limited presidents to two terms",
-      "Created the Supreme Court"
+      "A 4-Star General",
+      "A Pilgrim leader",
+      "First Hispanic Supreme Court Justice",
+      "The first president"
     ],
-    "correct": "Guaranteed women the right to vote nationwide",
-    "fact": "After decades of suffrage work, the 19th Amendment said states could not deny the vote because of sex. It was ratified in 1920.",
+    "correct": "First Hispanic Supreme Court Justice",
+    "fact": "Barack Obama appointed the First Hispanic Supreme Court Justice.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-fill002",
@@ -2132,35 +2134,35 @@
   },
   {
     "id": "g3-hist-fill004",
-    "question": "The first ten amendments are called…",
+    "question": "Which saying is listed with Donald J. Trump?",
     "type": "multiple",
     "options": [
-      "The Bill of Rights",
-      "The Declaration",
-      "The Preamble",
-      "The Articles of Confederation"
+      "Tear Down This Wall",
+      "I Have a Dream",
+      "Make America Great Again",
+      "Angel of the Battlefield"
     ],
-    "correct": "The Bill of Rights",
-    "fact": "The Bill of Rights (1791) lists freedoms such as speech, religion, and a fair trial so government cannot take them away.",
+    "correct": "Make America Great Again",
+    "fact": "Make America Great Again is a saying listed with Donald J. Trump.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "g3-hist-fill005",
-    "question": "A mayor is usually the leader of a…",
+    "question": "Which reform is listed with Donald J. Trump?",
     "type": "multiple",
     "options": [
-      "Supreme Court",
-      "foreign army",
-      "school cafeteria",
-      "City or town"
+      "A new dictionary",
+      "The telephone",
+      "The airplane",
+      "Immigration reform"
     ],
-    "correct": "City or town",
-    "fact": "Mayors lead local government. Governors lead states; the President leads the nation.",
+    "correct": "Immigration reform",
+    "fact": "Immigration reform is listed with Donald J. Trump.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "civics"
+    "category": "us"
   },
   {
     "id": "grade3-history-geography-007",

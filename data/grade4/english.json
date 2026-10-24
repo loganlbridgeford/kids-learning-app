@@ -49,32 +49,32 @@
   },
   {
     "id": "g4-eng-006",
-    "question": "Thesis statement is…",
+    "question": "A complex sentence has…",
     "type": "multiple",
     "options": [
-      "A citation",
-      "Main claim of an essay",
-      "Just a title",
-      "a run-on sentence"
+      "An independent clause and a dependent clause",
+      "Two fragments",
+      "One word",
+      "A list of nouns"
     ],
-    "correct": "Main claim of an essay",
-    "fact": "A thesis is the main claim of an essay — one clear sentence that says what you will prove or explain.",
+    "correct": "An independent clause and a dependent clause",
+    "fact": "A complex sentence has an independent clause and a dependent clause. The dependent part cannot stand alone.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g4-eng-007",
-    "question": "Plagiarism is…",
+    "question": "Which word is a linking verb in “The soup is hot”?",
     "type": "multiple",
     "options": [
-      "Using others’ words/ideas without credit",
-      "Summarizing with attribution",
-      "Writing original ideas",
-      "Citing sources correctly"
+      "is",
+      "soup",
+      "hot",
+      "The"
     ],
-    "correct": "Using others’ words/ideas without credit",
-    "fact": "Plagiarism is using others’ words or ideas without credit. Always quote or paraphrase and name the source.",
+    "correct": "is",
+    "fact": "Is is a linking verb here. It links the soup to the word hot.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -97,16 +97,16 @@
   },
   {
     "id": "g4-eng-010",
-    "question": "Appositive example idea…",
+    "question": "Which word is a preposition in “The book is under the desk”?",
     "type": "multiple",
     "options": [
-      "A pure adverb",
-      "A noun phrase renaming another noun",
-      "A conjunction",
-      "a run-on sentence"
+      "under",
+      "book",
+      "is",
+      "desk"
     ],
-    "correct": "A noun phrase renaming another noun",
-    "fact": "An appositive renames a noun sitting next to it: my cousin, a soccer player.",
+    "correct": "under",
+    "fact": "Under is a preposition. It shows where the book is.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "parts"
@@ -279,8 +279,8 @@
       "we Went to the Park.",
       "we went to the park",
       "Went we to the park",
-      "a run-on sentence",
-      "a fragment",
+      "A letter",
+      "A number",
       "We went to the park."
     ],
     "correct": "We went to the park.",
@@ -361,10 +361,10 @@
       "punctuation",
       "A phrase whose meaning isn't literal",
       "a syllable",
-      "a run-on sentence"
+      "A letter"
     ],
     "correct": "A phrase whose meaning isn't literal",
-    "fact": "Literal language means exactly what the words say — “the sky is blue” is literal.",
+    "fact": "An idiom does not mean the words by themselves. “Break a leg” means good luck.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -428,7 +428,7 @@
       "Cat and dog"
     ],
     "correct": "Two and too",
-    "fact": "Homophones sound alike but differ in spelling and meaning — “their,” “there,” and “they're.”",
+    "fact": "Two and too sound the same. Two is a number. Too means also. They are homophones.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -568,7 +568,7 @@
     "options": [
       "one word",
       "Two fragments",
-      "a run-on sentence",
+      "A letter",
       "Independent + dependent clause"
     ],
     "correct": "Independent + dependent clause",
@@ -595,16 +595,16 @@
   },
   {
     "id": "g4-eng-044",
-    "question": "Subordinating conjunction example?",
+    "question": "Which conjunction shows a difference?",
     "type": "multiple",
     "options": [
-      "a run-on sentence",
-      "Because",
-      "But as coordinating",
-      "a fragment"
+      "but",
+      "and",
+      "or",
+      "the"
     ],
-    "correct": "Because",
-    "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
+    "correct": "but",
+    "fact": "But shows a difference. And adds. Or offers a choice.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -620,7 +620,7 @@
       "A novel"
     ],
     "correct": "An incomplete sentence",
-    "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
+    "fact": "A fragment is an incomplete sentence. It is missing a subject, a verb, or a finished thought.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -825,12 +825,12 @@
     "type": "multiple",
     "options": [
       "A math problem",
-      "a run-on sentence",
-      "a fragment",
+      "A letter",
+      "A number",
       "Someone is talking"
     ],
     "correct": "Someone is talking",
-    "fact": "“Someone is talking” is the correct punctuation or sentence fix for “What do quotation marks often show?”",
+    "fact": "Quotation marks show that someone is talking. They go around the exact words.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -906,7 +906,7 @@
     "options": [
       "a preposition",
       "Who or what the sentence is about",
-      "a run-on sentence",
+      "A letter",
       "the end mark"
     ],
     "correct": "Who or what the sentence is about",
@@ -923,7 +923,7 @@
       "A place",
       "Possession",
       "They are",
-      "a run-on sentence"
+      "A letter"
     ],
     "correct": "Possession",
     "fact": "Their is a possessive pronoun — it means belonging to them. There is a place; they’re means they are.",
@@ -977,7 +977,8 @@
     "fact": "Use “reads” here — it makes the sentence grammatically correct.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "sentences"
+    "category": "sentences",
+    "wrongFact": "She is one person. Reads tells what she does now."
   },
   {
     "id": "g4-eng-071",
@@ -1017,7 +1018,7 @@
     "type": "multiple",
     "options": [
       "She is my friend.",
-      "a run-on sentence",
+      "A letter",
       "she is my friend",
       "my friend likes pizza."
     ],
@@ -1145,7 +1146,7 @@
     "type": "multiple",
     "options": [
       "I like pizza.",
-      "a run-on sentence",
+      "A letter",
       "like pizza",
       "pizza"
     ],
@@ -1205,16 +1206,16 @@
   },
   {
     "id": "g4-eng-088",
-    "question": "Colon often introduces…",
+    "question": "Which mark belongs between the hour and the minute in 3:30?",
     "type": "multiple",
     "options": [
-      "A list or explanation",
-      "a question",
-      "a title of a dog",
-      "a fragment"
+      "A colon",
+      "A semicolon",
+      "A comma",
+      "A period"
     ],
-    "correct": "A list or explanation",
-    "fact": "A colon often introduces a list or an explanation: Bring these: pencils, paper, and glue.",
+    "correct": "A colon",
+    "fact": "A colon goes between the hour and the minute. 3:30 uses a colon.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1225,7 +1226,7 @@
     "type": "multiple",
     "options": [
       "My friend Mia lives in Texas.",
-      "a run-on sentence",
+      "X",
       "MY friend MIA lives in TEXAS",
       "my friend likes pizza."
     ],
@@ -1354,7 +1355,7 @@
     "type": "multiple",
     "options": [
       "A",
-      "a run-on sentence",
+      "A letter",
       "An",
       "Some"
     ],
@@ -1372,7 +1373,7 @@
       "t",
       "s",
       "M",
-      "a run-on sentence"
+      "X"
     ],
     "correct": "M",
     "fact": "An uppercase letter is a capital: A, M, T. Sentences and proper names start that way.",
@@ -1399,16 +1400,16 @@
   },
   {
     "id": "g4-eng-100",
-    "question": "Semicolon can join…",
+    "question": "Which pronoun agrees with “the dogs”?",
     "type": "multiple",
     "options": [
-      "a noun and verb fragment",
-      "titles",
-      "two adjectives",
-      "Closely related independent clauses"
+      "they",
+      "she",
+      "he",
+      "it"
     ],
-    "correct": "Closely related independent clauses",
-    "fact": "A semicolon can join two closely related independent clauses: The storm passed; the sky cleared.",
+    "correct": "they",
+    "fact": "The dogs means more than one. They agrees with the dogs.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -1453,7 +1454,7 @@
       ".",
       "!",
       ";",
-      "a run-on sentence"
+      "A letter"
     ],
     "correct": ".",
     "fact": "A statement (declarative sentence) ends with a period. Questions end with ? and strong feelings often with !",
@@ -1483,7 +1484,7 @@
     "type": "multiple",
     "options": [
       "Unrelated and vague",
-      "a run-on sentence",
+      "A letter",
       "Relevant and specific",
       "insults"
     ],
@@ -1581,7 +1582,7 @@
       "to",
       "tue",
       "two",
-      "a run-on sentence"
+      "tow"
     ],
     "correct": "two",
     "fact": "The word two spells the number 2; too and to sound alike but mean different things.",
@@ -1648,7 +1649,7 @@
       "a number"
     ],
     "correct": "A complete thought (subject + predicate)",
-    "fact": "The predicate tells what the subject does or is.",
+    "fact": "A sentence needs a complete thought. It has a subject and a predicate.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "sentences"
@@ -1787,12 +1788,12 @@
     "type": "multiple",
     "options": [
       "Two sentences joined incorrectly",
-      "a run-on sentence",
-      "a fragment",
+      "A letter",
+      "A number",
       "A short complete sentence"
     ],
     "correct": "Two sentences joined incorrectly",
-    "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
+    "fact": "A run-on joins two sentences the wrong way. They need a period, or a comma with and or but.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -1895,16 +1896,16 @@
   },
   {
     "id": "g4-eng-134",
-    "question": "Denotation is…",
+    "question": "What does a dictionary entry give?",
     "type": "multiple",
     "options": [
-      "Emotional vibe",
-      "punctuation",
-      "a run-on sentence",
-      "Dictionary meaning"
+      "The meaning of a word",
+      "Only a picture",
+      "A comma",
+      "A greeting"
     ],
-    "correct": "Dictionary meaning",
-    "fact": "Denotation is the dictionary meaning — the literal definition, without extra emotion.",
+    "correct": "The meaning of a word",
+    "fact": "A dictionary entry gives the meaning of a word. Guide words help you find that entry.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1930,8 +1931,8 @@
     "question": "What is the last letter of the alphabet?",
     "type": "multiple",
     "options": [
-      "a run-on sentence",
-      "a fragment",
+      "X",
+      "W",
       "Y",
       "Z"
     ],
@@ -2080,7 +2081,7 @@
       "A question"
     ],
     "correct": "Two sentences jammed together without correct joining",
-    "fact": "Fix a run-on with a period, a semicolon, or a comma plus a coordinating conjunction (and, but, so).",
+    "fact": "A run-on jams two sentences together. Fix it with a period, or with a comma and a word such as and or but.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -3396,5 +3397,21 @@
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
+  },
+  {
+    "id": "g4-eng-140",
+    "question": "How many syllables are in the word rainbow?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correct": "2",
+    "fact": "Rainbow has two beats: rain and bow. Clap once for each beat, so the syllable count is 2.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "words"
   }
 ]
