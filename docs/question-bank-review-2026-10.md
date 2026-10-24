@@ -226,19 +226,9 @@ Kindergarten math is decided for the additions. Addition families through 10, ti
 
 Grades 1 to 6 math are decided. Each open placement choice follows the 2025 Abeka page for that grade. The banks for grades 1 to 6 are 79, 117, 290, 293, 280, and 244. The code change is on [pull request 22](https://github.com/loganlbridgeford/kids-learning-app/pull/22) (`15798fe1e3add339418e0117a252cbb93ead3480`).
 
-Kindergarten science is decided. The bank keeps "Who cares for the animals?" and "Who designed your body?". 17 off-heading items were removed. The bank is 58. The code change is on [pull request 17](https://github.com/loganlbridgeford/kids-learning-app/pull/17) (`60203a4173e427889bab6f6cd06e177fe8c9e3d1`). Grades 1 to 6 science were not changed. Those topic choices are still open.
+Kindergarten science is a separate earlier decision. The bank keeps "Who cares for the animals?" and "Who designed your body?". 17 off-heading items were removed. The bank is 58. The code change is on [pull request 17](https://github.com/loganlbridgeford/kids-learning-app/pull/17) (`60203a4173e427889bab6f6cd06e177fe8c9e3d1`).
 
-In grade 1, say if the health-reader items should leave. Those items are sleep, washing hands, and breathing. Say if the unnamed examples should leave. Those examples are fish, cows, apples, rain, snow, and the moon.
-
-In grade 2, say if photosynthesis, metamorphosis, and adaptation should leave. Say if the Mars color, Pluto, elephant trunks, and magnet iron should leave.
-
-In grade 3, say if igneous, sedimentary, and metamorphic should leave, along with the unverified examples. Those examples are Mars is red, 365 days, 24 hours, Pluto, iron, copper, rubber, feathers, mammal hair and milk, and the frog and snake details. The grade 3 bank stays at 150 questions. The scope page calls the science text a 120-lesson course followed by health, and no true duplicate was dropped.
-
-In grade 4, say if the fossil-fuel questions should mention time at all. The page does not. It lists creation in six days and the worldwide Flood, and it says fossil fuels cannot be used again once burned. The unverified examples are Mars is red, 365 days, 23.5 degrees, Pluto, iron, copper, rubber, and the salt and sugar mixtures.
-
-In grade 5, say if the speed equation and F = m times a should leave. Say if pH questions should keep the number 7. Say if oxygen and carbon dioxide should come back from the health book.
-
-In grade 6, say if the bank should keep the Portuguese man-of-war grouped with jellyfish. Say if the bald cypress and the cedar of Lebanon should go back with the scope-line groupings. Say if body topics should use Choosing Good Health. Say if the recognition questions should use harder choices. Say if water's H2O formula and density = mass / volume should leave. The unverified ordinary meanings are one day, about one year, third planet, moon-phase lighting, light-year as distance, backbone, deciduous, and evergreen.
+Science grades 1 through 6 are decided. Every science question in those grades stays. Metamorphosis, adaptation, and the other topics that are hard to read stay. [Pull request 13](https://github.com/loganlbridgeford/kids-learning-app/pull/13) was not given question cuts.
 
 Kindergarten English phonics are decided. Eight K5 phonics questions were added. The choices show ch, th, ou, st, and bl. Speech says chuh, thuh, ouh, stuh, and bluh. One of the eight asks which word ends with two different consonants. The code change is on [pull request 19](https://github.com/loganlbridgeford/kids-learning-app/pull/19) (`9b759c8ce9f3c45d069ce90a1af1a2e185283d80`).
 
