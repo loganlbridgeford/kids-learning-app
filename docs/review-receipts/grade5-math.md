@@ -95,3 +95,16 @@ Shots are in `/opt/cursor/artifacts/grade5-math/learn-wrong-why.png` and `/opt/c
 ## One answer
 
 `g5-math-195` asks for the area of a 2/3 m by 9 m rectangle. (2/3) × 9 = 6. The choices were 9, 6, 27/3, and 11. 27/3 equals 9, so two choices were the same amount. 27/3 is now 18, from 2 × 9 before dividing by 3. The stem is still "A rectangle is 2/3 m by 9 m. Area?" The choices are 9, 6, 18, and 11. Only 6 is the area.
+
+## Placement
+
+Grade 5 Arithmetic prints expanded form, rounding of whole numbers, greater than, a variable, mean, median, mode, and range, a number line for comparing fractions, acute, obtuse, and straight angles, a triangle sum of 180°, converting measures, the volume formula for a rectangular prism, and the cube with face, edge, and vertex. The section does not name even and odd.
+
+- Piece facts `g5-math-116` through `123` now say halves, thirds, fourths, and fifths. The equations are the same.
+- Kept measure ratios `g5-math-174` through `181`. The page says to convert measures within the same system. No new ratios were added.
+- Added `g5-math-201` (53 in expanded form, from grade 2), `g5-math-202` (straight belongs with acute and obtuse), `g5-math-203` (triangle angles add to 180°), `g5-math-204` and `205` (mode, from grade 6), `g5-math-206` (a cube has 6 faces; the net was not on a grade 1–6 page), and `g5-math-207` (which number makes x > 4 true).
+- Even and odd left for grade 4. Volume items already in this bank stayed.
+
+Bank is 280 questions. Readability: printed digits mean 0.20, median 0.53, min -6.29, max 4.43 (`g5-math-203`). Spoken numerals mean 3.01, median 2.62, min -6.29, max 10.68 (`grade5-math-subtraction-045`). Tokens 4219. Dolch 36.2% / 54.6% / 55.4%.
+
+Source: https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/Detailed_IndividualPDFs/2025/g5-ScopeandSequence2025.pdf

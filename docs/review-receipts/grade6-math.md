@@ -117,3 +117,18 @@ Shots are in `/opt/cursor/artifacts/grade6-math/learn-wrong-why.png` and `/opt/c
 ## One answer
 
 `g6-math-046` asks "What is 2/3 ÷ 1/6?" Keep-change-flip gives (2/3) × (6/1) = 4. The choices were 1/9, 2/18, 4, and 1/4. 2/18 equals 1/9, so two choices were the same amount. 2/18 is now 12, from 2 × 6 before dividing by 3. The choices are 1/9, 12, 4, and 1/4. Only 4 is the quotient.
+
+## Placement
+
+Grade 6 Arithmetic prints statistics as range, mean, median, and ranked. It prints area formulas for the rectangle, square, parallelogram, triangle, and circle. It prints negative numbers and solving equations. It does not print a statistical question, absolute value, quadrants, inequalities, surface area, a cube net, mode, volume, or the Pythagorean theorem. The combined book places absolute value, surface area, quadrants, the Pythagorean theorem, inequality solving, and 24-hour time in Intermediate Mathematics, which is past grade 6.
+
+- Removed quadrants `g6-math-062`, `196`, `197`; absolute value `108`, `109`; inequalities `140`, `142`, `145`; surface area `169`; volume `170`, `175`, `178`, `180`; and the statistical question `191`.
+- Moved mode `183` and `187` to `g5-math-204` and `205`. Grade 5 names mode. This page does not.
+- Moved `g6-math-138` (which number makes x > 4 true) to `g5-math-207`. Grade 5 prints greater than, number sentences, and a variable. The other inequality items were not moved.
+- Rewrote the cube net `g6-math-177` as `g5-math-206` (how many faces a cube has). Grade 5 names the cube and the face.
+- Volume stays in grade 5, which prints the rectangular-prism formula. These grade 6 volume items were not copied again.
+- `g6-math-168` keeps the triangle area: half of 3 × 4 is 6. The Pythagorean sentence is off. `g6-math-119` and `121` no longer mention absolute value.
+
+Bank is 244 questions. Readability: printed digits mean 0.58, median 0.53, min -3.27, max 5.36 (`g6-math-120`). Spoken numerals mean 4.40, median 4.00, min -2.03, max 11.09 (`grade6-math-subtraction-017`). Tokens 3842. Dolch 38.7% / 54.1% / 55.3%.
+
+Sources: https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/Detailed_IndividualPDFs/2025/g6-ScopeandSequence2025.pdf and https://static.abeka.com/Abeka/InteractivePDF/ScopeSequence/HomeschoolSS/HomeschoolScopeandSequence2025.pdf

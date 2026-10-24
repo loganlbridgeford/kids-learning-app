@@ -1850,7 +1850,7 @@
       "3"
     ],
     "correct": "6",
-    "fact": "3 ÷ 1/2 = 3 × 2 = 6. Ask: how many 2ths make 3 wholes?",
+    "fact": "3 ÷ 1/2 = 3 × 2 = 6. Ask: how many halves make 3 wholes?",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1866,7 +1866,7 @@
       "8"
     ],
     "correct": "8",
-    "fact": "4 ÷ 1/2 = 4 × 2 = 8. Ask: how many 2ths make 4 wholes?",
+    "fact": "4 ÷ 1/2 = 4 × 2 = 8. Ask: how many halves make 4 wholes?",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1882,7 +1882,7 @@
       "5"
     ],
     "correct": "20",
-    "fact": "5 ÷ 1/4 = 5 × 4 = 20. Ask: how many 4ths make 5 wholes?",
+    "fact": "5 ÷ 1/4 = 5 × 4 = 20. Ask: how many fourths make 5 wholes?",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1898,7 +1898,7 @@
       "9"
     ],
     "correct": "18",
-    "fact": "6 ÷ 1/3 = 6 × 3 = 18. Ask: how many 3ths make 6 wholes?",
+    "fact": "6 ÷ 1/3 = 6 × 3 = 18. Ask: how many thirds make 6 wholes?",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1914,7 +1914,7 @@
       "8"
     ],
     "correct": "32",
-    "fact": "8 ÷ 1/4 = 8 × 4 = 32. Ask: how many 4ths make 8 wholes?",
+    "fact": "8 ÷ 1/4 = 8 × 4 = 32. Ask: how many fourths make 8 wholes?",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1930,7 +1930,7 @@
       "3"
     ],
     "correct": "15",
-    "fact": "3 ÷ 1/5 = 3 × 5 = 15. Ask: how many 5ths make 3 wholes?",
+    "fact": "3 ÷ 1/5 = 3 × 5 = 15. Ask: how many fifths make 3 wholes?",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1946,7 +1946,7 @@
       "5"
     ],
     "correct": "6",
-    "fact": "2 ÷ 1/3 = 2 × 3 = 6. Ask: how many 3ths make 2 wholes?",
+    "fact": "2 ÷ 1/3 = 2 × 3 = 6. Ask: how many thirds make 2 wholes?",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1962,7 +1962,7 @@
       "7"
     ],
     "correct": "14",
-    "fact": "7 ÷ 1/2 = 7 × 2 = 14. Ask: how many 2ths make 7 wholes?",
+    "fact": "7 ÷ 1/2 = 7 × 2 = 14. Ask: how many halves make 7 wholes?",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -4182,22 +4182,6 @@
     "category": "number"
   },
   {
-    "id": "grade5-math-number-037",
-    "question": "Is 189 even or odd?",
-    "type": "multiple",
-    "options": [
-      "odd",
-      "even",
-      "both",
-      "neither"
-    ],
-    "correct": "odd",
-    "fact": "189 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "number"
-  },
-  {
     "id": "grade5-math-number-038",
     "question": "What number comes just before 135?",
     "type": "multiple",
@@ -4358,22 +4342,6 @@
     "category": "number"
   },
   {
-    "id": "grade5-math-number-048",
-    "question": "Is 99 even or odd?",
-    "type": "multiple",
-    "options": [
-      "odd",
-      "even",
-      "both",
-      "neither"
-    ],
-    "correct": "odd",
-    "fact": "99 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "number"
-  },
-  {
     "id": "grade5-math-number-049",
     "question": "Which is greater, 60 or 467?",
     "type": "multiple",
@@ -4390,17 +4358,113 @@
     "category": "number"
   },
   {
-    "id": "grade5-math-number-050",
-    "question": "Is 163 even or odd?",
+    "id": "g5-math-201",
+    "question": "What is 53 in expanded form?",
     "type": "multiple",
     "options": [
-      "odd",
-      "even",
-      "both",
-      "neither"
+      "50 + 3",
+      "5 + 3",
+      "500 + 3",
+      "53 + 0"
     ],
-    "correct": "odd",
-    "fact": "163 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "correct": "50 + 3",
+    "fact": "53 is 5 tens and 3 ones. Expanded form writes the value of each digit: 50 + 3.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "g5-math-202",
+    "question": "Which name belongs with acute and obtuse?",
+    "type": "multiple",
+    "options": [
+      "Straight",
+      "Circle",
+      "Square",
+      "Cube"
+    ],
+    "correct": "Straight",
+    "fact": "Acute, obtuse, and straight are angles. Straight belongs with them.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "g5-math-203",
+    "question": "How many degrees in a triangle’s angles together?",
+    "type": "multiple",
+    "options": [
+      "360°",
+      "270°",
+      "90°",
+      "180°"
+    ],
+    "correct": "180°",
+    "fact": "The three interior angles of any triangle add to 180°.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "g5-math-204",
+    "question": "The mode of 2, 2, 5, 7 is…",
+    "type": "multiple",
+    "options": [
+      "5",
+      "2",
+      "7",
+      "4"
+    ],
+    "correct": "2",
+    "fact": "Mode is the value that appears most often. 2 appears twice.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "g5-math-205",
+    "question": "Mode of 4, 5, 5, 5, 6?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "6",
+      "25",
+      "5"
+    ],
+    "correct": "5",
+    "fact": "5 appears three times — the mode.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "multiplication"
+  },
+  {
+    "id": "g5-math-206",
+    "question": "How many faces does a cube have?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "8",
+      "6",
+      "12"
+    ],
+    "correct": "6",
+    "fact": "A cube has 6 faces.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "g5-math-207",
+    "question": "Which number makes x > 4 true?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "0",
+      "3",
+      "5"
+    ],
+    "correct": "5",
+    "fact": "Greater than 4 means more than 4. 5 is more than 4. 4 is not.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"

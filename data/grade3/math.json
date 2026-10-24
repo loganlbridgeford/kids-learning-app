@@ -2336,22 +2336,6 @@
     "category": "number"
   },
   {
-    "id": "g3-math-fill004",
-    "question": "Round 386 to the nearest hundred.",
-    "type": "multiple",
-    "options": [
-      "390",
-      "380",
-      "400",
-      "300"
-    ],
-    "correct": "400",
-    "fact": "The tens digit is 8 (5 or more), so 386 rounds up to 400.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "number"
-  },
-  {
     "id": "g3-math-fill005",
     "question": "What is 345 + 128?",
     "type": "multiple",
@@ -2437,12 +2421,12 @@
     "type": "multiple",
     "options": [
       "3/4",
-      "1",
       "1/4",
-      "2"
+      "1/8",
+      "1/5"
     ],
     "correct": "3/4",
-    "fact": "Same denominator: compare numerators. 3 pieces are more than 1 piece, so 3/4 > 1/4.",
+    "fact": "Same denominator: compare numerators. 3 pieces are more than 1 piece, so 3/4 is greater than 1/4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
@@ -4118,11 +4102,11 @@
     "options": [
       "269",
       "49",
-      "318",
-      "220"
+      "260",
+      "200"
     ],
     "correct": "269",
-    "fact": "269 is greater because it is farther to the right on a number line.",
+    "fact": "269 is greater than 49. 269 has hundreds. 49 does not.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
@@ -4406,11 +4390,11 @@
     "options": [
       "486",
       "435",
-      "921",
-      "51"
+      "480",
+      "400"
     ],
     "correct": "486",
-    "fact": "486 is greater because it is farther to the right on a number line.",
+    "fact": "486 is greater than 435. The hundreds match. The tens digit 8 is more than 3.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
@@ -4422,11 +4406,11 @@
     "options": [
       "162",
       "52",
-      "214",
-      "110"
+      "150",
+      "100"
     ],
     "correct": "162",
-    "fact": "162 is greater because it is farther to the right on a number line.",
+    "fact": "162 is greater than 52. 162 has hundreds. 52 does not.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
@@ -4454,11 +4438,11 @@
     "options": [
       "78",
       "58",
-      "136",
-      "20"
+      "70",
+      "50"
     ],
     "correct": "78",
-    "fact": "78 is greater because it is farther to the right on a number line.",
+    "fact": "78 is greater than 58. The tens digit 7 is more than 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
@@ -4502,11 +4486,11 @@
     "options": [
       "58",
       "52",
-      "110",
-      "6"
+      "50",
+      "40"
     ],
     "correct": "58",
-    "fact": "58 is greater because it is farther to the right on a number line.",
+    "fact": "58 is greater than 52. The tens match. The ones digit 8 is more than 2.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
@@ -4646,11 +4630,11 @@
     "options": [
       "465",
       "107",
-      "572",
-      "358"
+      "400",
+      "200"
     ],
     "correct": "465",
-    "fact": "465 is greater because it is farther to the right on a number line.",
+    "fact": "465 is greater than 107. The hundreds digit 4 is more than 1.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
