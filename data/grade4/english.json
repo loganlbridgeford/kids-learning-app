@@ -3397,5 +3397,21 @@
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
+  },
+  {
+    "id": "g4-eng-140",
+    "question": "How many syllables are in the word rainbow?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correct": "2",
+    "fact": "Rainbow has two beats: rain and bow. Clap once for each beat, so the syllable count is 2.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "words"
   }
 ]

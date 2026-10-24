@@ -3472,5 +3472,37 @@
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
+  },
+  {
+    "id": "g5-eng-161",
+    "question": "How many syllables are in the word imagination?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correct": "5",
+    "fact": "Imagination has five beats: i-mag-i-na-tion. Clap once for each beat, so the syllable count is 5.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "g5-eng-162",
+    "question": "What is a syllable?",
+    "type": "multiple",
+    "options": [
+      "A beat in a word",
+      "A whole paragraph",
+      "A library building",
+      "A full chapter"
+    ],
+    "correct": "A beat in a word",
+    "fact": "A syllable is a beat in a word. Cat is one beat. Tiger is two beats: ti-ger.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "words"
   }
 ]
