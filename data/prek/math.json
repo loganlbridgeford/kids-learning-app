@@ -1223,5 +1223,1061 @@
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
+  },
+  {
+    "id": "prek-math-076",
+    "question": "What is 2 + 2?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "5"
+    ],
+    "correct": "4",
+    "fact": "2 plus 2 is 4.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-077",
+    "question": "What is 2 + 3?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "5",
+      "4",
+      "6"
+    ],
+    "correct": "5",
+    "fact": "2 plus 3 is 5.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-078",
+    "question": "What is 3 + 2?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "6"
+    ],
+    "correct": "5",
+    "fact": "3 plus 2 is 5.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-079",
+    "question": "What is 2 + 4?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "6",
+      "5",
+      "7"
+    ],
+    "correct": "6",
+    "fact": "2 plus 4 is 6.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-080",
+    "question": "What is 4 + 2?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "6",
+      "5",
+      "7"
+    ],
+    "correct": "6",
+    "fact": "4 plus 2 is 6.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-081",
+    "question": "What is 3 + 3?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "6",
+      "5",
+      "7"
+    ],
+    "correct": "6",
+    "fact": "3 plus 3 is 6.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-082",
+    "question": "What is 2 + 5?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "7",
+      "6",
+      "8"
+    ],
+    "correct": "7",
+    "fact": "2 plus 5 is 7.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-083",
+    "question": "What is 5 + 2?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "7",
+      "6",
+      "8"
+    ],
+    "correct": "7",
+    "fact": "5 plus 2 is 7.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-084",
+    "question": "What is 3 + 4?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "7",
+      "6",
+      "8"
+    ],
+    "correct": "7",
+    "fact": "3 plus 4 is 7.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-085",
+    "question": "What is 4 + 3?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "7",
+      "6",
+      "8"
+    ],
+    "correct": "7",
+    "fact": "4 plus 3 is 7.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-086",
+    "question": "What is 2 + 6?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "8",
+      "7",
+      "9"
+    ],
+    "correct": "8",
+    "fact": "2 plus 6 is 8.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-087",
+    "question": "What is 6 + 2?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "8",
+      "7",
+      "9"
+    ],
+    "correct": "8",
+    "fact": "6 plus 2 is 8.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-088",
+    "question": "What is 3 + 5?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "8",
+      "7",
+      "9"
+    ],
+    "correct": "8",
+    "fact": "3 plus 5 is 8.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-089",
+    "question": "What is 5 + 3?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "8",
+      "7",
+      "9"
+    ],
+    "correct": "8",
+    "fact": "5 plus 3 is 8.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-090",
+    "question": "What is 4 + 4?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "8",
+      "7",
+      "9"
+    ],
+    "correct": "8",
+    "fact": "4 plus 4 is 8.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-091",
+    "question": "What is 2 + 7?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "9",
+      "8",
+      "10"
+    ],
+    "correct": "9",
+    "fact": "2 plus 7 is 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-092",
+    "question": "What is 7 + 2?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "9",
+      "8",
+      "10"
+    ],
+    "correct": "9",
+    "fact": "7 plus 2 is 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-093",
+    "question": "What is 3 + 6?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "9",
+      "8",
+      "10"
+    ],
+    "correct": "9",
+    "fact": "3 plus 6 is 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-094",
+    "question": "What is 6 + 3?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "9",
+      "8",
+      "10"
+    ],
+    "correct": "9",
+    "fact": "6 plus 3 is 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-095",
+    "question": "What is 4 + 5?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "9",
+      "8",
+      "10"
+    ],
+    "correct": "9",
+    "fact": "4 plus 5 is 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-096",
+    "question": "What is 5 + 4?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "9",
+      "8",
+      "10"
+    ],
+    "correct": "9",
+    "fact": "5 plus 4 is 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-097",
+    "question": "What is 2 + 8?",
+    "type": "multiple",
+    "options": [
+      "2",
+      "10",
+      "9",
+      "11"
+    ],
+    "correct": "10",
+    "fact": "2 plus 8 is 10.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-098",
+    "question": "What is 8 + 2?",
+    "type": "multiple",
+    "options": [
+      "8",
+      "10",
+      "9",
+      "11"
+    ],
+    "correct": "10",
+    "fact": "8 plus 2 is 10.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-099",
+    "question": "What is 3 + 7?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "10",
+      "9",
+      "11"
+    ],
+    "correct": "10",
+    "fact": "3 plus 7 is 10.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-100",
+    "question": "What is 7 + 3?",
+    "type": "multiple",
+    "options": [
+      "7",
+      "10",
+      "9",
+      "11"
+    ],
+    "correct": "10",
+    "fact": "7 plus 3 is 10.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-101",
+    "question": "What is 4 + 6?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "10",
+      "9",
+      "11"
+    ],
+    "correct": "10",
+    "fact": "4 plus 6 is 10.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-102",
+    "question": "What is 6 + 4?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "10",
+      "9",
+      "11"
+    ],
+    "correct": "10",
+    "fact": "6 plus 4 is 10.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-103",
+    "question": "What is 5 + 5?",
+    "type": "multiple",
+    "options": [
+      "5",
+      "10",
+      "9",
+      "11"
+    ],
+    "correct": "10",
+    "fact": "5 plus 5 is 10.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-104",
+    "question": "2 + 3 is the same as which one?",
+    "type": "multiple",
+    "options": [
+      "3 + 2",
+      "4 + 2",
+      "2 + 2",
+      "3 + 3"
+    ],
+    "correct": "3 + 2",
+    "fact": "2 + 3 is the same as 3 + 2.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-105",
+    "question": "Lia has 2 cars. She gets 3 more. How many cars does Lia have?",
+    "type": "multiple",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correct": "5",
+    "fact": "2 plus 3 is 5.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "addition"
+  },
+  {
+    "id": "prek-math-106",
+    "question": "How many cents is a penny?",
+    "type": "multiple",
+    "options": [
+      "1 cent",
+      "5 cents",
+      "10 cents",
+      "2 cents"
+    ],
+    "correct": "1 cent",
+    "fact": "A penny is 1 cent.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "money"
+  },
+  {
+    "id": "prek-math-107",
+    "question": "How many cents is a nickel?",
+    "type": "multiple",
+    "options": [
+      "1 cent",
+      "5 cents",
+      "10 cents",
+      "4 cents"
+    ],
+    "correct": "5 cents",
+    "fact": "A nickel is 5 cents.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "money"
+  },
+  {
+    "id": "prek-math-108",
+    "question": "How many cents is a dime?",
+    "type": "multiple",
+    "options": [
+      "1 cent",
+      "5 cents",
+      "10 cents",
+      "8 cents"
+    ],
+    "correct": "10 cents",
+    "fact": "A dime is 10 cents.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "money"
+  },
+  {
+    "id": "prek-math-109",
+    "question": "How many cents are 4 pennies?",
+    "type": "multiple",
+    "options": [
+      "3 cents",
+      "4 cents",
+      "5 cents",
+      "6 cents"
+    ],
+    "correct": "4 cents",
+    "fact": "4 pennies are 4 cents.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "money"
+  },
+  {
+    "id": "prek-math-110",
+    "question": "A nickel and 2 pennies are how many cents?",
+    "type": "multiple",
+    "options": [
+      "5 cents",
+      "6 cents",
+      "7 cents",
+      "10 cents"
+    ],
+    "correct": "7 cents",
+    "fact": "A nickel and 2 pennies are 7 cents.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "money"
+  },
+  {
+    "id": "prek-math-111",
+    "question": "A dime and 1 penny are how many cents?",
+    "type": "multiple",
+    "options": [
+      "10 cents",
+      "11 cents",
+      "12 cents",
+      "5 cents"
+    ],
+    "correct": "11 cents",
+    "fact": "A dime and 1 penny are 11 cents.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "money"
+  },
+  {
+    "id": "prek-math-112",
+    "question": "Which clock part has the numbers?",
+    "type": "multiple",
+    "options": [
+      "the face",
+      "the hour hand",
+      "the minute hand",
+      "the back"
+    ],
+    "correct": "the face",
+    "fact": "The numbers are on the face.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "time"
+  },
+  {
+    "id": "prek-math-113",
+    "question": "Which clock hand is short?",
+    "type": "multiple",
+    "options": [
+      "the hour hand",
+      "the minute hand",
+      "the face",
+      "both hands"
+    ],
+    "correct": "the hour hand",
+    "fact": "The short hand is the hour hand.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "time"
+  },
+  {
+    "id": "prek-math-114",
+    "question": "Which clock hand is long?",
+    "type": "multiple",
+    "options": [
+      "the minute hand",
+      "the hour hand",
+      "the face",
+      "both hands"
+    ],
+    "correct": "the minute hand",
+    "fact": "The long hand is the minute hand.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "time"
+  },
+  {
+    "id": "prek-math-115",
+    "question": "What time is 3:00?",
+    "type": "multiple",
+    "options": [
+      "3 o'clock",
+      "half past 3",
+      "quarter past 3",
+      "3:30"
+    ],
+    "correct": "3 o'clock",
+    "fact": "3:00 is 3 o'clock.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "time"
+  },
+  {
+    "id": "prek-math-116",
+    "question": "What time is 8:00?",
+    "type": "multiple",
+    "options": [
+      "8 o'clock",
+      "half past 8",
+      "quarter past 8",
+      "8:15"
+    ],
+    "correct": "8 o'clock",
+    "fact": "8:00 is 8 o'clock.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "time"
+  },
+  {
+    "id": "prek-math-117",
+    "question": "What time is 4:30?",
+    "type": "multiple",
+    "options": [
+      "4 o'clock",
+      "half past 4",
+      "quarter past 4",
+      "4:00"
+    ],
+    "correct": "half past 4",
+    "fact": "4:30 is half past 4.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "time"
+  },
+  {
+    "id": "prek-math-118",
+    "question": "What time is 1:30?",
+    "type": "multiple",
+    "options": [
+      "1 o'clock",
+      "half past 1",
+      "quarter past 1",
+      "1:00"
+    ],
+    "correct": "half past 1",
+    "fact": "1:30 is half past 1.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "time"
+  },
+  {
+    "id": "prek-math-119",
+    "question": "What time is 2:15?",
+    "type": "multiple",
+    "options": [
+      "2 o'clock",
+      "half past 2",
+      "quarter past 2",
+      "2:00"
+    ],
+    "correct": "quarter past 2",
+    "fact": "2:15 is quarter past 2.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "time"
+  },
+  {
+    "id": "prek-math-120",
+    "question": "What time is 9:15?",
+    "type": "multiple",
+    "options": [
+      "9 o'clock",
+      "half past 9",
+      "quarter past 9",
+      "9:30"
+    ],
+    "correct": "quarter past 9",
+    "fact": "9:15 is quarter past 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "time"
+  },
+  {
+    "id": "prek-math-121",
+    "question": "Which time is 6 o'clock?",
+    "type": "multiple",
+    "options": [
+      "6:00",
+      "6:30",
+      "6:15",
+      "7:00"
+    ],
+    "correct": "6:00",
+    "fact": "6 o'clock is 6:00.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "time"
+  },
+  {
+    "id": "prek-math-122",
+    "question": "Which time is half past 5?",
+    "type": "multiple",
+    "options": [
+      "5:00",
+      "5:30",
+      "5:15",
+      "6:00"
+    ],
+    "correct": "5:30",
+    "fact": "Half past 5 is 5:30.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "time"
+  },
+  {
+    "id": "prek-math-123",
+    "question": "Which time is quarter past 7?",
+    "type": "multiple",
+    "options": [
+      "7:00",
+      "7:30",
+      "7:15",
+      "8:00"
+    ],
+    "correct": "7:15",
+    "fact": "Quarter past 7 is 7:15.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "time"
+  },
+  {
+    "id": "prek-math-124",
+    "question": "Which one is a month?",
+    "type": "multiple",
+    "options": [
+      "March",
+      "Monday",
+      "Sunday",
+      "a week"
+    ],
+    "correct": "March",
+    "fact": "March is a month.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "calendar"
+  },
+  {
+    "id": "prek-math-125",
+    "question": "Which word names the month?",
+    "type": "multiple",
+    "options": [
+      "June",
+      "Monday",
+      "Sunday",
+      "a week"
+    ],
+    "correct": "June",
+    "fact": "June is a month.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "calendar"
+  },
+  {
+    "id": "prek-math-126",
+    "question": "Which one is a day of the week?",
+    "type": "multiple",
+    "options": [
+      "Tuesday",
+      "April",
+      "a year",
+      "March"
+    ],
+    "correct": "Tuesday",
+    "fact": "Tuesday is a day of the week.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "calendar"
+  },
+  {
+    "id": "prek-math-127",
+    "question": "Which one is a year?",
+    "type": "multiple",
+    "options": [
+      "2026",
+      "Monday",
+      "June",
+      "Sunday"
+    ],
+    "correct": "2026",
+    "fact": "2026 is a year.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "calendar"
+  },
+  {
+    "id": "prek-math-128",
+    "question": "Which one is a date on a calendar?",
+    "type": "multiple",
+    "options": [
+      "May 4",
+      "Monday",
+      "a week",
+      "a year"
+    ],
+    "correct": "May 4",
+    "fact": "May 4 is a date.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "calendar"
+  },
+  {
+    "id": "prek-math-129",
+    "question": "How many days are in a week?",
+    "type": "multiple",
+    "options": [
+      "5 days",
+      "6 days",
+      "7 days",
+      "8 days"
+    ],
+    "correct": "7 days",
+    "fact": "A week has 7 days.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "calendar"
+  },
+  {
+    "id": "prek-math-130",
+    "question": "A shape is cut into 2 same parts. What is 1 part?",
+    "type": "multiple",
+    "options": [
+      "one half",
+      "one whole",
+      "two wholes",
+      "three wholes"
+    ],
+    "correct": "one half",
+    "fact": "1 of 2 same parts is one half.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "fraction"
+  },
+  {
+    "id": "prek-math-131",
+    "question": "How many halves make one whole?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correct": "2",
+    "fact": "2 halves make one whole.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "fraction"
+  },
+  {
+    "id": "prek-math-132",
+    "question": "What is one half?",
+    "type": "multiple",
+    "options": [
+      "1 of 2 same parts",
+      "1 of 3 same parts",
+      "1 of 4 same parts",
+      "2 wholes"
+    ],
+    "correct": "1 of 2 same parts",
+    "fact": "One half is 1 of 2 same parts.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "fraction"
+  },
+  {
+    "id": "prek-math-133",
+    "question": "Count by twos. What comes after 2?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correct": "4",
+    "fact": "Count by twos. After 2 comes 4.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-134",
+    "question": "Count by twos. What comes after 8?",
+    "type": "multiple",
+    "options": [
+      "9",
+      "10",
+      "12",
+      "16"
+    ],
+    "correct": "10",
+    "fact": "Count by twos. After 8 comes 10.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-135",
+    "question": "Count by twos. What comes after 14?",
+    "type": "multiple",
+    "options": [
+      "15",
+      "16",
+      "18",
+      "20"
+    ],
+    "correct": "16",
+    "fact": "Count by twos. After 14 comes 16.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-136",
+    "question": "Count by fives. What comes after 5?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "7",
+      "10",
+      "15"
+    ],
+    "correct": "10",
+    "fact": "Count by fives. After 5 comes 10.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-137",
+    "question": "Count by fives. What comes after 20?",
+    "type": "multiple",
+    "options": [
+      "15",
+      "21",
+      "25",
+      "30"
+    ],
+    "correct": "25",
+    "fact": "Count by fives. After 20 comes 25.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-138",
+    "question": "Count by fives. What comes after 40?",
+    "type": "multiple",
+    "options": [
+      "35",
+      "41",
+      "45",
+      "50"
+    ],
+    "correct": "45",
+    "fact": "Count by fives. After 40 comes 45.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-139",
+    "question": "Count by tens. What comes after 10?",
+    "type": "multiple",
+    "options": [
+      "11",
+      "15",
+      "20",
+      "30"
+    ],
+    "correct": "20",
+    "fact": "Count by tens. After 10 comes 20.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-140",
+    "question": "Count by tens. What comes after 40?",
+    "type": "multiple",
+    "options": [
+      "41",
+      "45",
+      "50",
+      "60"
+    ],
+    "correct": "50",
+    "fact": "Count by tens. After 40 comes 50.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-141",
+    "question": "Count by tens. What comes after 70?",
+    "type": "multiple",
+    "options": [
+      "71",
+      "75",
+      "80",
+      "90"
+    ],
+    "correct": "80",
+    "fact": "Count by tens. After 70 comes 80.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
   }
 ]

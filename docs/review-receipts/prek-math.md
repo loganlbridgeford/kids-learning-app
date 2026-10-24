@@ -132,3 +132,157 @@ Left for Logan:
 - "Count on your hands." is the tip on just before 15, just after 10, and just before 18, as well as on smaller numbers.
 - `prek-math-075` asks what color comes next in red, blue, red, blue. The answer Red is right. The cited K5 number lines cover counting, comparing, before and after, addition families, subtraction of one or all, zero, and the four shapes. The workbook line names number sequences. Say if the color pattern should change.
 - Side counts, the stop-sign octagon, adding zero, and subtracting zero stay out.
+
+## Third pass
+
+Added 57 questions on 24 October 2026. The bank now has 132. The first 75 are unchanged, including every +1 drill and `prek-math-075`. New ids are `prek-math-076` through `prek-math-132`. `wrongFact` is left off on all 57, because each fact already states the answer.
+
+Opened the homeschool K5 scope and sequence (2025): https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/Detailed_IndividualPDFs/2025/k5-ScopeandSequence2025.pdf
+
+The Numbers section is page 6 of that file. The page header says KINDERGARTEN | 5-Year-Olds and the printed page is 16. Cited lines from that page only.
+
+- Add number combination families 1–10, ordered and in mixed order, plus a simple commutation fact and one oral word problem. New sums are 2+2, 2+3, 3+2, 2+4, 4+2, 3+3, 2+5, 5+2, 3+4, 4+3, 2+6, 6+2, 3+5, 5+3, 4+4, 2+7, 7+2, 3+6, 6+3, 4+5, 5+4, 2+8, 8+2, 3+7, 7+3, 4+6, 6+4, and 5+5. The +1 drills stay.
+- Add money: pennies, nickels, and dimes. Questions use a penny as 1 cent, a nickel as 5 cents, and a dime as 10 cents, then add pennies, a nickel and pennies, and a dime and a penny.
+- Time: clock face, hour hand, minute hand, o’clock (:00), half past (:30), and quarter past (:15).
+- Calendar: a month, a day of the week, a year, a date, and the days in a week. The page names days and weeks. It does not print the numeral 7. The week question uses the 7-day week.
+- Fractions: one half, as 1 of 2 same parts.
+
+Left out. The same page names them, and this pass does not add them.
+
+- Count by twos, fives, and tens.
+- 5-minute clock intervals, which the page calls counting minutes by fives.
+- Adding zero and subtracting zero.
+- Side counts, corner counts, and the stop-sign octagon.
+- One fourth. A wrong choice says “1 of 4 same parts.” The keyed answer is one half.
+
+## Readability
+
+Command: `node .cursor/skills/question-bank-review/readability.mjs data/prek/math.json`
+
+- Printed digits: mean -0.99, median -0.97, min -5.77, max 1.86
+- Spoken numerals: mean 0.11, median -0.28, min -5.77, max 5.52
+- Alphabetic tokens: 1361
+- Dolch pre-primer and primer: 41.4%
+- Dolch 220 service words: 60.5%
+- Dolch 220 plus the noun list: 62.5%
+
+The spoken max of 5.52 is still `prek-math-069`. The printed max of 1.86 is still `prek-math-056` and `prek-math-065`. The hardest new printed item is `prek-math-110` at 1.82 (“A nickel and 2 pennies are how many cents?”). The hardest new spoken item is `prek-math-127` at 5.16 (“Which one is a date on a calendar?”).
+
+The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The word lists are the Dolch 220 and the Dolch nouns as printed at https://en.wikipedia.org/wiki/Dolch_word_list from Dolch 1936 and Dolch 1948.
+
+`node .cursor/skills/question-bank-review/flags.mjs data/prek/math.json` reported 132 questions and 2 missing an explanation. Those two are the unchanged `prek-math-056` and `prek-math-065`. Each fact already says why. No new question was flagged.
+
+## Tests
+
+Every `scripts/test-*.mjs` exited 0.
+
+`node scripts/test-access.mjs`
+
+```
+access rules ok
+```
+
+`node scripts/test-bible.mjs`
+
+```
+bible helpers ok
+```
+
+`node scripts/test-prek-profile.mjs`
+
+```
+prek profile load test PASSED
+```
+
+`node scripts/test-question-schema.mjs`
+
+```
+question schema tests PASSED (35 banks, 5609 questions, 4 Bible files unchanged)
+```
+
+`node scripts/test-quiz-uniqueness.mjs`
+
+```
+quiz session uniqueness tests PASSED
+```
+
+`node scripts/test-ranks.mjs`
+
+```
+ranks.js climb-event tests PASSED
+```
+
+`node scripts/test-speech.mjs`
+
+```
+speech tests ok
+```
+
+`node scripts/test-top10.mjs`
+
+```
+top10 board helpers PASSED
+```
+
+The same Node warning appears when a test loads a `js/` module: `package.json` has no `"type": "module"`. `package.json` was not changed. `FREE_QUESTIONS_PER_DAY` is still 20.
+
+## Live app
+
+Served `index.html` on 127.0.0.1:8765 and drove it in headless Chrome. A profile saved with grade `prek`, name Ada, was grandfathered so the paywall stayed closed. The header said "Kindergarten · Explorer". The subject screen title was Kindergarten.
+
+Learn, wrong, `prek-math-011`. The screen said "Not quite. The correct answer is 3." and "Why: 4 minus 1 is 3." It did not show Fun Fact.
+
+Learn, correct, `prek-math-116`. The question on screen was "What time is 8:00?" The screen said "Correct!" and "Fun Fact: 8:00 is 8 o'clock." It did not show Why. This is a new question.
+
+Test, wrong, `prek-math-130`. The screen said "Not quite. The correct answer is one half." and "Why: 1 of 2 same parts is one half."
+
+Test, correct, `prek-math-105`. The screen said "Correct!" and "Fun Fact: 2 plus 3 is 5."
+
+Family Quiz Night, wrong, `prek-math-115`. The screen said "Not this time.", "Correct: 3 o'clock", and "Why: 3:00 is 3 o'clock."
+
+Family Quiz Night, correct, `prek-math-078`. The question was "Math — What is 3 + 2?" The screen said "Yes! +200 points" and "Correct: 5". It did not show a fun fact.
+
+No console errors and no page errors. The paywall did not open.
+
+## Skip counting
+
+Added 9 questions on 24 October 2026. The bank now has 141. The first 132 are unchanged, including `prek-math-076` through `prek-math-132`. New ids are `prek-math-133` through `prek-math-141`. `wrongFact` is left off on all 9, because each fact already states the answer.
+
+Opened the homeschool K5 scope and sequence (2025): https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/Detailed_IndividualPDFs/2025/k5-ScopeandSequence2025.pdf
+
+The Numbers section says count by tens, fives, and twos to 100, and write numbers to 100 by twos, fives, and tens. The same page lists counting by tens, fives, and twos as the multiplication building block. These 9 items ask what comes next: three by twos (after 2, 8, and 14), three by fives (after 5, 20, and 40), and three by tens (after 10, 40, and 70).
+
+## Readability
+
+Command: `node .cursor/skills/question-bank-review/readability.mjs data/prek/math.json`
+
+- Printed digits: mean -0.89, median -0.52, min -5.77, max 1.86
+- Spoken numerals: mean 0.35, median -0.28, min -5.77, max 6.14
+- Alphabetic tokens: 1460
+- Dolch pre-primer and primer: 39.2%
+- Dolch 220 service words: 59.5%
+- Dolch 220 plus the noun list: 61.3%
+
+The spoken max of 6.14 is `prek-math-137` and `prek-math-138`. The printed max of 1.86 is still `prek-math-056` and `prek-math-065`.
+
+The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The word lists are the Dolch 220 and the Dolch nouns as printed at https://en.wikipedia.org/wiki/Dolch_word_list from Dolch 1936 and Dolch 1948.
+
+`node .cursor/skills/question-bank-review/flags.mjs data/prek/math.json` reported 141 questions and 2 missing an explanation. Those two are the unchanged `prek-math-056` and `prek-math-065`. No new question was flagged.
+
+## Tests
+
+Every `scripts/test-*.mjs` exited 0. `node scripts/test-question-schema.mjs` printed `question schema tests PASSED (35 banks, 5618 questions, 4 Bible files unchanged)`.
+
+## Live app
+
+Served `index.html` on 127.0.0.1:8765. Headless Chrome, grade `prek`, name Ada, grandfathered. Header said "Kindergarten · Explorer". The subject title was Kindergarten.
+
+Learn showed `prek-math-137`: "Count by fives. What comes after 20?"
+
+Learn wrong, `prek-math-112`, showed "Not quite. The correct answer is the face." and "Why: The numbers are on the face." It did not show Fun Fact. Learn correct, `prek-math-108`, showed "Correct!" and "Fun Fact: A dime is 10 cents."
+
+Test wrong, `prek-math-078`, showed "Not quite. The correct answer is 5." and "Why: 3 plus 2 is 5." Test correct, `prek-math-032`, showed "Correct!" and "Fun Fact: Line up toys to see more."
+
+Family Quiz Night wrong, `prek-math-106`, showed "Not this time.", "Correct: 1 cent", and "Why: A penny is 1 cent." Family correct, `prek-math-136`, was "Math — Count by fives. What comes after 5?" The screen said "Yes! +200 points" and "Correct: 10". It did not show a fun fact.
+
+No console errors and no page errors. The paywall did not open.
