@@ -181,22 +181,6 @@
     "category": "living"
   },
   {
-    "id": "prek-sci-012",
-    "question": "Why do coats help us in winter?",
-    "type": "multiple",
-    "options": [
-      "They trap heat near our bodies",
-      "Keep you cool in summer",
-      "They make you fly",
-      "To block all sunlight"
-    ],
-    "correct": "They trap heat near our bodies",
-    "fact": "A coat keeps warm air by your body.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "living"
-  },
-  {
     "id": "prek-sci-013",
     "question": "How many legs does a spider have?",
     "type": "multiple",
@@ -213,22 +197,6 @@
     "category": "living"
   },
   {
-    "id": "prek-sci-014",
-    "question": "What do we call a baby dog?",
-    "type": "multiple",
-    "options": [
-      "Calf",
-      "Kitten",
-      "Puppy",
-      "Chick"
-    ],
-    "correct": "Puppy",
-    "fact": "A baby dog is a puppy.",
-    "difficulty": 1,
-    "tier": "onlevel",
-    "category": "living"
-  },
-  {
     "id": "prek-sci-015",
     "question": "Which seed can we eat?",
     "type": "multiple",
@@ -240,22 +208,6 @@
     ],
     "correct": "Corn",
     "fact": "Corn is a seed we can eat.",
-    "difficulty": 1,
-    "tier": "onlevel",
-    "category": "living"
-  },
-  {
-    "id": "prek-sci-016",
-    "question": "What do birds use to fly?",
-    "type": "multiple",
-    "options": [
-      "Fins",
-      "Wheels",
-      "Roots",
-      "Wings"
-    ],
-    "correct": "Wings",
-    "fact": "Birds fly with wings.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -293,38 +245,6 @@
     "category": "earth"
   },
   {
-    "id": "prek-sci-019",
-    "question": "What lights the sky during the day?",
-    "type": "multiple",
-    "options": [
-      "The moon",
-      "A flashlight",
-      "Stars at noon",
-      "The sun"
-    ],
-    "correct": "The sun",
-    "fact": "The sun lights the daytime sky.",
-    "difficulty": 1,
-    "tier": "onlevel",
-    "category": "earth"
-  },
-  {
-    "id": "prek-sci-020",
-    "question": "Why do we need sleep?",
-    "type": "multiple",
-    "options": [
-      "To make it rain",
-      "To grow leaves",
-      "So our bodies and brains can rest and grow",
-      "To freeze water"
-    ],
-    "correct": "So our bodies and brains can rest and grow",
-    "fact": "Sleep lets your body rest and grow.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "living"
-  },
-  {
     "id": "prek-sci-021",
     "question": "Which season is the hot one?",
     "type": "multiple",
@@ -340,72 +260,6 @@
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
-  },
-  {
-    "id": "prek-sci-022",
-    "question": "What do magnets stick to?",
-    "type": "multiple",
-    "options": [
-      "Many metal objects (like iron)",
-      "Blocks of wood",
-      "Sheets of paper",
-      "Clear glass"
-    ],
-    "correct": "Many metal objects (like iron)",
-    "fact": "Magnets stick to iron.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "matter"
-  },
-  {
-    "id": "prek-sci-023",
-    "question": "What falls from clouds when it rains?",
-    "type": "multiple",
-    "options": [
-      "Sand",
-      "Rocks",
-      "Water",
-      "a lightning bolt"
-    ],
-    "correct": "Water",
-    "fact": "Rain is water that falls from clouds.",
-    "difficulty": 1,
-    "tier": "onlevel",
-    "category": "earth"
-  },
-  {
-    "id": "prek-sci-024",
-    "question": "What can a strong wind do to a hat?",
-    "type": "multiple",
-    "options": [
-      "Blow it away",
-      "Turn it into a rock",
-      "Make it sing",
-      "Melt it"
-    ],
-    "correct": "Blow it away",
-    "fact": "Wind is air that moves.",
-    "wrongFact": "A strong wind can blow a hat away.",
-    "difficulty": 1,
-    "tier": "onlevel",
-    "category": "earth"
-  },
-  {
-    "id": "prek-sci-025",
-    "question": "Which one can hatch into a baby bird?",
-    "type": "multiple",
-    "options": [
-      "An egg",
-      "A rock",
-      "A shoe",
-      "A book"
-    ],
-    "correct": "An egg",
-    "fact": "A hen can sit on her eggs.",
-    "wrongFact": "A baby bird can hatch from an egg.",
-    "difficulty": 1,
-    "tier": "onlevel",
-    "category": "living"
   },
   {
     "id": "prek-sci-026",
@@ -467,22 +321,6 @@
     ],
     "correct": "A farmer",
     "fact": "Farmers plant seeds.",
-    "difficulty": 1,
-    "tier": "onlevel",
-    "category": "living"
-  },
-  {
-    "id": "prek-sci-030",
-    "question": "What do fish live in?",
-    "type": "multiple",
-    "options": [
-      "Trees",
-      "A nest",
-      "A candle",
-      "Water"
-    ],
-    "correct": "Water",
-    "fact": "Fish live in water.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -633,23 +471,6 @@
     "category": "matter"
   },
   {
-    "id": "prek-sci-040",
-    "question": "What helps your body stay strong?",
-    "type": "multiple",
-    "options": [
-      "Exercise",
-      "Sitting all day",
-      "Never moving",
-      "Holding your breath"
-    ],
-    "correct": "Exercise",
-    "fact": "Running and playing are exercise.",
-    "wrongFact": "Exercise helps your body stay strong.",
-    "difficulty": 1,
-    "tier": "onlevel",
-    "category": "living"
-  },
-  {
     "id": "prek-sci-041",
     "question": "Which bird lives at the seashore?",
     "type": "multiple",
@@ -664,22 +485,6 @@
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
-  },
-  {
-    "id": "prek-sci-042",
-    "question": "What do you wear to stay dry in the rain?",
-    "type": "multiple",
-    "options": [
-      "Swimsuit",
-      "Sand",
-      "Raincoat or umbrella",
-      "Sunglasses"
-    ],
-    "correct": "Raincoat or umbrella",
-    "fact": "A raincoat or umbrella keeps rain off you.",
-    "difficulty": 1,
-    "tier": "onlevel",
-    "category": "matter"
   },
   {
     "id": "prek-sci-043",
@@ -811,22 +616,6 @@
     "category": "living"
   },
   {
-    "id": "prek-sci-051",
-    "question": "Which animal is a lamb?",
-    "type": "multiple",
-    "options": [
-      "Lamb",
-      "Fish",
-      "Ant",
-      "Snake"
-    ],
-    "correct": "Lamb",
-    "fact": "A lamb is a baby sheep.",
-    "difficulty": 1,
-    "tier": "onlevel",
-    "category": "living"
-  },
-  {
     "id": "prek-sci-052",
     "question": "Who cares for the animals?",
     "type": "multiple",
@@ -870,22 +659,6 @@
     ],
     "correct": "A tiny plant",
     "fact": "A tiny plant is inside a seed.",
-    "difficulty": 1,
-    "tier": "onlevel",
-    "category": "living"
-  },
-  {
-    "id": "prek-sci-055",
-    "question": "Where does milk often come from on a farm?",
-    "type": "multiple",
-    "options": [
-      "Fish",
-      "Cows",
-      "Owls",
-      "Frogs"
-    ],
-    "correct": "Cows",
-    "fact": "On a farm, milk often comes from cows.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -955,22 +728,6 @@
     "category": "earth"
   },
   {
-    "id": "prek-sci-060",
-    "question": "Which is a plant?",
-    "type": "multiple",
-    "options": [
-      "Spoon",
-      "Car",
-      "Rock",
-      "Tree"
-    ],
-    "correct": "Tree",
-    "fact": "A tree is a plant.",
-    "difficulty": 1,
-    "tier": "onlevel",
-    "category": "living"
-  },
-  {
     "id": "prek-sci-061",
     "question": "Which kind of weather is windy?",
     "type": "multiple",
@@ -998,22 +755,6 @@
     ],
     "correct": "Beans",
     "fact": "Beans are seeds we can eat.",
-    "difficulty": 1,
-    "tier": "onlevel",
-    "category": "living"
-  },
-  {
-    "id": "prek-sci-063",
-    "question": "Which animal says “moo”?",
-    "type": "multiple",
-    "options": [
-      "Bird",
-      "Dog",
-      "Cat",
-      "Cow"
-    ],
-    "correct": "Cow",
-    "fact": "Cows say moo.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -1082,22 +823,6 @@
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
-  },
-  {
-    "id": "prek-sci-068",
-    "question": "Why do we wash our hands?",
-    "type": "multiple",
-    "options": [
-      "To remove gravity",
-      "To make shadows",
-      "To wash away germs",
-      "To change the weather"
-    ],
-    "correct": "To wash away germs",
-    "fact": "Soap and water wash germs off your hands.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "living"
   },
   {
     "id": "prek-sci-069",
