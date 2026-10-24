@@ -466,34 +466,34 @@
   },
   {
     "id": "g1-hist-030",
-    "question": "Which person do we learn about?",
+    "question": "Veterans Day honors…",
     "type": "multiple",
     "options": [
-      "Paul Revere",
-      "A cartoon cat",
-      "A mountain bike",
-      "A lunch box"
+      "Presidents and athletes",
+      "a sports team",
+      "People who served in the military",
+      "presidents"
     ],
-    "correct": "Paul Revere",
-    "fact": "We learn about Paul Revere.",
+    "correct": "People who served in the military",
+    "fact": "Veterans Day (November 11) honors everyone who has served in the U.S. military — living veterans, not only those who died.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "g1-hist-031",
-    "question": "Which patriotic song do we learn about?",
+    "question": "Memorial Day honors…",
     "type": "multiple",
     "options": [
-      "The Star-Spangled Banner",
-      "A counting song",
-      "A nap song",
-      "A shoe song"
+      "People who died serving the country",
+      "athletes",
+      "teachers",
+      "inventors"
     ],
-    "correct": "The Star-Spangled Banner",
-    "fact": "We learn about The Star-Spangled Banner.",
+    "correct": "People who died serving the country",
+    "fact": "Memorial Day, on the last Monday in May, honors Americans who died while serving in the military.",
     "difficulty": 1,
-    "tier": "onlevel",
+    "tier": "foundation",
     "category": "holidays"
   },
   {
@@ -1045,48 +1045,48 @@
   },
   {
     "id": "grade1-history-holidays-013",
-    "question": "Which person do we learn about?",
+    "question": "New Year's Day in the United States falls on which date?",
     "type": "multiple",
     "options": [
-      "Benjamin Franklin",
-      "A soccer ball",
-      "A crayon",
-      "A drum"
+      "January 1",
+      "July 4",
+      "December 25",
+      "November 11"
     ],
-    "correct": "Benjamin Franklin",
-    "fact": "We learn about Benjamin Franklin.",
+    "correct": "January 1",
+    "fact": "New Year's Day is January 1. It marks the first day of the calendar year.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "grade1-history-holidays-014",
-    "question": "Which place do we learn about?",
+    "question": "Christmas Day is celebrated on which date?",
     "type": "multiple",
     "options": [
-      "Plymouth Rock",
-      "A sandbox",
-      "A pillow",
-      "A button"
+      "December 25",
+      "January 1",
+      "July 4",
+      "October 31"
     ],
-    "correct": "Plymouth Rock",
-    "fact": "We learn about Plymouth Rock.",
+    "correct": "December 25",
+    "fact": "Christmas Day is December 25. Many families mark the day with worship, gifts, or a shared meal.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "grade1-history-holidays-015",
-    "question": "Which symbol do we learn about?",
+    "question": "Martin Luther King Jr. Day honors a leader who worked for what?",
     "type": "multiple",
     "options": [
-      "Uncle Sam",
-      "A rain cloud",
-      "A skateboard",
-      "A muffin"
+      "Fair treatment for people",
+      "A new ocean map",
+      "The first airplane",
+      "A recipe for bread"
     ],
-    "correct": "Uncle Sam",
-    "fact": "We learn about Uncle Sam.",
+    "correct": "Fair treatment for people",
+    "fact": "Martin Luther King Jr. Day honors a pastor and leader who worked so people would be treated fairly under the law.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
@@ -1109,48 +1109,48 @@
   },
   {
     "id": "grade1-history-holidays-017",
-    "question": "Which symbol do we learn about?",
+    "question": "Memorial Day honors people who did what?",
     "type": "multiple",
     "options": [
-      "The Great Seal of the U.S.",
-      "A kite",
-      "A spoon",
-      "A mitten"
+      "Died while serving the country",
+      "Drew the first maps",
+      "Invented paper",
+      "Started a new school year"
     ],
-    "correct": "The Great Seal of the U.S.",
-    "fact": "We learn about the Great Seal of the United States.",
+    "correct": "Died while serving the country",
+    "fact": "Memorial Day honors men and women who died while serving in the United States military. Veterans Day honors everyone who served.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "grade1-history-holidays-018",
-    "question": "Which patriotic song do we learn about?",
+    "question": "Flag Day in the United States is on which date?",
     "type": "multiple",
     "options": [
-      "America, the Beautiful",
-      "A robot song",
-      "A soup song",
-      "A pencil song"
+      "June 14",
+      "July 4",
+      "January 1",
+      "May 1"
     ],
-    "correct": "America, the Beautiful",
-    "fact": "We learn about America, the Beautiful.",
+    "correct": "June 14",
+    "fact": "Flag Day is June 14. It remembers June 14, 1777, when Congress adopted the Stars and Stripes.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "grade1-history-holidays-019",
-    "question": "Which patriotic song do we learn about?",
+    "question": "Labor Day honors which group of people?",
     "type": "multiple",
     "options": [
-      "My Country, 'Tis of Thee",
-      "A dinosaur song",
-      "A puzzle song",
-      "A bubble song"
+      "Workers",
+      "Map makers",
+      "Ocean fish",
+      "Cloud shapes"
     ],
-    "correct": "My Country, 'Tis of Thee",
-    "fact": "We learn about My Country, 'Tis of Thee.",
+    "correct": "Workers",
+    "fact": "Labor Day, on the first Monday in September, honors people who work.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"

@@ -1,59 +1,45 @@
 # Grade 3 history review
 
-Reviewed all 228 questions in `data/grade3/history.json` on 23 October 2026. The question count is still 228. No duplicate was dropped.
+Replaced the civics set with Our American Heritage biographies on 24 October 2026. Question count is still 228. Ids on rewritten questions stayed. No new ids.
 
 ## Counts
 
-These counts overlap.
-
 - Questions reviewed: 228
-- Accuracy fixes: 0
-- Fun facts rewritten: 0
-- wrongFact added: 3
-- Reading-level rewrites: 0
-- Curriculum-fit changes: 0
+- Civics items replaced: 69
+- Civics left: 0
+- U.S. history after the swap: 128
+- Geography: 50
+- World history: 50
 
-225 questions omit `wrongFact`. Their fun facts already say why the answer is right.
+Grade 3 hides a category button under 50 questions. Civics is empty, so the Civics button is gone and there is no civics stub. The new biography questions use category `us`, so they play from U.S. history and from All of them.
 
-## Before and after
-
-| Id | Before | After |
-| --- | --- | --- |
-| g3-hist-004 | What do the 13 stripes represent? The fact described the colonies and never said the stripes stand for them. | Same question and fact. wrongFact says the 13 stripes stand for the 13 original colonies. |
-| g3-hist-091 | A governor usually leads a state. The fact described a state and never said a governor leads it. | Same question and fact. wrongFact says a governor usually leads a state. |
-| g3-hist-115 | What is a capital of a state? The fact named a capital city and never said it is where the state government works. | Same question and fact. wrongFact says a state capital is the city where the state government works. |
+Biography questions already in U.S. history were left in place: `g3-hist-007`, `g3-hist-084`, `g3-hist-095`, `g3-hist-096`, `g3-hist-100`, `g3-hist-101`, `g3-hist-125`, `g3-hist-130`.
 
 ## Abeka scope
 
-- Homeschool scope and sequence (2025), Grade 3 History & Geography, Our American Heritage: https://static.abeka.com/Abeka/InteractivePDF/ScopeSequence/HomeschoolSS/HomeschoolScopeandSequence2025.pdf
-- Page that links to the single-grade files: https://www.abeka.com/homeschool/scopeandsequence.aspx
+Opened the 2025 homeschool scope PDF and used the Grade 3 History & Geography pages printed as 59 and 60:
 
-The Grade 3 course is a biography study of people in U.S. history, with maps and a U.S. history timeline. Civics and geography items that are accurate parts of that story were left in place.
+https://static.abeka.com/Abeka/InteractivePDF/ScopeSequence/HomeschoolSS/HomeschoolScopeandSequence2025.pdf
 
-Unverified:
+Page 59 prints Our American Heritage and the Founding of America biographies through Davy Crockett and Sam Houston. Page 60 continues with Harriet Tubman through Donald J. Trump, then Geography Study. Each new question uses a person and a deed printed on those two pages. Deeds the pages do not print were not added.
 
-- The page does not print a line that says a governor leads a state or that a state capital is where the government meets. Those meanings are the ordinary ones, and the why lines say them.
-- A full name-by-name check of every biography on the Grade 3 list against every question was not finished. See For Logan.
+`g3-hist-062` asks what happened to Abraham Lincoln. The fun fact says he was assassinated. That sentence says why. No `wrongFact`.
 
-Category counts: U.S. history 59, Civics 69, Geography 50, World history 50.
+The other new facts name the correct option and say why. `wrongFact` was left off those too.
 
 ## Readability
 
 Command: `node .cursor/skills/question-bank-review/readability.mjs data/grade3/history.json`
 
-- Printed digits: mean 7.58, median 7.26, min 1.52, max 15.61
-- Spoken numerals: mean 7.81, median 7.33, min 1.52, max 16.23
-- Alphabetic tokens: 7967
-- Dolch pre-primer and primer: 32.1%
-- Dolch 220 service words: 40.9%
-- Dolch 220 plus the noun list: 41.9%
+- Printed digits: mean 7.84, median 7.40, min 1.34, max 15.57
+- Spoken numerals: mean 8.04, median 7.47, min 1.34, max 15.57
+- Alphabetic tokens: 7295
+- Dolch pre-primer and primer: 30.3%
+- Dolch 220 service words: 38.4%
+- Dolch 220 plus the noun list: 39.0%
 
-The max of 15.61 is `g3-hist-077`. A short line with long history words scores high. Curriculum words stay.
+The max of 15.57 is `g3-hist-042`, an older short line. Curriculum names such as Constitutional Convention and Patient Protection and Affordable Care Act stay because page 59 or 60 prints them.
 
 The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The word lists are the Dolch 220 and the Dolch nouns as printed at https://en.wikipedia.org/wiki/Dolch_word_list from Dolch 1936 and Dolch 1948.
 
-`node .cursor/skills/question-bank-review/flags.mjs data/grade3/history.json` reported 228 questions and 99 missing an explanation. Each of those 99 facts already says why. The script only passes a fact that contains the option text exactly. Three items use `wrongFact` because the fun fact does not say why that option is right.
-
-## For Logan
-
-- Our American Heritage is a biography course. This bank also has a large civics set. Say if those civics items should be swapped for the named biographies.
+`node .cursor/skills/question-bank-review/flags.mjs data/grade3/history.json` reported 228 questions and 44 missing an explanation. Those facts already say why. The script only passes a fact that contains the option text exactly. None of the 69 new biography questions needed a separate `wrongFact`.
