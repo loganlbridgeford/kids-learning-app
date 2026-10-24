@@ -6,7 +6,7 @@
     "options": [
       "They trap heat near our bodies",
       "Keep you cool in summer",
-      "moonlight",
+      "They make you fly",
       "To block all sunlight"
     ],
     "correct": "They trap heat near our bodies",
@@ -58,7 +58,8 @@
       "Swimsuit"
     ],
     "correct": "Raincoat or umbrella",
-    "fact": "Rain is water falling from clouds — Raincoat or umbrella.",
+    "fact": "Rain is water that falls from clouds.",
+    "wrongFact": "A raincoat or umbrella keeps rain off you.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -69,7 +70,7 @@
     "type": "multiple",
     "options": [
       "Music",
-      "moonlight",
+      "A song",
       "Colors",
       "Gravity"
     ],
@@ -90,7 +91,7 @@
       "Cows"
     ],
     "correct": "Cows",
-    "fact": "Dairy cows on farms give milk that people drink and use to make cheese and yogurt.",
+    "fact": "On a farm, milk often comes from cows.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -102,62 +103,65 @@
     "options": [
       "Water",
       "Trees",
-      "moonlight",
+      "A nest",
       "Heat from a candle"
     ],
     "correct": "Water",
-    "fact": "Fish live in water and breathe with gills, which pull oxygen out of the water. Fins help them swim.",
+    "fact": "Fish live in water.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g1-sci-008",
-    "question": "Which tool measures temperature?",
+    "question": "Which one is a ramp?",
     "type": "multiple",
     "options": [
-      "Scale for weight",
-      "Ruler",
-      "Thermometer",
-      "Clock"
+      "A sloping board",
+      "A clock",
+      "A crayon",
+      "A cup"
     ],
-    "correct": "Thermometer",
-    "fact": "A thermometer measures how hot or cold something is — Thermometer.",
-    "difficulty": 2,
+    "correct": "A sloping board",
+    "fact": "A wagon can roll down a ramp.",
+    "wrongFact": "A ramp is a sloping board.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g1-sci-009",
-    "question": "What is a food chain?",
+    "question": "What can a lever help you do?",
     "type": "multiple",
     "options": [
-      "Who eats whom for energy",
-      "A school bus route",
-      "A type of cloud",
-      "A necklace"
+      "Lift a load",
+      "Make rain",
+      "Turn off gravity",
+      "Paint the sky"
     ],
-    "correct": "Who eats whom for energy",
-    "fact": "A food chain shows who eats whom so energy can move: plant → rabbit → fox. Each arrow means “is eaten by” or “gives energy to.”",
-    "difficulty": 3,
+    "correct": "Lift a load",
+    "fact": "A seesaw is a lever.",
+    "wrongFact": "A lever can help you lift a load.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g1-sci-010",
-    "question": "What helps boats float?",
+    "question": "What helps a wagon roll?",
     "type": "multiple",
     "options": [
-      "Sinking on purpose",
-      "Being less dense / buoyant design",
-      "Having no air",
-      "Being made of lead"
+      "Wheels",
+      "Roots",
+      "Feathers",
+      "A cloud"
     ],
-    "correct": "Being less dense / buoyant design",
-    "fact": "Boats float when they are less dense than water, or shaped so they displace enough water (buoyancy). A steel ship floats because of its hollow shape.",
-    "difficulty": 2,
+    "correct": "Wheels",
+    "fact": "A wheel and axle is a simple machine.",
+    "wrongFact": "Wheels help a wagon roll.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g1-sci-011",
@@ -170,7 +174,7 @@
       "They melt completely"
     ],
     "correct": "New leaves and flowers grow",
-    "fact": "In spring, longer days and warmer air wake many trees up: buds open and new leaves and flowers grow.",
+    "fact": "In spring, many trees grow new leaves and flowers.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
@@ -182,11 +186,11 @@
     "options": [
       "Yes",
       "No",
-      "moonlight",
-      "static electricity"
+      "A shoe",
+      "A cloud"
     ],
     "correct": "No",
-    "fact": "A rock does not eat, grow, or breathe on its own, so it is not a living thing.",
+    "fact": "A rock does not eat or grow, so it is not living.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "earth"
@@ -218,24 +222,25 @@
       "Many metal objects (like iron)"
     ],
     "correct": "Many metal objects (like iron)",
-    "fact": "Magnets strongly attract iron, nickel, and cobalt — and steels that contain iron. They do not stick to most wood, plastic, or aluminum.",
+    "fact": "Magnets stick to iron.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
   },
   {
     "id": "g1-sci-015",
-    "question": "What is a habitat?",
+    "question": "What helps a duck swim?",
     "type": "multiple",
     "options": [
-      "A type of food",
-      "A weather app",
-      "A place where an animal lives",
-      "A school subject"
+      "Webbed feet",
+      "A hard shell",
+      "A long trunk",
+      "Six legs"
     ],
-    "correct": "A place where an animal lives",
-    "fact": "A habitat is the place an animal or plant lives and finds food, water, shelter, and space. A pond is a frog’s habitat.",
-    "difficulty": 2,
+    "correct": "Webbed feet",
+    "fact": "A duck also has a bill.",
+    "wrongFact": "Webbed feet help a duck swim.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
@@ -250,7 +255,7 @@
       "Knees"
     ],
     "correct": "Ears",
-    "fact": "Your ears collect sound waves and send signals to your brain so you can hear.",
+    "fact": "Your ears help you hear.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
@@ -266,42 +271,44 @@
       "Cow"
     ],
     "correct": "Fish",
-    "fact": "Fish live in water, breathe with gills, and use fins to swim.",
+    "fact": "Fish swim with fins.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
   },
   {
     "id": "g1-sci-018",
-    "question": "What is pollution?",
+    "question": "What can your skin do when you are cold?",
     "type": "multiple",
     "options": [
-      "Healthy trees",
-      "Clean water",
-      "Harmful trash or waste in the environment",
-      "Sunshine"
+      "Make goose bumps",
+      "Grow wheels",
+      "Make honey",
+      "Turn into a rock"
     ],
-    "correct": "Harmful trash or waste in the environment",
-    "fact": "Pollution is harmful trash, chemicals, or waste in air, water, or land. It can make people, animals, and plants sick.",
-    "difficulty": 3,
+    "correct": "Make goose bumps",
+    "fact": "Goose bumps are tiny bumps on your skin.",
+    "wrongFact": "Cold skin can make goose bumps.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g1-sci-019",
-    "question": "What is steam?",
+    "question": "Which taste can your tongue sense?",
     "type": "multiple",
     "options": [
-      "Frozen sand",
-      "Melted plastic",
-      "Water that has turned into a gas",
-      "A type of rock"
+      "Sweet",
+      "Purple",
+      "Loud",
+      "Square"
     ],
-    "correct": "Water that has turned into a gas",
-    "fact": "Steam is water that has turned into a gas (water vapor) when it is heated. You see a cloud above a kettle when that hot vapor meets cooler air.",
-    "difficulty": 2,
+    "correct": "Sweet",
+    "fact": "The tongue also senses sour, salty, and bitter.",
+    "wrongFact": "Sweet is a taste your tongue can sense.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g1-sci-020",
@@ -314,7 +321,7 @@
       "Plastic"
     ],
     "correct": "Dirt that plants can grow in",
-    "fact": "Soil is a mix of weathered rock, dead plants, water, air, and tiny living things. Roots hold onto it and drink water and nutrients from it.",
+    "fact": "Soil is dirt that plants can grow in.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -337,97 +344,103 @@
   },
   {
     "id": "g1-sci-022",
-    "question": "Why do animals have camouflage?",
+    "question": "What can an owl do with its head?",
     "type": "multiple",
     "options": [
-      "To do homework",
-      "To make music",
-      "To hide from danger or sneak up on food",
-      "To build roads"
+      "Turn it far around",
+      "Take it off",
+      "Use it as a wheel",
+      "Lay an egg with it"
     ],
-    "correct": "To hide from danger or sneak up on food",
-    "fact": "Camouflage helps animals blend in — to hide from danger or sneak up on food.",
-    "difficulty": 2,
+    "correct": "Turn it far around",
+    "fact": "An owl has big eyes and soft feathers.",
+    "wrongFact": "An owl can turn its head far around.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g1-sci-023",
-    "question": "What is a scientist’s job?",
+    "question": "Are everyone’s fingerprints the same?",
     "type": "multiple",
     "options": [
-      "Sell toys",
-      "Draw cartoons",
-      "Ask questions and test ideas about the world",
-      "moonlight"
+      "No",
+      "Yes",
+      "Only at night",
+      "Only on toes"
     ],
-    "correct": "Ask questions and test ideas about the world",
-    "fact": "A scientist’s job is to ask questions and test ideas about the world — observe, measure, experiment, and change their mind when the evidence says so.",
-    "difficulty": 3,
+    "correct": "No",
+    "fact": "Your fingers leave a print.",
+    "wrongFact": "Fingerprints are not the same on every person.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g1-sci-024",
-    "question": "What do we call animals that are active at night?",
+    "question": "Which baby hatches and does not drink mother’s milk?",
     "type": "multiple",
     "options": [
-      "Nocturnal",
-      "moonlight",
-      "static electricity",
-      "water"
+      "A chick",
+      "A kitten",
+      "A puppy",
+      "A kangaroo"
     ],
-    "correct": "Nocturnal",
-    "fact": "Nocturnal animals are active at night. Many have sharp hearing or eyes that work in low light — owls, bats, raccoons.",
+    "correct": "A chick",
+    "fact": "A chick comes from an egg.",
+    "wrongFact": "A chick hatches and does not drink mother’s milk.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g1-sci-025",
-    "question": "Why might a desert animal be light-colored?",
+    "question": "Which baby drinks its mother’s milk?",
     "type": "multiple",
     "options": [
-      "To stay cooler and blend in",
-      "To fly to space",
-      "To turn into ice",
-      "To make honey"
+      "A kangaroo",
+      "A chick",
+      "A tadpole",
+      "A duckling"
     ],
-    "correct": "To stay cooler and blend in",
-    "fact": "Light colors reflect more sunlight, so animals stay cooler — To stay cooler and blend in.",
-    "difficulty": 3,
+    "correct": "A kangaroo",
+    "fact": "A kangaroo baby stays in a pouch.",
+    "wrongFact": "A kangaroo baby drinks its mother’s milk.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g1-sci-026",
-    "question": "What do we call a baby dog?",
+    "question": "Which animal hatches from an egg?",
     "type": "multiple",
     "options": [
-      "Chick",
-      "Puppy",
-      "Kitten",
-      "Calf"
+      "An alligator",
+      "A kitten",
+      "A puppy",
+      "A calf"
     ],
-    "correct": "Puppy",
-    "fact": "A baby dog is a puppy. Puppies drink milk from their mother because dogs are mammals.",
+    "correct": "An alligator",
+    "fact": "An alligator has a long tail.",
+    "wrongFact": "An alligator hatches from an egg.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g1-sci-027",
-    "question": "What is the difference between weather and climate?",
+    "question": "What do many trees do in the fall?",
     "type": "multiple",
     "options": [
-      "They are exactly the same",
-      "Climate is tonight’s forecast",
-      "Climate is rain today",
-      "Weather is day-to-day; climate is the usual pattern over time"
+      "Get ready for winter",
+      "Turn into fish",
+      "Melt",
+      "Fly away"
     ],
-    "correct": "Weather is day-to-day; climate is the usual pattern over time",
-    "fact": "Weather is today’s rain or sun. Climate is the usual pattern over many years. One snowy day does not change a warm climate.",
-    "difficulty": 3,
+    "correct": "Get ready for winter",
+    "fact": "Fall comes before winter.",
+    "wrongFact": "In the fall, many trees get ready for winter.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
   },
@@ -454,11 +467,11 @@
     "options": [
       "Hot",
       "Cold",
-      "moonlight",
-      "static electricity"
+      "A warm stove",
+      "A fire"
     ],
     "correct": "Cold",
-    "fact": "Ice feels cold because its molecules move slowly and pull heat away from your skin.",
+    "fact": "Ice is cold.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "matter"
@@ -481,16 +494,17 @@
   },
   {
     "id": "g1-sci-031",
-    "question": "Which animal is a mammal?",
+    "question": "Which baby is born and drinks milk?",
     "type": "multiple",
     "options": [
-      "Snake",
-      "Fish",
-      "Dog",
-      "Butterfly"
+      "An opossum",
+      "A tadpole",
+      "A chick",
+      "A duckling"
     ],
-    "correct": "Dog",
-    "fact": "Dogs are mammals that are often kept as pets and can be trained to help people.",
+    "correct": "An opossum",
+    "fact": "An opossum baby can ride on its mother.",
+    "wrongFact": "An opossum is born and drinks its mother’s milk.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -522,7 +536,7 @@
       "The sun"
     ],
     "correct": "The sun",
-    "fact": "The sun lights the daytime sky. It is a star — much closer than the night stars, so it looks huge and bright.",
+    "fact": "The sun lights the daytime sky.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -570,7 +584,7 @@
       "Frogs"
     ],
     "correct": "Butterflies (or moths)",
-    "fact": "Many caterpillars go through metamorphosis and become butterflies or moths. The resting stage in between is a chrysalis or cocoon.",
+    "fact": "A caterpillar can become a butterfly or a moth.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
@@ -586,39 +600,41 @@
       "Rock"
     ],
     "correct": "Tree",
-    "fact": "A tree is a plant. Plants usually stay in one place and make their own food from sunlight.",
+    "fact": "A tree is a plant.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
   },
   {
     "id": "g1-sci-038",
-    "question": "Day and night happen because Earth does what?",
+    "question": "What do plants do in summer?",
     "type": "multiple",
     "options": [
-      "Turns into water",
-      "Spins (rotates)",
-      "Moves to the moon",
-      "Stops moving"
+      "Grow",
+      "Hide in a book",
+      "Turn into snow",
+      "Stop needing water"
     ],
-    "correct": "Spins (rotates)",
-    "fact": "Earth spins like a top about once a day. The side facing the sun has daytime; the other side has night.",
-    "difficulty": 2,
+    "correct": "Grow",
+    "fact": "Summer days can be hot.",
+    "wrongFact": "Plants grow in summer.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g1-sci-039",
-    "question": "What do flowers often need from bees?",
+    "question": "What can carry water up a plant?",
     "type": "multiple",
     "options": [
-      "Shoes",
-      "Umbrellas",
-      "Pollination (help making seeds)",
-      "Homework help"
+      "The stem",
+      "A magnet",
+      "A cloud",
+      "A shoe"
     ],
-    "correct": "Pollination (help making seeds)",
-    "fact": "Bees spread pollen from flower to flower (pollination). That helps plants make seeds and fruit — and bees get nectar.",
+    "correct": "The stem",
+    "fact": "A stem holds the leaves up.",
+    "wrongFact": "The stem can carry water up a plant.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -650,42 +666,44 @@
       "Darkness"
     ],
     "correct": "Light and heat",
-    "fact": "The sun gives Earth light to see by and heat to stay warm. Plants also use sunlight to make food.",
+    "fact": "The sun gives Earth light and heat.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g1-sci-042",
-    "question": "Plants make food using sunlight in a process called…",
+    "question": "Which one can plants give us?",
     "type": "multiple",
     "options": [
-      "Evaporation",
-      "Photosynthesis",
-      "Migration",
-      "Hibernation"
+      "Food",
+      "Thunder",
+      "Shoes",
+      "Moonlight"
     ],
-    "correct": "Photosynthesis",
-    "fact": "Photosynthesis is how green plants use sunlight, water, and air to make sugar food — and they give off oxygen.",
-    "difficulty": 3,
+    "correct": "Food",
+    "fact": "Plants can also give materials for building.",
+    "wrongFact": "Plants can give us food.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "earth"
+    "category": "living"
   },
   {
     "id": "g1-sci-043",
-    "question": "What is the main source of energy for Earth?",
+    "question": "What do two north poles of magnets do?",
     "type": "multiple",
     "options": [
-      "The sun",
-      "Streetlights",
-      "Flashlights",
-      "The moon"
+      "Push away",
+      "Stick together",
+      "Turn into water",
+      "Make a seed"
     ],
-    "correct": "The sun",
-    "fact": "The sun is Earth’s main energy source. Plants capture sunlight; almost every food chain starts there.",
+    "correct": "Push away",
+    "fact": "A magnet has a north pole and a south pole.",
+    "wrongFact": "Two north poles push away.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "earth"
+    "category": "matter"
   },
   {
     "id": "g1-sci-044",
@@ -693,12 +711,12 @@
     "type": "multiple",
     "options": [
       "Water and sunlight",
-      "moonlight",
+      "Only toys",
       "Plastic",
-      "static electricity"
+      "Only rocks"
     ],
     "correct": "Water and sunlight",
-    "fact": "Most plants need water, light, and air. Roots drink water; leaves catch sunlight to make food.",
+    "fact": "Plants need water and sunlight to grow.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "matter"
@@ -721,19 +739,20 @@
   },
   {
     "id": "g1-sci-046",
-    "question": "Clouds are mostly made of…",
+    "question": "Which plant part catches sunlight?",
     "type": "multiple",
     "options": [
-      "Plastic bags",
-      "Cotton candy",
-      "Tiny water drops or ice crystals",
-      "Rocks"
+      "The leaves",
+      "The roots only",
+      "A rock",
+      "A shoe"
     ],
-    "correct": "Tiny water drops or ice crystals",
-    "fact": "Rain is water falling from clouds — Tiny water drops or ice crystals.",
-    "difficulty": 3,
+    "correct": "The leaves",
+    "fact": "Leaves are often green.",
+    "wrongFact": "Leaves catch sunlight.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "earth"
+    "category": "living"
   },
   {
     "id": "g1-sci-047",
@@ -753,17 +772,18 @@
   },
   {
     "id": "g1-sci-048",
-    "question": "Which sense organs help balance with your ears?",
+    "question": "What can your nose do when dust gets in?",
     "type": "multiple",
     "options": [
-      "Inner ears help balance",
-      "fingernails",
-      "moonlight",
-      "static electricity"
+      "Sneeze",
+      "Hear a bell",
+      "Taste a lemon",
+      "Grow a trunk"
     ],
-    "correct": "Inner ears help balance",
-    "fact": "Structures in your inner ears sense motion and help you keep your balance, along with your eyes and muscles.",
-    "difficulty": 3,
+    "correct": "Sneeze",
+    "fact": "Your nose has two nostrils.",
+    "wrongFact": "Dust in your nose can make you sneeze.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
@@ -785,19 +805,20 @@
   },
   {
     "id": "g1-sci-050",
-    "question": "Which is a solid?",
+    "question": "How many main body parts does an insect have?",
     "type": "multiple",
     "options": [
-      "Ice cube",
-      "Juice",
-      "Steam",
-      "moonlight"
+      "Three",
+      "One",
+      "Two",
+      "Eight"
     ],
-    "correct": "Ice cube",
-    "fact": "A solid keeps its own shape. An ice cube is solid water — its particles are packed tightly together.",
+    "correct": "Three",
+    "fact": "The parts are the head, thorax, and abdomen.",
+    "wrongFact": "An insect has three main body parts.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g1-sci-051",
@@ -833,17 +854,18 @@
   },
   {
     "id": "g1-sci-053",
-    "question": "Which animal is cold-blooded and often lays eggs?",
+    "question": "Which animal has tusks?",
     "type": "multiple",
     "options": [
-      "Horse",
-      "Dog",
-      "Cat",
-      "Snake"
+      "An elephant",
+      "A duck",
+      "A chick",
+      "An ant"
     ],
-    "correct": "Snake",
-    "fact": "Snakes are reptiles: cold-blooded (their body temperature follows the surroundings) and most lay eggs.",
-    "difficulty": 2,
+    "correct": "An elephant",
+    "fact": "An elephant also has big ears.",
+    "wrongFact": "An elephant has tusks.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
@@ -858,7 +880,7 @@
       "Tasting"
     ],
     "correct": "Seeing",
-    "fact": "Eyes are the organs of sight. They gather light and send signals to the brain so you can see.",
+    "fact": "Eyes help you see.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "matter"
@@ -890,40 +912,42 @@
       "Sheets of paper"
     ],
     "correct": "Metals like iron",
-    "fact": "A magnet’s invisible field pulls on certain metals, especially iron. Opposite poles attract; like poles repel.",
+    "fact": "A magnet pulls on metals like iron.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "matter"
   },
   {
     "id": "g1-sci-057",
-    "question": "What gas do humans need from air?",
+    "question": "Which gas do plants give off?",
     "type": "multiple",
     "options": [
       "Oxygen",
-      "Smoke",
-      "Hot steam alone",
-      "Pure nitrogen"
+      "Sand",
+      "Ink",
+      "Smoke"
     ],
     "correct": "Oxygen",
-    "fact": "People need oxygen from air. Lungs move that oxygen into the blood so cells can release energy from food.",
-    "difficulty": 1,
+    "fact": "People and animals use that gas from the air.",
+    "wrongFact": "Plants give off oxygen.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g1-sci-058",
-    "question": "Water changing from gas to liquid is called…",
+    "question": "What do opposite poles of a magnet do?",
     "type": "multiple",
     "options": [
-      "Jumping",
-      "Burning",
-      "Freezing",
-      "Condensation"
+      "Pull together",
+      "Push away",
+      "Disappear",
+      "Melt into sand"
     ],
-    "correct": "Condensation",
-    "fact": "Condensation is gas turning into liquid — like dew on grass or drops on a cold glass. Water vapor cools and clumps into droplets.",
-    "difficulty": 3,
+    "correct": "Pull together",
+    "fact": "The north pole and the south pole are opposite.",
+    "wrongFact": "Opposite poles pull together.",
+    "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
   },
@@ -932,7 +956,7 @@
     "question": "Which best shows push or pull?",
     "type": "multiple",
     "options": [
-      "A sleeping rock moved",
+      "A rock that stays still",
       "A silent color",
       "Moving a wagon",
       "A still number"
@@ -977,17 +1001,18 @@
   },
   {
     "id": "g1-sci-062",
-    "question": "What do lungs help you do?",
+    "question": "Where is the hair on your head growing from?",
     "type": "multiple",
     "options": [
-      "Digest food",
-      "See colors",
-      "Breathe",
-      "Pump blood"
+      "Your skin",
+      "Your bones",
+      "A leaf",
+      "A rock"
     ],
-    "correct": "Breathe",
-    "fact": "Lungs pull air in and push it out so your body can breathe.",
-    "difficulty": 2,
+    "correct": "Your skin",
+    "fact": "Hair can be straight or curly.",
+    "wrongFact": "Hair on your head grows from your skin.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
@@ -996,14 +1021,15 @@
     "question": "What do seeds need to start growing?",
     "type": "multiple",
     "options": [
-      "Water, warmth, and air",
-      "Just soil",
-      "Just sunlight",
-      "Just fertilizer"
+      "Sunlight, water, and soil",
+      "Just toys",
+      "Just a magnet",
+      "Just a shoe"
     ],
-    "correct": "Water, warmth, and air",
-    "fact": "Most seeds sprout with water, warmth, and air. Soil holds them later and feeds the seedling, but a seed can start on a wet paper towel.",
-    "difficulty": 1,
+    "correct": "Sunlight, water, and soil",
+    "fact": "A seed can grow into the same kind of plant.",
+    "wrongFact": "Seeds need sunlight, water, and soil.",
+    "difficulty": 2,
     "tier": "foundation",
     "category": "living"
   },
@@ -1018,7 +1044,7 @@
       "A pencil"
     ],
     "correct": "Rain, sun, wind, or snow",
-    "fact": "Rain, sun, wind, and snow are weather — what the air is doing right now. Climate is the long-term pattern.",
+    "fact": "Rain, sun, wind, and snow are weather.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -1034,42 +1060,44 @@
       "Just the sun at noon"
     ],
     "correct": "The moon and stars",
-    "fact": "The moon and stars look bright at night. Stars make their own light; the moon only reflects the sun.",
+    "fact": "The moon and stars look bright at night.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g1-sci-066",
-    "question": "States of matter include…",
+    "question": "Which simple machine is a wheel?",
     "type": "multiple",
     "options": [
-      "Fast, slow, still",
-      "Red, blue, green",
-      "Solid, liquid, gas",
-      "Hot, cold, warm"
+      "A round part that rolls",
+      "A flower",
+      "A puddle",
+      "A bone"
     ],
-    "correct": "Solid, liquid, gas",
-    "fact": "Three common states of matter are solid, liquid, and gas. Heat or cold can change water among ice, liquid, and vapor.",
+    "correct": "A round part that rolls",
+    "fact": "Wheels help move heavy things.",
+    "wrongFact": "A wheel is a round part that rolls.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
   },
   {
     "id": "g1-sci-067",
-    "question": "Which is a liquid?",
+    "question": "Which plant part can hold seeds on a pine tree?",
     "type": "multiple",
     "options": [
-      "Water",
-      "Rock",
-      "Wood block",
-      "Coin"
+      "A cone",
+      "A feather",
+      "A magnet",
+      "A shoe"
     ],
-    "correct": "Water",
-    "fact": "A liquid takes the shape of its container but keeps its volume. Water in a glass is a liquid.",
-    "difficulty": 2,
+    "correct": "A cone",
+    "fact": "A pine cone is hard and woody.",
+    "wrongFact": "A cone can hold seeds.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g1-sci-068",
@@ -1082,26 +1110,27 @@
       "It turns into sand"
     ],
     "correct": "It becomes ice",
-    "fact": "When water freezes it becomes ice, a solid. That happens at 0°C / 32°F. Ice takes up a little more space than liquid water.",
+    "fact": "When water freezes, it becomes ice.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
   },
   {
     "id": "g1-sci-069",
-    "question": "What gas do people need from the air to live?",
+    "question": "Which animal has a bill?",
     "type": "multiple",
     "options": [
-      "Oxygen",
-      "carbon dioxide gas",
-      "Helium",
-      "Nitrogen"
+      "A duck",
+      "A dog",
+      "A cat",
+      "A horse"
     ],
-    "correct": "Oxygen",
-    "fact": "Oxygen is the gas your body cannot live without for more than a few minutes. It makes up about 21% of air.",
-    "difficulty": 3,
+    "correct": "A duck",
+    "fact": "Ducks have a sac of oil that helps their feathers.",
+    "wrongFact": "A duck has a bill.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g1-sci-070",
@@ -1114,24 +1143,25 @@
       "a lightning bolt"
     ],
     "correct": "Water",
-    "fact": "Rain is water falling from clouds. That water evaporated from lakes and oceans, then came back down.",
+    "fact": "Rain is water that falls from clouds.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g1-sci-071",
-    "question": "What do bees make?",
+    "question": "Which ant lays the eggs?",
     "type": "multiple",
     "options": [
-      "Honey",
-      "Bread",
-      "Cheese",
-      "Milk"
+      "The queen",
+      "The nest",
+      "A leaf",
+      "A rock"
     ],
-    "correct": "Honey",
-    "fact": "Honeybees turn flower nectar into honey and store it in a hive. People harvest extra honey; bees keep enough to eat.",
-    "difficulty": 1,
+    "correct": "The queen",
+    "fact": "Other ants are workers.",
+    "wrongFact": "The queen ant lays the eggs.",
+    "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
@@ -1162,24 +1192,25 @@
       "Winter"
     ],
     "correct": "Winter",
-    "fact": "Winter is usually the coldest season because sunlight hits our part of Earth more weakly and days are shorter.",
+    "fact": "Winter is the cold season.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g1-sci-074",
-    "question": "What is recycling?",
+    "question": "What is one way to care for birds outside?",
     "type": "multiple",
     "options": [
-      "Turning used things into new things",
-      "Throwing trash everywhere",
-      "Burning books",
-      "Eating rocks"
+      "Put out a bird feeder",
+      "Hide all the water",
+      "Break the nests",
+      "Block the sun"
     ],
-    "correct": "Turning used things into new things",
-    "fact": "Recycling turns used materials into new products instead of throwing them away.",
-    "difficulty": 2,
+    "correct": "Put out a bird feeder",
+    "fact": "A feeder holds seeds for birds.",
+    "wrongFact": "A bird feeder is one way to care for birds.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
@@ -1194,7 +1225,7 @@
       "Snow"
     ],
     "correct": "Snow",
-    "fact": "Snow is ice crystals that grow in cold clouds. Sleet is rain that freezes on the way down — not the same thing.",
+    "fact": "Snow is soft white ice that falls in winter.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -1210,7 +1241,7 @@
       "Toys do not eat food"
     ],
     "correct": "Yes",
-    "fact": "Living things use food for energy to grow and stay alive. Plants, animals, and people all need a food source.",
+    "fact": "Living things need food to grow.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
@@ -1265,18 +1296,19 @@
   },
   {
     "id": "g1-sci-080",
-    "question": "Water changing from liquid to gas is called…",
+    "question": "What do you plant to grow beans?",
     "type": "multiple",
     "options": [
-      "Freezing",
-      "Sinking",
-      "Evaporation",
-      "Melting"
+      "Bean seeds",
+      "Rocks",
+      "Buttons",
+      "Crayons"
     ],
-    "correct": "Evaporation",
-    "fact": "Evaporation is liquid water becoming invisible water vapor. Puddles shrink on a sunny day because of evaporation.",
-    "difficulty": 3,
+    "correct": "Bean seeds",
+    "fact": "A bean seed can grow into a bean plant.",
+    "wrongFact": "You plant bean seeds to grow beans.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   }
 ]
