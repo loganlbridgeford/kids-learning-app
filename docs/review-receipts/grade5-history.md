@@ -238,3 +238,7 @@ Checked the 162 questions that differ from `question-bank/wrong-fact-pilot`. The
 ## For Logan
 
 - The Memorial Day date was left alone. The Grade 2 page says May 30. The bank says the last Monday in May.
+
+## Unverified pass
+
+The 45 unverified questions were labeled from curriculum pages that were opened for this pass. Two questions were rewritten into grade 5 words: `g5-hist-083` and `g5-hist-113`. The other grade 5 objects in that set were left as they were. Moves and cuts were not applied. The per-question ledger is `docs/review-receipts/unverified-g5-g6.md`.

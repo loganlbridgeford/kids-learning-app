@@ -1282,16 +1282,16 @@
   },
   {
     "id": "g5-hist-083",
-    "question": "Corroboration means…",
+    "question": "What does it mean to check sources against each other?",
     "type": "multiple",
     "options": [
       "Using one rumor",
-      "Checking multiple sources against each other",
-      "Deleting disagreement",
-      "Ignoring conflicts"
+      "Seeing whether different reports agree",
+      "Erasing disagreement",
+      "Ignoring a conflict"
     ],
-    "correct": "Checking multiple sources against each other",
-    "fact": "Corroboration means checking more than one source against each other. If independent accounts agree, the claim is stronger.",
+    "correct": "Seeing whether different reports agree",
+    "fact": "When different reports agree, a claim is stronger than a claim that comes from only one source.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "civics"
@@ -1714,16 +1714,16 @@
   },
   {
     "id": "g5-hist-113",
-    "question": "Contextualization means…",
+    "question": "Which question helps you place an event?",
     "type": "multiple",
     "options": [
-      "Coloring maps",
-      "Listing dates with no story",
-      "Placing events in broader time/place background",
-      "Counting words"
+      "What color is the map?",
+      "How many words are there?",
+      "What else was happening then and there?",
+      "What is a date with no story?"
     ],
-    "correct": "Placing events in broader time/place background",
-    "fact": "Contextualization means placing an event in its time and place — what else was happening, and what did people then believe?",
+    "correct": "What else was happening then and there?",
+    "fact": "Ask what else was happening in that time and place.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "civics"
