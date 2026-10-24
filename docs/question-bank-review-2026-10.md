@@ -230,3 +230,174 @@ Other decisions already in the receipts:
 - English. Kindergarten did not put back the sight words to, do, and of, because they were not in the bank before the K4 pass. Spelling of number words stayed out of this English bank. The K5 reading pages also name ch, th, ou, blends such as st and bl, and words that end with two different consonants. Those were not added. Unverified and left in place: spaces between words, first letter, last letter, and counting letters. Grades 1 and 6 leave articles a and an unverified. The grade 1 through grade 6 language pages that were checked do not name them. Grade 5 leaves tone, formal wording, central idea, paraphrase with a citation, and whom unverified. Grade 6 also leaves paraphrase and dangling or misplaced modifiers unverified.
 - History. Kindergarten now follows K5 Social Studies. The earlier pass followed K4. Say if skills, health, or music on the same K5 file should come back, and if you want a biography line the page does not print. Claims that were not put back include the White House, 50 stars, 13 stripes, and flag-color meanings. Grade 1 holidays on the page are Presidents' Day and Thanksgiving. Veterans Day, Memorial Day, Flag Day, and Labor Day are named in grade 2. New Year's Day, Christmas, and Martin Luther King Jr. Day are not on the grade 1 lines. The flag-color fact is still valor, purity, and justice. The page does not print those words. Grade 2: three branches, the Bill of Rights, the Constitution, Jamestown, and Sacagawea are later-grade lines. Martin Luther King Jr. and Rosa Parks are not on the grade 2 people list. Jackie Robinson and Jim Thorpe are. The page says five oceans. The bank still has "What is culture (simple)?" Grade 3 is a biography course, Our American Heritage, and the bank also has a large civics set. Say if those civics items should be swapped for the named biographies. Grade 4: the ocean fact now includes the Arctic coast of Alaska. Say if this grade should name only the Atlantic and Pacific.
 - Reading. Say if the skills that left a grade should come back. Kindergarten lost real versus pretend, main character, predict, and syllables. Grade 1 lost fiction, nonfiction, biography, main idea, predict, fact and opinion, point of view, mood, and theme. Grade 2 lost point of view, metaphor, simile, theme, mood, and biography. Grade 3 lost metaphor, first and third person, narrator, mood, theme, hyperbole, and foreshadowing. Grade 4 lost personification, flashback, irony, protagonist, and antagonist. Foreshadowing stayed. Grade 5 lost antagonist, tone, motif, and allusion. Grade 6 lost satire, propaganda, sources, websites, motif, allusion, and antagonist. Syllable counting left the grade 4 and grade 5 reading banks. Say if it should stay with phonics instead. Grades 2 through 6 ask if the short definition stems should become short passages, because the median grade level is about 6 to 8. Items marked unverified and left in place include, by grade: kindergarten left to right, top left, "words are made of letters," and "ask a grown-up"; grade 1 caption, nursery rhyme, retell, and the cover and left-to-right items; and, in the upper grades, inform, entertain, persuade, caption, glossary, illustrator, chronological order, conflict, and (grade 6) memoir, round and flat characters, and omniscient or limited point of view.
+
+## Unverified grade 5 and grade 6 history
+
+This section records the later pass over the questions the history receipts had left unverified. The question edits are on [pull request 20](https://github.com/loganlbridgeford/kids-learning-app/pull/20), branch `question-bank/history-unverified`. They are not copied onto this branch. Pull request 11 stays open.
+
+Grade 5 has 45 unverified questions. 23 fit, 2 were fixed, and 20 are move or cut. None were unlabeled. The bank stays at 252 questions. The two fixes are `g5-hist-083` and `g5-hist-113`.
+
+Grade 6 has 173 unverified questions. 73 fit, 0 were fixed, and 99 are move or cut. One question was unlabeled: `grade6-history-world-040`. No opened page states that Canada shares the longest border with the United States, so that question was left as it was. The bank stays at 234 questions.
+
+Moves and cuts were not applied. No question was deleted.
+
+Pages opened:
+
+- https://www.bjupress.com/category/elementary-social-studies/5th-grade-social-studies/5637160400.c
+- https://www.bjupress.com/elementary-social-studies
+- https://www.bjupress.com/category/social-studies/6th-grade-social-studies/5637160438.c
+- https://www.bjupress.com/pdfs/lpo/heritage-studies-6-4th-lpo.pdf
+- https://www.bjupress.com/pdfs/catalogs/2026-biblical-worldview-scope-and-sequence.pdf
+- https://www.coreknowledge.org/wp-content/uploads/2023/03/CK_Sequence2023_GK8_W3.pdf
+- https://www.coreknowledge.org/history-geography/
+- https://christianlight.org/shop-curriculum/by-subject/social-studies
+- https://prod-clp-files.s3.amazonaws.com/samples/Scope-and-Sequence-for-Social-Studies-5.pdf
+- https://www.sonlight.com/pages/scope-and-sequence
+- https://www.sonlight.com/pages/level-e
+- https://www.sonlight.com/pages/level-f
+- https://www.memoriapress.com/wp-content/uploads/2024/05/Scope-Sequence.pdf
+- https://www.memoriapress.com/curriculum/american-and-modern-studies/states-and-capitals-set/
+- https://shop.notgrass.com/america-the-beautiful-how-it-works
+- https://tea.texas.gov/educators/subject-areas/grade-5-2024-2025-crosswalk.pdf
+- https://tea2.tea.texas.gov/educators/subject-areas/grade-6-2024-2025-crosswalk.pdf
+- https://education.nationalgeographic.org/resource/latitude/
+- https://education.nationalgeographic.org/resource/longitude/
+- https://en.wikipedia.org/wiki/List_of_national_capitals
+- https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States
+- https://en.wikipedia.org/wiki/Official_languages_of_Canada
+- https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory
+- https://en.wikipedia.org/wiki/Ecuador
+- https://en.wikipedia.org/wiki/Atacama_Desert
+- https://en.wikipedia.org/wiki/Panama_Canal
+- https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_area
+- https://en.wikipedia.org/wiki/Lake_Michigan
+- https://en.wikipedia.org/wiki/List_of_longest_rivers_of_the_United_States
+- https://www.usgs.gov/water-science-school/science/rivers-world-worlds-longest-rivers
+- https://www.time.gov/
+
+An ACSI standards page was not opened. A Census Bureau regions page timed out. A USA.gov state governments page was opened and did not list the capitals. Abeka is not cited as the new source.
+
+Grade 5 move or cut:
+
+- `g5-hist-085`: Texas grade 6, not grade 5, names natural resources as a factor of production.
+- `g5-hist-128`: Core Knowledge places the roots of democratic government in grade 6, with Athens.
+- `g5-hist-130`: Texas grade 6, not grade 5, asks students to describe traits that define cultures.
+- `g5-hist-039`: The United Nations line is in the later Core Knowledge U.S. history unit, after World War II. No opened grade 5 page names the United Nations.
+- `grade5-history-world-012`: BJU Heritage Studies 6 compares life in Sparta with life in Athens. Core Knowledge grade 6 says Sparta defeated Athens. That is not a grade 5 unit in the pages that were opened.
+- `grade5-history-world-021`: Core Knowledge states that Vesuvius buried Pompeii in the grade 3 Rome unit.
+- `grade5-history-world-023`: Core Knowledge places the Silk Road in the grade 4 China unit.
+- `grade5-history-world-025`: Core Knowledge places medieval castles in grade 4. BJU Heritage Studies 6 also teaches the medieval castle.
+- `grade5-history-world-026`: BJU Heritage Studies 6 teaches the steps of becoming a knight and life on a manor. Core Knowledge grade 4 names lords and knights.
+- `grade5-history-world-027`: Core Knowledge grade 4 names the Magna Carta, King John, and 1215. BJU Heritage Studies 6 also traces the Magna Carta.
+- `grade5-history-world-038`: Core Knowledge grade 6 says the Industrial Revolution began in Great Britain.
+- `grade5-history-world-041`: BJU Heritage Studies 6 teaches how the ancient Shona built zimbabwes, in the Africa chapter. That course is grade 6.
+- `grade5-history-geography-031`: Core Knowledge grade 4 names the Himalayas and Mount Everest.
+- `grade5-history-geography-032`: Core Knowledge grade 6 studies the Sahara as a great hot desert. Grade 4 also names it.
+- `grade5-history-geography-033`: The five named oceans, including the Southern Ocean, are introduced early in Core Knowledge and reviewed as major oceans in grade 6, not as a grade 5 unit.
+- `grade5-history-geography-041`: Tokyo is the capital of Japan on the national capitals list. Memoria Press puts Asia capitals in grade 6 geography, not grade 5.
+- `grade5-history-geography-043`: Beijing is the capital of China on the national capitals list. Memoria Press puts Asia capitals in grade 6 geography, not grade 5.
+- `grade5-history-geography-049`: Nairobi is the capital of Kenya on the national capitals list. Memoria Press puts sub-Saharan Africa capitals in grade 6 geography.
+- `grade5-history-geography-059`: New Delhi is the capital of India on the national capitals list. Memoria Press puts Asia capitals in grade 6 geography.
+- `grade5-history-geography-061`: Canberra is the capital of Australia on the national capitals list. Memoria Press puts Oceania capitals in grade 6 geography.
+
+Grade 6 move or cut:
+
+- `g6-hist-002`: Brown, voting rights, Little Rock, the Montgomery bus boycott, and King belong with modern U.S. history. Sonlight Level E is the fifth-grade course through the late twentieth century. The opened grade 6 courses stop before that.
+- `g6-hist-003`: The Dust Bowl is in the Core Knowledge Depression unit, which sits after grade 6, and Sonlight Level E covers the Great Depression in fifth grade.
+- `g6-hist-005`: Brown, voting rights, Little Rock, the Montgomery bus boycott, and King belong with modern U.S. history. Sonlight Level E is the fifth-grade course through the late twentieth century. The opened grade 6 courses stop before that.
+- `g6-hist-008`: A two-term limit on the president is not in the opened grade 5 or grade 6 scope lines. It sits with later U.S. government study.
+- `g6-hist-027`: Shays' Rebellion, the Great Compromise, the Federalist Papers, and the Articles of Confederation are in the Core Knowledge constitution unit after the grade 6 course. Texas grade 5 studies the Constitution of 1787.
+- `g6-hist-030`: World War I, World War II, D-Day, the Holocaust, internment, and the League of Nations are not in the opened grade 6 courses. Sonlight Level E covers those wars in fifth grade, and Core Knowledge prints the details in a later U.S. history unit.
+- `g6-hist-049`: Brown, voting rights, Little Rock, the Montgomery bus boycott, and King belong with modern U.S. history. Sonlight Level E is the fifth-grade course through the late twentieth century. The opened grade 6 courses stop before that.
+- `g6-hist-052`: World War I, World War II, D-Day, the Holocaust, internment, and the League of Nations are not in the opened grade 6 courses. Sonlight Level E covers those wars in fifth grade, and Core Knowledge prints the details in a later U.S. history unit.
+- `g6-hist-054`: Texas grade 5, not grade 6, teaches the Missouri Compromise, Reconstruction, and the 13th, 14th, and 15th Amendments. Core Knowledge grade 5 also names those amendments.
+- `g6-hist-067`: World War I, World War II, D-Day, the Holocaust, internment, and the League of Nations are not in the opened grade 6 courses. Sonlight Level E covers those wars in fifth grade, and Core Knowledge prints the details in a later U.S. history unit.
+- `g6-hist-079`: Core Knowledge grade 4 and Texas grade 5 teach the Bill of Rights, including speech and religion, due process, and a jury. The right to a lawyer is not in the First Amendment.
+- `g6-hist-083`: No opened grade 6 page states the census rule. The count belongs with the Constitution unit, which Texas places in grade 5.
+- `g6-hist-087`: Core Knowledge grade 5 names impeachment during Reconstruction. The opened grade 6 courses do not.
+- `g6-hist-089`: The Berlin Wall, NATO, the Cuban Missile Crisis, and the Cold War are in the later Core Knowledge unit and in Sonlight's fifth-grade modern U.S. course, not in the opened grade 6 courses.
+- `g6-hist-100`: Brown, voting rights, Little Rock, the Montgomery bus boycott, and King belong with modern U.S. history. Sonlight Level E is the fifth-grade course through the late twentieth century. The opened grade 6 courses stop before that.
+- `g6-hist-111`: Shays' Rebellion, the Great Compromise, the Federalist Papers, and the Articles of Confederation are in the Core Knowledge constitution unit after the grade 6 course. Texas grade 5 studies the Constitution of 1787.
+- `g6-hist-114`: Shays' Rebellion, the Great Compromise, the Federalist Papers, and the Articles of Confederation are in the Core Knowledge constitution unit after the grade 6 course. Texas grade 5 studies the Constitution of 1787.
+- `g6-hist-132`: The Berlin Wall, NATO, the Cuban Missile Crisis, and the Cold War are in the later Core Knowledge unit and in Sonlight's fifth-grade modern U.S. course, not in the opened grade 6 courses.
+- `g6-hist-143`: Prohibition, the GI Bill, and the 26th Amendment sit in twentieth-century U.S. history. Sonlight Level E is the fifth-grade course for that era.
+- `g6-hist-155`: Prohibition, the GI Bill, and the 26th Amendment sit in twentieth-century U.S. history. Sonlight Level E is the fifth-grade course for that era.
+- `g6-hist-163`: The Berlin Wall, NATO, the Cuban Missile Crisis, and the Cold War are in the later Core Knowledge unit and in Sonlight's fifth-grade modern U.S. course, not in the opened grade 6 courses.
+- `g6-hist-n032`: Core Knowledge grade 5 teaches the meeting of Europe and the Americas, including disease and conquest. That is the Columbian Exchange.
+- `g6-hist-n033`: Core Knowledge grade 5 teaches the meeting of Europe and the Americas, including disease and conquest. That is the Columbian Exchange.
+- `g6-hist-n036`: Federalism, checks and balances, how a bill becomes a law, House and Senate seats, the Cabinet, treaties, the elastic clause, naturalization, and reserved and concurrent powers belong with the Constitution. Texas places that framework in grade 5. No opened grade 6 page states these claims.
+- `g6-hist-n037`: Federalism, checks and balances, how a bill becomes a law, House and Senate seats, the Cabinet, treaties, the elastic clause, naturalization, and reserved and concurrent powers belong with the Constitution. Texas places that framework in grade 5. No opened grade 6 page states these claims.
+- `g6-hist-n038`: Federalism, checks and balances, how a bill becomes a law, House and Senate seats, the Cabinet, treaties, the elastic clause, naturalization, and reserved and concurrent powers belong with the Constitution. Texas places that framework in grade 5. No opened grade 6 page states these claims.
+- `g6-hist-n040`: Texas grade 5, not grade 6, teaches the Missouri Compromise, Reconstruction, and the 13th, 14th, and 15th Amendments. Core Knowledge grade 5 also names those amendments.
+- `g6-hist-n041`: Texas grade 5, not grade 6, teaches the Missouri Compromise, Reconstruction, and the 13th, 14th, and 15th Amendments. Core Knowledge grade 5 also names those amendments.
+- `g6-hist-n043`: Prohibition, the GI Bill, and the 26th Amendment sit in twentieth-century U.S. history. Sonlight Level E is the fifth-grade course for that era.
+- `g6-hist-n044`: Federalism, checks and balances, how a bill becomes a law, House and Senate seats, the Cabinet, treaties, the elastic clause, naturalization, and reserved and concurrent powers belong with the Constitution. Texas places that framework in grade 5. No opened grade 6 page states these claims.
+- `g6-hist-n045`: Judicial review, Marbury, dissents, the Electoral College, the election of 1800, the 12th Amendment, and the Gerry-mander story are not in the opened grade 6 courses. Core Knowledge places the Electoral College and the early republic in the constitution unit after grade 6.
+- `g6-hist-n047`: Texas grade 5, not grade 6, teaches the Missouri Compromise, Reconstruction, and the 13th, 14th, and 15th Amendments. Core Knowledge grade 5 also names those amendments.
+- `g6-hist-n049`: World War I, World War II, D-Day, the Holocaust, internment, and the League of Nations are not in the opened grade 6 courses. Sonlight Level E covers those wars in fifth grade, and Core Knowledge prints the details in a later U.S. history unit.
+- `g6-hist-n050`: World War I, World War II, D-Day, the Holocaust, internment, and the League of Nations are not in the opened grade 6 courses. Sonlight Level E covers those wars in fifth grade, and Core Knowledge prints the details in a later U.S. history unit.
+- `g6-hist-n051`: World War I, World War II, D-Day, the Holocaust, internment, and the League of Nations are not in the opened grade 6 courses. Sonlight Level E covers those wars in fifth grade, and Core Knowledge prints the details in a later U.S. history unit.
+- `g6-hist-n052`: World War I, World War II, D-Day, the Holocaust, internment, and the League of Nations are not in the opened grade 6 courses. Sonlight Level E covers those wars in fifth grade, and Core Knowledge prints the details in a later U.S. history unit.
+- `g6-hist-n053`: The Berlin Wall, NATO, the Cuban Missile Crisis, and the Cold War are in the later Core Knowledge unit and in Sonlight's fifth-grade modern U.S. course, not in the opened grade 6 courses.
+- `g6-hist-n054`: The Berlin Wall, NATO, the Cuban Missile Crisis, and the Cold War are in the later Core Knowledge unit and in Sonlight's fifth-grade modern U.S. course, not in the opened grade 6 courses.
+- `g6-hist-n055`: Brown, voting rights, Little Rock, the Montgomery bus boycott, and King belong with modern U.S. history. Sonlight Level E is the fifth-grade course through the late twentieth century. The opened grade 6 courses stop before that.
+- `g6-hist-n056`: Brown, voting rights, Little Rock, the Montgomery bus boycott, and King belong with modern U.S. history. Sonlight Level E is the fifth-grade course through the late twentieth century. The opened grade 6 courses stop before that.
+- `g6-hist-n071`: Core Knowledge grade 5 describes U.S. regions, including the Midwest. That is not a grade 6 unit in the pages that were opened.
+- `g6-hist-n072`: Core Knowledge grade 4 and Texas grade 5 teach the Bill of Rights, including speech and religion, due process, and a jury. The right to a lawyer is not in the First Amendment.
+- `g6-hist-n073`: Federalism, checks and balances, how a bill becomes a law, House and Senate seats, the Cabinet, treaties, the elastic clause, naturalization, and reserved and concurrent powers belong with the Constitution. Texas places that framework in grade 5. No opened grade 6 page states these claims.
+- `g6-hist-n074`: Texas grade 5, not grade 6, teaches the Missouri Compromise, Reconstruction, and the 13th, 14th, and 15th Amendments. Core Knowledge grade 5 also names those amendments.
+- `g6-hist-n075`: Shays' Rebellion, the Great Compromise, the Federalist Papers, and the Articles of Confederation are in the Core Knowledge constitution unit after the grade 6 course. Texas grade 5 studies the Constitution of 1787.
+- `g6-hist-n076`: Shays' Rebellion, the Great Compromise, the Federalist Papers, and the Articles of Confederation are in the Core Knowledge constitution unit after the grade 6 course. Texas grade 5 studies the Constitution of 1787.
+- `g6-hist-n077`: Shays' Rebellion, the Great Compromise, the Federalist Papers, and the Articles of Confederation are in the Core Knowledge constitution unit after the grade 6 course. Texas grade 5 studies the Constitution of 1787.
+- `g6-hist-n078`: Federalism, checks and balances, how a bill becomes a law, House and Senate seats, the Cabinet, treaties, the elastic clause, naturalization, and reserved and concurrent powers belong with the Constitution. Texas places that framework in grade 5. No opened grade 6 page states these claims.
+- `g6-hist-n079`: Federalism, checks and balances, how a bill becomes a law, House and Senate seats, the Cabinet, treaties, the elastic clause, naturalization, and reserved and concurrent powers belong with the Constitution. Texas places that framework in grade 5. No opened grade 6 page states these claims.
+- `g6-hist-n080`: No opened grade 6 page states the census rule. The count belongs with the Constitution unit, which Texas places in grade 5.
+- `g6-hist-n081`: Core Knowledge grade 5 names impeachment during Reconstruction. The opened grade 6 courses do not.
+- `g6-hist-n082`: Federalism, checks and balances, how a bill becomes a law, House and Senate seats, the Cabinet, treaties, the elastic clause, naturalization, and reserved and concurrent powers belong with the Constitution. Texas places that framework in grade 5. No opened grade 6 page states these claims.
+- `g6-hist-n083`: Federalism, checks and balances, how a bill becomes a law, House and Senate seats, the Cabinet, treaties, the elastic clause, naturalization, and reserved and concurrent powers belong with the Constitution. Texas places that framework in grade 5. No opened grade 6 page states these claims.
+- `g6-hist-n084`: Federalism, checks and balances, how a bill becomes a law, House and Senate seats, the Cabinet, treaties, the elastic clause, naturalization, and reserved and concurrent powers belong with the Constitution. Texas places that framework in grade 5. No opened grade 6 page states these claims.
+- `g6-hist-n085`: Federalism, checks and balances, how a bill becomes a law, House and Senate seats, the Cabinet, treaties, the elastic clause, naturalization, and reserved and concurrent powers belong with the Constitution. Texas places that framework in grade 5. No opened grade 6 page states these claims.
+- `g6-hist-n086`: Federalism, checks and balances, how a bill becomes a law, House and Senate seats, the Cabinet, treaties, the elastic clause, naturalization, and reserved and concurrent powers belong with the Constitution. Texas places that framework in grade 5. No opened grade 6 page states these claims.
+- `g6-hist-n087`: Judicial review, Marbury, dissents, the Electoral College, the election of 1800, the 12th Amendment, and the Gerry-mander story are not in the opened grade 6 courses. Core Knowledge places the Electoral College and the early republic in the constitution unit after grade 6.
+- `g6-hist-n088`: Judicial review, Marbury, dissents, the Electoral College, the election of 1800, the 12th Amendment, and the Gerry-mander story are not in the opened grade 6 courses. Core Knowledge places the Electoral College and the early republic in the constitution unit after grade 6.
+- `g6-hist-n089`: Judicial review, Marbury, dissents, the Electoral College, the election of 1800, the 12th Amendment, and the Gerry-mander story are not in the opened grade 6 courses. Core Knowledge places the Electoral College and the early republic in the constitution unit after grade 6.
+- `g6-hist-n090`: Judicial review, Marbury, dissents, the Electoral College, the election of 1800, the 12th Amendment, and the Gerry-mander story are not in the opened grade 6 courses. Core Knowledge places the Electoral College and the early republic in the constitution unit after grade 6.
+- `g6-hist-n091`: Judicial review, Marbury, dissents, the Electoral College, the election of 1800, the 12th Amendment, and the Gerry-mander story are not in the opened grade 6 courses. Core Knowledge places the Electoral College and the early republic in the constitution unit after grade 6.
+- `g6-hist-n092`: Judicial review, Marbury, dissents, the Electoral College, the election of 1800, the 12th Amendment, and the Gerry-mander story are not in the opened grade 6 courses. Core Knowledge places the Electoral College and the early republic in the constitution unit after grade 6.
+- `g6-hist-n094`: BJU's early elementary scope names budgets. Loan interest and a family budget are not in the opened grade 6 economics lines, which cover resources, scarcity, and supply and demand.
+- `g6-hist-n095`: BJU's early elementary scope names budgets. Loan interest and a family budget are not in the opened grade 6 economics lines, which cover resources, scarcity, and supply and demand.
+- `g6-hist-n108`: No opened grade 6 page states cultural diffusion, B.C.E. and C.E., this definition of civic virtue, pilgrimage, why amendments are hard, or the word boycott.
+- `g6-hist-n112`: No opened grade 6 page states cultural diffusion, B.C.E. and C.E., this definition of civic virtue, pilgrimage, why amendments are hard, or the word boycott.
+- `g6-hist-n115`: Texas grade 5 teaches the colonies and colonial trade. Mercantilism belongs there, not in the opened grade 6 courses.
+- `g6-hist-n116`: Texas grade 5 teaches the colonies and colonial trade. Mercantilism belongs there, not in the opened grade 6 courses.
+- `g6-hist-n119`: No opened grade 6 page states cultural diffusion, B.C.E. and C.E., this definition of civic virtue, pilgrimage, why amendments are hard, or the word boycott.
+- `g6-hist-n121`: Core Knowledge grade 4 and Texas grade 5 teach the Bill of Rights, including speech and religion, due process, and a jury. The right to a lawyer is not in the First Amendment.
+- `g6-hist-n123`: Core Knowledge grade 4 defines a constitution, an amendment, and a republic as government by elected representatives.
+- `g6-hist-n124`: Core Knowledge grade 4 defines a constitution, an amendment, and a republic as government by elected representatives.
+- `g6-hist-n125`: Federalism, checks and balances, how a bill becomes a law, House and Senate seats, the Cabinet, treaties, the elastic clause, naturalization, and reserved and concurrent powers belong with the Constitution. Texas places that framework in grade 5. No opened grade 6 page states these claims.
+- `g6-hist-n126`: Core Knowledge grade 4 names the Seneca Falls convention. Grade 6 names Susan B. Anthony and the Nineteenth Amendment, not the 1848 meeting.
+- `g6-hist-n129`: Core Knowledge grade 5, not grade 6, teaches map projections and reading maps of an earlier time.
+- `g6-hist-n134`: No opened grade 6 page states cultural diffusion, B.C.E. and C.E., this definition of civic virtue, pilgrimage, why amendments are hard, or the word boycott.
+- `g6-hist-n140`: No opened grade 6 page states cultural diffusion, B.C.E. and C.E., this definition of civic virtue, pilgrimage, why amendments are hard, or the word boycott.
+- `g6-hist-n141`: Core Knowledge grade 4 defines a constitution, an amendment, and a republic as government by elected representatives.
+- `g6-hist-n142`: No opened grade 6 page states the census rule. The count belongs with the Constitution unit, which Texas places in grade 5.
+- `g6-hist-n143`: No opened grade 6 page states cultural diffusion, B.C.E. and C.E., this definition of civic virtue, pilgrimage, why amendments are hard, or the word boycott.
+- `g6-hist-n144`: Brown, voting rights, Little Rock, the Montgomery bus boycott, and King belong with modern U.S. history. Sonlight Level E is the fifth-grade course through the late twentieth century. The opened grade 6 courses stop before that.
+- `g6-hist-n145`: Core Knowledge grade 5, not grade 6, teaches map projections and reading maps of an earlier time.
+- `grade6-history-world-035`: Core Knowledge grade 5, not grade 6, teaches the Inca, the Andes cities, and Machu Picchu in Peru.
+- `grade6-history-world-036`: Core Knowledge grade 5, not grade 6, teaches the Inca, the Andes cities, and Machu Picchu in Peru.
+- `grade6-history-geography-021`: The area list says Alaska is the largest state and Rhode Island is the smallest. Core Knowledge places the fifty states in grade 5.
+- `grade6-history-geography-022`: The area list says Alaska is the largest state and Rhode Island is the smallest. Core Knowledge places the fifty states in grade 5.
+- `grade6-history-geography-023`: Core Knowledge grade 4 names Denali as the high mountain of North America.
+- `grade6-history-geography-024`: The Lake Michigan page says it is the only Great Lake fully inside the United States. Core Knowledge lists the Great Lakes in grade 5.
+- `grade6-history-geography-025`: Core Knowledge grade 5 names the five Great Lakes, the Appalachians, the Mississippi, and the Gulf of Mexico.
+- `grade6-history-geography-026`: The longest-rivers list ranks the Missouri first in the United States. Core Knowledge names that river in grade 5 U.S. geography.
+- `grade6-history-geography-027`: Core Knowledge grade 5 names the five Great Lakes, the Appalachians, the Mississippi, and the Gulf of Mexico.
+- `grade6-history-geography-029`: Core Knowledge grade 5 names the five Great Lakes, the Appalachians, the Mississippi, and the Gulf of Mexico.
+- `grade6-history-us-042`: The Wright brothers, Bell's patent year, Lewis and Clark, the Constitution of 1787, and Edison are not claims in the opened grade 6 history list. Texas grade 5 names Lewis and Clark and the Constitution of 1787. Core Knowledge grade 6 does mention new inventions, but it does not name these people or years.
+- `grade6-history-us-043`: The Wright brothers, Bell's patent year, Lewis and Clark, the Constitution of 1787, and Edison are not claims in the opened grade 6 history list. Texas grade 5 names Lewis and Clark and the Constitution of 1787. Core Knowledge grade 6 does mention new inventions, but it does not name these people or years.
+- `grade6-history-us-044`: Texas grade 5, not grade 6, teaches the Missouri Compromise, Reconstruction, and the 13th, 14th, and 15th Amendments. Core Knowledge grade 5 also names those amendments.
+- `grade6-history-us-046`: The Wright brothers, Bell's patent year, Lewis and Clark, the Constitution of 1787, and Edison are not claims in the opened grade 6 history list. Texas grade 5 names Lewis and Clark and the Constitution of 1787. Core Knowledge grade 6 does mention new inventions, but it does not name these people or years.
+- `grade6-history-us-047`: The Wright brothers, Bell's patent year, Lewis and Clark, the Constitution of 1787, and Edison are not claims in the opened grade 6 history list. Texas grade 5 names Lewis and Clark and the Constitution of 1787. Core Knowledge grade 6 does mention new inventions, but it does not name these people or years.
+- `grade6-history-us-048`: Core Knowledge grade 4 and Texas grade 5 teach the Bill of Rights, including speech and religion, due process, and a jury. The right to a lawyer is not in the First Amendment.
+- `grade6-history-us-050`: The Wright brothers, Bell's patent year, Lewis and Clark, the Constitution of 1787, and Edison are not claims in the opened grade 6 history list. Texas grade 5 names Lewis and Clark and the Constitution of 1787. Core Knowledge grade 6 does mention new inventions, but it does not name these people or years.
