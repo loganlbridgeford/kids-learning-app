@@ -33,81 +33,81 @@
   },
   {
     "id": "prek-eng-003",
-    "question": "Which word has three syllables?",
+    "question": "Which word has one vowel letter?",
     "type": "multiple",
     "options": [
-      "Dog",
-      "Sun",
       "Cat",
-      "Elephant"
+      "Cake",
+      "Tree",
+      "Rain"
     ],
-    "correct": "Elephant",
-    "fact": "Syllables are word beats — clap once per syllable to count them.",
-    "difficulty": 2,
+    "correct": "Cat",
+    "fact": "Cat has one vowel letter. The vowel is a.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "prek-eng-004",
-    "question": "Which word is a naming word (noun)?",
+    "question": "What sound does the letter M make at the start of “moon”?",
     "type": "multiple",
     "options": [
-      "Dog",
-      "Run",
-      "Happy",
-      "Quickly"
+      "/m/",
+      "/s/",
+      "/t/",
+      "/b/"
     ],
-    "correct": "Dog",
-    "fact": "A noun is a naming word — person, place, or thing. Dog names a thing.",
+    "correct": "/m/",
+    "fact": "The letter M makes a /m/ sound at the start of moon.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "prek-eng-005",
-    "question": "Which word is an action word (verb)?",
+    "question": "Which word has the short a sound?",
     "type": "multiple",
     "options": [
-      "Table",
-      "Jump",
-      "Soft",
-      "Blue"
+      "Cat",
+      "Cake",
+      "Kite",
+      "Tree"
     ],
-    "correct": "Jump",
-    "fact": "A verb is an action word. Jump, run, and eat are verbs.",
+    "correct": "Cat",
+    "fact": "Cat has the short a sound. Cake, kite, and tree have long vowel sounds.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "prek-eng-006",
-    "question": "Which word is a conjunction?",
+    "question": "Which word starts with c?",
     "type": "multiple",
     "options": [
-      "Quickly",
-      "Dog",
-      "Blue",
-      "And"
+      "Cat",
+      "Kit",
+      "Kite",
+      "Kid"
     ],
-    "correct": "And",
-    "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
-    "difficulty": 3,
+    "correct": "Cat",
+    "fact": "The letter c goes with a, o, and u. Cat starts with c.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "prek-eng-007",
-    "question": "Which word is spelled correctly?",
+    "question": "Which spelling means a stick used to hit a ball?",
     "type": "multiple",
     "options": [
-      "Becaus",
-      "Because",
-      "Becouse",
-      "Becuz"
+      "bat",
+      "bet",
+      "bate",
+      "bateee"
     ],
-    "correct": "Because",
-    "fact": "Correct spelling uses the right letters in the right order for each word.",
-    "difficulty": 2,
+    "correct": "bat",
+    "fact": "The correct spelling is bat. It means a stick used to hit a ball. The vowel letter you write in bat is a. The other letters are consonants around it.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "spelling"
   },
@@ -122,39 +122,39 @@
       "Huge"
     ],
     "correct": "Small",
-    "fact": "Small is the opposite of big. Opposites are called antonyms when you get older.",
+    "fact": "Small is the opposite of big.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "prek-eng-009",
-    "question": "Choose the plural of “box”.",
+    "question": "Which word is the opposite of “hot”?",
     "type": "multiple",
     "options": [
-      "Boxes",
-      "Boxies",
-      "Boxen",
-      "Boxs"
+      "Cold",
+      "Warm",
+      "Big",
+      "Fast"
     ],
-    "correct": "Boxes",
-    "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
-    "difficulty": 2,
+    "correct": "Cold",
+    "fact": "Cold is the opposite of hot.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "prek-eng-010",
-    "question": "Pick the correct spelling for the number 2.",
+    "question": "Which spelling means a bird on a farm?",
     "type": "multiple",
     "options": [
-      "to",
-      "two",
-      "tue",
-      "a run-on sentence"
+      "hen",
+      "han",
+      "hene",
+      "heneee"
     ],
-    "correct": "two",
-    "fact": "The word two spells the number 2; too and to sound alike but mean different things.",
+    "correct": "hen",
+    "fact": "The correct spelling is hen. It means a bird on a farm. The vowel letter you write in hen is e. The other letters are consonants around it.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "spelling"
@@ -177,43 +177,43 @@
   },
   {
     "id": "prek-eng-012",
-    "question": "Which sentence uses capital letters correctly?",
+    "question": "Which sentence starts with a capital letter?",
     "type": "multiple",
     "options": [
-      "My friend Mia lives in Texas.",
-      "MY friend MIA lives in TEXAS",
-      "a run-on sentence",
-      "my friend likes pizza."
+      "The cat sat.",
+      "the cat sat.",
+      "cat sat the.",
+      "sat cat."
     ],
-    "correct": "My friend Mia lives in Texas.",
-    "fact": "Names of people and places are capitalized: Mia, Texas. Ordinary words in the middle of a sentence are not.",
-    "difficulty": 3,
+    "correct": "The cat sat.",
+    "fact": "The cat sat. starts with a capital T. A sentence starts with a capital letter.",
+    "difficulty": 1,
     "tier": "onlevel",
     "match": "exact",
     "category": "sentences"
   },
   {
     "id": "prek-eng-013",
-    "question": "What is a story’s beginning often called?",
+    "question": "What do we call the name of a story?",
     "type": "multiple",
     "options": [
-      "The beginning / start",
-      "the title",
-      "the ending",
-      "the author"
+      "The title",
+      "The last page",
+      "A color",
+      "A number"
     ],
-    "correct": "The beginning / start",
-    "fact": "A story’s beginning is often called the beginning or start (sometimes the exposition). It introduces characters and setting.",
-    "difficulty": 2,
+    "correct": "The title",
+    "fact": "The name of a story is the title.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "words"
+    "category": "sentences"
   },
   {
     "id": "prek-eng-014",
     "question": "Which is a lowercase letter?",
     "type": "multiple",
     "options": [
-      "a run-on sentence",
+      "D",
       "B",
       "C",
       "a"
@@ -227,60 +227,60 @@
   },
   {
     "id": "prek-eng-015",
-    "question": "Choose the correct word: She ___ a book.",
+    "question": "Which word is the sight word?",
     "type": "multiple",
     "options": [
-      "reads",
-      "readed",
-      "readen",
-      "readinged"
+      "the",
+      "cat",
+      "sun",
+      "pig"
     ],
-    "correct": "reads",
-    "fact": "Use “reads” here — it makes the sentence grammatically correct.",
-    "difficulty": 3,
+    "correct": "the",
+    "fact": "The word the is a sight word. We learn to read the, a, and I.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "sentences"
+    "category": "words"
   },
   {
     "id": "prek-eng-016",
-    "question": "Which is a complete predicate idea?",
+    "question": "Which word has two vowel letters?",
     "type": "multiple",
     "options": [
-      "The girl",
-      "Blue ball",
-      "Happy",
-      "ran to the park"
+      "Cake",
+      "Cat",
+      "Dog",
+      "Sun"
     ],
-    "correct": "ran to the park",
-    "fact": "The predicate tells what the subject does or is — like ran to the park.",
-    "difficulty": 3,
+    "correct": "Cake",
+    "fact": "Cake has two vowel letters, a and e. Cat, dog, and sun have one vowel letter.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "prek-eng-017",
-    "question": "Which sentence uses “there” correctly?",
+    "question": "Which word is the opposite of “wet”?",
     "type": "multiple",
     "options": [
-      "The book is over they.",
-      "The book is over their.",
-      "The book is over they’re.",
-      "The book is over there."
+      "Dry",
+      "Water",
+      "Rain",
+      "Blue"
     ],
-    "correct": "The book is over there.",
-    "fact": "There points to a place: “The book is over there.” Their would be belonging; they’re would be they are.",
-    "difficulty": 3,
+    "correct": "Dry",
+    "fact": "Dry is the opposite of wet.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "sentences"
+    "category": "words"
   },
   {
     "id": "prek-eng-018",
     "question": "What is the last letter of the alphabet?",
     "type": "multiple",
     "options": [
-      "a run-on sentence",
+      "W",
       "Y",
-      "a fragment",
+      "X",
       "Z"
     ],
     "correct": "Z",
@@ -291,17 +291,17 @@
   },
   {
     "id": "prek-eng-019",
-    "question": "Which sentence is written in the past tense?",
+    "question": "Which sentence ends with a period?",
     "type": "multiple",
     "options": [
-      "We walk home.",
-      "We will walk home.",
-      "We walked home.",
-      "We are walking home."
+      "I see a cat.",
+      "I see a cat",
+      "see a cat",
+      "a cat"
     ],
-    "correct": "We walked home.",
-    "fact": "Past tense tells what already happened: “We walked home.” Many regular verbs add -ed.",
-    "difficulty": 3,
+    "correct": "I see a cat.",
+    "fact": "I see a cat. ends with a period. A sentence ends with a period.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
   },
@@ -316,23 +316,23 @@
       "Over"
     ],
     "correct": "Down",
-    "fact": "“Down” means the opposite of the other word — antonyms have opposite meanings.",
+    "fact": "Down is the opposite of up.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "prek-eng-021",
-    "question": "Pick the word that means “more than one” dog.",
+    "question": "Which word starts with the same sound as “pig”?",
     "type": "multiple",
     "options": [
-      "Dogly",
+      "Pot",
+      "Sun",
       "Dog",
-      "Doged",
-      "Dogs"
+      "Map"
     ],
-    "correct": "Dogs",
-    "fact": "Dogs means more than one dog. We often add s to mean more than one.",
+    "correct": "Pot",
+    "fact": "Pig and pot both start with the /p/ sound.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
@@ -355,81 +355,81 @@
   },
   {
     "id": "prek-eng-023",
-    "question": "Which word is a person?",
+    "question": "The cat is ___ the box.",
     "type": "multiple",
     "options": [
-      "Run",
-      "Yellow",
-      "Desk",
-      "Teacher"
+      "in",
+      "red",
+      "run",
+      "happy"
     ],
-    "correct": "Teacher",
-    "fact": "A noun can name a person, like teacher or doctor.",
+    "correct": "in",
+    "fact": "In tells where. The cat is in the box.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "prek-eng-024",
-    "question": "Choose the correct article: ___ dog",
+    "question": "Which sentence uses the sight word a?",
     "type": "multiple",
     "options": [
-      "An a",
-      "An",
-      "Those",
-      "A"
+      "I see a dog.",
+      "I see the dog.",
+      "See the dog.",
+      "Dog can run."
     ],
-    "correct": "A",
-    "fact": "“A” is an indefinite article used before a consonant sound — a book, a unicorn (starts with a yoo sound).",
-    "difficulty": 2,
+    "correct": "I see a dog.",
+    "fact": "I see a dog. uses the sight word a.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "words"
+    "category": "sentences"
   },
   {
     "id": "prek-eng-025",
     "question": "Which mark shows strong feeling?",
     "type": "multiple",
     "options": [
-      "Exclamation mark (!)",
-      "Comma",
-      "Question",
-      "a run-on sentence"
+      "An exclamation point (!)",
+      "A period (.)",
+      "A question mark (?)",
+      "A letter"
     ],
-    "correct": "Exclamation mark (!)",
-    "fact": "The mark ! shows a big feeling, like surprise or joy.",
+    "correct": "An exclamation point (!)",
+    "fact": "An exclamation point shows strong feeling. It looks like this: !",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "sentences"
+  },
+  {
+    "id": "prek-eng-026",
+    "question": "Which word is the opposite of “in”?",
+    "type": "multiple",
+    "options": [
+      "Out",
+      "Big",
+      "Red",
+      "Run"
+    ],
+    "correct": "Out",
+    "fact": "Out is the opposite of in.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
-    "id": "prek-eng-026",
-    "question": "Which word is an adjective (describing word)?",
-    "type": "multiple",
-    "options": [
-      "Soft",
-      "School",
-      "Boy",
-      "Run"
-    ],
-    "correct": "Soft",
-    "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "parts"
-  },
-  {
     "id": "prek-eng-027",
-    "question": "Which sentence is an exclamation?",
+    "question": "Which sentence uses the sight word I?",
     "type": "multiple",
     "options": [
-      "It is a day.",
-      "What a great day!",
-      "Days are long.",
-      "What day is it?"
+      "I can run.",
+      "The cat sat.",
+      "A dog ran.",
+      "The sun is up."
     ],
-    "correct": "What a great day!",
-    "fact": "An exclamation shows strong feeling and often ends with ! — “What a great day!”",
-    "difficulty": 2,
+    "correct": "I can run.",
+    "fact": "I can run. uses the sight word I.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
   },
@@ -439,9 +439,9 @@
     "type": "multiple",
     "options": [
       "Nothing",
-      "A question mark",
+      "A star",
       "A period (.)",
-      "a run-on sentence"
+      "A color"
     ],
     "correct": "A period (.)",
     "fact": "A telling sentence ends with a little dot called a period.",
@@ -451,17 +451,17 @@
   },
   {
     "id": "prek-eng-029",
-    "question": "What is dialogue?",
+    "question": "Which word rhymes with “run”?",
     "type": "multiple",
     "options": [
-      "the setting",
-      "the cover",
-      "page numbers",
-      "Talking between characters"
+      "Sun",
+      "Sit",
+      "Map",
+      "Bed"
     ],
-    "correct": "Talking between characters",
-    "fact": "Dialogue is the talking between characters, often shown in quotation marks.",
-    "difficulty": 3,
+    "correct": "Sun",
+    "fact": "Sun rhymes with run. They sound the same at the end.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
@@ -483,35 +483,35 @@
   },
   {
     "id": "prek-eng-031",
-    "question": "What do quotation marks often show?",
+    "question": "What sound does the letter T make at the start of “top”?",
     "type": "multiple",
     "options": [
-      "a",
-      "Someone is talking",
-      "A math problem",
-      "a run-on sentence"
+      "/t/",
+      "/m/",
+      "/s/",
+      "/b/"
     ],
-    "correct": "Someone is talking",
-    "fact": "“Someone is talking” is the correct punctuation or sentence fix for “What do quotation marks often show?”",
+    "correct": "/t/",
+    "fact": "The letter T makes a /t/ sound at the start of top.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "sentences"
+    "category": "words"
   },
   {
     "id": "prek-eng-032",
-    "question": "Which word is a thing you can hold?",
+    "question": "The ball is ___ the bed.",
     "type": "multiple",
     "options": [
-      "Run",
-      "Ball",
-      "Happy",
-      "Loud"
+      "under",
+      "happy",
+      "red",
+      "run"
     ],
-    "correct": "Ball",
-    "fact": "A noun names a thing you can hold, like a ball or book.",
+    "correct": "under",
+    "fact": "Under tells where. The ball is under the bed.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "prek-eng-033",
@@ -531,49 +531,49 @@
   },
   {
     "id": "prek-eng-034",
-    "question": "Which word correctly completes: I can ___ the ball.",
+    "question": "Which word starts with k?",
     "type": "multiple",
     "options": [
-      "threwed",
-      "throwned",
-      "throwed",
-      "throw"
+      "Kit",
+      "Cat",
+      "Cot",
+      "Cut"
     ],
-    "correct": "throw",
-    "fact": "Throw is the action verb that fits: I can throw the ball. Can is a helping verb; throw is the main action.",
-    "difficulty": 3,
+    "correct": "Kit",
+    "fact": "The letter k goes with i and e. Kit starts with k.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "prek-eng-035",
-    "question": "Which is a place?",
+    "question": "Which word is the opposite of “yes”?",
     "type": "multiple",
     "options": [
-      "Jump",
-      "Quick",
-      "School",
-      "Soft"
+      "No",
+      "Yes",
+      "Big",
+      "Red"
     ],
-    "correct": "School",
-    "fact": "School is a place. Home and park are places too.",
+    "correct": "No",
+    "fact": "No is the opposite of yes.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "prek-eng-036",
-    "question": "Identify the subject: The puppy slept.",
+    "question": "Which one tells a whole thought?",
     "type": "multiple",
     "options": [
-      "The puppy",
-      "slept",
-      "puppy slept",
-      "The"
+      "The dog ran.",
+      "The dog",
+      "Ran fast",
+      "Dog"
     ],
-    "correct": "The puppy",
-    "fact": "The subject of a sentence tells who or what the sentence is about.",
-    "difficulty": 3,
+    "correct": "The dog ran.",
+    "fact": "The dog ran. tells a whole thought. It starts with a capital and ends with a period.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
   },
@@ -595,20 +595,20 @@
   },
   {
     "id": "prek-eng-038",
-    "question": "Which should be capitalized?",
+    "question": "How many times do we say the last sound in “bell”?",
     "type": "multiple",
     "options": [
-      "monday",
-      "picnic",
-      "after",
-      "yellow"
+      "One time",
+      "Two times",
+      "Three times",
+      "Four times"
     ],
-    "correct": "monday",
-    "fact": "Monday is a day of the week, so it needs a capital. The other words are ordinary.",
-    "difficulty": 2,
+    "correct": "One time",
+    "fact": "Bell ends with two l letters. We say that sound one time.",
+    "difficulty": 1,
     "tier": "onlevel",
     "match": "exact",
-    "category": "sentences"
+    "category": "words"
   },
   {
     "id": "prek-eng-039",
@@ -629,51 +629,51 @@
   },
   {
     "id": "prek-eng-040",
-    "question": "Which is a complete sentence?",
+    "question": "Which one is a sentence?",
     "type": "multiple",
     "options": [
-      "like pizza",
-      "a run-on sentence",
       "I like pizza.",
-      "pizza"
+      "like pizza",
+      "pizza",
+      "the pizza"
     ],
     "correct": "I like pizza.",
-    "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
+    "fact": "I like pizza. is a sentence. It starts with a capital and ends with a period.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "prek-eng-041",
-    "question": "What do we put at the end of a question?",
+    "question": "Which letter always comes right after q?",
     "type": "multiple",
     "options": [
-      "A period",
-      "A question mark (?)",
-      "An exclamation",
-      "a run-on sentence"
+      "u",
+      "a",
+      "e",
+      "i"
     ],
-    "correct": "A question mark (?)",
-    "fact": "A question ends with this mark: ?",
+    "correct": "u",
+    "fact": "The letter q is always followed by u.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "prek-eng-042",
-    "question": "Which sentence uses “I” correctly?",
+    "question": "Which word rhymes with “bed”?",
     "type": "multiple",
     "options": [
-      "Me like apples.",
-      "I like apples.",
-      "Me is happy.",
-      "I likes apples."
+      "Red",
+      "Sun",
+      "Pig",
+      "Cup"
     ],
-    "correct": "I like apples.",
-    "fact": "Use I as a subject: “I like apples.” Use me as an object: “She called me.”",
-    "difficulty": 2,
+    "correct": "Red",
+    "fact": "Red rhymes with bed. They sound the same at the end.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "sentences"
+    "category": "words"
   },
   {
     "id": "prek-eng-043",
@@ -682,124 +682,124 @@
     "options": [
       "She is my friend.",
       "she is my friend",
-      "a run-on sentence",
-      "my friend likes pizza."
+      "my friend is here",
+      "friend is here."
     ],
     "correct": "She is my friend.",
-    "fact": "A correct sentence has a subject, a verb, and a complete thought, and it starts with a capital: “She is my friend.”",
-    "difficulty": 2,
+    "fact": "She is my friend. starts with a capital S. A sentence starts with a capital letter.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "sentences"
   },
   {
     "id": "prek-eng-044",
-    "question": "Which is a proper noun (special name)?",
+    "question": "What sound does s make in the word “is”?",
     "type": "multiple",
     "options": [
-      "city",
-      "boy",
-      "Sam",
-      "dog"
+      "/z/",
+      "/m/",
+      "/t/",
+      "/b/"
     ],
-    "correct": "Sam",
-    "fact": "A proper noun is a specific name and is capitalized — “Texas” and “Monday” are proper nouns.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "parts"
-  },
-  {
-    "id": "prek-eng-045",
-    "question": "Choose the correct article: ___ apple",
-    "type": "multiple",
-    "options": [
-      "Some",
-      "An",
-      "A",
-      "a run-on sentence"
-    ],
-    "correct": "An",
-    "fact": "“An” is an indefinite article used before a vowel sound — an apple, an hour (silent h).",
-    "difficulty": 2,
+    "correct": "/z/",
+    "fact": "The letter s can say s or z. In the word is, s says z.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
-    "id": "prek-eng-046",
-    "question": "Which words are synonyms (almost the same)?",
+    "id": "prek-eng-045",
+    "question": "Which word shows that the hat belongs to the cat?",
     "type": "multiple",
     "options": [
-      "Up and down",
-      "Happy and glad",
-      "Big and tiny",
-      "Hot and cold"
+      "cat's",
+      "cats",
+      "cat",
+      "cate"
     ],
-    "correct": "Happy and glad",
-    "fact": "Synonyms are words with similar meanings — “happy” and “glad” are synonyms.",
-    "difficulty": 2,
+    "correct": "cat's",
+    "fact": "Cat's ends with 's. It shows that the hat belongs to the cat.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "sentences"
+  },
+  {
+    "id": "prek-eng-046",
+    "question": "Which word is the opposite of “on”?",
+    "type": "multiple",
+    "options": [
+      "Off",
+      "Up",
+      "Red",
+      "Run"
+    ],
+    "correct": "Off",
+    "fact": "Off is the opposite of on.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "prek-eng-047",
-    "question": "What do spaces do in a sentence?",
+    "question": "What do spaces do?",
     "type": "multiple",
     "options": [
-      "Make numbers",
-      "Delete letters",
-      "Separate words",
-      "End books"
+      "Keep words apart",
+      "Make a number",
+      "End the story",
+      "Cut a letter"
     ],
-    "correct": "Separate words",
-    "fact": "We put spaces between words so they don’t allsmash together.",
+    "correct": "Keep words apart",
+    "fact": "Spaces keep words apart.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "prek-eng-048",
-    "question": "Combine with “and”: I like cats. I like dogs.",
+    "question": "Which blend do you hear at the start of “map”?",
     "type": "multiple",
     "options": [
-      "I like cats and dogs.",
-      "Cats and.",
-      "I like.",
-      "I like cats dogs."
+      "ma",
+      "me",
+      "mi",
+      "mo"
     ],
-    "correct": "I like cats and dogs.",
-    "fact": "And joins similar ideas: I like cats and dogs. You can often drop a repeated subject to make one smoother sentence.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "sentences"
-  },
-  {
-    "id": "prek-eng-049",
-    "question": "Which word is a color word?",
-    "type": "multiple",
-    "options": [
-      "Sing",
-      "Run",
-      "Red",
-      "Jump"
-    ],
-    "correct": "Red",
-    "fact": "The predicate tells what the subject does or is.",
+    "correct": "ma",
+    "fact": "A blend puts a consonant and a vowel together. Map starts with ma.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
-    "id": "prek-eng-050",
-    "question": "Which pair are homophones (sound the same)?",
+    "id": "prek-eng-049",
+    "question": "What do we put at the end of a question?",
     "type": "multiple",
     "options": [
-      "Big and small",
-      "Cat and dog",
-      "Run and jump",
-      "Two and too"
+      "A period",
+      "A question mark (?)",
+      "An exclamation point",
+      "A letter"
     ],
-    "correct": "Two and too",
-    "fact": "Homophones sound alike but differ in spelling and meaning — “their,” “there,” and “they're.”",
-    "difficulty": 3,
+    "correct": "A question mark (?)",
+    "fact": "A question ends with a question mark. It looks like this: ?",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "sentences"
+  },
+  {
+    "id": "prek-eng-050",
+    "question": "Which word rhymes with “top”?",
+    "type": "multiple",
+    "options": [
+      "Mop",
+      "Tap",
+      "Ten",
+      "Cup"
+    ],
+    "correct": "Mop",
+    "fact": "Mop rhymes with top. They sound the same at the end.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
@@ -837,81 +837,81 @@
   },
   {
     "id": "prek-eng-053",
-    "question": "Which word is a preposition of place?",
+    "question": "The hen is ___ the nest.",
     "type": "multiple",
     "options": [
-      "Sing",
-      "Quickly",
-      "Under",
-      "Happy"
+      "in",
+      "red",
+      "run",
+      "happy"
     ],
-    "correct": "Under",
-    "fact": "A preposition shows position or relationship — “under,” “between,” and “with” are prepositions.",
-    "difficulty": 2,
+    "correct": "in",
+    "fact": "In tells where. The hen is in the nest.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "prek-eng-054",
-    "question": "Which sentence uses “their” correctly?",
+    "question": "Which is the capital letter A?",
     "type": "multiple",
     "options": [
-      "Theyr coats are warm.",
-      "Their coats are warm.",
-      "There coats are warm.",
-      "They’re coats are warm."
+      "A",
+      "a",
+      "B",
+      "b"
     ],
-    "correct": "Their coats are warm.",
-    "fact": "Their marks belonging: “Their coats are warm” = the coats belong to them.",
-    "difficulty": 3,
+    "correct": "A",
+    "fact": "A is a capital letter. The little letter a is lowercase.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "prek-eng-055",
-    "question": "Which word means more than one cat?",
+    "question": "Which word starts with the same sound as “dog”?",
     "type": "multiple",
     "options": [
-      "Catting",
-      "Cat",
-      "Catly",
-      "Cats"
+      "Dad",
+      "Sun",
+      "Pig",
+      "Map"
     ],
-    "correct": "Cats",
-    "fact": "Cats is plural — it means more than one cat.",
+    "correct": "Dad",
+    "fact": "Dog and dad both start with the /d/ sound.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "prek-eng-056",
-    "question": "Pick the past-tense verb.",
+    "question": "Which word is a one-vowel word?",
     "type": "multiple",
     "options": [
-      "Play",
-      "Playing",
-      "Played",
-      "Plays"
+      "Pig",
+      "Cake",
+      "Tree",
+      "Kite"
     ],
-    "correct": "Played",
-    "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
-    "difficulty": 2,
+    "correct": "Pig",
+    "fact": "Pig has one vowel, i. Cake, tree, and kite have two vowels.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "prek-eng-057",
-    "question": "Which sentence is a question?",
+    "question": "Which sentence is written the right way?",
     "type": "multiple",
     "options": [
-      "Where is my hat?",
-      "Look at my hat!",
-      "My hat is red.",
-      "I have a hat."
+      "I see the sun.",
+      "i see the sun.",
+      "I see the sun",
+      "see the sun."
     ],
-    "correct": "Where is my hat?",
-    "fact": "“Where is my hat?” asks something, so it is a question (interrogative) and needs a question mark.",
-    "difficulty": 2,
+    "correct": "I see the sun.",
+    "fact": "I see the sun. starts with a capital and ends with a period.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
   },
@@ -923,45 +923,45 @@
       "blue",
       "sat",
       "tables",
-      "quicklyest"
+      "cups"
     ],
     "correct": "sat",
-    "fact": "Sat is the past tense of sit. The cat sat on the mat is a classic short-a sentence.",
-    "difficulty": 2,
+    "fact": "The cat sat on the mat. Sat tells what the cat did.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "prek-eng-059",
-    "question": "What is a pronoun?",
+    "question": "Which word tells where?",
     "type": "multiple",
     "options": [
-      "A word that takes the place of a noun, like he/she/it",
-      "a number",
-      "an action",
-      "a noun"
-    ],
-    "correct": "A word that takes the place of a noun, like he/she/it",
-    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "parts"
-  },
-  {
-    "id": "prek-eng-060",
-    "question": "Which word is a feeling word?",
-    "type": "multiple",
-    "options": [
+      "Out",
       "Happy",
-      "Run",
-      "Chair",
-      "Pencil"
+      "Red",
+      "Run"
     ],
-    "correct": "Happy",
-    "fact": "Happy is a feeling word. Sad and mad are feeling words too.",
+    "correct": "Out",
+    "fact": "Out tells where. In and out tell where something is.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
+  },
+  {
+    "id": "prek-eng-060",
+    "question": "Which sentence is an exclamation?",
+    "type": "multiple",
+    "options": [
+      "It is a day.",
+      "What a great day!",
+      "Days are long.",
+      "What day is it?"
+    ],
+    "correct": "What a great day!",
+    "fact": "An exclamation shows strong feeling and ends with an exclamation point. What a great day! does that.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "sentences"
   },
   {
     "id": "prek-eng-061",
@@ -971,92 +971,92 @@
       "M",
       "s",
       "t",
-      "a run-on sentence"
+      "b"
     ],
     "correct": "M",
-    "fact": "A common noun names a general person, place, or thing — “city” and “teacher.”",
+    "fact": "M is a capital letter. The little letter is m.",
     "difficulty": 1,
     "tier": "onlevel",
     "match": "exact",
-    "category": "parts"
+    "category": "sentences"
   },
   {
     "id": "prek-eng-062",
     "question": "Which word means “not happy”?",
     "type": "multiple",
     "options": [
-      "Excited",
-      "Glad",
       "Sad",
-      "Joyful"
+      "Glad",
+      "Big",
+      "Run"
     ],
     "correct": "Sad",
-    "fact": "Sad means not happy — it describes a down or unhappy feeling.",
+    "fact": "Sad means not happy.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "prek-eng-063",
-    "question": "Choose the best plural: one baby → two ___",
+    "question": "How many sounds does ck make in “duck”?",
     "type": "multiple",
     "options": [
-      "babies",
-      "babys",
-      "babys'",
-      "babyes"
+      "One sound",
+      "Two sounds",
+      "Three sounds",
+      "Four sounds"
     ],
-    "correct": "babies",
-    "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
-    "difficulty": 3,
+    "correct": "One sound",
+    "fact": "In duck, c and k come together. We say that sound one time.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "prek-eng-064",
-    "question": "Choose the pronoun: ___ is my sister.",
+    "question": "Which word rhymes with “cup”?",
     "type": "multiple",
     "options": [
-      "Run",
-      "She",
-      "Blue",
-      "Happy"
+      "Pup",
+      "Cap",
+      "Cop",
+      "Map"
     ],
-    "correct": "She",
-    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
-    "difficulty": 2,
+    "correct": "Pup",
+    "fact": "Pup rhymes with cup. They sound the same at the end.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "prek-eng-065",
-    "question": "What is a compound word?",
+    "question": "Which word has the long e sound?",
     "type": "multiple",
     "options": [
-      "a run-on sentence",
-      "one letter",
-      "a number",
-      "Two words joined, like sunshine"
+      "Tree",
+      "Bed",
+      "Pig",
+      "Sun"
     ],
-    "correct": "Two words joined, like sunshine",
-    "fact": "A compound word joins two smaller words, like rain + bow = rainbow.",
-    "difficulty": 2,
+    "correct": "Tree",
+    "fact": "Tree has two e letters. The long e sound is the name of the letter e.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "prek-eng-066",
-    "question": "Choose the correct word: They ___ happy.",
+    "question": "Which sentence has the sight word the?",
     "type": "multiple",
     "options": [
-      "be",
-      "am",
-      "is",
-      "are"
+      "I see the cat.",
+      "I see a cat.",
+      "I see cat.",
+      "See cat I."
     ],
-    "correct": "are",
-    "fact": "Use “are” here — it makes the sentence grammatically correct.",
-    "difficulty": 3,
+    "correct": "I see the cat.",
+    "fact": "I see the cat. has the sight word the.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
   },
@@ -1078,65 +1078,65 @@
   },
   {
     "id": "prek-eng-068",
-    "question": "Which is alphabetical order?",
+    "question": "Which letter says /s/ at the start of “sun”?",
     "type": "multiple",
     "options": [
-      "cat, ant, bee",
-      "cat, bee, ant",
-      "bee, cat, ant",
-      "ant, bee, cat"
+      "S",
+      "M",
+      "B",
+      "T"
     ],
-    "correct": "ant, bee, cat",
-    "fact": "Alphabetical order follows the alphabet: ant, bee, cat. Compare the first letter; if they match, use the next letter.",
-    "difficulty": 2,
+    "correct": "S",
+    "fact": "Sun starts with S. S says /s/.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "prek-eng-069",
-    "question": "Which words are antonyms (opposites)?",
+    "question": "Which words are opposites?",
     "type": "multiple",
     "options": [
-      "Happy and glad",
       "Day and night",
+      "Happy and glad",
       "Fast and quick",
       "Small and little"
     ],
     "correct": "Day and night",
-    "fact": "Antonyms are words with opposite meanings — “hot” and “cold” are antonyms.",
-    "difficulty": 2,
+    "fact": "Day and night are opposites. Happy and glad mean almost the same.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "prek-eng-070",
-    "question": "Which word is an adverb?",
+    "question": "Which word is the opposite of “down”?",
     "type": "multiple",
     "options": [
-      "Slowly",
-      "Slow",
-      "Turtle",
-      "Path"
+      "Up",
+      "Under",
+      "Red",
+      "Run"
     ],
-    "correct": "Slowly",
-    "fact": "An adverb often describes a verb, adjective, or other adverb — “quickly ran” uses the adverb “quickly.”",
-    "difficulty": 3,
+    "correct": "Up",
+    "fact": "Up is the opposite of down.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "prek-eng-071",
-    "question": "What does a comma often do in a list?",
+    "question": "Which mark goes at the end of “I can hop”?",
     "type": "multiple",
     "options": [
-      "End a question",
-      "Separate items",
-      "Make a plural",
-      "Start a book"
+      "A period",
+      "A letter",
+      "A color",
+      "A number"
     ],
-    "correct": "Separate items",
-    "fact": "Commas separate items in a list, set off extra information, and help readers follow long sentences.",
-    "difficulty": 2,
+    "correct": "A period",
+    "fact": "I can hop is a sentence. A sentence ends with a period.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
   },
@@ -1148,45 +1148,45 @@
       "happy",
       "blue",
       "over",
-      "softlyest"
+      "soft"
     ],
     "correct": "over",
-    "fact": "Over is a preposition showing position: the bird flew over the tree (above it and across).",
-    "difficulty": 2,
+    "fact": "Over tells where. The bird flew over the tree.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "prek-eng-073",
-    "question": "Which word has one syllable?",
+    "question": "Which word has the short i sound?",
     "type": "multiple",
     "options": [
-      "Elephant",
-      "Computer",
-      "Fish",
-      "Banana"
+      "Pig",
+      "Cake",
+      "Tree",
+      "Go"
     ],
-    "correct": "Fish",
-    "fact": "Fish has one clap, or syllable. Clap once: fish.",
-    "difficulty": 2,
+    "correct": "Pig",
+    "fact": "Pig has the short i sound. The vowel is i.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "prek-eng-074",
-    "question": "Pick the verb in: Birds fly south.",
+    "question": "Which blend do you hear at the start of “bat”?",
     "type": "multiple",
     "options": [
-      "fly",
-      "Birds fly",
-      "south",
-      "Birds"
+      "ba",
+      "be",
+      "bi",
+      "bo"
     ],
-    "correct": "fly",
-    "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
-    "difficulty": 2,
+    "correct": "ba",
+    "fact": "A blend puts a consonant and a vowel together. Bat starts with ba.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "prek-eng-075",
@@ -1254,7 +1254,7 @@
   },
   {
     "id": "prek-english-spelling-006",
-    "question": "Which spelling means something worn on the head?",
+    "question": "Which spelling means what goes on the head?",
     "type": "multiple",
     "options": [
       "hat",
@@ -1263,7 +1263,7 @@
       "hateee"
     ],
     "correct": "hat",
-    "fact": "The correct spelling is hat. It means something worn on the head. The vowel letter you write in hat is a. The other letters are consonants around it.",
+    "fact": "The correct spelling is hat. It means what goes on the head. The vowel letter you write in hat is a. The other letters are consonants around it.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "spelling"
@@ -1286,7 +1286,7 @@
   },
   {
     "id": "prek-english-spelling-008",
-    "question": "Which spelling means a big vehicle that carries many riders?",
+    "question": "Which spelling means the big ride to school?",
     "type": "multiple",
     "options": [
       "bus",
@@ -1295,7 +1295,7 @@
       "buseee"
     ],
     "correct": "bus",
-    "fact": "The correct spelling is bus. It means a big vehicle that carries many riders. The vowel letter you write in bus is u. The other letters are consonants around it.",
+    "fact": "The correct spelling is bus. It means the big ride to school. The vowel letter you write in bus is u. The other letters are consonants around it.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "spelling"
@@ -1366,7 +1366,7 @@
   },
   {
     "id": "prek-english-spelling-013",
-    "question": "Which spelling means the furniture used for sleep?",
+    "question": "Which spelling means what we sleep on?",
     "type": "multiple",
     "options": [
       "bed",
@@ -1375,14 +1375,14 @@
       "bedeee"
     ],
     "correct": "bed",
-    "fact": "The correct spelling is bed. It means the furniture used for sleep. The vowel letter you write in bed is e. The other letters are consonants around it.",
+    "fact": "The correct spelling is bed. It means what we sleep on. The vowel letter you write in bed is e. The other letters are consonants around it.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "spelling"
   },
   {
     "id": "prek-english-spelling-014",
-    "question": "Which spelling means a small container for drinking?",
+    "question": "Which spelling means what we drink from?",
     "type": "multiple",
     "options": [
       "cup",
@@ -1391,14 +1391,14 @@
       "cupeee"
     ],
     "correct": "cup",
-    "fact": "The correct spelling is cup. It means a small container for drinking. The vowel letter you write in cup is u. The other letters are consonants around it.",
+    "fact": "The correct spelling is cup. It means what we drink from. The vowel letter you write in cup is u. The other letters are consonants around it.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "spelling"
   },
   {
     "id": "prek-english-spelling-015",
-    "question": "Which spelling means an animal with fins that lives in water?",
+    "question": "Which spelling means an animal with fins?",
     "type": "multiple",
     "options": [
       "fish",
@@ -1407,14 +1407,14 @@
       "fissh"
     ],
     "correct": "fish",
-    "fact": "The correct spelling is fish. It means an animal with fins that lives in water. Fish uses the letter team sh, which makes one sound.",
+    "fact": "The correct spelling is fish. An animal with fins is a fish. The letters sh in fish make one sound.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "spelling"
   },
   {
     "id": "prek-english-spelling-016",
-    "question": "Which spelling means pages of writing fastened together?",
+    "question": "Which spelling means the pages we read?",
     "type": "multiple",
     "options": [
       "book",
@@ -1423,7 +1423,7 @@
       "baok"
     ],
     "correct": "book",
-    "fact": "The correct spelling is book. It means pages of writing fastened together. The letter o is written twice in a row. Writing it a single time is a misspelling.",
+    "fact": "The correct spelling is book. The pages we read are a book. The special sound oo in book uses the letter o two times.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "spelling"
@@ -1478,7 +1478,7 @@
   },
   {
     "id": "prek-english-spelling-020",
-    "question": "Which spelling means the highest part of something?",
+    "question": "Which spelling means the high part?",
     "type": "multiple",
     "options": [
       "top",
@@ -1487,9 +1487,137 @@
       "topeee"
     ],
     "correct": "top",
-    "fact": "The correct spelling is top. It means the highest part of something. The vowel letter you write in top is o. The other letters are consonants around it.",
+    "fact": "The correct spelling is top. It means the high part. The vowel letter you write in top is o. The other letters are consonants around it.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "spelling"
+  },
+  {
+    "id": "prek-eng-076",
+    "question": "Which sound do you hear at the start of “church”?",
+    "type": "multiple",
+    "options": [
+      "ch",
+      "sh",
+      "th",
+      "st"
+    ],
+    "correct": "ch",
+    "fact": "Church starts with the ch sound.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "prek-eng-077",
+    "question": "Which sound do you hear at the end of “church”?",
+    "type": "multiple",
+    "options": [
+      "ch",
+      "sh",
+      "th",
+      "bl"
+    ],
+    "correct": "ch",
+    "fact": "Church ends with the ch sound.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "prek-eng-078",
+    "question": "Which sound do you hear at the start of “thick”?",
+    "type": "multiple",
+    "options": [
+      "th",
+      "ch",
+      "sh",
+      "st"
+    ],
+    "correct": "th",
+    "fact": "Thick starts with the th sound. It is the quiet th.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "prek-eng-079",
+    "question": "Which sound do you hear at the start of “this”?",
+    "type": "multiple",
+    "options": [
+      "th",
+      "ch",
+      "sh",
+      "bl"
+    ],
+    "correct": "th",
+    "fact": "This starts with the th sound. It is the loud th.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "prek-eng-080",
+    "question": "Which sound do you hear at the start of “out”?",
+    "type": "multiple",
+    "options": [
+      "ou",
+      "ch",
+      "th",
+      "sh"
+    ],
+    "correct": "ou",
+    "fact": "Out starts with the ou sound.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "prek-eng-081",
+    "question": "Which blend do you hear at the start of “stop”?",
+    "type": "multiple",
+    "options": [
+      "st",
+      "bl",
+      "ch",
+      "th"
+    ],
+    "correct": "st",
+    "fact": "Stop starts with the st blend.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "prek-eng-082",
+    "question": "Which blend do you hear at the start of “block”?",
+    "type": "multiple",
+    "options": [
+      "bl",
+      "st",
+      "ch",
+      "sh"
+    ],
+    "correct": "bl",
+    "fact": "Block starts with the bl blend.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "prek-eng-083",
+    "question": "Which word ends with two different consonants?",
+    "type": "multiple",
+    "options": [
+      "band",
+      "bell",
+      "cat",
+      "sun"
+    ],
+    "correct": "band",
+    "fact": "The word band ends with n and d. They are two different consonants.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
   }
 ]

@@ -17,32 +17,32 @@
   },
   {
     "id": "g2-eng-002",
-    "question": "Which is a pronoun?",
+    "question": "Which word asks permission?",
     "type": "multiple",
     "options": [
-      "Quickly",
-      "They",
-      "Blue",
-      "Jump"
+      "May",
+      "Can",
+      "Sit",
+      "Set"
     ],
-    "correct": "They",
-    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
-    "difficulty": 1,
+    "correct": "May",
+    "fact": "May asks permission. Can means able to. “May I sit?” asks if you are allowed.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g2-eng-003",
-    "question": "A fragment is…",
+    "question": "Which sentence is a command?",
     "type": "multiple",
     "options": [
-      "A complete sentence",
-      "An incomplete sentence",
-      "A novel",
-      "A paragraph"
+      "Sit down.",
+      "What time is it?",
+      "What a day!",
+      "The cat sat."
     ],
-    "correct": "An incomplete sentence",
-    "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
+    "correct": "Sit down.",
+    "fact": "Sit down. is a command. A command is an imperative sentence.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -55,7 +55,7 @@
       "A period (.)",
       "A question mark",
       "An exclamation point",
-      "a run-on sentence"
+      "A letter"
     ],
     "correct": "A period (.)",
     "fact": "Statements tell something and take a period: The dog ran. Questions take ? and strong feelings often take !",
@@ -97,16 +97,16 @@
   },
   {
     "id": "g2-eng-007",
-    "question": "Personification…",
+    "question": "Which word shows that the bone belongs to the dog?",
     "type": "multiple",
     "options": [
-      "numbers pages",
-      "writes captions",
-      "Gives human qualities to nonhuman things",
-      "defines words"
+      "dog's",
+      "dogs",
+      "dog",
+      "doggs"
     ],
-    "correct": "Gives human qualities to nonhuman things",
-    "fact": "Personification gives human qualities to nonhuman things: “The alarm clock screamed.” Clocks do not really scream.",
+    "correct": "dog's",
+    "fact": "Dog's ends with 's. It shows that the bone belongs to the dog.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -134,7 +134,7 @@
     "options": [
       "!",
       ";",
-      "a run-on sentence",
+      "A letter",
       "."
     ],
     "correct": ".",
@@ -167,7 +167,7 @@
       "tue",
       "two",
       "to",
-      "a run-on sentence"
+      "tow"
     ],
     "correct": "two",
     "fact": "The word two spells the number 2; too and to sound alike but mean different things.",
@@ -357,7 +357,7 @@
     "question": "The subject is…",
     "type": "multiple",
     "options": [
-      "a run-on sentence",
+      "A letter",
       "a preposition",
       "Who or what the sentence is about",
       "the end mark"
@@ -402,35 +402,35 @@
   },
   {
     "id": "g2-eng-026",
-    "question": "Prepositional phrase?",
+    "question": "Which short form stands for doctor?",
     "type": "multiple",
     "options": [
-      "under the table",
-      "happy dog",
-      "She laughed",
-      "quickly ran"
+      "Dr.",
+      "Doctor",
+      "Teacher",
+      "Dog"
     ],
-    "correct": "under the table",
-    "fact": "A preposition shows position or relationship — “under,” “between,” and “with” are prepositions.",
+    "correct": "Dr.",
+    "fact": "Dr. is the abbreviation for doctor. It starts with a capital and ends with a period.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g2-eng-027",
-    "question": "A preposition example?",
+    "question": "Which word means able to, in “I can run”?",
     "type": "multiple",
     "options": [
-      "Under",
-      "Jump",
-      "Soft",
-      "Happy"
+      "can",
+      "may",
+      "sit",
+      "set"
     ],
-    "correct": "Under",
-    "fact": "A preposition shows position or relationship — “under,” “between,” and “with” are prepositions.",
+    "correct": "can",
+    "fact": "Can means able to. May asks permission. I can run means you are able to run.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g2-eng-028",
@@ -491,7 +491,7 @@
       "A complete thought (subject + predicate)"
     ],
     "correct": "A complete thought (subject + predicate)",
-    "fact": "The predicate tells what the subject does or is.",
+    "fact": "A sentence needs a complete thought. It has a subject and a predicate.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -533,13 +533,13 @@
     "question": "Homophones sound…",
     "type": "multiple",
     "options": [
-      "Like antonyms",
-      "The same but differ in meaning/spelling",
-      "Completely different",
-      "Like verbs"
+      "The same",
+      "Opposite",
+      "Like a verb",
+      "Like a comma"
     ],
-    "correct": "The same but differ in meaning/spelling",
-    "fact": "Homophones sound alike but differ in spelling and meaning — “their,” “there,” and “they're.”",
+    "correct": "The same",
+    "fact": "Homophones sound the same. Their spelling and meaning are different.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -578,19 +578,19 @@
   },
   {
     "id": "g2-eng-037",
-    "question": "A conjunction like and, but, or…",
+    "question": "Which sentence shows strong feeling?",
     "type": "multiple",
     "options": [
-      "Joins words or parts of a sentence",
-      "Describes a noun",
-      "Shows strong feeling",
-      "Takes the place of a period"
+      "What a great day!",
+      "The cat sat.",
+      "Where is the cat?",
+      "Sit down."
     ],
-    "correct": "Joins words or parts of a sentence",
-    "fact": "And adds; but shows contrast; or offers a choice. They glue ideas so you don’t need two tiny sentences.",
+    "correct": "What a great day!",
+    "fact": "What a great day! shows strong feeling. It is an exclamatory sentence and ends with an exclamation point.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "sentences"
   },
   {
     "id": "g2-eng-038",
@@ -616,7 +616,7 @@
       "We went to the park.",
       "we went to the park",
       "Went we to the park",
-      "a run-on sentence"
+      "A letter"
     ],
     "correct": "We went to the park.",
     "fact": "“We went to the park.” is a complete past-tense sentence: subject we + verb went + a full thought.",
@@ -651,42 +651,42 @@
       "Is a comma"
     ],
     "correct": "Describes a verb (how/when/where)",
-    "fact": "An adverb often describes a verb, adjective, or other adverb — “quickly ran” uses the adverb “quickly.”",
+    "fact": "An adverb often tells how, when, or where. Quickly tells how he ran.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "parts"
   },
   {
     "id": "g2-eng-042",
-    "question": "A conjunction…",
+    "question": "What do we call a sentence that tells something?",
     "type": "multiple",
     "options": [
-      "names places",
-      "Joins words or clauses",
-      "describes verbs",
-      "ends sentences"
+      "A declarative sentence",
+      "A question",
+      "A command",
+      "An exclamation"
     ],
-    "correct": "Joins words or clauses",
-    "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "parts"
-  },
-  {
-    "id": "g2-eng-043",
-    "question": "Quotation marks most often show…",
-    "type": "multiple",
-    "options": [
-      "Someone’s exact words",
-      "The end of every sentence",
-      "A silent letter",
-      "The title of a whole book"
-    ],
-    "correct": "Someone’s exact words",
-    "fact": "Mom said, “Wash your hands.” The marks hug the spoken words. Book titles are usually italic or underlined instead.",
+    "correct": "A declarative sentence",
+    "fact": "A declarative sentence tells something. It ends with a period.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
+  },
+  {
+    "id": "g2-eng-043",
+    "question": "Which word means put something down: “Please ___ the book here”?",
+    "type": "multiple",
+    "options": [
+      "set",
+      "sit",
+      "sat",
+      "may"
+    ],
+    "correct": "set",
+    "fact": "Set means put something down. Sit means rest in a chair. Please set the book here.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "words"
   },
   {
     "id": "g2-eng-044",
@@ -709,8 +709,8 @@
     "question": "What is the last letter of the alphabet?",
     "type": "multiple",
     "options": [
-      "a run-on sentence",
-      "a fragment",
+      "X",
+      "W",
       "Y",
       "Z"
     ],
@@ -731,7 +731,7 @@
       "Run"
     ],
     "correct": "Red",
-    "fact": "The predicate tells what the subject does or is.",
+    "fact": "Red is a color word.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
@@ -754,19 +754,19 @@
   },
   {
     "id": "g2-eng-048",
-    "question": "Topic sentence…",
+    "question": "Which two words make the compound word \"raincoat\"?",
     "type": "multiple",
     "options": [
-      "States the main idea of a paragraph",
-      "Replaces punctuation",
-      "Lists random words",
-      "ends an essay"
+      "rain and coat",
+      "run and cat",
+      "red and cap",
+      "sit and set"
     ],
-    "correct": "States the main idea of a paragraph",
-    "fact": "A topic sentence states the main idea of a paragraph.",
+    "correct": "rain and coat",
+    "fact": "Raincoat joins rain and coat. A compound word joins two smaller words.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "sentences"
+    "category": "words"
   },
   {
     "id": "g2-eng-049",
@@ -914,16 +914,16 @@
   },
   {
     "id": "g2-eng-058",
-    "question": "A simile…",
+    "question": "What is the root word in \"replay\"?",
     "type": "multiple",
     "options": [
-      "Is nonfiction",
-      "Is a table of contents",
-      "Gives objects human traits",
-      "Compares using like or as"
+      "play",
+      "replay",
+      "re",
+      "pl"
     ],
-    "correct": "Compares using like or as",
-    "fact": "A simile compares using like or as: “busy as a bee.” Both simile and metaphor are figurative language.",
+    "correct": "play",
+    "fact": "The root word in replay is play. The prefix re- comes before it.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -936,7 +936,7 @@
       "pizza",
       "like pizza",
       "I like pizza.",
-      "a run-on sentence"
+      "A letter"
     ],
     "correct": "I like pizza.",
     "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
@@ -950,7 +950,7 @@
     "type": "multiple",
     "options": [
       "Possession",
-      "a run-on sentence",
+      "A letter",
       "A place",
       "They are"
     ],
@@ -1035,7 +1035,7 @@
       "in the middle"
     ],
     "correct": "At the beginning of a word",
-    "fact": "“At the beginning of a word” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "fact": "A prefix is added at the beginning of a word. Un- comes before happy in unhappy.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
@@ -1075,16 +1075,16 @@
   },
   {
     "id": "g2-eng-068",
-    "question": "What do quotation marks often show?",
+    "question": "Which holiday name should start with a capital letter?",
     "type": "multiple",
     "options": [
-      "Someone is talking",
-      "A math problem",
-      "a run-on sentence",
-      "a fragment"
+      "christmas",
+      "apple",
+      "dog",
+      "run"
     ],
-    "correct": "Someone is talking",
-    "fact": "“Someone is talking” is the correct punctuation or sentence fix for “What do quotation marks often show?”",
+    "correct": "christmas",
+    "fact": "Christmas is a holiday. The name of a holiday starts with a capital letter.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -1113,14 +1113,14 @@
       "t",
       "M",
       "s",
-      "a run-on sentence"
+      "b"
     ],
     "correct": "M",
-    "fact": "A common noun names a general person, place, or thing — “city” and “teacher.”",
+    "fact": "M is an uppercase letter. The lowercase letter is m.",
     "difficulty": 1,
     "tier": "foundation",
     "match": "exact",
-    "category": "parts"
+    "category": "sentences"
   },
   {
     "id": "g2-eng-071",
@@ -1188,19 +1188,19 @@
   },
   {
     "id": "g2-eng-075",
-    "question": "A run-on is…",
+    "question": "Which word means also in “I want a book too”?",
     "type": "multiple",
     "options": [
-      "a run-on sentence",
-      "Two sentences joined incorrectly",
-      "A sentence that is too short",
-      "A short complete sentence"
+      "too",
+      "two",
+      "to",
+      "tow"
     ],
-    "correct": "Two sentences joined incorrectly",
-    "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
+    "correct": "too",
+    "fact": "Too means also. Two is the number. To shows direction, as in go to school.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "sentences"
+    "category": "words"
   },
   {
     "id": "g2-eng-076",
@@ -1236,51 +1236,51 @@
   },
   {
     "id": "g2-eng-078",
-    "question": "Dialogue is…",
+    "question": "Which word means to help someone learn?",
     "type": "multiple",
     "options": [
-      "the theme",
-      "Characters’ spoken words",
-      "the title",
-      "the setting"
+      "teach",
+      "learn",
+      "sit",
+      "set"
     ],
-    "correct": "Characters’ spoken words",
-    "fact": "Dialogue is the talking between characters, often shown in quotation marks.",
-    "difficulty": 1,
+    "correct": "teach",
+    "fact": "Teach means to help someone learn. Learn means to gain the skill yourself.",
+    "difficulty": 2,
     "tier": "foundation",
     "category": "words"
   },
   {
     "id": "g2-eng-079",
-    "question": "Hyperbole is…",
+    "question": "Which word rhymes with \"cake\"?",
     "type": "multiple",
     "options": [
-      "An index",
-      "A chapter title",
-      "A tiny understatement",
-      "Extreme exaggeration"
+      "Lake",
+      "Cat",
+      "Cup",
+      "Dog"
     ],
-    "correct": "Extreme exaggeration",
-    "fact": "Hyperbole is extreme exaggeration for effect: “I’ve told you a million times.” Nobody counted to a million.",
-    "difficulty": 2,
+    "correct": "Lake",
+    "fact": "Lake rhymes with cake. They sound the same at the end.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g2-eng-080",
-    "question": "Complex sentence has…",
+    "question": "Where do guide words sit in a dictionary?",
     "type": "multiple",
     "options": [
-      "Two fragments",
-      "a run-on sentence",
-      "one word",
-      "Independent + dependent clause"
+      "At the top of the page",
+      "On the cover only",
+      "In the picture",
+      "After the period"
     ],
-    "correct": "Independent + dependent clause",
-    "fact": "A complex sentence has an independent clause plus a dependent clause: “Because it rained, we stayed in.” The because-part cannot stand alone.",
-    "difficulty": 3,
+    "correct": "At the top of the page",
+    "fact": "Guide words sit at the top of a dictionary page. They show which words are on that page.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "sentences"
+    "category": "words"
   },
   {
     "id": "g2-eng-081",
@@ -1412,19 +1412,19 @@
   },
   {
     "id": "g2-eng-089",
-    "question": "A conjunction example?",
+    "question": "Which word means rest in a chair: “Please ___ down”?",
     "type": "multiple",
     "options": [
-      "And",
-      "Quickly",
-      "Blue",
-      "Dog"
+      "sit",
+      "set",
+      "may",
+      "can"
     ],
-    "correct": "And",
-    "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
-    "difficulty": 1,
+    "correct": "sit",
+    "fact": "Sit means rest in a chair. Set means put something down. Please sit down.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "parts"
+    "category": "words"
   },
   {
     "id": "g2-eng-090",
@@ -1495,30 +1495,30 @@
     "question": "A complete sentence needs…",
     "type": "multiple",
     "options": [
-      "A subject, a verb, and a complete thought",
-      "A picture in the margin",
-      "At least five adjectives",
+      "A subject and a verb",
+      "Only a picture",
+      "Five adjectives",
       "A page number"
     ],
-    "correct": "A subject, a verb, and a complete thought",
-    "fact": "A complete sentence names who or what (subject), tells what happens (verb), and finishes the idea.",
+    "correct": "A subject and a verb",
+    "fact": "A complete sentence has a subject and a verb. Together they make a complete thought.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g2-eng-095",
-    "question": "An idiom is…",
+    "question": "Which short form stands for Mister?",
     "type": "multiple",
     "options": [
-      "a syllable",
-      "A phrase whose meaning isn't literal",
-      "punctuation",
-      "a run-on sentence"
+      "Mr.",
+      "Mister",
+      "Mrs.",
+      "Dr"
     ],
-    "correct": "A phrase whose meaning isn't literal",
-    "fact": "Literal language means exactly what the words say — “the sky is blue” is literal.",
-    "difficulty": 2,
+    "correct": "Mr.",
+    "fact": "Mr. is the abbreviation for Mister. It starts with a capital and ends with a period.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },

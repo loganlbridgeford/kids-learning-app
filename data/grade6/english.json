@@ -1,32 +1,32 @@
 [
   {
     "id": "g6-engl-n003",
-    "question": "In “I myself washed the dishes,” myself is…",
+    "question": "Which word is an indefinite pronoun?",
     "type": "multiple",
     "options": [
-      "An intensive pronoun that emphasizes I",
-      "A relative pronoun like who",
-      "A possessive pronoun like mine",
-      "A reflexive pronoun because the dishes washed themselves"
+      "someone",
+      "Mia",
+      "under",
+      "and"
     ],
-    "correct": "An intensive pronoun that emphasizes I",
-    "fact": "Intensive pronouns (myself, himself) stress the noun: I myself did it. Reflexive pronouns are needed as objects: I cut myself.",
+    "correct": "someone",
+    "fact": "Someone does not name a particular person, so it is an indefinite pronoun. Mia names a person.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "parts"
   },
   {
     "id": "g6-engl-n004",
-    "question": "Which sentence uses a reflexive pronoun correctly?",
+    "question": "Which sentence uses those correctly?",
     "type": "multiple",
     "options": [
-      "Myself went to the store.",
-      "Himselves finished the project.",
-      "She taught herself to play guitar.",
-      "The homework was done by herself and I."
+      "Those books are heavy.",
+      "Them books are heavy.",
+      "Those is heavy books.",
+      "Them are the books heavy."
     ],
-    "correct": "She taught herself to play guitar.",
-    "fact": "A reflexive pronoun is the object and refers back to the subject: she taught herself. Do not use myself as a fancy I.",
+    "correct": "Those books are heavy.",
+    "fact": "Those points to specific books. Them is not used in front of a noun.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -49,16 +49,16 @@
   },
   {
     "id": "g6-engl-n006",
-    "question": "Which sentence is in the subjunctive mood?",
+    "question": "Foreshadowing is…",
     "type": "multiple",
     "options": [
-      "Finish your work.",
-      "I am finished now.",
-      "I was finished yesterday.",
-      "I wish I were already finished."
+      "A hint about what will happen later",
+      "A capital letter",
+      "A comma rule",
+      "The last line of a story"
     ],
-    "correct": "I wish I were already finished.",
-    "fact": "A common school subjunctive is I wish I were… for something not true right now. Was is everyday past tense.",
+    "correct": "A hint about what will happen later",
+    "fact": "Foreshadowing is a hint about what will happen later. The hint comes before the event.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -673,16 +673,16 @@
   },
   {
     "id": "g6-engl-n050",
-    "question": "A dash in a sentence often…",
+    "question": "Which abbreviation stands for a proper noun?",
     "type": "multiple",
     "options": [
-      "Ends a question",
-      "Marks a possessive noun",
-      "Sets off an abrupt extra thought — like this",
-      "Replaces every comma in a list"
+      "U.S.",
+      "and",
+      "blue",
+      "under"
     ],
-    "correct": "Sets off an abrupt extra thought — like this",
-    "fact": "Dashes can insert a sharp extra idea or an emphatic pause. They are stronger than commas, less formal than parentheses.",
+    "correct": "U.S.",
+    "fact": "U.S. abbreviates the proper noun United States. The letters are capitals, and each period marks a shortened word.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -769,16 +769,16 @@
   },
   {
     "id": "g6-engl-n056",
-    "question": "A compound-complex sentence has…",
+    "question": "An excerpt is…",
     "type": "multiple",
     "options": [
-      "At least two independent clauses and one dependent clause",
-      "A title but no clauses",
-      "No conjunctions of any kind",
-      "One verb in the whole sentence"
+      "A short piece taken from a longer work",
+      "A spelling rule",
+      "A helping verb",
+      "The index of a book"
     ],
-    "correct": "At least two independent clauses and one dependent clause",
-    "fact": "When class ended, Maya packed up, and Luis erased the board. Two complete sentences plus a dependent opener.",
+    "correct": "A short piece taken from a longer work",
+    "fact": "An excerpt is a short piece taken from a longer work. Readers see part of the story, not the whole book.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -833,16 +833,16 @@
   },
   {
     "id": "g6-engl-n060",
-    "question": "A participial phrase often…",
+    "question": "Which word is a verb used as an adjective in “the broken vase”?",
     "type": "multiple",
     "options": [
-      "Is in every case the complete predicate by itself",
-      "Replaces the period at the end",
-      "Starts with an -ing or -ed verb form and describes a noun",
-      "Must include a semicolon"
+      "broken",
+      "vase",
+      "the",
+      "in"
     ],
-    "correct": "Starts with an -ing or -ed verb form and describes a noun",
-    "fact": "Running for the bus, Maya waved. Running for the bus describes Maya — that is a participial phrase.",
+    "correct": "broken",
+    "fact": "A verb can describe a noun. Broken describes vase, so it is used as an adjective.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -1114,71 +1114,71 @@
       "In quotation marks: \"The Lottery\""
     ],
     "correct": "In quotation marks: \"The Lottery\"",
-    "fact": "Short stories, poems, and articles take quotation marks. Full books, newspapers, and movies are usually italicized.",
+    "fact": "Short stories, poems, and articles take quotation marks. Underline a book title.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g6-engl-n086",
-    "question": "How should you write the title of a novel in typed school writing?",
+    "question": "How should you mark the title of a novel?",
     "type": "multiple",
     "options": [
-      "In all lowercase",
-      "With no capital letters",
-      "In italics: __The Giver__",
-      "In quotation marks"
+      "Underline it",
+      "Put it in quotation marks",
+      "Write it in all lowercase",
+      "Leave it unmarked"
     ],
-    "correct": "In italics: __The Giver__",
-    "fact": "Long works — novels, newspapers, albums — are italicized. Short works sit in quotation marks.",
+    "correct": "Underline it",
+    "fact": "Underline a novel title. Short stories and poems go in quotation marks.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g6-engl-n087",
-    "question": "A gerund is a verb form ending in -ing that…",
+    "question": "Which word is a compound proper adjective?",
     "type": "multiple",
     "options": [
-      "Acts as a noun: Swimming is fun.",
-      "Must be the helping verb have",
-      "Cannot be a subject",
-      "In every case describes a noun as an adjective"
+      "Irish-American",
+      "happy",
+      "quickly",
+      "under"
     ],
-    "correct": "Acts as a noun: Swimming is fun.",
-    "fact": "Swimming is fun — swimming names an activity, so it is a gerund (a verb acting as a noun).",
+    "correct": "Irish-American",
+    "fact": "A compound proper adjective joins two proper words and keeps the capitals. Irish-American keeps both capitals.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "parts"
   },
   {
     "id": "g6-engl-n088",
-    "question": "A participle is a verb form that…",
+    "question": "A verb used as an adjective…",
     "type": "multiple",
     "options": [
+      "Acts as an adjective: the broken vase",
       "Joins two sentences with but",
       "In every case names a person",
-      "Is the same as a preposition",
-      "Acts as an adjective: the broken vase"
+      "Is the same as a preposition"
     ],
     "correct": "Acts as an adjective: the broken vase",
-    "fact": "Broken describes vase. Present participles end in -ing (the barking dog); past participles often end in -ed or -en.",
+    "fact": "A verb used as an adjective describes a noun. In the broken vase, broken describes vase.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "parts"
   },
   {
     "id": "g6-engl-n089",
-    "question": "An infinitive is usually…",
+    "question": "Which sentence avoids an unnecessary preposition?",
     "type": "multiple",
     "options": [
-      "A coordinating conjunction",
-      "To plus a verb: to finish, to explore",
-      "A possessive noun",
-      "A comma splice"
+      "Where are you going?",
+      "Where are you going to?",
+      "Where are you going to at?",
+      "Where to are you going at?"
     ],
-    "correct": "To plus a verb: to finish, to explore",
-    "fact": "Infinitives name an action in a to + verb package: she hopes to finish. They can act as nouns, adjectives, or adverbs.",
+    "correct": "Where are you going?",
+    "fact": "Where are you going? is already complete. Do not add to or at on the end.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1249,16 +1249,16 @@
   },
   {
     "id": "g6-engl-n096",
-    "question": "A thesis statement is…",
+    "question": "Symbolism is…",
     "type": "multiple",
     "options": [
-      "The main claim of an essay in one clear sentence",
-      "A list of sources",
-      "A type of adjective",
-      "The first word of the title"
+      "A thing that stands for a bigger idea",
+      "A period at the end",
+      "A plural noun",
+      "A helping verb"
     ],
-    "correct": "The main claim of an essay in one clear sentence",
-    "fact": "A thesis tells what you will prove or explain. Later start times help teens learn is a claim, not just a topic.",
+    "correct": "A thing that stands for a bigger idea",
+    "fact": "Symbolism lets a thing stand for a bigger idea. A flag can stand for a country.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1473,32 +1473,32 @@
   },
   {
     "id": "g6-engl-n114",
-    "question": "Which sentence uses an ellipsis correctly to show omitted words in a quote?",
+    "question": "Which sentence uses a hyphen in a fraction correctly?",
     "type": "multiple",
     "options": [
-      "Lincoln said government should be of the people for the people (no mark for a skip).",
-      "Lincoln said government should be \"of the people, … for the people.\"",
-      "Lincoln said government should be of the people……for the people with six dots.",
-      "Lincoln said … as the whole quote with no words."
+      "She drew a one-half circle.",
+      "She drew a one half circle.",
+      "She drew a onehalf circle.",
+      "She drew a one--half circle."
     ],
-    "correct": "Lincoln said government should be \"of the people, … for the people.\"",
-    "fact": "An ellipsis (…) shows that words were left out of a quotation. Three dots are the usual school mark.",
+    "correct": "She drew a one-half circle.",
+    "fact": "A fraction used as an adjective takes a hyphen. One-half describes circle.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g6-engl-n115",
-    "question": "Jargon is…",
+    "question": "A parody is…",
     "type": "multiple",
     "options": [
-      "Specialized language of a field, like photosynthesis in science",
-      "A type of comma",
-      "The title of a poem",
-      "A character’s nickname"
+      "A humorous copy of a known work",
+      "A table of contents",
+      "A capital letter",
+      "A verb tense"
     ],
-    "correct": "Specialized language of a field, like photosynthesis in science",
-    "fact": "Jargon is fine with experts. For a general audience, define it or choose a plainer word.",
+    "correct": "A humorous copy of a known work",
+    "fact": "A parody is a humorous copy of a known work. It imitates the original so readers recognize it.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1585,32 +1585,32 @@
   },
   {
     "id": "g6-engl-n121",
-    "question": "A relative clause often begins with…",
+    "question": "The protagonist is…",
     "type": "multiple",
     "options": [
-      "to, from, at",
-      "however, therefore",
-      "who, whom, whose, which, or that",
-      "and, but, or"
+      "The main character",
+      "The end of the plot",
+      "A punctuation mark",
+      "A spelling rule"
     ],
-    "correct": "who, whom, whose, which, or that",
-    "fact": "The student who finished early read. Who finished early is a relative clause describing student.",
+    "correct": "The main character",
+    "fact": "The protagonist is the main character. The story follows that person.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g6-engl-n122",
-    "question": "Choose that or which: The book ___ I borrowed is overdue.",
+    "question": "Dialect is…",
     "type": "multiple",
     "options": [
-      "that",
-      "who",
-      "which with no comma, as the school-safe choice here",
-      "whom"
+      "The way a group speaks",
+      "A comma splice",
+      "A book title",
+      "A helping verb"
     ],
-    "correct": "that",
-    "fact": "That often introduces essential information (no commas): the book that I borrowed. Which often adds extra info after a comma.",
+    "correct": "The way a group speaks",
+    "fact": "Dialect is the way a group of people speaks. Writers use it to show where a character is from.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -1633,16 +1633,16 @@
   },
   {
     "id": "g6-engl-n124",
-    "question": "Which sentence uses quotation marks around a defined word correctly?",
+    "question": "Which time uses a colon?",
     "type": "multiple",
     "options": [
-      "The word photosynthesis means \"making\" food with light as the marked word.",
-      "The word \"photosynthesis means making food with light.",
-      "The word photosynthesis\" means making food with light.",
-      "The word \"photosynthesis\" means making food with light."
+      "3:30",
+      "3;30",
+      "3,30",
+      "3.30"
     ],
-    "correct": "The word \"photosynthesis\" means making food with light.",
-    "fact": "When you discuss a word as a word, put that word in quotes (or italics) so the reader sees you mean the term itself.",
+    "correct": "3:30",
+    "fact": "A colon sits between the hour and the minute. The time 3:30 uses a colon.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -1761,48 +1761,48 @@
   },
   {
     "id": "g6-engl-n132",
-    "question": "Which sentence uses a colon to introduce an explanation?",
+    "question": "Which reference uses a colon correctly?",
     "type": "multiple",
     "options": [
-      "She had one goal finish: the draft tonight.",
-      ":She had one goal finish the draft.",
-      "She had: one goal finish the draft tonight.",
-      "She had one goal: finish the draft tonight."
+      "John 3:16",
+      "John 3;16",
+      "John 3,16",
+      "John 3.16"
     ],
-    "correct": "She had one goal: finish the draft tonight.",
-    "fact": "A colon can introduce an explanation after a complete sentence. What follows unpacks the first clause.",
+    "correct": "John 3:16",
+    "fact": "A colon sits between the chapter and the verse. John 3:16 puts the colon between 3 and 16.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g6-engl-n133",
-    "question": "Choose the mood: If I were the mayor, I would add a library hour.",
+    "question": "Everyone is an indefinite pronoun because it…",
     "type": "multiple",
     "options": [
-      "subjunctive (contrary to fact)",
-      "interrogative question",
-      "imperative command",
-      "indicative statement of a current fact"
+      "Does not name a particular person",
+      "Names one exact student",
+      "Is a preposition",
+      "Is a proper noun"
     ],
-    "correct": "subjunctive (contrary to fact)",
-    "fact": "If I were signals something imagined, not true right now — subjunctive. Indicative states facts; imperative commands.",
+    "correct": "Does not name a particular person",
+    "fact": "Everyone does not name one particular person. That is why it is an indefinite pronoun.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g6-engl-n134",
-    "question": "Which sentence uses an intensive pronoun, not a needed object?",
+    "question": "Which verb agrees with everyone?",
     "type": "multiple",
     "options": [
-      "The principal herself unlocked the gym.",
-      "He blamed himself for the mistake.",
-      "She taught herself chess.",
-      "They bought themselves snacks."
+      "Everyone is here.",
+      "Everyone are here.",
+      "Everyone were here today now.",
+      "Everyone be here."
     ],
-    "correct": "The principal herself unlocked the gym.",
-    "fact": "Herself after principal just emphasizes who did it. In taught herself, the pronoun is required as the object.",
+    "correct": "Everyone is here.",
+    "fact": "Everyone is singular, so the verb is is. Everyone is here.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "parts"
@@ -2033,16 +2033,16 @@
   },
   {
     "id": "g6-engl-n151",
-    "question": "Which sentence uses parentheses correctly?",
+    "question": "Which sentence shows dialogue?",
     "type": "multiple",
     "options": [
-      ")The trip if we still go( leaves at dawn.",
-      "The trip (if we still go leaves at dawn.",
-      "The trip (if we still go) leaves at dawn.",
-      "The trip if we still go) leaves at dawn."
+      "\"I found the key,\" Maya said.",
+      "Maya found the key.",
+      "Found the key.",
+      "Maya found."
     ],
-    "correct": "The trip (if we still go) leaves at dawn.",
-    "fact": "Parentheses wrap extra information. Both the opening and closing marks must be there.",
+    "correct": "\"I found the key,\" Maya said.",
+    "fact": "Dialogue is the words a character says. Quotation marks show the words I found the key.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -2145,7 +2145,7 @@
   },
   {
     "id": "g6-engl-n158",
-    "question": "Which sentence correctly uses italics or quotes for a poem title?",
+    "question": "Which sentence marks the poem title correctly?",
     "type": "multiple",
     "options": [
       "We memorized __The Road Not Taken__ as a full book.",
@@ -2154,7 +2154,7 @@
       "We memorized the road not taken with no marks."
     ],
     "correct": "We memorized \"The Road Not Taken.\"",
-    "fact": "Poems are short works, so they take quotation marks. Book-length collections would be italicized.",
+    "fact": "Poems take quotation marks. Underline a book title. We memorized \"The Road Not Taken.\"",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -2289,16 +2289,16 @@
   },
   {
     "id": "g6-engl-n168",
-    "question": "The indicative mood is used to…",
+    "question": "A declarative sentence is used to…",
     "type": "multiple",
     "options": [
       "State a fact or opinion: The lab starts at noon.",
       "Give a command",
       "Ask a question",
-      "Wish for something untrue"
+      "Show strong feeling only"
     ],
     "correct": "State a fact or opinion: The lab starts at noon.",
-    "fact": "Most sentences are indicative: they tell what is. Imperative commands; interrogative asks; subjunctive imagines.",
+    "fact": "A declarative sentence states a fact or an opinion. The lab starts at noon does that and ends with a period.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -2353,16 +2353,16 @@
   },
   {
     "id": "g6-eng-fill001",
-    "question": "In the clause “the scientist who discovered the element,” who is…",
+    "question": "In “the scientist who discovered the element,” who is…",
     "type": "multiple",
     "options": [
-      "An intensive pronoun emphasizing scientist",
+      "A word that only shows possession",
       "A preposition",
-      "A relative pronoun naming the subject of the clause",
+      "The subject of discovered",
       "A coordinating conjunction"
     ],
-    "correct": "A relative pronoun naming the subject of the clause",
-    "fact": "Who discovered the element is a relative clause. Who is the subject of discovered, so who is correct, not whom.",
+    "correct": "The subject of discovered",
+    "fact": "Who is the subject of discovered. The scientist did the discovering. Whom would be the object form.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -2385,32 +2385,32 @@
   },
   {
     "id": "g6-eng-fill003",
-    "question": "A sentence that only asks a question is in which mood?",
+    "question": "A sentence that only asks a question is which type?",
     "type": "multiple",
     "options": [
       "interrogative",
       "imperative",
-      "subjunctive wish",
-      "indicative as a command"
+      "exclamatory",
+      "declarative"
     ],
     "correct": "interrogative",
-    "fact": "Interrogative mood asks. Imperative commands; indicative states; subjunctive imagines.",
+    "fact": "An interrogative sentence asks a question. It ends with a question mark.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g6-eng-fill004",
-    "question": "Rewrite in active voice: The mural was painted by sixth graders.",
+    "question": "Which verb has more picturing power?",
     "type": "multiple",
     "options": [
-      "The mural has been being painted.",
-      "By sixth graders the mural was.",
-      "Painting of the mural occurred.",
-      "Sixth graders painted the mural."
+      "trudged",
+      "went",
+      "was",
+      "did"
     ],
-    "correct": "Sixth graders painted the mural.",
-    "fact": "Name the doer first: sixth graders painted. Active voice is usually clearer than passive.",
+    "correct": "trudged",
+    "fact": "Trudged shows a slow, heavy walk. Went only says that someone moved.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -2529,32 +2529,32 @@
   },
   {
     "id": "g6-eng-fill012",
-    "question": "Matching forms in a list — hiking, swimming, and biking — is called…",
+    "question": "Which word uses an adjective-forming suffix?",
     "type": "multiple",
     "options": [
-      "parallel structure",
-      "a comma splice",
-      "a dangling modifier",
-      "passive voice"
+      "careful",
+      "care",
+      "quickly",
+      "under"
     ],
-    "correct": "parallel structure",
-    "fact": "Keep the pattern the same. Hiking, to swim, and bikes breaks parallel structure.",
+    "correct": "careful",
+    "fact": "The suffix -ful forms an adjective. Careful can describe a noun. Care is the base word.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g6-eng-fill013",
-    "question": "She had finished the lab before dinner started uses which tense?",
+    "question": "Which word is the past participle in “She had finished the lab”?",
     "type": "multiple",
     "options": [
-      "present progressive",
-      "imperative",
-      "past perfect",
-      "simple future"
+      "finished",
+      "She",
+      "had",
+      "the"
     ],
-    "correct": "past perfect",
-    "fact": "Had + past participle (had finished) marks the earlier of two past actions.",
+    "correct": "finished",
+    "fact": "Finished is the past participle. It follows the helping verb had in had finished.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"

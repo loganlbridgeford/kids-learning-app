@@ -59,6 +59,27 @@ function applyBibleSpeech(text) {
   return text.replace(BIBLE_SAY_RE, (match) => BIBLE_SAY_MAP.get(match.toLowerCase()) || match);
 }
 
+/**
+ * Isolated phonics spellings. A device voice says "ch" as the letter names C and H.
+ * The extra vowel makes the same voice say the sound. Whole words such as "church" stay put.
+ */
+const PHONICS_SOUND_SAY = new Map([
+  ['bl', 'bluh'],
+  ['ch', 'chuh'],
+  ['ou', 'ouh'],
+  ['sh', 'shuh'],
+  ['st', 'stuh'],
+  ['th', 'thuh'],
+]);
+
+function speakPhonicsSounds(text) {
+  const phonicsSoundRe = /(^|[^A-Za-z])(bl|ch|ou|sh|st|th)(?![A-Za-z])/gi;
+  return text.replace(phonicsSoundRe, (full, lead, sound) => {
+    const say = PHONICS_SOUND_SAY.get(sound.toLowerCase());
+    return say ? `${lead}${say}` : full;
+  });
+}
+
 export function textForSpeech(rawText, { mathContext = false, bibleContext = false } = {}) {
   if (rawText == null) return '';
   let t = String(rawText).trim();
@@ -81,6 +102,8 @@ export function textForSpeech(rawText, { mathContext = false, bibleContext = fal
   }
 
   if (bibleContext) t = applyBibleSpeech(t);
+
+  t = speakPhonicsSounds(t);
 
   // Collapse whitespace
   t = t.replace(/\s+/g, ' ').trim();
