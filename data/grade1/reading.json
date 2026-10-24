@@ -1278,5 +1278,69 @@
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
+  },
+  {
+    "id": "g1-read-081",
+    "question": "A goat in the story can talk. What kind of story is it?",
+    "type": "multiple",
+    "options": [
+      "Fiction",
+      "A true owl report",
+      "A map",
+      "A chart"
+    ],
+    "correct": "Fiction",
+    "fact": "Fiction is a made-up story. A talking goat is made up, so the story is fiction.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "mixed"
+  },
+  {
+    "id": "g1-read-082",
+    "question": "This book tells true facts about real owls. What kind of book is it?",
+    "type": "multiple",
+    "options": [
+      "Nonfiction",
+      "Fiction",
+      "A talking-goat tale",
+      "A made-up poem"
+    ],
+    "correct": "Nonfiction",
+    "fact": "Nonfiction tells true facts. A book of true facts about real owls is nonfiction.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "mixed"
+  },
+  {
+    "id": "g1-read-083",
+    "question": "The page tells how to feed a dog. What is the main idea?",
+    "type": "multiple",
+    "options": [
+      "How to feed a dog",
+      "A dog can run",
+      "The boy has a hat",
+      "Birds can fly"
+    ],
+    "correct": "How to feed a dog",
+    "fact": "The main idea is what the page is mostly about. This page is mostly about feeding a dog, so the main idea is How to feed a dog.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "mixed"
+  },
+  {
+    "id": "g1-read-084",
+    "question": "Which sentence is an opinion?",
+    "type": "multiple",
+    "options": [
+      "Dogs are the best pets.",
+      "A dog is an animal.",
+      "A week has seven days.",
+      "Cats have fur."
+    ],
+    "correct": "Dogs are the best pets.",
+    "fact": "An opinion tells what someone thinks. Dogs are the best pets. That sentence is an opinion because it uses the word best. The other sentences can be checked, so they are facts.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "mixed"
   }
 ]

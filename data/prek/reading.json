@@ -1204,5 +1204,21 @@
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
+  },
+  {
+    "id": "prek-read-076",
+    "question": "Mia looks for her hat. A bird sings once. Who is the main character?",
+    "type": "multiple",
+    "options": [
+      "Mia",
+      "The bird",
+      "The hat",
+      "The sun"
+    ],
+    "correct": "Mia",
+    "fact": "The main character is who the story is mostly about. This story is mostly about Mia. The bird sings once and is not the main character.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "mixed"
   }
 ]
