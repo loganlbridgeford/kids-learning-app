@@ -2135,5 +2135,149 @@
     "difficulty": 1,
     "tier": "onlevel",
     "category": "fraction"
+  },
+  {
+    "id": "prek-math-133",
+    "question": "Count by twos. What comes after 2?",
+    "type": "multiple",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correct": "4",
+    "fact": "Count by twos. After 2 comes 4.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-134",
+    "question": "Count by twos. What comes after 8?",
+    "type": "multiple",
+    "options": [
+      "9",
+      "10",
+      "12",
+      "16"
+    ],
+    "correct": "10",
+    "fact": "Count by twos. After 8 comes 10.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-135",
+    "question": "Count by twos. What comes after 14?",
+    "type": "multiple",
+    "options": [
+      "15",
+      "16",
+      "18",
+      "20"
+    ],
+    "correct": "16",
+    "fact": "Count by twos. After 14 comes 16.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-136",
+    "question": "Count by fives. What comes after 5?",
+    "type": "multiple",
+    "options": [
+      "6",
+      "7",
+      "10",
+      "15"
+    ],
+    "correct": "10",
+    "fact": "Count by fives. After 5 comes 10.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-137",
+    "question": "Count by fives. What comes after 20?",
+    "type": "multiple",
+    "options": [
+      "15",
+      "21",
+      "25",
+      "30"
+    ],
+    "correct": "25",
+    "fact": "Count by fives. After 20 comes 25.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-138",
+    "question": "Count by fives. What comes after 40?",
+    "type": "multiple",
+    "options": [
+      "35",
+      "41",
+      "45",
+      "50"
+    ],
+    "correct": "45",
+    "fact": "Count by fives. After 40 comes 45.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-139",
+    "question": "Count by tens. What comes after 10?",
+    "type": "multiple",
+    "options": [
+      "11",
+      "15",
+      "20",
+      "30"
+    ],
+    "correct": "20",
+    "fact": "Count by tens. After 10 comes 20.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-140",
+    "question": "Count by tens. What comes after 40?",
+    "type": "multiple",
+    "options": [
+      "41",
+      "45",
+      "50",
+      "60"
+    ],
+    "correct": "50",
+    "fact": "Count by tens. After 40 comes 50.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "prek-math-141",
+    "question": "Count by tens. What comes after 70?",
+    "type": "multiple",
+    "options": [
+      "71",
+      "75",
+      "80",
+      "90"
+    ],
+    "correct": "80",
+    "fact": "Count by tens. After 70 comes 80.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
   }
 ]

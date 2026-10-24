@@ -243,3 +243,46 @@ Family Quiz Night, wrong, `prek-math-115`. The screen said "Not this time.", "Co
 Family Quiz Night, correct, `prek-math-078`. The question was "Math — What is 3 + 2?" The screen said "Yes! +200 points" and "Correct: 5". It did not show a fun fact.
 
 No console errors and no page errors. The paywall did not open.
+
+## Skip counting
+
+Added 9 questions on 24 October 2026. The bank now has 141. The first 132 are unchanged, including `prek-math-076` through `prek-math-132`. New ids are `prek-math-133` through `prek-math-141`. `wrongFact` is left off on all 9, because each fact already states the answer.
+
+Opened the homeschool K5 scope and sequence (2025): https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/Detailed_IndividualPDFs/2025/k5-ScopeandSequence2025.pdf
+
+The Numbers section says count by tens, fives, and twos to 100, and write numbers to 100 by twos, fives, and tens. The same page lists counting by tens, fives, and twos as the multiplication building block. These 9 items ask what comes next: three by twos (after 2, 8, and 14), three by fives (after 5, 20, and 40), and three by tens (after 10, 40, and 70).
+
+## Readability
+
+Command: `node .cursor/skills/question-bank-review/readability.mjs data/prek/math.json`
+
+- Printed digits: mean -0.89, median -0.52, min -5.77, max 1.86
+- Spoken numerals: mean 0.35, median -0.28, min -5.77, max 6.14
+- Alphabetic tokens: 1460
+- Dolch pre-primer and primer: 39.2%
+- Dolch 220 service words: 59.5%
+- Dolch 220 plus the noun list: 61.3%
+
+The spoken max of 6.14 is `prek-math-137` and `prek-math-138`. The printed max of 1.86 is still `prek-math-056` and `prek-math-065`.
+
+The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The word lists are the Dolch 220 and the Dolch nouns as printed at https://en.wikipedia.org/wiki/Dolch_word_list from Dolch 1936 and Dolch 1948.
+
+`node .cursor/skills/question-bank-review/flags.mjs data/prek/math.json` reported 141 questions and 2 missing an explanation. Those two are the unchanged `prek-math-056` and `prek-math-065`. No new question was flagged.
+
+## Tests
+
+Every `scripts/test-*.mjs` exited 0. `node scripts/test-question-schema.mjs` printed `question schema tests PASSED (35 banks, 5618 questions, 4 Bible files unchanged)`.
+
+## Live app
+
+Served `index.html` on 127.0.0.1:8765. Headless Chrome, grade `prek`, name Ada, grandfathered. Header said "Kindergarten · Explorer". The subject title was Kindergarten.
+
+Learn showed `prek-math-137`: "Count by fives. What comes after 20?"
+
+Learn wrong, `prek-math-112`, showed "Not quite. The correct answer is the face." and "Why: The numbers are on the face." It did not show Fun Fact. Learn correct, `prek-math-108`, showed "Correct!" and "Fun Fact: A dime is 10 cents."
+
+Test wrong, `prek-math-078`, showed "Not quite. The correct answer is 5." and "Why: 3 plus 2 is 5." Test correct, `prek-math-032`, showed "Correct!" and "Fun Fact: Line up toys to see more."
+
+Family Quiz Night wrong, `prek-math-106`, showed "Not this time.", "Correct: 1 cent", and "Why: A penny is 1 cent." Family correct, `prek-math-136`, was "Math — Count by fives. What comes after 5?" The screen said "Yes! +200 points" and "Correct: 10". It did not show a fun fact.
+
+No console errors and no page errors. The paywall did not open.
