@@ -116,3 +116,11 @@ The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The
 - Personification, flashback, irony, protagonist, and antagonist left grade 4. Say if any should come back. Foreshadowing stayed because the comprehension index names foreshadow.
 - Syllable counting left this reading bank. Say if it should stay with phonics instead.
 - Inform, entertain, persuade, caption, illustrator, glossary, chronological, timeline, and internal and external conflict are called out under Unverified.
+
+## Passage pass, 24 October 2026
+
+122 definition stems in `data/grade4/reading.json` became short passages. 18 questions that were already passages, or that start with Which, stayed. Ids stayed the same. Personification and the other skills removed on 23 October were not restored.
+
+The 2025 grade 4 scope names recognizing themes in literature, determining point of view in first and third person, and, in the Reading Comprehension 4 index, mood, theme, moral, and point of view. Those skills stayed and the definition stems became passages.
+
+Flesch-Kincaid printed digits: mean 4.36, median 4.39 (was median 7.12). Spoken numerals: mean 4.39, median 4.40. Dolch pre-primer plus primer 42.7%, Dolch 220 52.5%, Dolch 220 plus nouns 55.3%. `flags.mjs` reported 93 facts that do not quote the option. Those facts still say why. No `wrongFact` was added.

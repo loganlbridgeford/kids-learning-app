@@ -138,3 +138,11 @@ On 23 October 2026 the questions that differ from `question-bank/wrong-fact-pilo
 - `g6-read-n022`: The fact said the wind and the street can feel uneasy. Mood is the reader's feeling. The fact now says they can make the reader feel uneasy.
 - `g6-read-n056`: The stem said "this scene" and no scene was on the card. It now asks what irony can mean. It stays a definition.
 - `g6-read-n123`: A claim with no facts is not always an opinion. The answer is now that the claim is not yet shown to be true.
+
+## Passage pass, 24 October 2026
+
+153 definition stems in `data/grade6/reading.json` became short passages. 7 questions that start with Which stayed. Ids stayed the same. Satire and the other skills removed on 23 October were not restored.
+
+The 2025 grade 6 literary list names mood and point of view, including first and third person and the narrator. It does not list theme as a skill. `g6-read-n001` is now a main-idea passage. `g6-read-n107` and `g6-read-n099` are moral passages, and the `n099` fact no longer mentions theme. No grade 6 question uses the word theme. Mood and point of view stayed.
+
+Flesch-Kincaid printed digits: mean 6.18, median 6.22 (was median 7.67). Spoken numerals: mean 6.21, median 6.22. Dolch pre-primer plus primer 40.8%, Dolch 220 49.3%, Dolch 220 plus nouns 51.6%. `flags.mjs` reported 113 facts that do not quote the option. Those facts still say why. No `wrongFact` was added.

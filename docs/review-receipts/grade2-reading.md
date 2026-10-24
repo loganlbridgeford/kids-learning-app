@@ -99,3 +99,11 @@ The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The
 - The median grade level is about 6 because the topic words are long and the stems are short. Say if those definitions should become short passages.
 - Point of view, metaphor, simile, theme, mood, and biography left grade 2. Say if any should come back.
 - Inform, entertain, persuade, caption, context clues, and chronological are called out under Unverified.
+
+## Passage pass, 24 October 2026
+
+73 definition stems in `data/grade2/reading.json` became short passages. 27 questions that were already passages, or that start with Which, stayed. Ids stayed the same. Metaphor, simile, and the other skills removed on 23 October were not restored.
+
+The 2025 grade 2 scope does not name literary theme, mood, or point of view. Those three stay out. `g2-read-098` was still a theme definition and is now a moral passage. No grade 2 question uses those three terms.
+
+Flesch-Kincaid printed digits: mean 1.73, median 1.72 (was median 6.27). Spoken numerals: mean 1.77, median 1.76. Dolch pre-primer plus primer 41.9%, Dolch 220 53.2%, Dolch 220 plus nouns 57.7%. `flags.mjs` reported 58 facts that do not quote the option. Those facts still say why. No `wrongFact` was added.
