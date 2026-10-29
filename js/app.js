@@ -32,7 +32,7 @@ import {
   markDailyPracticeComplete,
   takeDailyPracticeBonus,
   localDateKey,
-} from './utils.js?v=5.2.1';
+} from './utils.js?v=5.3';
 import {
   applyStarGain,
   simulatePrestige,
@@ -58,7 +58,7 @@ import {
   accessoryEmoji,
   highestUnlockedFightStage,
   streakBoostPerCorrect,
-} from './ranks.js?v=5.2.1';
+} from './ranks.js?v=5.3';
 import {
   buildFamilyNightDeck,
   shuffleChoices,
@@ -73,7 +73,7 @@ import {
   getFamilyNightBoard,
   resetFamilyNightBoard,
   subjectLabel,
-} from './family-night.js?v=5.2.1';
+} from './family-night.js?v=5.3';
 import {
   QuizEngine,
   loadQuestions,
@@ -84,8 +84,8 @@ import {
   SESSION_QUESTION_COUNT,
   RECENT_MEMORY_SIZE,
   answersMatch,
-} from './quiz-engine.js?v=5.2.1';
-import { textForSpeech, choiceSpeechLabel, speakBibleReference, browserSpeechStartMode } from './speech-utils.js?v=5.2.1';
+} from './quiz-engine.js?v=5.3';
+import { textForSpeech, choiceSpeechLabel, speakBibleReference, browserSpeechStartMode } from './speech-utils.js?v=5.3';
 import {
   createAccess,
   bridgeForWindow,
@@ -93,13 +93,13 @@ import {
   familyPresentation,
   quizChargeKey,
   familyChargeKey,
-} from './access.js?v=5.2.1';
+} from './access.js?v=5.3';
 import {
   playFightCelebration,
   highestStageFromEvents,
   rankUpEventsOrdered,
   rankForId,
-} from './fight-celebration.js?v=5.2.1';
+} from './fight-celebration.js?v=5.3';
 
 let state = loadState();
 let currentGrade = null;
