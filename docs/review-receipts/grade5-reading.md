@@ -114,3 +114,11 @@ The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The
 - Antagonist, tone, motif, and allusion left grade 5. Say if any should come back.
 - Syllable counting left this reading bank. Say if it should stay with phonics instead.
 - Inform, entertain, persuade, caption, illustrator, glossary, internal conflict, and first-person limited are called out under Unverified.
+
+## Passage pass, 24 October 2026
+
+144 definition stems in `data/grade5/reading.json` became short passages. 16 questions that were already passages, or that start with Which, stayed. Ids stayed the same. Skills removed on 23 October were not restored.
+
+The 2025 grade 5 scope names theme, mood, and point of view in first and third person. Those skills stayed and the definition stems became passages.
+
+Flesch-Kincaid printed digits: mean 5.14, median 5.10 (was median 7.19). Spoken numerals: mean 5.22, median 5.10. Dolch pre-primer plus primer 40.7%, Dolch 220 49.7%, Dolch 220 plus nouns 52.5%. `flags.mjs` reported 106 facts that do not quote the option. Those facts still say why. No `wrongFact` was added.

@@ -132,3 +132,11 @@ The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975. The
 On 23 October 2026 the questions that differ from `question-bank/wrong-fact-pilot` were checked again. One clear error was fixed.
 
 - `g3-read-101`: "Frogs eat bugs" does not support the main idea "Frogs live in ponds." The detail is now "Frogs lay eggs in ponds." The fact says that detail supports the main idea.
+
+## Passage pass, 24 October 2026
+
+94 definition stems in `data/grade3/reading.json` became short passages. 26 questions that were already passages, or that start with Which, stayed. Ids stayed the same.
+
+The 2025 grade 3 scope names comparing selections with similar themes, comparing points of view, journaling from the main character's point of view, and distinguishing the reader's view from the author's. It does not name literary mood or first and third person. Theme questions were already gone and were not added. Mood stays out. The two point-of-view passages that were already passages stayed: `g3-read-043` and `g3-read-fill005`.
+
+Flesch-Kincaid printed digits: mean 3.30, median 3.38 (was median 6.78). Spoken numerals: mean 3.33, median 3.38. Dolch pre-primer plus primer 42.4%, Dolch 220 53.2%, Dolch 220 plus nouns 56.0%. `flags.mjs` reported 73 facts that do not quote the option. Those facts still say why. No `wrongFact` was added.
