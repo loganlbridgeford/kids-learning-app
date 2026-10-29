@@ -106,3 +106,16 @@ Shots are in `/opt/cursor/artifacts/grade1-math/learn-wrong.png` and `/opt/curso
 - The check sentence still says "returns". Say if that word should become "is".
 - Zero is called out under Unverified. Say if those nine additions and the number before 1 should leave the bank.
 - Spoken grades for 7 and 14 are high. The on-screen digits are not. Say if the check sentence should be shorter.
+
+## Placement
+
+Grade 1 Arithmetic in `g1-ScopeandSequence2025.pdf` starts numbers at 1 and lists addition families 1–18. It does not print 0, and it does not print the word "returns."
+
+- Kept the addition checks. Each one now says "is." `g1-math-002`: "8 minus 7 is 1."
+- Removed the nine additions with zero: `g1-math-009`, `015`, `017`, `021`, `036`, `042`, `055`, `078`, `081`. No grade 1–6 arithmetic page prints "add 0," so they were not moved.
+- Removed `g1-math-073` (the number before 1) and `g1-math-080` (the number just after 0).
+- Left 0 as a wrong choice on `g1-math-003` and `g1-math-056`.
+
+Bank is 79 questions. `node .cursor/skills/question-bank-review/readability.mjs data/grade1/math.json`: printed digits mean -0.20, median -0.72, min -0.72, max 1.89 (`g1-math-010`). Spoken numerals mean 1.97, median 1.89, min -0.07, max 7.14 (`g1-math-041`). Tokens 828. Dolch pre-primer and primer 47.1%, Dolch 220 57.0%, Dolch 220 plus nouns 57.0%.
+
+Source: https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/Detailed_IndividualPDFs/2025/g1-ScopeandSequence2025.pdf

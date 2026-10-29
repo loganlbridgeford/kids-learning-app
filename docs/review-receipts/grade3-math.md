@@ -80,3 +80,15 @@ question schema tests PASSED (35 banks, 5552 questions, 4 Bible files unchanged)
 - Say if rounding to the nearest hundred should leave. It is not printed on the pages I read.
 - Say if the greater-than items should drop the sum and the difference from the choices.
 - `wrongFact` is omitted. Each fact already says why, including the two area facts that spell out "centimeters."
+
+## Placement
+
+Grade 3 Arithmetic prints greater/less than. It does not print rounding. Nearest hundred is on the grade 4 page.
+
+- Removed `g3-math-fill004` (round 386 to the nearest hundred). Grade 4 already asks nearest hundred.
+- Left the nearest-ten items. That was not the open choice.
+- On the greater-than items, the keyed number is now the largest choice. Sums and differences are out of the choices: `g3-math-fill010`, `grade3-math-number-017`, `035`, `036`, `038`, `041`, `050`.
+
+Bank is 290 questions. Readability: printed digits mean 0.58, median 0.53, min -1.79, max 8.80 (`g3-math-fill021`). Spoken numerals mean 4.28, median 4.17, min -0.05, max 14.68 (`g3-math-fill006`). Tokens 4419. Dolch 37.4% / 55.3% / 57.1%.
+
+Source: https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/Detailed_IndividualPDFs/2025/g3-ScopeandSequence2025.pdf

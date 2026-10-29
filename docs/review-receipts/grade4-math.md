@@ -79,3 +79,18 @@ question schema tests PASSED (35 banks, 5552 questions, 4 Bible files unchanged)
 
 - Say if nearest thousand, a straight angle, and the 180° triangle should leave the bank.
 - Say if the measure conversions should wait until the ratios are on a page we can cite.
+
+## Placement
+
+Grade 4 Arithmetic prints rounding to the nearest ten and hundred, even and odd numbers, and converting measures within the same system. Angles are obtuse, right, and acute. A circle is 360°. The page does not print nearest thousand, a straight angle, or a triangle angle sum.
+
+- `g4-math-008` now rounds 18,460 to the nearest hundred (18,500).
+- Removed `g4-math-167` (two right angles make 180°). No grade 1–6 page prints that sum, so it was not moved.
+- Removed the 180° straight-angle measure (`g4-math-164`). Grade 5 names straight, so `g5-math-202` asks which name belongs with acute and obtuse. It does not state a degree measure the page does not print.
+- Moved the triangle sum (`g4-math-201`) to `g5-math-203`. Grade 5 prints "Sum of angles is 180°."
+- Kept measure conversions `g4-math-202` through `g4-math-209`. The page says to convert measures within the same system. It does not print the factors, so no new ratios were added.
+- Moved even and odd from grade 5 to `g4-math-220`, `221`, and `222`. Grade 4 prints "Even/odd numbers." The grade 5 section does not.
+
+Bank is 293 questions. Readability: printed digits mean 0.04, median 0.08, min -7.83, max 8.25 (`g4-math-168`). Spoken numerals mean 4.28, median 4.92, min -7.83, max 11.88 (`g4-math-052`). Tokens 4247. Dolch 38.6% / 55.5% / 57.6%.
+
+Source: https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/Detailed_IndividualPDFs/2025/g4-ScopeandSequence2025.pdf

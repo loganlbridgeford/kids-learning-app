@@ -657,16 +657,16 @@
   },
   {
     "id": "g4-math-008",
-    "question": "Round 18,460 to the nearest thousand.",
+    "question": "Round 18,460 to the nearest hundred.",
     "type": "multiple",
     "options": [
       "18,500",
-      "19,000",
       "18,400",
-      "18,000"
+      "18,000",
+      "19,000"
     ],
-    "correct": "18,000",
-    "fact": "The hundreds digit is 4 (<5), so 18,460 rounds to 18,000.",
+    "correct": "18,500",
+    "fact": "The tens digit is 6 (5 or more), so 18,460 rounds up to 18,500.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
@@ -2270,22 +2270,6 @@
     "category": "number"
   },
   {
-    "id": "g4-math-164",
-    "question": "A straight angle measures…",
-    "type": "multiple",
-    "options": [
-      "180°",
-      "360°",
-      "0°",
-      "90°"
-    ],
-    "correct": "180°",
-    "fact": "A straight angle is a straight line: 180°.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "number"
-  },
-  {
     "id": "g4-math-166",
     "question": "A full turn around a point is…",
     "type": "multiple",
@@ -2300,22 +2284,6 @@
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
-  },
-  {
-    "id": "g4-math-167",
-    "question": "Two right angles make…",
-    "type": "multiple",
-    "options": [
-      "270°",
-      "180°",
-      "90°",
-      "45°"
-    ],
-    "correct": "180°",
-    "fact": "90 + 90 = 180 — a straight line.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "addition"
   },
   {
     "id": "g4-math-168",
@@ -2397,22 +2365,6 @@
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
-  },
-  {
-    "id": "g4-math-201",
-    "question": "How many degrees in a triangle’s angles together?",
-    "type": "multiple",
-    "options": [
-      "360°",
-      "270°",
-      "90°",
-      "180°"
-    ],
-    "correct": "180°",
-    "fact": "The three interior angles of any triangle add to 180°.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "addition"
   },
   {
     "id": "g4-math-202",
@@ -4669,5 +4621,53 @@
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
+  },
+  {
+    "id": "g4-math-220",
+    "question": "Is 189 even or odd?",
+    "type": "multiple",
+    "options": [
+      "odd",
+      "even",
+      "both",
+      "neither"
+    ],
+    "correct": "odd",
+    "fact": "189 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "g4-math-221",
+    "question": "Is 99 even or odd?",
+    "type": "multiple",
+    "options": [
+      "odd",
+      "even",
+      "both",
+      "neither"
+    ],
+    "correct": "odd",
+    "fact": "99 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
+  },
+  {
+    "id": "g4-math-222",
+    "question": "Is 163 even or odd?",
+    "type": "multiple",
+    "options": [
+      "odd",
+      "even",
+      "both",
+      "neither"
+    ],
+    "correct": "odd",
+    "fact": "163 is odd. Even numbers end in 0, 2, 4, 6, or 8. Odd numbers end in 1, 3, 5, 7, or 9.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "number"
   }
 ]

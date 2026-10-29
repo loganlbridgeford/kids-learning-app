@@ -124,3 +124,18 @@ The printed max of 6.90 is still `g2-math-063`. The words are centimeters and ki
 ```
 question schema tests PASSED (35 banks, 5552 questions, 4 Bible files unchanged)
 ```
+
+## Placement
+
+Grade 2 Arithmetic multiplies tables 0, 1, 2, 3, 5, and 10, and divides by 1 and tables 2, 3, 5, and 10. Perimeter is rectangle and square. The page names seconds, minutes, hours, days, months, and a year. It does not print 24, 60, area, expanded form, array, or number line.
+
+- Kept the on-table replacements: `g2-math-034` (10 × 3), `g2-math-058` (10 × 4), `g2-math-025` (30 ÷ 5), `g2-math-060` (16 ÷ 2). Did not put 8 × 4, 9 × 4, 24 ÷ 6, or 16 ÷ 4 back. Those facts are already in grade 3.
+- Kept `g2-math-038`, perimeter of a 5 by 4 rectangle (18). Area stays out. Grade 3 counts square units. Grade 4 uses area formulas.
+- Removed `g2-math-016` (hours in a day) and `g2-math-031` (minutes in an hour). The combined book prints 24-hour time under Intermediate Mathematics, past grade 6.
+- Moved `g2-math-024` (53 in expanded form) to `g5-math-201`. Grade 5 prints "In expanded form."
+- Rewrote `g2-math-053` to "What is 2 × 6?" and `g2-math-090` to "What is 40 + 10?" so the array and the number line are gone.
+- The 10 × 4 check now divides by 10. The 2 × 4 and 3 × 4 checks divide by 2 and 3 and name the other factor (4).
+
+Bank is 117 questions. Readability: printed digits mean 0.71, median 0.53, min -1.94, max 6.90 (`g2-math-063`). Spoken numerals mean 4.47, median 5.10, min 0.05, max 9.37 (`g2-math-066`). Tokens 1718. Dolch 44.2% / 56.3% / 57.7%.
+
+Sources: https://static.abeka.com/ABeka/InteractivePDF/ScopeSequence/HomeschoolSS/Detailed_IndividualPDFs/2025/g2-ScopeandSequence2025.pdf and https://static.abeka.com/Abeka/InteractivePDF/ScopeSequence/HomeschoolSS/HomeschoolScopeandSequence2025.pdf

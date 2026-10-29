@@ -232,25 +232,9 @@
       "47"
     ],
     "correct": "74",
-    "fact": "74 is farther to the right on the number line than the other number, so it is greater.",
+    "fact": "74 is greater than 47. Both have tens. 7 tens is more than 4 tens.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "number"
-  },
-  {
-    "id": "g2-math-016",
-    "question": "How many hours in 1 day?",
-    "type": "multiple",
-    "options": [
-      "60",
-      "24",
-      "12",
-      "7"
-    ],
-    "correct": "24",
-    "fact": "A day is 24 hours — one full spin of Earth. Clocks count 12 hours twice (a.m. and p.m.) to make those 24.",
-    "difficulty": 1,
-    "tier": "foundation",
     "category": "number"
   },
   {
@@ -366,22 +350,6 @@
     "category": "subtraction"
   },
   {
-    "id": "g2-math-024",
-    "question": "What is 53 in expanded form?",
-    "type": "multiple",
-    "options": [
-      "50 + 3",
-      "5 + 3",
-      "500 + 3",
-      "53 + 0"
-    ],
-    "correct": "50 + 3",
-    "fact": "53 is 5 tens and 3 ones. Expanded form writes the value of each digit: 50 + 3.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "addition"
-  },
-  {
     "id": "g2-math-025",
     "question": "What is 30 ÷ 5?",
     "type": "multiple",
@@ -475,22 +443,6 @@
     "fact": "Skip-counting by 5s is 0, 5, 10, 15, 20… Each jump adds 5. After 15 comes 20.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "number"
-  },
-  {
-    "id": "g2-math-031",
-    "question": "How many minutes in 1 hour?",
-    "type": "multiple",
-    "options": [
-      "100",
-      "30",
-      "60",
-      "24"
-    ],
-    "correct": "60",
-    "fact": "One hour is 60 minutes. That 60 comes from old number systems that liked counting by 60.",
-    "difficulty": 1,
-    "tier": "foundation",
     "category": "number"
   },
   {
@@ -728,7 +680,7 @@
       "9"
     ],
     "correct": "20",
-    "fact": "5 × 4 = 20. That is 5 groups of 4. Check by splitting it back: 20 divided by 4 returns 5.",
+    "fact": "5 × 4 = 20. That is 5 groups of 4. Check by splitting it back: 20 divided by 5 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -832,16 +784,16 @@
   },
   {
     "id": "g2-math-053",
-    "question": "An array with 2 rows of 6 shows…",
+    "question": "What is 2 × 6?",
     "type": "multiple",
     "options": [
-      "2 × 6 = 12",
-      "2 + 6 = 8",
-      "6 − 2 = 4",
+      "12",
+      "8",
+      "4",
       "26"
     ],
-    "correct": "2 × 6 = 12",
-    "fact": "An array is equal rows. 2 rows of 6 is 12 in all — that’s why we write 2 × 6.",
+    "correct": "12",
+    "fact": "2 × 6 = 12. That is 2 groups of 6. Check by splitting it back: 12 divided by 2 is 6.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -922,7 +874,7 @@
       "30"
     ],
     "correct": "40",
-    "fact": "10 × 4 = 40. That is 10 groups of 4. Check by splitting it back: 40 divided by 4 returns 10.",
+    "fact": "10 × 4 = 40. That is 10 groups of 4. Check by splitting it back: 40 divided by 10 is 4.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1018,7 +970,7 @@
       "8"
     ],
     "correct": "8",
-    "fact": "2 × 4 = 8. That is 2 groups of 4. Check by splitting it back: 8 divided by 4 returns 2.",
+    "fact": "2 × 4 = 8. That is 2 groups of 4. Check by splitting it back: 8 divided by 2 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1425,7 +1377,7 @@
   },
   {
     "id": "g2-math-090",
-    "question": "On a number line, 40 + 10 lands on…",
+    "question": "What is 40 + 10?",
     "type": "multiple",
     "options": [
       "50",
@@ -1434,7 +1386,7 @@
       "400"
     ],
     "correct": "50",
-    "fact": "Start at 40 and jump one ten to the right. You land on 50. Number lines make tens jumps easy to see.",
+    "fact": "40 + 10 = 50. 4 tens and 1 ten make 5 tens.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1819,7 +1771,7 @@
       "15"
     ],
     "correct": "12",
-    "fact": "3 × 4 = 12. That is 3 groups of 4. Check by splitting it back: 12 divided by 4 returns 3.",
+    "fact": "3 × 4 = 12. That is 3 groups of 4. Check by splitting it back: 12 divided by 3 returns 4.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
