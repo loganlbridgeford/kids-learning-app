@@ -725,7 +725,7 @@
     "type": "multiple",
     "options": [
       "1/9",
-      "2/18",
+      "12",
       "4",
       "1/4"
     ],
@@ -971,22 +971,6 @@
     ],
     "correct": "-2",
     "fact": "In an ordered pair (x, y), the first number is x and the second is y. In (3, -2), the y-coordinate is -2.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "number"
-  },
-  {
-    "id": "g6-math-062",
-    "question": "Which quadrant is the point (−4, 5) in?",
-    "type": "multiple",
-    "options": [
-      "IV",
-      "II",
-      "0",
-      "III"
-    ],
-    "correct": "II",
-    "fact": "x is negative and y is positive — that is Quadrant II.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
@@ -1712,38 +1696,6 @@
     "category": "addition"
   },
   {
-    "id": "g6-math-108",
-    "question": "What is |−7|?",
-    "type": "multiple",
-    "options": [
-      "0",
-      "14",
-      "-7",
-      "7"
-    ],
-    "correct": "7",
-    "fact": "Absolute value is distance from zero, so |−7| = 7.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "number"
-  },
-  {
-    "id": "g6-math-109",
-    "question": "What is |4|?",
-    "type": "multiple",
-    "options": [
-      "0",
-      "-4",
-      "4",
-      "8"
-    ],
-    "correct": "4",
-    "fact": "4 is already 4 units from zero, so |4| = 4.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "number"
-  },
-  {
     "id": "g6-math-110",
     "question": "Which is smaller: −3 or −8?",
     "type": "multiple",
@@ -1898,7 +1850,7 @@
       "-11"
     ],
     "correct": "7",
-    "fact": "-2 + (9) = 7. Adding a negative number is the same as subtracting its absolute value.",
+    "fact": "−2 + 9 = 7. Start at −2 and count up 9.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -1930,7 +1882,7 @@
       "-30"
     ],
     "correct": "0",
-    "fact": "-15 + (15) = 0. Adding a negative number is the same as subtracting its absolute value.",
+    "fact": "−15 + 15 = 0. Those two numbers add to zero.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "addition"
@@ -2192,22 +2144,6 @@
     "category": "addition"
   },
   {
-    "id": "g6-math-138",
-    "question": "Which number makes x > 4 true?",
-    "type": "multiple",
-    "options": [
-      "4",
-      "0",
-      "3",
-      "5"
-    ],
-    "correct": "5",
-    "fact": "Greater than 4 means strictly bigger. 5 works; 4 does not.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "number"
-  },
-  {
     "id": "g6-math-139",
     "question": "Which number makes x ≤ −1 true?",
     "type": "multiple",
@@ -2224,22 +2160,6 @@
     "category": "number"
   },
   {
-    "id": "g6-math-140",
-    "question": "x + 3 < 10 is the same as…",
-    "type": "multiple",
-    "options": [
-      "x > 7",
-      "x < 7",
-      "x < 13",
-      "x = 7"
-    ],
-    "correct": "x < 7",
-    "fact": "Subtract 3 from both sides: x < 7.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "addition"
-  },
-  {
     "id": "g6-math-141",
     "question": "Which is a solution of 2x ≥ 10?",
     "type": "multiple",
@@ -2251,22 +2171,6 @@
     ],
     "correct": "5",
     "fact": "2x ≥ 10 → x ≥ 5. 5 equals 5, so it works.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "number"
-  },
-  {
-    "id": "g6-math-142",
-    "question": "On a number line, x < 0 means…",
-    "type": "multiple",
-    "options": [
-      "All numbers right of 0",
-      "just the number −1",
-      "All numbers left of 0",
-      "zero by itself"
-    ],
-    "correct": "All numbers left of 0",
-    "fact": "Negative numbers sit to the left of zero.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
@@ -2302,22 +2206,6 @@
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
-  },
-  {
-    "id": "g6-math-145",
-    "question": "Solve x − 5 > 1.",
-    "type": "multiple",
-    "options": [
-      "x > 6",
-      "x = 6",
-      "x > 4",
-      "x < 6"
-    ],
-    "correct": "x > 6",
-    "fact": "Add 5: x > 6. Check the numbers in the question and work one step at a time.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "addition"
   },
   {
     "id": "g6-math-146",
@@ -2682,39 +2570,7 @@
       "7"
     ],
     "correct": "6",
-    "fact": "(1/2)×3×4 = 6. (The hypotenuse 5 is for the Pythagorean theorem, not area.)",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "multiplication"
-  },
-  {
-    "id": "g6-math-169",
-    "question": "Surface area of a cube with edge 3?",
-    "type": "multiple",
-    "options": [
-      "54",
-      "27",
-      "18",
-      "9"
-    ],
-    "correct": "54",
-    "fact": "A cube has 6 square faces: 6 × 3² = 6 × 9 = 54.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "multiplication"
-  },
-  {
-    "id": "g6-math-170",
-    "question": "Volume of a rectangular prism 5 by 3 by 2?",
-    "type": "multiple",
-    "options": [
-      "15",
-      "10",
-      "30",
-      "31"
-    ],
-    "correct": "30",
-    "fact": "V = lwh = 5×3×2 = 30 cubic units.",
+    "fact": "The area of a triangle is half the base times the height. (1/2) × 3 × 4 = 6.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -2784,22 +2640,6 @@
     "category": "multiplication"
   },
   {
-    "id": "g6-math-175",
-    "question": "A cube has volume 8. Edge length?",
-    "type": "multiple",
-    "options": [
-      "16",
-      "4",
-      "2",
-      "8"
-    ],
-    "correct": "2",
-    "fact": "Edge³ = 8, so edge = 2 because 2×2×2 = 8.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "multiplication"
-  },
-  {
     "id": "g6-math-176",
     "question": "Perimeter of a regular hexagon with side 4?",
     "type": "multiple",
@@ -2816,38 +2656,6 @@
     "category": "multiplication"
   },
   {
-    "id": "g6-math-177",
-    "question": "A net of a cube has how many square faces?",
-    "type": "multiple",
-    "options": [
-      "4",
-      "8",
-      "6",
-      "12"
-    ],
-    "correct": "6",
-    "fact": "A cube has 6 faces, so its net is 6 squares.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "number"
-  },
-  {
-    "id": "g6-math-178",
-    "question": "Volume of a cube with edge 5?",
-    "type": "multiple",
-    "options": [
-      "15",
-      "125",
-      "25",
-      "100"
-    ],
-    "correct": "125",
-    "fact": "5×5×5 = 125 cubic units. Check the numbers in the question and work one step at a time.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "multiplication"
-  },
-  {
     "id": "g6-math-179",
     "question": "Area of a square with side 9?",
     "type": "multiple",
@@ -2859,22 +2667,6 @@
     ],
     "correct": "81",
     "fact": "Side × side: 9×9 = 81. Check the numbers in the question and work one step at a time.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "multiplication"
-  },
-  {
-    "id": "g6-math-180",
-    "question": "A rectangular prism is 4 by 4 by 4. Volume?",
-    "type": "multiple",
-    "options": [
-      "64",
-      "16",
-      "12",
-      "48"
-    ],
-    "correct": "64",
-    "fact": "4×4×4 = 64. It is also a cube.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -2907,22 +2699,6 @@
     ],
     "correct": "7",
     "fact": "Median is the middle value when ordered. 7 sits in the middle.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "number"
-  },
-  {
-    "id": "g6-math-183",
-    "question": "The mode of 2, 2, 5, 7 is…",
-    "type": "multiple",
-    "options": [
-      "5",
-      "2",
-      "7",
-      "4"
-    ],
-    "correct": "2",
-    "fact": "Mode is the value that appears most often. 2 appears twice.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
@@ -2976,22 +2752,6 @@
     "category": "number"
   },
   {
-    "id": "g6-math-187",
-    "question": "Mode of 4, 5, 5, 5, 6?",
-    "type": "multiple",
-    "options": [
-      "4",
-      "6",
-      "25",
-      "5"
-    ],
-    "correct": "5",
-    "fact": "5 appears three times — the mode.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "multiplication"
-  },
-  {
     "id": "g6-math-188",
     "question": "Range of 20, 5, 11?",
     "type": "multiple",
@@ -3035,22 +2795,6 @@
     ],
     "correct": "4",
     "fact": "Two middle numbers 4 and 4; their average is 4.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "number"
-  },
-  {
-    "id": "g6-math-191",
-    "question": "Which is a statistical question?",
-    "type": "multiple",
-    "options": [
-      "How tall are the students in this class?",
-      "What is 2+2?",
-      "Who is the principal?",
-      "How tall is Ms. Lee?"
-    ],
-    "correct": "How tall are the students in this class?",
-    "fact": "A statistical question expects variability — many heights, not one fact.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
@@ -3115,38 +2859,6 @@
     ],
     "correct": "(0, 0)",
     "fact": "The origin is where the axes cross: (0, 0).",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "number"
-  },
-  {
-    "id": "g6-math-196",
-    "question": "Point (−2, −5) is in quadrant…",
-    "type": "multiple",
-    "options": [
-      "II",
-      "0",
-      "IV",
-      "III"
-    ],
-    "correct": "III",
-    "fact": "Both coordinates negative → quadrant III.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "number"
-  },
-  {
-    "id": "g6-math-197",
-    "question": "Point (5, −3) is in quadrant…",
-    "type": "multiple",
-    "options": [
-      "IV",
-      "II",
-      "0",
-      "III"
-    ],
-    "correct": "IV",
-    "fact": "Positive x and negative y → quadrant IV.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"

@@ -572,6 +572,7 @@
     ],
     "correct": "The 13 original colonies",
     "fact": "The 13 original colonies declared independence from Britain in 1776 and later became the first U.S. states.",
+    "wrongFact": "The 13 stripes stand for the 13 original colonies.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "holidays"
@@ -827,11 +828,10 @@
       "Large bodies of salt water"
     ],
     "correct": "Large bodies of salt water",
-    "fact": "Oceans are huge bodies of salt water. The Atlantic and Pacific are the two that border the United States.",
+    "fact": "Oceans are large bodies of salt water. We learn about the Atlantic Ocean and the Pacific Ocean.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "maps",
-    "image": "assets/images/maps/oceans.svg"
+    "category": "maps"
   },
   {
     "id": "g1-hist-053",
@@ -908,26 +908,27 @@
       "A mountain"
     ],
     "correct": "Teachers and students together often",
-    "fact": "Laws and rules help people stay safe and treat each other fairly — Teachers and students together often.",
+    "fact": "Classroom rules help us stay safe and be fair.",
+    "wrongFact": "Teachers and students often make classroom rules together.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "g1-hist-058",
-    "question": "What is one useful result of recycling?",
+    "question": "Which line on a globe do we learn about?",
     "type": "multiple",
     "options": [
-      "Materials can be reused and less trash goes to landfills",
-      "Toys disappear into space",
-      "Trash is required to grow",
-      "Recycling erases maps"
+      "The equator",
+      "A shoelace",
+      "A jump rope",
+      "A crayon line"
     ],
-    "correct": "Materials can be reused and less trash goes to landfills",
-    "fact": "Recycling means materials can be used again, so less trash goes to landfills and fewer new resources have to be taken from nature.",
+    "correct": "The equator",
+    "fact": "We learn about the equator.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "community"
+    "category": "maps"
   },
   {
     "id": "g1-hist-059",

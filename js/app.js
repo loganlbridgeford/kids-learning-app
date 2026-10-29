@@ -3308,6 +3308,40 @@ window.readBibleFact = async function() {
   }
 };
 
+function trimmedQuestionText(value) {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+function schoolWrongExplanation(question) {
+  const why = trimmedQuestionText(question?.wrongFact);
+  if (why) return why;
+  return trimmedQuestionText(question?.fact);
+}
+
+function showSchoolFunFact(factEl, fact) {
+  bibleFactSpeech = '';
+  const text = trimmedQuestionText(fact);
+  if (!text) {
+    factEl.innerHTML = '';
+    factEl.classList.add('hidden');
+    return;
+  }
+  factEl.innerHTML = `<strong>Fun Fact:</strong> ${formatQuizHtml(text)}`;
+  factEl.classList.remove('hidden');
+}
+
+function showSchoolWhy(factEl, question) {
+  bibleFactSpeech = '';
+  const text = schoolWrongExplanation(question);
+  if (!text) {
+    factEl.innerHTML = '';
+    factEl.classList.add('hidden');
+    return;
+  }
+  factEl.innerHTML = `<strong>Why:</strong> ${formatQuizHtml(text)}`;
+  factEl.classList.remove('hidden');
+}
+
 function handleAnswer({ question, isCorrect, fact, points, score, selected }) {
   const feedback = document.getElementById('quiz-feedback');
   const feedbackText = document.getElementById('quiz-feedback-text');
@@ -3334,18 +3368,13 @@ function handleAnswer({ question, isCorrect, fact, points, score, selected }) {
     playQuizSound('wrong');
   }
 
-  // School: fun fact in Learning, and on a correct Test answer.
-  // Bible: same, plus the ESV reference even when the answer is wrong.
   if (isBibleGrade(currentGrade)) {
     const showFact = !!(fact && (currentMode === 'learn' || isCorrect));
     renderBibleFact(question, fact, showFact);
-  } else if (fact && (currentMode === 'learn' || isCorrect)) {
-    bibleFactSpeech = '';
-    factEl.innerHTML = `<strong>Fun Fact:</strong> ${formatQuizHtml(fact)}`;
-    factEl.classList.remove('hidden');
+  } else if (isCorrect) {
+    showSchoolFunFact(factEl, fact);
   } else {
-    bibleFactSpeech = '';
-    factEl.classList.add('hidden');
+    showSchoolWhy(factEl, question);
   }
 
   nextBtn.disabled = false;
@@ -4188,15 +4217,23 @@ window.submitFamilyNightAnswer = function(choice) {
     const head = ok
       ? `<div class="font-bold text-emerald-700">Yes! +${points} points</div>`
       : `<div class="font-bold text-rose-700">${choice == null ? 'Time’s up!' : 'Not this time.'}</div>`;
+    const correctLine = `<div class="text-sm text-slate-600 mt-1">Correct: ${escapeHtml(String(q.correct))}</div>`;
+    const nextButton = '<button type="button" class="session-action mt-3 w-full rounded-xl bg-indigo-600 text-white font-semibold" onclick="advanceFamilyNightQuestion()">Next</button>';
     if (familyNight.kind === 'bible') {
       const fact = q.fact ? `<div class="text-sm text-slate-700 mt-2">${escapeHtml(String(q.fact))}</div>` : '';
       const ref = q.ref ? `<div class="text-sm font-semibold text-indigo-700 mt-2">Bible (ESV): ${escapeHtml(String(q.ref))}</div>` : '';
-      reveal.innerHTML = `${head}<div class="text-sm text-slate-600 mt-1">Correct: ${escapeHtml(String(q.correct))}</div>${fact}${ref}<button type="button" class="session-action mt-3 w-full rounded-xl bg-indigo-600 text-white font-semibold" onclick="advanceFamilyNightQuestion()">Next</button>`;
+      reveal.innerHTML = `${head}${correctLine}${fact}${ref}${nextButton}`;
+    } else if (!ok) {
+      const why = schoolWrongExplanation(q);
+      const whyHtml = why
+        ? `<div class="text-sm text-slate-700 mt-2"><strong>Why:</strong> ${formatQuizHtml(why)}</div>`
+        : '';
+      reveal.innerHTML = `${head}${correctLine}${whyHtml}${nextButton}`;
     } else {
-      reveal.innerHTML = `${head}<div class="text-sm text-slate-600 mt-1">Correct: ${escapeHtml(String(q.correct))}</div>`;
+      reveal.innerHTML = `${head}${correctLine}`;
     }
   }
-  if (familyNight.kind === 'bible') return;
+  if (familyNight.kind === 'bible' || (!ok && reveal)) return;
   if (familyNight.advanceTimer) clearTimeout(familyNight.advanceTimer);
   familyNight.advanceTimer = setTimeout(() => advanceFamilyNightQuestion(), 850);
 };

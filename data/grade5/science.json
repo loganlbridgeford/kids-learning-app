@@ -33,16 +33,16 @@
   },
   {
     "id": "g5-sci-005",
-    "question": "Why do we see a shadow?",
+    "question": "Which material blocks light?",
     "type": "multiple",
     "options": [
-      "Shadows happen underwater",
-      "Shadows make their own light",
-      "Light is blocked by something",
-      "Shadows are wet"
+      "An opaque material",
+      "A clear window",
+      "Air",
+      "A mirror only"
     ],
-    "correct": "Light is blocked by something",
-    "fact": "Light travels in straight lines. When something blocks those rays, the area behind it stays dark — a shadow.",
+    "correct": "An opaque material",
+    "fact": "An opaque material blocks light.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -209,19 +209,19 @@
   },
   {
     "id": "g5-sci-019",
-    "question": "Why do coats help us in winter?",
+    "question": "What unit is used for energy?",
     "type": "multiple",
     "options": [
-      "They trap heat near our bodies",
-      "Keep you cool in summer",
-      "moonlight",
-      "To block all sunlight"
+      "A joule",
+      "A mile",
+      "A gram",
+      "A liter"
     ],
-    "correct": "They trap heat near our bodies",
-    "fact": "Coats trap a layer of warm air next to your body so heat escapes more slowly. That is insulation, like a bird’s feathers.",
+    "correct": "A joule",
+    "fact": "A joule is a unit of energy.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g5-sci-020",
@@ -305,16 +305,16 @@
   },
   {
     "id": "g5-sci-026",
-    "question": "Gas plants release that humans need?",
+    "question": "What sugar do plants make?",
     "type": "multiple",
     "options": [
-      "Carbon dioxide",
-      "Helium",
-      "Oxygen",
-      "Nitrogen"
+      "Glucose",
+      "Salt",
+      "Iron",
+      "Sand"
     ],
-    "correct": "Oxygen",
-    "fact": "Plants release oxygen during photosynthesis. That is the same oxygen animals and people breathe.",
+    "correct": "Glucose",
+    "fact": "Photosynthesis makes glucose.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -330,23 +330,23 @@
       "Coal"
     ],
     "correct": "Sunlight",
-    "fact": "Sunlight is renewable: Earth keeps receiving it. Coal and oil are nonrenewable because they take millions of years to form.",
+    "fact": "Sunlight is a renewable energy source.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g5-sci-029",
-    "question": "What gas do people need from the air to live?",
+    "question": "What is the fourth state of matter?",
     "type": "multiple",
     "options": [
-      "Oxygen",
-      "Nitrogen",
-      "carbon dioxide gas",
-      "Helium"
+      "Plasma",
+      "Wood",
+      "Soil",
+      "A bone"
     ],
-    "correct": "Oxygen",
-    "fact": "Oxygen is the gas your body cannot live without for more than a few minutes. It makes up about 21% of air.",
+    "correct": "Plasma",
+    "fact": "Plasma is the fourth state of matter.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "matter"
@@ -449,16 +449,16 @@
   },
   {
     "id": "g5-sci-037",
-    "question": "Work (physics) is…",
+    "question": "Energy does work and can do what to matter?",
     "type": "multiple",
     "options": [
-      "Force with no motion",
-      "Force × distance (in direction of force)",
-      "Distance with no force",
-      "moonlight"
+      "Change it",
+      "Erase it",
+      "Stop all heat",
+      "Remove mass"
     ],
-    "correct": "Force × distance (in direction of force)",
-    "fact": "A force is a push or a pull that can change how an object moves.",
+    "correct": "Change it",
+    "fact": "Energy does work and changes matter.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "matter"
@@ -481,19 +481,19 @@
   },
   {
     "id": "g5-sci-040",
-    "question": "What helps boats float?",
+    "question": "What lets some objects float?",
     "type": "multiple",
     "options": [
-      "Being less dense / buoyant design",
-      "Having no air",
-      "Sinking on purpose",
-      "Being made of lead"
+      "Buoyancy",
+      "A vacuum",
+      "A fossil",
+      "A moon phase"
     ],
-    "correct": "Being less dense / buoyant design",
-    "fact": "Boats float when they are less dense than water, or shaped so they displace enough water (buoyancy). A steel ship floats because of its hollow shape.",
+    "correct": "Buoyancy",
+    "fact": "Some objects float by buoyancy. They push water aside.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g5-sci-041",
@@ -577,19 +577,19 @@
   },
   {
     "id": "g5-sci-047",
-    "question": "Why do some animals hibernate?",
+    "question": "Which forest is mostly coniferous trees?",
     "type": "multiple",
     "options": [
-      "To practice soccer",
-      "To do homework",
-      "To rest and save energy in cold months",
-      "To bake cookies"
+      "The boreal forest",
+      "A coral reef",
+      "The open ocean",
+      "A salt marsh"
     ],
-    "correct": "To rest and save energy in cold months",
-    "fact": "Hibernation is a deep winter rest. Animals slow their bodies down to save energy when food is scarce and weather is cold.",
+    "correct": "The boreal forest",
+    "fact": "The boreal forest contains mostly coniferous trees.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "living"
+    "category": "earth"
   },
   {
     "id": "g5-sci-048",
@@ -730,7 +730,7 @@
       "Migration"
     ],
     "correct": "Photosynthesis",
-    "fact": "That process is photosynthesis. The everyday idea: plants eat light, drink water, and breathe in carbon dioxide to make sugar.",
+    "fact": "That process is called photosynthesis. Green plants use it to make glucose.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "matter"
@@ -769,16 +769,16 @@
   },
   {
     "id": "g5-sci-060",
-    "question": "Which animal is cold-blooded and often lays eggs?",
+    "question": "Are there marine amphibians?",
     "type": "multiple",
     "options": [
-      "Dog",
-      "Cat",
-      "Horse",
-      "Snake"
+      "No",
+      "Yes",
+      "Only in rivers",
+      "Only in winter"
     ],
-    "correct": "Snake",
-    "fact": "Snakes are reptiles: cold-blooded (their body temperature follows the surroundings) and most lay eggs.",
+    "correct": "No",
+    "fact": "There are no marine amphibians.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -881,19 +881,19 @@
   },
   {
     "id": "g5-sci-068",
-    "question": "Respiration releases energy from…",
+    "question": "Cellular respiration releases energy from what?",
     "type": "multiple",
     "options": [
-      "Food/glucose (with oxygen in many organisms)",
-      "sunlight directly in all animals",
-      "moonlight",
-      "static electricity"
+      "Glucose",
+      "Sunlight",
+      "A magnet",
+      "A fossil"
     ],
-    "correct": "Food/glucose (with oxygen in many organisms)",
-    "fact": "Cellular respiration releases energy from food (glucose), often using oxygen. It is not the same word as “breathing,” though breathing brings the oxygen in.",
+    "correct": "Glucose",
+    "fact": "Cellular respiration releases energy from glucose.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g5-sci-069",
@@ -913,19 +913,19 @@
   },
   {
     "id": "g5-sci-070",
-    "question": "What is recycling?",
+    "question": "Who is called the Father of Chemistry?",
     "type": "multiple",
     "options": [
-      "Turning used things into new things",
-      "Burning books",
-      "Throwing trash everywhere",
-      "Eating rocks"
+      "Antoine Lavoisier",
+      "A fish",
+      "A cloud",
+      "A fossil"
     ],
-    "correct": "Turning used things into new things",
-    "fact": "Recycling turns used materials into new products instead of throwing them away.",
+    "correct": "Antoine Lavoisier",
+    "fact": "Antoine Lavoisier is called the Father of Chemistry.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g5-sci-071",
@@ -977,16 +977,16 @@
   },
   {
     "id": "g5-sci-075",
-    "question": "What do seeds need to start growing?",
+    "question": "What do we call a tree that loses its leaves?",
     "type": "multiple",
     "options": [
-      "Water, warmth, and air",
-      "Just soil",
-      "Just sunlight",
-      "Just fertilizer"
+      "Deciduous",
+      "A fish",
+      "A comet",
+      "A magnet"
     ],
-    "correct": "Water, warmth, and air",
-    "fact": "Most seeds sprout with water, warmth, and air. Soil holds them later and feeds the seedling, but a seed can start on a wet paper towel.",
+    "correct": "Deciduous",
+    "fact": "A deciduous tree loses its leaves.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -1082,7 +1082,7 @@
       "Melting chocolate"
     ],
     "correct": "Baking soda + vinegar making new gas",
-    "fact": "A chemical change makes a new substance. Baking soda plus vinegar fizzes because a new gas (carbon dioxide) forms.",
+    "fact": "Vinegar and baking soda make a chemical change. A new substance forms.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -1105,19 +1105,19 @@
   },
   {
     "id": "g5-sci-084",
-    "question": "What is pollution?",
+    "question": "Caring for the ocean is called what?",
     "type": "multiple",
     "options": [
-      "Healthy trees",
-      "Harmful trash or waste in the environment",
-      "Sunshine",
-      "Clean water"
+      "Ocean conservation",
+      "A hurricane",
+      "A fossil",
+      "A moon phase"
     ],
-    "correct": "Harmful trash or waste in the environment",
-    "fact": "Pollution is harmful trash, chemicals, or waste in air, water, or land. It can make people, animals, and plants sick.",
+    "correct": "Ocean conservation",
+    "fact": "Ocean conservation means caring for the ocean.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "living"
+    "category": "earth"
   },
   {
     "id": "g5-sci-086",
@@ -1169,16 +1169,16 @@
   },
   {
     "id": "g5-sci-090",
-    "question": "Dominant trait is…",
+    "question": "Who developed a system for classifying living things?",
     "type": "multiple",
     "options": [
-      "A trait that is recessive",
-      "A trait from environment",
-      "A trait that can mask another allele’s effect",
-      "A trait that appears"
+      "Carl Linnaeus",
+      "A cloud",
+      "A fossil",
+      "A wave"
     ],
-    "correct": "A trait that can mask another allele’s effect",
-    "fact": "A dominant trait can mask another allele's effect in genetics.",
+    "correct": "Carl Linnaeus",
+    "fact": "Carl Linnaeus developed a system for classifying living things.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
@@ -1217,19 +1217,19 @@
   },
   {
     "id": "g5-sci-093",
-    "question": "What does the life cycle of a frog start as?",
+    "question": "Who tested the idea that life comes only from life?",
     "type": "multiple",
     "options": [
-      "Butterfly",
-      "Egg (then tadpole)",
-      "Puppy",
-      "moonlight"
+      "Francesco Redi",
+      "A fish",
+      "A rock",
+      "A cloud"
     ],
-    "correct": "Egg (then tadpole)",
-    "fact": "Frogs begin life as eggs in water, hatch into tadpoles with tails, then grow legs as adults.",
+    "correct": "Francesco Redi",
+    "fact": "Francesco Redi tested the law of biogenesis. Life comes from life.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "earth"
+    "category": "living"
   },
   {
     "id": "g5-sci-094",
@@ -1249,19 +1249,19 @@
   },
   {
     "id": "g5-sci-095",
-    "question": "Mitochondria are called the cell’s powerhouses because they…",
+    "question": "What is the living material inside a cell called?",
     "type": "multiple",
     "options": [
-      "Release energy from food (cellular respiration)",
-      "Store the cell’s DNA",
-      "Make the cell wall",
-      "Catch sunlight like leaves"
+      "Cytoplasm",
+      "A fossil",
+      "A tide",
+      "A cloud"
     ],
-    "correct": "Release energy from food (cellular respiration)",
-    "fact": "Mitochondria break down sugar with oxygen to make usable energy (ATP). Muscle cells are packed with them.",
+    "correct": "Cytoplasm",
+    "fact": "Cytoplasm is the living material inside a cell.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g5-sci-096",
@@ -1281,35 +1281,35 @@
   },
   {
     "id": "g5-sci-098",
-    "question": "Photosynthesis equation idea: plants take in…",
+    "question": "What do we call the male part of a flower?",
     "type": "multiple",
     "options": [
-      "Carbon dioxide and water (with light)",
-      "pure gold",
-      "nitrogen gas exclusively",
-      "Make sunlight"
+      "The stamen",
+      "The gill",
+      "The core",
+      "The crust"
     ],
-    "correct": "Carbon dioxide and water (with light)",
-    "fact": "Plants take in carbon dioxide and water and, with light, make sugar and oxygen. That is the photosynthesis idea in words.",
+    "correct": "The stamen",
+    "fact": "The stamen is the male part of a flower.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g5-sci-100",
-    "question": "Why might a desert animal be light-colored?",
+    "question": "A desert on the dry side of a mountain can be in a what?",
     "type": "multiple",
     "options": [
-      "To fly to space",
-      "To stay cooler and blend in",
-      "To make honey",
-      "To turn into ice"
+      "Rain shadow",
+      "A kelp forest",
+      "A coral reef",
+      "A glacier"
     ],
-    "correct": "To stay cooler and blend in",
-    "fact": "Light colors reflect more sunlight, so a desert animal can stay cooler — and pale fur can also blend into sand.",
+    "correct": "Rain shadow",
+    "fact": "A rain shadow can leave a desert on the dry side of a mountain.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "earth"
   },
   {
     "id": "g5-sci-101",
@@ -1370,7 +1370,7 @@
       "Swim"
     ],
     "correct": "Make food using sunlight",
-    "fact": "Photosynthesis is how green plants use sunlight, water, and carbon dioxide to make sugar food — and release oxygen.",
+    "fact": "Photosynthesis is how green plants use sunlight to make food.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1409,16 +1409,16 @@
   },
   {
     "id": "g5-sci-109",
-    "question": "Why do animals have camouflage?",
+    "question": "What do we call it when one animal hunts another?",
     "type": "multiple",
     "options": [
-      "To make music",
-      "To build roads",
-      "To do homework",
-      "To hide from danger or sneak up on food"
+      "Predation",
+      "Condensation",
+      "Erosion",
+      "Reflection"
     ],
-    "correct": "To hide from danger or sneak up on food",
-    "fact": "Camouflage helps animals hide from predators or sneak up on prey by blending into the background.",
+    "correct": "Predation",
+    "fact": "Predation is when one animal hunts another.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1457,16 +1457,16 @@
   },
   {
     "id": "g5-sci-113",
-    "question": "Electrons have…",
+    "question": "An atom's nucleus contains protons and what else?",
     "type": "multiple",
     "options": [
-      "Positive charge",
-      "No charge",
-      "Negative charge",
-      "mass with no charge"
+      "Neutrons",
+      "Leaves",
+      "Tides",
+      "Feathers"
     ],
-    "correct": "Negative charge",
-    "fact": "Electrons have a negative charge and move around the nucleus. Their flow in a wire is electric current.",
+    "correct": "Neutrons",
+    "fact": "An atom's nucleus contains protons and neutrons.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "matter"
@@ -1498,26 +1498,26 @@
       "Hot, cold, warm"
     ],
     "correct": "Solid, liquid, gas",
-    "fact": "Three common states of matter are solid, liquid, and gas. Heat or cold can change water among ice, liquid, and vapor.",
+    "fact": "States of matter include solid, liquid, and gas. Plasma is a fourth state.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "matter"
   },
   {
     "id": "g5-sci-116",
-    "question": "A watershed is…",
+    "question": "What do we call land that drains into the same river system?",
     "type": "multiple",
     "options": [
-      "Land that drains into the same river or lake",
-      "A building that stores rain barrels",
-      "The saltiest part of the ocean",
-      "A type of cloud"
+      "A drainage basin",
+      "A moon phase",
+      "A fossil",
+      "A circuit"
     ],
-    "correct": "Land that drains into the same river or lake",
-    "fact": "Rain that hits your street may flow to a creek, then a river. Everyone in a watershed shares that water — and the pollution in it.",
+    "correct": "A drainage basin",
+    "fact": "A drainage basin is land that drains into the same river system.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "living"
+    "category": "earth"
   },
   {
     "id": "g5-sci-117",
@@ -1585,19 +1585,19 @@
   },
   {
     "id": "g5-sci-121",
-    "question": "Nonrenewable resource?",
+    "question": "Which one is a fossil fuel?",
     "type": "multiple",
     "options": [
+      "Coal",
       "Sunlight",
       "Wind",
-      "Moving river water",
-      "Coal"
+      "Moving water"
     ],
     "correct": "Coal",
-    "fact": "Coal is a nonrenewable resource — it takes millions of years to form and cannot be replaced quickly.",
+    "fact": "Coal is a fossil fuel.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "living"
+    "category": "earth"
   },
   {
     "id": "g5-sci-122",
@@ -1610,39 +1610,39 @@
       "moonlight"
     ],
     "correct": "Evaporation, condensation, precipitation",
-    "fact": "The water cycle is evaporation, condensation, and precipitation (and often collection). The same water keeps moving around Earth.",
+    "fact": "Evaporation and condensation are parts of the water cycle. So is precipitation.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g5-sci-123",
-    "question": "Protons have…",
+    "question": "Which particle is in an atom's nucleus?",
     "type": "multiple",
     "options": [
-      "Negative charge",
-      "Positive charge",
-      "No charge",
-      "energy with no mass"
+      "A proton",
+      "A leaf",
+      "A tide",
+      "A feather"
     ],
-    "correct": "Positive charge",
-    "fact": "Protons have a positive charge and live in an atom’s nucleus. The number of protons is the atomic number.",
+    "correct": "A proton",
+    "fact": "A proton is in an atom's nucleus.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g5-sci-124",
-    "question": "Adaptation helps organisms…",
+    "question": "What do we call an animal's role in its ecosystem?",
     "type": "multiple",
     "options": [
-      "Survive in their environment",
-      "Build roads",
-      "Do homework",
-      "Bake cakes"
+      "A niche",
+      "A fossil",
+      "A tide",
+      "A circuit"
     ],
-    "correct": "Survive in their environment",
-    "fact": "An adaptation is a trait that helps a plant or animal survive in its environment.",
+    "correct": "A niche",
+    "fact": "A niche is an animal's role in its ecosystem.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1713,16 +1713,16 @@
   },
   {
     "id": "g5-sci-132",
-    "question": "An inherited trait is one you…",
+    "question": "Heredity means traits passed from whom?",
     "type": "multiple",
     "options": [
-      "Get through genes from your parents",
-      "Learn by practicing, like riding a bike",
-      "Choose each morning",
-      "Catch like a cold"
+      "Parents",
+      "Clouds",
+      "Rocks",
+      "Tides"
     ],
-    "correct": "Get through genes from your parents",
-    "fact": "Eye color and dimples are inherited. Speaking English or playing piano is learned. Both shape who you are, but only one is in your DNA.",
+    "correct": "Parents",
+    "fact": "Heredity means traits passed from parents.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1754,7 +1754,7 @@
       "Heavy, light, empty"
     ],
     "correct": "Solid, liquid, gas",
-    "fact": "Solid, liquid, and gas are the states you meet every day. Plasma is a fourth state, but it is rare on Earth’s surface.",
+    "fact": "Solid, liquid, and gas are three states of matter. Plasma is the fourth state.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
@@ -1793,19 +1793,19 @@
   },
   {
     "id": "g5-sci-138",
-    "question": "What gas do humans need from air?",
+    "question": "Which cycle does this lesson name besides the water cycle?",
     "type": "multiple",
     "options": [
-      "Smoke",
-      "Oxygen",
-      "Hot steam alone",
-      "Pure nitrogen"
+      "The nitrogen cycle",
+      "The moon cycle only",
+      "A rock's color",
+      "A bird's song"
     ],
-    "correct": "Oxygen",
-    "fact": "People need oxygen from air. Lungs move that oxygen into the blood so cells can release energy from food.",
+    "correct": "The nitrogen cycle",
+    "fact": "This lesson names the nitrogen cycle.",
     "difficulty": 1,
     "tier": "foundation",
-    "category": "matter"
+    "category": "earth"
   },
   {
     "id": "g5-sci-140",
@@ -1857,35 +1857,35 @@
   },
   {
     "id": "g5-sci-143",
-    "question": "What do flowers often need from bees?",
+    "question": "What do flowers often need to make seeds?",
     "type": "multiple",
     "options": [
-      "Pollination (help making seeds)",
-      "Homework help",
-      "Umbrellas",
-      "Shoes"
+      "Pollination",
+      "A magnet",
+      "A fossil",
+      "A circuit"
     ],
-    "correct": "Pollination (help making seeds)",
-    "fact": "Bees spread pollen from flower to flower (pollination). That helps plants make seeds and fruit — and bees get nectar.",
+    "correct": "Pollination",
+    "fact": "Pollination helps flowers make seeds.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g5-sci-144",
-    "question": "What do plants need to grow?",
+    "question": "Which tissue carries water up a plant?",
     "type": "multiple",
     "options": [
-      "moonlight",
-      "Plastic",
-      "Water, light, and air",
-      "static electricity"
+      "Xylem",
+      "A gill",
+      "A fin",
+      "A shell"
     ],
-    "correct": "Water, light, and air",
-    "fact": "Plants need water, light, and air (carbon dioxide). Soil holds roots and provides minerals, but the energy comes from sunlight.",
+    "correct": "Xylem",
+    "fact": "Xylem carries water up a plant.",
     "difficulty": 1,
     "tier": "foundation",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g5-sci-146",
@@ -1905,16 +1905,16 @@
   },
   {
     "id": "g5-sci-147",
-    "question": "What do lungs do?",
+    "question": "Fish breathe in water with what?",
     "type": "multiple",
     "options": [
-      "Take in oxygen and release carbon dioxide",
-      "Store vitamins",
-      "Make red blood cells",
-      "Digest proteins"
+      "Gills",
+      "Feathers",
+      "Wings",
+      "Roots"
     ],
-    "correct": "Take in oxygen and release carbon dioxide",
-    "fact": "Lungs take in oxygen and release carbon dioxide when you breathe. They are the main organs of the respiratory system.",
+    "correct": "Gills",
+    "fact": "Fish use gills to breathe in water.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -1937,16 +1937,16 @@
   },
   {
     "id": "g5-sci-149",
-    "question": "Which sense organs help balance with your ears?",
+    "question": "A vertebrate has what kind of skeleton?",
     "type": "multiple",
     "options": [
-      "Inner ears help balance",
-      "fingernails",
-      "moonlight",
-      "static electricity"
+      "An endoskeleton",
+      "No body",
+      "Only feathers",
+      "Only bark"
     ],
-    "correct": "Inner ears help balance",
-    "fact": "Structures in your inner ears sense motion and help you keep your balance, along with your eyes and muscles.",
+    "correct": "An endoskeleton",
+    "fact": "A vertebrate has an endoskeleton. That is an inside skeleton.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
@@ -2033,16 +2033,16 @@
   },
   {
     "id": "g5-sci-156",
-    "question": "What do roots do for a plant?",
+    "question": "Which tissue carries food through a plant?",
     "type": "multiple",
     "options": [
-      "Take in water and hold the plant",
-      "Make thunder",
-      "Make the plant fly",
-      "change leaf color"
+      "Phloem",
+      "A gill",
+      "A fin",
+      "A shell"
     ],
-    "correct": "Take in water and hold the plant",
-    "fact": "Roots hold the plant in the soil and take in water and minerals. Some roots also store food, like a carrot.",
+    "correct": "Phloem",
+    "fact": "Phloem carries food through a plant.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -2058,7 +2058,7 @@
       "static electricity"
     ],
     "correct": "Chloroplasts in plant cells",
-    "fact": "Photosynthesis happens in chloroplasts inside plant cells. The green pigment chlorophyll captures sunlight.",
+    "fact": "Photosynthesis happens in chloroplasts inside plant cells.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
@@ -2113,19 +2113,19 @@
   },
   {
     "id": "g5-sci-fill002",
-    "question": "Mitochondria are often called the cell’s…",
+    "question": "Who used a microscope to see tiny living things?",
     "type": "multiple",
     "options": [
-      "Powerhouses because they release energy from food",
-      "Walls",
-      "Seeds",
-      "Cameras"
+      "Antonie van Leeuwenhoek",
+      "A fish",
+      "A cloud",
+      "A fossil"
     ],
-    "correct": "Powerhouses because they release energy from food",
-    "fact": "Cellular respiration in mitochondria turns sugar and oxygen into usable energy (ATP).",
+    "correct": "Antonie van Leeuwenhoek",
+    "fact": "Antonie van Leeuwenhoek used a microscope to see tiny living things.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g5-sci-fill003",
@@ -2138,7 +2138,7 @@
       "Bone cells"
     ],
     "correct": "Plant cells (and some algae), not typical animal cells",
-    "fact": "Chloroplasts contain chlorophyll and run photosynthesis. Animals do not make food that way.",
+    "fact": "Chloroplasts are in plant cells. They are part of photosynthesis.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -2289,19 +2289,19 @@
   },
   {
     "id": "g5-sci-fill013",
-    "question": "About 10% of energy…",
+    "question": "An apex predator is at the top of what?",
     "type": "multiple",
     "options": [
-      "Disappears from the universe",
-      "Stays 100% through the whole web",
-      "Is created from nothing at each step",
-      "Moves up from one trophic level to the next"
+      "A food chain",
+      "A rain gauge",
+      "A circuit",
+      "A moon phase"
     ],
-    "correct": "Moves up from one trophic level to the next",
-    "fact": "Most energy is used or lost as heat. That is why there are fewer hawks than grasshoppers.",
+    "correct": "A food chain",
+    "fact": "An apex predator is at the top of a food chain.",
     "difficulty": 3,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g5-sci-fill014",
@@ -2369,32 +2369,32 @@
   },
   {
     "id": "g5-sci-fill018",
-    "question": "The respiratory system’s job is to…",
+    "question": "Insects breathe through what openings?",
     "type": "multiple",
     "options": [
-      "Send hormones",
-      "Make red blood cells in bone",
-      "Bring in oxygen and remove carbon dioxide",
-      "Digest protein"
+      "Spiracles",
+      "Gills only",
+      "Roots",
+      "Fins"
     ],
-    "correct": "Bring in oxygen and remove carbon dioxide",
-    "fact": "Lungs exchange gases: oxygen in, carbon dioxide out. Blood then carries those gases.",
+    "correct": "Spiracles",
+    "fact": "Insects breathe through spiracles.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g5-sci-fill019",
-    "question": "Vertebrates are animals that…",
+    "question": "Invertebrates often have what kind of skeleton?",
     "type": "multiple",
     "options": [
-      "Cannot move",
-      "Have no cells",
-      "Have a backbone",
-      "Are in every case plants"
+      "An exoskeleton",
+      "No body",
+      "Only feathers",
+      "Only fur"
     ],
-    "correct": "Have a backbone",
-    "fact": "Fish, amphibians, reptiles, birds, and mammals are vertebrates. Insects and worms are invertebrates.",
+    "correct": "An exoskeleton",
+    "fact": "Many invertebrates have an exoskeleton. That is an outside skeleton.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -2410,7 +2410,7 @@
       "Gases have no mass"
     ],
     "correct": "Matter is not created or destroyed in ordinary chemical changes",
-    "fact": "If you burn wood in a closed system, ash plus gases weigh what the wood and oxygen did.",
+    "fact": "Matter is not created or destroyed in an ordinary chemical change. That is conservation of mass.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "matter"
@@ -2513,32 +2513,32 @@
   },
   {
     "id": "g5-sci-fill027",
-    "question": "The circulatory system…",
+    "question": "What do we call a group of the same kind of living thing in one place?",
     "type": "multiple",
     "options": [
-      "Makes food from light",
-      "Is the same as the skeleton",
-      "Stores urine",
-      "Moves blood, oxygen, and nutrients around the body"
+      "A population",
+      "A fossil",
+      "A circuit",
+      "A tide"
     ],
-    "correct": "Moves blood, oxygen, and nutrients around the body",
-    "fact": "Heart, blood, and vessels form a delivery network. Lungs and digestive organs connect to that network.",
+    "correct": "A population",
+    "fact": "A population is a group of the same kind of living thing in one place.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g5-sci-fill028",
-    "question": "A lunar eclipse can happen when…",
+    "question": "What do we call the repeating pattern of moon phases?",
     "type": "multiple",
     "options": [
-      "Earth’s shadow falls on the Moon",
-      "Clouds cover a city",
-      "A comet hits Mars",
-      "The Moon is between Earth and the Sun (that’s solar)"
+      "The lunar cycle",
+      "A hurricane",
+      "A fossil",
+      "A circuit"
     ],
-    "correct": "Earth’s shadow falls on the Moon",
-    "fact": "Earth–Moon–Sun alignment: Earth in the middle blocks sunlight from the Moon. A solar eclipse is the opposite order.",
+    "correct": "The lunar cycle",
+    "fact": "The lunar cycle is the repeating pattern of moon phases.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
