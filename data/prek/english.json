@@ -1491,5 +1491,133 @@
     "difficulty": 1,
     "tier": "onlevel",
     "category": "spelling"
+  },
+  {
+    "id": "prek-eng-076",
+    "question": "Which sound do you hear at the start of “church”?",
+    "type": "multiple",
+    "options": [
+      "ch",
+      "sh",
+      "th",
+      "st"
+    ],
+    "correct": "ch",
+    "fact": "Church starts with the ch sound.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "prek-eng-077",
+    "question": "Which sound do you hear at the end of “church”?",
+    "type": "multiple",
+    "options": [
+      "ch",
+      "sh",
+      "th",
+      "bl"
+    ],
+    "correct": "ch",
+    "fact": "Church ends with the ch sound.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "prek-eng-078",
+    "question": "Which sound do you hear at the start of “thick”?",
+    "type": "multiple",
+    "options": [
+      "th",
+      "ch",
+      "sh",
+      "st"
+    ],
+    "correct": "th",
+    "fact": "Thick starts with the th sound. It is the quiet th.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "prek-eng-079",
+    "question": "Which sound do you hear at the start of “this”?",
+    "type": "multiple",
+    "options": [
+      "th",
+      "ch",
+      "sh",
+      "bl"
+    ],
+    "correct": "th",
+    "fact": "This starts with the th sound. It is the loud th.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "prek-eng-080",
+    "question": "Which sound do you hear at the start of “out”?",
+    "type": "multiple",
+    "options": [
+      "ou",
+      "ch",
+      "th",
+      "sh"
+    ],
+    "correct": "ou",
+    "fact": "Out starts with the ou sound.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "prek-eng-081",
+    "question": "Which blend do you hear at the start of “stop”?",
+    "type": "multiple",
+    "options": [
+      "st",
+      "bl",
+      "ch",
+      "th"
+    ],
+    "correct": "st",
+    "fact": "Stop starts with the st blend.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "prek-eng-082",
+    "question": "Which blend do you hear at the start of “block”?",
+    "type": "multiple",
+    "options": [
+      "bl",
+      "st",
+      "ch",
+      "sh"
+    ],
+    "correct": "bl",
+    "fact": "Block starts with the bl blend.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "prek-eng-083",
+    "question": "Which word ends with two different consonants?",
+    "type": "multiple",
+    "options": [
+      "band",
+      "bell",
+      "cat",
+      "sun"
+    ],
+    "correct": "band",
+    "fact": "The word band ends with n and d. They are two different consonants.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
   }
 ]

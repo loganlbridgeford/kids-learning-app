@@ -32,6 +32,21 @@ assert(
 assert(textForSpeech('5×4', { mathContext: true }) === '5 times 4', 'times sign');
 assert(choiceSpeechLabel(0, 'blue') === 'First choice: blue', 'choice label');
 
+assert(textForSpeech('ch') === 'chuh', 'ch is spoken as a sound');
+assert(textForSpeech('th') === 'thuh', 'th is spoken as a sound');
+assert(textForSpeech('ou') === 'ouh', 'ou is spoken as a sound');
+assert(textForSpeech('st') === 'stuh', 'st is spoken as a sound');
+assert(textForSpeech('bl') === 'bluh', 'bl is spoken as a sound');
+assert(textForSpeech('sh') === 'shuh', 'sh is spoken as a sound');
+assert(textForSpeech('First choice: ch') === 'First choice: chuh', 'choice line keeps the sound');
+assert(textForSpeech('church') === 'church', 'church stays a word');
+assert(textForSpeech('the') === 'the', 'the stays a word');
+assert(textForSpeech('this') === 'this', 'this stays a word');
+assert(textForSpeech('stop') === 'stop', 'stop stays a word');
+assert(textForSpeech('block') === 'block', 'block stays a word');
+assert(textForSpeech('out') === 'out', 'out stays a word');
+assert(textForSpeech('sound') === 'sound', 'sound stays a word');
+
 const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
 
 const speakText = app.slice(
