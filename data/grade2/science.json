@@ -1,51 +1,51 @@
 [
   {
     "id": "g2-sci-001",
-    "question": "Which animal hops and has long ears?",
+    "question": "Which animal lives in the ocean?",
     "type": "multiple",
     "options": [
-      "Turtle",
-      "Fish",
-      "Snake",
-      "Rabbit"
+      "A whale",
+      "A chipmunk",
+      "A beaver",
+      "A giraffe"
     ],
-    "correct": "Rabbit",
-    "fact": "A rabbit hops on strong back legs and uses long ears to hear danger. Rabbits are mammals and eat plants.",
+    "correct": "A whale",
+    "fact": "A whale lives in the ocean.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g2-sci-002",
-    "question": "Producers are usually…",
+    "question": "What do green leaves make?",
     "type": "multiple",
     "options": [
-      "Plants (make their own food)",
-      "Lions",
-      "Sharks",
-      "Hawks"
+      "Sugar",
+      "Sand",
+      "Iron",
+      "Glass"
     ],
-    "correct": "Plants (make their own food)",
-    "fact": "Producers make their own food, usually plants using sunlight (photosynthesis). They start almost every food chain.",
-    "difficulty": 2,
+    "correct": "Sugar",
+    "fact": "Green leaves make sugar.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "earth"
+    "category": "living"
   },
   {
     "id": "g2-sci-003",
-    "question": "Refraction is light…",
+    "question": "Which one is a part of the eye?",
     "type": "multiple",
     "options": [
-      "Bending as it changes medium",
-      "Creating fossils",
-      "Removing oxygen",
-      "Stopping motion"
+      "The lens",
+      "A seed",
+      "A cloud",
+      "A rock"
     ],
-    "correct": "Bending as it changes medium",
-    "fact": "Refraction is when light bends as it passes into a new medium like water or glass.",
-    "difficulty": 3,
+    "correct": "The lens",
+    "fact": "The lens is a part of the eye.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g2-sci-004",
@@ -65,16 +65,16 @@
   },
   {
     "id": "g2-sci-005",
-    "question": "Which animal says “moo”?",
+    "question": "Which ocean animal is a shark?",
     "type": "multiple",
     "options": [
-      "Cat",
-      "Bird",
-      "Cow",
-      "Dog"
+      "A shark",
+      "A bear",
+      "A turtle",
+      "A zebra"
     ],
-    "correct": "Cow",
-    "fact": "Cows say “moo.” They are farm mammals that eat grass and give milk.",
+    "correct": "A shark",
+    "fact": "A shark lives in the ocean.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
@@ -129,16 +129,16 @@
   },
   {
     "id": "g2-sci-009",
-    "question": "What do birds use to fly?",
+    "question": "What grows in an ocean habitat?",
     "type": "multiple",
     "options": [
-      "Fins",
-      "Wheels",
-      "Wings",
-      "Roots"
+      "Kelp",
+      "A cactus",
+      "A pine tree",
+      "Wheat"
     ],
-    "correct": "Wings",
-    "fact": "Birds fly with wings. Feathers, light bones, and strong chest muscles make that flight possible.",
+    "correct": "Kelp",
+    "fact": "Kelp grows in the ocean.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -177,32 +177,32 @@
   },
   {
     "id": "g2-sci-012",
-    "question": "In a fair test change…",
+    "question": "Which science word means a careful guess?",
     "type": "multiple",
     "options": [
-      "The conclusion first",
-      "One variable at a time",
-      "Every variable at once",
-      "No variables"
+      "A prediction",
+      "A fossil",
+      "A planet",
+      "A shadow"
     ],
-    "correct": "One variable at a time",
-    "fact": "In a fair test you change only one variable at a time so you know what caused the result.",
+    "correct": "A prediction",
+    "fact": "A prediction is a guess scientists can test.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g2-sci-013",
-    "question": "Omnivores eat…",
+    "question": "What do we call an animal that hunts another animal?",
     "type": "multiple",
     "options": [
-      "Rocks",
-      "Both plants and meat",
-      "Nothing",
-      "Rocks and sand"
+      "A predator",
+      "A seed",
+      "A rock",
+      "A cloud"
     ],
-    "correct": "Both plants and meat",
-    "fact": "Omnivores eat both plants and animals. Bears, raccoons, and people are omnivores.",
+    "correct": "A predator",
+    "fact": "A predator hunts another animal.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -241,16 +241,16 @@
   },
   {
     "id": "g2-sci-016",
-    "question": "Herbivores eat…",
+    "question": "What do we call an animal that a predator hunts?",
     "type": "multiple",
     "options": [
-      "Meat",
-      "Plants",
-      "Rocks",
-      "Sand"
+      "Prey",
+      "A magnet",
+      "A cloud",
+      "A rock"
     ],
-    "correct": "Plants",
-    "fact": "Herbivores eat plants. Their teeth are often wide for grinding leaves or grass.",
+    "correct": "Prey",
+    "fact": "Prey is an animal that a predator hunts.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -266,7 +266,7 @@
       "Hard, soft, rough"
     ],
     "correct": "Solid, liquid, gas",
-    "fact": "Solid, liquid, and gas are the states you meet every day. Plasma is a fourth state, but it is rare on Earth’s surface.",
+    "fact": "Solid, liquid, and gas are the states you meet every day.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
@@ -298,40 +298,40 @@
       "Liquid turns into solid"
     ],
     "correct": "Gas turns into liquid",
-    "fact": "Condensation is the opposite of evaporation: water vapor becomes liquid water again.",
+    "fact": "Condensation turns water vapor back into liquid water.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
   },
   {
     "id": "g2-sci-020",
-    "question": "Fossils are…",
+    "question": "What is it called when animals move to another place?",
     "type": "multiple",
     "options": [
-      "Living animals today",
-      "Weather forecasts",
-      "Remains or traces of ancient life",
-      "Planet names"
+      "Migration",
+      "Evaporation",
+      "Friction",
+      "Recycling"
     ],
-    "correct": "Remains or traces of ancient life",
-    "fact": "Fossils are remains or traces of ancient plants and animals preserved in rock.",
+    "correct": "Migration",
+    "fact": "Migration is when animals move to another place.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "earth"
+    "category": "living"
   },
   {
     "id": "g2-sci-021",
-    "question": "An insulator example is…",
+    "question": "Which one do you wear for science safety?",
     "type": "multiple",
     "options": [
-      "Rubber",
-      "Iron nails",
-      "Copper wire",
-      "Aluminum foil"
+      "Goggles",
+      "Sandals",
+      "A scarf",
+      "A hat"
     ],
-    "correct": "Rubber",
-    "fact": "Insulators like rubber block electricity from flowing where it should not go.",
-    "difficulty": 2,
+    "correct": "Goggles",
+    "fact": "You wear goggles for science safety.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
   },
@@ -369,16 +369,16 @@
   },
   {
     "id": "g2-sci-024",
-    "question": "Where does milk often come from on a farm?",
+    "question": "Which pond animal builds a dam?",
     "type": "multiple",
     "options": [
-      "Owls",
-      "Fish",
-      "Cows",
-      "Frogs"
+      "A beaver",
+      "A shark",
+      "A lion",
+      "A whale"
     ],
-    "correct": "Cows",
-    "fact": "On a farm, milk often comes from cows (and sometimes goats or sheep). Mammals make milk for their babies.",
+    "correct": "A beaver",
+    "fact": "A beaver builds a dam.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -417,32 +417,32 @@
   },
   {
     "id": "g2-sci-027",
-    "question": "Carnivores mainly eat…",
+    "question": "Which savanna animal is a giraffe?",
     "type": "multiple",
     "options": [
-      "Rocks",
-      "Plants",
-      "Sand",
-      "Meat"
+      "A giraffe",
+      "A whale",
+      "A beaver",
+      "A chipmunk"
     ],
-    "correct": "Meat",
-    "fact": "Carnivores are animals that eat other animals, so they mainly eat meat.",
+    "correct": "A giraffe",
+    "fact": "A giraffe lives on the savanna.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g2-sci-028",
-    "question": "What do we call a baby dog?",
+    "question": "Which savanna animal is a lion?",
     "type": "multiple",
     "options": [
-      "Calf",
-      "Chick",
-      "Kitten",
-      "Puppy"
+      "A lion",
+      "A shark",
+      "A turtle",
+      "A chipmunk"
     ],
-    "correct": "Puppy",
-    "fact": "A baby dog is a puppy. Dogs are mammals, so puppies drink their mother’s milk.",
+    "correct": "A lion",
+    "fact": "A lion lives on the savanna.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
@@ -474,23 +474,23 @@
       "Hibernate"
     ],
     "correct": "Make food using sunlight",
-    "fact": "Photosynthesis is how green plants use sunlight, water, and carbon dioxide to make sugar food — and release oxygen.",
+    "fact": "Green plants use sunlight, water, and carbon dioxide to make sugar.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g2-sci-031",
-    "question": "What do seeds need to start growing?",
+    "question": "Which one can carry a seed to a new place?",
     "type": "multiple",
     "options": [
-      "Water, warmth, and air",
-      "Just soil",
-      "Just sunlight",
-      "Just fertilizer"
+      "The wind",
+      "A magnet",
+      "A shadow",
+      "A thermometer"
     ],
-    "correct": "Water, warmth, and air",
-    "fact": "Most seeds sprout with water, warmth, and air. Soil holds them later and feeds the seedling, but a seed can start on a wet paper towel.",
+    "correct": "The wind",
+    "fact": "Wind can carry a seed to a new place.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -506,23 +506,23 @@
       "Winter"
     ],
     "correct": "Winter",
-    "fact": "Winter is usually the coldest season because sunlight hits that part of Earth at a weaker angle and days are shorter.",
+    "fact": "Winter is cold because that part of Earth is tilted away from the sun.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g2-sci-033",
-    "question": "Decomposers help by…",
+    "question": "What do some forest animals do in winter?",
     "type": "multiple",
     "options": [
-      "Hunting large prey",
-      "Stopping the water cycle",
-      "Blocking sunlight",
-      "Breaking down dead material and recycling nutrients"
+      "Hibernate",
+      "Grow gills",
+      "Turn into rocks",
+      "Orbit the sun"
     ],
-    "correct": "Breaking down dead material and recycling nutrients",
-    "fact": "Decomposers (fungi, bacteria, worms) break down dead plants and animals and recycle nutrients back into soil.",
+    "correct": "Hibernate",
+    "fact": "Hibernation is a winter rest. The body temperature goes down.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -545,49 +545,49 @@
   },
   {
     "id": "g2-sci-035",
-    "question": "Boiling water can produce…",
+    "question": "What is it called when a solid turns into a liquid?",
     "type": "multiple",
     "options": [
-      "Ice crystals",
-      "Rock layers",
-      "Steam / water vapor",
-      "Sand"
+      "Melting",
+      "Freezing",
+      "Condensation",
+      "Reflection"
     ],
-    "correct": "Steam / water vapor",
-    "fact": "When water boils (100°C / 212°F), it turns into steam — water as a gas. That is a physical change, not a new substance.",
-    "difficulty": 1,
+    "correct": "Melting",
+    "fact": "Melting turns a solid into a liquid.",
+    "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
   },
   {
     "id": "g2-sci-036",
-    "question": "A habitat is…",
+    "question": "A habitat is where a living thing does what?",
     "type": "multiple",
     "options": [
-      "a lab tool",
-      "a type of weather",
-      "a constellation",
-      "Where an organism lives and gets what it needs"
+      "Lives and gets what it needs",
+      "Turns into a rock",
+      "Orbits the sun",
+      "Becomes a magnet"
     ],
-    "correct": "Where an organism lives and gets what it needs",
-    "fact": "A habitat is where an organism lives and gets what it needs to survive. Change the habitat and the living things may have to move or adapt.",
+    "correct": "Lives and gets what it needs",
+    "fact": "A habitat is where a living thing lives and gets what it needs.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g2-sci-037",
-    "question": "A conductor example is…",
+    "question": "Which one is a science tool?",
     "type": "multiple",
     "options": [
-      "Dry wood",
-      "Rubber",
-      "Copper metal",
-      "Plastic wrap"
+      "A microscope",
+      "A hurricane",
+      "A fossil",
+      "A savanna"
     ],
-    "correct": "Copper metal",
-    "fact": "Conductors like copper metal let electricity flow through them easily.",
-    "difficulty": 2,
+    "correct": "A microscope",
+    "fact": "A microscope is a science tool.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
   },
@@ -609,35 +609,35 @@
   },
   {
     "id": "g2-sci-039",
-    "question": "What do caterpillars turn into?",
+    "question": "What is the resting stage of a butterfly called?",
     "type": "multiple",
     "options": [
-      "Frogs",
-      "Fish",
-      "Butterflies (or moths)",
-      "Dogs"
+      "A chrysalis",
+      "A tadpole",
+      "A seed",
+      "A fossil"
     ],
-    "correct": "Butterflies (or moths)",
-    "fact": "Many caterpillars go through metamorphosis and become butterflies or moths. The resting stage in between is a chrysalis or cocoon.",
-    "difficulty": 1,
+    "correct": "A chrysalis",
+    "fact": "A butterfly's resting stage is a chrysalis.",
+    "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g2-sci-040",
-    "question": "An ecosystem includes…",
+    "question": "Which set does every habitat need?",
     "type": "multiple",
     "options": [
-      "Video games",
-      "Living and nonliving things interacting",
-      "weather maps",
-      "Buildings with no nature"
+      "Water, space, food, and shelter",
+      "Only toys",
+      "Only rocks",
+      "Only shadows"
     ],
-    "correct": "Living and nonliving things interacting",
-    "fact": "An ecosystem is all the living things plus nonliving parts (water, soil, air, sunlight) interacting in a place.",
+    "correct": "Water, space, food, and shelter",
+    "fact": "A habitat needs water, space, food, and shelter.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "earth"
+    "category": "living"
   },
   {
     "id": "g2-sci-041",
@@ -657,35 +657,35 @@
   },
   {
     "id": "g2-sci-042",
-    "question": "What grows on trees and can be red or green to eat?",
+    "question": "What do flowers have?",
     "type": "multiple",
     "options": [
-      "Apples",
-      "Shoes",
-      "Books",
-      "Cars"
+      "Pollen",
+      "Gills",
+      "Fur",
+      "Scales"
     ],
-    "correct": "Apples",
-    "fact": "Apples grow on apple trees. The fruit holds seeds; animals (and people) eat the sweet part and may spread the seeds.",
+    "correct": "Pollen",
+    "fact": "Flowers have pollen.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g2-sci-043",
-    "question": "Is a rock a living thing?",
+    "question": "What do living things make?",
     "type": "multiple",
     "options": [
-      "Yes",
-      "No",
-      "moonlight",
-      "static electricity"
+      "More of their own kind",
+      "New planets",
+      "New rocks",
+      "New magnets"
     ],
-    "correct": "No",
-    "fact": "No. Rocks are not living — they do not grow, eat, reproduce, or need energy the way organisms do.",
-    "difficulty": 1,
+    "correct": "More of their own kind",
+    "fact": "Living things reproduce after their own kind.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "earth"
+    "category": "living"
   },
   {
     "id": "g2-sci-044",
@@ -705,16 +705,16 @@
   },
   {
     "id": "g2-sci-045",
-    "question": "Which is renewable?",
+    "question": "What do we call taking care of what God has given us?",
     "type": "multiple",
     "options": [
-      "Oil",
-      "Sunlight",
-      "Coal",
-      "Natural gas"
+      "Stewardship",
+      "Friction",
+      "Evaporation",
+      "Migration"
     ],
-    "correct": "Sunlight",
-    "fact": "Sunlight is renewable: Earth keeps receiving it. Coal and oil are nonrenewable because they take millions of years to form.",
+    "correct": "Stewardship",
+    "fact": "Stewardship means taking care of what God has given us.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -737,19 +737,19 @@
   },
   {
     "id": "g2-sci-047",
-    "question": "Do living things need food?",
+    "question": "Which tiny animal lives in the ocean?",
     "type": "multiple",
     "options": [
-      "Yes",
-      "No",
-      "Not at all",
-      "Video games"
+      "Krill",
+      "A chipmunk",
+      "A beaver",
+      "A lion"
     ],
-    "correct": "Yes",
-    "fact": "Living things grow, use energy, respond to their environment, and can reproduce.",
+    "correct": "Krill",
+    "fact": "Krill live in the ocean.",
     "difficulty": 1,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g2-sci-048",
@@ -778,23 +778,23 @@
       "moonlight"
     ],
     "correct": "Evaporation, condensation, precipitation",
-    "fact": "The water cycle is evaporation, condensation, and precipitation (and often collection). The same water keeps moving around Earth.",
+    "fact": "The water cycle has three parts. They are evaporation, condensation, and precipitation.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g2-sci-050",
-    "question": "What do bees make?",
+    "question": "What do honeybees get from flowers?",
     "type": "multiple",
     "options": [
-      "Milk",
-      "Honey",
-      "Bread",
-      "Cheese"
+      "Nectar",
+      "Iron",
+      "Lava",
+      "Coal"
     ],
-    "correct": "Honey",
-    "fact": "Honeybees turn flower nectar into honey and store it in a hive. People harvest extra honey; bees keep enough to eat.",
+    "correct": "Nectar",
+    "fact": "Honeybees get nectar from flowers.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
@@ -858,7 +858,7 @@
       "Wood"
     ],
     "correct": "Gas",
-    "fact": "Heat gives water particles enough energy to fly into the air as gas. That is evaporation.",
+    "fact": "Evaporation is liquid water turning into a gas.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -874,7 +874,7 @@
       "A type of rock"
     ],
     "correct": "A major body change in a life cycle",
-    "fact": "Metamorphosis is a major body change in an animal's life cycle, like a caterpillar becoming a butterfly.",
+    "fact": "Metamorphosis is a big body change, like a caterpillar becoming a butterfly.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -897,16 +897,16 @@
   },
   {
     "id": "g2-sci-057",
-    "question": "Carnivores eat…",
+    "question": "Which savanna animal is a zebra?",
     "type": "multiple",
     "options": [
-      "Meat",
-      "Rocks",
-      "Plants",
-      "Sand"
+      "A zebra",
+      "A whale",
+      "A beaver",
+      "A shark"
     ],
-    "correct": "Meat",
-    "fact": "Carnivores are animals that eat other animals, so they mainly eat meat.",
+    "correct": "A zebra",
+    "fact": "A zebra lives on the savanna.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -945,19 +945,19 @@
   },
   {
     "id": "g2-sci-060",
-    "question": "Which animal swims and has fins?",
+    "question": "Which habitat has salt water?",
     "type": "multiple",
     "options": [
-      "Bird",
-      "Cow",
-      "Fish",
-      "Cat"
+      "The ocean",
+      "A pond",
+      "A forest",
+      "A savanna"
     ],
-    "correct": "Fish",
-    "fact": "Fish swim with fins and breathe with gills. Most fish are covered in scales and live their whole lives in water.",
+    "correct": "The ocean",
+    "fact": "The ocean is salt water.",
     "difficulty": 1,
     "tier": "foundation",
-    "category": "living"
+    "category": "earth"
   },
   {
     "id": "g2-sci-061",
@@ -1002,7 +1002,7 @@
       "A pencil"
     ],
     "correct": "Rain, sun, wind, or snow",
-    "fact": "Rain, sun, wind, and snow are weather — what the air is doing right now. Climate is the long-term pattern.",
+    "fact": "Rain, sun, wind, and snow are weather.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -1025,16 +1025,16 @@
   },
   {
     "id": "g2-sci-065",
-    "question": "Herbivores mainly eat…",
+    "question": "What do grazers eat?",
     "type": "multiple",
     "options": [
       "Plants",
-      "Meat",
+      "Rocks",
       "Sand",
-      "Plastic"
+      "Magnets"
     ],
     "correct": "Plants",
-    "fact": "Herbivores such as deer and rabbits eat plants. They are food for carnivores higher on the food chain.",
+    "fact": "Grazers eat plants.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
@@ -1046,30 +1046,30 @@
     "options": [
       "Stopping rainfall",
       "Creating more landfill trash",
-      "Reusing materials and reducing waste",
+      "Turning used materials into new things",
       "Removing all oxygen"
     ],
-    "correct": "Reusing materials and reducing waste",
-    "fact": "Recycling turns used materials into new products instead of throwing them away.",
+    "correct": "Turning used materials into new things",
+    "fact": "Recycling turns used materials into new things.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g2-sci-067",
-    "question": "A shadow forms when light is…",
+    "question": "Which one is a constellation?",
     "type": "multiple",
     "options": [
-      "Converted to sound",
-      "Blocked by an object",
-      "Absorbed by plants",
-      "Turned into water"
+      "The Big Dipper",
+      "A beaver dam",
+      "A lever",
+      "A hurricane"
     ],
-    "correct": "Blocked by an object",
-    "fact": "A shadow forms when an object blocks light. The dark shape is the place the light could not reach.",
-    "difficulty": 1,
+    "correct": "The Big Dipper",
+    "fact": "The Big Dipper is a constellation.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "earth"
   },
   {
     "id": "g2-sci-068",
@@ -1089,17 +1089,17 @@
   },
   {
     "id": "g2-sci-069",
-    "question": "Igneous rocks form from…",
+    "question": "What is a shooting star called?",
     "type": "multiple",
     "options": [
-      "pure ice",
-      "Cooled magma or lava",
-      "wind dust",
-      "wind-blown dust"
+      "A meteor",
+      "A fossil",
+      "A pulley",
+      "A pore"
     ],
-    "correct": "Cooled magma or lava",
-    "fact": "Igneous rocks form when melted rock (magma or lava) cools and hardens.",
-    "difficulty": 3,
+    "correct": "A meteor",
+    "fact": "A shooting star is a meteor.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
   },
@@ -1121,16 +1121,16 @@
   },
   {
     "id": "g2-sci-071",
-    "question": "What do fish live in?",
+    "question": "Which forest animal is a chipmunk?",
     "type": "multiple",
     "options": [
-      "Water",
-      "Trees",
-      "moonlight",
-      "Heat from a candle"
+      "A chipmunk",
+      "A whale",
+      "A shark",
+      "A zebra"
     ],
-    "correct": "Water",
-    "fact": "Fish live in water and breathe with gills, which pull oxygen out of the water. Fins help them swim.",
+    "correct": "A chipmunk",
+    "fact": "A chipmunk lives in the forest.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -1169,19 +1169,19 @@
   },
   {
     "id": "g2-sci-074",
-    "question": "Reflection is light…",
+    "question": "Why does the moon look bright?",
     "type": "multiple",
     "options": [
-      "Bouncing off a surface",
-      "Stopping",
-      "Becoming a solid",
-      "Turning into gravity"
+      "It reflects the sun's light",
+      "It is a star",
+      "It makes its own fire",
+      "It is a planet"
     ],
-    "correct": "Bouncing off a surface",
-    "fact": "Reflection is when light bounces off a surface like a mirror.",
+    "correct": "It reflects the sun's light",
+    "fact": "The moon reflects the sun's light.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "earth"
   },
   {
     "id": "g2-sci-075",
@@ -1233,19 +1233,19 @@
   },
   {
     "id": "g2-sci-078",
-    "question": "A hypothesis is…",
+    "question": "What do scientists study after an experiment?",
     "type": "multiple",
     "options": [
-      "A lab coat",
-      "A final law",
-      "A testable idea",
-      "A tool name"
+      "Data",
+      "Shadows",
+      "Fossils",
+      "Magnets"
     ],
-    "correct": "A testable idea",
-    "fact": "A hypothesis is a testable idea or prediction: “If I do this, then that will happen.” Scientists test it; they do not just believe it.",
+    "correct": "Data",
+    "fact": "Scientists study the data from an experiment.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "living"
+    "category": "matter"
   },
   {
     "id": "g2-sci-079",
@@ -1281,16 +1281,16 @@
   },
   {
     "id": "g2-sci-081",
-    "question": "Moon phases occur because…",
+    "question": "Why does the moon seem to change shape?",
     "type": "multiple",
     "options": [
-      "Clouds paint the moon",
-      "We see different parts of the lit half as the moon orbits Earth",
-      "The moon turns off like a lamp",
-      "Earth stops weekly"
+      "We see different parts of its lit side",
+      "The moon shrinks",
+      "Earth covers the moon",
+      "The moon turns into a star"
     ],
-    "correct": "We see different parts of the lit half as the moon orbits Earth",
-    "fact": "Moon phases happen because we see different parts of the moon’s sunlit half as the moon orbits Earth. The moon is not actually changing shape.",
+    "correct": "We see different parts of its lit side",
+    "fact": "We see different parts of the moon's lit side.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
@@ -1361,35 +1361,35 @@
   },
   {
     "id": "g2-sci-086",
-    "question": "Which animal is a mammal?",
+    "question": "Which forest animal is an owl?",
     "type": "multiple",
     "options": [
-      "Dog",
-      "Fish",
-      "Snake",
-      "Butterfly"
+      "An owl",
+      "A whale",
+      "A zebra",
+      "A shark"
     ],
-    "correct": "Dog",
-    "fact": "A dog is a mammal: it has hair or fur and feeds milk to its puppies. Mammals are warm-blooded.",
-    "difficulty": 2,
+    "correct": "An owl",
+    "fact": "An owl lives in the forest.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g2-sci-087",
-    "question": "Which is nonrenewable?",
+    "question": "What do we do when we use something again?",
     "type": "multiple",
     "options": [
-      "Coal",
-      "Sunlight",
-      "Wind",
-      "Moving river water"
+      "Reuse it",
+      "Melt it",
+      "Orbit it",
+      "Hibernate"
     ],
-    "correct": "Coal",
-    "fact": "Coal is a nonrenewable resource — it takes millions of years to form and cannot be replaced quickly.",
-    "difficulty": 2,
+    "correct": "Reuse it",
+    "fact": "To reuse something is to use it again.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "living"
+    "category": "earth"
   },
   {
     "id": "g2-sci-088",
@@ -1402,39 +1402,39 @@
       "Ruler"
     ],
     "correct": "Thermometer",
-    "fact": "A thermometer measures how hot or cold something is, in degrees Fahrenheit or Celsius.",
+    "fact": "A thermometer measures how hot or cold something is.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
   },
   {
     "id": "g2-sci-089",
-    "question": "Consumers get energy by…",
+    "question": "Which rainforest layer is the canopy?",
     "type": "multiple",
     "options": [
-      "Creating soil",
-      "Orbiting the sun",
-      "Making sunlight",
-      "Eating other organisms"
+      "The canopy",
+      "The ocean",
+      "The savanna",
+      "The pond"
     ],
-    "correct": "Eating other organisms",
-    "fact": "Consumers cannot make their own food. They get energy by eating plants, other animals, or both.",
+    "correct": "The canopy",
+    "fact": "The canopy is a layer of the rainforest.",
     "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g2-sci-090",
-    "question": "Adaptation helps organisms…",
+    "question": "An adaptation helps a living thing do what?",
     "type": "multiple",
     "options": [
-      "Do homework",
-      "Survive in their environment",
-      "Bake cakes",
-      "Build roads"
+      "Survive where it lives",
+      "Stop needing food",
+      "Turn into a rock",
+      "Leave Earth"
     ],
-    "correct": "Survive in their environment",
-    "fact": "An adaptation is a trait that helps a plant or animal survive in its environment.",
+    "correct": "Survive where it lives",
+    "fact": "An adaptation helps a living thing survive where it lives.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1489,19 +1489,19 @@
   },
   {
     "id": "g2-sci-094",
-    "question": "Why do we see a shadow?",
+    "question": "Which constellation is Orion?",
     "type": "multiple",
     "options": [
-      "Light is blocked by something",
-      "Shadows are wet",
-      "Shadows make their own light",
-      "Shadows happen underwater"
+      "Orion",
+      "The ocean",
+      "A lever",
+      "A dam"
     ],
-    "correct": "Light is blocked by something",
-    "fact": "Light travels in straight lines. When something blocks those rays, the area behind it stays dark — a shadow.",
-    "difficulty": 2,
+    "correct": "Orion",
+    "fact": "Orion is a constellation.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "earth"
   },
   {
     "id": "g2-sci-095",
@@ -1521,49 +1521,49 @@
   },
   {
     "id": "g2-sci-096",
-    "question": "In empty space, light mostly travels…",
+    "question": "What does the moon help cause in the ocean?",
     "type": "multiple",
     "options": [
-      "through wires",
-      "in circles",
-      "In straight lines",
-      "as sound"
+      "High and low tides",
+      "Day and night",
+      "The seasons",
+      "Rainbows"
     ],
-    "correct": "In straight lines",
-    "fact": "In empty space, light travels in straight lines until something blocks or bends it.",
-    "difficulty": 1,
+    "correct": "High and low tides",
+    "fact": "The moon helps cause high and low tides.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "earth"
   },
   {
     "id": "g2-sci-097",
-    "question": "What do plants need to grow?",
+    "question": "What helps a green leaf make food?",
     "type": "multiple",
     "options": [
-      "Water and sunlight",
-      "moonlight",
-      "Plastic",
-      "static electricity"
+      "Chlorophyll",
+      "A bone",
+      "A magnet",
+      "A fossil"
     ],
-    "correct": "Water and sunlight",
-    "fact": "Plants need water, light, and air (carbon dioxide). Soil holds roots and provides minerals, but the energy comes from sunlight.",
-    "difficulty": 1,
+    "correct": "Chlorophyll",
+    "fact": "Chlorophyll helps a green leaf make food.",
+    "difficulty": 2,
     "tier": "onlevel",
-    "category": "matter"
+    "category": "living"
   },
   {
     "id": "g2-sci-098",
-    "question": "Electric current needs…",
+    "question": "Which one is a machine?",
     "type": "multiple",
     "options": [
-      "An open break",
-      "A closed circuit",
-      "wooden loops",
-      "sound waves"
+      "A lever",
+      "A hurricane",
+      "A fossil",
+      "A pore"
     ],
-    "correct": "A closed circuit",
-    "fact": "Electric current needs a closed circuit — an unbroken loop from the energy source through the wires and back.",
-    "difficulty": 2,
+    "correct": "A lever",
+    "fact": "A lever is a machine.",
+    "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
   },
@@ -1585,18 +1585,18 @@
   },
   {
     "id": "g2-sci-100",
-    "question": "Sedimentary rocks often form from…",
+    "question": "Which one is also a machine?",
     "type": "multiple",
     "options": [
-      "cloud vapor",
-      "metal melting",
-      "Layers of sediment",
-      "pure lava instantly"
+      "A pulley",
+      "A blizzard",
+      "A fossil",
+      "A pore"
     ],
-    "correct": "Layers of sediment",
-    "fact": "Sedimentary rocks often form when layers of sediment are pressed together over time.",
-    "difficulty": 3,
+    "correct": "A pulley",
+    "fact": "A pulley is a machine.",
+    "difficulty": 1,
     "tier": "onlevel",
-    "category": "earth"
+    "category": "matter"
   }
 ]
