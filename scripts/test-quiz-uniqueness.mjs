@@ -159,4 +159,121 @@ assert(
   'g4-eng-022 choices are sentences',
 );
 
+const GRADE4_NAMES = ['maya', 'hana', 'nina', 'rosa', 'ivy', 'vera', 'owen', 'noah', 'eli', 'jon', 'luis', 'seth', 'ana', 'mia', 'leo', 'sam', 'tess', 'cole', 'ruth', 'ben', 'ada', 'nico', 'priya', 'omar', 'lila', 'wes', 'june'];
+const PASSAGE_BOILER = [
+  'the passage gives you that information',
+  'those lines contain the information you need',
+  'the information sits in the passage itself',
+  'a reader can find the information in these lines',
+  'stay with these lines',
+  'keep your eyes on this passage',
+  'this passage is the whole text',
+  'nothing outside these lines matters',
+];
+
+function gcd(a, b) {
+  let x = Math.abs(a);
+  let y = Math.abs(b);
+  while (y) {
+    const t = y;
+    y = x % y;
+    x = t;
+  }
+  return x || 1;
+}
+
+function rationalKey(raw) {
+  const text = String(raw).trim().replace(/−/g, '-').replace(/,/g, '');
+  const mixed = text.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  const frac = text.match(/^(-?\d+)\s*\/\s*(-?\d+)$/);
+  let n;
+  let d;
+  if (mixed) {
+    d = Number(mixed[3]);
+    if (!d) return 'zero-denominator';
+    const whole = Number(mixed[1]);
+    const sign = whole < 0 ? -1 : 1;
+    n = sign * (Math.abs(whole) * d + Number(mixed[2]));
+  } else if (frac) {
+    d = Number(frac[2]);
+    if (!d) return 'zero-denominator';
+    n = Number(frac[1]);
+  } else if (/^-?\d+(\.\d+)?$/.test(text)) {
+    const neg = text.startsWith('-');
+    const [whole, fracPart = ''] = text.replace('-', '').split('.');
+    d = 10 ** fracPart.length;
+    n = Number(whole) * d + (fracPart ? Number(fracPart) : 0);
+    if (neg) n = -n;
+  } else {
+    return '';
+  }
+  const g = gcd(n, d);
+  return `${n / g}/${d / g}`;
+}
+
+function passageCore(question) {
+  let text = String(question.question || '').toLowerCase();
+  let cut = text.length;
+  for (const phrase of PASSAGE_BOILER) {
+    const at = text.indexOf(phrase);
+    if (at >= 0 && at < cut) cut = at;
+  }
+  text = text.slice(0, cut);
+  for (const name of GRADE4_NAMES) {
+    text = text.replace(new RegExp(`\\b${name}\\b`, 'g'), 'name');
+  }
+  return text.replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function grade4BankProblems() {
+  const problems = [];
+  const subjects = ['english', 'math', 'reading', 'science', 'history'];
+  const readingCores = new Map();
+  for (const subject of subjects) {
+    const bank = JSON.parse(readFileSync(new URL(`../data/grade4/${subject}.json`, import.meta.url), 'utf8'));
+    for (const question of bank) {
+      const options = question.options || [];
+      const hits = options.filter(option => answersMatch(option, question.correct, question));
+      if (hits.length !== 1) {
+        problems.push(`${question.id} grades ${hits.length} choices: ${JSON.stringify(hits)}`);
+      }
+      const amounts = new Map();
+      for (const option of options) {
+        if (/\/\s*0\b/.test(String(option))) problems.push(`${question.id} has a zero denominator: ${option}`);
+        const key = rationalKey(option);
+        if (!key) continue;
+        if (!amounts.has(key)) amounts.set(key, []);
+        amounts.get(key).push(option);
+      }
+      for (const [key, group] of amounts) {
+        if (group.length > 1) problems.push(`${question.id} repeats the amount ${key}: ${JSON.stringify(group)}`);
+      }
+      if (/^which is an uppercase letter\??$/i.test(String(question.question || '').trim())) {
+        const capitals = options.filter(option => /^[A-Z]$/.test(option));
+        if (capitals.length !== 1) problems.push(`${question.id} has ${capitals.length} uppercase letters: ${JSON.stringify(capitals)}`);
+      }
+      if (subject === 'reading') {
+        const core = passageCore(question);
+        if (core.length >= 40) {
+          if (!readingCores.has(core)) readingCores.set(core, []);
+          readingCores.get(core).push(question.id);
+        }
+      }
+    }
+  }
+  for (const [core, ids] of readingCores) {
+    if (ids.length > 1) problems.push(`reading passage repeats on ${ids.join(', ')}: ${core.slice(0, 80)}`);
+  }
+  const history = JSON.parse(readFileSync(new URL('../data/grade4/history.json', import.meta.url), 'utf8'));
+  const diffusion = history.find(question => question.id === 'g4-hist-032');
+  const diffusionHits = (diffusion?.options || []).filter(option => /ideas moving|spread of ideas/i.test(option));
+  if (diffusionHits.length !== 1) {
+    problems.push(`g4-hist-032 has ${diffusionHits.length} diffusion definitions: ${JSON.stringify(diffusionHits)}`);
+  }
+  return problems;
+}
+
+const grade4Problems = grade4BankProblems();
+assert(grade4Problems.length === 0, `grade 4 bank problems:\n${grade4Problems.join('\n')}`);
+
 console.log('quiz session uniqueness tests PASSED');
