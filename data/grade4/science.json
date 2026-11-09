@@ -186,7 +186,7 @@
       "Only mushrooms"
     ],
     "correct": "Conifers",
-    "fact": "Needleleaf trees are conifers. They are evergreen.",
+    "fact": "Needleleaf trees are conifers. Most conifers stay green all year.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -324,7 +324,7 @@
     "question": "Water cycle includes…",
     "type": "multiple",
     "options": [
-      "melting and freezing",
+      "Rusting and burning",
       "Evaporation, condensation, precipitation",
       "photosynthesis",
       "moonlight"
@@ -358,7 +358,7 @@
     "options": [
       "Attract (north and south pull together)",
       "usually push apart",
-      "Work underwater",
+      "Stop working in water",
       "Create sound"
     ],
     "correct": "Attract (north and south pull together)",
@@ -1450,7 +1450,7 @@
       "Colors"
     ],
     "correct": "Gravity",
-    "fact": "Gravity pulls things toward the ground. The bigger the planet, the stronger that pull feels as weight.",
+    "fact": "Gravity pulls things toward the ground. You weigh less on the moon because the moon's gravity is weaker.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -1793,7 +1793,7 @@
   },
   {
     "id": "g4-sci-135",
-    "question": "Which desert is the hottest in the world?",
+    "question": "Which of these is the largest hot desert?",
     "type": "multiple",
     "options": [
       "The Sahara",
@@ -1802,7 +1802,7 @@
       "A swamp"
     ],
     "correct": "The Sahara",
-    "fact": "The Sahara is the hottest desert in the world.",
+    "fact": "The Sahara is the largest hot desert in the world.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
@@ -1841,7 +1841,7 @@
   },
   {
     "id": "g4-sci-139",
-    "question": "Gas plants release that humans need?",
+    "question": "Which gas do plants release that humans need?",
     "type": "multiple",
     "options": [
       "Carbon dioxide",
