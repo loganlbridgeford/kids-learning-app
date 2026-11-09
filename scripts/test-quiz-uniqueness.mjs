@@ -150,6 +150,180 @@ for (let i = 0; i < 20; i++) {
   assertUnique(keysOf(deck, choiceSetKey), 'family deck choice sets');
 }
 
+const grade4English = JSON.parse(readFileSync(new URL('../data/grade4/english.json', import.meta.url), 'utf8'));
+const parkSentence = grade4English.find(q => q.id === 'g4-eng-022');
+assert(parkSentence, 'g4-eng-022 is in the grade 4 english bank');
+const parkHits = (parkSentence.options || []).filter(opt => answersMatch(opt, parkSentence.correct, parkSentence));
+assert(parkHits.length === 1, `g4-eng-022 has one choice that grades correct, got ${JSON.stringify(parkHits)}`);
+assert(parkHits[0] === 'We went to the park.', 'g4-eng-022 grades only the complete sentence');
+assert(
+  !(parkSentence.options || []).some(opt => opt === 'A letter' || opt === 'A number'),
+  'g4-eng-022 choices are sentences',
+);
+
+const GRADE4_NAMES = ['maya', 'hana', 'nina', 'rosa', 'ivy', 'vera', 'owen', 'noah', 'eli', 'jon', 'luis', 'seth', 'ana', 'mia', 'leo', 'sam', 'tess', 'cole', 'ruth', 'ben', 'ada', 'nico', 'priya', 'omar', 'lila', 'wes', 'june'];
+const PASSAGE_BOILER = [
+  'the passage gives you that information',
+  'those lines contain the information you need',
+  'the information sits in the passage itself',
+  'a reader can find the information in these lines',
+  'stay with these lines',
+  'keep your eyes on this passage',
+  'this passage is the whole text',
+  'nothing outside these lines matters',
+];
+
+function gcd(a, b) {
+  let x = Math.abs(a);
+  let y = Math.abs(b);
+  while (y) {
+    const t = y;
+    y = x % y;
+    x = t;
+  }
+  return x || 1;
+}
+
+function rationalKey(raw) {
+  const text = String(raw).trim().replace(/−/g, '-').replace(/,/g, '');
+  const mixed = text.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  const frac = text.match(/^(-?\d+)\s*\/\s*(-?\d+)$/);
+  let n;
+  let d;
+  if (mixed) {
+    d = Number(mixed[3]);
+    if (!d) return 'zero-denominator';
+    const whole = Number(mixed[1]);
+    const sign = whole < 0 ? -1 : 1;
+    n = sign * (Math.abs(whole) * d + Number(mixed[2]));
+  } else if (frac) {
+    d = Number(frac[2]);
+    if (!d) return 'zero-denominator';
+    n = Number(frac[1]);
+  } else if (/^-?\d+(\.\d+)?$/.test(text)) {
+    const neg = text.startsWith('-');
+    const [whole, fracPart = ''] = text.replace('-', '').split('.');
+    d = 10 ** fracPart.length;
+    n = Number(whole) * d + (fracPart ? Number(fracPart) : 0);
+    if (neg) n = -n;
+  } else {
+    return '';
+  }
+  const g = gcd(n, d);
+  return `${n / g}/${d / g}`;
+}
+
+function passageCore(question) {
+  let text = String(question.question || '').toLowerCase();
+  let cut = text.length;
+  for (const phrase of PASSAGE_BOILER) {
+    const at = text.indexOf(phrase);
+    if (at >= 0 && at < cut) cut = at;
+  }
+  text = text.slice(0, cut);
+  for (const name of GRADE4_NAMES) {
+    text = text.replace(new RegExp(`\\b${name}\\b`, 'g'), 'name');
+  }
+  return text.replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function grade4BankProblems() {
+  const problems = [];
+  const subjects = ['english', 'math', 'reading', 'science', 'history'];
+  const readingCores = new Map();
+  for (const subject of subjects) {
+    const bank = JSON.parse(readFileSync(new URL(`../data/grade4/${subject}.json`, import.meta.url), 'utf8'));
+    for (const question of bank) {
+      const options = question.options || [];
+      const hits = options.filter(option => answersMatch(option, question.correct, question));
+      if (hits.length !== 1) {
+        problems.push(`${question.id} grades ${hits.length} choices: ${JSON.stringify(hits)}`);
+      }
+      const amounts = new Map();
+      for (const option of options) {
+        if (/\/\s*0\b/.test(String(option))) problems.push(`${question.id} has a zero denominator: ${option}`);
+        const key = rationalKey(option);
+        if (!key) continue;
+        if (!amounts.has(key)) amounts.set(key, []);
+        amounts.get(key).push(option);
+      }
+      for (const [key, group] of amounts) {
+        if (group.length > 1) problems.push(`${question.id} repeats the amount ${key}: ${JSON.stringify(group)}`);
+      }
+      if (/^which is an uppercase letter\??$/i.test(String(question.question || '').trim())) {
+        const capitals = options.filter(option => /^[A-Z]$/.test(option));
+        if (capitals.length !== 1) problems.push(`${question.id} has ${capitals.length} uppercase letters: ${JSON.stringify(capitals)}`);
+      }
+      if (subject === 'reading') {
+        const core = passageCore(question);
+        if (core.length >= 40) {
+          if (!readingCores.has(core)) readingCores.set(core, []);
+          readingCores.get(core).push(question.id);
+        }
+      }
+    }
+  }
+  for (const [core, ids] of readingCores) {
+    if (ids.length > 1) problems.push(`reading passage repeats on ${ids.join(', ')}: ${core.slice(0, 80)}`);
+  }
+  const history = JSON.parse(readFileSync(new URL('../data/grade4/history.json', import.meta.url), 'utf8'));
+  const diffusion = history.find(question => question.id === 'g4-hist-032');
+  const diffusionHits = (diffusion?.options || []).filter(option => /ideas moving|spread of ideas/i.test(option));
+  if (diffusionHits.length !== 1) {
+    problems.push(`g4-hist-032 has ${diffusionHits.length} diffusion definitions: ${JSON.stringify(diffusionHits)}`);
+  }
+  return problems;
+}
+
+const GRADE4_WORDING = [
+  { subject: 'english', id: 'g4-eng-013', need: 'cannot tell who or what it means', ban: 'can replace' },
+  { subject: 'english', id: 'g4-eng-025', need: 'One dog uses is', ban: 'who or what the sentence is about' },
+  { subject: 'english', id: 'g4-eng-128', need: 'More than one dog uses are', ban: 'who or what the sentence is about' },
+  { subject: 'english', id: 'g4-eng-030', need: 'Courage is an idea', ban: 'freedom' },
+  { subject: 'english', id: 'g4-eng-093', need: 'violin is a thing you can see', ban: 'freedom' },
+  { subject: 'english', id: 'g4-eng-110', need: 'Played tells what already happened', ban: 'state of being' },
+  { subject: 'english', id: 'grade4-english-spelling-015', need: 'short i in ship', ban: 'say its name' },
+  { subject: 'english', id: 'grade4-english-spelling-032', need: 'short i in ship', ban: 'say its name' },
+  { subject: 'english', id: 'grade4-english-parts-039', need: 'the noun is dog', ban: 'follow the word the' },
+  { subject: 'english', id: 'grade4-english-parts-041', need: 'the noun is teacher', ban: 'follow the word the' },
+  { subject: 'english', id: 'grade4-english-parts-043', need: 'the noun is river', ban: 'follow the word the' },
+  { subject: 'english', id: 'grade4-english-parts-045', need: 'the noun is apple', ban: 'follow the word the' },
+  { subject: 'english', id: 'grade4-english-parts-047', need: 'the noun is farmer', ban: 'follow the word the' },
+  { subject: 'english', id: 'grade4-english-parts-049', need: 'the noun is bird', ban: 'follow the word the' },
+  { subject: 'science', id: 'g4-sci-016', need: 'Most conifers stay green', ban: 'They are evergreen' },
+  { subject: 'science', id: 'g4-sci-027', need: 'Rusting and burning', ban: 'melting and freezing' },
+  { subject: 'science', id: 'g4-sci-031', need: 'Stop working in water', ban: 'Work underwater' },
+  { subject: 'science', id: 'g4-sci-110', need: "the moon's gravity is weaker", ban: 'bigger the planet' },
+  { subject: 'science', id: 'g4-sci-135', need: 'largest hot desert', ban: 'hottest' },
+  { subject: 'science', id: 'g4-sci-139', need: 'Which gas do plants release', ban: 'Gas plants release' },
+  { subject: 'history', id: 'g4-hist-075', need: 'Stores do not close', ban: 'Stores does not' },
+  { subject: 'history', id: 'g4-hist-104', need: 'traveled on to the Pacific', ban: 'Mississippi to the Pacific' },
+];
+
+function grade4WordingProblems() {
+  const banks = new Map();
+  const problems = [];
+  for (const rule of GRADE4_WORDING) {
+    if (!banks.has(rule.subject)) {
+      banks.set(rule.subject, JSON.parse(readFileSync(new URL(`../data/grade4/${rule.subject}.json`, import.meta.url), 'utf8')));
+    }
+    const question = banks.get(rule.subject).find(item => item.id === rule.id);
+    if (!question) {
+      problems.push(`${rule.id} is missing`);
+      continue;
+    }
+    const blob = JSON.stringify(question);
+    if (!blob.includes(rule.need)) problems.push(`${rule.id} is missing "${rule.need}"`);
+    if (blob.includes(rule.ban)) problems.push(`${rule.id} still says "${rule.ban}"`);
+  }
+  return problems;
+}
+
+const grade4Problems = grade4BankProblems();
+assert(grade4Problems.length === 0, `grade 4 bank problems:\n${grade4Problems.join('\n')}`);
+const grade4Wording = grade4WordingProblems();
+assert(grade4Wording.length === 0, `grade 4 wording problems:\n${grade4Wording.join('\n')}`);
+
 function grade3Questions() {
   const dir = new URL('../data/grade3/', import.meta.url);
   const questions = [];

@@ -154,7 +154,7 @@
       "When verbs agree"
     ],
     "correct": "When the referent is unclear",
-    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "fact": "A pronoun is ambiguous when the reader cannot tell who or what it means.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "parts"
@@ -186,7 +186,7 @@
       "Childes"
     ],
     "correct": "Children",
-    "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
+    "fact": "Child has an irregular plural. More than one child is children.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -276,11 +276,9 @@
     "question": "Which sentence is correct?",
     "type": "multiple",
     "options": [
-      "we Went to the Park.",
       "we went to the park",
-      "Went we to the park",
-      "A letter",
-      "A number",
+      "Went we to the park.",
+      "We went to the park",
       "We went to the park."
     ],
     "correct": "We went to the park.",
@@ -332,7 +330,7 @@
       "are"
     ],
     "correct": "is",
-    "fact": "The subject of a sentence tells who or what the sentence is about.",
+    "fact": "One dog uses is.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -396,7 +394,7 @@
       "courage"
     ],
     "correct": "courage",
-    "fact": "A noun names a person, place, thing, or idea — “dog,” “school,” and “freedom” are nouns.",
+    "fact": "Courage is an idea. A chair, a river, and a sandwich are things you can see.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -508,7 +506,7 @@
       "a blue small lovely notebook"
     ],
     "correct": "a lovely small blue notebook",
-    "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
+    "fact": "Adjectives often go opinion, then size, then color: a lovely small blue notebook.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "parts"
@@ -524,7 +522,7 @@
       "Boxs"
     ],
     "correct": "Boxes",
-    "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
+    "fact": "Box ends in x, so the plural adds es. More than one box is boxes.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1161,7 +1159,7 @@
     "question": "Clause vs phrase: a clause has…",
     "type": "multiple",
     "options": [
-      ".",
+      "only a noun",
       "an adjective",
       "A subject and verb",
       "a preposition"
@@ -1226,7 +1224,7 @@
     "type": "multiple",
     "options": [
       "My friend Mia lives in Texas.",
-      "X",
+      "my friend Mia lives in texas.",
       "MY friend MIA lives in TEXAS",
       "my friend likes pizza."
     ],
@@ -1296,7 +1294,7 @@
       "justice"
     ],
     "correct": "violin",
-    "fact": "A noun names a person, place, thing, or idea — “dog,” “school,” and “freedom” are nouns.",
+    "fact": "A violin is a thing you can see and touch. Loyalty, curiosity, and justice are ideas.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "parts"
@@ -1373,7 +1371,7 @@
       "t",
       "s",
       "M",
-      "X"
+      "x"
     ],
     "correct": "M",
     "fact": "An uppercase letter is a capital: A, M, T. Sentences and proper names start that way.",
@@ -1425,7 +1423,7 @@
       "Mouses"
     ],
     "correct": "Mice",
-    "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
+    "fact": "Mouse has an irregular plural. More than one mouse is mice.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "parts"
@@ -1453,8 +1451,8 @@
     "options": [
       ".",
       "!",
-      ";",
-      "A letter"
+      ",",
+      "?"
     ],
     "correct": ".",
     "fact": "A statement (declarative sentence) ends with a period. Questions end with ? and strong feelings often with !",
@@ -1521,7 +1519,7 @@
       "Played"
     ],
     "correct": "Played",
-    "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
+    "fact": "Played tells what already happened. Plays and play tell what happens now.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1809,7 +1807,7 @@
       "are"
     ],
     "correct": "are",
-    "fact": "The subject of a sentence tells who or what the sentence is about.",
+    "fact": "More than one dog uses are.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1912,16 +1910,16 @@
   },
   {
     "id": "g4-eng-135",
-    "question": "A question ends with…",
+    "question": "Which of these is a question?",
     "type": "multiple",
     "options": [
-      ",",
-      "!",
-      "?",
-      "."
+      "Where is the library?",
+      "The library is open.",
+      "What a big library!",
+      "Please walk to the library."
     ],
-    "correct": "?",
-    "fact": "A question ends with a question mark: ?  “Where is my hat?” is an interrogative sentence.",
+    "correct": "Where is the library?",
+    "fact": "A question asks something and ends with a question mark. \"Where is the library?\" asks where.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "sentences"
@@ -2449,7 +2447,7 @@
       "favouritee"
     ],
     "correct": "favorite",
-    "fact": "The correct spelling is favorite. It means the one you like best. The final e in favorite is silent, and it makes the earlier vowel say its name.",
+    "fact": "The correct spelling is favorite. It means the one you like best. The last vowel in favorite is the short i in ship. You say it FAY-ver-it.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2721,7 +2719,7 @@
       "adjecctive"
     ],
     "correct": "adjective",
-    "fact": "The correct spelling is adjective. It means a word that describes a noun. The final e in adjective is silent, and it makes the earlier vowel say its name.",
+    "fact": "The correct spelling is adjective. It means a word that describes a noun. The last vowel in adjective is the short i in ship. You say it AD-jik-tiv.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -3217,7 +3215,7 @@
       "away"
     ],
     "correct": "dog",
-    "fact": "A noun names a person, place, or thing. In \"The dog slept.\", the noun is dog. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The dog slept.\", the noun is dog.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -3249,7 +3247,7 @@
       "away"
     ],
     "correct": "teacher",
-    "fact": "A noun names a person, place, or thing. In \"The teacher waved.\", the noun is teacher. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The teacher waved.\", the noun is teacher.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -3281,7 +3279,7 @@
       "away"
     ],
     "correct": "river",
-    "fact": "A noun names a person, place, or thing. In \"The river froze.\", the noun is river. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The river froze.\", the noun is river.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -3313,7 +3311,7 @@
       "away"
     ],
     "correct": "apple",
-    "fact": "A noun names a person, place, or thing. In \"The apple fell.\", the noun is apple. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The apple fell.\", the noun is apple.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -3345,7 +3343,7 @@
       "away"
     ],
     "correct": "farmer",
-    "fact": "A noun names a person, place, or thing. In \"The farmer planted.\", the noun is farmer. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The farmer planted.\", the noun is farmer.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -3377,7 +3375,7 @@
       "away"
     ],
     "correct": "bird",
-    "fact": "A noun names a person, place, or thing. In \"The bird sang.\", the noun is bird. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The bird sang.\", the noun is bird.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"

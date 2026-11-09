@@ -225,16 +225,16 @@
   },
   {
     "id": "g4-read-017",
-    "question": "Noah has a red cup and Vera has a blue cup, and the colors differ, but both cups hold milk. The passage gives you that information. How are the cups alike?",
+    "question": "Mia has a green bike and Leo has a black bike, but both bikes have a bell. The passage gives you that information. How are the bikes alike?",
     "type": "multiple",
     "options": [
-      "Both hold milk",
-      "Both cups are red",
-      "Both cups are empty",
-      "Both cups are hats"
+      "Both have a bell",
+      "Both bikes are green",
+      "Both bikes are broken",
+      "Both bikes are boats"
     ],
-    "correct": "Both hold milk",
-    "fact": "Comparing means finding likenesses. Both cups hold milk, even though the colors differ. The information in the passage supports this answer.",
+    "correct": "Both have a bell",
+    "fact": "Comparing means finding how things are alike. The colors differ, and both bikes have a bell.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -337,16 +337,16 @@
   },
   {
     "id": "g4-read-025",
-    "question": "Rosa wrote the chapters, and Vera drew every picture, including the hen on the cover. Those lines contain the information you need. Who is the illustrator?",
+    "question": "Sam wrote the story of the lighthouse. Tess painted the waves on every page. Who is the illustrator?",
     "type": "multiple",
     "options": [
-      "The printer only",
-      "Vera",
-      "The librarian",
-      "The book spine"
+      "Tess",
+      "Sam",
+      "The lighthouse",
+      "The printer"
     ],
-    "correct": "Vera",
-    "fact": "The illustrator creates the pictures. Vera drew them, and Rosa wrote the words. This answer comes from the information in the passage.",
+    "correct": "Tess",
+    "fact": "The illustrator makes the pictures. Tess painted the waves, and Sam wrote the story.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -417,16 +417,16 @@
   },
   {
     "id": "g4-read-030",
-    "question": "The chapter begins, I lost my hat, and I looked under the bed, and Ivy is that I, and we only hear what Ivy notices. A reader can find the information in these lines. Who is telling the story?",
+    "question": "The journal starts with the words I packed my flute. Ben is the one saying I, and we only hear what Ben sees. Who is telling the story?",
     "type": "multiple",
     "options": [
-      "No one",
-      "A hen who says she",
+      "Ben, using I",
+      "A narrator who says only she",
       "The printer",
-      "Ivy, using I"
+      "No one"
     ],
-    "correct": "Ivy, using I",
-    "fact": "First person uses I or we. Ivy is a character in the story and tells it. This answer comes from the information in the passage.",
+    "correct": "Ben, using I",
+    "fact": "The narrator uses I, and the passage says that I is Ben. Ben is telling the story.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -593,48 +593,48 @@
   },
   {
     "id": "g4-read-042",
-    "question": "The wind blew hard across the yard, and then the hat came off Luis. Nothing else touched the hat. The information sits in the passage itself. What made the hat come off?",
+    "question": "The branch snapped, and then the nest fell. No person touched the nest. What made the nest fall?",
     "type": "multiple",
     "options": [
-      "A hen sat down",
-      "The yard was green",
-      "The wind",
-      "The hat was blue"
+      "The branch snapped",
+      "A person shook it",
+      "The nest was empty",
+      "The wind had stopped"
     ],
-    "correct": "The wind",
-    "fact": "The cause is the reason something happens. The wind caused the hat to come off. The information in the passage supports this answer.",
+    "correct": "The branch snapped",
+    "fact": "The nest fell right after the branch snapped, and nobody touched it. The snap caused the fall.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-043",
-    "question": "The cover lists Hana as the person who wrote the words, and Seth drew the pictures and did not write the chapters. Those lines contain the information you need. Who is the author?",
+    "question": "The cover says the words are by Leo. Someone else drew the pictures. Who is the author?",
     "type": "multiple",
     "options": [
-      "The cover itself",
-      "Hana",
-      "The book shelf",
-      "The reader"
+      "Leo",
+      "The picture maker only",
+      "The cover cloth",
+      "The bookstore shelf"
     ],
-    "correct": "Hana",
-    "fact": "The author writes the text. The illustrator makes the pictures. Hana is the author. This answer comes from the information in the passage.",
+    "correct": "Leo",
+    "fact": "The author writes the words. The cover says the words are by Leo.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
   },
   {
     "id": "g4-read-044",
-    "question": "The wind blew hard across the yard, and then the hat came off Noah. Nothing else touched the hat. The passage gives you that information. What made the hat come off?",
+    "question": "Omar left the gate open, and the puppy ran into the yard. The gate had been shut. What let the puppy out?",
     "type": "multiple",
     "options": [
-      "The wind",
-      "The hat was blue",
-      "Noah found a dime",
-      "A hen sat down"
+      "The open gate",
+      "A closed window",
+      "The puppy bowl",
+      "A locked gate"
     ],
-    "correct": "The wind",
-    "fact": "The cause is the reason something happens. The wind caused the hat to come off. The information in the passage supports this answer.",
+    "correct": "The open gate",
+    "fact": "The gate was opened, and then the puppy ran out. The open gate is why the puppy got out.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -801,16 +801,16 @@
   },
   {
     "id": "g4-read-055",
-    "question": "Early in the tale, Seth hears a low rumble and sees a dark line on the horizon, and chapters later, the storm hits. The information sits in the passage itself. What was that early rumble?",
+    "question": "In chapter 1, Ada finds one wet boot by the door. In chapter 4, the river floods the road. What was that wet boot?",
     "type": "multiple",
     "options": [
-      "The title only",
-      "A glossary word",
-      "A hint about the later storm",
-      "The storm itself on page one"
+      "A hint about the later flood",
+      "The title of the book",
+      "Proof the flood cannot happen",
+      "The price of the boot"
     ],
-    "correct": "A hint about the later storm",
-    "fact": "Foreshadowing plants a hint so a later event feels earned. The rumble hints at the storm. The information in the passage supports this answer.",
+    "correct": "A hint about the later flood",
+    "fact": "A hint early in a story about a later event is foreshadowing. The wet boot comes before the flood.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -929,16 +929,16 @@
   },
   {
     "id": "g4-read-064",
-    "question": "The page lists steps to feed a dog: get the bowl, add food, and set it down, and it does not tell a joke or ask you to buy anything. The information sits in the passage itself. Why did the writer write it?",
+    "question": "The page shows how to fold a paper boat: fold in half, fold the corners, then open the middle. It does not ask you to buy paper. Why did the writer write it?",
     "type": "multiple",
     "options": [
-      "To hide the steps",
-      "To rhyme",
-      "To teach facts",
-      "To make you buy a hat"
+      "To teach the steps",
+      "To sell paper",
+      "To tell a joke only",
+      "To rhyme"
     ],
-    "correct": "To teach facts",
-    "fact": "The purpose to inform is to teach or explain. These steps explain how to feed a dog. The information in the passage supports this answer.",
+    "correct": "To teach the steps",
+    "fact": "The writer lists steps so the reader can fold a boat. The purpose is to teach how.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -993,16 +993,16 @@
   },
   {
     "id": "g4-read-069",
-    "question": "Owen writes, Soup is the best lunch, and the next line says soup is a food, which can be checked. Those lines contain the information you need. Which line is an opinion?",
+    "question": "The sign says, Blue is the best color, and the next line says blue is a color you can see. Which line is an opinion?",
     "type": "multiple",
     "options": [
-      "A cup is a cup",
-      "Soup is the best lunch",
-      "The pot is on the stove",
-      "Lunch is a meal"
+      "Blue is the best color",
+      "Blue is a color",
+      "The sign is a sign",
+      "Blue can be seen"
     ],
-    "correct": "Soup is the best lunch",
-    "fact": "An opinion is a belief or judgment. It cannot be checked the way a fact can. Best lunch is an opinion. This answer comes from the information in the passage.",
+    "correct": "Blue is the best color",
+    "fact": "An opinion says what someone believes, such as best. That blue is a color can be checked, so it is a fact.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1025,16 +1025,16 @@
   },
   {
     "id": "g4-read-071",
-    "question": "Maya meets the word creek and turns to the list at the back of the book, and the list says, creek: a small stream. The passage gives you that information. What is that list?",
+    "question": "Sam does not know the word harbor. The list at the back says, harbor: a safe place for boats. What is that list?",
     "type": "multiple",
     "options": [
       "A glossary",
-      "The cover art",
-      "A cast list",
-      "A rhyme scheme"
+      "A poem",
+      "A comic",
+      "The title"
     ],
     "correct": "A glossary",
-    "fact": "A glossary is a list of key words and meanings, often at the back of a book. The information in the passage supports this answer.",
+    "fact": "A glossary lists words and their meanings. This list tells what harbor means.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1057,16 +1057,16 @@
   },
   {
     "id": "g4-read-073",
-    "question": "The book tells the true life of a pilot, from childhood to the first flight, and Eli wrote it. The pilot did not. The information sits in the passage itself. What kind of book is it?",
+    "question": "This book follows a real gardener from her first seed to the park she planted. Her grandson wrote the book. What kind of book is it?",
     "type": "multiple",
     "options": [
-      "A joke book",
-      "A blank notebook",
       "A biography",
-      "A made-up fairy tale"
+      "A fairy tale",
+      "A spelling list",
+      "A story about a dragon"
     ],
     "correct": "A biography",
-    "fact": "A biography is a life story written by another person. Eli wrote this one. The information in the passage supports this answer.",
+    "fact": "A biography tells the true life of a real person and is written by someone else. The grandson wrote about the gardener.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1137,16 +1137,16 @@
   },
   {
     "id": "g4-read-078",
-    "question": "Rain hit the roof in sheets, and Eli said it was raining cats and dogs, but no animals fell from the sky. A reader can find the information in these lines. What did Eli mean?",
+    "question": "Dad said the math test was a piece of cake, but there was no cake on the desk. What did Dad mean?",
     "type": "multiple",
     "options": [
-      "Cats are the author",
-      "Pets are falling",
-      "The roof is a pet shop",
-      "It is raining hard"
+      "The test was easy",
+      "The test was a dessert",
+      "The desk is a bakery",
+      "The test was canceled"
     ],
-    "correct": "It is raining hard",
-    "fact": "An idiom does not mean what the separate words say. Raining cats and dogs means hard rain. This answer comes from the information in the passage.",
+    "correct": "The test was easy",
+    "fact": "A piece of cake is an idiom. It means the job is easy. Dad was not talking about real cake.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1265,32 +1265,32 @@
   },
   {
     "id": "g4-read-089",
-    "question": "Nina and Noah both want the same last apple, and they reach for it at the same time and neither lets go. A reader can find the information in these lines. What is the conflict?",
+    "question": "Tess wants to play inside. Cole wants to play outside. They will not pick the same place. What is the conflict?",
     "type": "multiple",
     "options": [
-      "It is noon",
-      "Apples grow on trees",
-      "The apple is red",
-      "They both want the last apple"
+      "They want different places to play",
+      "They both want to sleep",
+      "They agree at once",
+      "They have no game"
     ],
-    "correct": "They both want the last apple",
-    "fact": "A conflict can be a problem between characters. They both want the last apple. This answer comes from the information in the passage.",
+    "correct": "They want different places to play",
+    "fact": "A conflict is a problem between characters. Tess and Cole want different places.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-090",
-    "question": "The page says Hana lost a hat and looked under the bed, and the teller is not a character saying I. Those lines contain the information you need. How is this story told?",
+    "question": "The page says Wes lost a glove and looked under the porch. The teller does not say I. How is this story told?",
     "type": "multiple",
     "options": [
-      "By a list of rhymes",
-      "By someone who says Hana or she or he",
-      "By the glossary",
-      "By a caption only"
+      "By someone outside the story",
+      "By Wes saying I",
+      "By the glove",
+      "With no words"
     ],
-    "correct": "By someone who says Hana or she or he",
-    "fact": "Third person uses he, she, they, or a name. The storyteller is not a character saying I. This answer comes from the information in the passage.",
+    "correct": "By someone outside the story",
+    "fact": "The teller says Wes, not I. A narrator outside the story is telling it.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -1361,64 +1361,64 @@
   },
   {
     "id": "g4-read-095",
-    "question": "The story is made up, but Seth loses a homework page at a real kind of school, and no magic happens. The information sits in the passage itself. What kind of fiction is it?",
+    "question": "The story is made up, but the girl misses the school bus and walks to a real kind of school. Nothing magic happens. What kind of fiction is it?",
     "type": "multiple",
     "options": [
-      "A book of owl facts",
-      "A spell book",
       "Realistic fiction",
-      "A myth about a sky goat"
+      "A myth about gods",
+      "A tale with a spell",
+      "A science report"
     ],
     "correct": "Realistic fiction",
-    "fact": "Realistic fiction is invented, yet the events could happen. A lost homework page is realistic fiction. The information in the passage supports this answer.",
+    "fact": "Realistic fiction is made up, and it could happen in real life. Missing the bus could happen, and there is no magic.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-096",
-    "question": "One chapter says, I lost my hat, so a character is telling it, and a later chapter says, She lost her hat, and the teller is outside the story. A reader can find the information in these lines. What changes?",
+    "question": "Chapter 1 says, I dropped the oar. Chapter 2 says, He dropped the oar, and the teller is not in the boat. What changes?",
     "type": "multiple",
     "options": [
+      "Who is telling the story",
+      "The color of the oar",
       "The price of the book",
-      "The color of the hat",
-      "The page size",
-      "Who is telling the story"
+      "The size of the page"
     ],
     "correct": "Who is telling the story",
-    "fact": "Point of view is who tells the story. First person uses I. Third person uses he, she, or they. That choice changes what readers know. This answer comes from the information in the passage.",
+    "fact": "Chapter 1 uses I, so a character tells it. Chapter 2 uses he, so the teller is outside the story. The point of view changes.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-097",
-    "question": "The cover lists Maya as the person who wrote the words, and Hana drew the pictures and did not write the chapters. The passage gives you that information. Who is the author?",
+    "question": "The front page says, written by Priya. The photos are by the museum. Who is the author?",
     "type": "multiple",
     "options": [
-      "Maya",
-      "Hana",
-      "The cover itself",
-      "The book shelf"
+      "Priya",
+      "The museum camera",
+      "The paper of the page",
+      "A person who only took photos"
     ],
-    "correct": "Maya",
-    "fact": "The author writes the text. The illustrator makes the pictures. Maya is the author. The information in the passage supports this answer.",
+    "correct": "Priya",
+    "fact": "The author is the person who wrote the words. Priya wrote the book, and the museum took the photos.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-098",
-    "question": "A claim that the path is icy needs support, and the page says Owen slides and grabs the rail. Those lines contain the information you need. What should a careful reader match to that claim?",
+    "question": "A report says the pond froze. The next sentence says Nico stepped on the ice and it held. What should a careful reader match to the claim that the pond froze?",
     "type": "multiple",
     "options": [
-      "The color of the rail",
-      "The line that says Owen slides",
-      "A snack the author likes",
-      "A line about a sunny beach"
+      "The sentence that Nico stepped on the ice",
+      "A sentence about a warm beach",
+      "The color of the report cover",
+      "A snack the writer likes"
     ],
-    "correct": "The line that says Owen slides",
-    "fact": "A reason should be backed by evidence in the text. The line about sliding fits the claim. This answer comes from the information in the passage.",
+    "correct": "The sentence that Nico stepped on the ice",
+    "fact": "Evidence is a detail that supports a claim. Ice that holds Nico supports the claim that the pond froze.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1441,16 +1441,16 @@
   },
   {
     "id": "g4-read-100",
-    "question": "Eli could not see the dark path and stopped, and Jon shared a lamp, and they walked on. A reader can find the information in these lines. How is the problem fixed?",
+    "question": "The room was dark. Ada opened the curtain, and then she could read. How is the problem fixed?",
     "type": "multiple",
     "options": [
-      "They turned back",
-      "Eli closed both eyes",
-      "The path got darker",
-      "Jon shared a lamp"
+      "Ada opened the curtain",
+      "Ada closed her eyes",
+      "The book hid itself",
+      "The room stayed dark"
     ],
-    "correct": "Jon shared a lamp",
-    "fact": "The solution is how the trouble is fixed. Sharing the lamp lets them see the path. This answer comes from the information in the passage.",
+    "correct": "Ada opened the curtain",
+    "fact": "The solution is how the problem is fixed. Opening the curtain lets Ada read.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1473,32 +1473,32 @@
   },
   {
     "id": "g4-read-102",
-    "question": "Owen reads a book of true facts about owls, and it explains what real owls eat and where they nest. It does not invent a talking owl. Those lines contain the information you need. What kind of book is it?",
+    "question": "Priya reads a book of true facts about bridges. It tells what real bridges are made of. It does not invent a talking bridge. What kind of book is it?",
     "type": "multiple",
     "options": [
-      "A joke list",
       "Nonfiction",
-      "A dragon poem",
-      "A made-up play"
+      "A fairy tale",
+      "A myth",
+      "A cartoon with a talking bridge"
     ],
     "correct": "Nonfiction",
-    "fact": "Nonfiction shares real information. A fact book about owls is nonfiction. This answer comes from the information in the passage.",
+    "fact": "Nonfiction explains real things. This book gives facts about real bridges.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-103",
-    "question": "The story follows a lost kite, but the bigger lesson shows up again and again, and friends tell the truth, and that is how the kite is found. The information sits in the passage itself. What is the theme?",
+    "question": "The story is about a broken wagon. Again and again, neighbors share tools, and that is how the wagon is fixed. What is the theme?",
     "type": "multiple",
     "options": [
-      "Kites are always red",
-      "The shop on the corner",
-      "Friends tell the truth",
-      "How to build a kite"
+      "Neighbors can help one another",
+      "Wagons are always red",
+      "How to buy a wagon",
+      "Tools cost one dollar"
     ],
-    "correct": "Friends tell the truth",
-    "fact": "The main idea can be a lost kite. The theme is the bigger lesson: friends tell the truth. The information in the passage supports this answer.",
+    "correct": "Neighbors can help one another",
+    "fact": "The theme is the bigger lesson. The wagon is the story, and the lesson is that neighbors help.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1521,16 +1521,16 @@
   },
   {
     "id": "g4-read-105",
-    "question": "Jon meets the word creek and turns to the list at the back of the book, and the list says, creek: a small stream. The passage gives you that information. What is that list?",
+    "question": "The word orbit is in bold. At the back, the book says, orbit: the path a planet follows. What is that list?",
     "type": "multiple",
     "options": [
       "A glossary",
-      "The cover art",
-      "A cast list",
-      "A rhyme scheme"
+      "A list of page numbers only",
+      "The title",
+      "A rhyme"
     ],
     "correct": "A glossary",
-    "fact": "A glossary is a list of key words and meanings, often at the back of a book. The information in the passage supports this answer.",
+    "fact": "A glossary gives the meaning of a word. This entry tells what orbit means.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -1569,48 +1569,48 @@
   },
   {
     "id": "g4-read-110",
-    "question": "Nina wrote the chapters, and Luis drew every picture, including the hen on the cover. The information sits in the passage itself. Who is the illustrator?",
+    "question": "The map in the back of the book was drawn by Cole. Ruth wrote the chapter about rivers. Who is the illustrator?",
     "type": "multiple",
     "options": [
-      "The librarian",
-      "The book spine",
-      "Luis",
-      "Nina"
+      "Cole",
+      "Ruth",
+      "The river",
+      "The book spine"
     ],
-    "correct": "Luis",
-    "fact": "The illustrator creates the pictures. Luis drew them, and Nina wrote the words. The information in the passage supports this answer.",
+    "correct": "Cole",
+    "fact": "Cole drew the map, so Cole is the illustrator. Ruth wrote the words.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-111",
-    "question": "Hana and Seth both want the same last apple, and they reach for it at the same time and neither lets go. Those lines contain the information you need. What is the conflict?",
+    "question": "One sister wants the window open. The other wants it shut. Both keep a hand on the latch. What is the conflict?",
     "type": "multiple",
     "options": [
-      "The apple is red",
-      "They both want the last apple",
-      "Hana has a coat",
-      "It is noon"
+      "They disagree about the window",
+      "They both want it open",
+      "They leave the room happy",
+      "The latch is broken off"
     ],
-    "correct": "They both want the last apple",
-    "fact": "A conflict can be a problem between characters. They both want the last apple. This answer comes from the information in the passage.",
+    "correct": "They disagree about the window",
+    "fact": "The conflict is the struggle. The sisters want opposite things with the window.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
   },
   {
     "id": "g4-read-112",
-    "question": "Jon reads the page smoothly, in phrases, and with feeling, and Jon does not stop to sound every letter. The passage gives you that information. What reading skill is that?",
+    "question": "Ruth reads the paragraph in groups of words, and her voice matches the end marks. She does not sound out every letter. What reading skill is that?",
     "type": "multiple",
     "options": [
       "Reading smoothly",
       "Skipping the page",
-      "Counting only the pictures",
-      "Reading with no feeling on purpose"
+      "Guessing without looking",
+      "Copying the pictures only"
     ],
     "correct": "Reading smoothly",
-    "fact": "Fluency means reading accurately, in phrases, with expression, not one stuck letter at a time. The information in the passage supports this answer.",
+    "fact": "Reading smoothly means phrases and expression, not stopping at every letter. Ruth is doing that.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1633,32 +1633,32 @@
   },
   {
     "id": "g4-read-114",
-    "question": "Rosa reads the page smoothly, in phrases, and with feeling, and Rosa does not stop to sound every letter. The information sits in the passage itself. What reading skill is that?",
+    "question": "Omar pauses at the periods and lets his voice rise for the questions. He keeps going in phrases. What reading skill is that?",
     "type": "multiple",
     "options": [
-      "Reading with no feeling on purpose",
-      "Tearing the book",
-      "Reading smoothly",
-      "Skipping the page"
+      "Reading with expression",
+      "Skipping every period",
+      "Reading only the pictures",
+      "Saying one letter at a time"
     ],
-    "correct": "Reading smoothly",
-    "fact": "Fluency means reading accurately, in phrases, with expression, not one stuck letter at a time. The information in the passage supports this answer.",
+    "correct": "Reading with expression",
+    "fact": "Expression means the voice follows the marks on the page. Omar pauses and lets his voice rise.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-115",
-    "question": "A claim that the path is icy needs support, and the page says Owen slides and grabs the rail. Those lines contain the information you need. Keep your eyes on this passage. What should a careful reader match to that claim?",
+    "question": "The guide claims the trail is steep. The next line says hikers use both hands on the rocks. What supports the claim?",
     "type": "multiple",
     "options": [
-      "The color of the rail",
-      "The line that says Owen slides",
-      "A snack the author likes",
-      "A line about a sunny beach"
+      "The line that hikers use both hands",
+      "A line about a flat sidewalk",
+      "The price of boots",
+      "The font of the guide"
     ],
-    "correct": "The line that says Owen slides",
-    "fact": "A reason should be backed by evidence in the text. The line about sliding fits the claim. This answer comes from the information in the passage.",
+    "correct": "The line that hikers use both hands",
+    "fact": "Using both hands on the rocks supports the claim that the trail is steep.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1681,32 +1681,32 @@
   },
   {
     "id": "g4-read-117",
-    "question": "The first line says, Bees need flowers, and the lines after it tell about pollen, hives, and honey, and they all support that point. A reader can find the information in these lines. What is the main idea?",
+    "question": "The first line says, Beavers build with sticks. The lines after it tell about dams, ponds, and lodges, and they all support that point. What is the main idea?",
     "type": "multiple",
     "options": [
-      "Bees do not need flowers",
-      "Pollen is a tiny word",
-      "Hives are only a color",
-      "Bees need flowers"
+      "Beavers build with sticks",
+      "Beavers do not build",
+      "Ponds are a kind of hat",
+      "Dams are only a color"
     ],
-    "correct": "Bees need flowers",
-    "fact": "A topic sentence often states the main idea. Here the point is that bees need flowers. This answer comes from the information in the passage.",
+    "correct": "Beavers build with sticks",
+    "fact": "The main idea is the point the other lines support. Dams, ponds, and lodges support that beavers build.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-119",
-    "question": "First Owen planted a seed by the step, and next the rain came, and then a sprout showed. Those events make the story. Those lines contain the information you need. What is the plot?",
+    "question": "First, Lila lost the house key. Next, she checked her pocket. Then the key was in the pocket. What is the plot?",
     "type": "multiple",
     "options": [
-      "The color of the cover",
-      "Owen planted a seed, rain came, and a sprout showed",
-      "How many pages are in the book",
-      "The name of the shop"
+      "Lila lost a key and found it in her pocket",
+      "Lila never looked",
+      "The pocket was a river",
+      "The key stayed lost"
     ],
-    "correct": "Owen planted a seed, rain came, and a sprout showed",
-    "fact": "The plot is the chain of events. Planting, rain, and the sprout are the plot. This answer comes from the information in the passage.",
+    "correct": "Lila lost a key and found it in her pocket",
+    "fact": "The plot is the main events in order. Lila lost the key and found it in her pocket.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -1745,48 +1745,48 @@
   },
   {
     "id": "g4-read-122",
-    "question": "The chapter shows Eli running to the park, finding Jon, and walking home, and a long retell would keep every step. A reader can find the information in these lines. Which line is a summary?",
+    "question": "The chapter shows Lila packing a bag, riding the bus, and hugging Nana. Which line is a summary?",
     "type": "multiple",
     "options": [
-      "A copy of every sentence",
-      "The park has 12 trees, a red bench, and a bell",
-      "Eli flew to the moon and stayed there",
-      "Eli met Jon at the park and went home"
+      "Lila rode the bus to Nana",
+      "Lila counted every tree",
+      "The bus ticket was blue",
+      "Lila never left home"
     ],
-    "correct": "Eli met Jon at the park and went home",
-    "fact": "A summary stays short and keeps the main events. It leaves out tiny steps. This answer comes from the information in the passage.",
+    "correct": "Lila rode the bus to Nana",
+    "fact": "A summary is short and keeps the important parts. The bus ride to Nana covers the trip.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-123",
-    "question": "Noah wants the grapes on the vine, and the grapes hang too high, and Noah cannot reach them. The passage gives you that information. What is the problem?",
+    "question": "The tent zipper is stuck, and rain is already spotting the sleeping bags. The passage gives you that information. What is the problem?",
     "type": "multiple",
     "options": [
-      "The grapes are too high",
-      "The grapes are purple",
-      "Noah has a hat",
-      "A hen is in a nest"
+      "The zipper is stuck",
+      "The bags are brand new",
+      "The sun is shining",
+      "The tent is already dry"
     ],
-    "correct": "The grapes are too high",
-    "fact": "The problem is the trouble in the story. The grapes are too high for Noah to reach. The information in the passage supports this answer.",
+    "correct": "The zipper is stuck",
+    "fact": "The problem is the trouble in the story. The zipper is stuck while the rain starts. The passage says that.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-124",
-    "question": "The chapter shows Hana running to the park, finding Seth, and walking home, and a long retell would keep every step. Those lines contain the information you need. Which line is a summary?",
+    "question": "The chapter shows Ben mixing paint, painting the fence, and rinsing the brush. Which line is a summary?",
     "type": "multiple",
     "options": [
-      "Hana flew to the moon and stayed there",
-      "Hana met Seth at the park and went home",
-      "Only the first word of the chapter",
-      "A copy of every sentence"
+      "Ben painted the fence",
+      "Ben bought a horse",
+      "The brush had twelve bristles",
+      "Ben never opened the paint"
     ],
-    "correct": "Hana met Seth at the park and went home",
-    "fact": "A summary stays short and keeps the main events. It leaves out tiny steps. This answer comes from the information in the passage.",
+    "correct": "Ben painted the fence",
+    "fact": "A summary keeps the main event. Ben painted the fence. A bristle count is only a small detail.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1809,32 +1809,32 @@
   },
   {
     "id": "g4-read-126",
-    "question": "Ivy slammed the book shut, crossed both arms, and would not smile, and the page does not name the feeling. A reader can find the information in these lines. How does Ivy feel?",
+    "question": "Leo's shoulders dropped, and he pushed the cake away without taking a bite. The page does not name the feeling. How does Leo feel?",
     "type": "multiple",
     "options": [
-      "Ready to sing",
-      "Joyful",
-      "Asleep",
-      "Upset"
+      "Unhappy",
+      "Eager to eat the cake",
+      "Fast asleep",
+      "Proud of the cake"
     ],
-    "correct": "Upset",
-    "fact": "Inference uses clues. The slam and the crossed arms show that Ivy is upset. This answer comes from the information in the passage.",
+    "correct": "Unhappy",
+    "fact": "Dropped shoulders and pushing food away are clues. A reader can infer that Leo is unhappy.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-127",
-    "question": "The chapter shows Jon running to the park, finding Owen, and walking home, and a long retell would keep every step. The passage gives you that information. Which line is a summary?",
+    "question": "The chapter shows June checking the sky, opening an umbrella, and walking to school. Which line is a summary?",
     "type": "multiple",
     "options": [
-      "Jon met Owen at the park and went home",
-      "The park has 12 trees, a red bench, and a bell",
-      "Jon flew to the moon and stayed there",
-      "Only the first word of the chapter"
+      "June used an umbrella on the way to school",
+      "June stayed in bed",
+      "The umbrella tag was torn",
+      "June flew to school"
     ],
-    "correct": "Jon met Owen at the park and went home",
-    "fact": "A summary stays short and keeps the main events. It leaves out tiny steps. The information in the passage supports this answer.",
+    "correct": "June used an umbrella on the way to school",
+    "fact": "A summary tells the important part in a short line. June walked to school with an umbrella.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1873,48 +1873,48 @@
   },
   {
     "id": "g4-read-130",
-    "question": "A photo shows a nest, and the line under it says, This nest is in an oak, and the line sits with the photo, not in the story. The passage gives you that information. What does that line do?",
+    "question": "A picture shows a red barn. The words under it say, This barn is in Iowa, and those words are not part of the story. What do those words do?",
     "type": "multiple",
     "options": [
-      "It tells about the photo",
-      "It is the title of the book",
-      "It is a rhyme",
-      "It hides the photo"
+      "They tell about the picture",
+      "They are the page number",
+      "They are a rhyme",
+      "They hide the picture"
     ],
-    "correct": "It tells about the photo",
-    "fact": "A caption explains a photo, map, or diagram. This caption says the nest is in an oak. The information in the passage supports this answer.",
+    "correct": "They tell about the picture",
+    "fact": "A caption tells about the picture it sits with. These words say where the barn is.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
   },
   {
     "id": "g4-read-131",
-    "question": "A fox and a hen talk through the tale, and the last line states the lesson, Tell the truth. A reader can find the information in these lines. What kind of tale often has animal characters and a lesson?",
+    "question": "A crow and a fox speak to each other. The last line says, Do not trust flattery. What kind of tale often has animal characters and a lesson?",
     "type": "multiple",
     "options": [
-      "A photo caption only",
-      "A bus map",
-      "A word list",
-      "A fable"
+      "A fable",
+      "A news article",
+      "A dictionary",
+      "A timetable"
     ],
     "correct": "A fable",
-    "fact": "A fable often uses animal characters to teach a moral. The last line is that lesson. This answer comes from the information in the passage.",
+    "fact": "A fable often uses talking animals and ends with a lesson. This tale does both.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-133",
-    "question": "The chapter begins, I lost my hat, and I looked under the bed, and Hana is that I, and we only hear what Hana notices. Those lines contain the information you need. Who is telling the story?",
+    "question": "The chapter starts, I tied my skates. Lila is the one saying I, and the chapter never shows a thought she cannot see. Who is telling the story?",
     "type": "multiple",
     "options": [
-      "The printer",
-      "Hana, using I",
-      "A narrator who says only she",
+      "Lila, using I",
+      "The skate shop",
+      "A narrator who says only he",
       "No one"
     ],
-    "correct": "Hana, using I",
-    "fact": "First person uses I or we. Hana is a character in the story and tells it. This answer comes from the information in the passage.",
+    "correct": "Lila, using I",
+    "fact": "The teller uses I, and that person is Lila. We only know what Lila can see.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -1937,16 +1937,16 @@
   },
   {
     "id": "g4-read-136",
-    "question": "Seth reads a made-up tale about a talking goat who opens a shop, and the goat never lived, and the events were invented. The information sits in the passage itself. What kind of story is it?",
+    "question": "Priya read a story about a pencil that sings in the choir. Pencils do not sing. What kind of story is it?",
     "type": "multiple",
     "options": [
-      "A math page",
-      "A phone book",
       "Fiction",
-      "A true news report"
+      "A news report",
+      "A bus schedule",
+      "A chart of real pencils"
     ],
     "correct": "Fiction",
-    "fact": "Fiction is invented storytelling. A talking goat who never lived is fiction. The information in the passage supports this answer.",
+    "fact": "Fiction is made up. A singing pencil is not a news report about a real pencil.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -1969,16 +1969,16 @@
   },
   {
     "id": "g4-read-138",
-    "question": "Maya reads a book of true facts about owls, and it explains what real owls eat and where they nest. It does not invent a talking owl. The passage gives you that information. What kind of book is it?",
+    "question": "The chapter gives checked facts about honeybees, including how many eyes a real bee has. No bee in the chapter talks. What kind of book is it?",
     "type": "multiple",
     "options": [
       "Nonfiction",
-      "A fairy tale",
-      "A joke list",
-      "A dragon poem"
+      "Fantasy",
+      "A fable",
+      "A joke book of talking bees"
     ],
     "correct": "Nonfiction",
-    "fact": "Nonfiction shares real information. A fact book about owls is nonfiction. The information in the passage supports this answer.",
+    "fact": "Nonfiction tells facts about real things. A chapter of checked bee facts is nonfiction.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2017,64 +2017,64 @@
   },
   {
     "id": "g4-read-fill001",
-    "question": "The story follows a lost kite, but the bigger lesson shows up again and again, and friends tell the truth, and that is how the kite is found. The passage gives you that information. Stay with these lines. What is the theme?",
+    "question": "A boy keeps the money he found on the step, and later he is sorry. The story keeps returning to telling the truth. What is the theme?",
     "type": "multiple",
     "options": [
-      "Friends tell the truth",
-      "How to build a kite",
-      "The price of string",
-      "Kites are always red"
+      "Tell the truth",
+      "Keep what you find and hide it",
+      "Steps are for running",
+      "Money is a toy"
     ],
-    "correct": "Friends tell the truth",
-    "fact": "The main idea can be a lost kite. The theme is the bigger lesson: friends tell the truth. The information in the passage supports this answer.",
+    "correct": "Tell the truth",
+    "fact": "The theme is the lesson that shows up again. This story keeps coming back to telling the truth.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-fill002",
-    "question": "The chapter begins, I lost my hat, and I looked under the bed, and Hana is that I, and we only hear what Hana notices. Those lines contain the information you need. This passage is the whole text. Who is telling the story?",
+    "question": "The chapter starts, I found a smooth stone. Wes is the one saying I, and readers learn only what he notices on the path. Who is telling the story?",
     "type": "multiple",
     "options": [
-      "The printer",
-      "Hana, using I",
-      "A narrator who says only she",
-      "No one"
+      "Wes, using I",
+      "The stone",
+      "A narrator who says only they",
+      "The printer"
     ],
-    "correct": "Hana, using I",
-    "fact": "First person uses I or we. Hana is a character in the story and tells it. This answer comes from the information in the passage.",
+    "correct": "Wes, using I",
+    "fact": "The teller uses I, and the passage says that person is Wes.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-fill003",
-    "question": "Luis picks up one mug and it is hot, and Nina picks up the other mug and it is cold. The information sits in the passage itself. Nothing outside these lines matters. How are the mugs different?",
+    "question": "The morning bus was full. The afternoon bus had many empty seats. How are the buses different?",
     "type": "multiple",
     "options": [
-      "Both are books",
-      "They are the same heat",
-      "One is hot and one is cold",
-      "Both are hot"
+      "One is full and one has empty seats",
+      "Both are empty",
+      "Both are boats",
+      "They are the same bus at the same time"
     ],
-    "correct": "One is hot and one is cold",
-    "fact": "Contrast means finding differences. One mug is hot and the other is cold. The information in the passage supports this answer.",
+    "correct": "One is full and one has empty seats",
+    "fact": "To compare is to notice what is not the same. One bus is full, and the other has empty seats.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-fill004",
-    "question": "A photo shows a nest, and the line under it says, This nest is in an oak, and the line sits with the photo, not in the story. A reader can find the information in these lines. What does that line do?",
+    "question": "Under a photo of a bridge, a line says, Workers finished this bridge in May. The line is not in the story. What does that line do?",
     "type": "multiple",
     "options": [
-      "It is the page number",
-      "It is the title of the book",
-      "It is a rhyme",
-      "It tells about the photo"
+      "It tells about the photo",
+      "It is a spelling word",
+      "It is the title of a song",
+      "It hides the photo"
     ],
     "correct": "It tells about the photo",
-    "fact": "A caption explains a photo, map, or diagram. This caption says the nest is in an oak. This answer comes from the information in the passage.",
+    "fact": "Words placed with a photo to tell about it are a caption. This line says when the bridge was finished.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2097,32 +2097,32 @@
   },
   {
     "id": "g4-read-fill006",
-    "question": "A howling wind moves through an empty street, and Vera stands alone under one dim lamp. No one else is there. Those lines contain the information you need. How might the reader feel?",
+    "question": "The cabin lights go out, and a floorboard creaks in the hall. Nico holds still. How might the reader feel?",
     "type": "multiple",
     "options": [
-      "Sleepy at a picnic",
       "Uneasy",
-      "Proud of a prize",
-      "The street feels glad"
+      "Sure everyone is safe",
+      "Ready to laugh",
+      "Sure it is a bright beach"
     ],
     "correct": "Uneasy",
-    "fact": "Mood is the feeling created in the reader, not the weather itself feeling an emotion. This scene can feel uneasy. This answer comes from the information in the passage.",
+    "fact": "A dark cabin and a creak can make a reader feel uneasy. The passage does not say the moment is funny or safe.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-fill007",
-    "question": "The story follows a lost kite, but the bigger lesson shows up again and again, and friends tell the truth, and that is how the kite is found. The information sits in the passage itself. This passage is the whole text. What is the theme?",
+    "question": "The team loses the first race. They practice, and they try once more. The ending praises not giving up. What is the theme?",
     "type": "multiple",
     "options": [
-      "Kites are always red",
-      "The shop on the corner",
-      "Friends tell the truth",
-      "How to build a kite"
+      "Keep trying",
+      "Winning is the only point",
+      "Practice is useless",
+      "Races are only for cars"
     ],
-    "correct": "Friends tell the truth",
-    "fact": "The main idea can be a lost kite. The theme is the bigger lesson: friends tell the truth. The information in the passage supports this answer.",
+    "correct": "Keep trying",
+    "fact": "The theme is the bigger message. This story praises trying again after a loss.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2161,48 +2161,48 @@
   },
   {
     "id": "g4-read-fill010",
-    "question": "Seth has to cross the creek before dark, and the water is fast, and there is no bridge. The information sits in the passage itself. What is the challenge Seth faces?",
+    "question": "June's kite string is wrapped around a high oak branch, and the kite is stuck. What is the challenge June faces?",
     "type": "multiple",
     "options": [
-      "A bird can fly",
-      "The sky is clear",
-      "Crossing the fast creek",
-      "The creek is pretty"
+      "Getting the kite out of the tree",
+      "Picking a new color",
+      "Buying a car",
+      "The kite is on the ground"
     ],
-    "correct": "Crossing the fast creek",
-    "fact": "The conflict is the challenge a character faces. Seth must cross the fast creek. The information in the passage supports this answer.",
+    "correct": "Getting the kite out of the tree",
+    "fact": "The challenge is the trouble in the story. June's kite is stuck in the tree.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-fill011",
-    "question": "Vera reads a book of true facts about owls, and it explains what real owls eat and where they nest. It does not invent a talking owl. Those lines contain the information you need. What kind of book is it?",
+    "question": "Omar reads a page that explains how a real volcano sends out ash. The page names a volcano that exists. It does not add a dragon. What kind of book is it?",
     "type": "multiple",
     "options": [
-      "A joke list",
       "Nonfiction",
-      "A dragon poem",
-      "A made-up play"
+      "A legend",
+      "A fantasy",
+      "A made-up diary of a dragon"
     ],
     "correct": "Nonfiction",
-    "fact": "Nonfiction shares real information. A fact book about owls is nonfiction. This answer comes from the information in the passage.",
+    "fact": "Nonfiction explains real things. This page explains a real volcano and does not add a dragon.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g4-read-fill012",
-    "question": "Dark clouds filled the sky, and the wind picked up, and Maya had no coat and was still far from home. The passage gives you that information. Stay with these lines. What might happen next?",
+    "question": "The oven timer rings, and the kitchen smells like bread. Mom reaches for a mitt. What might happen next?",
     "type": "multiple",
     "options": [
-      "Rain may fall",
-      "The sun will bake a cake",
-      "Maya will fly",
-      "The clouds will sing"
+      "Mom will take the bread out",
+      "The oven will become a boat",
+      "The bread will do homework",
+      "Snow will fill the oven"
     ],
-    "correct": "Rain may fall",
-    "fact": "Predicting means using clues to guess what may happen next. The clouds point to rain. The information in the passage supports this answer.",
+    "correct": "Mom will take the bread out",
+    "fact": "A prediction uses clues. The timer, the smell of bread, and the mitt suggest Mom will take the bread out.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2225,16 +2225,16 @@
   },
   {
     "id": "g4-read-fill014",
-    "question": "The page lists steps to feed a dog: get the bowl, add food, and set it down, and it does not tell a joke or ask you to buy anything. The information sits in the passage itself. Keep your eyes on this passage. Why did the writer write it?",
+    "question": "A poster says, Bring cans for the food drive on Friday, and it tells the place and the time. Why did the writer write it?",
     "type": "multiple",
     "options": [
-      "To hide the steps",
-      "To rhyme",
-      "To teach facts",
-      "To make you buy a hat"
+      "To ask people to help",
+      "To teach fish facts",
+      "To tell a joke",
+      "To label a map key"
     ],
-    "correct": "To teach facts",
-    "fact": "The purpose to inform is to teach or explain. These steps explain how to feed a dog. The information in the passage supports this answer.",
+    "correct": "To ask people to help",
+    "fact": "The poster asks people to bring cans on Friday. The purpose is to persuade them to help.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"

@@ -71,3 +71,7 @@ Checked the 28 questions that differ from `origin/question-bank/wrong-fact-pilot
 
 - `g4-eng-027` asks what an idiom is. The fact defined literal language. It now says an idiom does not mean the words by themselves, and “Break a leg” means good luck. Idioms are on the grade 4 reading page cited above.
 - `g4-eng-127` asks what a run-on is. The fact defined a complete sentence. It now says a run-on joins two sentences the wrong way, and they need a period, or a comma with and or but. The grade 4 language page names run-on sentences. It does not name a semicolon, so the fact does not use one.
+
+## Nightly pass, 9 November 2026
+
+`g4-eng-022` asks which sentence is correct. The choices included "we Went to the Park." and "We went to the park." Grading ignores capitals unless the question is about capital letters, so both choices counted as right. The choices also included "A letter" and "A number". The item now has four sentences. Only "We went to the park." grades as correct. The other three miss a capital, a period, or the word order.
