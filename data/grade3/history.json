@@ -1202,7 +1202,7 @@
   },
   {
     "id": "g3-hist-080",
-    "question": "Who was an inventor of the battery and the light bulb?",
+    "question": "Who made a rechargeable battery that lasted a long time?",
     "type": "multiple",
     "options": [
       "Alexander Graham Bell",
@@ -1211,7 +1211,7 @@
       "George Washington Carver"
     ],
     "correct": "Thomas Edison",
-    "fact": "Thomas Edison was an inventor of the battery and the light bulb.",
+    "fact": "Alessandro Volta made the first battery. Thomas Edison later built a better, rechargeable one.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "us"
