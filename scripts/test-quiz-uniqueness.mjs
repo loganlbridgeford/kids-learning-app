@@ -273,7 +273,53 @@ function grade4BankProblems() {
   return problems;
 }
 
+const GRADE4_WORDING = [
+  { subject: 'english', id: 'g4-eng-013', need: 'cannot tell who or what it means', ban: 'can replace' },
+  { subject: 'english', id: 'g4-eng-025', need: 'One dog uses is', ban: 'who or what the sentence is about' },
+  { subject: 'english', id: 'g4-eng-128', need: 'More than one dog uses are', ban: 'who or what the sentence is about' },
+  { subject: 'english', id: 'g4-eng-030', need: 'Courage is an idea', ban: 'freedom' },
+  { subject: 'english', id: 'g4-eng-093', need: 'violin is a thing you can see', ban: 'freedom' },
+  { subject: 'english', id: 'g4-eng-110', need: 'Played tells what already happened', ban: 'state of being' },
+  { subject: 'english', id: 'grade4-english-spelling-015', need: 'short i in ship', ban: 'say its name' },
+  { subject: 'english', id: 'grade4-english-spelling-032', need: 'short i in ship', ban: 'say its name' },
+  { subject: 'english', id: 'grade4-english-parts-039', need: 'the noun is dog', ban: 'follow the word the' },
+  { subject: 'english', id: 'grade4-english-parts-041', need: 'the noun is teacher', ban: 'follow the word the' },
+  { subject: 'english', id: 'grade4-english-parts-043', need: 'the noun is river', ban: 'follow the word the' },
+  { subject: 'english', id: 'grade4-english-parts-045', need: 'the noun is apple', ban: 'follow the word the' },
+  { subject: 'english', id: 'grade4-english-parts-047', need: 'the noun is farmer', ban: 'follow the word the' },
+  { subject: 'english', id: 'grade4-english-parts-049', need: 'the noun is bird', ban: 'follow the word the' },
+  { subject: 'science', id: 'g4-sci-016', need: 'Most conifers stay green', ban: 'They are evergreen' },
+  { subject: 'science', id: 'g4-sci-027', need: 'Rusting and burning', ban: 'melting and freezing' },
+  { subject: 'science', id: 'g4-sci-031', need: 'Stop working in water', ban: 'Work underwater' },
+  { subject: 'science', id: 'g4-sci-110', need: "the moon's gravity is weaker", ban: 'bigger the planet' },
+  { subject: 'science', id: 'g4-sci-135', need: 'largest hot desert', ban: 'hottest' },
+  { subject: 'science', id: 'g4-sci-139', need: 'Which gas do plants release', ban: 'Gas plants release' },
+  { subject: 'history', id: 'g4-hist-075', need: 'Stores do not close', ban: 'Stores does not' },
+  { subject: 'history', id: 'g4-hist-104', need: 'traveled on to the Pacific', ban: 'Mississippi to the Pacific' },
+];
+
+function grade4WordingProblems() {
+  const banks = new Map();
+  const problems = [];
+  for (const rule of GRADE4_WORDING) {
+    if (!banks.has(rule.subject)) {
+      banks.set(rule.subject, JSON.parse(readFileSync(new URL(`../data/grade4/${rule.subject}.json`, import.meta.url), 'utf8')));
+    }
+    const question = banks.get(rule.subject).find(item => item.id === rule.id);
+    if (!question) {
+      problems.push(`${rule.id} is missing`);
+      continue;
+    }
+    const blob = JSON.stringify(question);
+    if (!blob.includes(rule.need)) problems.push(`${rule.id} is missing "${rule.need}"`);
+    if (blob.includes(rule.ban)) problems.push(`${rule.id} still says "${rule.ban}"`);
+  }
+  return problems;
+}
+
 const grade4Problems = grade4BankProblems();
 assert(grade4Problems.length === 0, `grade 4 bank problems:\n${grade4Problems.join('\n')}`);
+const grade4Wording = grade4WordingProblems();
+assert(grade4Wording.length === 0, `grade 4 wording problems:\n${grade4Wording.join('\n')}`);
 
 console.log('quiz session uniqueness tests PASSED');
