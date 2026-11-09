@@ -130,7 +130,7 @@
   },
   {
     "id": "g3-hist-010",
-    "question": "Who helped save Jamestown?",
+    "question": "Which Native American friend helped save Jamestown?",
     "type": "multiple",
     "options": [
       "John Smith",
@@ -139,7 +139,7 @@
       "Booker T. Washington"
     ],
     "correct": "Pocahontas",
-    "fact": "Pocahontas helped save Jamestown.",
+    "fact": "Pocahontas was a Native American friend who helped save Jamestown. John Smith is remembered for founding Jamestown.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -311,7 +311,7 @@
     "options": [
       "Paul Revere",
       "Patrick Henry",
-      "John Adams",
+      "Clara Barton",
       "Dolley Madison"
     ],
     "correct": "Patrick Henry",
@@ -1464,7 +1464,7 @@
       "Loyalists (or Tories)",
       "Abolitionists",
       "Forty-niners",
-      "Forty-niners from the Gold Rush"
+      "Patriots"
     ],
     "correct": "Loyalists (or Tories)",
     "fact": "Loyalists sided with Britain. Patriots wanted independence. After the war, many Loyalists left for Canada or Britain.",
@@ -1531,7 +1531,7 @@
       "Exploring the Louisiana Territory"
     ],
     "correct": "Exploring the Louisiana Territory",
-    "fact": "Lewis and Clark led the Corps of Discovery (1804–1806) to map and study the Louisiana Purchase lands from the Mississippi to the Pacific.",
+    "fact": "Lewis and Clark led the Corps of Discovery from 1804 to 1806. They explored the Louisiana Purchase, then traveled on to the Pacific. The Purchase reached about to the Rocky Mountains.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -1822,7 +1822,7 @@
       "1st Amendment"
     ],
     "correct": "19th Amendment",
-    "fact": "An amendment is a change or addition to the Constitution; the U.S. has 27 amendments.",
+    "fact": "The 19th Amendment gave women the right to vote.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -1979,7 +1979,7 @@
     "options": [
       "50 states plus a national government",
       "One giant city",
-      "13 colonies that does not changed",
+      "Only the original 13 colonies",
       "Washington, D.C."
     ],
     "correct": "50 states plus a national government",
