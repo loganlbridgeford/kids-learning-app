@@ -728,7 +728,7 @@
       "5"
     ],
     "correct": "5",
-    "fact": "0 + 5 = 5. Check backward: 5 minus 5 returns 0.",
+    "fact": "0 + 5 = 5. Check backward: 5 minus 0 returns 5.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "addition"
@@ -1210,7 +1210,7 @@
       "9"
     ],
     "correct": "10",
-    "fact": "0 + 10 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 10 returns 0.",
+    "fact": "0 + 10 = 10. Line the ones up with the ones and the tens with the tens. Check backward: 10 minus 0 returns 10.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "addition"
