@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /** One quiz session should not repeat a question or a correct answer — run: node scripts/test-quiz-uniqueness.mjs */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
   QuizEngine,
+  answersMatch,
   choiceSetKey,
   correctAnswerKey,
   pickAdaptiveQuestion,
@@ -146,5 +147,80 @@ for (let i = 0; i < 20; i++) {
   assertUnique(keysOf(deck, correctAnswerKey), 'family deck correct answers');
   assertUnique(keysOf(deck, choiceSetKey), 'family deck choice sets');
 }
+
+function grade3Questions() {
+  const dir = new URL('../data/grade3/', import.meta.url);
+  const questions = [];
+  for (const name of readdirSync(dir)) {
+    if (!name.endsWith('.json')) continue;
+    const bank = JSON.parse(readFileSync(new URL(name, dir), 'utf8'));
+    for (const question of bank) questions.push(question);
+  }
+  return questions;
+}
+
+function gradedChoices(question) {
+  return question.options.filter((option) => answersMatch(option, question.correct, question));
+}
+
+const grade3 = grade3Questions();
+const byId = new Map(grade3.map((question) => [question.id, question]));
+const grade3Failures = [];
+function expectGrade3(condition, message) {
+  if (!condition) grade3Failures.push(message);
+}
+for (const question of grade3) {
+  if (!Array.isArray(question.options) || question.options.length === 0) continue;
+  const hits = gradedChoices(question);
+  expectGrade3(
+    hits.length === 1,
+    `${question.id} grades ${hits.length} choices as correct: ${hits.join(' | ')}`,
+  );
+}
+
+function questionById(id) {
+  const question = byId.get(id);
+  expectGrade3(question, `${id} is missing`);
+  return question;
+}
+
+const picture = questionById('grade3-english-spelling-014');
+expectGrade3(picture && !/say its name/i.test(picture.fact), 'picture fact teaches a magic-e rule the word does not follow');
+const color = questionById('grade3-english-spelling-037');
+expectGrade3(color && !/consonants around/i.test(color.fact), 'color fact treats the second o as a consonant');
+const mantle = questionById('g3-sci-019');
+expectGrade3(mantle && !/rock and magma/i.test(`${mantle.question} ${mantle.fact}`), 'mantle is taught as rock and magma');
+const leaves = questionById('g3-sci-027');
+expectGrade3(leaves && !/decay/i.test(`${leaves.correct} ${leaves.fact}`), 'autumn leaf color is taught as decay');
+const cycle = questionById('g3-sci-108');
+expectGrade3(cycle && !/water cycle includes/i.test(cycle.question), 'water-cycle stem uses includes');
+expectGrade3(
+  cycle && !cycle.options.some((option) => option.trim().toLowerCase() === 'melting and freezing'),
+  'melting and freezing is still a bare true choice',
+);
+const conjunction = questionById('g3-eng-065');
+expectGrade3(conjunction && !/is the conjunction/i.test(conjunction.fact), 'conjunction fact calls the definition the conjunction');
+const adjective = questionById('g3-eng-005');
+expectGrade3(adjective && !adjective.options.includes('The'), 'The is still an adjective choice beside bright');
+const jamestown = questionById('g3-hist-010');
+expectGrade3(jamestown && /Native American/i.test(jamestown.question), 'Jamestown stem still fits John Smith');
+const colonies = questionById('g3-hist-129');
+expectGrade3(colonies && !colonies.options.some((option) => /does not changed/i.test(option)), 'broken colony choice remains');
+const loyalists = questionById('g3-hist-097');
+expectGrade3(
+  loyalists && loyalists.options.filter((option) => /forty-niner/i.test(option)).length <= 1,
+  'forty-niner choices are duplicated',
+);
+const purchase = questionById('g3-hist-101');
+expectGrade3(purchase && !/Mississippi to the Pacific/i.test(purchase.fact), 'Louisiana Purchase is stretched to the Pacific');
+const vote = questionById('g3-hist-119');
+expectGrade3(vote && /women/i.test(vote.fact) && /vote/i.test(vote.fact), '19th Amendment fact never says who could vote');
+const compare = questionById('g3-read-051');
+expectGrade3(compare && !/alike or different/i.test(compare.fact), 'compare fact also means contrast');
+const gravity = questionById('g3-sci-033');
+expectGrade3(gravity && !/always pulls toward Earth/i.test(gravity.fact), 'gravity fact says the pull is always toward Earth');
+const henry = questionById('g3-hist-021');
+expectGrade3(henry && !henry.options.includes('John Adams'), 'John Adams is still a statesman choice beside Patrick Henry');
+assert(grade3Failures.length === 0, grade3Failures.join('\n'));
 
 console.log('quiz session uniqueness tests PASSED');
