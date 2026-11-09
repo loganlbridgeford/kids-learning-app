@@ -221,6 +221,21 @@ const gravity = questionById('g3-sci-033');
 expectGrade3(gravity && !/always pulls toward Earth/i.test(gravity.fact), 'gravity fact says the pull is always toward Earth');
 const henry = questionById('g3-hist-021');
 expectGrade3(henry && !henry.options.includes('John Adams'), 'John Adams is still a statesman choice beside Patrick Henry');
+const battery = questionById('g3-hist-080');
+expectGrade3(
+  battery
+    && battery.correct === 'Thomas Edison'
+    && /rechargeable/i.test(battery.question)
+    && !/light bulb/i.test(`${battery.question} ${battery.fact}`)
+    && !/inventor of the battery/i.test(battery.question),
+  'Edison battery stem still credits him with inventing the battery and the light bulb',
+);
+expectGrade3(
+  battery
+    && /Alessandro Volta made the first battery/i.test(battery.fact)
+    && /Thomas Edison later built a better, rechargeable one/i.test(battery.fact),
+  'Edison battery fact does not say Volta made the first battery and Edison later built a rechargeable one',
+);
 assert(grade3Failures.length === 0, grade3Failures.join('\n'));
 
 console.log('quiz session uniqueness tests PASSED');
