@@ -273,7 +273,7 @@
   },
   {
     "id": "g3-sci-019",
-    "question": "Which Earth layer is rock and magma?",
+    "question": "Which Earth layer is the thick hot rock under the crust?",
     "type": "multiple",
     "options": [
       "The mantle",
@@ -282,7 +282,7 @@
       "A leaf"
     ],
     "correct": "The mantle",
-    "fact": "The mantle is rock and magma.",
+    "fact": "The mantle is the thick layer of hot rock under the crust. Most of that rock is solid, not a sea of magma.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -372,13 +372,13 @@
     "question": "Why do some tree leaves change color in autumn?",
     "type": "multiple",
     "options": [
-      "Decay, and the tree is dormant",
+      "The green color breaks down, and other colors show",
       "Birds paint them",
       "The moon pulls the color",
       "They eat snow"
     ],
-    "correct": "Decay, and the tree is dormant",
-    "fact": "Autumn leaves change color because of decay. The tree is dormant.",
+    "correct": "The green color breaks down, and other colors show",
+    "fact": "In autumn the green color in a leaf breaks down. Yellow and orange colors that were already in the leaf then show.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
@@ -474,7 +474,7 @@
       "Toward Earth"
     ],
     "correct": "Toward Earth",
-    "fact": "Gravity always pulls toward Earth (or whatever big mass you are near). Jump up, and gravity brings you back down.",
+    "fact": "Near Earth, gravity pulls you toward Earth. Jump up, and that pull brings you back down.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -1553,11 +1553,11 @@
   },
   {
     "id": "g3-sci-108",
-    "question": "Water cycle includes…",
+    "question": "Which list names the three main steps of the water cycle?",
     "type": "multiple",
     "options": [
       "Evaporation, condensation, precipitation",
-      "melting and freezing",
+      "Melting and freezing only",
       "photosynthesis",
       "moonlight"
     ],

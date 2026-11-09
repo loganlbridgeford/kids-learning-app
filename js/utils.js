@@ -5,7 +5,7 @@ import { PRESTIGE_THRESHOLD } from './ranks.js';
 
 const STORAGE_KEY = 'learningQuest_v2';
 
-export const APP_VERSION = '5.3';
+export const APP_VERSION = '5.3.1';
 
 export const LEADERBOARD_SIZE = 10;
 
