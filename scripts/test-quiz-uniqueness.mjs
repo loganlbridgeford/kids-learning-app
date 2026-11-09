@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /** One quiz session should not repeat a question or a correct answer — run: node scripts/test-quiz-uniqueness.mjs */
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   QuizEngine,
   answersMatch,
@@ -238,4 +240,116 @@ expectGrade3(
 );
 assert(grade3Failures.length === 0, grade3Failures.join('\n'));
 
+const checkBackwardRe = /Check backward:\s*(\d+)\s+minus\s+(\d+)\s+(?:returns|is)\s+(\d+)/gi;
+const additionRe = /(\d+)\s*(?:\+|plus)\s*(\d+)/i;
+const checkByAddingRe = /Check by adding:\s*(\d+)\s+plus\s+(\d+)\s+returns\s+(\d+)/gi;
+const subtractionRe = /(\d+)\s*[−-]\s*(\d+)/;
+const checkBySplittingRe = /Check by splitting it back:\s*(\d+)\s+divided by\s+(\d+)\s+returns\s+(\d+)/gi;
+const multiplicationRe = /(\d+)\s*(?:×|times)\s*(\d+)/i;
+const checkByMultiplyingRe = /Check by multiplying:\s*(\d+)\s+times\s+(\d+)\s+returns\s+(\d+)/gi;
+const divisionRe = /(\d+)\s*(?:÷|divided by)\s*(\d+)/i;
+
+function walkJson(dir) {
+  const files = [];
+  for (const name of readdirSync(dir)) {
+    const full = path.join(dir, name);
+    if (statSync(full).isDirectory()) files.push(...walkJson(full));
+    else if (name.endsWith('.json')) files.push(full);
+  }
+  return files;
+}
+
+function firstNumbers(text, expression) {
+  const match = expression.exec(text || '');
+  if (!match) return null;
+  return [Number(match[1]), Number(match[2])];
+}
+
+function additionInverseHolds(left, right, minuend, subtrahend, difference) {
+  const sum = left + right;
+  if (minuend !== sum || minuend - subtrahend !== difference) return false;
+  const recoversTheOther = (subtrahend === left && difference === right)
+    || (subtrahend === right && difference === left);
+  if (!recoversTheOther) return false;
+  if (left === 0 || right === 0) return subtrahend === 0 && difference === sum;
+  return true;
+}
+
+const inverseFailures = [];
+let checkBackwardCount = 0;
+const dataDir = fileURLToPath(new URL('../data/', import.meta.url));
+const repoRoot = fileURLToPath(new URL('..', import.meta.url));
+for (const file of walkJson(dataDir)) {
+  const bank = JSON.parse(readFileSync(file, 'utf8'));
+  if (!Array.isArray(bank)) continue;
+  const rel = path.relative(repoRoot, file);
+  for (const question of bank) {
+    const fact = typeof question.fact === 'string' ? question.fact : '';
+    const stem = typeof question.question === 'string' ? question.question : '';
+    for (const match of fact.matchAll(checkBackwardRe)) {
+      checkBackwardCount += 1;
+      const minuend = Number(match[1]);
+      const subtrahend = Number(match[2]);
+      const difference = Number(match[3]);
+      const addends = firstNumbers(stem, additionRe) || firstNumbers(fact, additionRe);
+      const holds = addends
+        && additionInverseHolds(addends[0], addends[1], minuend, subtrahend, difference);
+      if (!holds) {
+        const shown = addends ? `${addends[0]} + ${addends[1]}` : stem;
+        inverseFailures.push(
+          `${question.id} ${rel}: Check backward ${minuend} minus ${subtrahend} returns ${difference} is not the inverse of ${shown}`,
+        );
+      }
+    }
+    for (const match of fact.matchAll(checkByAddingRe)) {
+      const left = Number(match[1]);
+      const right = Number(match[2]);
+      const total = Number(match[3]);
+      const parts = firstNumbers(stem, subtractionRe);
+      const holds = parts
+        && left + right === total
+        && total === parts[0]
+        && ((left === parts[1] && right === parts[0] - parts[1])
+          || (right === parts[1] && left === parts[0] - parts[1]));
+      if (!holds) {
+        inverseFailures.push(`${question.id} ${rel}: Check by adding ${left} plus ${right} returns ${total} does not restore ${stem}`);
+      }
+    }
+    for (const match of fact.matchAll(checkBySplittingRe)) {
+      const dividend = Number(match[1]);
+      const divisor = Number(match[2]);
+      const quotient = Number(match[3]);
+      const factors = firstNumbers(stem, multiplicationRe);
+      const holds = factors
+        && divisor !== 0
+        && dividend === factors[0] * factors[1]
+        && dividend % divisor === 0
+        && dividend / divisor === quotient
+        && ((divisor === factors[1] && quotient === factors[0])
+          || (divisor === factors[0] && quotient === factors[1]));
+      if (!holds) {
+        inverseFailures.push(`${question.id} ${rel}: Check by splitting ${dividend} divided by ${divisor} returns ${quotient} does not undo ${stem}`);
+      }
+    }
+    for (const match of fact.matchAll(checkByMultiplyingRe)) {
+      const left = Number(match[1]);
+      const right = Number(match[2]);
+      const product = Number(match[3]);
+      const parts = firstNumbers(stem, divisionRe);
+      const holds = parts
+        && parts[1] !== 0
+        && left * right === product
+        && product === parts[0]
+        && ((left === parts[1] && right === parts[0] / parts[1])
+          || (right === parts[1] && left === parts[0] / parts[1]));
+      if (!holds) {
+        inverseFailures.push(`${question.id} ${rel}: Check by multiplying ${left} times ${right} returns ${product} does not undo ${stem}`);
+      }
+    }
+  }
+}
+assert(checkBackwardCount > 0, 'no Check backward sentences were parsed');
+assert(inverseFailures.length === 0, inverseFailures.join('\n'));
+
+console.log(`checked ${checkBackwardCount} Check backward sentences`);
 console.log('quiz session uniqueness tests PASSED');
