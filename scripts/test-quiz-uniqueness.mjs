@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import {
   QuizEngine,
+  answersMatch,
   choiceSetKey,
   correctAnswerKey,
   pickAdaptiveQuestion,
@@ -146,5 +147,16 @@ for (let i = 0; i < 20; i++) {
   assertUnique(keysOf(deck, correctAnswerKey), 'family deck correct answers');
   assertUnique(keysOf(deck, choiceSetKey), 'family deck choice sets');
 }
+
+const grade4English = JSON.parse(readFileSync(new URL('../data/grade4/english.json', import.meta.url), 'utf8'));
+const parkSentence = grade4English.find(q => q.id === 'g4-eng-022');
+assert(parkSentence, 'g4-eng-022 is in the grade 4 english bank');
+const parkHits = (parkSentence.options || []).filter(opt => answersMatch(opt, parkSentence.correct, parkSentence));
+assert(parkHits.length === 1, `g4-eng-022 has one choice that grades correct, got ${JSON.stringify(parkHits)}`);
+assert(parkHits[0] === 'We went to the park.', 'g4-eng-022 grades only the complete sentence');
+assert(
+  !(parkSentence.options || []).some(opt => opt === 'A letter' || opt === 'A number'),
+  'g4-eng-022 choices are sentences',
+);
 
 console.log('quiz session uniqueness tests PASSED');
