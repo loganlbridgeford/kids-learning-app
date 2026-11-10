@@ -21,8 +21,8 @@
     "type": "multiple",
     "options": [
       "Bees do not need flowers",
-      "Pollen is a tiny word",
-      "Hives are only a color",
+      "Only the word pollen matters",
+      "The passage is only about hive color",
       "Bees need flowers"
     ],
     "correct": "Bees need flowers",
@@ -36,7 +36,7 @@
     "question": "Priya reads a book of true facts about owls, and it explains what real owls eat and where they nest. It does not invent a talking owl. The important details are available for a reader to evaluate. What kind of book is it?",
     "type": "multiple",
     "options": [
-      "A dragon poem",
+      "A diary a talking owl wrote",
       "A made-up play",
       "Nonfiction",
       "A fairy tale"
@@ -52,7 +52,7 @@
     "question": "The main idea is that frogs live in ponds, and one line says frogs lay eggs in ponds. Another line says the book has 40 pages. The passage asks you to evaluate the information it actually gives. Which line supports the main idea?",
     "type": "multiple",
     "options": [
-      "The cover is green",
+      "The book has 40 pages",
       "Frogs lay eggs in ponds",
       "Frogs live on the moon",
       "The author has a pen"
@@ -277,8 +277,8 @@
     "type": "multiple",
     "options": [
       "Caleb, using I",
-      "A hen who says she",
-      "The printer",
+      "A narrator who says only he",
+      "A narrator who is not a character",
       "A narrator who says only she"
     ],
     "correct": "Caleb, using I",
@@ -292,10 +292,10 @@
     "question": "The chapter begins, I lost my hat, and I looked under the bed, and Hana is that I, and we only hear what Hana notices. The passage asks you to evaluate the information it actually gives. Who is telling the story?",
     "type": "multiple",
     "options": [
-      "The printer",
+      "A narrator who says only he",
       "Hana, using I",
       "A narrator who says only she",
-      "No one"
+      "A narrator who is not in the story"
     ],
     "correct": "Hana, using I",
     "fact": "First person uses I or we. Hana is a character in the story and tells it. A careful reader can defend this answer with the information the passage provides.",
@@ -309,7 +309,7 @@
     "type": "multiple",
     "options": [
       "The map Luis hid",
-      "Every mind in the town",
+      "The road Luis is walking",
       "The private thoughts of Miles",
       "The words Luis says"
     ],
@@ -374,7 +374,7 @@
     "options": [
       "The name of the shop",
       "Only the title of the book",
-      "The color of the cover",
+      "How cold the rain felt",
       "Nora planted a seed, rain came, and a sprout showed"
     ],
     "correct": "Nora planted a seed, rain came, and a sprout showed",
@@ -438,7 +438,7 @@
     "options": [
       "The name of the shop",
       "Only the title of the book",
-      "The color of the cover",
+      "How cold the rain felt",
       "Eli planted a seed, rain came, and a sprout showed"
     ],
     "correct": "Eli planted a seed, rain came, and a sprout showed",
@@ -471,7 +471,7 @@
       "To make the map a caption",
       "To protect Luis",
       "For no reason in the story",
-      "Because the font was bold"
+      "To keep the map for himself"
     ],
     "correct": "To protect Luis",
     "fact": "Motive is the why behind an action. Protecting Luis is the motive for the lie. A careful reader can defend this answer with the information the passage provides.",
@@ -688,22 +688,6 @@
     "category": "mixed"
   },
   {
-    "id": "g6-read-n047",
-    "question": "The tale is made up, yet it is set in a real town in 1860, with real streets from that time, and the main family did not all live. The passage asks you to evaluate the information it actually gives. What kind of story is it?",
-    "type": "multiple",
-    "options": [
-      "A story set in a magic cloud",
-      "Historical fiction",
-      "A list of spelling words",
-      "A true birth certificate"
-    ],
-    "correct": "Historical fiction",
-    "fact": "Historical fiction is invented, but it is set in a real past time. This tale uses 1860. A careful reader can defend this answer with the information the passage provides.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
     "id": "g6-read-n048",
     "question": "Which sentence can be checked as a fact?",
     "type": "multiple",
@@ -820,8 +804,8 @@
     "question": "One chapter says, I lost my hat, so a character is telling it, and a later chapter says, She lost her hat, and the teller is outside the story. The important details are available for a reader to evaluate. What changes?",
     "type": "multiple",
     "options": [
-      "The font",
-      "The price of the book",
+      "The town in the story",
+      "The season in the story",
       "Who is telling the story",
       "The color of the hat"
     ],
@@ -870,7 +854,7 @@
     "options": [
       "The narrator slips on the path",
       "The book is heavy",
-      "The font is blue",
+      "The path is wide",
       "The author is tall"
     ],
     "correct": "The narrator slips on the path",
@@ -885,7 +869,7 @@
     "type": "multiple",
     "options": [
       "It hides the photo",
-      "It is the page number",
+      "It gives a command to the reader",
       "It tells about the photo",
       "It is the title of the book"
     ],
@@ -949,7 +933,7 @@
     "type": "multiple",
     "options": [
       "A blank page",
-      "The cover art",
+      "The title page",
       "A cast list",
       "A glossary"
     ],
@@ -965,7 +949,7 @@
     "type": "multiple",
     "options": [
       "A new big problem",
-      "The cover picture",
+      "The list of prizes",
       "The events after the big moment",
       "The start of the race"
     ],
@@ -998,7 +982,7 @@
     "options": [
       "I am ready. Then we can go.",
       "The place where they stood",
-      "The page number",
+      "The chapter heading",
       "The author name"
     ],
     "correct": "I am ready. Then we can go.",
@@ -1029,9 +1013,9 @@
     "type": "multiple",
     "options": [
       "A narrator who says only she",
-      "No one",
+      "A narrator who is not in the story",
       "Luis, using I",
-      "A hen who says she"
+      "A narrator who says only he"
     ],
     "correct": "Luis, using I",
     "fact": "First person uses I or we. Luis is a character in the story and tells it. The information in the passage, including every important detail, supports this answer.",
@@ -1041,13 +1025,13 @@
   },
   {
     "id": "g6-read-n069",
-    "question": "The guide says the trail is short, and however, the next line says the walk took all day. The passage asks you to evaluate the information it actually gives. What is that next line doing?",
+    "question": "The guide says the trail is short. However, the next line says the walk took all day. The passage asks you to evaluate the information it actually gives. What is that next line doing?",
     "type": "multiple",
     "options": [
       "Naming the author",
       "Showing a difference",
       "Ending the book",
-      "Listing page numbers"
+      "Repeating the same fact"
     ],
     "correct": "Showing a difference",
     "fact": "However, but, and yet signal contrast. The next line limits the idea that the trail is short. A careful reader can defend this answer with the information the passage provides.",
@@ -1140,9 +1124,9 @@
     "question": "First Hana planted a seed by the step, and next the rain came, and then a sprout showed. Those events make the story. The passage asks you to evaluate the information it actually gives. What is the plot?",
     "type": "multiple",
     "options": [
-      "The color of the cover",
+      "How cold the rain felt",
       "Hana planted a seed, rain came, and a sprout showed",
-      "How many pages are in the book",
+      "The shop on the corner",
       "The name of the shop"
     ],
     "correct": "Hana planted a seed, rain came, and a sprout showed",
@@ -1186,22 +1170,6 @@
   {
     "id": "g6-read-n079",
     "question": "Page after page, the story follows Jonah, and a bird sings once and flies off, and then the story goes back to Jonah. A reader can evaluate the important details without leaving the passage. Who is the main character?",
-    "type": "multiple",
-    "options": [
-      "Jonah",
-      "The bird",
-      "The day",
-      "The author"
-    ],
-    "correct": "Jonah",
-    "fact": "The main character is the person the story follows most. This story follows Jonah, not the bird. The information in the passage, including every important detail, supports this answer.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
-    "id": "g6-read-n080",
-    "question": "Page after page, the story follows Jonah, and a bird sings once and flies off, and then the story goes back to Jonah. A reader can evaluate the important details without leaving the passage. Keep your eyes on this passage. Who is the main character?",
     "type": "multiple",
     "options": [
       "Jonah",
@@ -1344,38 +1312,6 @@
     "category": "mixed"
   },
   {
-    "id": "g6-read-n089",
-    "question": "The town trusted the fire station as the safe place, and in the story, that fire station burns down. The result is the opposite of what people expected. Evaluate the information the passage gives, including the important details. Answer from this passage alone. What is that twist?",
-    "type": "multiple",
-    "options": [
-      "A true drill only",
-      "The station puts out a fire",
-      "Nothing unexpected",
-      "The opposite of what people expected"
-    ],
-    "correct": "The opposite of what people expected",
-    "fact": "Situational irony is a result that reverses what we expected. The safe station burns. A careful reader can defend this answer with the information the passage provides.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
-    "id": "g6-read-n090",
-    "question": "The town trusted the fire station as the safe place, and in the story, that fire station burns down. The result is the opposite of what people expected. The passage asks you to evaluate the information it actually gives. What is that twist?",
-    "type": "multiple",
-    "options": [
-      "Nothing unexpected",
-      "The opposite of what people expected",
-      "A list of hoses",
-      "A true drill only"
-    ],
-    "correct": "The opposite of what people expected",
-    "fact": "Situational irony is a result that reverses what we expected. The safe station burns. A careful reader can defend this answer with the information the passage provides.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
     "id": "g6-read-n091",
     "question": "The class reads one paragraph taken from a long novel, and the rest of the book stays on the shelf. The important details are available for a reader to evaluate. What is that selected piece called?",
     "type": "multiple",
@@ -1388,22 +1324,6 @@
     "correct": "An excerpt",
     "fact": "An excerpt is a selected passage from a longer work, not the whole text. The information in the passage, including every important detail, supports this answer.",
     "difficulty": 2,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
-    "id": "g6-read-n092",
-    "question": "One story is set on a farm and the other in a city, and the places differ, but both stories are about a lost dog. Evaluate the information the passage gives, including the important details. Stay with these lines. What is the same?",
-    "type": "multiple",
-    "options": [
-      "The stories have no dog",
-      "Both happen on a farm",
-      "Both happen in a city",
-      "Both are about a lost dog"
-    ],
-    "correct": "Both are about a lost dog",
-    "fact": "A comparison looks for what is alike and, when asked, what is different. Here both stories are about a lost dog. A careful reader can defend this answer with the information the passage provides.",
-    "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
@@ -1568,22 +1488,6 @@
     "category": "mixed"
   },
   {
-    "id": "g6-read-n103",
-    "question": "Most of the page tells how to feed a hen, step by step, and one line only says the hen is brown. The important details are available for a reader to evaluate. What is the main idea?",
-    "type": "multiple",
-    "options": [
-      "The author lives on a hill",
-      "Hens can sing",
-      "How to feed a hen",
-      "The hen is brown"
-    ],
-    "correct": "How to feed a hen",
-    "fact": "The main idea is the most important point. The brown hen is a detail. The page is mostly about how to feed a hen. The information in the passage, including every important detail, supports this answer.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
     "id": "g6-read-n104",
     "question": "Beside the speech, the play says, Nora whispers and points to the door, and the actor uses that note. The audience may not hear it as dialogue. Evaluate the information the passage gives, including the important details. What is that note?",
     "type": "multiple",
@@ -1606,7 +1510,7 @@
     "options": [
       "I am ready. Then we can go.",
       "The place where they stood",
-      "The page number",
+      "The chapter heading",
       "The author name"
     ],
     "correct": "I am ready. Then we can go.",
@@ -1632,29 +1536,13 @@
     "category": "mixed"
   },
   {
-    "id": "g6-read-n107",
-    "question": "Luis broke a cup and told the truth, and Miles was kind about it. The story ends with the line, Be honest. The important details are available for a reader to evaluate. Nothing outside these lines matters. What lesson does the story teach?",
-    "type": "multiple",
-    "options": [
-      "Miles should yell",
-      "Never tell what happened",
-      "Be honest",
-      "Cups are made of glass"
-    ],
-    "correct": "Be honest",
-    "fact": "The moral is the lesson a story is built to teach. This story teaches honesty. The information in the passage, including every important detail, supports this answer.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
     "id": "g6-read-n108",
     "question": "One safety page uses short lines and jokes for children, and a lab page uses technical terms for scientists. Word choice shifts with the readers the writer has in mind. Evaluate the information the passage gives, including the important details. What is that group of readers called?",
     "type": "multiple",
     "options": [
       "The illustrator",
       "Every person on Earth in every case",
-      "The page numbers",
+      "The publisher",
       "The audience"
     ],
     "correct": "The audience",
@@ -1702,7 +1590,7 @@
     "options": [
       "A joke list",
       "Nonfiction",
-      "A dragon poem",
+      "A diary a talking owl wrote",
       "A made-up play"
     ],
     "correct": "Nonfiction",
@@ -1792,22 +1680,6 @@
     "category": "mixed"
   },
   {
-    "id": "g6-read-n117",
-    "question": "First Nora planted a seed by the step, and next the rain came, and then a sprout showed. Those events make the story. Evaluate the information the passage gives, including the important details. Nothing outside these lines matters. What is the plot?",
-    "type": "multiple",
-    "options": [
-      "The name of the shop",
-      "Only the title of the book",
-      "The color of the cover",
-      "Nora planted a seed, rain came, and a sprout showed"
-    ],
-    "correct": "Nora planted a seed, rain came, and a sprout showed",
-    "fact": "The plot is the chain of events. Planting, rain, and the sprout are the plot. A careful reader can defend this answer with the information the passage provides.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
     "id": "g6-read-n118",
     "question": "A fox and a hen talk through the tale, and the last line states the lesson, Tell the truth. The important details are available for a reader to evaluate. What kind of tale often has animal characters and a lesson?",
     "type": "multiple",
@@ -1819,38 +1691,6 @@
     ],
     "correct": "A fable",
     "fact": "A fable often uses animal characters to teach a moral. The last line is that lesson. The information in the passage, including every important detail, supports this answer.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
-    "id": "g6-read-n119",
-    "question": "One story is set on a farm and the other in a city, and the places differ, but both stories are about a lost dog. The passage asks you to evaluate the information it actually gives. What is the same?",
-    "type": "multiple",
-    "options": [
-      "Both happen in a city",
-      "Both are about a lost dog",
-      "Both dogs fly",
-      "The stories have no dog"
-    ],
-    "correct": "Both are about a lost dog",
-    "fact": "A comparison looks for what is alike and, when asked, what is different. Here both stories are about a lost dog. A careful reader can defend this answer with the information the passage provides.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
-    "id": "g6-read-n120",
-    "question": "Line 1 ends with day and line 3 ends with play, and line 2 ends with night and line 4 ends with light. Readers can mark that pattern. The passage asks you to evaluate the information it actually gives. What is the rhyme scheme?",
-    "type": "multiple",
-    "options": [
-      "No end sounds match",
-      "ABAB",
-      "A B C D with no matches",
-      "The number of pages"
-    ],
-    "correct": "ABAB",
-    "fact": "Rhyme scheme is the pattern of end sounds, often marked with letters. This poem is ABAB. A careful reader can defend this answer with the information the passage provides.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1872,22 +1712,6 @@
     "category": "mixed"
   },
   {
-    "id": "g6-read-n122",
-    "question": "A fox and a hen talk through the tale, and the last line states the lesson, Tell the truth. Evaluate the information the passage gives, including the important details. What kind of tale often has animal characters and a lesson?",
-    "type": "multiple",
-    "options": [
-      "A photo caption only",
-      "A bus map",
-      "A word list",
-      "A fable"
-    ],
-    "correct": "A fable",
-    "fact": "A fable often uses animal characters to teach a moral. The last line is that lesson. A careful reader can defend this answer with the information the passage provides.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
     "id": "g6-read-n123",
     "question": "Caleb writes that the hill is the tallest on Earth, and no measurement or source sits under the sentence. A huge claim with no facts is not yet shown. A reader can evaluate the important details without leaving the passage. What should a reader decide?",
     "type": "multiple",
@@ -1904,30 +1728,14 @@
     "category": "mixed"
   },
   {
-    "id": "g6-read-n124",
-    "question": "The guide says the trail is short, and however, the next line says the walk took all day. The passage asks you to evaluate the information it actually gives. Answer from this passage alone. What is that next line doing?",
-    "type": "multiple",
-    "options": [
-      "Naming the author",
-      "Showing a difference",
-      "Ending the book",
-      "Listing page numbers"
-    ],
-    "correct": "Showing a difference",
-    "fact": "However, but, and yet signal contrast. The next line limits the idea that the trail is short. A careful reader can defend this answer with the information the passage provides.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
     "id": "g6-read-n125",
     "question": "The ending can be read two ways: the hero stayed, or the hero left, and the last paragraph says the boots are still by the door. The important details are available for a reader to evaluate. Which reading fits that detail?",
     "type": "multiple",
     "options": [
-      "Count the pages only",
+      "The hero left",
       "The hero flew away",
       "The hero stayed",
-      "Ignore the story"
+      "The boots were never mentioned"
     ],
     "correct": "The hero stayed",
     "fact": "When an ending can be read two ways, use details from the text. The boots support one reading. The information in the passage, including every important detail, supports this answer.",
@@ -2064,38 +1872,6 @@
     "category": "mixed"
   },
   {
-    "id": "g6-read-n134",
-    "question": "The lines are short, and the end sounds match: cat, hat, sat, and it is not written as a normal paragraph. A reader can evaluate the important details without leaving the passage. What is this kind of writing often known for?",
-    "type": "multiple",
-    "options": [
-      "Rhyme and short lines",
-      "A glossary",
-      "A pie chart",
-      "A cast list"
-    ],
-    "correct": "Rhyme and short lines",
-    "fact": "Poetry often uses rhyme, rhythm, and line breaks. These line ends rhyme. The information in the passage, including every important detail, supports this answer.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
-    "id": "g6-read-n135",
-    "question": "A bee went buzz by the window, and then the plates went crash on the floor. The words copy real sounds. Evaluate the information the passage gives, including the important details. What are buzz and crash examples of?",
-    "type": "multiple",
-    "options": [
-      "A cast list",
-      "A rhyme scheme",
-      "A glossary",
-      "Sound words"
-    ],
-    "correct": "Sound words",
-    "fact": "Onomatopoeia is a word that imitates a sound. Buzz and crash are examples. A careful reader can defend this answer with the information the passage provides.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
     "id": "g6-read-n136",
     "question": "Nora said to hold your horses when Priya ran for the door, and there were no horses in the room. Nora wanted Priya to wait. The important details are available for a reader to evaluate. What did the saying mean?",
     "type": "multiple",
@@ -2181,9 +1957,9 @@
     "type": "multiple",
     "options": [
       "What the percent measures",
-      "The size of a shoe",
-      "The margin width",
-      "The font color only"
+      "How tall the students are",
+      "The author's birthday",
+      "Which student answered first"
     ],
     "correct": "What the percent measures",
     "fact": "A number supports a point only when you know what it measures. This percent is 80 of 100 students. The information in the passage, including every important detail, supports this answer.",
@@ -2196,10 +1972,10 @@
     "question": "A famous singer says the river is clean, and the article prints no water test and no other source. The passage asks you to evaluate the information it actually gives. Is that fame proof the sentence is true?",
     "type": "multiple",
     "options": [
-      "It is only a stanza",
+      "Yes. A famous person cannot be wrong",
       "No. Fame is not proof",
-      "It is a glossary entry",
-      "It is the page number"
+      "Yes, if the singer is on a stage",
+      "Yes, because the article printed the sentence"
     ],
     "correct": "No. Fame is not proof",
     "fact": "A famous person saying a sentence is not automatically proof. You still need evidence. A careful reader can defend this answer with the information the passage provides.",
@@ -2220,22 +1996,6 @@
     "correct": "What was left out",
     "fact": "A one-sided list is not the whole picture. Notice the facts that were left out. The information in the passage, including every important detail, supports this answer.",
     "difficulty": 3,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
-    "id": "g6-read-n144",
-    "question": "Miles meets the word creek and turns to the list at the back of the book, and the list says, creek: a small stream. Evaluate the information the passage gives, including the important details. Nothing outside these lines matters. What is that list?",
-    "type": "multiple",
-    "options": [
-      "A blank page",
-      "The cover art",
-      "A cast list",
-      "A glossary"
-    ],
-    "correct": "A glossary",
-    "fact": "A glossary is a list of key words and meanings, often at the back of a book. A careful reader can defend this answer with the information the passage provides.",
-    "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
@@ -2293,28 +2053,12 @@
     "type": "multiple",
     "options": [
       "The illustrator age",
-      "The font size",
+      "A stage direction",
       "How loud a real shout is in the room",
       "Voice"
     ],
     "correct": "Voice",
     "fact": "A character voice is vocabulary, rhythm, and attitude. These two speakers should not sound the same. A careful reader can defend this answer with the information the passage provides.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
-    "id": "g6-read-n149",
-    "question": "The page lists steps to feed a dog: get the bowl, add food, and set it down, and it does not tell a joke or ask you to buy anything. A reader can evaluate the important details without leaving the passage. Why did the writer write it?",
-    "type": "multiple",
-    "options": [
-      "To teach facts",
-      "To make you buy a hat",
-      "To tell a joke only",
-      "To hide the steps"
-    ],
-    "correct": "To teach facts",
-    "fact": "The purpose to inform is to teach or explain. These steps explain how to feed a dog. The information in the passage, including every important detail, supports this answer.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2368,22 +2112,6 @@
     "category": "mixed"
   },
   {
-    "id": "g6-read-n153",
-    "question": "One chapter says, I lost my hat, so a character is telling it, and a later chapter says, She lost her hat, and the teller is outside the story. Evaluate the information the passage gives, including the important details. What changes?",
-    "type": "multiple",
-    "options": [
-      "The price of the book",
-      "The color of the hat",
-      "The page size",
-      "Who is telling the story"
-    ],
-    "correct": "Who is telling the story",
-    "fact": "Point of view is who tells the story. First person uses I. Third person uses he, she, or they. That choice changes what readers know. A careful reader can defend this answer with the information the passage provides.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
     "id": "g6-read-n154",
     "question": "Luis lost a map on the way to the creek, and Luis looked in the desk, asked Miles, and then found the map in a coat. The important details are available for a reader to evaluate. What happened in the story?",
     "type": "multiple",
@@ -2412,54 +2140,6 @@
     "correct": "The buildup before the big moment",
     "fact": "Rising action builds toward the climax. These clues are that buildup. A careful reader can defend this answer with the information the passage provides.",
     "difficulty": 2,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
-    "id": "g6-read-n156",
-    "question": "Caleb claims the boy is brave, and the page says the boy pulled a smaller child back from the road. A guess about his hat does not show bravery. A reader can evaluate the important details without leaving the passage. This passage is the whole text. Which line is text evidence?",
-    "type": "multiple",
-    "options": [
-      "He pulled the child back from the road",
-      "His hat was red",
-      "The road was long",
-      "Caleb thinks so"
-    ],
-    "correct": "He pulled the child back from the road",
-    "fact": "To cite the text means you use words from the passage to prove your answer. The rescue line is the evidence. The information in the passage, including every important detail, supports this answer.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
-    "id": "g6-read-n157",
-    "question": "Nora and Maya both ride bikes to the library, and Nora has a bell, and Maya has a basket. Evaluate the information the passage gives, including the important details. Answer from this passage alone. What should you notice?",
-    "type": "multiple",
-    "options": [
-      "They walk and have no bikes",
-      "Neither has a bike",
-      "Both have baskets",
-      "Both have bikes, but the extras differ"
-    ],
-    "correct": "Both have bikes, but the extras differ",
-    "fact": "Compare and contrast asks for likenesses and differences. Both have bikes, but one has a bell and one has a basket. A careful reader can defend this answer with the information the passage provides.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
-    "id": "g6-read-n158",
-    "question": "People still tell a story tied to a real river and a brave boatman from long ago, and the tale grew as it was retold. The important details are available for a reader to evaluate. What kind of story is that?",
-    "type": "multiple",
-    "options": [
-      "A math page",
-      "A caption with no story",
-      "A legend",
-      "A spelling list"
-    ],
-    "correct": "A legend",
-    "fact": "A legend is a traditional story tied to a person or place from the past, retold over time. The information in the passage, including every important detail, supports this answer.",
-    "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
   },
@@ -2496,22 +2176,6 @@
     "category": "mixed"
   },
   {
-    "id": "g6-read-n161",
-    "question": "Early in the tale, Hugo hears a low rumble and sees a dark line on the horizon, and chapters later, the storm hits. The important details are available for a reader to evaluate. Nothing outside these lines matters. What was that early rumble?",
-    "type": "multiple",
-    "options": [
-      "The title only",
-      "A glossary word",
-      "A hint about the later storm",
-      "The storm itself on page one"
-    ],
-    "correct": "A hint about the later storm",
-    "fact": "Foreshadowing plants a hint so a later event feels earned. The rumble hints at the storm. The information in the passage, including every important detail, supports this answer.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
     "id": "g6-read-n162",
     "question": "The book tells the true life of a pilot, from childhood to the first flight, and Jonah wrote it. The pilot did not. Evaluate the information the passage gives, including the important details. What kind of book is it?",
     "type": "multiple",
@@ -2539,22 +2203,6 @@
     ],
     "correct": "The wind",
     "fact": "The cause is the reason something happens. The wind caused the hat to come off. The information in the passage, including every important detail, supports this answer.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "mixed"
-  },
-  {
-    "id": "g6-read-fill001",
-    "question": "Luis hid the map in town while, far away, Miles hoped it was safe, and the narrator reports both minds in the same chapter. The important details are available for a reader to evaluate. Answer from this passage alone. What point of view is that?",
-    "type": "multiple",
-    "options": [
-      "A teller who knows one mind only",
-      "No storyteller",
-      "A teller who knows many minds",
-      "Only Luis saying I"
-    ],
-    "correct": "A teller who knows many minds",
-    "fact": "An all-knowing third-person narrator can enter many minds. This chapter shows both Luis and Miles. The information in the passage, including every important detail, supports this answer.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"

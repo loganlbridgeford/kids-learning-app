@@ -10,6 +10,12 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+function numericChoice(label) {
+  const text = label.replace(/−/g, '-');
+  if (!/^-?\d+(?:\.\d+)?$/.test(text)) return null;
+  return String(Number(text));
+}
+
 function walk(dir) {
   const files = [];
   for (const name of readdirSync(dir)) {
@@ -23,6 +29,25 @@ function walk(dir) {
 function stemKey(question) {
   const options = Array.isArray(question.options) ? question.options.map(String).sort() : [];
   return JSON.stringify([question.question, options]);
+}
+
+const stockDirections = [
+  'The passage asks you to evaluate the information it actually gives.',
+  'Evaluate the information the passage gives, including the important details.',
+  'The important details are available for a reader to evaluate.',
+  'A reader can evaluate the important details without leaving the passage.',
+  'Keep your eyes on this passage.',
+  'Answer from this passage alone.',
+  'Nothing outside these lines matters.',
+  'Stay with these lines.',
+  'This passage is the whole text.',
+];
+
+function taughtKey(question) {
+  let stem = String(question.question);
+  for (const bit of stockDirections) stem = stem.split(bit).join('');
+  stem = stem.replace(/\s+/g, ' ').trim();
+  return `${stem}||${question.correct}`;
 }
 
 const bible = [];
@@ -45,6 +70,7 @@ for (const rel of school.sort()) {
   const bank = JSON.parse(readFileSync(path.join(root, rel), 'utf8'));
   assert(Array.isArray(bank), `${rel} is not a list of questions`);
   const stems = new Set();
+  const taught = new Set();
   const fileIds = new Set();
   for (const question of bank) {
     questions += 1;
@@ -66,6 +92,74 @@ for (const rel of school.sort()) {
     assert(Array.isArray(question.options), `${rel} ${id} has no options list`);
     const matches = question.options.filter((option) => option === question.correct);
     assert(matches.length === 1, `${rel} ${id} correct matches ${matches.length} options`);
+
+    if (rel.startsWith(`data${path.sep}grade6${path.sep}`)) {
+      const placeholders = new Set([
+        'a song',
+        'a shoe',
+        'a pencil',
+        'the printer',
+        'a hen who says she',
+        'a lunch menu',
+        'a math sign',
+        'a pet fish',
+        'a crayon box',
+        'a jump rope',
+        'a rain cloud',
+        'a drum beat',
+        'a kite string',
+        'a sand pail',
+        'a sports team',
+        'a weather report',
+        'a board game',
+        'a fishing crew',
+        'a mountain herd',
+        'please wait here.',
+      ]);
+      const seenLabels = new Set();
+      const seenNumbers = new Set();
+      for (const option of question.options) {
+        const label = String(option).trim();
+        const folded = label.toLowerCase();
+        assert(!placeholders.has(folded), `${rel} ${id} has a placeholder choice: ${label}`);
+        assert(!seenLabels.has(folded), `${rel} ${id} repeats the choice ${label}`);
+        seenLabels.add(folded);
+        const numeric = numericChoice(label);
+        if (numeric !== null) {
+          assert(!seenNumbers.has(numeric), `${rel} ${id} has two choices equal to ${numeric}`);
+          seenNumbers.add(numeric);
+        }
+      }
+      const shown = `${question.question}\n${question.fact}`;
+      assert(!/this page/i.test(shown), `${rel} ${id} talks about a page the student cannot see`);
+      assert(!/listed with|listed as/i.test(shown), `${rel} ${id} points at a list the student cannot see`);
+      const editorNote = /nearby mix-up|as formal school|as the everyday|as the plural mark|as the verb the speaker|as the present-tense|as the article|as the correct choice|as the subject form|as the office of a rule|as required|as a full book|as a newspaper|as every tiny/i;
+      const leftovers = new Set([
+        'the cover is green',
+        'the color of the cover',
+        'because the font was bold',
+        'the font is blue',
+        'the cover art',
+        'the cover picture',
+        'the font size',
+        'count the pages only',
+        'ignore the story',
+        'the color of the book cover',
+        'the font',
+        'the price of the book',
+        'the page size',
+        'how many pages are in the book',
+        'the number of pages',
+      ]);
+      for (const option of question.options) {
+        const label = String(option).trim();
+        assert(!editorNote.test(label), `${rel} ${id} has an editor note in a choice: ${label}`);
+        assert(!leftovers.has(label.toLowerCase()), `${rel} ${id} has a leftover choice: ${label}`);
+      }
+      const lesson = taughtKey(question);
+      assert(!taught.has(lesson), `${rel} ${id} repeats a question already in this file`);
+      taught.add(lesson);
+    }
 
     const stem = stemKey(question);
     assert(!stems.has(stem), `${rel} repeats the stem and options on ${id}`);

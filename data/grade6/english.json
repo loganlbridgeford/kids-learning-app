@@ -970,7 +970,7 @@
       "Running to class, the bell rang."
     ],
     "correct": "Running to class, the bell rang.",
-    "fact": "Running to class should describe a person. In the first sentence it seems to describe the bell — that is dangling.",
+    "fact": "Running to class, the bell rang makes the bell the one who is running. The phrase should name Maya, the person who ran.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -1396,10 +1396,10 @@
     "question": "Which sentence correctly capitalizes a title of a work?",
     "type": "multiple",
     "options": [
-      "We read Bridge To Terabithia In Class as every tiny word capped twice.",
-      "We read BRIDGE to terabithia.",
+      "We read Bridge To Terabithia In Class today.",
+      "We read BRIDGE TO TERABITHIA today.",
       "We read Bridge to Terabithia in class.",
-      "nearby mix-up 1"
+      "We read bridge to terabithia."
     ],
     "correct": "We read Bridge to Terabithia in class.",
     "fact": "Capitalize the first word and other important words in a title. Short prepositions stay lowercase unless they start the title.",
@@ -1414,7 +1414,7 @@
     "options": [
       "thorough",
       "threw",
-      "thru as formal school spelling",
+      "thru",
       "through"
     ],
     "correct": "through",
@@ -1446,7 +1446,7 @@
     "options": [
       "weather",
       "whether",
-      "whither as the everyday choice",
+      "whither",
       "wether"
     ],
     "correct": "whether",
@@ -1525,7 +1525,7 @@
     "type": "multiple",
     "options": [
       "left",
-      "loan as the verb the speaker should use here",
+      "loan",
       "borrow",
       "lend"
     ],
@@ -1617,13 +1617,13 @@
   },
   {
     "id": "g6-engl-n123",
-    "question": "Choose who or that for a person: The neighbor ___ shovels our walk is kind.",
+    "question": "Which word fits a person who is the subject? The neighbor ___ shovels our walk is kind.",
     "type": "multiple",
     "options": [
       "which",
       "who",
-      "that as the correct choice",
-      "whom as the subject"
+      "whose",
+      "whom"
     ],
     "correct": "who",
     "fact": "Use who for a person who is the subject of the clause. Which is for things; whom is an object.",
@@ -1687,10 +1687,10 @@
       "The 1990s were loud; rocks’ n rolls’.",
       "The 1990s were loud, but rock ’n’ roll wasn’t quiet either.",
       "The 1990s were loud and rocks n roll wasnt quiet.",
-      "The 1990’s were loud, and CD’s lined the shelf as the plural mark."
+      "The 1990’s were loud, and CD’s lined the shelf."
     ],
     "correct": "The 1990s were loud, but rock ’n’ roll wasn’t quiet either.",
-    "fact": "Plurals of years and ordinary nouns do not need apostrophes. Apostrophes mark missing letters (wasn’t) or possession.",
+    "fact": "The apostrophe in wasn't stands for the missing o in was not. That is a contraction.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -1813,7 +1813,7 @@
     "type": "multiple",
     "options": [
       "rise",
-      "raze as the everyday flag word",
+      "raze",
       "raise",
       "rice"
     ],
@@ -1972,9 +1972,9 @@
     "question": "Choose the correct article before a vowel sound: ___ honest answer.",
     "type": "multiple",
     "options": [
-      "the if the noun is plural",
+      "thee",
       "a",
-      "some as the article",
+      "uh",
       "an"
     ],
     "correct": "an",
@@ -1991,7 +1991,7 @@
       "thee",
       "an",
       "a",
-      "some university as required"
+      "uh"
     ],
     "correct": "a",
     "fact": "University starts with a yoo consonant sound, so a university. Use an only before vowel sounds.",
@@ -2068,8 +2068,8 @@
     "question": "Choose the correct word: She will ___ the team as captain.",
     "type": "multiple",
     "options": [
-      "led as the present-tense form",
-      "lead the metal",
+      "led",
+      "leader",
       "lid",
       "lead"
     ],
@@ -2101,9 +2101,9 @@
     "type": "multiple",
     "options": [
       "We collected 21-one signatures.",
-      "We collected 21 signatures and spelled nothing.",
+      "We collected 21 signatures.",
       "We collected twenty-one signatures.",
-      "We collected twenty one signatures with no hyphen."
+      "We collected twenty one signatures."
     ],
     "correct": "We collected twenty-one signatures.",
     "fact": "Many school styles spell out numbers through one hundred, and hyphenate twenty-one to ninety-nine.",
@@ -2148,10 +2148,10 @@
     "question": "Which sentence marks the poem title correctly?",
     "type": "multiple",
     "options": [
-      "We memorized __The Road Not Taken__ as a full book.",
-      "We memorized THE ROAD NOT TAKEN as a newspaper.",
+      "We memorized The Road Not Taken last week.",
+      "We memorized THE ROAD NOT TAKEN.",
       "We memorized \"The Road Not Taken.\"",
-      "We memorized the road not taken with no marks."
+      "We memorized a song instead."
     ],
     "correct": "We memorized \"The Road Not Taken.\"",
     "fact": "Poems take quotation marks. Underline a book title. We memorized \"The Road Not Taken.\"",
@@ -2309,7 +2309,7 @@
     "type": "multiple",
     "options": [
       "principles",
-      "principals as the office of a rule",
+      "principals",
       "principal's",
       "principle's"
     ],
@@ -2372,9 +2372,9 @@
     "question": "Pick the object-form pronoun: The prize was awarded to ___?",
     "type": "multiple",
     "options": [
-      "whose’s",
+      "whose",
       "who",
-      "whoever as the subject form here",
+      "whoever",
       "whom"
     ],
     "correct": "whom",
@@ -2570,7 +2570,7 @@
       "conscence"
     ],
     "correct": "conscience",
-    "fact": "The correct spelling is conscience. It means a person's sense of right and wrong. Conscience begins with sc, said as s, like the start of science. It names a person's sense of right and wrong.",
+    "fact": "The correct spelling is conscience. It means a person's sense of right and wrong. It starts with con. The sc in the middle is pronounced sh.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2666,7 +2666,7 @@
       "achivement"
     ],
     "correct": "achievement",
-    "fact": "The correct spelling is achievement. It means something accomplished by effort. Achievement uses i before e after the v: a-ch-ie-ve-ment.",
+    "fact": "The correct spelling is achievement. It means something accomplished by effort. The ie comes before the v: a-ch-ie-ve-ment.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2698,7 +2698,7 @@
       "dissipline"
     ],
     "correct": "discipline",
-    "fact": "The correct spelling is discipline. It means training or self-control. The final e in discipline is silent, and it makes the earlier vowel say its name.",
+    "fact": "The correct spelling is discipline. It means training or self-control. The final e is silent, and the i before it stays short.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2778,7 +2778,7 @@
       "camoflage"
     ],
     "correct": "camouflage",
-    "fact": "The correct spelling is camouflage. It means coloring or covering that hides something. The final e in camouflage is silent, and it makes the earlier vowel say its name.",
+    "fact": "The correct spelling is camouflage. It means coloring or covering that hides something. The ge at the end sounds like zh, and the final e is silent.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2922,7 +2922,7 @@
       "immidiate"
     ],
     "correct": "immediate",
-    "fact": "The correct spelling is immediate. It means without delay. The letter m is written twice in a row. Writing it a single time is a misspelling. The final e in immediate is silent, and it makes the earlier vowel say its name.",
+    "fact": "The correct spelling is immediate. It means without delay. The letter m is written twice. The final e is silent, and the last syllable does not say the name of a.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -3351,7 +3351,7 @@
       "The dog ran home it was late.",
       "The dog ran home.",
       "The dog ran home. It was late.",
-      "Please wait here."
+      "Did the dog run home?"
     ],
     "correct": "The dog ran home it was late.",
     "fact": "A run-on jams two thoughts together with no joining word and no end mark. \"The dog ran home it was late.\" is a run-on. \"The dog ran home.\" is one complete sentence.",
@@ -3383,7 +3383,7 @@
       "Birds sing in the trees it was late.",
       "Birds sing in the trees.",
       "Birds sing in the trees. It was late.",
-      "Please wait here."
+      "Do birds sing in the trees?"
     ],
     "correct": "Birds sing in the trees it was late.",
     "fact": "A run-on jams two thoughts together with no joining word and no end mark. \"Birds sing in the trees it was late.\" is a run-on. \"Birds sing in the trees.\" is one complete sentence.",
@@ -3415,7 +3415,7 @@
       "The child read a book it was late.",
       "The child read a book.",
       "The child read a book. It was late.",
-      "Please wait here."
+      "Did the child read a book?"
     ],
     "correct": "The child read a book it was late.",
     "fact": "A run-on jams two thoughts together with no joining word and no end mark. \"The child read a book it was late.\" is a run-on. \"The child read a book.\" is one complete sentence.",
@@ -3447,7 +3447,7 @@
       "Rain fell on the roof it was late.",
       "Rain fell on the roof.",
       "Rain fell on the roof. It was late.",
-      "Please wait here."
+      "Did rain fall on the roof?"
     ],
     "correct": "Rain fell on the roof it was late.",
     "fact": "A run-on jams two thoughts together with no joining word and no end mark. \"Rain fell on the roof it was late.\" is a run-on. \"Rain fell on the roof.\" is one complete sentence.",
@@ -3479,7 +3479,7 @@
       "The baker mixed the dough it was late.",
       "The baker mixed the dough.",
       "The baker mixed the dough. It was late.",
-      "Please wait here."
+      "Did the baker mix the dough?"
     ],
     "correct": "The baker mixed the dough it was late.",
     "fact": "A run-on jams two thoughts together with no joining word and no end mark. \"The baker mixed the dough it was late.\" is a run-on. \"The baker mixed the dough.\" is one complete sentence.",
@@ -3511,7 +3511,7 @@
       "The pony trotted past it was late.",
       "The pony trotted past.",
       "The pony trotted past. It was late.",
-      "Please wait here."
+      "Did the pony trot past?"
     ],
     "correct": "The pony trotted past it was late.",
     "fact": "A run-on jams two thoughts together with no joining word and no end mark. \"The pony trotted past it was late.\" is a run-on. \"The pony trotted past.\" is one complete sentence.",
@@ -3543,7 +3543,7 @@
       "The students wrote letters it was late.",
       "The students wrote letters.",
       "The students wrote letters. It was late.",
-      "Please wait here."
+      "Did the students write letters?"
     ],
     "correct": "The students wrote letters it was late.",
     "fact": "A run-on jams two thoughts together with no joining word and no end mark. \"The students wrote letters it was late.\" is a run-on. \"The students wrote letters.\" is one complete sentence.",
@@ -3575,7 +3575,7 @@
       "The sailor waved from the deck it was late.",
       "The sailor waved from the deck.",
       "The sailor waved from the deck. It was late.",
-      "Please wait here."
+      "Did the sailor wave from the deck?"
     ],
     "correct": "The sailor waved from the deck it was late.",
     "fact": "A run-on jams two thoughts together with no joining word and no end mark. \"The sailor waved from the deck it was late.\" is a run-on. \"The sailor waved from the deck.\" is one complete sentence.",
@@ -3607,7 +3607,7 @@
       "Red leaves fell down it was late.",
       "Red leaves fell down.",
       "Red leaves fell down. It was late.",
-      "Please wait here."
+      "Did red leaves fall down?"
     ],
     "correct": "Red leaves fell down it was late.",
     "fact": "A run-on jams two thoughts together with no joining word and no end mark. \"Red leaves fell down it was late.\" is a run-on. \"Red leaves fell down.\" is one complete sentence.",
@@ -3639,7 +3639,7 @@
       "dog",
       "The",
       "slept",
-      "away"
+      "bone"
     ],
     "correct": "dog",
     "fact": "A noun names a person, place, or thing. In \"The dog slept.\", the noun is dog. A noun can follow the word the. The action word in the same sentence cannot.",
@@ -3655,7 +3655,7 @@
       "slept",
       "dog",
       "The",
-      "away"
+      "runs"
     ],
     "correct": "slept",
     "fact": "A verb tells the action. In \"The dog slept.\", the verb is slept. When the time of the sentence changes, from today to yesterday, the verb is the word that has to change.",
@@ -3671,7 +3671,7 @@
       "teacher",
       "The",
       "waved",
-      "away"
+      "classroom"
     ],
     "correct": "teacher",
     "fact": "A noun names a person, place, or thing. In \"The teacher waved.\", the noun is teacher. A noun can follow the word the. The action word in the same sentence cannot.",
@@ -3687,7 +3687,7 @@
       "waved",
       "teacher",
       "The",
-      "away"
+      "sits"
     ],
     "correct": "waved",
     "fact": "A verb tells the action. In \"The teacher waved.\", the verb is waved. When the time of the sentence changes, from today to yesterday, the verb is the word that has to change.",
@@ -3703,7 +3703,7 @@
       "river",
       "The",
       "froze",
-      "away"
+      "bridge"
     ],
     "correct": "river",
     "fact": "A noun names a person, place, or thing. In \"The river froze.\", the noun is river. A noun can follow the word the. The action word in the same sentence cannot.",
@@ -3719,7 +3719,7 @@
       "froze",
       "river",
       "The",
-      "away"
+      "melts"
     ],
     "correct": "froze",
     "fact": "A verb tells the action. In \"The river froze.\", the verb is froze. When the time of the sentence changes, from today to yesterday, the verb is the word that has to change.",
@@ -3735,7 +3735,7 @@
       "apple",
       "The",
       "fell",
-      "away"
+      "tree"
     ],
     "correct": "apple",
     "fact": "A noun names a person, place, or thing. In \"The apple fell.\", the noun is apple. A noun can follow the word the. The action word in the same sentence cannot.",
@@ -3751,7 +3751,7 @@
       "fell",
       "apple",
       "The",
-      "away"
+      "grows"
     ],
     "correct": "fell",
     "fact": "A verb tells the action. In \"The apple fell.\", the verb is fell. When the time of the sentence changes, from today to yesterday, the verb is the word that has to change.",
@@ -3767,7 +3767,7 @@
       "farmer",
       "The",
       "planted",
-      "away"
+      "field"
     ],
     "correct": "farmer",
     "fact": "A noun names a person, place, or thing. In \"The farmer planted.\", the noun is farmer. A noun can follow the word the. The action word in the same sentence cannot.",
@@ -3783,7 +3783,7 @@
       "planted",
       "farmer",
       "The",
-      "away"
+      "harvests"
     ],
     "correct": "planted",
     "fact": "A verb tells the action. In \"The farmer planted.\", the verb is planted. When the time of the sentence changes, from today to yesterday, the verb is the word that has to change.",
@@ -3799,7 +3799,7 @@
       "bird",
       "The",
       "sang",
-      "away"
+      "nest"
     ],
     "correct": "bird",
     "fact": "A noun names a person, place, or thing. In \"The bird sang.\", the noun is bird. A noun can follow the word the. The action word in the same sentence cannot.",
@@ -3815,7 +3815,7 @@
       "sang",
       "bird",
       "The",
-      "away"
+      "flies"
     ],
     "correct": "sang",
     "fact": "A verb tells the action. In \"The bird sang.\", the verb is sang. When the time of the sentence changes, from today to yesterday, the verb is the word that has to change.",
@@ -3831,7 +3831,7 @@
       "child",
       "The",
       "laughed",
-      "away"
+      "toy"
     ],
     "correct": "child",
     "fact": "A noun names a person, place, or thing. In \"The child laughed.\", the noun is child. A noun can follow the word the. The action word in the same sentence cannot.",
@@ -3847,7 +3847,7 @@
       "laughed",
       "child",
       "The",
-      "away"
+      "cries"
     ],
     "correct": "laughed",
     "fact": "A verb tells the action. In \"The child laughed.\", the verb is laughed. When the time of the sentence changes, from today to yesterday, the verb is the word that has to change.",
@@ -3863,7 +3863,7 @@
       "wagon",
       "The",
       "rolled",
-      "away"
+      "wheel"
     ],
     "correct": "wagon",
     "fact": "A noun names a person, place, or thing. In \"The wagon rolled.\", the noun is wagon. A noun can follow the word the. The action word in the same sentence cannot.",
