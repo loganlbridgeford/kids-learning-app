@@ -602,7 +602,7 @@
       "Gravity"
     ],
     "correct": "Gravity",
-    "fact": "Gravity pulls things toward the ground. The bigger the planet, the stronger that pull feels as weight.",
+    "fact": "Gravity pulls things toward the ground. Your weight is how hard that pull is on your mass.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -625,16 +625,16 @@
   },
   {
     "id": "g5-sci-050",
-    "question": "What do herbivores eat?",
+    "question": "Which animal eats plants?",
     "type": "multiple",
     "options": [
-      "Meat",
-      "Rocks",
-      "Sand",
-      "Plants"
+      "A cow",
+      "A lion",
+      "A hawk",
+      "A shark"
     ],
-    "correct": "Plants",
-    "fact": "Herbivores eat plants, not meat.",
+    "correct": "A cow",
+    "fact": "A cow eats plants, so it is a herbivore. Lions, hawks, and sharks eat other animals.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -934,7 +934,7 @@
     "options": [
       "Cooled magma or lava",
       "pure ice",
-      "wind dust",
+      "A pile of snow",
       "wind-blown dust"
     ],
     "correct": "Cooled magma or lava",
@@ -1009,16 +1009,16 @@
   },
   {
     "id": "g5-sci-077",
-    "question": "Carnivores mainly eat…",
+    "question": "Which animal is a carnivore?",
     "type": "multiple",
     "options": [
-      "Rocks",
-      "Plants",
-      "Sand",
-      "Meat"
+      "A wolf",
+      "A cow",
+      "A deer",
+      "A rabbit"
     ],
-    "correct": "Meat",
-    "fact": "Carnivores are animals that eat other animals, so they mainly eat meat.",
+    "correct": "A wolf",
+    "fact": "A wolf eats other animals, so it is a carnivore. Cows, deer, and rabbits eat plants.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -1137,16 +1137,16 @@
   },
   {
     "id": "g5-sci-087",
-    "question": "Renewable resource?",
+    "question": "Which energy comes from moving water?",
     "type": "multiple",
     "options": [
+      "Hydropower",
+      "Coal",
       "Oil",
-      "Natural gas",
-      "Sunlight",
-      "Coal"
+      "Natural gas"
     ],
-    "correct": "Sunlight",
-    "fact": "A renewable resource can be replaced in a human lifetime — sunlight, wind, and (if managed well) trees. Oil is not renewable.",
+    "correct": "Hydropower",
+    "fact": "Hydropower is energy from moving water. It can be used again, so it is renewable.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -1425,16 +1425,16 @@
   },
   {
     "id": "g5-sci-111",
-    "question": "Carnivores eat…",
+    "question": "Which of these is not a carnivore?",
     "type": "multiple",
     "options": [
-      "Rocks",
-      "Meat",
-      "Plants",
-      "Sand"
+      "A rabbit",
+      "A wolf",
+      "A shark",
+      "A hawk"
     ],
-    "correct": "Meat",
-    "fact": "Carnivores are animals that eat other animals, so they mainly eat meat.",
+    "correct": "A rabbit",
+    "fact": "A rabbit eats plants, so it is not a carnivore. Wolves, sharks, and hawks eat other animals.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
@@ -1793,16 +1793,16 @@
   },
   {
     "id": "g5-sci-138",
-    "question": "Which cycle does this lesson name besides the water cycle?",
+    "question": "Which cycle moves nitrogen through the air, soil, and living things?",
     "type": "multiple",
     "options": [
       "The nitrogen cycle",
-      "The moon cycle only",
-      "A rock's color",
-      "A bird's song"
+      "The rock cycle",
+      "The phases of the moon",
+      "A food chain"
     ],
     "correct": "The nitrogen cycle",
-    "fact": "This lesson names the nitrogen cycle.",
+    "fact": "The nitrogen cycle moves nitrogen through the air, soil, and living things. Plants use that nitrogen to grow.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "earth"
@@ -2001,16 +2001,16 @@
   },
   {
     "id": "g5-sci-154",
-    "question": "Day and night are caused by…",
+    "question": "What is the name for the pull of gravity on an object?",
     "type": "multiple",
     "options": [
-      "Fluffy pillows",
-      "Earth’s rotation",
-      "Earth stopping",
-      "Moon disappearing"
+      "Weight",
+      "Mass",
+      "Speed",
+      "Temperature"
     ],
-    "correct": "Earth’s rotation",
-    "fact": "Day and night happen because Earth rotates (spins) once about every 24 hours. The side facing the sun has day.",
+    "correct": "Weight",
+    "fact": "Weight is how hard gravity pulls on an object. Mass is the amount of matter, and it stays the same when gravity changes.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
