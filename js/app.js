@@ -95,11 +95,9 @@ import {
   familyChargeKey,
 } from './access.js?v=5.3.1';
 import {
-  markReviewAsked,
   recordAnsweredQuestion,
-  requestStoreReview,
+  requestNativeReview,
   reviewAtBreak,
-  REVIEW_MESSAGE,
 } from './review-prompt.js?v=5.3.1';
 import {
   playFightCelebration,
@@ -1276,70 +1274,25 @@ function reviewGateIsOpen() {
   });
 }
 
-function openReviewPrompt() {
-  const message = document.getElementById('review-prompt-message');
-  if (message) message.textContent = REVIEW_MESSAGE;
-  const modal = document.getElementById('review-prompt-modal');
-  if (!modal) return;
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
-}
-
-function closeReviewPrompt() {
-  const modal = document.getElementById('review-prompt-modal');
-  if (!modal) return;
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
-}
-
 function offerReviewAtBreak() {
   const decision = reviewAtBreak(state.reviewPrompt, reviewGateIsOpen());
-  if (!decision.show) {
-    state.reviewPrompt = decision.record;
-    return;
-  }
-  if (!document.getElementById('review-prompt-modal')) return;
   state.reviewPrompt = decision.record;
+  if (!decision.ask) return;
   saveState(state);
-  openReviewPrompt();
+  void requestNativeReview(nativeReviewRequest());
 }
 
-function rememberReviewAsked() {
-  state.reviewPrompt = markReviewAsked(state.reviewPrompt);
-  saveState(state);
-  closeReviewPrompt();
-}
-
-function reviewBridge() {
+function nativeReviewRequest() {
   const injected = window.__lqReviewBridge;
-  if (injected && typeof injected === 'object') return injected;
+  if (injected && typeof injected.requestReview === 'function') {
+    return () => injected.requestReview();
+  }
   const cap = window.Capacitor;
   const native = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() === true);
-  if (!native || typeof cap.registerPlugin !== 'function') {
-    return { openUrl: openReviewUrl };
-  }
+  if (!native || typeof cap.registerPlugin !== 'function') return null;
   const plugin = cap.registerPlugin('InAppReview');
-  return {
-    requestReview() {
-      return plugin.requestReview();
-    },
-    openUrl: openReviewUrl,
-  };
-}
-
-function openReviewUrl(url) {
-  const opened = window.open(url, '_blank', 'noopener,noreferrer');
-  if (opened) return;
-  window.location.assign(url);
-}
-
-window.dismissAppReview = function() {
-  rememberReviewAsked();
-};
-
-window.leaveAppReview = async function() {
-  rememberReviewAsked();
-  await requestStoreReview(reviewBridge());
+  if (!plugin || typeof plugin.requestReview !== 'function') return null;
+  return () => plugin.requestReview();
 };
 
 function hideParentGate() {
