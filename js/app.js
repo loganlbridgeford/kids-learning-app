@@ -95,6 +95,13 @@ import {
   familyChargeKey,
 } from './access.js?v=5.3.1';
 import {
+  markReviewAsked,
+  recordAnsweredQuestion,
+  requestStoreReview,
+  reviewAtBreak,
+  REVIEW_MESSAGE,
+} from './review-prompt.js?v=5.3.1';
+import {
   playFightCelebration,
   highestStageFromEvents,
   rankUpEventsOrdered,
@@ -1252,6 +1259,87 @@ window.openTestLab = async function(skipGate) {
     modal.classList.remove('hidden');
     modal.classList.add('flex');
   }
+};
+
+function noteAnsweredQuestion() {
+  const prev = state.reviewPrompt;
+  const next = recordAnsweredQuestion(prev);
+  state.reviewPrompt = next;
+  if (prev && next.answered === prev.answered && next.asked === !!prev.asked) return;
+  saveState(state);
+}
+
+function reviewGateIsOpen() {
+  return ['lab-parent-gate-modal', 'unlock-paywall-modal'].some((id) => {
+    const el = document.getElementById(id);
+    return !!el && !el.classList.contains('hidden');
+  });
+}
+
+function openReviewPrompt() {
+  const message = document.getElementById('review-prompt-message');
+  if (message) message.textContent = REVIEW_MESSAGE;
+  const modal = document.getElementById('review-prompt-modal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeReviewPrompt() {
+  const modal = document.getElementById('review-prompt-modal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function offerReviewAtBreak() {
+  const decision = reviewAtBreak(state.reviewPrompt, reviewGateIsOpen());
+  if (!decision.show) {
+    state.reviewPrompt = decision.record;
+    return;
+  }
+  if (!document.getElementById('review-prompt-modal')) return;
+  state.reviewPrompt = decision.record;
+  saveState(state);
+  openReviewPrompt();
+}
+
+function rememberReviewAsked() {
+  state.reviewPrompt = markReviewAsked(state.reviewPrompt);
+  saveState(state);
+  closeReviewPrompt();
+}
+
+function reviewBridge() {
+  const injected = window.__lqReviewBridge;
+  if (injected && typeof injected === 'object') return injected;
+  const cap = window.Capacitor;
+  const native = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() === true);
+  if (!native || typeof cap.registerPlugin !== 'function') {
+    return { openUrl: openReviewUrl };
+  }
+  const plugin = cap.registerPlugin('InAppReview');
+  return {
+    requestReview() {
+      return plugin.requestReview();
+    },
+    openUrl: openReviewUrl,
+  };
+}
+
+function openReviewUrl(url) {
+  const opened = window.open(url, '_blank', 'noopener,noreferrer');
+  if (opened) return;
+  window.location.assign(url);
+}
+
+window.dismissAppReview = function() {
+  rememberReviewAsked();
+};
+
+window.leaveAppReview = async function() {
+  rememberReviewAsked();
+  await requestStoreReview(reviewBridge());
 };
 
 function hideParentGate() {
@@ -3343,6 +3431,7 @@ function showSchoolWhy(factEl, question) {
 }
 
 function handleAnswer({ question, isCorrect, fact, points, score, selected }) {
+  noteAnsweredQuestion();
   const feedback = document.getElementById('quiz-feedback');
   const feedbackText = document.getElementById('quiz-feedback-text');
   const factEl = document.getElementById('quiz-fact');
@@ -3826,6 +3915,7 @@ function showResultsModal({
     void celebrateEl.offsetWidth;
     celebrateEl.classList.add('star-burst');
   }
+  offerReviewAtBreak();
 }
 
 window.closeResultsModal = async function() {
@@ -4201,6 +4291,7 @@ window.submitFamilyNightAnswer = function(choice) {
   const deck = familyNightDeck(player);
   const q = deck[familyNight.qIndex];
   if (!q) return;
+  noteAnsweredQuestion();
   const leftover = familyNight.remainingMs ?? 0;
   player.timeMs = (player.timeMs || 0) + (FAMILY_NIGHT_TIMER_MS - leftover);
   const ok = choice != null && answersMatch(choice, q.correct, q);
@@ -4328,6 +4419,7 @@ function finishFamilyNight() {
     confetti.classList.add('active');
   }
   if (typeof playQuizSound === 'function') playQuizSound('complete');
+  offerReviewAtBreak();
 }
 
 window.closeFamilyNightResults = function() {
