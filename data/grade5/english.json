@@ -42,7 +42,7 @@
       "except"
     ],
     "correct": "accept",
-    "fact": "Use “accept” here — it makes the sentence grammatically correct.",
+    "fact": "Accept and except sound alike, but accept means to receive.",
     "wrongFact": "Accept means to receive something. Except means to leave it out. Please accept my apology means please receive it.",
     "difficulty": 2,
     "tier": "onlevel",
@@ -507,7 +507,7 @@
       "be"
     ],
     "correct": "is",
-    "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
+    "fact": "In traditional grammar, neither is singular, so this sentence uses is.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "parts"
@@ -578,16 +578,16 @@
   },
   {
     "id": "g5-eng-038",
-    "question": "A conjunction example?",
+    "question": "Which word is the conjunction in “We can read or draw”?",
     "type": "multiple",
     "options": [
-      "And",
-      "Quickly",
-      "Dog",
-      "Blue"
+      "or",
+      "read",
+      "draw",
+      "can"
     ],
-    "correct": "And",
-    "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
+    "correct": "or",
+    "fact": "Or is the conjunction in “We can read or draw.” It joins the choices read and draw.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "parts"
@@ -866,7 +866,7 @@
   },
   {
     "id": "g5-eng-057",
-    "question": "Which sentence is interrogative",
+    "question": "Which sentence is interrogative?",
     "type": "multiple",
     "options": [
       "Start the lab now.",
@@ -971,7 +971,7 @@
       "be"
     ],
     "correct": "is",
-    "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
+    "fact": "A team acting as one group takes is. The team is practicing every day. The plural teams would take are.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "parts"
@@ -1106,16 +1106,16 @@
   },
   {
     "id": "g5-eng-072",
-    "question": "Choose the sentence with a clear antecedent for the pronoun.",
+    "question": "Which sentence gives the pronoun a clear antecedent?",
     "type": "multiple",
     "options": [
-      "When Maya met Priya, she smiled. (unclear who)",
-      "When Maya met Priya, Maya smiled.",
+      "When Maya met Priya, she smiled.",
+      "Maya smiled when she met Priya.",
       "They smiled when she met her.",
       "When she met her, she smiled at her."
     ],
-    "correct": "When Maya met Priya, Maya smiled.",
-    "fact": "An antecedent is the noun a pronoun refers to. “When Maya met Priya, Maya smiled” keeps the who clear — she would be fuzzy.",
+    "correct": "Maya smiled when she met Priya.",
+    "fact": "She means Maya, the person who smiled. The other sentences do not show which person she means.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1202,16 +1202,16 @@
   },
   {
     "id": "g5-eng-078",
-    "question": "Complex sentence has…",
+    "question": "Which sentence is complex?",
     "type": "multiple",
     "options": [
-      "Independent + dependent clause",
-      "A question mark",
-      "Two fragments",
-      "one word"
+      "The sky cleared.",
+      "The storm passed.",
+      "After the storm passed, the sky cleared.",
+      "Storm and sky."
     ],
-    "correct": "Independent + dependent clause",
-    "fact": "A complex sentence has an independent clause plus a dependent clause: “Because it rained, we stayed in.” The because-part cannot stand alone.",
+    "correct": "After the storm passed, the sky cleared.",
+    "fact": "“After the storm passed” cannot stand alone, and “the sky cleared” can. Together they make a complex sentence.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -1237,7 +1237,7 @@
     "question": "Which sentence uses “who” correctly?",
     "type": "multiple",
     "options": [
-      "The student who’s won is in sixth grade.",
+      "The student whose won is in sixth grade.",
       "The student which won is in sixth grade.",
       "The student whom won is in sixth grade.",
       "The student who won is in sixth grade."
@@ -1611,7 +1611,7 @@
       "is"
     ],
     "correct": "is",
-    "fact": "The verb must agree with the subject: each is singular, so each of the players needs a bottle.",
+    "fact": "One dog takes is. Dogs would take are.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1723,7 +1723,7 @@
       "either"
     ],
     "correct": "effect",
-    "fact": "Use “effect” here — it makes the sentence grammatically correct.",
+    "fact": "Effect is the result. Flooding is the result of the storm.",
     "wrongFact": "Effect is a noun and means the result. Affect is a verb and means to change something. The effect of the storm is the flooding.",
     "difficulty": 3,
     "tier": "onlevel",
@@ -1795,7 +1795,7 @@
   },
   {
     "id": "g5-eng-117",
-    "question": "Which sentence uses a comma with a city and state correctly",
+    "question": "Which sentence uses a comma with a city and state correctly?",
     "type": "multiple",
     "options": [
       "We moved to Austin, Texas, last year.",
@@ -1811,16 +1811,16 @@
   },
   {
     "id": "g5-eng-118",
-    "question": "What does a topic sentence usually do?",
+    "question": "Which sentence is a topic sentence for a paragraph about the class garden?",
     "type": "multiple",
     "options": [
-      "List every source",
-      "Replace evidence",
-      "State the paragraph’s main idea",
-      "End the essay"
+      "Our class garden needs water every morning.",
+      "The bell rang at noon.",
+      "She tied her shoe.",
+      "Blue is a color."
     ],
-    "correct": "State the paragraph’s main idea",
-    "fact": "A topic sentence states the main idea of a paragraph.",
+    "correct": "Our class garden needs water every morning.",
+    "fact": "A topic sentence states the paragraph’s main idea. A garden paragraph can open with the need to water it.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "sentences"
@@ -1943,8 +1943,8 @@
     "type": "multiple",
     "options": [
       "We visited the Grand Canyon in Arizona.",
-      "A color",
-      "A title",
+      "we visited the grand canyon in arizona.",
+      "We visited the grand canyon in Arizona.",
       "my friend likes pizza."
     ],
     "correct": "We visited the Grand Canyon in Arizona.",
@@ -2211,7 +2211,7 @@
   },
   {
     "id": "g5-eng-143",
-    "question": "Which sentence is declarative",
+    "question": "Which sentence is declarative?",
     "type": "multiple",
     "options": [
       "What a busy lab!",
@@ -2396,7 +2396,7 @@
       "be"
     ],
     "correct": "are",
-    "fact": "The verb agrees with the subject, not a nearby noun: the team is celebrating.",
+    "fact": "Dogs means more than one, so use are. One dog would take is.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -2499,16 +2499,16 @@
   },
   {
     "id": "g5-eng-fill002",
-    "question": "A dangling modifier is a problem because…",
+    "question": "Which sentence fixes the dangling modifier?",
     "type": "multiple",
     "options": [
-      "It is in every case a verb",
-      "It is not clearly attached to the word it describes",
-      "It is a type of noun",
-      "It has too many commas"
+      "Running to class, the bell rang loudly.",
+      "Running to class, Maya heard the bell.",
+      "The bell rang loudly running.",
+      "Running, the bell to class rang."
     ],
-    "correct": "It is not clearly attached to the word it describes",
-    "fact": "“Running to class, the bell rang” makes the bell sound like it was running. Put the runner next to the phrase.",
+    "correct": "Running to class, Maya heard the bell.",
+    "fact": "Maya is the one running, so her name comes right after the opening phrase. The bell was not running.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -2534,7 +2534,7 @@
     "question": "Choose whom or who: To ___ should I send this?",
     "type": "multiple",
     "options": [
-      "whomever is subject",
+      "whomever",
       "whom",
       "whoever",
       "who"
@@ -2764,7 +2764,7 @@
       "immidiate"
     ],
     "correct": "immediate",
-    "fact": "The correct spelling is immediate. It means happening at once. The letter m is written twice in a row. Writing it a single time is a misspelling. The final e in immediate is silent, and it makes the earlier vowel say its name.",
+    "fact": "The correct spelling is immediate. It means happening at once. The letter m is written twice in a row. Writing it a single time is a misspelling.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2812,7 +2812,7 @@
       "averrage"
     ],
     "correct": "average",
-    "fact": "The correct spelling is average. It means a typical amount. The final e in average is silent, and it makes the earlier vowel say its name.",
+    "fact": "The correct spelling is average. It means a typical amount. Average has one r and keeps the e after v: av-er-age.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2876,7 +2876,7 @@
       "despeerate"
     ],
     "correct": "desperate",
-    "fact": "The correct spelling is desperate. It means in great need. The final e in desperate is silent, and it makes the earlier vowel say its name.",
+    "fact": "The correct spelling is desperate. It means in great need. Keep the letters in des-per-ate, with an e after the p.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -3004,7 +3004,7 @@
       "marriiage"
     ],
     "correct": "marriage",
-    "fact": "The correct spelling is marriage. It means the state of being married. The letter r is written twice in a row. Writing it a single time is a misspelling. The final e in marriage is silent, and it makes the earlier vowel say its name.",
+    "fact": "The correct spelling is marriage. It means the state of being married. The letter r is written twice in a row. Writing it a single time is a misspelling.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
