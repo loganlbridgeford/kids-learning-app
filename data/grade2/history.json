@@ -418,7 +418,7 @@
   },
   {
     "id": "g2-hist-027",
-    "question": "National bird?",
+    "question": "What is the national bird of the United States?",
     "type": "multiple",
     "options": [
       "Bald eagle",
@@ -1024,22 +1024,6 @@
     "difficulty": 2,
     "tier": "onlevel",
     "category": "geography"
-  },
-  {
-    "id": "g2-hist-065",
-    "question": "What is culture?",
-    "type": "multiple",
-    "options": [
-      "Shared ways of life like food, language, and traditions",
-      "The weather this week",
-      "The laws of one city only",
-      "One family's favorite game"
-    ],
-    "correct": "Shared ways of life like food, language, and traditions",
-    "fact": "Culture is a group’s shared way of life — food, language, beliefs, arts, and traditions passed from one generation to the next.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "civics"
   },
   {
     "id": "g2-hist-066",
@@ -1986,5 +1970,21 @@
     "tier": "onlevel",
     "category": "geography",
     "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "g2-hist-124",
+    "question": "Which of these is a want?",
+    "type": "multiple",
+    "options": [
+      "A toy",
+      "Food",
+      "Water",
+      "A home"
+    ],
+    "correct": "A toy",
+    "fact": "A toy is a want. Food, water, and a home are needs.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "civics"
   }
 ]

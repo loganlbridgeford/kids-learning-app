@@ -3249,5 +3249,53 @@
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
+  },
+  {
+    "id": "g3-eng-121",
+    "question": "What does a metaphor do?",
+    "type": "multiple",
+    "options": [
+      "Compares by saying one thing is another",
+      "Compares using like or as",
+      "Names a person, place, or thing",
+      "Shows an action"
+    ],
+    "correct": "Compares by saying one thing is another",
+    "fact": "A metaphor compares by saying one thing is another. 'The classroom was a zoo.' It does not use like or as.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "g3-eng-122",
+    "question": "Mia kicked the ball. Which word is the direct object?",
+    "type": "multiple",
+    "options": [
+      "Mia",
+      "ball",
+      "kicked",
+      "the"
+    ],
+    "correct": "ball",
+    "fact": "The direct object receives the action. In \"Mia kicked the ball,\" ball is what got kicked.",
+    "difficulty": 3,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "g3-eng-123",
+    "question": "Which sentence uses but to join these ideas: I wanted to play. It was raining.",
+    "type": "multiple",
+    "options": [
+      "I wanted to play, but it was raining.",
+      "I wanted to play it was raining.",
+      "Wanted play raining.",
+      "I wanted to play and."
+    ],
+    "correct": "I wanted to play, but it was raining.",
+    "fact": "But shows a contrast. I wanted to play, but it was raining.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "words"
   }
 ]

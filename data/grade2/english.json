@@ -65,7 +65,7 @@
   },
   {
     "id": "g2-eng-005",
-    "question": "Plural of mouse?",
+    "question": "What is the plural of mouse?",
     "type": "multiple",
     "options": [
       "Mousees",
@@ -113,7 +113,7 @@
   },
   {
     "id": "g2-eng-008",
-    "question": "They ___ soccer. (present)",
+    "question": "Which word completes this present-tense sentence: They ___ soccer.",
     "type": "multiple",
     "options": [
       "playinged",
@@ -145,7 +145,7 @@
   },
   {
     "id": "g2-eng-010",
-    "question": "Superlative: the ___ runner on the team.",
+    "question": "Which word completes this sentence: She is the ___ runner on the team.",
     "type": "multiple",
     "options": [
       "faster",
@@ -154,7 +154,7 @@
       "most fastly"
     ],
     "correct": "fastest",
-    "fact": "Fastest is the superlative of fast — the one who outruns everyone else. Superlative = the most in a group.",
+    "fact": "Fastest is the superlative of fast. It names the runner who is faster than everyone else on the team.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -194,7 +194,7 @@
   },
   {
     "id": "g2-eng-013",
-    "question": "She ___ soccer. (present)",
+    "question": "Which word completes this present-tense sentence: She ___ soccer.",
     "type": "multiple",
     "options": [
       "playeded",
@@ -237,22 +237,6 @@
     "correct": "Tells what the subject does or is",
     "fact": "The predicate tells what the subject does or is.",
     "difficulty": 1,
-    "tier": "onlevel",
-    "category": "words"
-  },
-  {
-    "id": "g2-eng-016",
-    "question": "A metaphor…",
-    "type": "multiple",
-    "options": [
-      "Compares by saying one thing is another",
-      "Compares using like or as",
-      "Names a person, place, or thing",
-      "Shows an action"
-    ],
-    "correct": "Compares by saying one thing is another",
-    "fact": "A metaphor compares by saying one thing is another: “The classroom was a zoo.” It does not use like or as.",
-    "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
@@ -306,7 +290,7 @@
   },
   {
     "id": "g2-eng-020",
-    "question": "Put it over ___. (place)",
+    "question": "Which word names the place in this sentence: Put it over ___.",
     "type": "multiple",
     "options": [
       "they’re",
@@ -379,7 +363,7 @@
       "!"
     ],
     "correct": "?",
-    "fact": "A question ends with a question mark: ?  “Where is my hat?” is an interrogative sentence.",
+    "fact": "A question ends with a question mark. \"Where is my hat?\" is an interrogative sentence.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -450,7 +434,7 @@
   },
   {
     "id": "g2-eng-029",
-    "question": "Contraction for cannot?",
+    "question": "What is the contraction for cannot?",
     "type": "multiple",
     "options": [
       "cant",
@@ -466,7 +450,7 @@
   },
   {
     "id": "g2-eng-030",
-    "question": "Plural of child?",
+    "question": "What is the plural of child?",
     "type": "multiple",
     "options": [
       "Childs",
@@ -498,7 +482,7 @@
   },
   {
     "id": "g2-eng-032",
-    "question": "Antonym for hot?",
+    "question": "What is an antonym for hot?",
     "type": "multiple",
     "options": [
       "Boiling",
@@ -546,7 +530,7 @@
   },
   {
     "id": "g2-eng-035",
-    "question": "Future tense sentence?",
+    "question": "Which sentence is in the future tense?",
     "type": "multiple",
     "options": [
       "We are hiking now.",
@@ -817,22 +801,6 @@
     "category": "words"
   },
   {
-    "id": "g2-eng-052",
-    "question": "Direct object in: Mia kicked the ball.",
-    "type": "multiple",
-    "options": [
-      "Mia",
-      "ball",
-      "kicked",
-      "the"
-    ],
-    "correct": "ball",
-    "fact": "The direct object receives the action. In “Mia kicked the ball,” ball is what got kicked.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "words"
-  },
-  {
     "id": "g2-eng-053",
     "question": "A suffix is added…",
     "type": "multiple",
@@ -850,7 +818,7 @@
   },
   {
     "id": "g2-eng-054",
-    "question": "Adverb in: He spoke softly.",
+    "question": "Which word is the adverb in this sentence: He spoke softly.",
     "type": "multiple",
     "options": [
       "soft",
@@ -866,7 +834,7 @@
   },
   {
     "id": "g2-eng-055",
-    "question": "Correct list commas?",
+    "question": "Which sentence uses commas in a series correctly?",
     "type": "multiple",
     "options": [
       "I bought apples bananas, and, grapes.",
@@ -978,7 +946,7 @@
   },
   {
     "id": "g2-eng-062",
-    "question": "Subject-verb: The dog ___ barking.",
+    "question": "Which word completes this sentence: The dog ___ barking.",
     "type": "multiple",
     "options": [
       "am",
@@ -994,7 +962,7 @@
   },
   {
     "id": "g2-eng-063",
-    "question": "Article before honest?",
+    "question": "Which article comes before the word honest?",
     "type": "multiple",
     "options": [
       "A",
@@ -1091,7 +1059,7 @@
   },
   {
     "id": "g2-eng-069",
-    "question": "Past tense of walk?",
+    "question": "What is the past tense of walk?",
     "type": "multiple",
     "options": [
       "Walks",
@@ -1124,7 +1092,7 @@
   },
   {
     "id": "g2-eng-071",
-    "question": "Complete sentence?",
+    "question": "Which of these is a complete sentence?",
     "type": "multiple",
     "options": [
       "Loudly on the porch.",
@@ -1220,7 +1188,7 @@
   },
   {
     "id": "g2-eng-077",
-    "question": "Past tense sentence?",
+    "question": "Which sentence is in the past tense?",
     "type": "multiple",
     "options": [
       "We are visiting the museum.",
@@ -1284,7 +1252,7 @@
   },
   {
     "id": "g2-eng-081",
-    "question": "Comparative: This book is ___ than that one.",
+    "question": "Which word completes this comparison: This book is ___ than that one.",
     "type": "multiple",
     "options": [
       "longest",
@@ -1316,7 +1284,7 @@
   },
   {
     "id": "g2-eng-083",
-    "question": "Superlative of tall?",
+    "question": "Which word is the superlative of tall?",
     "type": "multiple",
     "options": [
       "More tall",
@@ -1325,7 +1293,7 @@
       "Most tallest"
     ],
     "correct": "Tallest",
-    "fact": "Tallest means the most tall in a group of three or more. Use -est (or most) for the superlative.",
+    "fact": "Tallest is the superlative of tall. It names the one that is taller than the others in a group of three or more.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1363,24 +1331,8 @@
     "category": "words"
   },
   {
-    "id": "g2-eng-086",
-    "question": "Best combination: I wanted to play. It was raining.",
-    "type": "multiple",
-    "options": [
-      "I wanted to play, but it was raining.",
-      "I wanted to play it was raining.",
-      "Wanted play raining.",
-      "I wanted to play and."
-    ],
-    "correct": "I wanted to play, but it was raining.",
-    "fact": "But shows contrast: I wanted to play, but it was raining. And would just add; but says the second idea blocks the first.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "words"
-  },
-  {
     "id": "g2-eng-087",
-    "question": "Synonym for happy?",
+    "question": "What is a synonym for happy?",
     "type": "multiple",
     "options": [
       "Glad",
@@ -1428,7 +1380,7 @@
   },
   {
     "id": "g2-eng-090",
-    "question": "Subject-verb: The dogs ___ barking.",
+    "question": "Which word completes this sentence: The dogs ___ barking.",
     "type": "multiple",
     "options": [
       "are",
@@ -1460,7 +1412,7 @@
   },
   {
     "id": "g2-eng-092",
-    "question": "Compound word?",
+    "question": "Which of these is a compound word?",
     "type": "multiple",
     "options": [
       "Basket",
@@ -1476,7 +1428,7 @@
   },
   {
     "id": "g2-eng-093",
-    "question": "Comparative of tall?",
+    "question": "Which word is the comparative of tall?",
     "type": "multiple",
     "options": [
       "Tallest",
@@ -1485,7 +1437,7 @@
       "Taller"
     ],
     "correct": "Taller",
-    "fact": "Taller is the comparative (comparing two). Tallest is the superlative (the most in a group). Short adjectives often add -er / -est.",
+    "fact": "Taller compares two things. Tallest compares three or more. Do not put more or most in front of taller or tallest.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1572,7 +1524,7 @@
   },
   {
     "id": "g2-eng-099",
-    "question": "Adjective in: The bright star shone.",
+    "question": "Which word is the adjective in this sentence: The bright star shone.",
     "type": "multiple",
     "options": [
       "bright",
@@ -1905,5 +1857,53 @@
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
+  },
+  {
+    "id": "g2-eng-101",
+    "question": "Which of these is an abbreviation for Mister?",
+    "type": "multiple",
+    "options": [
+      "Mr.",
+      "Mrs.",
+      "Ms.",
+      "Dr."
+    ],
+    "correct": "Mr.",
+    "fact": "Mr. is the short form of Mister. It starts with a capital letter and ends with a period.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "g2-eng-102",
+    "question": "How many syllables are in the word basket?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correct": "2",
+    "fact": "Basket has two syllables: bas-ket.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "g2-eng-103",
+    "question": "Which word begins with the prefix un-?",
+    "type": "multiple",
+    "options": [
+      "Unhappy",
+      "Happy",
+      "Happily",
+      "Happiness"
+    ],
+    "correct": "Unhappy",
+    "fact": "The prefix un- means not. Unhappy means not happy.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
   }
 ]
