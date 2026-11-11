@@ -27,6 +27,12 @@ export function startingDifficultyForGrade(gradeKey) {
 
 const EXACT_MATCH_RE = /capital letter|capitalized|lowercase|uppercase|capital letters|needs a capital|should be capitalized|uses capital|correct capitalization/i;
 
+export function answerClosingPeriod(answer) {
+  const text = String(answer ?? '').trim();
+  if (/[.?!]$/.test(text)) return '';
+  return '.';
+}
+
 /**
  * Compare a learner's choice to the marked answer.
  * Most items are case-insensitive (Triangle === triangle).

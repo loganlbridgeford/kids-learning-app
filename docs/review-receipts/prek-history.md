@@ -145,3 +145,18 @@ Shots are in `/opt/cursor/artifacts/kindergarten-history/learn-wrong-why.png` an
 - The page names people and symbols and does not tell their stories. These questions identify the name. Say if you want a biography line that the page does not print.
 - Claims the K5 Social Studies lines do not list were not put back. That includes the White House, 50 stars, 13 stripes, and flag-color meanings.
 - Community is at the 20-question floor. Holidays and symbols is also at 20. Maps holds the globe, country, and place items.
+
+## 11 November 2026
+
+Reviewed all 78 questions again. Six changed in the first pass. Each one had a real question and at least one choice that could not answer it. `prek-hist-037` also capitalized the three lowercase choices.
+
+Later the same day, the “which person do we learn about” stems were rewritten. Another person from that list would also have been a correct answer, so each new question names one fact. The other choices are people, places, directions, or symbols a kindergartener can tell apart. Squanto and Betsy Ross are in that set. The K5 page names the people and does not print the biographies. The new lines use the ordinary kindergarten facts.
+
+`node .cursor/skills/question-bank-review/readability.mjs data/prek/history.json`
+
+- Printed digits: mean 2.91, median 2.71, min -0.97, max 8.99
+- Spoken numerals: mean 2.97, median 2.71, min -0.97, max 8.99
+- Alphabetic tokens: 1544
+- Dolch pre-primer and primer: 40.8%
+- Dolch 220 service words: 50.7%
+- Dolch 220 plus the noun list: 56.3%

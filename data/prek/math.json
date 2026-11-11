@@ -521,7 +521,7 @@
   },
   {
     "id": "prek-math-033",
-    "question": "Which is largest: 3, 9, or 4?",
+    "question": "Which number is the largest?",
     "type": "multiple",
     "options": [
       "3",
@@ -669,7 +669,7 @@
   },
   {
     "id": "prek-math-042",
-    "question": "Which is smallest: 8, 2, or 6?",
+    "question": "Which number is the smallest?",
     "type": "multiple",
     "options": [
       "8",
@@ -800,7 +800,7 @@
   },
   {
     "id": "prek-math-050",
-    "question": "Which is largest: 5, 1, or 4?",
+    "question": "Which number is the largest?",
     "type": "multiple",
     "options": [
       "5",
@@ -834,7 +834,7 @@
   },
   {
     "id": "prek-math-052",
-    "question": "Which is smallest: 7, 3, or 9?",
+    "question": "Which number is the smallest?",
     "type": "multiple",
     "options": [
       "7",
@@ -900,7 +900,7 @@
   },
   {
     "id": "prek-math-056",
-    "question": "Which is true about 5 and 5?",
+    "question": "Which one is true about 5 and 5?",
     "type": "multiple",
     "options": [
       "5 is bigger",
@@ -1047,7 +1047,7 @@
   },
   {
     "id": "prek-math-065",
-    "question": "Which is true about 7 and 7?",
+    "question": "Which one is true about 7 and 7?",
     "type": "multiple",
     "options": [
       "7 is bigger",
@@ -1706,7 +1706,7 @@
   },
   {
     "id": "prek-math-106",
-    "question": "How many cents is a penny?",
+    "question": "How many cents is a penny worth?",
     "type": "multiple",
     "options": [
       "1 cent",
@@ -1722,7 +1722,7 @@
   },
   {
     "id": "prek-math-107",
-    "question": "How many cents is a nickel?",
+    "question": "How many cents is a nickel worth?",
     "type": "multiple",
     "options": [
       "1 cent",
@@ -1738,7 +1738,7 @@
   },
   {
     "id": "prek-math-108",
-    "question": "How many cents is a dime?",
+    "question": "How many cents is a dime worth?",
     "type": "multiple",
     "options": [
       "1 cent",
@@ -1754,7 +1754,7 @@
   },
   {
     "id": "prek-math-109",
-    "question": "How many cents are 4 pennies?",
+    "question": "How many cents are 4 pennies worth?",
     "type": "multiple",
     "options": [
       "3 cents",
@@ -1770,7 +1770,7 @@
   },
   {
     "id": "prek-math-110",
-    "question": "A nickel and 2 pennies are how many cents?",
+    "question": "How many cents are a nickel and 2 pennies worth?",
     "type": "multiple",
     "options": [
       "5 cents",
@@ -1786,7 +1786,7 @@
   },
   {
     "id": "prek-math-111",
-    "question": "A dime and 1 penny are how many cents?",
+    "question": "How many cents are a dime and 1 penny worth?",
     "type": "multiple",
     "options": [
       "10 cents",
@@ -2090,7 +2090,7 @@
   },
   {
     "id": "prek-math-130",
-    "question": "A shape is cut into 2 same parts. What is 1 part?",
+    "question": "A shape is cut into 2 equal parts. What is 1 part?",
     "type": "multiple",
     "options": [
       "one half",
@@ -2099,7 +2099,7 @@
       "three wholes"
     ],
     "correct": "one half",
-    "fact": "1 of 2 same parts is one half.",
+    "fact": "1 of 2 equal parts is one half.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "fraction"
@@ -2125,13 +2125,13 @@
     "question": "What is one half?",
     "type": "multiple",
     "options": [
-      "1 of 2 same parts",
-      "1 of 3 same parts",
-      "1 of 4 same parts",
+      "1 of 2 equal parts",
+      "1 of 3 equal parts",
+      "1 of 4 equal parts",
       "2 wholes"
     ],
-    "correct": "1 of 2 same parts",
-    "fact": "One half is 1 of 2 same parts.",
+    "correct": "1 of 2 equal parts",
+    "fact": "One half is 1 of 2 equal parts.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "fraction"

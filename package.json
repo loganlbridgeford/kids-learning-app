@@ -9,6 +9,7 @@
     "cap:sync": "npm run build:css && npm run sync-www && npx cap sync"
   },
   "dependencies": {
+    "@capacitor-community/in-app-review": "^8.0.0",
     "@capacitor/core": "^8.5.0",
     "@capacitor/ios": "^8.5.0",
     "learning-quest-unlock": "file:packages/unlock"

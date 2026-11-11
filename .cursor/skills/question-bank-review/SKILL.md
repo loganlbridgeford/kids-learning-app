@@ -44,7 +44,7 @@ node scripts/test-quiz-uniqueness.mjs
 node scripts/test-access.mjs
 ```
 
-`scripts/test-question-schema.mjs` checks non-Bible banks. Bible files must stay byte-identical to `origin/main`.
+`scripts/test-question-schema.mjs` checks every bank, including Bible, for ids, one correct choice, unique stems, and a short list of wordings that do not match the ESV.
 
 ## Live app
 

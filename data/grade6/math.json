@@ -4,7 +4,7 @@
     "question": "What is the ratio 2:3 in simplest form?",
     "type": "multiple",
     "options": [
-      "0",
+      "4:6",
       "5:3",
       "2:3",
       "3:2"
@@ -22,7 +22,7 @@
     "options": [
       "5:3",
       "8:5",
-      "0",
+      "6:10",
       "3:5"
     ],
     "correct": "3:5",
@@ -1018,7 +1018,7 @@
       "32"
     ],
     "correct": "30",
-    "fact": "Unit rate = total ÷ time. 240 parts in 8 minutes is 240÷8 = 30 parts per minute.",
+    "fact": "Unit rate = total ÷ time. 240 pages in 8 minutes is 240 ÷ 8 = 30 pages per minute.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1114,7 +1114,7 @@
       "3"
     ],
     "correct": "3",
-    "fact": "Unit rate = total ÷ time. 12 parts in 4 minutes is 12÷4 = 3 parts per minute.",
+    "fact": "Unit rate = total ÷ time. 12 gallons in 4 minutes is 12 ÷ 4 = 3 gallons per minute.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -1274,7 +1274,7 @@
       "25"
     ],
     "correct": "4",
-    "fact": "Unit rate = total ÷ time. 20 parts in 5 minutes is 20÷5 = 4 parts per minute.",
+    "fact": "Unit rate = total ÷ time. 20 liters in 5 minutes is 20 ÷ 5 = 4 liters per minute.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -2177,16 +2177,16 @@
   },
   {
     "id": "g6-math-143",
-    "question": "Which makes n ≠ 3 true?",
+    "question": "Which value does not make n ≠ 3 true?",
     "type": "multiple",
     "options": [
       "4",
+      "0",
       "3",
-      "3.00",
-      "3.0"
+      "-1"
     ],
-    "correct": "4",
-    "fact": "n ≠ 3 means n is not 3. 4 works. 3, 3.0, and 3.00 are the same number, so they do not.",
+    "correct": "3",
+    "fact": "n ≠ 3 is true for every number except 3. 4, 0, and -1 are not 3, so they fit. Only 3 does not.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
