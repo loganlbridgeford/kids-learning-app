@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { answersMatch } from '../js/quiz-engine.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -175,6 +176,13 @@ for (const rel of [...school, ...bible].sort()) {
     assert(Array.isArray(question.options), `${rel} ${id} has no options list`);
     const matches = question.options.filter((option) => option === question.correct);
     assert(matches.length === 1, `${rel} ${id} correct matches ${matches.length} options`);
+    for (const option of question.options) {
+      if (option === question.correct) continue;
+      assert(
+        !answersMatch(option, question.correct, question),
+        `${rel} ${id} grades ${JSON.stringify(option)} as ${JSON.stringify(question.correct)}`,
+      );
+    }
 
     if (rel.startsWith(`data${path.sep}grade6${path.sep}`)) {
       const placeholders = new Set([
@@ -249,6 +257,23 @@ for (const rel of [...school, ...bible].sort()) {
     const stem = stemKey(question);
     assert(!stems.has(stem), `${rel} repeats the stem and options on ${id}`);
     stems.add(stem);
+
+    if (rel.startsWith(`data${path.sep}prek${path.sep}`)) {
+      const blob = [question.question, ...question.options, question.fact, question.wrongFact || ''].join('\n');
+      assert(!/\bmost (?:tall|good|big|small|fast|slow|bad)\b/i.test(blob), `${rel} ${id} uses a broken superlative`);
+      assert(!/\ba what\?/.test(question.question), `${rel} ${id} asks “a what?”`);
+      assert(!/Which is (?:largest|smallest)\b/.test(question.question), `${rel} ${id} drops “the” before a superlative`);
+      assert(!/\b2 same parts\b/.test(blob), `${rel} ${id} says “same parts”`);
+      if (rel.endsWith(`${path.sep}science.json`)) {
+        assert(String(question.correct).toLowerCase() !== 'god', `${rel} ${id} keys God as the answer`);
+        assert(!/can we eat|food seed/i.test(question.question), `${rel} ${id} asks which seed we can eat`);
+      }
+      if (rel.endsWith(`${path.sep}history.json`)) {
+        for (const option of question.options) {
+          assert(!['A shoe', 'A hat', 'A cup'].includes(option), `${rel} ${id} offers ${JSON.stringify(option)}`);
+        }
+      }
+    }
 
     if (rel.startsWith(`data${path.sep}grade5${path.sep}`)) {
       const kidText = [question.question, question.fact, question.wrongFact, ...question.options]

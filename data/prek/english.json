@@ -1,7 +1,7 @@
 [
   {
     "id": "prek-eng-001",
-    "question": "Choose the best describing sentence.",
+    "question": "Which choice is the best sentence?",
     "type": "multiple",
     "options": [
       "The.",
@@ -186,7 +186,7 @@
       "sat cat."
     ],
     "correct": "The cat sat.",
-    "fact": "The cat sat. starts with a capital T. A sentence starts with a capital letter.",
+    "fact": "“The cat sat.” starts with a capital T. A sentence starts with a capital letter.",
     "difficulty": 1,
     "tier": "onlevel",
     "match": "exact",
@@ -199,8 +199,8 @@
     "options": [
       "The title",
       "The last page",
-      "A color",
-      "A number"
+      "The author",
+      "A picture"
     ],
     "correct": "The title",
     "fact": "The name of a story is the title.",
@@ -300,7 +300,7 @@
       "a cat"
     ],
     "correct": "I see a cat.",
-    "fact": "I see a cat. ends with a period. A sentence ends with a period.",
+    "fact": "“I see a cat.” ends with a period. A telling sentence ends with a period.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -380,7 +380,7 @@
       "Dog can run."
     ],
     "correct": "I see a dog.",
-    "fact": "I see a dog. uses the sight word a.",
+    "fact": "“I see a dog.” uses the sight word a.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -393,7 +393,7 @@
       "An exclamation point (!)",
       "A period (.)",
       "A question mark (?)",
-      "A letter"
+      "Nothing"
     ],
     "correct": "An exclamation point (!)",
     "fact": "An exclamation point shows strong feeling. It looks like this: !",
@@ -428,7 +428,7 @@
       "The sun is up."
     ],
     "correct": "I can run.",
-    "fact": "I can run. uses the sight word I.",
+    "fact": "“I can run.” uses the sight word I.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -439,9 +439,9 @@
     "type": "multiple",
     "options": [
       "Nothing",
-      "A star",
+      "A question mark (?)",
       "A period (.)",
-      "A color"
+      "An exclamation point (!)"
     ],
     "correct": "A period (.)",
     "fact": "A telling sentence ends with a little dot called a period.",
@@ -572,7 +572,7 @@
       "Dog"
     ],
     "correct": "The dog ran.",
-    "fact": "The dog ran. tells a whole thought. It starts with a capital and ends with a period.",
+    "fact": "“The dog ran.” tells a whole thought. It starts with a capital and ends with a period.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -638,7 +638,7 @@
       "the pizza"
     ],
     "correct": "I like pizza.",
-    "fact": "I like pizza. is a sentence. It starts with a capital and ends with a period.",
+    "fact": "“I like pizza.” is a sentence. It starts with a capital and ends with a period.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -686,7 +686,7 @@
       "friend is here."
     ],
     "correct": "She is my friend.",
-    "fact": "She is my friend. starts with a capital S. A sentence starts with a capital letter.",
+    "fact": "“She is my friend.” starts with a capital S. A sentence starts with a capital letter.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -718,7 +718,7 @@
       "cate"
     ],
     "correct": "cat's",
-    "fact": "Cat's ends with 's. It shows that the hat belongs to the cat.",
+    "fact": "The word cat's ends with 's. It shows that the hat belongs to the cat.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -779,7 +779,7 @@
       "A period",
       "A question mark (?)",
       "An exclamation point",
-      "A letter"
+      "Nothing"
     ],
     "correct": "A question mark (?)",
     "fact": "A question ends with a question mark. It looks like this: ?",
@@ -910,14 +910,15 @@
       "see the sun."
     ],
     "correct": "I see the sun.",
-    "fact": "I see the sun. starts with a capital and ends with a period.",
+    "fact": "“I see the sun.” starts with a capital and ends with a period.",
     "difficulty": 1,
     "tier": "onlevel",
+    "match": "exact",
     "category": "sentences"
   },
   {
     "id": "prek-eng-058",
-    "question": "Which word best completes: The cat ___ on the mat.",
+    "question": "Which word best completes this sentence? The cat ___ on the mat.",
     "type": "multiple",
     "options": [
       "blue",
@@ -958,7 +959,7 @@
       "What day is it?"
     ],
     "correct": "What a great day!",
-    "fact": "An exclamation shows strong feeling and ends with an exclamation point. What a great day! does that.",
+    "fact": "An exclamation shows strong feeling and ends with an exclamation point. “What a great day!” does that.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -1055,7 +1056,7 @@
       "See cat I."
     ],
     "correct": "I see the cat.",
-    "fact": "I see the cat. has the sight word the.",
+    "fact": "“I see the cat.” has the sight word the.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -1126,23 +1127,23 @@
   },
   {
     "id": "prek-eng-071",
-    "question": "Which mark goes at the end of “I can hop”?",
+    "question": "Which mark goes at the end of the telling sentence “I can hop”?",
     "type": "multiple",
     "options": [
       "A period",
-      "A letter",
-      "A color",
-      "A number"
+      "A question mark",
+      "An exclamation point",
+      "Nothing"
     ],
     "correct": "A period",
-    "fact": "I can hop is a sentence. A sentence ends with a period.",
+    "fact": "“I can hop.” is a telling sentence. A telling sentence ends with a period.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "prek-eng-072",
-    "question": "Complete: The bird flew ___ the tree.",
+    "question": "Which word completes this sentence? The bird flew ___ the tree.",
     "type": "multiple",
     "options": [
       "happy",
@@ -1439,7 +1440,7 @@
       "treee"
     ],
     "correct": "tree",
-    "fact": "The correct spelling is tree. It means a tall plant with a trunk. The letter e is written twice in a row. Writing it a single time is a misspelling.",
+    "fact": "The correct spelling is tree. It means a tall plant with a trunk. The letter e is written twice in a row. Writing it only once is a misspelling.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "spelling"
