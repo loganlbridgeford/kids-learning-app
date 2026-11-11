@@ -391,8 +391,8 @@
     "options": [
       "Be loyal to the country and flag",
       "Be loyal only to one city",
-      "Finish a game",
-      "Remember a birthday"
+      "Obey only the school rules",
+      "Be kind to one friend"
     ],
     "correct": "Be loyal to the country and flag",
     "fact": "The Pledge of Allegiance is a promise to be loyal to the United States and its flag.",
@@ -615,11 +615,11 @@
     "options": [
       "Putting events in order",
       "Showing where a place is on a map",
-      "Measuring how hot it is",
-      "Counting coins"
+      "Showing days on a calendar",
+      "Telling the time on a clock"
     ],
     "correct": "Putting events in order",
-    "fact": "A timeline puts events in order from earlier to later.",
+    "fact": "A timeline puts events in order from earlier to later. A map, a calendar, and a clock do other jobs.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "civics"
@@ -632,7 +632,7 @@
       "Must have to live, like food and shelter",
       "Want for fun, like a toy",
       "Can skip and still live",
-      "Use only at school"
+      "Find only in a store"
     ],
     "correct": "Must have to live, like food and shelter",
     "fact": "Needs are things people must have to live, like food, water, shelter, and clothing. A toy is a want.",
@@ -711,8 +711,8 @@
     "options": [
       "A mountain with four presidents carved on it",
       "The White House",
-      "A ship",
-      "A battlefield"
+      "The Statue of Liberty",
+      "The Lincoln Memorial"
     ],
     "correct": "A mountain with four presidents carved on it",
     "fact": "Mount Rushmore in South Dakota is a mountain carved with four presidents: Washington, Jefferson, Theodore Roosevelt, and Lincoln.",
@@ -1160,7 +1160,7 @@
     "options": [
       "Would like but do not need to survive",
       "Must have to stay alive",
-      "Use only at school",
+      "Need before they can sleep",
       "Get only as a gift"
     ],
     "correct": "Would like but do not need to survive",
@@ -1401,8 +1401,8 @@
     "type": "multiple",
     "options": [
       "A desert where nobody can live",
-      "The ocean",
-      "a giant skyscraper city",
+      "A busy harbor",
+      "A giant skyscraper city",
       "Countryside / less crowded land"
     ],
     "correct": "Countryside / less crowded land",
