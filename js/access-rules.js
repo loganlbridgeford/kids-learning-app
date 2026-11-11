@@ -22,6 +22,12 @@ export function quizChargeKey(sessionToken, questionIndex) {
   return `quiz:${sessionToken}:${questionIndex}`;
 }
 
+export function createChargeSessionId() {
+  const cryptoObj = globalThis.crypto;
+  if (cryptoObj && typeof cryptoObj.randomUUID === 'function') return cryptoObj.randomUUID();
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
 export function familyChargeKey(nightId, playerIndex, questionIndex) {
   if (nightId == null || String(nightId).trim() === '') {
     throw new Error('nightId is empty');
