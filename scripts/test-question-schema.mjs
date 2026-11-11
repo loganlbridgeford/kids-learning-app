@@ -116,12 +116,14 @@ for (const rel of school.sort()) {
         'a mountain herd',
         'please wait here.',
       ]);
+      const fillerChoices = new Set(['uh', 'um', 'er', 'hmm']);
       const seenLabels = new Set();
       const seenNumbers = new Set();
       for (const option of question.options) {
         const label = String(option).trim();
         const folded = label.toLowerCase();
         assert(!placeholders.has(folded), `${rel} ${id} has a placeholder choice: ${label}`);
+        assert(!fillerChoices.has(folded), `${rel} ${id} has a filler choice: ${label}`);
         assert(!seenLabels.has(folded), `${rel} ${id} repeats the choice ${label}`);
         seenLabels.add(folded);
         const numeric = numericChoice(label);
