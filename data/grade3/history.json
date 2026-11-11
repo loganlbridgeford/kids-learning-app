@@ -3719,5 +3719,21 @@
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
+  },
+  {
+    "id": "g3-hist-136",
+    "question": "What is culture?",
+    "type": "multiple",
+    "options": [
+      "Shared ways of life like food, language, and traditions",
+      "The weather this week",
+      "The laws of one city only",
+      "One family's favorite game"
+    ],
+    "correct": "Shared ways of life like food, language, and traditions",
+    "fact": "Culture is a group’s shared way of life — food, language, beliefs, arts, and traditions passed from one generation to the next.",
+    "difficulty": 2,
+    "tier": "onlevel",
+    "category": "civics"
   }
 ]

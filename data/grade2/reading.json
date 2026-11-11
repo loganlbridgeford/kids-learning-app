@@ -4,10 +4,10 @@
     "question": "Wes wrote the words. Max drew every picture. Who made the pictures?",
     "type": "multiple",
     "options": [
-      "The printer only",
+      "Wes",
       "Max",
       "The librarian",
-      "The book spine"
+      "The reader"
     ],
     "correct": "Max",
     "fact": "An illustrator creates the pictures. Max drew them.",
@@ -21,9 +21,9 @@
     "type": "multiple",
     "options": [
       "Guess what the book is about",
-      "Skip every page",
-      "Erase the title",
-      "Count the letters only"
+      "Tell every event in the book",
+      "Name the writer for sure",
+      "Give the page count"
     ],
     "correct": "Guess what the book is about",
     "fact": "Before you read, the cover and title are clues. They help you guess what the book is about.",
@@ -68,10 +68,10 @@
     "question": "Rob stops at a new word. The picture and the sentence beside it show a hen. What can help Rob?",
     "type": "multiple",
     "options": [
-      "Tear out the page",
       "The picture and the nearby words",
-      "Guess with no clue",
-      "Close the library"
+      "The page number",
+      "The color of the cover only",
+      "A word from a different book"
     ],
     "correct": "The picture and the nearby words",
     "fact": "If a word is new, nearby words and pictures can help. They show that the word is about a hen.",
@@ -101,8 +101,8 @@
     "type": "multiple",
     "options": [
       "To rhyme",
-      "To make you buy a hat",
-      "To tell a joke only",
+      "To get you to buy dog food",
+      "To make you laugh",
       "To teach facts"
     ],
     "correct": "To teach facts",
@@ -116,7 +116,7 @@
     "question": "Ben has a red cup. Ned has a blue cup. Both cups hold milk. How are the cups alike?",
     "type": "multiple",
     "options": [
-      "Both cups are hats",
+      "Both cups are blue",
       "Only one cup holds milk",
       "Both hold milk",
       "Both cups are red"
@@ -134,8 +134,8 @@
     "options": [
       "The apple is red",
       "They both want the last apple",
-      "Ann has a coat",
-      "It is noon"
+      "Only one of them wants the apple",
+      "They already shared the apple"
     ],
     "correct": "They both want the last apple",
     "fact": "The conflict is the challenge between them. They both want the last apple.",
@@ -145,16 +145,16 @@
   },
   {
     "id": "g2-read-010",
-    "question": "Sam wrote the words. Ned drew every picture. Who made the pictures?",
+    "question": "Jon wrote a story about a lost kite. Pam drew the kite on every page. Who made the pictures?",
     "type": "multiple",
     "options": [
-      "The book spine",
-      "Sam",
-      "The printer only",
-      "Ned"
+      "Jon",
+      "Pam",
+      "The librarian",
+      "The reader"
     ],
-    "correct": "Ned",
-    "fact": "An illustrator creates the pictures. Ned drew them.",
+    "correct": "Pam",
+    "fact": "An illustrator draws the pictures. Pam drew the kite. Jon wrote the words.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -250,7 +250,7 @@
       "Recess should be longer"
     ],
     "correct": "A week has 7 days",
-    "fact": "A fact can be checked. A week has 7 days. Cake is the best food is an opinion.",
+    "fact": "A fact can be checked. A week has 7 days. \"Cake is the best food\" is an opinion.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -262,7 +262,7 @@
     "options": [
       "Frogs in a pond",
       "How to bake bread",
-      "A trip to the moon",
+      "Birds in a forest",
       "One green leaf"
     ],
     "correct": "Frogs in a pond",
@@ -294,8 +294,8 @@
     "options": [
       "The grapes are too high",
       "The grapes are purple",
-      "Sam has a hat",
-      "A hen is in a nest"
+      "Sam can reach the grapes",
+      "The grapes are on the ground"
     ],
     "correct": "The grapes are too high",
     "fact": "The problem is what goes wrong. The grapes are too high for Sam.",
@@ -309,9 +309,9 @@
     "type": "multiple",
     "options": [
       "Tom lost a map and then found it",
-      "Tom flew to the moon",
-      "The map wrote a song",
-      "Nothing happened"
+      "Tom bought a new map",
+      "The desk was empty the whole time",
+      "Tom never looked for the map"
     ],
     "correct": "Tom lost a map and then found it",
     "fact": "The plot is what happens in the story. Tom lost a map and then found it.",
@@ -401,16 +401,16 @@
   },
   {
     "id": "g2-read-026",
-    "question": "Sam lost his shoe. He looked under the bed. What might happen next?",
+    "question": "Sam lost his shoe. He looked under the bed. What do the clues say Sam will do next?",
     "type": "multiple",
     "options": [
-      "He finds the shoe",
-      "The shoe reads a book",
-      "The bed flies away",
-      "Sam turns into a hat"
+      "Find the shoe",
+      "Put on a coat",
+      "Read a book",
+      "Go to the store"
     ],
-    "correct": "He finds the shoe",
-    "fact": "He is looking for the shoe, so you can predict he finds it.",
+    "correct": "Find the shoe",
+    "fact": "You predict from clues. He is looking under the bed for the shoe, so the clues say he finds it.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -503,7 +503,7 @@
       "A barn at night",
       "A boat at noon",
       "A school",
-      "The moon"
+      "A barn at noon"
     ],
     "correct": "A barn at night",
     "fact": "The setting is a barn at night. That is where and when.",
@@ -513,32 +513,32 @@
   },
   {
     "id": "g2-read-033",
-    "question": "Tom wants the grapes. The grapes hang too high. What is the problem?",
+    "question": "The rain came in. The books on the shelf got wet. What is the problem?",
     "type": "multiple",
     "options": [
-      "The grapes are too high",
-      "The grapes are purple",
-      "Tom has a hat",
-      "A hen is in a nest"
+      "The books got wet",
+      "Books have pages",
+      "Rain is water",
+      "The shelf is wood"
     ],
-    "correct": "The grapes are too high",
-    "fact": "The problem is what goes wrong. The grapes are too high for Tom.",
+    "correct": "The books got wet",
+    "fact": "The problem is what goes wrong. The rain made the books wet.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g2-read-034",
-    "question": "The page says a week has 7 days. It also says cake is the best food. Keep your eyes on this passage. Which line can be checked?",
+    "question": "The page says dogs bark. It also says dogs are the best pets. Which line can be checked?",
     "type": "multiple",
     "options": [
-      "Blue is the prettiest",
-      "A week has 7 days",
-      "Dogs are nicer than cats",
-      "Recess should be longer"
+      "Dogs bark",
+      "Dogs are the best pets",
+      "Cats are nicer",
+      "Parks should be bigger"
     ],
-    "correct": "A week has 7 days",
-    "fact": "A fact can be checked. A week has 7 days. Cake is the best food is an opinion.",
+    "correct": "Dogs bark",
+    "fact": "A fact can be checked. Dogs bark. \"Dogs are the best pets\" is an opinion.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -561,16 +561,16 @@
   },
   {
     "id": "g2-read-036",
-    "question": "Dot looks at a new book. The title is Storm on the Lake. What can the title help Dot do?",
+    "question": "A book is called How to Grow Beans. What can the title help you guess?",
     "type": "multiple",
     "options": [
-      "Hide the book",
-      "Skip every page",
-      "Erase the title",
-      "Guess what the book is about"
+      "What the book is about",
+      "How many pages it has",
+      "The price of the book",
+      "Who printed the pages"
     ],
-    "correct": "Guess what the book is about",
-    "fact": "Before you read, the cover and title are clues. They help you guess what the book is about.",
+    "correct": "What the book is about",
+    "fact": "A title tells what the book is about. This title says the book is about growing beans.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -583,7 +583,7 @@
       "They walked in",
       "They lined up",
       "They sat on the bus",
-      "They flew"
+      "They opened their books"
     ],
     "correct": "They walked in",
     "fact": "They walked in last. That was after they lined up.",
@@ -602,7 +602,7 @@
       "Lunch is a meal"
     ],
     "correct": "Soup is the best lunch",
-    "fact": "An opinion is what someone thinks or feels. Soup is the best lunch is a personal view.",
+    "fact": "An opinion is what someone thinks or feels. \"Soup is the best lunch\" is a personal view.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -689,16 +689,16 @@
   },
   {
     "id": "g2-read-044",
-    "question": "Jen reads a funny tale about a goat in a boat. Jen laughs. Why was the tale written?",
+    "question": "A story tells about a cat in a hat who sings. The reader laughs. Why was it written?",
     "type": "multiple",
     "options": [
-      "To give a spelling test",
-      "To label a map",
       "To amuse the reader",
-      "To list bus times"
+      "To list store hours",
+      "To teach a bus route",
+      "To give a math test"
     ],
     "correct": "To amuse the reader",
-    "fact": "A purpose to entertain means the writing tells a story or tries to amuse. This tale is for a laugh.",
+    "fact": "This story was written to entertain. It is a funny tale, not a list of facts.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -714,55 +714,55 @@
       "Do not look"
     ],
     "correct": "Friends help",
-    "fact": "The moral is the lesson. Both stories say friends help.",
+    "fact": "The moral is the lesson of the story. This story says friends help.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g2-read-046",
-    "question": "A hen sat in a nest. The hen talked to Kim. Who is a character?",
+    "question": "A fox sat by a pond and spoke. Who is a character?",
     "type": "multiple",
     "options": [
-      "The hen",
-      "The nest",
-      "The lost egg",
-      "The page number"
+      "The fox",
+      "The pond",
+      "The page number",
+      "The book cover"
     ],
-    "correct": "The hen",
-    "fact": "A character is a person or animal in a story. The hen is in this story.",
+    "correct": "The fox",
+    "fact": "A character is a person or animal in a story. The fox is in this story.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
   },
   {
     "id": "g2-read-047",
-    "question": "Ned stops at a new word. The picture and the sentence beside it show a hen. What can help Ned?",
+    "question": "The sentence says the cub is a baby bear. The picture shows a small bear. What can help you read cub?",
     "type": "multiple",
     "options": [
-      "Close the library",
-      "Skip the whole book",
-      "Tear out the page",
-      "The picture and the nearby words"
+      "The picture and the nearby words",
+      "The page number",
+      "The price on the back",
+      "A word from a different book"
     ],
     "correct": "The picture and the nearby words",
-    "fact": "If a word is new, nearby words and pictures can help. They show that the word is about a hen.",
+    "fact": "Nearby words and the picture show that a cub is a baby bear.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g2-read-048",
-    "question": "Jen has a red cup. Dot has a blue cup. Both cups hold milk. How are the cups alike?",
+    "question": "One ball is big. One ball is small. Both balls are red. How are the balls alike?",
     "type": "multiple",
     "options": [
-      "Both cups are hats",
-      "Only one cup holds milk",
-      "Both hold milk",
-      "Both cups are red"
+      "Both are red",
+      "Both are big",
+      "Both are squares",
+      "Only one is a ball"
     ],
-    "correct": "Both hold milk",
-    "fact": "To compare is to find how things are alike. Both cups hold milk.",
+    "correct": "Both are red",
+    "fact": "To compare is to find how things are alike. Both balls are red.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -817,16 +817,16 @@
   },
   {
     "id": "g2-read-052",
-    "question": "The cover says Ann wrote the words. Jen drew the pictures. Who wrote the book?",
+    "question": "The author line names Lila. The picture line names Omar. Who wrote the book?",
     "type": "multiple",
     "options": [
-      "The cover itself",
-      "Ann",
-      "The book shelf",
-      "The reader"
+      "Lila",
+      "Omar",
+      "The reader",
+      "The librarian"
     ],
-    "correct": "Ann",
-    "fact": "The author is the person who writes the book. Ann wrote the words.",
+    "correct": "Lila",
+    "fact": "The author writes the book. Lila is named on the author line. Omar is named on the picture line.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -865,16 +865,16 @@
   },
   {
     "id": "g2-read-055",
-    "question": "Which book is more likely real / true information?",
+    "question": "Which book tells facts about real animals?",
     "type": "multiple",
     "options": [
-      "A story where pigs fly cars",
+      "A story about a talking pig",
       "A book about real farm animals with facts",
-      "A dragon dentist comedy",
-      "A tale of magic socks ruling Earth"
+      "A tale about a dragon who goes to school",
+      "A poem about a magic hat"
     ],
     "correct": "A book about real farm animals with facts",
-    "fact": "A book of real farm-animal facts is nonfiction. Talking dragons are fiction, even if the pictures look real.",
+    "fact": "A book of real farm-animal facts is nonfiction. A talking animal or magic in the story is made up.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -897,16 +897,16 @@
   },
   {
     "id": "g2-read-057",
-    "question": "A photo shows a nest. The line under it says, This nest is in an oak. What does that line tell you?",
+    "question": "A photo shows a calf. The line under it says, This calf drinks milk. What does that line tell you?",
     "type": "multiple",
     "options": [
-      "It hides the photo",
-      "It is the page number",
       "It tells about the photo",
-      "It is the title of the book"
+      "It is the title of the book",
+      "It is the page number",
+      "It is a rhyme"
     ],
     "correct": "It tells about the photo",
-    "fact": "A caption is the line that explains a photo or picture. This line says the nest is in an oak.",
+    "fact": "A caption explains a photo. This line says the calf drinks milk.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -949,28 +949,28 @@
     "type": "multiple",
     "options": [
       "A baby fox",
-      "A lunch box",
-      "A rain boot",
-      "A chapter title"
+      "A set of tools",
+      "A baby bear",
+      "A young deer"
     ],
     "correct": "A baby fox",
-    "fact": "Context clues are nearby words and pictures that help you figure out a new word. Kit means a baby fox here.",
+    "fact": "The picture shows a baby fox, and the sentence is about the kit sleeping. Here, kit means a baby fox, not a set of tools.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g2-read-061",
-    "question": "Dot stops at a new word. The picture and the sentence beside it show a hen. What can help Dot?",
+    "question": "The note says, Bring a pail of water. A pail is drawn as a bucket. What helps you know pail?",
     "type": "multiple",
     "options": [
-      "Close the library",
-      "Skip the whole book",
-      "Tear out the page",
-      "The picture and the nearby words"
+      "The picture and the nearby words",
+      "The page number",
+      "The price on the back",
+      "A word from a different book"
     ],
     "correct": "The picture and the nearby words",
-    "fact": "If a word is new, nearby words and pictures can help. They show that the word is about a hen.",
+    "fact": "The picture of a bucket and the words about water show that a pail is a bucket.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1009,16 +1009,16 @@
   },
   {
     "id": "g2-read-064",
-    "question": "Tom packed a bag and walked to the bus stop. The bus is coming. What might Tom do next?",
+    "question": "Tom packed a bag and walked to the bus stop. The bus is coming. What do the clues say Tom will do next?",
     "type": "multiple",
     "options": [
       "Get on the bus",
-      "Swim in the bag",
-      "Eat the bus",
-      "Throw the ticket in the creek"
+      "Get on a boat",
+      "Leave the bag at home",
+      "Walk the other way"
     ],
     "correct": "Get on the bus",
-    "fact": "You predict from clues. The bag, the ticket, and the bus stop point to getting on the bus.",
+    "fact": "You predict from clues. The bag, the bus stop, and the bus point to getting on the bus.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1047,7 +1047,7 @@
       "How to feed a dog",
       "How to fly a kite",
       "One red bowl",
-      "The price of a hat"
+      "How to wash a dog"
     ],
     "correct": "How to feed a dog",
     "fact": "The text is mostly about how to feed a dog. That is the main idea.",
@@ -1089,16 +1089,16 @@
   },
   {
     "id": "g2-read-069",
-    "question": "Lin writes, Soup is the best lunch. The next line says soup is a food. Which line is a personal view?",
+    "question": "Lin writes, Blue is the best color. The next line says the sky can look blue. Which line is a personal view?",
     "type": "multiple",
     "options": [
-      "Lunch is a meal",
-      "Soup is a food",
-      "A cup is a cup",
-      "Soup is the best lunch"
+      "Blue is the best color",
+      "The sky can look blue",
+      "A color has a name",
+      "Day comes after night"
     ],
-    "correct": "Soup is the best lunch",
-    "fact": "An opinion is what someone thinks or feels. Soup is the best lunch is a personal view.",
+    "correct": "Blue is the best color",
+    "fact": "An opinion is what someone thinks. \"Blue is the best color\" is a personal view. \"The sky can look blue\" can be checked.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1121,16 +1121,16 @@
   },
   {
     "id": "g2-read-071",
-    "question": "Jen does not know the word creek. A list at the back says, creek: a small stream. Where did Jen look?",
+    "question": "Nia does not know the word fawn. A list at the back says, fawn: a young deer. Where did Nia look?",
     "type": "multiple",
     "options": [
-      "A rhyme scheme",
-      "A blank page",
+      "A cast list",
       "A glossary",
-      "The cover art"
+      "A rhyme scheme",
+      "A blank page"
     ],
     "correct": "A glossary",
-    "fact": "A glossary lists key words and their meanings. It tells Jen that a creek is a small stream.",
+    "fact": "A glossary lists words and their meanings. It says a fawn is a young deer.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -1153,16 +1153,16 @@
   },
   {
     "id": "g2-read-073",
-    "question": "A photo shows a nest. The line under it says, This nest is in an oak. What does that line tell you?",
+    "question": "A picture shows a red barn. The line under it says, The barn is on a hill. What does that line tell you?",
     "type": "multiple",
     "options": [
       "It tells about the photo",
       "It is the title of the book",
-      "It is a rhyme",
-      "It hides the photo"
+      "It is the page number",
+      "It is a rhyme"
     ],
     "correct": "It tells about the photo",
-    "fact": "A caption is the line that explains a photo or picture. This line says the nest is in an oak.",
+    "fact": "A caption tells about the picture. This line says the barn is on a hill.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -1201,16 +1201,16 @@
   },
   {
     "id": "g2-read-076",
-    "question": "The cover says Dot wrote the words. Tom drew the pictures. Who wrote the book?",
+    "question": "The first page says, Written by Hugo. Pictures by Ani. Who is the author?",
     "type": "multiple",
     "options": [
+      "Hugo",
+      "Ani",
       "The reader",
-      "Tom",
-      "The cover itself",
-      "Dot"
+      "The librarian"
     ],
-    "correct": "Dot",
-    "fact": "The author is the person who writes the book. Dot wrote the words.",
+    "correct": "Hugo",
+    "fact": "The author is the person who writes the book. Hugo wrote it. Ani made the pictures.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1233,16 +1233,16 @@
   },
   {
     "id": "g2-read-078",
-    "question": "A fox and a hen talk. The last line says, Tell the truth. What kind of tale often ends this way?",
+    "question": "A crow and a mouse talk. The last line says, Share what you have. What kind of tale often ends this way?",
     "type": "multiple",
     "options": [
-      "A word list",
       "A fable",
-      "A sports score",
+      "A bus map",
+      "A word list",
       "A photo caption only"
     ],
     "correct": "A fable",
-    "fact": "A fable often has animal characters and a moral. This tale ends with Tell the truth.",
+    "fact": "A fable often has animal characters and a moral. This tale ends with Share what you have.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1297,16 +1297,16 @@
   },
   {
     "id": "g2-read-082",
-    "question": "A photo shows a nest. The line under it says, This nest is in an oak. This passage is the whole text. What does that line tell you?",
+    "question": "A photo shows a duck on a pond. The line under it says, The duck swims. What does that line tell you?",
     "type": "multiple",
     "options": [
       "It tells about the photo",
       "It is the title of the book",
-      "It is a rhyme",
-      "It hides the photo"
+      "It is the page number",
+      "It is a rhyme"
     ],
     "correct": "It tells about the photo",
-    "fact": "A caption is the line that explains a photo or picture. This line says the nest is in an oak.",
+    "fact": "A caption explains the photo. This line says the duck swims.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1345,16 +1345,16 @@
   },
   {
     "id": "g2-read-085",
-    "question": "Max reads a made-up tale about a talking goat. The goat never lived. What kind of story is it?",
+    "question": "The tale says a fish walked to school in boots. No real fish does that. What kind of story is it?",
     "type": "multiple",
     "options": [
-      "A list of real dates",
       "Fiction",
-      "A math page",
+      "A true news report",
+      "A list of real dates",
       "A phone book"
     ],
     "correct": "Fiction",
-    "fact": "Fiction is a made-up story. A talking goat is fiction.",
+    "fact": "Fiction is made up. A fish in boots is not a true news report.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1377,64 +1377,64 @@
   },
   {
     "id": "g2-read-087",
-    "question": "First Ned planted a seed. Next the rain came. Then a sprout showed. What is the plot?",
+    "question": "First the hen sat on the eggs. Next the eggs cracked. Then chicks came out. What is the plot?",
     "type": "multiple",
     "options": [
-      "The name of the shop",
-      "Only the title of the book",
+      "The hen sat, the eggs cracked, and chicks came out",
       "The color of the cover",
-      "Ned planted a seed, rain came, and a sprout showed"
+      "How many pages are in the book",
+      "The name of the shop"
     ],
-    "correct": "Ned planted a seed, rain came, and a sprout showed",
-    "fact": "The plot is the events in order. A seed was planted, rain came, and a sprout showed.",
+    "correct": "The hen sat, the eggs cracked, and chicks came out",
+    "fact": "The plot is the events in order. The hen sat on the eggs, they cracked, and chicks came out.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
   },
   {
     "id": "g2-read-088",
-    "question": "Dot wrote the words. Jen drew every picture. Who made the pictures?",
+    "question": "A book about frogs has photos. Nina took the photos. Omar wrote the sentences. Who made the pictures?",
     "type": "multiple",
     "options": [
+      "Omar",
+      "Nina",
       "The librarian",
-      "The book spine",
-      "Jen",
-      "Dot"
+      "The reader"
     ],
-    "correct": "Jen",
-    "fact": "An illustrator creates the pictures. Jen drew them.",
+    "correct": "Nina",
+    "fact": "Nina took the photos, so she made the pictures. Omar wrote the sentences.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g2-read-089",
-    "question": "Max read in the library. It was after school. Answer from this passage alone. Where was Max?",
+    "question": "Nina ate lunch in the kitchen. It was noon. Where was Nina?",
     "type": "multiple",
     "options": [
+      "In the kitchen at noon",
       "On a ship in a storm",
-      "In the library after school",
-      "In a tent at noon",
-      "At the park at night"
+      "In a tent at night",
+      "At the park in the rain"
     ],
-    "correct": "In the library after school",
-    "fact": "The setting is where the story happens. Max is in the library after school.",
+    "correct": "In the kitchen at noon",
+    "fact": "The setting is where and when the story happens. Nina is in the kitchen at noon.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g2-read-090",
-    "question": "The page tells how to feed a dog. First get the bowl. Then add food and set it down. Keep your eyes on this passage. Why did the writer write it?",
+    "question": "The page tells how to plant a seed. Put the seed in soil. Then add water. Why did the writer write it?",
     "type": "multiple",
     "options": [
       "To rhyme",
-      "To make you buy a hat",
-      "To tell a joke only",
+      "To get you to buy seeds",
+      "To make you laugh",
       "To teach facts"
     ],
     "correct": "To teach facts",
-    "fact": "When a writer informs, they teach facts or explain how something works. These steps teach how to feed a dog.",
+    "fact": "These steps teach how to plant a seed. That writing informs. It teaches facts.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1447,7 +1447,7 @@
       "Frogs lay eggs in ponds",
       "The book has 40 pages",
       "The cover is green",
-      "Frogs live on the moon"
+      "Frogs eat flies in a field"
     ],
     "correct": "Frogs lay eggs in ponds",
     "fact": "A supporting detail backs up the main idea. Laying eggs in ponds supports the idea that frogs live in ponds.",
@@ -1479,7 +1479,7 @@
       "A dictionary",
       "A talking dragon story",
       "A phone book",
-      "the title"
+      "A book of true bird facts"
     ],
     "correct": "A talking dragon story",
     "fact": "A talking-dragon story is make-believe (fiction). Nonfiction would give facts about real animals.",
@@ -1489,16 +1489,16 @@
   },
   {
     "id": "g2-read-094",
-    "question": "Lin reads a book of true facts about owls. It tells what real owls eat. What kind of book is it?",
+    "question": "A book tells true facts about the moon. It says how the real moon moves. What kind of book is it?",
     "type": "multiple",
     "options": [
-      "A made-up play",
+      "Nonfiction",
       "A fairy tale",
-      "A joke list",
-      "Nonfiction"
+      "A made-up play",
+      "A joke list"
     ],
     "correct": "Nonfiction",
-    "fact": "Nonfiction tells true facts. This book tells true facts about owls.",
+    "fact": "Nonfiction tells true facts. This book tells true facts about the moon.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1511,7 +1511,7 @@
       "Both are hats",
       "One is red",
       "One is blue",
-      "One is a shoe"
+      "Both are blue"
     ],
     "correct": "Both are hats",
     "fact": "Both are hats. That is how they are alike.",
@@ -1537,16 +1537,16 @@
   },
   {
     "id": "g2-read-097",
-    "question": "The gate was stuck. Then Ben found the key and opened it. What is the solution?",
+    "question": "The shoe was lost. Then Ella looked under the bed and found it. What is the solution?",
     "type": "multiple",
     "options": [
-      "Ben walked away",
-      "The class had no key",
-      "Ben opened the gate with the key",
-      "The gate was stuck"
+      "Ella found the shoe under the bed",
+      "The shoe was lost",
+      "Ella hid the shoe",
+      "The bed was new"
     ],
-    "correct": "Ben opened the gate with the key",
-    "fact": "The solution is how the problem gets fixed. Ben used the key to open the gate.",
+    "correct": "Ella found the shoe under the bed",
+    "fact": "The solution is how the problem is fixed. Ella found the lost shoe.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1569,16 +1569,16 @@
   },
   {
     "id": "g2-read-099",
-    "question": "The page says a week has 7 days. It also says cake is the best food. Which line can be checked?",
+    "question": "The page says ice is cold. It also says winter is the best season. Which line can be checked?",
     "type": "multiple",
     "options": [
-      "A week has 7 days",
-      "Cake is the best food",
-      "Blue is the prettiest",
-      "Dogs are nicer than cats"
+      "Ice is cold",
+      "Winter is the best season",
+      "Snow is prettier",
+      "Hats are the most fun"
     ],
-    "correct": "A week has 7 days",
-    "fact": "A fact can be checked. A week has 7 days. Cake is the best food is an opinion.",
+    "correct": "Ice is cold",
+    "fact": "A fact can be checked. Ice is cold. \"Winter is the best season\" is what someone thinks.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"

@@ -5,9 +5,9 @@
     "type": "multiple",
     "options": [
       "Pay for a need or goal in the future",
-      "Throw money away",
-      "End every kind of trade",
-      "Hide learning from others"
+      "Spend it all the same day",
+      "Give it away and have none left",
+      "Trade it for something you cannot keep"
     ],
     "correct": "Pay for a need or goal in the future",
     "fact": "Saving money means keeping some now so you can pay for a need or goal later — a bike, an emergency, or college.",
@@ -17,16 +17,16 @@
   },
   {
     "id": "g2-hist-002",
-    "question": "A suburb is a community near a what?",
+    "question": "A suburb is a community near which of these?",
     "type": "multiple",
     "options": [
       "A city",
-      "A star",
-      "A pencil",
-      "A cloud"
+      "A farm by itself",
+      "A neighborhood inside one city",
+      "A single house"
     ],
     "correct": "A city",
-    "fact": "A suburb is a community near a city.",
+    "fact": "A suburb is a community near a city. A farm by itself, a neighborhood inside one city, and a single house are not what a suburb is near.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -49,32 +49,32 @@
   },
   {
     "id": "g2-hist-004",
-    "question": "A town is smaller than a what?",
+    "question": "Compared with a city, a town is…",
     "type": "multiple",
     "options": [
-      "A city",
-      "A penny",
-      "A shoe",
-      "A song"
+      "Smaller",
+      "Larger",
+      "The same size",
+      "A whole country"
     ],
-    "correct": "A city",
-    "fact": "A town is a smaller community than a city.",
+    "correct": "Smaller",
+    "fact": "A town is a smaller community than a city. It is not a whole country.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "civics"
   },
   {
     "id": "g2-hist-005",
-    "question": "Demand means how much people do what?",
+    "question": "Demand means which of these?",
     "type": "multiple",
     "options": [
-      "Want something",
-      "Hide a map",
-      "Erase a song",
-      "Break a rule"
+      "How much people want",
+      "How much is for sale",
+      "How much a thing costs",
+      "Who made the thing"
     ],
-    "correct": "Want something",
-    "fact": "Demand means how much people want something.",
+    "correct": "How much people want",
+    "fact": "Demand means how much people want something. Supply is how much is for sale.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -84,13 +84,13 @@
     "question": "A map helps you…",
     "type": "multiple",
     "options": [
-      "Cook food",
       "Find places",
-      "Sleep better",
-      "Brush teeth"
+      "Measure temperature",
+      "Count money",
+      "Tell the time"
     ],
     "correct": "Find places",
-    "fact": "A map helps you find places and see how they relate — distances, directions, and landmarks.",
+    "fact": "A map helps you find places. A thermometer measures temperature, coins are for counting money, and a clock tells time.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "geography"
@@ -129,27 +129,27 @@
   },
   {
     "id": "g2-hist-009",
-    "question": "Which landmark do we learn about?",
+    "question": "Which landmark honors George Washington?",
     "type": "multiple",
     "options": [
       "The Washington Monument",
-      "A lunch box",
-      "A skateboard",
-      "A mitten"
+      "The Lincoln Memorial",
+      "Plymouth Rock",
+      "The Statue of Liberty"
     ],
     "correct": "The Washington Monument",
-    "fact": "We learn about the Washington Monument.",
+    "fact": "The Washington Monument honors George Washington. The Lincoln Memorial honors Abraham Lincoln.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
   },
   {
     "id": "g2-hist-010",
-    "question": "Which ocean is west of the U.S?",
+    "question": "Which ocean is west of the United States?",
     "type": "multiple",
     "options": [
       "Atlantic",
-      "A desert",
+      "Arctic",
       "Pacific",
       "Indian"
     ],
@@ -165,10 +165,10 @@
     "question": "Benjamin Franklin was known as…",
     "type": "multiple",
     "options": [
-      "a modern pilot",
       "An inventor, writer, and American leader",
-      "a Civil War general",
-      "a sports coach"
+      "A president of the United States",
+      "A Pilgrim who sailed in 1620",
+      "A general in the Civil War"
     ],
     "correct": "An inventor, writer, and American leader",
     "fact": "Benjamin Franklin was an inventor, writer, scientist, and American leader. He helped with the Declaration and later the Constitution.",
@@ -198,28 +198,28 @@
     "type": "multiple",
     "options": [
       "Levi Coffin",
-      "A cartoon cat",
-      "A drum",
-      "A cloud"
+      "Daniel Boone",
+      "Jackie Robinson",
+      "Squanto"
     ],
     "correct": "Levi Coffin",
-    "fact": "We learn about Levi Coffin.",
+    "fact": "Levi Coffin is an Underground Railroad helper we learn about. Daniel Boone, Jackie Robinson, and Squanto are from other lessons.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g2-hist-014",
-    "question": "Which landmark do we learn about?",
+    "question": "Which landmark honors Abraham Lincoln?",
     "type": "multiple",
     "options": [
       "The Lincoln Memorial",
-      "A soccer ball",
-      "A muffin",
-      "A kite"
+      "The Washington Monument",
+      "The Statue of Liberty",
+      "Plymouth Rock"
     ],
     "correct": "The Lincoln Memorial",
-    "fact": "We learn about the Lincoln Memorial.",
+    "fact": "The Lincoln Memorial honors Abraham Lincoln. The Washington Monument honors George Washington.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -229,10 +229,10 @@
     "question": "The American Revolution was mainly about…",
     "type": "multiple",
     "options": [
-      "Ending World War II",
-      "Inventing the computer",
-      "Building the first airplane",
-      "Independence from British rule"
+      "Independence from British rule",
+      "The war between the North and the South",
+      "A second war with Britain in 1812",
+      "A world war in the 1940s"
     ],
     "correct": "Independence from British rule",
     "fact": "The American Revolution (1775–1783) was about independence from Britain. After the war, the colonies became the United States.",
@@ -262,9 +262,9 @@
     "type": "multiple",
     "options": [
       "Move to a new country to live",
-      "visit for one hour",
-      "leave home",
-      "study maps"
+      "Visit a country and then go home",
+      "Move to a new house in the same town",
+      "Stay in the country where they were born"
     ],
     "correct": "Move to a new country to live",
     "fact": "An immigrant is someone who moves to a new country to live permanently.",
@@ -277,13 +277,13 @@
     "question": "What is the Statue of Liberty a symbol of?",
     "type": "multiple",
     "options": [
-      "a sports team",
       "Freedom and welcome",
-      "a weather report",
-      "a grocery list"
+      "The President's house",
+      "A state capital",
+      "A river on a map"
     ],
     "correct": "Freedom and welcome",
-    "fact": "The Statue of Liberty stands in New York Harbor as a symbol of freedom and welcome.",
+    "fact": "The Statue of Liberty stands for freedom and welcome. The President lives in the White House, not in the statue.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "us"
@@ -294,9 +294,9 @@
     "type": "multiple",
     "options": [
       "Early English settlers seeking religious freedom",
-      "modern astronauts",
-      "inventors of airplanes",
-      "Civil War generals"
+      "People who already lived in America",
+      "Settlers who came looking for gold",
+      "English people who never left England"
     ],
     "correct": "Early English settlers seeking religious freedom",
     "fact": "The Pilgrims were English settlers who came seeking religious freedom.",
@@ -310,12 +310,12 @@
     "type": "multiple",
     "options": [
       "Jackie Robinson",
-      "A cartoon cat",
-      "A muffin",
-      "A kite"
+      "Daniel Boone",
+      "Levi Coffin",
+      "William Still"
     ],
     "correct": "Jackie Robinson",
-    "fact": "We learn about Jackie Robinson.",
+    "fact": "Jackie Robinson is the baseball player we learn about. Daniel Boone is a pioneer. Levi Coffin and William Still helped on the Underground Railroad.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -325,10 +325,10 @@
     "question": "Who helps when you are sick?",
     "type": "multiple",
     "options": [
-      "librarians",
       "Doctors and nurses",
-      "pilots",
-      "builders"
+      "Mail carriers",
+      "Teachers",
+      "Farmers"
     ],
     "correct": "Doctors and nurses",
     "fact": "Doctors and nurses help when you are sick by checking symptoms and giving care.",
@@ -354,16 +354,16 @@
   },
   {
     "id": "g2-hist-023",
-    "question": "What is a consumer (simple economics)?",
+    "question": "What is a consumer?",
     "type": "multiple",
     "options": [
       "Someone who buys or uses goods and services",
-      "A factory machine",
-      "A mountain",
-      "A pencil"
+      "Someone who makes goods or provides services",
+      "A baker who sells the bread he makes",
+      "A farm that sells the wheat it grows"
     ],
     "correct": "Someone who buys or uses goods and services",
-    "fact": "A consumer is someone who buys or uses goods and services. When you buy lunch or use a library, you are a consumer.",
+    "fact": "A consumer buys or uses goods and services. A baker, a farm, and someone who makes goods are producers.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -373,10 +373,10 @@
     "question": "What is citizenship?",
     "type": "multiple",
     "options": [
-      "Owning a video game",
-      "Knowing a secret handshake",
-      "Having a bicycle",
-      "Belonging to a country with rights and responsibilities"
+      "Belonging to a country with rights and responsibilities",
+      "Visiting a country for one day",
+      "Owning a house in a town",
+      "Working at a store"
     ],
     "correct": "Belonging to a country with rights and responsibilities",
     "fact": "A citizen is a legal member of a country with rights and responsibilities like voting and following laws.",
@@ -389,10 +389,10 @@
     "question": "The Pledge of Allegiance is a promise to…",
     "type": "multiple",
     "options": [
-      "cook dinner",
-      "watch TV",
-      "play sports",
-      "Be loyal to the country and flag"
+      "Be loyal to the country and flag",
+      "Be loyal only to one city",
+      "Obey only the school rules",
+      "Be kind to one friend"
     ],
     "correct": "Be loyal to the country and flag",
     "fact": "The Pledge of Allegiance is a promise to be loyal to the United States and its flag.",
@@ -406,9 +406,9 @@
     "type": "multiple",
     "options": [
       "Mail carriers",
-      "firefighters",
-      "astronauts",
-      "chefs"
+      "Firefighters",
+      "Police officers",
+      "Doctors"
     ],
     "correct": "Mail carriers",
     "fact": "Mail carriers pick up and deliver letters and packages to homes and businesses.",
@@ -418,7 +418,7 @@
   },
   {
     "id": "g2-hist-027",
-    "question": "National bird?",
+    "question": "What is the national bird of the United States?",
     "type": "multiple",
     "options": [
       "Bald eagle",
@@ -469,10 +469,10 @@
     "question": "Cardinal directions are…",
     "type": "multiple",
     "options": [
-      "Up, down, left",
-      "Red, blue, green",
       "North, south, east, west",
-      "One, two, three"
+      "Up, down, left, and right",
+      "Northeast only",
+      "The names of the oceans"
     ],
     "correct": "North, south, east, west",
     "fact": "N, S, E, and W are the four cardinal directions on a compass.",
@@ -482,23 +482,23 @@
   },
   {
     "id": "g2-hist-031",
-    "question": "Which song do we learn about?",
+    "question": "Which of these songs do we learn from the American Revolution?",
     "type": "multiple",
     "options": [
       "Yankee Doodle",
-      "A counting song",
-      "A soup song",
-      "A pencil song"
+      "God Bless America",
+      "The Star-Spangled Banner",
+      "America the Beautiful"
     ],
     "correct": "Yankee Doodle",
-    "fact": "We learn about Yankee Doodle.",
+    "fact": "Yankee Doodle is a song from the American Revolution. God Bless America, The Star-Spangled Banner, and America the Beautiful came later.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g2-hist-032",
-    "question": "What is a democracy (kid definition)?",
+    "question": "What is a democracy?",
     "type": "multiple",
     "options": [
       "Rule by one king with no limits",
@@ -517,13 +517,13 @@
     "question": "Who can be a community helper?",
     "type": "multiple",
     "options": [
-      "a sports team",
       "Teachers, firefighters, nurses, and more",
-      "a weather report",
-      "cartoon characters"
+      "Only movie stars",
+      "Only professional athletes",
+      "Only kings and queens"
     ],
     "correct": "Teachers, firefighters, nurses, and more",
-    "fact": "Community helpers have jobs that keep a town running — teachers, firefighters, nurses, police, and mail carriers all count.",
+    "fact": "Community helpers do jobs that keep a town running, such as teachers, firefighters, and nurses.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "civics"
@@ -533,13 +533,13 @@
     "question": "Earth is…",
     "type": "multiple",
     "options": [
-      "A cartoon",
-      "A pencil",
       "Our planet",
-      "A star"
+      "A moon",
+      "A star",
+      "A country"
     ],
     "correct": "Our planet",
-    "fact": "Earth is the planet we live on.",
+    "fact": "Earth is the planet we live on. It is not a moon, a star, or a country.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "civics"
@@ -549,13 +549,13 @@
     "question": "Veterans Day honors…",
     "type": "multiple",
     "options": [
-      "presidents’ pets",
-      "Presidents and athletes",
-      "a sports team",
-      "People who served in the military"
+      "People who served in the military",
+      "Only the soldiers who died in battle",
+      "The day America declared independence",
+      "The birthdays of Washington and Lincoln"
     ],
     "correct": "People who served in the military",
-    "fact": "Veterans Day (November 11) honors everyone who has served in the U.S. military — living veterans, not only those who died.",
+    "fact": "Veterans Day honors people who served in the U.S. military, including veterans who are still living.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "us"
@@ -566,12 +566,12 @@
     "type": "multiple",
     "options": [
       "Daniel Boone",
-      "A cartoon cat",
-      "A bicycle",
-      "A muffin"
+      "Jackie Robinson",
+      "Levi Coffin",
+      "Jim Thorpe"
     ],
     "correct": "Daniel Boone",
-    "fact": "We learn about Daniel Boone.",
+    "fact": "Daniel Boone is the pioneer we learn about. He is linked with the Wilderness Road.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "us"
@@ -613,13 +613,13 @@
     "question": "What is a timeline used for?",
     "type": "multiple",
     "options": [
-      "a sports team",
-      "Naming pets",
       "Putting events in order",
-      "Coloring"
+      "Showing where a place is on a map",
+      "Showing days on a calendar",
+      "Telling the time on a clock"
     ],
     "correct": "Putting events in order",
-    "fact": "A timeline shows events in the order they happened from earlier to later.",
+    "fact": "A timeline puts events in order from earlier to later. A map, a calendar, and a clock do other jobs.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "civics"
@@ -630,12 +630,12 @@
     "type": "multiple",
     "options": [
       "Must have to live, like food and shelter",
-      "a sports team",
-      "want for fun",
-      "a weather report"
+      "Want for fun, like a toy",
+      "Can skip and still live",
+      "Find only in a store"
     ],
     "correct": "Must have to live, like food and shelter",
-    "fact": "Needs are things required to live, like food, water, shelter, and clothing. Wants are extras you would like.",
+    "fact": "Needs are things people must have to live, like food, water, shelter, and clothing. A toy is a want.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "civics"
@@ -646,9 +646,9 @@
     "type": "multiple",
     "options": [
       "Showing distance",
-      "Showing colors",
-      "Naming presidents",
-      "Counting stars on the flag"
+      "Showing which way is north",
+      "Naming the oceans",
+      "Showing the capital city"
     ],
     "correct": "Showing distance",
     "fact": "A map scale shows how map distance relates to real distance on Earth.",
@@ -661,10 +661,10 @@
     "question": "Harriet Tubman is known for…",
     "type": "multiple",
     "options": [
-      "Writing the national anthem",
       "Helping people escape slavery on the Underground Railroad",
-      "Inventing the telephone",
-      "Flying the first airplane"
+      "Writing the national anthem",
+      "Leading the Pilgrims to Plymouth",
+      "Serving as president"
     ],
     "correct": "Helping people escape slavery on the Underground Railroad",
     "fact": "Harriet Tubman escaped slavery and then returned south again and again to guide others to freedom on the Underground Railroad.",
@@ -677,10 +677,10 @@
     "question": "The United States is…",
     "type": "multiple",
     "options": [
-      "A school desk",
       "A country made of states",
-      "a city",
-      "a continent"
+      "One of the 50 states",
+      "A single city",
+      "The continent of North America"
     ],
     "correct": "A country made of states",
     "fact": "The United States is a country made of states that share one national government, one Constitution, and one president — while each state also has its own government.",
@@ -693,10 +693,10 @@
     "question": "Stripes on the flag stand for…",
     "type": "multiple",
     "options": [
-      "The presidents",
-      "The 50 states",
       "The 13 original colonies",
-      "The months"
+      "The 50 states",
+      "The 13 stars",
+      "The current president"
     ],
     "correct": "The 13 original colonies",
     "fact": "The flag’s 13 stripes stand for the 13 original colonies that became the first U.S. states.",
@@ -709,29 +709,29 @@
     "question": "What is Mount Rushmore?",
     "type": "multiple",
     "options": [
-      "A ship",
-      "a sports team",
       "A mountain with four presidents carved on it",
-      "A battlefield"
+      "The White House",
+      "The Statue of Liberty",
+      "The Lincoln Memorial"
     ],
     "correct": "A mountain with four presidents carved on it",
-    "fact": "Mount Rushmore in South Dakota shows four presidents: Washington, Jefferson, Theodore Roosevelt, and Lincoln.",
+    "fact": "Mount Rushmore in South Dakota is a mountain carved with four presidents: Washington, Jefferson, Theodore Roosevelt, and Lincoln.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "us"
   },
   {
     "id": "g2-hist-046",
-    "question": "What is a producer (simple economics)?",
+    "question": "What is a producer?",
     "type": "multiple",
     "options": [
-      "a weather reporter",
-      "someone who buys everything",
-      "a mapmaker",
-      "Someone who makes goods or provides services"
+      "Someone who makes goods or provides services",
+      "Someone who only buys what others make",
+      "A shopper looking for a toy",
+      "A person who uses a good and does not make it"
     ],
     "correct": "Someone who makes goods or provides services",
-    "fact": "In economics, a producer makes goods or provides services — a baker, a farmer, or a nurse.",
+    "fact": "A producer makes goods or provides services. A baker, a farmer, and a nurse are producers. A shopper is a consumer.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -741,10 +741,10 @@
     "question": "A hero can be someone who…",
     "type": "multiple",
     "options": [
-      "breaks promises",
-      "ignores people in need",
-      "a sports score",
-      "Helps others or shows courage"
+      "Helps others or shows courage",
+      "Breaks promises",
+      "Ignores people in need",
+      "Only looks out for himself"
     ],
     "correct": "Helps others or shows courage",
     "fact": "A hero can be someone who helps others or shows courage in a difficult situation.",
@@ -757,10 +757,10 @@
     "question": "Memorial Day honors…",
     "type": "multiple",
     "options": [
-      "athletes",
       "People who died serving the country",
-      "inventors",
-      "teachers"
+      "People who served and are still living",
+      "The day America declared independence",
+      "The birthdays of Washington and Lincoln"
     ],
     "correct": "People who died serving the country",
     "fact": "Memorial Day, on the last Monday in May, honors Americans who died while serving in the military.",
@@ -821,10 +821,10 @@
     "question": "What is a primary job of community helpers?",
     "type": "multiple",
     "options": [
-      "Make communities worse",
-      "Hide all rules",
       "Help people stay safe and healthy",
-      "Stop learning"
+      "Run the national government",
+      "Print the country's money",
+      "Sign laws for the whole country"
     ],
     "correct": "Help people stay safe and healthy",
     "fact": "Community helpers work to keep people safe, healthy, and supported.",
@@ -854,12 +854,12 @@
     "type": "multiple",
     "options": [
       "Squanto",
-      "A robot",
-      "A drum",
-      "A cloud"
+      "Daniel Boone",
+      "Jackie Robinson",
+      "Levi Coffin"
     ],
     "correct": "Squanto",
-    "fact": "We learn about Squanto.",
+    "fact": "Squanto is the friend of the Pilgrims we learn about.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -885,10 +885,10 @@
     "question": "What is a capital of a state?",
     "type": "multiple",
     "options": [
-      "Any ocean",
-      "Any desert",
-      "Any random farm",
-      "The city where state government works"
+      "The city where state government works",
+      "The biggest city in the state",
+      "The capital of the United States",
+      "Any city that has a school"
     ],
     "correct": "The city where state government works",
     "fact": "A U.S. state has its own government and capital city but is part of the United States.",
@@ -899,16 +899,16 @@
   },
   {
     "id": "g2-hist-057",
-    "question": "Which landmark do we learn about?",
+    "question": "Which landmark is linked with the Pilgrims?",
     "type": "multiple",
     "options": [
       "Plymouth Rock",
-      "A sandbox",
-      "A pillow",
-      "A button"
+      "The Washington Monument",
+      "The Lincoln Memorial",
+      "The Statue of Liberty"
     ],
     "correct": "Plymouth Rock",
-    "fact": "We learn about Plymouth Rock.",
+    "fact": "Plymouth Rock is the landmark we learn about with the Pilgrims.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -918,10 +918,10 @@
     "question": "What is immigration?",
     "type": "multiple",
     "options": [
+      "Moving to a new country to live",
       "Visiting for one afternoon",
-      "Moving a chair across a room",
-      "Changing a light bulb",
-      "Moving to a new country to live"
+      "Moving to a new house in the same town",
+      "Taking a trip and coming home"
     ],
     "correct": "Moving to a new country to live",
     "fact": "Immigration means moving to a new country to live. Families immigrate for work, safety, or to join relatives — and they bring culture with them.",
@@ -931,7 +931,7 @@
   },
   {
     "id": "g2-hist-059",
-    "question": "What is the national anthem of the U.S?",
+    "question": "What is the national anthem of the United States?",
     "type": "multiple",
     "options": [
       "Jingle Bells",
@@ -947,13 +947,13 @@
   },
   {
     "id": "g2-hist-060",
-    "question": "What is a pioneer (U.S. history sense)?",
+    "question": "What is a pioneer?",
     "type": "multiple",
     "options": [
-      "A warship",
       "Someone who settles or explores a new area",
-      "A type of coin",
-      "A court building"
+      "A tourist on a short trip",
+      "A sailor who stays on the ship",
+      "A person who never leaves home"
     ],
     "correct": "Someone who settles or explores a new area",
     "fact": "Pioneers were early settlers who traveled west to build new communities on the frontier.",
@@ -967,12 +967,12 @@
     "type": "multiple",
     "options": [
       "Jim Thorpe",
-      "A lunch box",
-      "A crayon",
-      "A drum"
+      "Jackie Robinson",
+      "Daniel Boone",
+      "Squanto"
     ],
     "correct": "Jim Thorpe",
-    "fact": "We learn about Jim Thorpe.",
+    "fact": "Jim Thorpe is the Olympic athlete we learn about. Jackie Robinson is a baseball player, not an Olympic athlete.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -983,9 +983,9 @@
     "type": "multiple",
     "options": [
       "Things people make or grow to use or sell",
-      "feelings",
-      "A mountain",
-      "Invisible wishes"
+      "Work people do for someone else",
+      "The price paid for a thing",
+      "A river that nobody made"
     ],
     "correct": "Things people make or grow to use or sell",
     "fact": "Goods are things people make or grow to use or sell, like food or clothing.",
@@ -1001,7 +1001,7 @@
       "Alaska and Hawaii",
       "Ohio and Texas",
       "Maine and Florida",
-      "A shoe and a hat"
+      "California and Texas"
     ],
     "correct": "Alaska and Hawaii",
     "fact": "Alaska and Hawaii were the last states added.",
@@ -1026,33 +1026,17 @@
     "category": "geography"
   },
   {
-    "id": "g2-hist-065",
-    "question": "What is culture (simple)?",
-    "type": "multiple",
-    "options": [
-      "one toy brand",
-      "one weather type",
-      "one sport",
-      "Shared ways of life like food, language, and traditions"
-    ],
-    "correct": "Shared ways of life like food, language, and traditions",
-    "fact": "Culture is a group’s shared way of life — food, language, beliefs, arts, and traditions passed from one generation to the next.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "civics"
-  },
-  {
     "id": "g2-hist-066",
-    "question": "Which place do we learn about?",
+    "question": "Which of these is a museum we learn about?",
     "type": "multiple",
     "options": [
       "The Smithsonian Institution",
-      "A sandbox",
-      "A kite",
-      "A spoon"
+      "The White House",
+      "Plymouth Rock",
+      "The Washington Monument"
     ],
     "correct": "The Smithsonian Institution",
-    "fact": "We learn about the Smithsonian Institution.",
+    "fact": "The Smithsonian Institution is the museum we learn about. The White House is where the President lives.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -1079,9 +1063,9 @@
     "type": "multiple",
     "options": [
       "To help keep people safe and treat others fairly",
-      "To create chaos on purpose",
-      "To hide all maps",
-      "To stop all learning"
+      "To choose what a family eats",
+      "To tell people which friends to have",
+      "To set the score of a game"
     ],
     "correct": "To help keep people safe and treat others fairly",
     "fact": "Community laws help keep people safe and treat others fairly — speed limits, stealing laws, and park rules are everyday examples.",
@@ -1095,12 +1079,12 @@
     "type": "multiple",
     "options": [
       "William Still",
-      "A soccer ball",
-      "A muffin",
-      "A kite"
+      "Jackie Robinson",
+      "Daniel Boone",
+      "Squanto"
     ],
     "correct": "William Still",
-    "fact": "We learn about William Still.",
+    "fact": "William Still is an Underground Railroad leader we learn about.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -1111,9 +1095,9 @@
     "type": "multiple",
     "options": [
       "What happened in the past and how it shaped today",
-      "How to forget every map",
-      "How to stop asking questions",
-      "How to erase all records"
+      "Only what will happen next year",
+      "How to draw a map of a new place",
+      "Which team won a game today"
     ],
     "correct": "What happened in the past and how it shaped today",
     "fact": "Studying history helps us understand what happened in the past and how it shaped today’s laws, borders, and holidays.",
@@ -1145,7 +1129,7 @@
       "Wanted independence from Britain",
       "Wanted the colonies to stay British",
       "Wrote the Emancipation Proclamation",
-      "Flew the first airplane"
+      "Sailed to Plymouth in 1620"
     ],
     "correct": "Wanted independence from Britain",
     "fact": "Patriots supported independence. Loyalists wanted to remain under the British king. The war lasted from 1775 to 1783.",
@@ -1158,10 +1142,10 @@
     "question": "Wants are things people…",
     "type": "multiple",
     "options": [
-      "Cannot name",
-      "Must have to breathe",
       "Would like but do not need to survive",
-      "Are allowed"
+      "Must have to stay alive",
+      "Need before they can sleep",
+      "Get only as a gift"
     ],
     "correct": "Would like but do not need to survive",
     "fact": "Wants are things you would like but do not need to survive — toys, extra snacks, or the newest game.",
@@ -1174,10 +1158,10 @@
     "question": "A globe is a…",
     "type": "multiple",
     "options": [
-      "Type of shoe",
-      "Musical instrument",
-      "Flat napkin",
-      "Round model of Earth"
+      "Round model of Earth",
+      "Flat drawing of Earth",
+      "A model of the moon",
+      "A chart of the stars"
     ],
     "correct": "Round model of Earth",
     "fact": "A globe is a round model of Earth showing continents and oceans.",
@@ -1190,10 +1174,10 @@
     "question": "What was the Mayflower?",
     "type": "multiple",
     "options": [
-      "A type of flag",
-      "A mountain",
       "A ship that brought Pilgrims in 1620",
-      "A court building"
+      "A ship Columbus sailed",
+      "A river pioneers followed west",
+      "The road Daniel Boone used"
     ],
     "correct": "A ship that brought Pilgrims in 1620",
     "fact": "The Mayflower brought the Pilgrims to America in 1620. They settled at Plymouth and signed the Mayflower Compact to govern themselves.",
@@ -1223,12 +1207,12 @@
     "type": "multiple",
     "options": [
       "The Wilderness Road",
-      "A rainbow",
-      "A crayon line",
-      "A jump rope"
+      "The Oregon Trail",
+      "The Mayflower's sea route",
+      "A city street"
     ],
     "correct": "The Wilderness Road",
-    "fact": "We learn about the Wilderness Road.",
+    "fact": "Daniel Boone is linked with the Wilderness Road. The Oregon Trail is a different pioneer route.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "civics"
@@ -1254,13 +1238,13 @@
     "question": "Where does the President live and work?",
     "type": "multiple",
     "options": [
-      "a sports team",
-      "a weather report",
       "The White House",
-      "The Supreme Court"
+      "The Capitol",
+      "The Supreme Court",
+      "The Lincoln Memorial"
     ],
     "correct": "The White House",
-    "fact": "The President lives in the White House at 1600 Pennsylvania Avenue in Washington, D.C.",
+    "fact": "The President lives and works in the White House. Congress meets at the Capitol.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "us"
@@ -1271,7 +1255,7 @@
     "type": "multiple",
     "options": [
       "10 amendments",
-      "12 months",
+      "The 13 stars",
       "Current 50 states",
       "Original colonies"
     ],
@@ -1287,10 +1271,10 @@
     "question": "Washington, D.C. is…",
     "type": "multiple",
     "options": [
+      "The capital of the United States",
+      "One of the 50 states",
       "The largest state",
-      "An ocean",
-      "A mountain range",
-      "The capital of the United States"
+      "The capital of England"
     ],
     "correct": "The capital of the United States",
     "fact": "Washington, D.C. is the U.S. capital where Congress meets and the president lives — it is a federal district, not a state.",
@@ -1303,10 +1287,10 @@
     "question": "Where does Congress meet?",
     "type": "multiple",
     "options": [
-      "The Grand Canyon",
-      "The Statue of Liberty",
+      "The Capitol",
       "The White House",
-      "The Capitol"
+      "The Supreme Court",
+      "The Lincoln Memorial"
     ],
     "correct": "The Capitol",
     "fact": "Congress meets in the U.S. Capitol building in Washington, D.C. The Senate and House both work in that building.",
@@ -1316,23 +1300,23 @@
   },
   {
     "id": "g2-hist-083",
-    "question": "Which song do we learn about?",
+    "question": "Which song title asks God to bless America?",
     "type": "multiple",
     "options": [
       "God Bless America",
-      "A counting song",
-      "A soup song",
-      "A pencil song"
+      "Yankee Doodle",
+      "The Star-Spangled Banner",
+      "America the Beautiful"
     ],
     "correct": "God Bless America",
-    "fact": "We learn about God Bless America.",
+    "fact": "God Bless America is the song whose title asks God to bless America.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "civics"
   },
   {
     "id": "g2-hist-084",
-    "question": "Which ocean is east of the U.S?",
+    "question": "Which ocean is east of the United States?",
     "type": "multiple",
     "options": [
       "Atlantic",
@@ -1353,9 +1337,9 @@
     "type": "multiple",
     "options": [
       "A route many pioneers used to travel west",
-      "A Florida river",
-      "A New York subway",
-      "A type of flag"
+      "The Wilderness Road",
+      "The ocean crossing to Plymouth",
+      "A railroad across the country"
     ],
     "correct": "A route many pioneers used to travel west",
     "fact": "The Oregon Trail was a wagon route pioneers used in the 1800s to travel west toward Oregon and other new settlements.",
@@ -1368,13 +1352,13 @@
     "question": "July 4 fireworks celebrate…",
     "type": "multiple",
     "options": [
+      "Independence",
       "Halloween",
-      "Tooth fairy day",
-      "Thanksgiving",
-      "Independence"
+      "Presidents' Day",
+      "Thanksgiving"
     ],
     "correct": "Independence",
-    "fact": "July 4 celebrates America's independence — the day the colonies declared freedom from Britain.",
+    "fact": "July 4 celebrates America's independence, the day the colonies declared freedom from Britain.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "us"
@@ -1384,10 +1368,10 @@
     "question": "A holiday is…",
     "type": "multiple",
     "options": [
-      "A raindrop",
-      "A shoe type",
-      "A worksheet",
-      "A special day to celebrate or remember"
+      "A special day to celebrate or remember",
+      "An ordinary school day",
+      "A kind of weather",
+      "A place on a map"
     ],
     "correct": "A special day to celebrate or remember",
     "fact": "A holiday is a special day set aside to celebrate or remember. Some honor history (July 4); others mark seasons or traditions (Thanksgiving).",
@@ -1400,9 +1384,9 @@
     "question": "What is a rural area?",
     "type": "multiple",
     "options": [
-      "a desert with no people by definition",
-      "an ocean",
-      "a giant skyscraper city",
+      "A desert where nobody can live",
+      "A busy harbor",
+      "A giant skyscraper city",
       "Countryside / less crowded land"
     ],
     "correct": "Countryside / less crowded land",
@@ -1413,32 +1397,32 @@
   },
   {
     "id": "g2-hist-089",
-    "question": "What does the bald eagle symbolize for the U.S?",
+    "question": "What does the bald eagle symbolize for the United States?",
     "type": "multiple",
     "options": [
-      "sports teams",
-      "a sports team",
-      "a weather report",
-      "Strength and freedom (national symbol)"
+      "Strength and freedom (national symbol)",
+      "The President's house",
+      "A summer holiday",
+      "A kind of map"
     ],
     "correct": "Strength and freedom (national symbol)",
-    "fact": "The bald eagle stands for strength and freedom. It has been the U.S. national symbol since 1782.",
+    "fact": "The bald eagle stands for strength and freedom. It is the U.S. national symbol.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "us"
   },
   {
     "id": "g2-hist-090",
-    "question": "A wagon train was a way pioneers did what?",
+    "question": "A wagon train was a way for pioneers to do which of these?",
     "type": "multiple",
     "options": [
-      "Traveled west",
-      "Flew to the moon",
-      "Cooked only soup",
-      "Hid a map"
+      "Travel west",
+      "Stay in one town",
+      "Sail across the ocean",
+      "Ride a train in a city"
     ],
-    "correct": "Traveled west",
-    "fact": "A wagon train was a way pioneers traveled west.",
+    "correct": "Travel west",
+    "fact": "A wagon train was a way for pioneers to travel west.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -1676,8 +1660,8 @@
     "options": [
       "Earth",
       "The moon",
-      "A school bus",
-      "A flag"
+      "The sun",
+      "A flat map"
     ],
     "correct": "Earth",
     "fact": "A globe is a round model of Earth. It shows continents and oceans without flattening them.",
@@ -1687,16 +1671,16 @@
   },
   {
     "id": "grade2-history-world-017",
-    "question": "Which country do we learn about?",
+    "question": "Which of these countries is in Europe?",
     "type": "multiple",
     "options": [
       "The Netherlands",
-      "A skateboard",
-      "A muffin",
-      "A crayon"
+      "Canada",
+      "Mexico",
+      "Peru"
     ],
     "correct": "The Netherlands",
-    "fact": "We learn about The Netherlands.",
+    "fact": "The Netherlands is a country in Europe. Canada and Mexico are in North America. Peru is in South America.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
@@ -1892,8 +1876,8 @@
     "options": [
       "The east side",
       "The west side",
-      "The south pole",
-      "Under the ground"
+      "The north side",
+      "The south side"
     ],
     "correct": "The east side",
     "fact": "Europe is east of North America, across the Atlantic Ocean.",
@@ -1986,5 +1970,21 @@
     "tier": "onlevel",
     "category": "geography",
     "image": "assets/images/maps/continents.svg"
+  },
+  {
+    "id": "g2-hist-124",
+    "question": "Which of these is a want?",
+    "type": "multiple",
+    "options": [
+      "A toy",
+      "Food",
+      "Water",
+      "A home"
+    ],
+    "correct": "A toy",
+    "fact": "A toy is a want. Food, water, and a home are needs.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "civics"
   }
 ]

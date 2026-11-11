@@ -42,7 +42,7 @@
       "The cat sat."
     ],
     "correct": "Sit down.",
-    "fact": "Sit down. is a command. A command is an imperative sentence.",
+    "fact": "\"Sit down.\" is a command. A command tells someone what to do.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -55,7 +55,7 @@
       "A period (.)",
       "A question mark",
       "An exclamation point",
-      "A letter"
+      "A comma"
     ],
     "correct": "A period (.)",
     "fact": "Statements tell something and take a period: The dog ran. Questions take ? and strong feelings often take !",
@@ -65,7 +65,7 @@
   },
   {
     "id": "g2-eng-005",
-    "question": "Plural of mouse?",
+    "question": "What is the plural of mouse?",
     "type": "multiple",
     "options": [
       "Mousees",
@@ -74,7 +74,7 @@
       "Mouses"
     ],
     "correct": "Mice",
-    "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
+    "fact": "Mice is the plural of mouse. Mouse means one. Mice means more than one.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "parts"
@@ -113,7 +113,7 @@
   },
   {
     "id": "g2-eng-008",
-    "question": "They ___ soccer. (present)",
+    "question": "Which word completes this present-tense sentence: They ___ soccer.",
     "type": "multiple",
     "options": [
       "playinged",
@@ -134,7 +134,7 @@
     "options": [
       "!",
       ";",
-      "A letter",
+      "?",
       "."
     ],
     "correct": ".",
@@ -145,7 +145,7 @@
   },
   {
     "id": "g2-eng-010",
-    "question": "Superlative: the ___ runner on the team.",
+    "question": "Which word completes this sentence: She is the ___ runner on the team.",
     "type": "multiple",
     "options": [
       "faster",
@@ -154,7 +154,7 @@
       "most fastly"
     ],
     "correct": "fastest",
-    "fact": "Fastest is the superlative of fast — the one who outruns everyone else. Superlative = the most in a group.",
+    "fact": "Fastest is the superlative of fast. It names the runner who is faster than everyone else on the team.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -194,7 +194,7 @@
   },
   {
     "id": "g2-eng-013",
-    "question": "She ___ soccer. (present)",
+    "question": "Which word completes this present-tense sentence: She ___ soccer.",
     "type": "multiple",
     "options": [
       "playeded",
@@ -216,7 +216,7 @@
       "They are",
       "Their",
       "There",
-      "The ear"
+      "They were"
     ],
     "correct": "They are",
     "fact": "They’re = they + are. The apostrophe marks the missing a. Their = belonging; there = a place.",
@@ -231,28 +231,12 @@
     "options": [
       "Is the first noun",
       "Tells what the subject does or is",
-      "Is the title",
-      "Is a comma"
+      "Names who the sentence is about",
+      "Is the end mark"
     ],
     "correct": "Tells what the subject does or is",
     "fact": "The predicate tells what the subject does or is.",
     "difficulty": 1,
-    "tier": "onlevel",
-    "category": "words"
-  },
-  {
-    "id": "g2-eng-016",
-    "question": "A metaphor…",
-    "type": "multiple",
-    "options": [
-      "Compares by saying one thing is another",
-      "uses like or as",
-      "Is a glossary",
-      "Is a fact"
-    ],
-    "correct": "Compares by saying one thing is another",
-    "fact": "A metaphor compares by saying one thing is another: “The classroom was a zoo.” It does not use like or as.",
-    "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
@@ -306,7 +290,7 @@
   },
   {
     "id": "g2-eng-020",
-    "question": "Put it over ___. (place)",
+    "question": "Which word names the place in this sentence: Put it over ___.",
     "type": "multiple",
     "options": [
       "they’re",
@@ -357,10 +341,10 @@
     "question": "The subject is…",
     "type": "multiple",
     "options": [
-      "A letter",
-      "a preposition",
+      "A describing word",
+      "The action the subject does",
       "Who or what the sentence is about",
-      "the end mark"
+      "The end mark"
     ],
     "correct": "Who or what the sentence is about",
     "fact": "The subject is who or what the sentence is about. In “The dogs bark,” dogs is the subject.",
@@ -379,7 +363,7 @@
       "!"
     ],
     "correct": "?",
-    "fact": "A question ends with a question mark: ?  “Where is my hat?” is an interrogative sentence.",
+    "fact": "A question ends with a question mark. \"Where is my hat?\" is an interrogative sentence.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -395,7 +379,7 @@
       "Florida"
     ],
     "correct": "Florida",
-    "fact": "A proper noun is a specific name and is capitalized — “Texas” and “Monday” are proper nouns.",
+    "fact": "Florida is a proper noun. It names one specific place, so it starts with a capital letter.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "parts"
@@ -407,8 +391,8 @@
     "options": [
       "Dr.",
       "Doctor",
-      "Teacher",
-      "Dog"
+      "Doc.",
+      "Mr."
     ],
     "correct": "Dr.",
     "fact": "Dr. is the abbreviation for doctor. It starts with a capital and ends with a period.",
@@ -443,14 +427,14 @@
       "High"
     ],
     "correct": "Down",
-    "fact": "“Down” means the opposite of the other word — antonyms have opposite meanings.",
+    "fact": "Down is the opposite of up.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g2-eng-029",
-    "question": "Contraction for cannot?",
+    "question": "What is the contraction for cannot?",
     "type": "multiple",
     "options": [
       "cant",
@@ -459,14 +443,14 @@
       "canot"
     ],
     "correct": "can’t",
-    "fact": "“can’t” is the contraction that shortens the two words correctly.",
+    "fact": "Can't is the contraction for cannot. The apostrophe stands in for the missing letters.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
   },
   {
     "id": "g2-eng-030",
-    "question": "Plural of child?",
+    "question": "What is the plural of child?",
     "type": "multiple",
     "options": [
       "Childs",
@@ -475,7 +459,7 @@
       "Childes"
     ],
     "correct": "Children",
-    "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
+    "fact": "Children is the plural of child. Child means one. Children means more than one.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "parts"
@@ -498,7 +482,7 @@
   },
   {
     "id": "g2-eng-032",
-    "question": "Antonym for hot?",
+    "question": "What is an antonym for hot?",
     "type": "multiple",
     "options": [
       "Boiling",
@@ -535,8 +519,8 @@
     "options": [
       "The same",
       "Opposite",
-      "Like a verb",
-      "Like a comma"
+      "Always spelled the same",
+      "Only at the end of a line"
     ],
     "correct": "The same",
     "fact": "Homophones sound the same. Their spelling and meaning are different.",
@@ -546,7 +530,7 @@
   },
   {
     "id": "g2-eng-035",
-    "question": "Future tense sentence?",
+    "question": "Which sentence is in the future tense?",
     "type": "multiple",
     "options": [
       "We are hiking now.",
@@ -555,7 +539,7 @@
       "We hike often."
     ],
     "correct": "We will hike tomorrow.",
-    "fact": "Future tense verbs tell about actions that will happen — “will walk” is future tense.",
+    "fact": "We will hike tomorrow tells about a later time. Will plus a verb is future tense.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -616,7 +600,7 @@
       "We went to the park.",
       "we went to the park",
       "Went we to the park",
-      "A letter"
+      "Went to the park."
     ],
     "correct": "We went to the park.",
     "fact": "“We went to the park.” is a complete past-tense sentence: subject we + verb went + a full thought.",
@@ -645,13 +629,13 @@
     "question": "An adverb often…",
     "type": "multiple",
     "options": [
-      "Is a title",
+      "Joins two sentences",
       "Names a person",
       "Describes a verb (how/when/where)",
-      "Is a comma"
+      "Ends a question"
     ],
     "correct": "Describes a verb (how/when/where)",
-    "fact": "An adverb often tells how, when, or where. Quickly tells how he ran.",
+    "fact": "An adverb often tells how, when, or where.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "parts"
@@ -690,7 +674,7 @@
   },
   {
     "id": "g2-eng-044",
-    "question": "___ coats are warm. (belonging)",
+    "question": "Which word shows belonging in this sentence: ___ coats are warm.",
     "type": "multiple",
     "options": [
       "There",
@@ -699,7 +683,7 @@
       "They"
     ],
     "correct": "Their",
-    "fact": "Their shows possession: their coats = the coats that belong to them.",
+    "fact": "Their shows belonging. Their coats means the coats that belong to them.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
@@ -738,7 +722,7 @@
   },
   {
     "id": "g2-eng-047",
-    "question": "___ going to the store. (they are)",
+    "question": "Which word means they are in this sentence: ___ going to the store.",
     "type": "multiple",
     "options": [
       "Theyr",
@@ -747,7 +731,7 @@
       "Their"
     ],
     "correct": "They’re",
-    "fact": "They’re = they are. If you can swap in “they are,” you want they’re, not their or there.",
+    "fact": "They’re means they are. If you can swap in “they are,” you want they’re, not their or there.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
@@ -817,22 +801,6 @@
     "category": "words"
   },
   {
-    "id": "g2-eng-052",
-    "question": "Direct object in: Mia kicked the ball.",
-    "type": "multiple",
-    "options": [
-      "Mia",
-      "ball",
-      "kicked",
-      "the"
-    ],
-    "correct": "ball",
-    "fact": "The direct object receives the action. In “Mia kicked the ball,” ball is what got kicked.",
-    "difficulty": 3,
-    "tier": "onlevel",
-    "category": "words"
-  },
-  {
     "id": "g2-eng-053",
     "question": "A suffix is added…",
     "type": "multiple",
@@ -843,14 +811,14 @@
       "At the end of a word"
     ],
     "correct": "At the end of a word",
-    "fact": "“At the end of a word” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "fact": "A suffix is added at the end of a word. Careful has the suffix -ful at the end.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g2-eng-054",
-    "question": "Adverb in: He spoke softly.",
+    "question": "Which word is the adverb in this sentence: He spoke softly.",
     "type": "multiple",
     "options": [
       "soft",
@@ -859,14 +827,14 @@
       "He"
     ],
     "correct": "softly",
-    "fact": "An adverb often describes a verb, adjective, or other adverb — “quickly ran” uses the adverb “quickly.”",
+    "fact": "In \"He spoke softly,\" softly tells how he spoke. Softly is the adverb.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
   },
   {
     "id": "g2-eng-055",
-    "question": "Correct list commas?",
+    "question": "Which sentence uses commas in a series correctly?",
     "type": "multiple",
     "options": [
       "I bought apples bananas, and, grapes.",
@@ -936,7 +904,7 @@
       "pizza",
       "like pizza",
       "I like pizza.",
-      "A letter"
+      "The pizza."
     ],
     "correct": "I like pizza.",
     "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
@@ -950,12 +918,12 @@
     "type": "multiple",
     "options": [
       "Possession",
-      "A letter",
+      "A doing word",
       "A place",
       "They are"
     ],
     "correct": "Possession",
-    "fact": "Their is a possessive pronoun — it means belonging to them. There is a place; they’re means they are.",
+    "fact": "Their shows belonging. There is a place. They're means they are.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -971,14 +939,14 @@
       "Small and little"
     ],
     "correct": "Day and night",
-    "fact": "Antonyms are words with opposite meanings — “hot” and “cold” are antonyms.",
+    "fact": "Day and night are antonyms. They have opposite meanings.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g2-eng-062",
-    "question": "Subject-verb: The dog ___ barking.",
+    "question": "Which word completes this sentence: The dog ___ barking.",
     "type": "multiple",
     "options": [
       "am",
@@ -987,14 +955,14 @@
       "be"
     ],
     "correct": "is",
-    "fact": "The subject of a sentence tells who or what the sentence is about.",
+    "fact": "The dog means one, so we say, The dog is barking.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
   },
   {
     "id": "g2-eng-063",
-    "question": "Article before honest?",
+    "question": "Which article comes before the word honest?",
     "type": "multiple",
     "options": [
       "A",
@@ -1051,7 +1019,7 @@
       "Soft"
     ],
     "correct": "Soft",
-    "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
+    "fact": "Soft describes a thing, so it is an adjective.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1091,7 +1059,7 @@
   },
   {
     "id": "g2-eng-069",
-    "question": "Past tense of walk?",
+    "question": "What is the past tense of walk?",
     "type": "multiple",
     "options": [
       "Walks",
@@ -1124,7 +1092,7 @@
   },
   {
     "id": "g2-eng-071",
-    "question": "Complete sentence?",
+    "question": "Which of these is a complete sentence?",
     "type": "multiple",
     "options": [
       "Loudly on the porch.",
@@ -1172,7 +1140,7 @@
   },
   {
     "id": "g2-eng-074",
-    "question": "Contraction for do not?",
+    "question": "What is the contraction for do not?",
     "type": "multiple",
     "options": [
       "don’t",
@@ -1209,18 +1177,18 @@
     "options": [
       "Asks something and ends with ?",
       "Gives a command and ends with a period",
-      "does not uses who/what/where",
-      "Is the same as a fragment"
+      "States a fact and ends with a period",
+      "Is only a fragment"
     ],
     "correct": "Asks something and ends with ?",
-    "fact": "“Where is my hat?” is interrogative. Flip a helping verb or start with who/what/when/where/why/how.",
+    "fact": "A question asks something and ends with a question mark.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
   },
   {
     "id": "g2-eng-077",
-    "question": "Past tense sentence?",
+    "question": "Which sentence is in the past tense?",
     "type": "multiple",
     "options": [
       "We are visiting the museum.",
@@ -1229,7 +1197,7 @@
       "We will visit the museum."
     ],
     "correct": "We visited the museum.",
-    "fact": "Past tense verbs tell about actions that already happened — “walked” is past tense.",
+    "fact": "We visited the museum tells about something that already happened. Visited is past tense.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -1274,7 +1242,7 @@
       "At the top of the page",
       "On the cover only",
       "In the picture",
-      "After the period"
+      "At the bottom of the page"
     ],
     "correct": "At the top of the page",
     "fact": "Guide words sit at the top of a dictionary page. They show which words are on that page.",
@@ -1284,7 +1252,7 @@
   },
   {
     "id": "g2-eng-081",
-    "question": "Comparative: This book is ___ than that one.",
+    "question": "Which word completes this comparison: This book is ___ than that one.",
     "type": "multiple",
     "options": [
       "longest",
@@ -1316,7 +1284,7 @@
   },
   {
     "id": "g2-eng-083",
-    "question": "Superlative of tall?",
+    "question": "Which word is the superlative of tall?",
     "type": "multiple",
     "options": [
       "More tall",
@@ -1325,23 +1293,23 @@
       "Most tallest"
     ],
     "correct": "Tallest",
-    "fact": "Tallest means the most tall in a group of three or more. Use -est (or most) for the superlative.",
+    "fact": "Tallest is the superlative of tall. It names the one that is taller than the others in a group of three or more.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g2-eng-084",
-    "question": "Proper noun example?",
+    "question": "Which of these names a specific day?",
     "type": "multiple",
     "options": [
-      "Florida",
-      "city",
-      "river",
-      "state"
+      "Monday",
+      "month",
+      "day",
+      "week"
     ],
-    "correct": "Florida",
-    "fact": "A proper noun is a specific name and is capitalized — “Texas” and “Monday” are proper nouns.",
+    "correct": "Monday",
+    "fact": "Monday is a proper noun. It names one day of the week, so it starts with a capital letter.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "parts"
@@ -1363,24 +1331,8 @@
     "category": "words"
   },
   {
-    "id": "g2-eng-086",
-    "question": "Best combination: I wanted to play. It was raining.",
-    "type": "multiple",
-    "options": [
-      "I wanted to play, but it was raining.",
-      "I wanted to play it was raining.",
-      "Wanted play raining.",
-      "I wanted to play and."
-    ],
-    "correct": "I wanted to play, but it was raining.",
-    "fact": "But shows contrast: I wanted to play, but it was raining. And would just add; but says the second idea blocks the first.",
-    "difficulty": 2,
-    "tier": "onlevel",
-    "category": "words"
-  },
-  {
     "id": "g2-eng-087",
-    "question": "Synonym for happy?",
+    "question": "What is a synonym for happy?",
     "type": "multiple",
     "options": [
       "Glad",
@@ -1428,7 +1380,7 @@
   },
   {
     "id": "g2-eng-090",
-    "question": "Subject-verb: The dogs ___ barking.",
+    "question": "Which word completes this sentence: The dogs ___ barking.",
     "type": "multiple",
     "options": [
       "are",
@@ -1437,7 +1389,7 @@
       "is"
     ],
     "correct": "are",
-    "fact": "The subject of a sentence tells who or what the sentence is about.",
+    "fact": "The dogs means more than one, so we say, The dogs are barking.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1453,14 +1405,14 @@
       "Again"
     ],
     "correct": "Full of",
-    "fact": "“Full of” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "fact": "The suffix -ful often means full of. Careful means full of care.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g2-eng-092",
-    "question": "Compound word?",
+    "question": "Which of these is a compound word?",
     "type": "multiple",
     "options": [
       "Basket",
@@ -1469,14 +1421,14 @@
       "Basketball"
     ],
     "correct": "Basketball",
-    "fact": "A compound word joins two smaller words, like rain + bow = rainbow.",
+    "fact": "Basketball joins basket and ball, so it is a compound word.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g2-eng-093",
-    "question": "Comparative of tall?",
+    "question": "Which word is the comparative of tall?",
     "type": "multiple",
     "options": [
       "Tallest",
@@ -1485,7 +1437,7 @@
       "Taller"
     ],
     "correct": "Taller",
-    "fact": "Taller is the comparative (comparing two). Tallest is the superlative (the most in a group). Short adjectives often add -er / -est.",
+    "fact": "Taller compares two things. Tallest compares three or more. Do not put more or most in front of taller or tallest.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1546,7 +1498,7 @@
       "Sound the same but differ in spelling and meaning",
       "usually rhyme at the end of a poem",
       "Have opposite meanings",
-      "Are does not spelled right"
+      "Are always spelled the same"
     ],
     "correct": "Sound the same but differ in spelling and meaning",
     "fact": "To / two / too and their / there / they’re are homophones. Meaning, not sound, tells you which spelling to pick.",
@@ -1572,7 +1524,7 @@
   },
   {
     "id": "g2-eng-099",
-    "question": "Adjective in: The bright star shone.",
+    "question": "Which word is the adjective in this sentence: The bright star shone.",
     "type": "multiple",
     "options": [
       "bright",
@@ -1581,7 +1533,7 @@
       "The"
     ],
     "correct": "bright",
-    "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
+    "fact": "In \"The bright star shone,\" bright describes the star. Bright is the adjective.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1597,7 +1549,7 @@
       "Boxies"
     ],
     "correct": "Boxes",
-    "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
+    "fact": "Boxes is the plural of box. Box means one. Boxes means more than one.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1709,7 +1661,7 @@
       "houuse"
     ],
     "correct": "house",
-    "fact": "The correct spelling is house. It means a building where a family lives. The final e in house is silent, and it makes the earlier vowel say its name.",
+    "fact": "The correct spelling is house. It means a building where a family lives. House uses ou for the vowel sound in cow.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -1834,7 +1786,7 @@
       "night",
       "ngiht",
       "nght",
-      "nigght"
+      "niight"
     ],
     "correct": "night",
     "fact": "The correct spelling is night. It means the dark time after sunset. Night uses the igh team. Those three letters together say a long i, and the t is heard.",
@@ -1905,5 +1857,53 @@
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
+  },
+  {
+    "id": "g2-eng-101",
+    "question": "Which of these is an abbreviation for Mister?",
+    "type": "multiple",
+    "options": [
+      "Mr.",
+      "Mrs.",
+      "Ms.",
+      "Dr."
+    ],
+    "correct": "Mr.",
+    "fact": "Mr. is the short form of Mister. It starts with a capital letter and ends with a period.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "g2-eng-102",
+    "question": "How many syllables are in the word basket?",
+    "type": "multiple",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correct": "2",
+    "fact": "Basket has two syllables: bas-ket.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
+  },
+  {
+    "id": "g2-eng-103",
+    "question": "Which word begins with the prefix un-?",
+    "type": "multiple",
+    "options": [
+      "Unhappy",
+      "Happy",
+      "Happily",
+      "Happiness"
+    ],
+    "correct": "Unhappy",
+    "fact": "The prefix un- means not. Unhappy means not happy.",
+    "difficulty": 1,
+    "tier": "onlevel",
+    "category": "words"
   }
 ]

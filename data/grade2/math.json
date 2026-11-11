@@ -255,7 +255,7 @@
   },
   {
     "id": "g2-math-018",
-    "question": "Round 32 to nearest ten.",
+    "question": "What is 32 rounded to the nearest ten?",
     "type": "multiple",
     "options": [
       "40",
@@ -399,7 +399,7 @@
   },
   {
     "id": "g2-math-028",
-    "question": "Round 47 to nearest ten.",
+    "question": "What is 47 rounded to the nearest ten?",
     "type": "multiple",
     "options": [
       "40",
@@ -543,7 +543,7 @@
   },
   {
     "id": "g2-math-038",
-    "question": "Perimeter of rectangle 5 by 4?",
+    "question": "What is the perimeter of a rectangle that is 5 by 4?",
     "type": "multiple",
     "options": [
       "18",
@@ -591,7 +591,7 @@
   },
   {
     "id": "g2-math-041",
-    "question": "1/2 of 16?",
+    "question": "What is 1/2 of 16?",
     "type": "multiple",
     "options": [
       "8",
@@ -687,7 +687,7 @@
   },
   {
     "id": "g2-math-047",
-    "question": "How many hundreds in 400?",
+    "question": "How many hundreds are in 400?",
     "type": "multiple",
     "options": [
       "14",
@@ -1335,7 +1335,7 @@
       "5 × 3 = 15",
       "5 + 3 = 8",
       "53",
-      "5 − 3"
+      "5 × 2 = 10"
     ],
     "correct": "5 × 3 = 15",
     "fact": "Three fives added is repeated addition, which is multiplication: 5 × 3 = 15.",
@@ -1441,7 +1441,7 @@
   },
   {
     "id": "g2-math-094",
-    "question": "Half of 24?",
+    "question": "What is half of 24?",
     "type": "multiple",
     "options": [
       "12",
@@ -1730,7 +1730,7 @@
   },
   {
     "id": "g2-math-112",
-    "question": "Perimeter of square side 5?",
+    "question": "What is the perimeter of a square whose sides are 5?",
     "type": "multiple",
     "options": [
       "15",
