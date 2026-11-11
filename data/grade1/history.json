@@ -10,7 +10,7 @@
       "One school"
     ],
     "correct": "A country made of states",
-    "fact": "The United States is made of states that share a national government — A country made of states.",
+    "fact": "The United States is a country made of states that share a national government.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
@@ -113,7 +113,7 @@
   },
   {
     "id": "g1-hist-008",
-    "question": "U.S. capital city?",
+    "question": "What is the U.S. capital city?",
     "type": "multiple",
     "options": [
       "New York City",
@@ -178,7 +178,7 @@
   },
   {
     "id": "g1-hist-012",
-    "question": "National bird?",
+    "question": "What is the national bird of the United States?",
     "type": "multiple",
     "options": [
       "Flamingo",
@@ -523,7 +523,7 @@
       "Hide maps"
     ],
     "correct": "Keep people safe and fair",
-    "fact": "Laws and rules help people stay safe and treat each other fairly — Keep people safe and fair.",
+    "fact": "Laws and rules help people stay safe and treat each other fairly.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
@@ -595,7 +595,7 @@
   },
   {
     "id": "g1-hist-038",
-    "question": "Statue of Liberty is near…",
+    "question": "The Statue of Liberty is near…",
     "type": "multiple",
     "options": [
       "Dallas",
@@ -710,9 +710,9 @@
     "question": "Future means…",
     "type": "multiple",
     "options": [
-      "last year",
+      "Last year",
       "Has not happened yet",
-      "yesterday",
+      "Yesterday",
       "Already finished"
     ],
     "correct": "Has not happened yet",
@@ -803,7 +803,7 @@
   },
   {
     "id": "g1-hist-051",
-    "question": "Indigenous peoples…",
+    "question": "Native Americans…",
     "type": "multiple",
     "options": [
       "Arrived in America last year",
@@ -812,7 +812,7 @@
       "Started the United States yesterday"
     ],
     "correct": "Lived in America long before the U.S. formed",
-    "fact": "Indigenous peoples lived in America long before the United States was formed.",
+    "fact": "Native Americans lived in America long before the United States was formed.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
@@ -964,16 +964,16 @@
   },
   {
     "id": "g1-hist-061",
-    "question": "Who helps kids learn at school?",
+    "question": "Whose job is it to help kids learn in school?",
     "type": "multiple",
     "options": [
-      "Bus drivers",
-      "Teachers",
-      "The school bell",
-      "Chefs"
+      "Bus driver",
+      "Teacher",
+      "Chef",
+      "Mail carrier"
     ],
-    "correct": "Teachers",
-    "fact": "Teachers help kids learn at school. They plan lessons, explain new ideas, and coach students through practice.",
+    "correct": "Teacher",
+    "fact": "A teacher's job is to help kids learn in school. A teacher plans lessons and helps students practice.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "community"

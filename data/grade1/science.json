@@ -5,12 +5,12 @@
     "type": "multiple",
     "options": [
       "They trap heat near our bodies",
-      "Keep you cool in summer",
+      "They keep you cool in summer",
       "They make you fly",
-      "To block all sunlight"
+      "They block all sunlight"
     ],
     "correct": "They trap heat near our bodies",
-    "fact": "Clothes like coats hold warm air close to your body — that is why the answer is: They trap heat near our bodies.",
+    "fact": "Coats hold warm air close to your body. That trapped air keeps you warm.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "matter"
@@ -20,13 +20,13 @@
     "question": "What do roots do for a plant?",
     "type": "multiple",
     "options": [
-      "change leaf color",
+      "Change leaf color",
       "Make the plant fly",
       "Make thunder",
       "Take in water and hold the plant"
     ],
     "correct": "Take in water and hold the plant",
-    "fact": "Roots anchor a plant and pull in water from the soil — Take in water and hold the plant.",
+    "fact": "Roots take in water and hold the plant in the soil.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -42,7 +42,7 @@
       "Vibrations"
     ],
     "correct": "Vibrations",
-    "fact": "Sound starts when something vibrates and the air carries those vibrations — Vibrations.",
+    "fact": "Sound is made by vibrations. Something moves back and forth, and the air carries that movement.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "matter"
@@ -75,7 +75,7 @@
       "Gravity"
     ],
     "correct": "Gravity",
-    "fact": "Gravity is the pull that draws objects toward Earth — Gravity.",
+    "fact": "Gravity is the pull that draws objects toward Earth.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -317,7 +317,7 @@
     "options": [
       "Clouds",
       "Dirt that plants can grow in",
-      "pure water",
+      "Pure water",
       "Plastic"
     ],
     "correct": "Dirt that plants can grow in",
@@ -328,10 +328,10 @@
   },
   {
     "id": "g1-sci-021",
-    "question": "Force of gravity pulls…",
+    "question": "The force of gravity pulls…",
     "type": "multiple",
     "options": [
-      "sideways",
+      "Sideways",
       "In a circle",
       "Nowhere",
       "Toward Earth"
@@ -520,7 +520,7 @@
       "Light is blocked by something"
     ],
     "correct": "Light is blocked by something",
-    "fact": "A shadow forms when light cannot pass through an object — Light is blocked by something.",
+    "fact": "A shadow forms when something blocks the light.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -568,7 +568,7 @@
       "To freeze water"
     ],
     "correct": "So our bodies and brains can rest and grow",
-    "fact": "Sleep lets your body and brain recover — So our bodies and brains can rest and grow.",
+    "fact": "We need sleep so our bodies and brains can rest and grow.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -896,7 +896,7 @@
       "To do homework"
     ],
     "correct": "To rest and save energy in cold months",
-    "fact": "Hibernation is a long rest that saves energy in cold seasons — To rest and save energy in cold months.",
+    "fact": "Some animals hibernate to rest and save energy in cold months.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "matter"
@@ -978,7 +978,7 @@
       "To wash away germs"
     ],
     "correct": "To wash away germs",
-    "fact": "Soap and water wash away germs that can make us sick — To wash away germs.",
+    "fact": "Soap and water wash away germs that can make us sick.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1140,7 +1140,7 @@
       "Water",
       "Sand",
       "Rocks",
-      "a lightning bolt"
+      "A lightning bolt"
     ],
     "correct": "Water",
     "fact": "Rain is water that falls from clouds.",
@@ -1280,7 +1280,7 @@
   },
   {
     "id": "g1-sci-079",
-    "question": "What does the life cycle of a frog start as?",
+    "question": "What does a frog begin life as?",
     "type": "multiple",
     "options": [
       "Puppy",

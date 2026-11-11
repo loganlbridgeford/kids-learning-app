@@ -605,7 +605,13 @@ function grade1Problems(rows) {
     ['g1-hist-054', 'Tooth fairy day'],
     ['g1-hist-057', 'together often'],
     ['g1-hist-058', 'A shoelace'],
+    ['g1-hist-008', '"U.S. capital city?'],
+    ['g1-hist-012', '"National bird?'],
+    ['g1-hist-038', '"Statue of Liberty is near'],
+    ['g1-hist-051', 'Indigenous'],
     ['g1-hist-061', 'bus seats'],
+    ['g1-hist-061', 'Who helps kids learn at school?'],
+    ['g1-sci-079', 'life cycle of a frog start as'],
     ['g1-hist-063', 'West Coast'],
     ['g1-read-001', 'A hat'],
     ['g1-read-001', 'difference between letters'],
@@ -632,6 +638,20 @@ function grade1Problems(rows) {
     ['g1-sci-076', 'Toys do not eat food'],
     ['g1-sci-076', 'Only rocks'],
     ['g1-sci-079', 'moonlight'],
+    ['g1-sci-001', 'that is why the answer is'],
+    ['g1-sci-021', '"Force of gravity pulls'],
+    ['g1-sci-021', '"sideways"'],
+    ['g1-read-050', 'syllable count'],
+    ['g1-eng-032', 'grammatically correct'],
+    ['g1-eng-038', 'grammatically correct'],
+    ['g1-eng-049', '"a number"'],
+    ['g1-eng-049', '"one letter"'],
+    ['g1-hist-045', '"last year"'],
+    ['g1-hist-045', '"yesterday"'],
+    ['g1-read-013', '"the title"'],
+    ['g1-sci-020', '"pure water"'],
+    ['g1-sci-002', '"change leaf color"'],
+    ['g1-sci-070', '"a lightning bolt"'],
   ];
   const needs = [
     ['g1-eng-002', 'What a great day! is an exclamation'],
@@ -669,8 +689,35 @@ function grade1Problems(rows) {
     ['g1-hist-043', 'People may share ideas'],
     ['g1-hist-058', 'middle of a globe'],
     ['g1-hist-057', 'Teachers and students together'],
+    ['g1-hist-008', 'What is the U.S. capital city?'],
+    ['g1-hist-012', 'national bird of the United States'],
+    ['g1-hist-038', 'The Statue of Liberty is near'],
+    ['g1-hist-051', 'Native Americans'],
     ['g1-hist-058', 'around the middle of Earth'],
+    ['g1-hist-061', 'Whose job is it to help kids learn in school?'],
+    ['g1-hist-061', '"Teacher"'],
+    ['g1-sci-079', 'What does a frog begin life as?'],
     ['g1-hist-063', 'The Pacific Ocean is the largest ocean'],
+    ['g1-eng-001', 'The word dog starts'],
+    ['g1-eng-031', 'an unhappy feeling'],
+    ['g1-eng-032', 'so you use are'],
+    ['g1-eng-038', 'so you use reads'],
+    ['g1-eng-049', '"A number"'],
+    ['g1-eng-049', '"One letter"'],
+    ['g1-eng-051', 'The word apple starts'],
+    ['g1-eng-061', 'The word cats means more than one cat'],
+    ['g1-hist-045', '"Last year"'],
+    ['g1-hist-045', '"Yesterday"'],
+    ['g1-read-013', '"The title"'],
+    ['g1-read-050', 'Rainbow has two beats'],
+    ['g1-sci-001', 'That trapped air keeps you warm'],
+    ['g1-sci-001', '"They keep you cool in summer"'],
+    ['g1-sci-002', '"Change leaf color"'],
+    ['g1-sci-020', '"Pure water"'],
+    ['g1-sci-021', 'The force of gravity pulls'],
+    ['g1-sci-021', '"Sideways"'],
+    ['g1-sci-060', 'Soap and water wash away germs that can make us sick.'],
+    ['g1-sci-070', '"A lightning bolt"'],
   ];
   for (const [id, snippet] of bans) {
     const question = byId.get(id);
@@ -687,6 +734,40 @@ function grade1Problems(rows) {
       continue;
     }
     if (!JSON.stringify(question).includes(snippet)) problems.push(`${id} is missing ${snippet}`);
+  }
+  const orderPairs = [
+    ['g1-math-002', 'g1-math-088'],
+    ['g1-math-004', 'g1-math-065'],
+    ['g1-math-005', 'g1-math-061'],
+    ['g1-math-006', 'g1-math-024'],
+    ['g1-math-008', 'g1-math-025'],
+    ['g1-math-011', 'g1-math-072'],
+    ['g1-math-012', 'g1-math-067'],
+    ['g1-math-016', 'g1-math-069'],
+    ['g1-math-018', 'g1-math-071'],
+    ['g1-math-022', 'g1-math-040'],
+    ['g1-math-034', 'g1-math-068'],
+    ['g1-math-037', 'g1-math-082'],
+    ['g1-math-045', 'g1-math-062'],
+    ['g1-math-047', 'g1-math-050'],
+    ['g1-math-049', 'g1-math-054'],
+    ['g1-math-053', 'g1-math-077'],
+    ['g1-math-075', 'g1-math-084'],
+    ['g1-math-079', 'g1-math-090'],
+    ['g1-math-085', 'g1-math-087'],
+  ];
+  for (const [leftId, rightId] of orderPairs) {
+    const left = byId.get(leftId);
+    const right = byId.get(rightId);
+    const leftAddends = String(left?.question || '').match(/(\d+)\s*\+\s*(\d+)/);
+    const rightAddends = String(right?.question || '').match(/(\d+)\s*\+\s*(\d+)/);
+    const opposite = leftAddends
+      && rightAddends
+      && leftAddends[1] === rightAddends[2]
+      && leftAddends[2] === rightAddends[1]
+      && leftAddends[1] !== leftAddends[2]
+      && left.correct === right.correct;
+    if (!opposite) problems.push(`${leftId} and ${rightId} must both stay, in opposite order, with the same sum`);
   }
   return problems;
 }
