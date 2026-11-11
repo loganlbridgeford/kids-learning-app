@@ -145,6 +145,7 @@ function readingFold(question) {
   let text = normBankText(question).replace(/[^a-z0-9' ]/g, ' ');
   text = text.replace(/\bkeep your eyes on this passage\b/g, ' ');
   text = text.replace(/\bthis passage is the whole text\b/g, ' ');
+  text = text.replace(/\banswer from this passage alone\b/g, ' ');
   for (const name of readingNames) {
     text = text.replace(new RegExp(`\\b${name}\\b`, 'g'), 'kid');
   }

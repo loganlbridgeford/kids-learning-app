@@ -37,12 +37,12 @@
     "type": "multiple",
     "options": [
       "The lens",
-      "A seed",
-      "A cloud",
-      "A rock"
+      "The heart",
+      "A rib",
+      "The lungs"
     ],
     "correct": "The lens",
-    "fact": "The lens is a part of the eye.",
+    "fact": "The lens is a part of the eye. The heart, a rib, and the lungs are other body parts.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -52,13 +52,13 @@
     "question": "Soil helps plants mainly by…",
     "type": "multiple",
     "options": [
-      "Creating lightning",
-      "Making oxygen for cars",
-      "Blocking all sunlight",
-      "Holding roots and providing water/nutrients"
+      "Holding roots and providing water/nutrients",
+      "Making food inside the leaf",
+      "Pulling Earth around the sun",
+      "Turning rain into rocks"
     ],
     "correct": "Holding roots and providing water/nutrients",
-    "fact": "Soil holds roots in place and stores water and minerals plants need. Healthy soil is full of living decomposers, not just “dirt.”",
+    "fact": "Soil holds roots and stores water and minerals plants need. The leaf, not the soil, makes food.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -84,13 +84,13 @@
     "question": "The sun gives us what?",
     "type": "multiple",
     "options": [
+      "Light and heat",
       "Darkness",
-      "Silence",
-      "Ice cubes for lunch",
-      "Light and heat"
+      "Rain and snow",
+      "Cold and dark"
     ],
     "correct": "Light and heat",
-    "fact": "The sun gives Earth light and heat. Without it, plants could not make food and the planet would be frozen.",
+    "fact": "The sun gives Earth light and heat.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -197,12 +197,12 @@
     "type": "multiple",
     "options": [
       "A predator",
-      "A seed",
-      "A rock",
-      "A cloud"
+      "Prey",
+      "A plant",
+      "A habitat"
     ],
     "correct": "A predator",
-    "fact": "A predator hunts another animal.",
+    "fact": "A predator is an animal that hunts another animal. Prey is the animal that gets hunted.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -212,13 +212,13 @@
     "question": "What falls from clouds when it rains?",
     "type": "multiple",
     "options": [
-      "Sand",
+      "Snow",
       "Water",
-      "Rocks",
-      "a lightning bolt"
+      "Hail",
+      "Lightning"
     ],
     "correct": "Water",
-    "fact": "Rain is liquid water falling from clouds when droplets grow heavy enough. That water came from evaporated lakes, oceans, and plants.",
+    "fact": "Rain is liquid water falling from clouds. Snow and hail are ice. Lightning is a flash, not rain.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -245,12 +245,12 @@
     "type": "multiple",
     "options": [
       "Prey",
-      "A magnet",
-      "A cloud",
-      "A rock"
+      "A predator",
+      "A plant",
+      "A habitat"
     ],
     "correct": "Prey",
-    "fact": "Prey is an animal that a predator hunts.",
+    "fact": "Prey is an animal that a predator hunts. The predator is the hunter.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -485,12 +485,12 @@
     "type": "multiple",
     "options": [
       "The wind",
-      "A magnet",
+      "A rock that stays put",
       "A shadow",
       "A thermometer"
     ],
     "correct": "The wind",
-    "fact": "Wind can carry a seed to a new place.",
+    "fact": "Wind can carry a seed to a new place. A rock that stays put, a shadow, and a thermometer do not.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -565,12 +565,12 @@
     "type": "multiple",
     "options": [
       "Lives and gets what it needs",
-      "Turns into a rock",
-      "Orbits the sun",
-      "Becomes a magnet"
+      "Hunts another animal",
+      "Turns from a liquid into a gas",
+      "Makes food in a leaf"
     ],
     "correct": "Lives and gets what it needs",
-    "fact": "A habitat is where a living thing lives and gets what it needs.",
+    "fact": "A habitat is the place where a living thing lives and gets what it needs.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -629,12 +629,12 @@
     "type": "multiple",
     "options": [
       "Water, space, food, and shelter",
-      "Only toys",
-      "Only rocks",
-      "Only shadows"
+      "Only water",
+      "Only food",
+      "Only shelter"
     ],
     "correct": "Water, space, food, and shelter",
-    "fact": "A habitat needs water, space, food, and shelter.",
+    "fact": "A habitat needs water, space, food, and shelter. One of those alone is not enough.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -677,12 +677,12 @@
     "type": "multiple",
     "options": [
       "More of their own kind",
-      "New planets",
-      "New rocks",
-      "New magnets"
+      "A brand-new kind of animal",
+      "Rocks and soil",
+      "Light from the sun"
     ],
     "correct": "More of their own kind",
-    "fact": "Living things reproduce after their own kind.",
+    "fact": "Living things make more of their own kind.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -961,16 +961,16 @@
   },
   {
     "id": "g2-sci-061",
-    "question": "Day and night are caused by…",
+    "question": "Which side of Earth has daytime?",
     "type": "multiple",
     "options": [
-      "Earth stopping",
-      "Moon disappearing",
-      "Earth’s rotation",
-      "Fluffy pillows"
+      "The side facing the sun",
+      "The side facing away from the sun",
+      "Any side covered by a cloud",
+      "Only the moon"
     ],
-    "correct": "Earth’s rotation",
-    "fact": "Day and night happen because Earth rotates (spins) once about every 24 hours. The side facing the sun has day.",
+    "correct": "The side facing the sun",
+    "fact": "The side of Earth facing the sun has daytime. The side facing away has night.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -996,13 +996,13 @@
     "question": "Which is weather?",
     "type": "multiple",
     "options": [
-      "A backpack",
-      "Homework",
       "Rain, sun, wind, or snow",
-      "A pencil"
+      "A body part",
+      "A lab tool",
+      "The name of a planet"
     ],
     "correct": "Rain, sun, wind, or snow",
-    "fact": "Rain, sun, wind, and snow are weather.",
+    "fact": "Rain, sun, wind, and snow are weather. A body part, a lab tool, and a planet are not weather.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -1029,12 +1029,12 @@
     "type": "multiple",
     "options": [
       "Plants",
-      "Rocks",
-      "Sand",
-      "Magnets"
+      "Only meat",
+      "Other animals",
+      "Rocks"
     ],
     "correct": "Plants",
-    "fact": "Grazers eat plants.",
+    "fact": "Grazers eat plants. They do not eat only meat or other animals.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
@@ -1162,7 +1162,7 @@
       "How clocks measure time"
     ],
     "correct": "How energy moves between organisms",
-    "fact": "A food chain is a simple path of energy. Real ecosystems are food webs — many chains linked together.",
+    "fact": "A food chain shows how energy moves from one living thing to the next.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
@@ -1237,12 +1237,12 @@
     "type": "multiple",
     "options": [
       "Data",
-      "Shadows",
-      "Fossils",
-      "Magnets"
+      "The guess they made before the test",
+      "Their safety goggles",
+      "The title of the page"
     ],
     "correct": "Data",
-    "fact": "Scientists study the data from an experiment.",
+    "fact": "After an experiment, scientists study the data they collected.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -1476,13 +1476,13 @@
     "question": "What comes out at night and looks bright?",
     "type": "multiple",
     "options": [
-      "Lunch boxes",
-      "Clouds",
       "The moon and stars",
-      "Just the sun at noon"
+      "The sun at noon",
+      "Clouds",
+      "A rainbow"
     ],
     "correct": "The moon and stars",
-    "fact": "The moon and stars look bright at night. Stars make their own light; the moon only reflects the sun.",
+    "fact": "The moon and stars look bright at night. The sun at noon is daytime.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -1541,12 +1541,12 @@
     "type": "multiple",
     "options": [
       "Chlorophyll",
-      "A bone",
-      "A magnet",
-      "A fossil"
+      "The bark",
+      "A thorn",
+      "A dried stick"
     ],
     "correct": "Chlorophyll",
-    "fact": "Chlorophyll helps a green leaf make food.",
+    "fact": "Chlorophyll helps a green leaf make food. Bark, a thorn, and a dried stick do not do that job.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"

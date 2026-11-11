@@ -42,7 +42,7 @@
       "The cat sat."
     ],
     "correct": "Sit down.",
-    "fact": "Sit down. is a command. A command is an imperative sentence.",
+    "fact": "\"Sit down.\" is a command. A command tells someone what to do.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -55,7 +55,7 @@
       "A period (.)",
       "A question mark",
       "An exclamation point",
-      "A letter"
+      "A comma"
     ],
     "correct": "A period (.)",
     "fact": "Statements tell something and take a period: The dog ran. Questions take ? and strong feelings often take !",
@@ -74,7 +74,7 @@
       "Mouses"
     ],
     "correct": "Mice",
-    "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
+    "fact": "Mice is the plural of mouse. Mouse means one. Mice means more than one.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "parts"
@@ -134,7 +134,7 @@
     "options": [
       "!",
       ";",
-      "A letter",
+      "?",
       "."
     ],
     "correct": ".",
@@ -216,7 +216,7 @@
       "They are",
       "Their",
       "There",
-      "The ear"
+      "They were"
     ],
     "correct": "They are",
     "fact": "They’re = they + are. The apostrophe marks the missing a. Their = belonging; there = a place.",
@@ -231,8 +231,8 @@
     "options": [
       "Is the first noun",
       "Tells what the subject does or is",
-      "Is the title",
-      "Is a comma"
+      "Names who the sentence is about",
+      "Is the end mark"
     ],
     "correct": "Tells what the subject does or is",
     "fact": "The predicate tells what the subject does or is.",
@@ -246,9 +246,9 @@
     "type": "multiple",
     "options": [
       "Compares by saying one thing is another",
-      "uses like or as",
-      "Is a glossary",
-      "Is a fact"
+      "Compares using like or as",
+      "Names a person, place, or thing",
+      "Shows an action"
     ],
     "correct": "Compares by saying one thing is another",
     "fact": "A metaphor compares by saying one thing is another: “The classroom was a zoo.” It does not use like or as.",
@@ -357,10 +357,10 @@
     "question": "The subject is…",
     "type": "multiple",
     "options": [
-      "A letter",
-      "a preposition",
+      "A describing word",
+      "The action the subject does",
       "Who or what the sentence is about",
-      "the end mark"
+      "The end mark"
     ],
     "correct": "Who or what the sentence is about",
     "fact": "The subject is who or what the sentence is about. In “The dogs bark,” dogs is the subject.",
@@ -395,7 +395,7 @@
       "Florida"
     ],
     "correct": "Florida",
-    "fact": "A proper noun is a specific name and is capitalized — “Texas” and “Monday” are proper nouns.",
+    "fact": "Florida is a proper noun. It names one specific place, so it starts with a capital letter.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "parts"
@@ -407,8 +407,8 @@
     "options": [
       "Dr.",
       "Doctor",
-      "Teacher",
-      "Dog"
+      "Doc.",
+      "Mr."
     ],
     "correct": "Dr.",
     "fact": "Dr. is the abbreviation for doctor. It starts with a capital and ends with a period.",
@@ -443,7 +443,7 @@
       "High"
     ],
     "correct": "Down",
-    "fact": "“Down” means the opposite of the other word — antonyms have opposite meanings.",
+    "fact": "Down is the opposite of up.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
@@ -459,7 +459,7 @@
       "canot"
     ],
     "correct": "can’t",
-    "fact": "“can’t” is the contraction that shortens the two words correctly.",
+    "fact": "Can't is the contraction for cannot. The apostrophe stands in for the missing letters.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
@@ -475,7 +475,7 @@
       "Childes"
     ],
     "correct": "Children",
-    "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
+    "fact": "Children is the plural of child. Child means one. Children means more than one.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "parts"
@@ -535,8 +535,8 @@
     "options": [
       "The same",
       "Opposite",
-      "Like a verb",
-      "Like a comma"
+      "Always spelled the same",
+      "Only at the end of a line"
     ],
     "correct": "The same",
     "fact": "Homophones sound the same. Their spelling and meaning are different.",
@@ -555,7 +555,7 @@
       "We hike often."
     ],
     "correct": "We will hike tomorrow.",
-    "fact": "Future tense verbs tell about actions that will happen — “will walk” is future tense.",
+    "fact": "We will hike tomorrow tells about a later time. Will plus a verb is future tense.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -616,7 +616,7 @@
       "We went to the park.",
       "we went to the park",
       "Went we to the park",
-      "A letter"
+      "Went to the park."
     ],
     "correct": "We went to the park.",
     "fact": "“We went to the park.” is a complete past-tense sentence: subject we + verb went + a full thought.",
@@ -645,13 +645,13 @@
     "question": "An adverb often…",
     "type": "multiple",
     "options": [
-      "Is a title",
+      "Joins two sentences",
       "Names a person",
       "Describes a verb (how/when/where)",
-      "Is a comma"
+      "Ends a question"
     ],
     "correct": "Describes a verb (how/when/where)",
-    "fact": "An adverb often tells how, when, or where. Quickly tells how he ran.",
+    "fact": "An adverb often tells how, when, or where.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "parts"
@@ -843,7 +843,7 @@
       "At the end of a word"
     ],
     "correct": "At the end of a word",
-    "fact": "“At the end of a word” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "fact": "A suffix is added at the end of a word. Careful has the suffix -ful at the end.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
@@ -859,7 +859,7 @@
       "He"
     ],
     "correct": "softly",
-    "fact": "An adverb often describes a verb, adjective, or other adverb — “quickly ran” uses the adverb “quickly.”",
+    "fact": "In \"He spoke softly,\" softly tells how he spoke. Softly is the adverb.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -936,7 +936,7 @@
       "pizza",
       "like pizza",
       "I like pizza.",
-      "A letter"
+      "The pizza."
     ],
     "correct": "I like pizza.",
     "fact": "A complete sentence has a subject and predicate and expresses a full thought.",
@@ -950,12 +950,12 @@
     "type": "multiple",
     "options": [
       "Possession",
-      "A letter",
+      "A doing word",
       "A place",
       "They are"
     ],
     "correct": "Possession",
-    "fact": "Their is a possessive pronoun — it means belonging to them. There is a place; they’re means they are.",
+    "fact": "Their shows belonging. There is a place. They're means they are.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -971,7 +971,7 @@
       "Small and little"
     ],
     "correct": "Day and night",
-    "fact": "Antonyms are words with opposite meanings — “hot” and “cold” are antonyms.",
+    "fact": "Day and night are antonyms. They have opposite meanings.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -987,7 +987,7 @@
       "be"
     ],
     "correct": "is",
-    "fact": "The subject of a sentence tells who or what the sentence is about.",
+    "fact": "The dog means one. The matching verb is is: The dog is barking.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1051,7 +1051,7 @@
       "Soft"
     ],
     "correct": "Soft",
-    "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
+    "fact": "Soft describes a thing, so it is an adjective.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1209,11 +1209,11 @@
     "options": [
       "Asks something and ends with ?",
       "Gives a command and ends with a period",
-      "does not uses who/what/where",
-      "Is the same as a fragment"
+      "States a fact and ends with a period",
+      "Is only a fragment"
     ],
     "correct": "Asks something and ends with ?",
-    "fact": "“Where is my hat?” is interrogative. Flip a helping verb or start with who/what/when/where/why/how.",
+    "fact": "A question asks something and ends with a question mark.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1229,7 +1229,7 @@
       "We will visit the museum."
     ],
     "correct": "We visited the museum.",
-    "fact": "Past tense verbs tell about actions that already happened — “walked” is past tense.",
+    "fact": "We visited the museum tells about something that already happened. Visited is past tense.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -1274,7 +1274,7 @@
       "At the top of the page",
       "On the cover only",
       "In the picture",
-      "After the period"
+      "At the bottom of the page"
     ],
     "correct": "At the top of the page",
     "fact": "Guide words sit at the top of a dictionary page. They show which words are on that page.",
@@ -1332,16 +1332,16 @@
   },
   {
     "id": "g2-eng-084",
-    "question": "Proper noun example?",
+    "question": "Which of these names a specific day?",
     "type": "multiple",
     "options": [
-      "Florida",
-      "city",
-      "river",
-      "state"
+      "Monday",
+      "month",
+      "day",
+      "week"
     ],
-    "correct": "Florida",
-    "fact": "A proper noun is a specific name and is capitalized — “Texas” and “Monday” are proper nouns.",
+    "correct": "Monday",
+    "fact": "Monday is a proper noun. It names one day of the week, so it starts with a capital letter.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "parts"
@@ -1437,7 +1437,7 @@
       "is"
     ],
     "correct": "are",
-    "fact": "The subject of a sentence tells who or what the sentence is about.",
+    "fact": "The dogs means more than one, so the verb is are. The dogs are barking.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1453,7 +1453,7 @@
       "Again"
     ],
     "correct": "Full of",
-    "fact": "“Full of” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "fact": "The suffix -ful often means full of. Careful means full of care.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
@@ -1469,7 +1469,7 @@
       "Basketball"
     ],
     "correct": "Basketball",
-    "fact": "A compound word joins two smaller words, like rain + bow = rainbow.",
+    "fact": "Basketball joins basket and ball, so it is a compound word.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
@@ -1546,7 +1546,7 @@
       "Sound the same but differ in spelling and meaning",
       "usually rhyme at the end of a poem",
       "Have opposite meanings",
-      "Are does not spelled right"
+      "Are always spelled the same"
     ],
     "correct": "Sound the same but differ in spelling and meaning",
     "fact": "To / two / too and their / there / they’re are homophones. Meaning, not sound, tells you which spelling to pick.",
@@ -1581,7 +1581,7 @@
       "The"
     ],
     "correct": "bright",
-    "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
+    "fact": "In \"The bright star shone,\" bright describes the star. Bright is the adjective.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1597,7 +1597,7 @@
       "Boxies"
     ],
     "correct": "Boxes",
-    "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
+    "fact": "Boxes is the plural of box. Box means one. Boxes means more than one.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1709,7 +1709,7 @@
       "houuse"
     ],
     "correct": "house",
-    "fact": "The correct spelling is house. It means a building where a family lives. The final e in house is silent, and it makes the earlier vowel say its name.",
+    "fact": "The correct spelling is house. It means a building where a family lives. House uses ou for the vowel sound in cow.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -1834,7 +1834,7 @@
       "night",
       "ngiht",
       "nght",
-      "nigght"
+      "niight"
     ],
     "correct": "night",
     "fact": "The correct spelling is night. It means the dark time after sunset. Night uses the igh team. Those three letters together say a long i, and the t is heard.",
