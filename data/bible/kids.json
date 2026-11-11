@@ -300,7 +300,7 @@
       "Moses"
     ],
     "correct": "Adam",
-    "fact": "Genesis gives the man the name Adam. Later Eve is named as the mother of all living.",
+    "fact": "The book of Genesis names Adam when it tells how God created man in his likeness.",
     "ref": "Genesis 5:1-2",
     "difficulty": 1,
     "tier": "onlevel"
@@ -728,7 +728,7 @@
     "options": [
       "Joseph",
       "Zechariah",
-      "Zacharias",
+      "Simeon",
       "Clopas"
     ],
     "correct": "Joseph",
@@ -750,8 +750,8 @@
       "Philip"
     ],
     "correct": "John the Baptist",
-    "fact": "Jesus came from Galilee to the Jordan to be baptized by John. John was the one preaching in the wilderness.",
-    "ref": "Matthew 3:1",
+    "fact": "Jesus came from Galilee to the Jordan to John, to be baptized by him.",
+    "ref": "Matthew 3:13",
     "difficulty": 1,
     "tier": "onlevel"
   },
@@ -1065,16 +1065,16 @@
     "id": "bible-kids-parables-015",
     "topic": "parables",
     "level": "kids",
-    "question": "Jesus said the kingdom is like yeast hidden in three measures of what?",
+    "question": "Jesus said the kingdom is like leaven hidden in three measures of what?",
     "type": "multiple",
     "options": [
-      "Meal",
+      "Flour",
       "Seawater",
       "Sand",
       "Gold"
     ],
-    "correct": "Meal",
-    "fact": "Jesus said the kingdom is like yeast, called leaven in older English, which a woman hid in three measures of meal.",
+    "correct": "Flour",
+    "fact": "Jesus said the kingdom of heaven is like leaven that a woman hid in three measures of flour. Leaven makes bread rise.",
     "ref": "Matthew 13:33",
     "difficulty": 1,
     "tier": "onlevel"
@@ -1254,7 +1254,7 @@
       "Pharaoh"
     ],
     "correct": "Saul",
-    "fact": "Saul put his own armor on David before the fight. It was too heavy, so David took it off and faced Goliath with his sling.",
+    "fact": "Saul put his own armor on David before the fight. David had not tested it, so he took it off.",
     "ref": "1 Samuel 17:38-39",
     "difficulty": 1,
     "tier": "onlevel"
@@ -1425,7 +1425,7 @@
     "id": "bible-kids-kings-015",
     "topic": "kings",
     "level": "kids",
-    "question": "David played the harp to calm which king?",
+    "question": "David played the lyre to calm which king?",
     "type": "multiple",
     "options": [
       "Saul",
@@ -1434,7 +1434,7 @@
       "Pharaoh"
     ],
     "correct": "Saul",
-    "fact": "When a harmful spirit troubled Saul, David took a harp and played. Saul was refreshed, and the spirit left him.",
+    "fact": "When a harmful spirit troubled Saul, David took a lyre and played. Saul was refreshed, and the spirit left him.",
     "ref": "1 Samuel 16:23",
     "difficulty": 1,
     "tier": "onlevel"
@@ -1687,7 +1687,7 @@
     ],
     "correct": "Jericho",
     "fact": "The Lord told Joshua he had given Jericho into his hand. The people shouted and the wall fell down flat.",
-    "ref": "Joshua 6:2",
+    "ref": "Joshua 6:2; Joshua 6:20",
     "difficulty": 1,
     "tier": "onlevel"
   },
@@ -2154,7 +2154,7 @@
       "Tabitha"
     ],
     "correct": "Lazarus",
-    "fact": "Jesus cried with a loud voice, 'Lazarus, come forth,' and the man who had died came out.",
+    "fact": "Jesus cried with a loud voice, 'Lazarus, come out,' and the man who had died came out.",
     "ref": "John 11:43-44",
     "difficulty": 1,
     "tier": "onlevel"
@@ -2328,13 +2328,13 @@
     "question": "Jesus told fishermen to follow him. What did he say they would catch?",
     "type": "multiple",
     "options": [
-      "People",
+      "Men",
       "Only more fish",
       "Birds",
       "Sheep"
     ],
-    "correct": "People",
-    "fact": "Jesus told Simon and Andrew to follow him, and he would make them fishers of people.",
+    "correct": "Men",
+    "fact": "Jesus told Simon and Andrew to follow him, and he would make them fishers of men.",
     "ref": "Matthew 4:19",
     "difficulty": 1,
     "tier": "onlevel"

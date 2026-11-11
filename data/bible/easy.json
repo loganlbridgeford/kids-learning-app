@@ -427,7 +427,7 @@
     ],
     "correct": "Rachel",
     "fact": "Rachel bore Joseph. Later, as she was dying, she bore another son, and his father called him Benjamin.",
-    "ref": "Genesis 30:22-24",
+    "ref": "Genesis 30:22-24; Genesis 35:18",
     "difficulty": 1,
     "tier": "onlevel"
   },
@@ -714,7 +714,7 @@
       "Martha"
     ],
     "correct": "Elizabeth",
-    "fact": "The angel told Zacharias that his wife Elizabeth would bear him a son, and he was to name him John.",
+    "fact": "The angel told Zechariah that his wife Elizabeth would bear him a son, and he was to name him John.",
     "ref": "Luke 1:13",
     "difficulty": 1,
     "tier": "onlevel"
@@ -1254,7 +1254,7 @@
       "Ahaz"
     ],
     "correct": "Hezekiah",
-    "fact": "Hezekiah did what was right. He also broke the bronze serpent, because Israel had burned incense to it.",
+    "fact": "Hezekiah did what was right. He also broke the bronze serpent, because Israel had made offerings to it.",
     "ref": "2 Kings 18:1-4",
     "difficulty": 2,
     "tier": "onlevel"
@@ -1344,7 +1344,7 @@
       "Ephraim"
     ],
     "correct": "Benjamin",
-    "fact": "Saul is introduced as a son of Kish, a Benjamite, a mighty man of valor.",
+    "fact": "Saul is introduced as the son of Kish, a Benjaminite, a man of wealth.",
     "ref": "1 Samuel 9:1-2",
     "difficulty": 1,
     "tier": "onlevel"
@@ -1381,7 +1381,7 @@
     ],
     "correct": "Josiah",
     "fact": "Hilkiah the high priest told Shaphan he had found the book of the law in the house of the Lord, in Josiah's reign.",
-    "ref": "2 Kings 22:3",
+    "ref": "2 Kings 22:3-8",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -1435,7 +1435,7 @@
     ],
     "correct": "Nebuchadnezzar",
     "fact": "Nebuchadnezzar king of Babylon came to Jerusalem and besieged it, and vessels from the temple were carried to Shinar.",
-    "ref": "Daniel 1:1",
+    "ref": "Daniel 1:1-6",
     "difficulty": 1,
     "tier": "onlevel"
   },
@@ -1741,7 +1741,7 @@
     ],
     "correct": "Simeon",
     "fact": "Simeon took Jesus up in his arms and blessed God, saying he could now depart in peace.",
-    "ref": "Luke 2:25-28",
+    "ref": "Luke 2:25-29",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -2037,7 +2037,7 @@
     "id": "bible-easy-prophets-014",
     "topic": "prophets",
     "level": "easy",
-    "question": "Which prophet said he was a herdsman and a dresser of sycamore trees?",
+    "question": "Which prophet said he was a herdsman and a dresser of sycamore figs?",
     "type": "multiple",
     "options": [
       "Amos",
@@ -2046,7 +2046,7 @@
       "Joel"
     ],
     "correct": "Amos",
-    "fact": "Amos answered that he was no prophet by trade, but a herdsman and a dresser of sycamore trees.",
+    "fact": "Amos answered that he was no prophet by trade, but a herdsman and a dresser of sycamore figs.",
     "ref": "Amos 7:14",
     "difficulty": 2,
     "tier": "onlevel"
@@ -2127,17 +2127,17 @@
     "id": "bible-easy-jesus-003",
     "topic": "jesus",
     "level": "easy",
-    "question": "In John, the title on the cross was written in Hebrew, Latin, and what other language?",
+    "question": "In John, the inscription on the cross was written in Aramaic, Latin, and what other language?",
     "type": "multiple",
     "options": [
       "Greek",
-      "Aramaic only",
+      "Hebrew only",
       "Egyptian",
       "Persian"
     ],
     "correct": "Greek",
-    "fact": "Pilate wrote a title and put it on the cross. It was written in Hebrew, in Latin, and in Greek.",
-    "ref": "John 19:20",
+    "fact": "Pilate wrote an inscription and put it on the cross. It was written in Aramaic, in Latin, and in Greek.",
+    "ref": "John 19:19-20",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -2227,7 +2227,7 @@
     ],
     "correct": "A widow's son",
     "fact": "As Jesus came near the gate of Nain, a man who had died was being carried out, the only son of his mother, and she was a widow.",
-    "ref": "Luke 7:12",
+    "ref": "Luke 7:11-12",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -2316,7 +2316,7 @@
       "A new Moses"
     ],
     "correct": "My beloved Son",
-    "fact": "A voice from the cloud said, 'This is my beloved Son, in whom I am well pleased. Listen to him.'",
+    "fact": "A voice from the cloud said, 'This is my beloved Son, with whom I am well pleased; listen to him.'",
     "ref": "Matthew 17:5",
     "difficulty": 1,
     "tier": "onlevel"
@@ -2424,7 +2424,7 @@
       "The city wall"
     ],
     "correct": "The temple curtain",
-    "fact": "The veil of the temple was torn in two from the top to the bottom. That curtain had hung in the temple, and at the same time the earth shook and rocks split.",
+    "fact": "The curtain of the temple was torn in two, from top to bottom. The earth shook and the rocks were split.",
     "ref": "Matthew 27:51",
     "difficulty": 1,
     "tier": "onlevel"
@@ -2442,7 +2442,7 @@
       "The high priest"
     ],
     "correct": "The centurion",
-    "fact": "When the centurion and those with him saw the earthquake and what had happened, they were terrified and said this was the Son of God.",
+    "fact": "When the centurion and those with him saw the earthquake and what had happened, they were filled with awe and said this was the Son of God.",
     "ref": "Matthew 27:54",
     "difficulty": 1,
     "tier": "onlevel"
@@ -2544,14 +2544,14 @@
     "question": "What did Jesus ride, and from which village were the animals brought, in Matthew?",
     "type": "multiple",
     "options": [
-      "A donkey from Bethphage",
+      "A donkey and a colt from Bethphage",
       "A horse from Rome",
       "A camel from Egypt",
       "A chariot from Caesarea"
     ],
-    "correct": "A donkey from Bethphage",
-    "fact": "Jesus sent two disciples into the village opposite them, Bethphage, to find a donkey and a colt.",
-    "ref": "Matthew 21:1-2",
+    "correct": "A donkey and a colt from Bethphage",
+    "fact": "They brought the donkey and the colt, and Jesus sat on them. Matthew places this scene at Bethphage.",
+    "ref": "Matthew 21:1-7",
     "difficulty": 1,
     "tier": "onlevel"
   },
@@ -2688,13 +2688,13 @@
     "question": "What instrument did David play so that Saul would be refreshed?",
     "type": "multiple",
     "options": [
-      "A harp",
+      "A lyre",
       "A trumpet",
       "A drum",
       "A flute"
     ],
-    "correct": "A harp",
-    "fact": "Whenever the harmful spirit came on Saul, David took the harp and played, and Saul was refreshed.",
+    "correct": "A lyre",
+    "fact": "Whenever the harmful spirit came on Saul, David took the lyre and played, and Saul was refreshed.",
     "ref": "1 Samuel 16:23",
     "difficulty": 1,
     "tier": "onlevel"
@@ -2739,18 +2739,18 @@
     "id": "bible-easy-general-009",
     "topic": "general",
     "level": "easy",
-    "question": "How many husbands did Jesus say the Samaritan woman had had?",
+    "question": "What did Jesus ask the woman at the well to give him?",
     "type": "multiple",
     "options": [
-      "5",
-      "1",
-      "7",
-      "3"
+      "A drink",
+      "A coin",
+      "Bread",
+      "A lamb"
     ],
-    "correct": "5",
-    "fact": "Jesus said to her, 'You have had five husbands, and the one you now have is not your husband.'",
-    "ref": "John 4:18",
-    "difficulty": 2,
+    "correct": "A drink",
+    "fact": "Jesus said to the Samaritan woman, 'Give me a drink.'",
+    "ref": "John 4:7",
+    "difficulty": 1,
     "tier": "onlevel"
   },
   {
