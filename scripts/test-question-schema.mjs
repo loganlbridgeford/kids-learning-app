@@ -133,6 +133,7 @@ const grade2Junk = new Set([
   'a tale of magic socks ruling earth',
   'the book spine',
   'to make you buy a hat',
+  'it turns into sand',
 ]);
 
 const readingNames = 'ada amy ana ani ann ben bob dot ella eve hugo jen joe kay kim lin lila luis max may mia ned nia omar pam ray rob sam sue tom wes'.split(' ');

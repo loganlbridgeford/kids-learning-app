@@ -759,7 +759,7 @@
       "Yes, a little more",
       "No, it takes less space",
       "No, the space stays the same",
-      "It turns into sand"
+      "It turns into steam"
     ],
     "correct": "Yes, a little more",
     "fact": "Ice takes up a little more space than the liquid water it came from. Water freezes at 0°C / 32°F.",
@@ -769,7 +769,7 @@
   },
   {
     "id": "g2-sci-049",
-    "question": "Water cycle includes…",
+    "question": "Which list names the main steps of the water cycle?",
     "type": "multiple",
     "options": [
       "Erosion and weathering",
@@ -1031,10 +1031,10 @@
       "Plants",
       "Only meat",
       "Other animals",
-      "Soil"
+      "Nectar"
     ],
     "correct": "Plants",
-    "fact": "Grazers eat plants. They do not eat only meat or other animals.",
+    "fact": "Grazers eat plants. Nectar, meat, and other animals are not that food.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
@@ -1489,7 +1489,7 @@
   },
   {
     "id": "g2-sci-094",
-    "question": "Which constellation is Orion?",
+    "question": "Which constellation has a belt of three stars?",
     "type": "multiple",
     "options": [
       "Orion",
@@ -1498,7 +1498,7 @@
       "A planet"
     ],
     "correct": "Orion",
-    "fact": "Orion is a constellation. The Moon, the Sun, and a planet are not constellations.",
+    "fact": "Orion is the constellation with a belt of three stars. The Moon, the Sun, and a planet are not constellations.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -1557,12 +1557,12 @@
     "type": "multiple",
     "options": [
       "A lever",
-      "A book",
-      "A tree",
-      "A cup"
+      "A thermometer",
+      "A microscope",
+      "A ruler"
     ],
     "correct": "A lever",
-    "fact": "A lever is a simple machine. A book, a tree, and a cup are not machines.",
+    "fact": "A lever is a simple machine. A thermometer, a microscope, and a ruler are tools, not simple machines.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
