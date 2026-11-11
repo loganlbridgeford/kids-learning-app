@@ -95,6 +95,11 @@ import {
   familyChargeKey,
 } from './access.js?v=5.3.1';
 import {
+  recordAnsweredQuestion,
+  requestNativeReview,
+  reviewAtBreak,
+} from './review-prompt.js?v=5.3.1';
+import {
   playFightCelebration,
   highestStageFromEvents,
   rankUpEventsOrdered,
@@ -1252,6 +1257,42 @@ window.openTestLab = async function(skipGate) {
     modal.classList.remove('hidden');
     modal.classList.add('flex');
   }
+};
+
+function noteAnsweredQuestion() {
+  const prev = state.reviewPrompt;
+  const next = recordAnsweredQuestion(prev);
+  state.reviewPrompt = next;
+  if (prev && next.answered === prev.answered && next.asked === !!prev.asked) return;
+  saveState(state);
+}
+
+function reviewGateIsOpen() {
+  return ['lab-parent-gate-modal', 'unlock-paywall-modal'].some((id) => {
+    const el = document.getElementById(id);
+    return !!el && !el.classList.contains('hidden');
+  });
+}
+
+function offerReviewAtBreak() {
+  const decision = reviewAtBreak(state.reviewPrompt, reviewGateIsOpen());
+  state.reviewPrompt = decision.record;
+  if (!decision.ask) return;
+  saveState(state);
+  void requestNativeReview(nativeReviewRequest());
+}
+
+function nativeReviewRequest() {
+  const injected = window.__lqReviewBridge;
+  if (injected && typeof injected.requestReview === 'function') {
+    return () => injected.requestReview();
+  }
+  const cap = window.Capacitor;
+  const native = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() === true);
+  if (!native || typeof cap.registerPlugin !== 'function') return null;
+  const plugin = cap.registerPlugin('InAppReview');
+  if (!plugin || typeof plugin.requestReview !== 'function') return null;
+  return () => plugin.requestReview();
 };
 
 function hideParentGate() {
@@ -3343,6 +3384,7 @@ function showSchoolWhy(factEl, question) {
 }
 
 function handleAnswer({ question, isCorrect, fact, points, score, selected }) {
+  noteAnsweredQuestion();
   const feedback = document.getElementById('quiz-feedback');
   const feedbackText = document.getElementById('quiz-feedback-text');
   const factEl = document.getElementById('quiz-fact');
@@ -3826,6 +3868,7 @@ function showResultsModal({
     void celebrateEl.offsetWidth;
     celebrateEl.classList.add('star-burst');
   }
+  offerReviewAtBreak();
 }
 
 window.closeResultsModal = async function() {
@@ -4201,6 +4244,7 @@ window.submitFamilyNightAnswer = function(choice) {
   const deck = familyNightDeck(player);
   const q = deck[familyNight.qIndex];
   if (!q) return;
+  noteAnsweredQuestion();
   const leftover = familyNight.remainingMs ?? 0;
   player.timeMs = (player.timeMs || 0) + (FAMILY_NIGHT_TIMER_MS - leftover);
   const ok = choice != null && answersMatch(choice, q.correct, q);
@@ -4328,6 +4372,7 @@ function finishFamilyNight() {
     confetti.classList.add('active');
   }
   if (typeof playQuizSound === 'function') playQuizSound('complete');
+  offerReviewAtBreak();
 }
 
 window.closeFamilyNightResults = function() {
