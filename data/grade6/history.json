@@ -292,12 +292,12 @@
     "question": "NATO, formed in 1949, is…",
     "type": "multiple",
     "options": [
-      "A military alliance of the U.S. and other democracies",
+      "A military alliance of the United States and countries in Europe and North America",
       "A Civil War peace treaty",
       "The U.S. tax agency",
       "A colonial trading company"
     ],
-    "correct": "A military alliance of the U.S. and other democracies",
+    "correct": "A military alliance of the United States and countries in Europe and North America",
     "fact": "NATO (North Atlantic Treaty Organization) was a Cold War alliance: an attack on one member was treated as an attack on all.",
     "difficulty": 3,
     "tier": "onlevel",
@@ -341,12 +341,12 @@
     "type": "multiple",
     "options": [
       "tariff",
-      "river",
-      "Supreme Court building",
-      "colonial flag"
+      "income tax",
+      "property tax",
+      "a court fine"
     ],
     "correct": "tariff",
-    "fact": "Tariffs raise the price of imports. Governments use them for revenue or to protect local industries.",
+    "fact": "A tariff is a tax on goods brought in from another country. It raises the price of those imports.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -388,13 +388,13 @@
     "question": "Canada's government is what kind of monarchy?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "A constitutional monarchy"
+      "A constitutional monarchy",
+      "An absolute monarchy",
+      "A military dictatorship",
+      "A country with no laws"
     ],
     "correct": "A constitutional monarchy",
-    "fact": "Canada's government is a constitutional monarchy.",
+    "fact": "Canada is a constitutional monarchy. The king or queen is the head of state, and elected leaders run the government.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -404,13 +404,13 @@
     "question": "Canada is described as which size of country?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "The second largest country"
+      "The second largest country",
+      "The largest country",
+      "The smallest country",
+      "A country of one city"
     ],
     "correct": "The second largest country",
-    "fact": "Canada is described as the second largest country.",
+    "fact": "Canada is the second largest country by total area. Russia is the largest.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
@@ -420,13 +420,13 @@
     "question": "Which leader is part of Canada's government?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "The Prime Minister"
+      "The Prime Minister",
+      "A king with unlimited power",
+      "A U.S. state governor",
+      "The Chief Justice of the United States"
     ],
     "correct": "The Prime Minister",
-    "fact": "The Prime Minister is a leader in Canada's government.",
+    "fact": "Canada's head of government is the Prime Minister. The king or queen is the head of state, not the day-to-day leader.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -436,13 +436,13 @@
     "question": "The Maritime provinces are part of which country?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "Canada"
+      "Canada",
+      "Mexico",
+      "Brazil",
+      "Japan"
     ],
     "correct": "Canada",
-    "fact": "The Maritime provinces are part of Canada.",
+    "fact": "The Maritime provinces are Nova Scotia, New Brunswick, and Prince Edward Island, on Canada's Atlantic coast.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
@@ -452,13 +452,13 @@
     "question": "Ontario is a province of which country?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "Canada"
+      "Canada",
+      "Mexico",
+      "Brazil",
+      "France"
     ],
     "correct": "Canada",
-    "fact": "Ontario is a province of Canada.",
+    "fact": "Ontario is a province of Canada. Ottawa, the national capital, and Toronto are both in Ontario.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
@@ -468,13 +468,13 @@
     "question": "The Prairie provinces are part of which country?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "Canada"
+      "Canada",
+      "Mexico",
+      "Brazil",
+      "Spain"
     ],
     "correct": "Canada",
-    "fact": "The Prairie provinces are part of Canada.",
+    "fact": "The Prairie provinces are Manitoba, Saskatchewan, and Alberta, in western Canada.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
@@ -484,13 +484,13 @@
     "question": "Parliament is part of the government of which country?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "Canada"
+      "Canada",
+      "Mexico",
+      "Brazil",
+      "Japan"
     ],
     "correct": "Canada",
-    "fact": "Parliament is part of the government of Canada.",
+    "fact": "Canada's Parliament in Ottawa makes federal laws. The Prime Minister leads the government there.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -500,13 +500,13 @@
     "question": "The Royal Canadian Mounted Police is a force we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "Canada"
+      "Canada",
+      "Mexico",
+      "Brazil",
+      "Spain"
     ],
     "correct": "Canada",
-    "fact": "The Royal Canadian Mounted Police is a force we learn about in Canada.",
+    "fact": "The Royal Canadian Mounted Police is Canada's federal police force.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -532,13 +532,13 @@
     "question": "The tundra is called which name?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "Land of the Midnight Sun"
+      "Land of the Midnight Sun",
+      "Land of the Rising Sun",
+      "The Great Plains",
+      "The Rocky Mountains"
     ],
     "correct": "Land of the Midnight Sun",
-    "fact": "The tundra is called the Land of the Midnight Sun.",
+    "fact": "In summer the sun does not set over the Arctic tundra, so it is called the Land of the Midnight Sun.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
@@ -548,29 +548,29 @@
     "question": "The Pilgrims are described as lovers of what?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "Religious freedom"
+      "Religious freedom",
+      "Gold",
+      "A warmer climate",
+      "A new king"
     ],
     "correct": "Religious freedom",
-    "fact": "The Pilgrims are described as lovers of religious freedom.",
+    "fact": "The Pilgrims left England so they could worship freely. They settled at Plymouth in 1620.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
   },
   {
     "id": "g6-hist-n012",
-    "question": "The free enterprise system is a topic we learn about with which settlement?",
+    "question": "Which English settlement was started by a company that hoped to earn a profit?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "Jamestown"
+      "Jamestown",
+      "Plymouth",
+      "Pennsylvania",
+      "Georgia"
     ],
     "correct": "Jamestown",
-    "fact": "The free enterprise system is a topic we learn about with Jamestown.",
+    "fact": "The London Company started Jamestown in 1607 as a business. That profit-seeking settlement is an early example of free enterprise.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -612,13 +612,13 @@
     "question": "Which colony is called the Quaker State?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "Pennsylvania"
+      "Pennsylvania",
+      "Virginia",
+      "Georgia",
+      "Massachusetts"
     ],
     "correct": "Pennsylvania",
-    "fact": "The colony called the Quaker State is Pennsylvania.",
+    "fact": "Pennsylvania is called the Quaker State because William Penn and the Society of Friends, the Quakers, founded it.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -644,13 +644,13 @@
     "question": "The First Thanksgiving is linked to which group?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "The Pilgrims"
+      "The Pilgrims",
+      "The Jamestown settlers",
+      "The Spanish in Florida",
+      "The Dutch in New York"
     ],
     "correct": "The Pilgrims",
-    "fact": "The First Thanksgiving is linked to The Pilgrims.",
+    "fact": "The Pilgrims at Plymouth held a harvest feast in 1621 with the Wampanoag. That feast is remembered as the First Thanksgiving.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -692,13 +692,13 @@
     "question": "Connecticut is called which name?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "Place of the Long River"
+      "Place of the Long River",
+      "Land of the Midnight Sun",
+      "The Quaker State",
+      "The Bay State"
     ],
     "correct": "Place of the Long River",
-    "fact": "Connecticut is called the Place of the Long River.",
+    "fact": "Connecticut comes from an Algonquian name for the long tidal river. Abeka calls it the Place of the Long River.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
@@ -708,13 +708,13 @@
     "question": "New Jersey is described as a haven of what?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "Religious freedom"
+      "Religious freedom",
+      "Gold mining",
+      "A slave market",
+      "A royal palace"
     ],
     "correct": "Religious freedom",
-    "fact": "New Jersey is described as a haven of religious freedom.",
+    "fact": "The proprietors of New Jersey offered settlers freedom to worship, so the colony is remembered as a haven of religious freedom.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "civics"
@@ -724,13 +724,13 @@
     "question": "New York was settled by which people?",
     "type": "multiple",
     "options": [
+      "The Dutch",
       "The Pilgrims",
-      "A fishing crew",
-      "A mountain herd",
-      "The Dutch"
+      "The Spanish",
+      "The Puritans of Massachusetts"
     ],
     "correct": "The Dutch",
-    "fact": "New York was settled by The Dutch.",
+    "fact": "The Dutch settled New Amsterdam on Manhattan. The English later renamed it New York.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
@@ -740,13 +740,13 @@
     "question": "Delaware is linked to which earlier colony?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "New Sweden"
+      "New Sweden",
+      "New Spain",
+      "New France",
+      "Plymouth"
     ],
     "correct": "New Sweden",
-    "fact": "Delaware is linked to New Sweden.",
+    "fact": "Swedish settlers built New Sweden along the Delaware River. That colony later became part of Delaware.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "world"
@@ -756,13 +756,13 @@
     "question": "Virginia is described as which colony?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "The oldest colony"
+      "The oldest colony",
+      "The last of the thirteen",
+      "The Quaker State",
+      "A Catholic haven"
     ],
     "correct": "The oldest colony",
-    "fact": "Virginia is described as the oldest colony.",
+    "fact": "Virginia is the oldest of the thirteen English colonies. Jamestown was settled there in 1607.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
@@ -772,13 +772,13 @@
     "question": "Maryland is remembered for freedom for which group?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "Catholics"
+      "Catholics",
+      "Quakers only",
+      "Puritans only",
+      "The Dutch"
     ],
     "correct": "Catholics",
-    "fact": "Maryland is remembered for freedom for Catholics.",
+    "fact": "Cecilius Calvert founded Maryland as a place where Catholics could worship. The colony also welcomed other Christians.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -788,13 +788,13 @@
     "question": "Georgia is described as what among the thirteen colonies?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "Last of the thirteen"
+      "Last of the thirteen",
+      "The oldest colony",
+      "The Quaker State",
+      "A Catholic haven"
     ],
     "correct": "Last of the thirteen",
-    "fact": "Georgia is described as the last of the thirteen colonies.",
+    "fact": "Georgia, founded in 1733, was the last of the thirteen English colonies.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -804,13 +804,13 @@
     "question": "Jonathan Edwards is a person we learn about with which awakening?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "The Great Awakening"
+      "The Great Awakening",
+      "The French and Indian War",
+      "The Gold Rush",
+      "The Civil War"
     ],
     "correct": "The Great Awakening",
-    "fact": "Jonathan Edwards is a person we learn about with The Great Awakening.",
+    "fact": "Jonathan Edwards was a preacher of the Great Awakening, a revival in the American colonies in the 1730s and 1740s.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
@@ -820,13 +820,13 @@
     "question": "George Whitefield is a person we learn about with which awakening?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "The Great Awakening"
+      "The Great Awakening",
+      "The French and Indian War",
+      "The War of 1812",
+      "The Civil War"
     ],
     "correct": "The Great Awakening",
-    "fact": "George Whitefield is a person we learn about with The Great Awakening.",
+    "fact": "George Whitefield was a traveling preacher of the Great Awakening. Huge crowds gathered to hear him.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -836,13 +836,13 @@
     "question": "Phillis Wheatley is a person we learn about with which awakening?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "The Great Awakening"
+      "The Great Awakening",
+      "The French and Indian War",
+      "The Gold Rush",
+      "World War I"
     ],
     "correct": "The Great Awakening",
-    "fact": "Phillis Wheatley is a person we learn about with The Great Awakening.",
+    "fact": "Phillis Wheatley was a Christian poet in Boston. Abeka studies her with the Great Awakening, alongside Edwards and Whitefield.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -852,29 +852,29 @@
     "question": "George Washington is studied as a young hero of which war?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "The French and Indian War"
+      "The French and Indian War",
+      "The Civil War",
+      "World War I",
+      "The Spanish-American War"
     ],
     "correct": "The French and Indian War",
-    "fact": "George Washington is studied as a young hero of The French and Indian War.",
+    "fact": "As a young officer, George Washington fought in the French and Indian War, years before he led the Continental Army.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
   },
   {
     "id": "g6-hist-n031",
-    "question": "King George III is studied with which act?",
+    "question": "Which king was on the throne when Parliament passed the Stamp Act?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "The Stamp Act"
+      "King George III",
+      "King John",
+      "Louis XIV",
+      "King Henry VIII"
     ],
-    "correct": "The Stamp Act",
-    "fact": "King George III is studied with The Stamp Act.",
+    "correct": "King George III",
+    "fact": "King George III was Britain's king in 1765, when Parliament passed the Stamp Act taxing the colonies.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -2051,16 +2051,16 @@
   },
   {
     "id": "g6-hist-n109",
-    "question": "The Boston Tea Party is paired in this course with which other event?",
+    "question": "Which earlier Boston event is studied with the Boston Tea Party?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "The Boston Massacre"
+      "The Boston Massacre",
+      "The Gold Rush",
+      "The Erie Canal",
+      "Fort Sumter"
     ],
     "correct": "The Boston Massacre",
-    "fact": "The Boston Tea Party is paired in this course with The Boston Massacre.",
+    "fact": "The Boston Massacre happened in 1770, and the Boston Tea Party in 1773. Both pushed the colonies toward revolution.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
@@ -2115,16 +2115,16 @@
   },
   {
     "id": "g6-hist-n113",
-    "question": "Daniel Boone is studied with which road?",
+    "question": "Daniel Boone helped open which road through the Appalachians?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "The Wilderness Road"
+      "The Wilderness Road",
+      "The Erie Canal",
+      "The National Road",
+      "The Oregon Trail"
     ],
     "correct": "The Wilderness Road",
-    "fact": "Daniel Boone is studied with The Wilderness Road.",
+    "fact": "Daniel Boone blazed the Wilderness Road through the Cumberland Gap so settlers could reach Kentucky.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -2179,16 +2179,16 @@
   },
   {
     "id": "g6-hist-n117",
-    "question": "The Cumberland Gap is studied with which pioneer?",
+    "question": "Which pioneer is studied with the Cumberland Gap?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "Daniel Boone"
+      "Daniel Boone",
+      "Christopher Columbus",
+      "Lewis and Clark",
+      "Harriet Tubman"
     ],
     "correct": "Daniel Boone",
-    "fact": "The Cumberland Gap is studied with Daniel Boone.",
+    "fact": "Daniel Boone led settlers through the Cumberland Gap on the Wilderness Road.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "us"
@@ -2227,16 +2227,16 @@
   },
   {
     "id": "g6-hist-n120",
-    "question": "Which canal do we learn about as pioneers moved west?",
+    "question": "Which canal, opened in 1825, linked the Great Lakes to the Hudson River?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "The Erie Canal"
+      "The Erie Canal",
+      "The Panama Canal",
+      "The Suez Canal",
+      "The Wilderness Road"
     ],
     "correct": "The Erie Canal",
-    "fact": "The Erie Canal is the canal we learn about as pioneers moved west.",
+    "fact": "The Erie Canal joined the Great Lakes to the Hudson River. It made the trip west cheaper and faster.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "us"
@@ -2259,16 +2259,16 @@
   },
   {
     "id": "g6-hist-n122",
-    "question": "The War of 1812 is linked to which treaty?",
+    "question": "Which treaty ended the War of 1812?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "The Treaty of Ghent"
+      "The Treaty of Ghent",
+      "The Treaty of Paris of 1783",
+      "The Louisiana Purchase",
+      "The Stamp Act"
     ],
     "correct": "The Treaty of Ghent",
-    "fact": "The War of 1812 is linked to The Treaty of Ghent.",
+    "fact": "The Treaty of Ghent, signed in 1814, ended the War of 1812 between the United States and Britain.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "world"
@@ -2387,48 +2387,48 @@
   },
   {
     "id": "g6-hist-n130",
-    "question": "Which rush do we learn about in the move from sea to sea?",
+    "question": "Which rush drew people to California in 1849?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "The Gold Rush"
+      "The Gold Rush",
+      "The Oklahoma Land Rush",
+      "A silver rush in Maine",
+      "A coal rush in Florida"
     ],
     "correct": "The Gold Rush",
-    "fact": "The Gold Rush is the rush we learn about in the move from sea to sea.",
+    "fact": "The California Gold Rush began in 1848 and drew hundreds of thousands of people west in 1849.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
   },
   {
     "id": "g6-hist-n131",
-    "question": "Which act do we learn about on the western frontier?",
+    "question": "Which 1862 law let settlers claim western land if they farmed it?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "The Homestead Act"
+      "The Homestead Act",
+      "The Stamp Act",
+      "The Quebec Act",
+      "The Sugar Act"
     ],
     "correct": "The Homestead Act",
-    "fact": "The Homestead Act is the act we learn about on the western frontier.",
+    "fact": "The Homestead Act of 1862 offered settlers 160 acres if they lived on the land and farmed it.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
   },
   {
     "id": "g6-hist-n132",
-    "question": "Commodore Matthew Perry is a person we learn about with new friends in which country?",
+    "question": "Commodore Matthew Perry sailed to open trade with which country?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "Japan"
+      "Japan",
+      "Spain",
+      "Mexico",
+      "Canada"
     ],
     "correct": "Japan",
-    "fact": "Commodore Matthew Perry is a person we learn about with new friends in Japan.",
+    "fact": "In 1853 and 1854, Commodore Matthew Perry's fleet pressed Japan to open its ports to American ships.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
@@ -2438,13 +2438,13 @@
     "question": "Harriet Tubman is studied with which network?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "The Underground Railroad"
+      "The Underground Railroad",
+      "The Erie Canal",
+      "The Pony Express",
+      "The Oregon Trail"
     ],
     "correct": "The Underground Railroad",
-    "fact": "Harriet Tubman is studied with The Underground Railroad.",
+    "fact": "Harriet Tubman escaped slavery and then guided other people to freedom on the Underground Railroad.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
@@ -2470,13 +2470,13 @@
     "question": "Harriet Beecher Stowe is a person we learn about with which group?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "Abolitionists"
+      "Abolitionists",
+      "Loyalists",
+      "The Pilgrims",
+      "The Royal Navy"
     ],
     "correct": "Abolitionists",
-    "fact": "Harriet Beecher Stowe is a person we learn about with Abolitionists.",
+    "fact": "Harriet Beecher Stowe wrote Uncle Tom's Cabin. She is studied with the abolitionists who worked to end slavery.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -2486,13 +2486,13 @@
     "question": "Sojourner Truth is a person we learn about with which group?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "Abolitionists"
+      "Abolitionists",
+      "Loyalists",
+      "The Pilgrims",
+      "The Royal Navy"
     ],
     "correct": "Abolitionists",
-    "fact": "Sojourner Truth is a person we learn about with Abolitionists.",
+    "fact": "Sojourner Truth escaped slavery and spoke against it. She is studied with the abolitionists.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -2502,13 +2502,13 @@
     "question": "Fort Sumter is a place we learn about at the start of which war?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "The Civil War"
+      "The Civil War",
+      "The Revolutionary War",
+      "The War of 1812",
+      "World War I"
     ],
     "correct": "The Civil War",
-    "fact": "Fort Sumter is a place we learn about at the start of The Civil War.",
+    "fact": "Confederate guns fired on Fort Sumter in April 1861. That attack began the Civil War.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "world"
@@ -3312,16 +3312,16 @@
   },
   {
     "id": "grade6-history-geography-032",
-    "question": "The Great Divide is a feature we learn about with which mountains?",
+    "question": "The Continental Divide, also called the Great Divide, runs along which mountains?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "The Rocky Mountains"
+      "The Rocky Mountains",
+      "The Appalachian Mountains",
+      "The Andes",
+      "The Alps"
     ],
     "correct": "The Rocky Mountains",
-    "fact": "The Great Divide is a feature we learn about with The Rocky Mountains.",
+    "fact": "The Great Divide follows the crest of the Rocky Mountains. Rivers on one side flow toward the Pacific, and rivers on the other side flow toward the Atlantic or the Gulf.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "geography"
@@ -3331,29 +3331,29 @@
     "question": "The world's largest prairie is a feature of which plains?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "The North American plains"
+      "The North American plains",
+      "The Sahara",
+      "The Amazon rainforest",
+      "The Alps"
     ],
     "correct": "The North American plains",
-    "fact": "The world's largest prairie is a feature of the North American plains.",
+    "fact": "The Great Plains of North America are the world's largest prairie, a sea of grass stretching from Canada toward Mexico.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "geography"
   },
   {
     "id": "grade6-history-geography-034",
-    "question": "The Cordilleras Chain is a name we learn about with which mountains?",
+    "question": "Abeka's name Cordilleras Chain goes with which North American mountains?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "The Rocky Mountains"
+      "The Rocky Mountains",
+      "The Appalachian Mountains",
+      "The Andes",
+      "The Alps"
     ],
     "correct": "The Rocky Mountains",
-    "fact": "The Cordilleras Chain is a name we learn about with The Rocky Mountains.",
+    "fact": "The Cordilleras are the great mountain chain of western North America. The Rocky Mountains are the main part of that chain.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "geography"

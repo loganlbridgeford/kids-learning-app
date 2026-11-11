@@ -4,10 +4,10 @@
     "question": "Which people do we learn about with writing in Mesopotamia?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "Sumer"
+      "Sumer",
+      "Egypt",
+      "Phoenicia",
+      "China"
     ],
     "correct": "Sumer",
     "fact": "Writing in Mesopotamia is a skill we learn about with Sumer.",
@@ -36,10 +36,10 @@
     "question": "Which people do we learn about with the wheel?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "Sumer"
+      "Sumer",
+      "Egypt",
+      "Greece",
+      "Rome"
     ],
     "correct": "Sumer",
     "fact": "The wheel is a discovery we learn about with Sumer.",
@@ -84,10 +84,10 @@
     "question": "Which document do we memorize a portion of?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "The Declaration of Independence"
+      "The Declaration of Independence",
+      "The Constitution",
+      "The Gettysburg Address",
+      "The American's Creed"
     ],
     "correct": "The Declaration of Independence",
     "fact": "We memorize a portion of The Declaration of Independence.",
@@ -100,10 +100,10 @@
     "question": "Which people do we learn about with ziggurats?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "Sumer"
+      "Sumer",
+      "Egypt",
+      "Greece",
+      "Rome"
     ],
     "correct": "Sumer",
     "fact": "Ziggurats are buildings we learn about with Sumer.",
@@ -164,10 +164,10 @@
     "question": "Which people do we learn about with irrigation in Mesopotamia?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "Sumer"
+      "Sumer",
+      "Egypt",
+      "Greece",
+      "Rome"
     ],
     "correct": "Sumer",
     "fact": "Irrigation in Mesopotamia is a skill we learn about with Sumer.",
@@ -180,10 +180,10 @@
     "question": "The Phoenicians are remembered as what kind of people?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "A seafaring people"
+      "A seafaring people",
+      "Empire builders",
+      "Makers of coined money",
+      "Desert herdsmen"
     ],
     "correct": "A seafaring people",
     "fact": "A seafaring people is how this course remembers the Phoenicians.",
@@ -196,10 +196,10 @@
     "question": "Which people do we learn about with the alphabet?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "The Phoenicians"
+      "The Phoenicians",
+      "The Hittites",
+      "The Lydians",
+      "The Assyrians"
     ],
     "correct": "The Phoenicians",
     "fact": "The alphabet is a topic we learn about with The Phoenicians.",
@@ -225,16 +225,16 @@
   },
   {
     "id": "g5-hist-015",
-    "question": "Which people do we learn about with papyrus?",
+    "question": "Which people made writing sheets from papyrus?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "The Phoenicians"
+      "The Egyptians",
+      "The Phoenicians",
+      "The Hittites",
+      "The Lydians"
     ],
-    "correct": "The Phoenicians",
-    "fact": "Papyrus is a topic we learn about with The Phoenicians.",
+    "correct": "The Egyptians",
+    "fact": "Egyptians pressed papyrus reeds into sheets and used them as paper.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -276,10 +276,10 @@
     "question": "Which people do we learn about with blown glass?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "The Phoenicians"
+      "The Phoenicians",
+      "The Hittites",
+      "The Israelites",
+      "The Lydians"
     ],
     "correct": "The Phoenicians",
     "fact": "Blown glass is a craft we learn about with The Phoenicians.",
@@ -308,10 +308,10 @@
     "question": "Which people do we learn about with the city of Carthage?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "The Phoenicians"
+      "The Phoenicians",
+      "The Egyptians",
+      "The Hittites",
+      "The Israelites"
     ],
     "correct": "The Phoenicians",
     "fact": "Carthage is a city we learn about with The Phoenicians.",
@@ -340,10 +340,10 @@
     "question": "N,S,E,W are…",
     "type": "multiple",
     "options": [
-      "a sports team",
-      "a weather report",
       "Cardinal directions",
-      "Fruits"
+      "Intermediate directions",
+      "Lines of latitude",
+      "Lines of longitude"
     ],
     "correct": "Cardinal directions",
     "fact": "The four cardinal directions are north, south, east, and west. Learn those first; northeast and southwest are in between.",
@@ -356,10 +356,10 @@
     "question": "The Hittites are remembered as what?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "Empire builders"
+      "Empire builders",
+      "Seafaring traders",
+      "Makers of coined money",
+      "City-state democrats"
     ],
     "correct": "Empire builders",
     "fact": "The Hittites are remembered as empire builders.",
@@ -372,10 +372,10 @@
     "question": "The Lydians are remembered as makers of what?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "Money"
+      "Money",
+      "Purple dye",
+      "Papyrus paper",
+      "Iron weapons"
     ],
     "correct": "Money",
     "fact": "The Lydians are remembered as makers of money.",
@@ -404,10 +404,10 @@
     "question": "Earth's eastern and western halves are called what?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "Eastern and western hemispheres"
+      "Eastern and western hemispheres",
+      "Northern and southern hemispheres",
+      "Asia and Europe",
+      "The two poles"
     ],
     "correct": "Eastern and western hemispheres",
     "fact": "Earth's eastern and western halves are called Eastern and western hemispheres.",
@@ -532,10 +532,10 @@
     "question": "“We the People” means…",
     "type": "multiple",
     "options": [
-      "Kings rule unchecked",
       "Power comes from citizens",
-      "Maps are illegal",
-      "History is banned"
+      "Kings rule unchecked",
+      "Only judges make the laws",
+      "Only the army makes the laws"
     ],
     "correct": "Power comes from citizens",
     "fact": "“We the People” in the Preamble means the government’s power comes from citizens, not from a king.",
@@ -596,10 +596,10 @@
     "question": "Which people do we learn about with the first coins minted?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "The Lydians"
+      "The Lydians",
+      "The Phoenicians",
+      "The Hittites",
+      "The Egyptians"
     ],
     "correct": "The Lydians",
     "fact": "The first coins minted are a topic we learn about with The Lydians.",
@@ -612,10 +612,10 @@
     "question": "Which people do we learn about with trade by barter?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "The Lydians"
+      "The Lydians",
+      "The Hittites",
+      "The Israelites",
+      "The Assyrians"
     ],
     "correct": "The Lydians",
     "fact": "Trade by barter is a topic we learn about with The Lydians.",
@@ -628,10 +628,10 @@
     "question": "Which people do we learn about with the Ten Commandments?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "The Israelites"
+      "The Israelites",
+      "The Babylonians",
+      "The Persians",
+      "The Assyrians"
     ],
     "correct": "The Israelites",
     "fact": "The Ten Commandments are a topic we learn about with The Israelites.",
@@ -676,10 +676,10 @@
     "question": "Joshua is a person we learn about with which people?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "The Israelites"
+      "The Israelites",
+      "The Egyptians",
+      "The Babylonians",
+      "The Persians"
     ],
     "correct": "The Israelites",
     "fact": "Joshua is a person we learn about with The Israelites.",
@@ -708,10 +708,10 @@
     "question": "King Saul is a king we learn about with which people?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "The Israelites"
+      "The Israelites",
+      "The Persians",
+      "The Egyptians",
+      "The Greeks"
     ],
     "correct": "The Israelites",
     "fact": "King Saul is a king we learn about with The Israelites.",
@@ -724,10 +724,10 @@
     "question": "King David is a king we learn about with which people?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "The Israelites"
+      "The Israelites",
+      "The Babylonians",
+      "The Romans",
+      "The Phoenicians"
     ],
     "correct": "The Israelites",
     "fact": "King David is a king we learn about with The Israelites.",
@@ -740,10 +740,10 @@
     "question": "King Solomon is a king we learn about with which people?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "The Israelites"
+      "The Israelites",
+      "The Assyrians",
+      "The Hittites",
+      "The Persians"
     ],
     "correct": "The Israelites",
     "fact": "King Solomon is a king we learn about with The Israelites.",
@@ -756,10 +756,10 @@
     "question": "Judges are a topic we learn about with which people?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "The Israelites"
+      "The Israelites",
+      "The Romans",
+      "The Greeks",
+      "The Persians"
     ],
     "correct": "The Israelites",
     "fact": "Judges are a topic we learn about with The Israelites.",
@@ -772,10 +772,10 @@
     "question": "The Assyrian Empire is remembered for what kind of conquerors?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "Feared conquerors"
+      "Feared conquerors",
+      "Seafaring traders",
+      "Makers of coined money",
+      "Early democrats"
     ],
     "correct": "Feared conquerors",
     "fact": "The Assyrian Empire is remembered for feared conquerors.",
@@ -804,10 +804,10 @@
     "question": "The Code of Hammurabi is a law code of which empire?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "The Babylonian Empire"
+      "The Babylonian Empire",
+      "The Persian Empire",
+      "The Assyrian Empire",
+      "The Egyptian Empire"
     ],
     "correct": "The Babylonian Empire",
     "fact": "The Code of Hammurabi is a law code of The Babylonian Empire.",
@@ -836,10 +836,10 @@
     "question": "Daniel is a person we learn about with which empire?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "The Babylonian Empire"
+      "The Babylonian Empire",
+      "The Egyptian Empire",
+      "The Roman Empire",
+      "The Assyrian Empire"
     ],
     "correct": "The Babylonian Empire",
     "fact": "Daniel is a person we learn about with The Babylonian Empire.",
@@ -852,10 +852,10 @@
     "question": "King Belshazzar is a king we learn about with which empire?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "The Babylonian Empire"
+      "The Babylonian Empire",
+      "The Persian Empire",
+      "The Egyptian Empire",
+      "The Hittite Empire"
     ],
     "correct": "The Babylonian Empire",
     "fact": "King Belshazzar is a king we learn about with The Babylonian Empire.",
@@ -868,10 +868,10 @@
     "question": "Cyrus the Great is a leader we learn about with which empire?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "The Persian Empire"
+      "The Persian Empire",
+      "The Babylonian Empire",
+      "The Assyrian Empire",
+      "The Egyptian Empire"
     ],
     "correct": "The Persian Empire",
     "fact": "Cyrus the Great is a leader we learn about with The Persian Empire.",
@@ -884,10 +884,10 @@
     "question": "Democracy is called an idea of which people?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "The Greeks"
+      "The Greeks",
+      "The Egyptians",
+      "The Persians",
+      "The Assyrians"
     ],
     "correct": "The Greeks",
     "fact": "Democracy is called an idea of The Greeks.",
@@ -917,9 +917,9 @@
     "type": "multiple",
     "options": [
       "Large saltwater bodies",
-      "Juice rivers",
-      "Tiny puddles",
-      "Sand piles"
+      "Large freshwater lakes",
+      "Narrow mountain streams",
+      "Dry inland deserts"
     ],
     "correct": "Large saltwater bodies",
     "fact": "Oceans are large bodies of salt water.",
@@ -933,10 +933,10 @@
     "question": "Athens and Sparta are two famous what?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "City-states"
+      "City-states",
+      "Large river empires",
+      "Seafaring colonies",
+      "Nomadic tribes"
     ],
     "correct": "City-states",
     "fact": "Athens and Sparta are two famous city-states.",
@@ -949,10 +949,10 @@
     "question": "The Preamble belongs to which document we memorize?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "The Constitution"
+      "The Constitution",
+      "The Declaration of Independence",
+      "The Gettysburg Address",
+      "The American's Creed"
     ],
     "correct": "The Constitution",
     "fact": "The Preamble belongs to The Constitution, which we memorize.",
@@ -978,16 +978,16 @@
   },
   {
     "id": "g5-hist-064",
-    "question": "Why maps with history?",
+    "question": "A physical map mainly shows what?",
     "type": "multiple",
     "options": [
-      "Erase countries",
-      "See where events happened",
-      "Replace books with socks",
-      "Ban travel"
+      "Landforms and water",
+      "The dates of wars",
+      "The words of a speech",
+      "Only the names of kings"
     ],
-    "correct": "See where events happened",
-    "fact": "History happens in places. A map lets you see oceans, mountains, and borders that shaped those events.",
+    "correct": "Landforms and water",
+    "fact": "A physical map shows landforms and water, such as mountains, rivers, and coasts.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "geography"
@@ -997,10 +997,10 @@
     "question": "Timeline shows…",
     "type": "multiple",
     "options": [
-      "a sports team",
       "Events in order",
-      "a weather report",
-      "a grocery list"
+      "Places on a map",
+      "Names of the continents",
+      "Symbols in a legend"
     ],
     "correct": "Events in order",
     "fact": "A timeline puts events in order so you can see what came first and what followed. Historians use that order to think about causes and effects.",
@@ -1061,10 +1061,10 @@
     "question": "The Roman Republic is a government we learn about in which city?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "Rome"
+      "Rome",
+      "Athens",
+      "Babylon",
+      "Sparta"
     ],
     "correct": "Rome",
     "fact": "The Roman Republic is a government we learn about in Rome.",
@@ -1077,10 +1077,10 @@
     "question": "Patricians and plebeians are groups we learn about in which city?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "Rome"
+      "Rome",
+      "Athens",
+      "Carthage",
+      "Jerusalem"
     ],
     "correct": "Rome",
     "fact": "Patricians and plebeians are groups we learn about in Rome.",
@@ -1141,10 +1141,10 @@
     "question": "Pax Romana is a time we learn about with which empire?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "The Roman Empire"
+      "The Roman Empire",
+      "The Persian Empire",
+      "The Babylonian Empire",
+      "The Byzantine Empire"
     ],
     "correct": "The Roman Empire",
     "fact": "Pax Romana is a time we learn about with The Roman Empire.",
@@ -1170,16 +1170,16 @@
   },
   {
     "id": "g5-hist-076",
-    "question": "Prime Meridian is…",
+    "question": "The prime meridian runs through which city?",
     "type": "multiple",
     "options": [
-      "90° south",
-      "0° longitude",
-      "International Date Line same",
-      "0° latitude"
+      "Greenwich",
+      "Cairo",
+      "Beijing",
+      "Rome"
     ],
-    "correct": "0° longitude",
-    "fact": "The Prime Meridian is 0° longitude. It runs through Greenwich, England, and is the starting line for measuring east and west.",
+    "correct": "Greenwich",
+    "fact": "The prime meridian runs through Greenwich, England.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "geography"
@@ -1189,10 +1189,10 @@
     "question": "Nero is a ruler we learn about with the persecution of which people?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "Christians"
+      "Christians",
+      "Persians",
+      "Carthaginians",
+      "Vikings"
     ],
     "correct": "Christians",
     "fact": "Nero is a ruler we learn about with the persecution of Christians.",
@@ -1205,10 +1205,10 @@
     "question": "The rise of Constantine is a topic in the study of which faith?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "Christianity"
+      "Christianity",
+      "Islam",
+      "Buddhism",
+      "Hinduism"
     ],
     "correct": "Christianity",
     "fact": "The rise of Constantine is a topic in the study of Christianity.",
@@ -1221,10 +1221,10 @@
     "question": "Feudalism is a way of life we learn about in which age?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "The Middle Ages"
+      "The Middle Ages",
+      "The Roman Republic",
+      "Ancient Egypt",
+      "The Renaissance"
     ],
     "correct": "The Middle Ages",
     "fact": "Feudalism is a way of life we learn about in The Middle Ages.",
@@ -1234,16 +1234,16 @@
   },
   {
     "id": "g5-hist-080",
-    "question": "Equator is…",
+    "question": "Places near the equator are usually what?",
     "type": "multiple",
     "options": [
-      "0° latitude",
-      "0° longitude",
-      "90° north",
-      "180° line"
+      "Warm year-round",
+      "Frozen all year",
+      "Dark all year",
+      "Covered in ice"
     ],
-    "correct": "0° latitude",
-    "fact": "The equator is 0° latitude, an imaginary belt around Earth’s middle. Places near it are usually warm year-round.",
+    "correct": "Warm year-round",
+    "fact": "Places near the equator are usually warm year-round. The sun hits that belt more directly.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "geography"
@@ -1301,10 +1301,10 @@
     "question": "Martin Luther is a person we learn about with which change?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "The Protestant Reformation"
+      "The Protestant Reformation",
+      "The French Revolution",
+      "The Crusades",
+      "The Industrial Revolution"
     ],
     "correct": "The Protestant Reformation",
     "fact": "Martin Luther is a person we learn about with The Protestant Reformation.",
@@ -1381,10 +1381,10 @@
     "question": "The Ninety-Five Theses are a topic we learn about with which person?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "Martin Luther"
+      "Martin Luther",
+      "Ulrich Zwingli",
+      "John Calvin",
+      "Johann Gutenberg"
     ],
     "correct": "Martin Luther",
     "fact": "The Ninety-Five Theses are a topic we learn about with Martin Luther.",
@@ -1413,10 +1413,10 @@
     "question": "Which amendment to the Constitution do we memorize?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "The First Amendment"
+      "The First Amendment",
+      "The Preamble",
+      "The Declaration of Independence",
+      "The Gettysburg Address"
     ],
     "correct": "The First Amendment",
     "fact": "The First Amendment is the amendment to the Constitution we memorize.",
@@ -1445,10 +1445,10 @@
     "question": "Which list of rights do we memorize?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "The Rights of Americans"
+      "The Rights of Americans",
+      "The American's Creed",
+      "States and capitals",
+      "The Ninety-five Theses"
     ],
     "correct": "The Rights of Americans",
     "fact": "The Rights of Americans is the list of rights we memorize.",
@@ -1458,16 +1458,16 @@
   },
   {
     "id": "g5-hist-096",
-    "question": "Map legend explains…",
+    "question": "A compass rose on a map shows what?",
     "type": "multiple",
     "options": [
-      "How to cook",
-      "How to count stars",
-      "Symbols on a map",
-      "Who the president is"
+      "Which way is north",
+      "How far a real trip is",
+      "The date of a battle",
+      "The capital city"
     ],
-    "correct": "Symbols on a map",
-    "fact": "A map legend is the decoder box. Without it, you might guess wrong about what a star, line, or color stands for.",
+    "correct": "Which way is north",
+    "fact": "A compass rose shows directions on a map, including which way is north.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "geography"
@@ -1477,10 +1477,10 @@
     "question": "Nelson Mandela is a person we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "South Africa"
+      "South Africa",
+      "Egypt",
+      "Kenya",
+      "Nigeria"
     ],
     "correct": "South Africa",
     "fact": "Nelson Mandela is a person we learn about in South Africa.",
@@ -1493,10 +1493,10 @@
     "question": "Shaka is a person we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "South Africa"
+      "South Africa",
+      "Egypt",
+      "Morocco",
+      "Ethiopia"
     ],
     "correct": "South Africa",
     "fact": "Shaka is a person we learn about in South Africa.",
@@ -1509,10 +1509,10 @@
     "question": "Which United States facts do we memorize together?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "States and capitals"
+      "States and capitals",
+      "The seven continents",
+      "The kings of Israel",
+      "The countries of Africa"
     ],
     "correct": "States and capitals",
     "fact": "We memorize the states and capitals.",
@@ -1525,10 +1525,10 @@
     "question": "The crusades are a topic we learn about in which age?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "The Middle Ages"
+      "The Middle Ages",
+      "The Renaissance",
+      "Ancient Greece",
+      "The Roman Republic"
     ],
     "correct": "The Middle Ages",
     "fact": "The crusades are a topic we learn about in The Middle Ages.",
@@ -1573,10 +1573,10 @@
     "question": "Charlemagne is a ruler we learn about with which empire?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "The Holy Roman Empire"
+      "The Holy Roman Empire",
+      "The Byzantine Empire",
+      "The Persian Empire",
+      "The Assyrian Empire"
     ],
     "correct": "The Holy Roman Empire",
     "fact": "Charlemagne is a ruler we learn about with The Holy Roman Empire.",
@@ -1621,10 +1621,10 @@
     "question": "Ulrich Zwingli is a person we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "Switzerland"
+      "Switzerland",
+      "Germany",
+      "France",
+      "England"
     ],
     "correct": "Switzerland",
     "fact": "Ulrich Zwingli is a person we learn about in Switzerland.",
@@ -1653,10 +1653,10 @@
     "question": "The Huguenots are a group we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "France"
+      "France",
+      "Spain",
+      "England",
+      "Italy"
     ],
     "correct": "France",
     "fact": "The Huguenots are a group we learn about in France.",
@@ -1669,10 +1669,10 @@
     "question": "Winston Churchill is a leader we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "England"
+      "England",
+      "Germany",
+      "France",
+      "Russia"
     ],
     "correct": "England",
     "fact": "Winston Churchill is a leader we learn about in England.",
@@ -1685,10 +1685,10 @@
     "question": "Elizabeth II is a ruler we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "England"
+      "England",
+      "Spain",
+      "France",
+      "Germany"
     ],
     "correct": "England",
     "fact": "Elizabeth II is a ruler we learn about in England.",
@@ -1733,10 +1733,10 @@
     "question": "Adolf Hitler is a leader we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "Germany"
+      "Germany",
+      "Italy",
+      "Russia",
+      "Japan"
     ],
     "correct": "Germany",
     "fact": "Adolf Hitler is a leader we learn about in Germany.",
@@ -1749,10 +1749,10 @@
     "question": "The Holocaust is a topic we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "Germany"
+      "Germany",
+      "Japan",
+      "Spain",
+      "Portugal"
     ],
     "correct": "Germany",
     "fact": "The Holocaust is a topic we learn about in Germany.",
@@ -1765,10 +1765,10 @@
     "question": "Earth's northern and southern halves are called what?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "Northern and southern hemispheres"
+      "Northern and southern hemispheres",
+      "Eastern and western hemispheres",
+      "The Arctic and Antarctic Circles",
+      "Europe and Africa"
     ],
     "correct": "Northern and southern hemispheres",
     "fact": "Earth's northern and southern halves are called Northern and southern hemispheres.",
@@ -1781,10 +1781,10 @@
     "question": "The Treaty of Versailles is a topic we learn about with which war?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "World War I"
+      "World War I",
+      "World War II",
+      "The Crusades",
+      "The French Revolution"
     ],
     "correct": "World War I",
     "fact": "The Treaty of Versailles is a topic we learn about with World War I.",
@@ -1797,10 +1797,10 @@
     "question": "Wilhelm II is a leader we learn about with which war?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "World War I"
+      "World War I",
+      "World War II",
+      "The Crusades",
+      "The Napoleonic Wars"
     ],
     "correct": "World War I",
     "fact": "Wilhelm II is a leader we learn about with World War I.",
@@ -1813,10 +1813,10 @@
     "question": "The Berlin Wall is a topic we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "Germany"
+      "Germany",
+      "France",
+      "Poland",
+      "Austria"
     ],
     "correct": "Germany",
     "fact": "The Berlin Wall is a topic we learn about in Germany.",
@@ -1846,9 +1846,9 @@
     "type": "multiple",
     "options": [
       "To understand where events happened",
-      "To ban travel",
-      "To replace books with socks",
-      "To erase countries"
+      "To memorize states and capitals",
+      "To name the oceans",
+      "To read a map legend"
     ],
     "correct": "To understand where events happened",
     "fact": "Maps show where events happened. Geography helps explain why people settled, fought, traded, or traveled certain routes.",
@@ -1861,10 +1861,10 @@
     "question": "The Berlin Airlift is a topic we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "Germany"
+      "Germany",
+      "France",
+      "Italy",
+      "Spain"
     ],
     "correct": "Germany",
     "fact": "The Berlin Airlift is a topic we learn about in Germany.",
@@ -1909,10 +1909,10 @@
     "question": "How many U.S. Presidents do we memorize?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "44"
+      "44",
+      "13",
+      "50",
+      "27"
     ],
     "correct": "44",
     "fact": "We memorize 44 U.S. Presidents.",
@@ -1941,10 +1941,10 @@
     "question": "Which speech of Abraham Lincoln do we memorize?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "The Gettysburg Address"
+      "The Gettysburg Address",
+      "The Declaration of Independence",
+      "The Preamble",
+      "The American's Creed"
     ],
     "correct": "The Gettysburg Address",
     "fact": "The Gettysburg Address is the speech of Abraham Lincoln we memorize.",
@@ -1973,10 +1973,10 @@
     "question": "Joan of Arc is a person we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "France"
+      "France",
+      "England",
+      "Spain",
+      "Italy"
     ],
     "correct": "France",
     "fact": "Joan of Arc is a person we learn about in France.",
@@ -1989,10 +1989,10 @@
     "question": "Culture includes…",
     "type": "multiple",
     "options": [
-      "one toy brand",
       "Language, beliefs, customs, arts",
-      "one sport",
-      "one weather type"
+      "Only the foods a people eat",
+      "Only a country's flag",
+      "Only the money a people use"
     ],
     "correct": "Language, beliefs, customs, arts",
     "fact": "Culture is a group’s shared way of life: language, beliefs, food, customs, arts, and traditions passed down over time.",
@@ -2005,10 +2005,10 @@
     "question": "Charles de Gaulle is a leader we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "France"
+      "France",
+      "Germany",
+      "England",
+      "Italy"
     ],
     "correct": "France",
     "fact": "Charles de Gaulle is a leader we learn about in France.",
@@ -2037,10 +2037,10 @@
     "question": "The French Revolution is a topic we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "France"
+      "France",
+      "England",
+      "Russia",
+      "Spain"
     ],
     "correct": "France",
     "fact": "The French Revolution is a topic we learn about in France.",
@@ -2069,10 +2069,10 @@
     "question": "Benito Mussolini is a leader we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "Italy"
+      "Italy",
+      "Germany",
+      "Spain",
+      "France"
     ],
     "correct": "Italy",
     "fact": "Benito Mussolini is a leader we learn about in Italy.",
@@ -2085,10 +2085,10 @@
     "question": "King Ferdinand and Queen Isabella are rulers we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "Spain"
+      "Spain",
+      "Portugal",
+      "France",
+      "England"
     ],
     "correct": "Spain",
     "fact": "King Ferdinand and Queen Isabella are rulers we learn about in Spain.",
@@ -2117,10 +2117,10 @@
     "question": "Francisco Franco is a leader we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "Spain"
+      "Spain",
+      "Italy",
+      "Germany",
+      "Portugal"
     ],
     "correct": "Spain",
     "fact": "Francisco Franco is a leader we learn about in Spain.",
@@ -2133,10 +2133,10 @@
     "question": "Mao Tse-tung is a leader we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "China"
+      "China",
+      "Japan",
+      "India",
+      "Vietnam"
     ],
     "correct": "China",
     "fact": "Mao Tse-tung is a leader we learn about in China.",
@@ -2149,10 +2149,10 @@
     "question": "Which creed do we memorize?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "The American's Creed"
+      "The American's Creed",
+      "The Rights of Americans",
+      "The Gettysburg Address",
+      "The Declaration of Independence"
     ],
     "correct": "The American's Creed",
     "fact": "The American's Creed is the creed we memorize.",
@@ -2181,10 +2181,10 @@
     "question": "Chiang Kai-shek is a leader we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "China"
+      "China",
+      "Japan",
+      "India",
+      "Korea"
     ],
     "correct": "China",
     "fact": "Chiang Kai-shek is a leader we learn about in China.",
@@ -2197,10 +2197,10 @@
     "question": "Karl Marx is a person we learn about with the beginning of what?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "Communism"
+      "Communism",
+      "Democracy",
+      "Feudalism",
+      "The Reformation"
     ],
     "correct": "Communism",
     "fact": "Karl Marx is a person we learn about with the beginning of Communism.",
@@ -2229,10 +2229,10 @@
     "question": "The Russian Revolution is a topic we learn about with which union?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "The Soviet Union"
+      "The Soviet Union",
+      "The Byzantine Empire",
+      "The Holy Roman Empire",
+      "The Persian Empire"
     ],
     "correct": "The Soviet Union",
     "fact": "The Russian Revolution is a topic we learn about with The Soviet Union.",
@@ -2325,10 +2325,10 @@
     "question": "Joseph Stalin is a leader we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "Russia"
+      "Russia",
+      "Germany",
+      "China",
+      "Italy"
     ],
     "correct": "Russia",
     "fact": "Joseph Stalin is a leader we learn about in Russia.",
@@ -2421,10 +2421,10 @@
     "question": "Nikita Khrushchev is a leader we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "Russia"
+      "Russia",
+      "China",
+      "Germany",
+      "Poland"
     ],
     "correct": "Russia",
     "fact": "Nikita Khrushchev is a leader we learn about in Russia.",
@@ -2469,10 +2469,10 @@
     "question": "Vladimir Putin is a leader we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "Russia"
+      "Russia",
+      "China",
+      "Germany",
+      "Ukraine"
     ],
     "correct": "Russia",
     "fact": "Vladimir Putin is a leader we learn about in Russia.",
@@ -2482,16 +2482,16 @@
   },
   {
     "id": "g5-hist-165",
-    "question": "Kim Jong-un is a leader we learn about with which lands?",
+    "question": "Kim Jong-un is the leader of which country?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "North and South Korea"
+      "North Korea",
+      "South Korea",
+      "Japan",
+      "China"
     ],
-    "correct": "North and South Korea",
-    "fact": "Kim Jong-un is a leader we learn about with North and South Korea.",
+    "correct": "North Korea",
+    "fact": "Kim Jong-un is the leader of North Korea, not of South Korea.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "civics"
@@ -2501,10 +2501,10 @@
     "question": "The Korean War is a war we learn about with which lands?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "North and South Korea"
+      "North and South Korea",
+      "India and Pakistan",
+      "France and Germany",
+      "Spain and Portugal"
     ],
     "correct": "North and South Korea",
     "fact": "The Korean War is a war we learn about with North and South Korea.",
@@ -2517,10 +2517,10 @@
     "question": "The 38th Parallel is a line we learn about with which lands?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "North and South Korea"
+      "North and South Korea",
+      "China and Mongolia",
+      "India and Pakistan",
+      "France and Spain"
     ],
     "correct": "North and South Korea",
     "fact": "The 38th Parallel is a line we learn about with North and South Korea.",
@@ -2533,10 +2533,10 @@
     "question": "The Fertile Crescent is called the cradle of what?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "Civilization"
+      "Civilization",
+      "Democracy",
+      "The Reformation",
+      "The Industrial Revolution"
     ],
     "correct": "Civilization",
     "fact": "The Fertile Crescent is called the cradle of civilization.",
@@ -2549,10 +2549,10 @@
     "question": "The Vietnam War is a war we learn about with which country?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "Vietnam"
+      "Vietnam",
+      "Korea",
+      "Japan",
+      "China"
     ],
     "correct": "Vietnam",
     "fact": "The Vietnam War is a war we learn about with Vietnam.",
@@ -2565,10 +2565,10 @@
     "question": "The caste system is a topic we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "India"
+      "India",
+      "China",
+      "Egypt",
+      "Greece"
     ],
     "correct": "India",
     "fact": "The caste system is a topic we learn about in India.",
@@ -2581,10 +2581,10 @@
     "question": "William Carey is a person we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "India"
+      "India",
+      "China",
+      "Japan",
+      "Egypt"
     ],
     "correct": "India",
     "fact": "William Carey is a person we learn about in India.",
@@ -2613,10 +2613,10 @@
     "question": "The East India Company is a topic we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "India"
+      "India",
+      "China",
+      "Japan",
+      "Egypt"
     ],
     "correct": "India",
     "fact": "The East India Company is a topic we learn about in India.",
@@ -2629,10 +2629,10 @@
     "question": "Apartheid is a topic we learn about in which country?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "South Africa"
+      "South Africa",
+      "Egypt",
+      "Kenya",
+      "Nigeria"
     ],
     "correct": "South Africa",
     "fact": "Apartheid is a topic we learn about in South Africa.",
@@ -2806,10 +2806,10 @@
     "question": "Sumer is a land we learn about in which place?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "Mesopotamia"
+      "Mesopotamia",
+      "Egypt",
+      "Greece",
+      "Italy"
     ],
     "correct": "Mesopotamia",
     "fact": "Sumer is a land we learn about in Mesopotamia.",
@@ -2919,9 +2919,9 @@
     "type": "multiple",
     "options": [
       "Move people, armies, and goods",
-      "Stop Earth from turning",
-      "Freeze the sea",
-      "Build the Great Wall"
+      "Keep armies from marching",
+      "Stop traders from traveling",
+      "Wall off the northern border"
     ],
     "correct": "Move people, armies, and goods",
     "fact": "Roman roads let armies, traders, and messengers move across the empire.",
@@ -2967,9 +2967,9 @@
     "type": "multiple",
     "options": [
       "To the west",
-      "The South Pole",
-      "The moon",
-      "The bottom of the sea"
+      "East across the Pacific",
+      "South to the Cape of Good Hope",
+      "North across the Arctic"
     ],
     "correct": "To the west",
     "fact": "The Silk Road was a set of trade routes that carried silk and other goods between China and lands to the west.",
@@ -2982,10 +2982,10 @@
     "question": "Abraham is a person we learn about with which city?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "Ur of the Chaldees"
+      "Ur of the Chaldees",
+      "Babylon",
+      "Jerusalem",
+      "Nineveh"
     ],
     "correct": "Ur of the Chaldees",
     "fact": "Abraham is a person we learn about with Ur of the Chaldees.",
@@ -3190,10 +3190,10 @@
     "question": "The Trojan horse is a story we learn about with which people?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "The Greeks"
+      "The Greeks",
+      "The Romans",
+      "The Persians",
+      "The Egyptians"
     ],
     "correct": "The Greeks",
     "fact": "The Trojan horse is a story we learn about with The Greeks.",
@@ -3270,10 +3270,10 @@
     "question": "Leif Ericson is a person we learn about with which people?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "The Vikings"
+      "The Vikings",
+      "The Romans",
+      "The Phoenicians",
+      "The Greeks"
     ],
     "correct": "The Vikings",
     "fact": "Leif Ericson is a person we learn about with The Vikings.",
@@ -3286,10 +3286,10 @@
     "question": "Captain James Cook is a person we learn about with which continent?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "Australia"
+      "Australia",
+      "Antarctica",
+      "Africa",
+      "Europe"
     ],
     "correct": "Australia",
     "fact": "Captain James Cook is a person we learn about with Australia.",
@@ -3302,10 +3302,10 @@
     "question": "Roald Amundsen is an explorer we learn about with which continent?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "Antarctica"
+      "Antarctica",
+      "Australia",
+      "Africa",
+      "Asia"
     ],
     "correct": "Antarctica",
     "fact": "Roald Amundsen is an explorer we learn about with Antarctica.",
@@ -3318,10 +3318,10 @@
     "question": "Richard Byrd is an explorer we learn about with which continent?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "Antarctica"
+      "Antarctica",
+      "Australia",
+      "Europe",
+      "Africa"
     ],
     "correct": "Antarctica",
     "fact": "Richard Byrd is an explorer we learn about with Antarctica.",
@@ -3331,16 +3331,16 @@
   },
   {
     "id": "grade5-history-world-046",
-    "question": "Pearl Harbor is a place we learn about with which country?",
+    "question": "Which country attacked the U.S. naval base at Pearl Harbor?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "Japan"
+      "Japan",
+      "Germany",
+      "Italy",
+      "China"
     ],
     "correct": "Japan",
-    "fact": "Pearl Harbor is a place we learn about with Japan.",
+    "fact": "Japan attacked the U.S. base at Pearl Harbor in Hawaii.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"
@@ -3350,10 +3350,10 @@
     "question": "Hiroshima and Nagasaki are cities we learn about with which country?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "Japan"
+      "Japan",
+      "China",
+      "Korea",
+      "Vietnam"
     ],
     "correct": "Japan",
     "fact": "Hiroshima and Nagasaki are cities we learn about with Japan.",
@@ -3366,10 +3366,10 @@
     "question": "The Antarctic Treaty is an agreement we learn about with which continent?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "Antarctica"
+      "Antarctica",
+      "Australia",
+      "Africa",
+      "Europe"
     ],
     "correct": "Antarctica",
     "fact": "The Antarctic Treaty is an agreement we learn about with Antarctica.",
@@ -3398,10 +3398,10 @@
     "question": "The Middle Ages study includes the end of which empire?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "The Byzantine Empire"
+      "The Byzantine Empire",
+      "The Persian Empire",
+      "The Assyrian Empire",
+      "The Egyptian Old Kingdom"
     ],
     "correct": "The Byzantine Empire",
     "fact": "The Middle Ages study includes the end of the Byzantine Empire.",
@@ -3459,16 +3459,16 @@
   },
   {
     "id": "grade5-history-geography-015",
-    "question": "The prime meridian is which line?",
+    "question": "The International Date Line lies near which longitude?",
     "type": "multiple",
     "options": [
-      "0 degrees longitude",
-      "0 degrees latitude",
-      "The equator",
-      "The Arctic Circle"
+      "180 degrees",
+      "0 degrees",
+      "90 degrees north",
+      "The equator"
     ],
-    "correct": "0 degrees longitude",
-    "fact": "The prime meridian is 0 degrees longitude. It passes through Greenwich, in England.",
+    "correct": "180 degrees",
+    "fact": "The International Date Line lies near 180° longitude, opposite the prime meridian.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "geography"
@@ -3479,9 +3479,9 @@
     "type": "multiple",
     "options": [
       "Real distance on Earth",
-      "The name of a president",
-      "How to spell a word",
-      "The time of sunset"
+      "The symbols on the map",
+      "Which way is north",
+      "The name of the continent"
     ],
     "correct": "Real distance on Earth",
     "fact": "A map scale compares a distance measured on the map with the real distance on Earth.",
@@ -3496,9 +3496,9 @@
     "type": "multiple",
     "options": [
       "The symbols on the map",
-      "The words of the national anthem",
-      "A recipe",
-      "A times table"
+      "The real distance on Earth",
+      "Which way is north",
+      "The date of an event"
     ],
     "correct": "The symbols on the map",
     "fact": "A map legend, also called a key, tells what the symbols and colors on the map mean.",
@@ -3575,16 +3575,16 @@
   },
   {
     "id": "grade5-history-geography-034",
-    "question": "On a world map, which continent contains France?",
+    "question": "On a world map, which continent contains Portugal?",
     "type": "multiple",
     "options": [
       "Europe",
-      "North America",
+      "Africa",
       "South America",
-      "Africa"
+      "Australia"
     ],
     "correct": "Europe",
-    "fact": "On a world map, France is on the continent of Europe. The Eiffel Tower stands in Paris.",
+    "fact": "Portugal is a country in Europe, on the west side of the Iberian Peninsula.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "geography",
@@ -3611,10 +3611,10 @@
     "question": "How many continents do we learn to name?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "Seven"
+      "Seven",
+      "Five",
+      "Four",
+      "Six"
     ],
     "correct": "Seven",
     "fact": "Seven is how many continents we learn to name.",
@@ -3627,10 +3627,10 @@
     "question": "The circle of the earth is which shape?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "A sphere"
+      "A sphere",
+      "A flat disk",
+      "A cube",
+      "A pyramid"
     ],
     "correct": "A sphere",
     "fact": "A sphere is the shape of the circle of the earth.",
@@ -3643,10 +3643,10 @@
     "question": "The Great Barrier Reef is a wonder we learn about with which continent?",
     "type": "multiple",
     "options": [
-      "A drum beat",
-      "A kite string",
-      "A sand pail",
-      "Australia"
+      "Australia",
+      "Africa",
+      "Asia",
+      "Europe"
     ],
     "correct": "Australia",
     "fact": "The Great Barrier Reef is a wonder we learn about with Australia.",
@@ -3659,10 +3659,10 @@
     "question": "The Great Rift Valley is a landform we learn about on which continent?",
     "type": "multiple",
     "options": [
-      "A sports team",
-      "A weather report",
-      "A board game",
-      "Africa"
+      "Africa",
+      "Asia",
+      "Europe",
+      "Australia"
     ],
     "correct": "Africa",
     "fact": "The Great Rift Valley is a landform in Africa.",
@@ -3840,10 +3840,10 @@
     "question": "The Horn of Africa is a land we learn about on which continent?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A math sign",
-      "A pet fish",
-      "Africa"
+      "Africa",
+      "Europe",
+      "Asia",
+      "Australia"
     ],
     "correct": "Africa",
     "fact": "The Horn of Africa is a land in Africa.",
@@ -3856,10 +3856,10 @@
     "question": "The Arabian Peninsula is a geographical area of which region?",
     "type": "multiple",
     "options": [
-      "A crayon box",
-      "A jump rope",
-      "A rain cloud",
-      "The Middle East"
+      "The Middle East",
+      "Central and Southern Asia",
+      "The Far East",
+      "Africa"
     ],
     "correct": "The Middle East",
     "fact": "The Arabian Peninsula is a geographical area of The Middle East.",
