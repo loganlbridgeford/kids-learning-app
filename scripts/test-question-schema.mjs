@@ -78,6 +78,23 @@ for (const rel of school.sort()) {
     const stem = stemKey(question);
     assert(!stems.has(stem), `${rel} repeats the stem and options on ${id}`);
     stems.add(stem);
+
+    if (rel.startsWith(`data${path.sep}prek${path.sep}`)) {
+      const blob = [question.question, ...question.options, question.fact, question.wrongFact || ''].join('\n');
+      assert(!/\bmost (?:tall|good|big|small|fast|slow|bad)\b/i.test(blob), `${rel} ${id} uses a broken superlative`);
+      assert(!/\ba what\?/.test(question.question), `${rel} ${id} asks “a what?”`);
+      assert(!/Which is (?:largest|smallest)\b/.test(question.question), `${rel} ${id} drops “the” before a superlative`);
+      assert(!/\b2 same parts\b/.test(blob), `${rel} ${id} says “same parts”`);
+      if (rel.endsWith(`${path.sep}science.json`)) {
+        assert(String(question.correct).toLowerCase() !== 'god', `${rel} ${id} keys God as the answer`);
+        assert(!/can we eat|food seed/i.test(question.question), `${rel} ${id} asks which seed we can eat`);
+      }
+      if (rel.endsWith(`${path.sep}history.json`)) {
+        for (const option of question.options) {
+          assert(!['A shoe', 'A hat', 'A cup'].includes(option), `${rel} ${id} offers ${JSON.stringify(option)}`);
+        }
+      }
+    }
   }
 }
 
