@@ -1,13 +1,13 @@
 [
   {
     "id": "g1-read-001",
-    "question": "What is the difference between letters and words?",
+    "question": "Which sentence about letters and words is true?",
     "type": "multiple",
     "options": [
       "Words are made of letters",
-      "A hat",
-      "A bus",
-      "Letters are made of books"
+      "Letters are made of words",
+      "A word is always one letter",
+      "A letter is a whole book"
     ],
     "correct": "Words are made of letters",
     "fact": "Letters make words. Cat is the letters c, a, and t.",
@@ -133,9 +133,9 @@
     "type": "multiple",
     "options": [
       "The most important character",
-      "A tree",
-      "The sun",
-      "A hat"
+      "The title of the book",
+      "The place in the story",
+      "The person who wrote the book"
     ],
     "correct": "The most important character",
     "fact": "The main character is the most important character in the story.",
@@ -182,8 +182,8 @@
     "options": [
       "The game stopped",
       "It rained",
-      "The sun",
-      "A hat"
+      "The sun came out",
+      "The grass grew"
     ],
     "correct": "The game stopped",
     "fact": "The game stopped because it rained. The game stopped is the effect.",
@@ -199,7 +199,7 @@
       "A long science textbook",
       "A calendar",
       "A short rhyming poem for kids",
-      "the title"
+      "The title"
     ],
     "correct": "A short rhyming poem for kids",
     "fact": "A nursery rhyme is a short rhyming poem for kids, like “Twinkle, Twinkle.” The beat helps you remember it.",
@@ -263,7 +263,7 @@
       "A library fine",
       "The author’s phone number",
       "Words that explain a picture",
-      "A type of shoe"
+      "The title of the book"
     ],
     "correct": "Words that explain a picture",
     "fact": "A caption is text that explains a picture or photograph.",
@@ -277,9 +277,9 @@
     "type": "multiple",
     "options": [
       "It was in the rain",
-      "It was a book",
-      "It was a hat",
-      "It was a rock"
+      "The dog stayed dry",
+      "The dog was reading",
+      "The dog was a book"
     ],
     "correct": "It was in the rain",
     "fact": "A wet dog lets you infer it was in the rain. The sentence did not say rain.",
@@ -293,9 +293,9 @@
     "type": "multiple",
     "options": [
       "Where and when a story happens",
-      "the price",
-      "the author’s birthday",
-      "the page count"
+      "The price",
+      "The author’s birthday",
+      "The page count"
     ],
     "correct": "Where and when a story happens",
     "fact": "Setting is where and when a story happens — a forest at night, a school on Monday, or a spaceship in the future.",
@@ -340,10 +340,10 @@
     "question": "What is a poem often known for?",
     "type": "multiple",
     "options": [
-      "long chapters",
-      "page numbers",
+      "Long chapters",
+      "Page numbers",
       "Rhythm or rhyming words",
-      "no words"
+      "No words"
     ],
     "correct": "Rhythm or rhyming words",
     "fact": "Poems often use rhythm or rhyming words to create musical language.",
@@ -468,10 +468,10 @@
     "question": "What is a character?",
     "type": "multiple",
     "options": [
-      "A hat",
-      "A bus",
       "A person or animal in a story",
-      "The sun"
+      "The title of the book",
+      "The place in the story",
+      "The person who wrote the book"
     ],
     "correct": "A person or animal in a story",
     "fact": "A character is a person or animal in a story.",
@@ -485,9 +485,9 @@
     "type": "multiple",
     "options": [
       "On the cover",
-      "inside shoes",
-      "on the last page",
-      "on a lunchbox"
+      "Inside shoes",
+      "On the last page",
+      "On a lunchbox"
     ],
     "correct": "On the cover",
     "fact": "The title is usually on the front cover (and often the spine). It names the book.",
@@ -580,10 +580,10 @@
     "question": "What is sequence in a story?",
     "type": "multiple",
     "options": [
-      "character names",
+      "Character names",
       "The order events happen",
       "Page numbers",
-      "the title"
+      "The pictures"
     ],
     "correct": "The order events happen",
     "fact": "Sequence is the order events happen from start to finish.",
@@ -644,10 +644,10 @@
     "question": "What is the plot?",
     "type": "multiple",
     "options": [
-      "The title",
-      "A hat",
-      "The sun",
-      "The events in the story"
+      "The events in the story",
+      "The title of the book",
+      "The place in the story",
+      "The person who wrote the book"
     ],
     "correct": "The events in the story",
     "fact": "The plot is what happens in the story.",
@@ -725,12 +725,12 @@
     "type": "multiple",
     "options": [
       "A moral or lesson",
-      "cooking steps",
-      "sports scores",
-      "the title"
+      "Cooking steps",
+      "Sports scores",
+      "A lunch menu"
     ],
     "correct": "A moral or lesson",
-    "fact": "Fables often teach a moral or lesson — A moral or lesson.",
+    "fact": "A fable often teaches a moral or lesson. The lesson is the point of the story.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -742,8 +742,8 @@
     "options": [
       "The cat",
       "The mat",
-      "The sun",
-      "The page"
+      "The girl",
+      "The dog"
     ],
     "correct": "The cat",
     "fact": "The cat is the character. A character is who is in the story.",
@@ -794,7 +794,7 @@
       "1"
     ],
     "correct": "2",
-    "fact": "“2” is the syllable count — clap each beat in the word to check.",
+    "fact": "Rainbow has two beats, rain and bow. Clap once for each beat.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -918,8 +918,8 @@
     "options": [
       "She is going somewhere",
       "She is asleep",
-      "The bag is a cat",
-      "She is a bus"
+      "She is eating lunch",
+      "She is staying home"
     ],
     "correct": "She is going somewhere",
     "fact": "A packed bag and a walk to the bus let you infer she is going somewhere.",
@@ -1169,16 +1169,16 @@
   },
   {
     "id": "g1-read-074",
-    "question": "Setting is…",
+    "question": "Mia reads under a tree after school. What is the setting?",
     "type": "multiple",
     "options": [
-      "the title",
-      "the villain",
-      "Time and place",
-      "the illustrator"
+      "Under a tree after school",
+      "Mia's name",
+      "The word tree",
+      "The page number"
     ],
-    "correct": "Time and place",
-    "fact": "Setting is when and where — a castle long ago, or a school today. It shapes what can happen.",
+    "correct": "Under a tree after school",
+    "fact": "The setting is under a tree after school. Setting is when and where the story happens.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1210,7 +1210,7 @@
       "A type of punctuation"
     ],
     "correct": "A lesson a story teaches",
-    "fact": "Fables often teach a moral or lesson — A lesson a story teaches.",
+    "fact": "A moral is a lesson a story teaches. Fables often teach a moral.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -1237,9 +1237,9 @@
     "type": "multiple",
     "options": [
       "Her dog was lost",
-      "She was a bird",
-      "The page ended",
-      "A hat sang"
+      "She wanted a snack",
+      "She was playing tag",
+      "She saw a bird"
     ],
     "correct": "Her dog was lost",
     "fact": "She called because her dog was lost.",
@@ -1253,9 +1253,9 @@
     "type": "multiple",
     "options": [
       "Author",
-      "A hen",
-      "A hat",
-      "A bus"
+      "The person who draws the pictures",
+      "A character in the story",
+      "The reader"
     ],
     "correct": "Author",
     "fact": "The author is the person who writes the book.",
@@ -1286,8 +1286,8 @@
     "options": [
       "Fiction",
       "A true owl report",
-      "A map",
-      "A chart"
+      "A how-to page",
+      "A list of real facts"
     ],
     "correct": "Fiction",
     "fact": "Fiction is a made-up story. A talking goat is made up, so the story is fiction.",
@@ -1318,11 +1318,11 @@
     "options": [
       "How to feed a dog",
       "A dog can run",
-      "The boy has a hat",
-      "Birds can fly"
+      "Dogs can bark",
+      "The bowl is blue"
     ],
     "correct": "How to feed a dog",
-    "fact": "The main idea is what the page is mostly about. This page is mostly about feeding a dog, so the main idea is How to feed a dog.",
+    "fact": "The main idea is what the page is mostly about. This page is mostly about feeding a dog, so the main idea is how to feed a dog.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1338,7 +1338,7 @@
       "Cats have fur."
     ],
     "correct": "Dogs are the best pets.",
-    "fact": "An opinion tells what someone thinks. Dogs are the best pets. That sentence is an opinion because it uses the word best. The other sentences can be checked, so they are facts.",
+    "fact": "An opinion tells what someone thinks and cannot be checked. Dogs are the best pets is that kind of sentence. The other three sentences can be checked, so they are facts.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"

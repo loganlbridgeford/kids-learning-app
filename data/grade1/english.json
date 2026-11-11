@@ -10,7 +10,7 @@
       "Those"
     ],
     "correct": "A",
-    "fact": "Use “a” before consonant sounds and “an” before vowel sounds — here: A.",
+    "fact": "The word dog starts with a consonant sound, so you say a dog.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -26,7 +26,7 @@
       "What day is it?"
     ],
     "correct": "What a great day!",
-    "fact": "Exclamations show strong feeling and often end with ! — What a great day!.",
+    "fact": "An exclamation shows strong feeling and ends with an exclamation point. What a great day! is an exclamation.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -58,7 +58,7 @@
       "Day and night"
     ],
     "correct": "Day and night",
-    "fact": "Antonyms are opposite meanings — Day and night.",
+    "fact": "Day and night are antonyms. Antonyms are words with opposite meanings.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -91,7 +91,7 @@
       "Look at my hat!"
     ],
     "correct": "Where is my hat?",
-    "fact": "Questions ask for information and usually end with ? — Where is my hat?.",
+    "fact": "A question asks something and ends with a question mark. Where is my hat? is a question.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -139,7 +139,7 @@
       "Down"
     ],
     "correct": "Down",
-    "fact": "Antonyms are opposite meanings — Down.",
+    "fact": "Down is the opposite of up. Antonyms are words with opposite meanings.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
@@ -203,7 +203,7 @@
       "my friend likes pizza."
     ],
     "correct": "She is my friend.",
-    "fact": "A complete sentence needs a capital start, clear subject, and end mark — She is my friend.",
+    "fact": "A complete sentence needs a capital letter at the start, a clear subject, and an end mark. She is my friend.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -219,7 +219,7 @@
       "cat, ant, bee"
     ],
     "correct": "ant, bee, cat",
-    "fact": "Alphabetical order follows A→Z — ant, bee, cat.",
+    "fact": "Alphabetical order follows A to Z. Ant, bee, and cat are in that order.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -235,7 +235,7 @@
       "Birds fly"
     ],
     "correct": "fly",
-    "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
+    "fact": "Fly is the verb in Birds fly south. It names the action. Birds names who, and south names where.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -274,16 +274,16 @@
   },
   {
     "id": "g1-eng-018",
-    "question": "What is a story’s beginning often called?",
+    "question": "What does the beginning of a story tell you?",
     "type": "multiple",
     "options": [
-      "the ending",
-      "The beginning / start",
-      "the title",
-      "the author"
+      "Who is there and where they are",
+      "How the story ends",
+      "Only the writer's name",
+      "Only the page number"
     ],
-    "correct": "The beginning / start",
-    "fact": "The beginning is the start of a story. It tells who is there and where they are.",
+    "correct": "Who is there and where they are",
+    "fact": "The beginning of a story tells who is there and where they are.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -299,7 +299,7 @@
       "Cats and."
     ],
     "correct": "I like cats and dogs.",
-    "fact": "Joining words or sentences with “and” connects related ideas — I like cats and dogs.",
+    "fact": "Joining words or sentences with and connects related ideas. I like cats and dogs.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -364,7 +364,7 @@
       "Hot and cold"
     ],
     "correct": "Happy and glad",
-    "fact": "Synonyms are words with similar meanings — Happy and glad.",
+    "fact": "Happy and glad are synonyms. Synonyms are words with similar meanings.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -462,7 +462,7 @@
       "Boxies"
     ],
     "correct": "Boxes",
-    "fact": "Plurals often add -s/-es, but some words change form — Boxes.",
+    "fact": "Box ends with x, so the plural adds -es. Boxes means more than one box.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -494,7 +494,7 @@
       "Excited"
     ],
     "correct": "Sad",
-    "fact": "Sad means not happy — it describes a down or unhappy feeling.",
+    "fact": "Sad means not happy. It describes an unhappy feeling.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -510,7 +510,7 @@
       "be"
     ],
     "correct": "are",
-    "fact": "Use “are” here — it makes the sentence grammatically correct.",
+    "fact": "They means more than one person, so you use are.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences",
@@ -559,7 +559,7 @@
       "babyes"
     ],
     "correct": "babies",
-    "fact": "Plurals often add -s/-es, but some words change form — babies.",
+    "fact": "Baby ends in y, so the plural changes y to i and adds es. The plural is babies.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -582,16 +582,16 @@
   },
   {
     "id": "g1-eng-037",
-    "question": "Which word is a proper name?",
+    "question": "Which name should start with a capital letter?",
     "type": "multiple",
     "options": [
-      "Sam",
+      "sam",
       "dog",
       "boy",
       "city"
     ],
-    "correct": "Sam",
-    "fact": "Sam is a proper name. A proper name starts with a capital letter.",
+    "correct": "sam",
+    "fact": "Sam is a person's name, so it starts with a capital S. Dog, boy, and city are ordinary words.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -607,7 +607,7 @@
       "readed"
     ],
     "correct": "reads",
-    "fact": "Use “reads” here — it makes the sentence grammatically correct.",
+    "fact": "She is one person, so you use reads.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences",
@@ -779,12 +779,12 @@
     "type": "multiple",
     "options": [
       "Two words joined, like sunshine",
-      "a number",
-      "one letter",
+      "A number",
+      "One letter",
       "A color"
     ],
     "correct": "Two words joined, like sunshine",
-    "fact": "A compound word joins two smaller words, like rain + bow = rainbow.",
+    "fact": "A compound word joins two smaller words. Sunshine is sun plus shine.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -816,7 +816,7 @@
       "And"
     ],
     "correct": "An",
-    "fact": "Use “a” before consonant sounds and “an” before vowel sounds — here: An.",
+    "fact": "The word apple starts with a vowel sound, so you say an apple.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -832,23 +832,23 @@
       "slept"
     ],
     "correct": "The puppy",
-    "fact": "The subject is who or what the sentence is about — The puppy.",
+    "fact": "The subject is who or what the sentence is about. The puppy is the subject.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g1-eng-053",
-    "question": "Which word is a proper name of a place?",
+    "question": "Which place name should start with a capital letter?",
     "type": "multiple",
     "options": [
       "river",
       "city",
-      "Florida",
+      "florida",
       "state"
     ],
-    "correct": "Florida",
-    "fact": "Florida is the proper name of a place. It starts with a capital F.",
+    "correct": "florida",
+    "fact": "Florida is the name of a place, so it starts with a capital F. River, city, and state are ordinary words.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "sentences"
@@ -864,7 +864,7 @@
       "Elephant"
     ],
     "correct": "Elephant",
-    "fact": "Syllables are word beats — clap once per syllable to count them.",
+    "fact": "Syllables are the beats in a word. Clap once for each beat to count them.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -976,7 +976,7 @@
       "Cats"
     ],
     "correct": "Cats",
-    "fact": "Cats is plural — it means more than one cat.",
+    "fact": "The word cats means more than one cat.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
@@ -1233,14 +1233,14 @@
       "I likes apples."
     ],
     "correct": "I like apples.",
-    "fact": "I like apples. uses the word I. Me is not that word, and I likes does not match one person.",
+    "fact": "I like apples uses the word I. Me is not that word, and I likes does not match one person.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g1-eng-078",
-    "question": "Which word is opposite of “big”?",
+    "question": "Which word is the opposite of “big”?",
     "type": "multiple",
     "options": [
       "Huge",

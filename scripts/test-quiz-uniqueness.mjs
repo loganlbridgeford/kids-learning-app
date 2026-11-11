@@ -525,5 +525,255 @@ for (const file of walkJson(dataDir)) {
 assert(checkBackwardCount > 0, 'no Check backward sentences were parsed');
 assert(inverseFailures.length === 0, inverseFailures.join('\n'));
 
+function loadGrade1() {
+  const dir = new URL('../data/grade1/', import.meta.url);
+  const rows = [];
+  for (const name of readdirSync(dir)) {
+    if (!name.endsWith('.json')) continue;
+    const subject = name.replace(/\.json$/, '');
+    const bank = JSON.parse(readFileSync(new URL(name, dir), 'utf8'));
+    for (const question of bank) rows.push({ subject, question });
+  }
+  return rows;
+}
+
+function grade1Problems(rows) {
+  const problems = [];
+  const byId = new Map(rows.map((row) => [row.question.id, row.question]));
+  for (const { subject, question } of rows) {
+    const options = question.options || [];
+    const hits = options.filter((option) => answersMatch(option, question.correct, question));
+    if (hits.length !== 1) {
+      problems.push(`${question.id} grades ${hits.length} choices: ${hits.join(' | ')}`);
+    }
+    const fact = String(question.fact || '');
+    const why = String(question.wrongFact || '');
+    if (/[!?][.]/.test(fact) || /[!?][.]/.test(why)) {
+      problems.push(`${question.id} puts a period after ! or ?`);
+    }
+    if (/^\s*Yes!/.test(fact) || /^\s*Yes!/.test(why)) {
+      problems.push(`${question.id} explanation starts with Yes!`);
+    }
+    const stem = String(question.question || '');
+    const asksCount = /how many|syllable|letters are in/i.test(stem);
+    if (subject !== 'math' && !asksCount) {
+      for (const option of options) {
+        if (/^\d$/.test(String(option).trim())) {
+          problems.push(`${question.id} has a leftover digit ${option}`);
+        }
+      }
+    }
+  }
+  const memorialHonors = rows.filter((row) => /memorial day honors/i.test(String(row.question.question || '')));
+  if (memorialHonors.length !== 1) {
+    problems.push(`Memorial Day honors is asked ${memorialHonors.length} times`);
+  }
+  const bans = [
+    ['g1-eng-002', 'great day!.'],
+    ['g1-eng-006', 'hat?.'],
+    ['g1-eng-015', '“run,” “is,” and “think”'],
+    ['g1-eng-029', 'change form'],
+    ['g1-eng-037', 'Which word is a proper name?'],
+    ['g1-eng-053', 'proper name of a place'],
+    ['g1-eng-077', 'apples. uses'],
+    ['g1-eng-078', 'is opposite of'],
+    ['g1-hist-001', 'A school desk'],
+    ['g1-hist-005', 'Fruit types'],
+    ['g1-hist-005', 'Cardinal directions'],
+    ['g1-hist-010', 'Build rain'],
+    ['g1-hist-016', 'Leaving it on the ground'],
+    ['g1-hist-018', '"2"'],
+    ['g1-hist-020', 'Whole galaxy alone'],
+    ['g1-hist-020', 'A school'],
+    ['g1-hist-021', 'Flat napkin'],
+    ['g1-hist-021', 'A flat map'],
+    ['g1-hist-023', 'Is happening now'],
+    ['g1-hist-032', 'A promise to a sports team'],
+    ['g1-hist-022', '"maps"'],
+    ['g1-hist-027', 'books with socks'],
+    ['g1-hist-030', '"presidents"'],
+    ['g1-hist-031', 'Memorial Day honors'],
+    ['g1-hist-002', 'plant gardens'],
+    ['g1-hist-007', 'wear costumes'],
+    ['g1-hist-035', 'Cooks dinner'],
+    ['g1-hist-036', 'declared independence'],
+    ['g1-hist-043', 'respectfully'],
+    ['g1-hist-040', 'robots voting'],
+    ['g1-hist-050', 'A wizard'],
+    ['g1-hist-051', 'Are fictional'],
+    ['g1-hist-052', 'Juice rivers'],
+    ['g1-hist-054', 'Tooth fairy day'],
+    ['g1-hist-057', 'together often'],
+    ['g1-hist-058', 'A shoelace'],
+    ['g1-hist-008', '"U.S. capital city?'],
+    ['g1-hist-012', '"National bird?'],
+    ['g1-hist-038', '"Statue of Liberty is near'],
+    ['g1-hist-051', 'Indigenous'],
+    ['g1-hist-061', 'bus seats'],
+    ['g1-hist-061', 'Who helps kids learn at school?'],
+    ['g1-sci-079', 'life cycle of a frog start as'],
+    ['g1-hist-063', 'West Coast'],
+    ['g1-read-001', 'A hat'],
+    ['g1-read-001', 'difference between letters'],
+    ['g1-read-022', 'long chapters'],
+    ['g1-read-037', 'the title'],
+    ['g1-read-046', 'the title'],
+    ['g1-read-046', 'A moral or lesson.'],
+    ['g1-read-047', 'The title'],
+    ['g1-read-074', 'the villain'],
+    ['g1-read-083', 'is How to'],
+    ['g1-read-084', 'word best'],
+    ['g1-read-012', 'A hat'],
+    ['g1-read-017', 'A type of shoe'],
+    ['g1-read-078', 'A hat sang'],
+    ['g1-read-079', 'A hat'],
+    ['g1-sci-012', 'A shoe'],
+    ['g1-sci-021', 'Yes!'],
+    ['g1-sci-029', 'A warm stove'],
+    ['g1-sci-032', 'underwater'],
+    ['g1-sci-049', 'are carnivores'],
+    ['g1-sci-079', 'as adults'],
+    ['g1-sci-042', 'Moonlight'],
+    ['g1-sci-076', 'Not at all'],
+    ['g1-sci-076', 'Toys do not eat food'],
+    ['g1-sci-076', 'Only rocks'],
+    ['g1-sci-079', 'moonlight'],
+    ['g1-sci-001', 'that is why the answer is'],
+    ['g1-sci-021', '"Force of gravity pulls'],
+    ['g1-sci-021', '"sideways"'],
+    ['g1-read-050', 'syllable count'],
+    ['g1-eng-032', 'grammatically correct'],
+    ['g1-eng-038', 'grammatically correct'],
+    ['g1-eng-049', '"a number"'],
+    ['g1-eng-049', '"one letter"'],
+    ['g1-hist-045', '"last year"'],
+    ['g1-hist-045', '"yesterday"'],
+    ['g1-read-013', '"the title"'],
+    ['g1-sci-020', '"pure water"'],
+    ['g1-sci-002', '"change leaf color"'],
+    ['g1-sci-070', '"a lightning bolt"'],
+  ];
+  const needs = [
+    ['g1-eng-002', 'What a great day! is an exclamation'],
+    ['g1-eng-006', 'Where is my hat? is a question'],
+    ['g1-eng-015', 'Fly is the verb'],
+    ['g1-eng-018', 'Who is there and where they are'],
+    ['g1-read-001', 'letters and words is true'],
+    ['g1-read-046', 'The lesson is the point'],
+    ['g1-read-074', 'Under a tree after school'],
+    ['g1-read-083', 'how to feed a dog'],
+    ['g1-read-084', 'cannot be checked'],
+    ['g1-eng-029', 'adds -es'],
+    ['g1-eng-037', 'should start with a capital letter'],
+    ['g1-eng-053', 'place name should start'],
+    ['g1-eng-049', 'Sunshine is sun plus shine'],
+    ['g1-eng-077', 'I like apples uses'],
+    ['g1-eng-078', 'the opposite of'],
+    ['g1-sci-012', 'Only when it rains'],
+    ['g1-sci-021', 'That is why a dropped thing falls down'],
+    ['g1-sci-029', 'Neither hot nor cold'],
+    ['g1-sci-032', 'Light passes through'],
+    ['g1-sci-049', 'rabbits are herbivores'],
+    ['g1-sci-079', 'become adults'],
+    ['g1-hist-005', 'North, south, east, and west'],
+    ['g1-hist-016', 'Carelessness'],
+    ['g1-hist-020', 'School'],
+    ['g1-hist-021', 'Flat map'],
+    ['g1-hist-023', 'Happening now'],
+    ['g1-hist-032', 'A sports team'],
+    ['g1-sci-076', 'Only at night'],
+    ['g1-hist-022', '"community"'],
+    ['g1-hist-031', 'The last Monday in May'],
+    ['g1-hist-035', 'A capital city'],
+    ['g1-hist-036', 'stripes on the flag stand for'],
+    ['g1-hist-043', 'People may share ideas'],
+    ['g1-hist-058', 'middle of a globe'],
+    ['g1-hist-057', 'Teachers and students together'],
+    ['g1-hist-008', 'What is the U.S. capital city?'],
+    ['g1-hist-012', 'national bird of the United States'],
+    ['g1-hist-038', 'The Statue of Liberty is near'],
+    ['g1-hist-051', 'Native Americans'],
+    ['g1-hist-058', 'around the middle of Earth'],
+    ['g1-hist-061', 'Whose job is it to help kids learn in school?'],
+    ['g1-hist-061', '"Teacher"'],
+    ['g1-sci-079', 'What does a frog begin life as?'],
+    ['g1-hist-063', 'The Pacific Ocean is the largest ocean'],
+    ['g1-eng-001', 'The word dog starts'],
+    ['g1-eng-031', 'an unhappy feeling'],
+    ['g1-eng-032', 'so you use are'],
+    ['g1-eng-038', 'so you use reads'],
+    ['g1-eng-049', '"A number"'],
+    ['g1-eng-049', '"One letter"'],
+    ['g1-eng-051', 'The word apple starts'],
+    ['g1-eng-061', 'The word cats means more than one cat'],
+    ['g1-hist-045', '"Last year"'],
+    ['g1-hist-045', '"Yesterday"'],
+    ['g1-read-013', '"The title"'],
+    ['g1-read-050', 'Rainbow has two beats'],
+    ['g1-sci-001', 'That trapped air keeps you warm'],
+    ['g1-sci-001', '"They keep you cool in summer"'],
+    ['g1-sci-002', '"Change leaf color"'],
+    ['g1-sci-020', '"Pure water"'],
+    ['g1-sci-021', 'The force of gravity pulls'],
+    ['g1-sci-021', '"Sideways"'],
+    ['g1-sci-060', 'Soap and water wash away germs that can make us sick.'],
+    ['g1-sci-070', '"A lightning bolt"'],
+  ];
+  for (const [id, snippet] of bans) {
+    const question = byId.get(id);
+    if (!question) {
+      problems.push(`${id} is missing`);
+      continue;
+    }
+    if (JSON.stringify(question).includes(snippet)) problems.push(`${id} still contains ${snippet}`);
+  }
+  for (const [id, snippet] of needs) {
+    const question = byId.get(id);
+    if (!question) {
+      problems.push(`${id} is missing`);
+      continue;
+    }
+    if (!JSON.stringify(question).includes(snippet)) problems.push(`${id} is missing ${snippet}`);
+  }
+  const orderPairs = [
+    ['g1-math-002', 'g1-math-088'],
+    ['g1-math-004', 'g1-math-065'],
+    ['g1-math-005', 'g1-math-061'],
+    ['g1-math-006', 'g1-math-024'],
+    ['g1-math-008', 'g1-math-025'],
+    ['g1-math-011', 'g1-math-072'],
+    ['g1-math-012', 'g1-math-067'],
+    ['g1-math-016', 'g1-math-069'],
+    ['g1-math-018', 'g1-math-071'],
+    ['g1-math-022', 'g1-math-040'],
+    ['g1-math-034', 'g1-math-068'],
+    ['g1-math-037', 'g1-math-082'],
+    ['g1-math-045', 'g1-math-062'],
+    ['g1-math-047', 'g1-math-050'],
+    ['g1-math-049', 'g1-math-054'],
+    ['g1-math-053', 'g1-math-077'],
+    ['g1-math-075', 'g1-math-084'],
+    ['g1-math-079', 'g1-math-090'],
+    ['g1-math-085', 'g1-math-087'],
+  ];
+  for (const [leftId, rightId] of orderPairs) {
+    const left = byId.get(leftId);
+    const right = byId.get(rightId);
+    const leftAddends = String(left?.question || '').match(/(\d+)\s*\+\s*(\d+)/);
+    const rightAddends = String(right?.question || '').match(/(\d+)\s*\+\s*(\d+)/);
+    const opposite = leftAddends
+      && rightAddends
+      && leftAddends[1] === rightAddends[2]
+      && leftAddends[2] === rightAddends[1]
+      && leftAddends[1] !== leftAddends[2]
+      && left.correct === right.correct;
+    if (!opposite) problems.push(`${leftId} and ${rightId} must both stay, in opposite order, with the same sum`);
+  }
+  return problems;
+}
+
+const grade1ProblemsFound = grade1Problems(loadGrade1());
+assert(grade1ProblemsFound.length === 0, `grade 1 bank problems:\n${grade1ProblemsFound.join('\n')}`);
+
 console.log(`checked ${checkBackwardCount} Check backward sentences`);
 console.log('quiz session uniqueness tests PASSED');
