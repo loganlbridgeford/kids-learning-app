@@ -1,7 +1,12 @@
 #!/usr/bin/env node
-/** On-device read-aloud guards — run: node scripts/test-speech.mjs */
 import { readFileSync } from 'node:fs';
-import { browserSpeechStartMode, textForSpeech, choiceSpeechLabel } from '../js/speech-utils.js';
+import {
+  browserSpeechStartMode,
+  textForSpeech,
+  choiceSpeechLabel,
+  speechRoute,
+  nativeSpeechSpeaker,
+} from '../js/speech-utils.js';
 
 function assert(cond, msg) {
   if (!cond) throw new Error(msg);
@@ -29,6 +34,43 @@ assert(
   'idle after unlock is immediate'
 );
 
+assert(speechRoute({}) === 'browser', 'a normal browser uses the browser voice');
+assert(speechRoute({ grok: true }) === 'grok', 'the home computer uses Grok when the proxy is ready');
+assert(speechRoute({ grok: true, native: true }) === 'grok', 'a ready Grok proxy wins');
+assert(speechRoute({ native: true }) === 'native', 'the iPhone app uses the native speaker');
+assert(nativeSpeechSpeaker(undefined) === null, 'no Capacitor means no native speaker');
+assert(
+  nativeSpeechSpeaker({ isNativePlatform: () => false, registerPlugin() { return {}; } }) === null,
+  'the browser does not register the native speaker'
+);
+
+const heard = [];
+const speaker = nativeSpeechSpeaker({
+  isNativePlatform: () => true,
+  registerPlugin(name) {
+    heard.push(name);
+    return {
+      speak(options) {
+        heard.push(options);
+        return Promise.resolve();
+      },
+      stop() {
+        heard.push('stop');
+        return Promise.resolve();
+      },
+    };
+  },
+});
+assert(speaker, 'a native app gets a speaker');
+await speaker.speak('Which shape looks most like a ball?');
+await speaker.stop();
+assert(heard[0] === 'TextToSpeech', 'native speech uses the TextToSpeech plugin');
+assert(heard[1].text === 'Which shape looks most like a ball?', 'native speech speaks the question');
+assert(heard[1].lang === 'en-US', 'native speech is English');
+assert(heard[1].category === 'playback', 'native speech requests the playback audio category');
+assert(heard[1].rate === 0.88, 'native speech keeps the kid pace');
+assert(heard[2] === 'stop', 'native speech can stop');
+
 assert(textForSpeech('5×4', { mathContext: true }) === '5 times 4', 'times sign');
 assert(choiceSpeechLabel(0, 'blue') === 'First choice: blue', 'choice label');
 
@@ -47,18 +89,28 @@ assert(textForSpeech('block') === 'block', 'block stays a word');
 assert(textForSpeech('out') === 'out', 'out stays a word');
 assert(textForSpeech('sound') === 'sound', 'sound stays a word');
 
+const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+assert(
+  pkg.dependencies['@capacitor-community/text-to-speech'],
+  'the iOS app depends on the Capacitor text-to-speech plugin'
+);
+const spm = readFileSync(new URL('../ios/App/CapApp-SPM/Package.swift', import.meta.url), 'utf8');
+assert(
+  spm.includes('CapacitorCommunityTextToSpeech'),
+  'the iOS package links CapacitorCommunityTextToSpeech'
+);
+
 const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
 
 const speakText = app.slice(
   app.indexOf('async function speakText'),
   app.indexOf('async function withSpeechUi')
 );
-const device = speakText.slice(
-  speakText.indexOf('if (!grokVoiceAllowed())'),
-  speakText.indexOf('} else {')
-);
-assert(!/\bawait\b/.test(device), 'device path must not await before speak()');
-assert(device.includes('grokAvailable = false'), 'device path skips the Grok proxy');
+assert(speakText.includes('speechRoute('), 'read-aloud picks a speaker');
+assert(speakText.includes('nativeSpeechSpeaker('), 'the iPhone path asks for the native speaker');
+assert(speakText.includes('speakWithBrowserVoice'), 'the browser path still speaks');
+assert(speakText.includes("case 'native'"), 'a native route speaks through the plugin');
+assert(speakText.includes("case 'browser'"), 'a browser route keeps Web Speech');
 
 for (const [start, end, label] of [
   ['window.readCurrentQuestion', 'window.readAnswerOption', 'Read question'],
@@ -74,5 +126,6 @@ for (const [start, end, label] of [
 const stop = app.slice(app.indexOf('function stopSpeech('), app.indexOf('function beginSpeechRequest'));
 assert(stop.includes('synth.speaking || synth.pending'), 'stopSpeech cancels only while speaking');
 assert(!/speechSynthesis\.cancel\(\)/.test(stop), 'stopSpeech must not cancel unconditionally');
+assert(stop.includes('nativeSpeechSpeaker('), 'stopSpeech stops the native speaker too');
 
 console.log('speech tests ok');
