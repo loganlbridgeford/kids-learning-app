@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { answersMatch } from '../js/quiz-engine.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -66,6 +67,13 @@ for (const rel of school.sort()) {
     assert(Array.isArray(question.options), `${rel} ${id} has no options list`);
     const matches = question.options.filter((option) => option === question.correct);
     assert(matches.length === 1, `${rel} ${id} correct matches ${matches.length} options`);
+    for (const option of question.options) {
+      if (option === question.correct) continue;
+      assert(
+        !answersMatch(option, question.correct, question),
+        `${rel} ${id} grades ${JSON.stringify(option)} as ${JSON.stringify(question.correct)}`,
+      );
+    }
 
     const stem = stemKey(question);
     assert(!stems.has(stem), `${rel} repeats the stem and options on ${id}`);
