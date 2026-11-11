@@ -337,7 +337,7 @@
       "Toward Earth"
     ],
     "correct": "Toward Earth",
-    "fact": "Yes! Gravity pulls objects toward Earth — that's why dropped things fall down.",
+    "fact": "Gravity pulls objects toward Earth. That is why a dropped thing falls down.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -662,7 +662,7 @@
     "options": [
       "Silence",
       "Light and heat",
-      "Ice cubes for lunch",
+      "Cold nights",
       "Darkness"
     ],
     "correct": "Light and heat",
@@ -677,9 +677,9 @@
     "type": "multiple",
     "options": [
       "Food",
-      "Thunder",
-      "Shoes",
-      "Moonlight"
+      "A bicycle",
+      "A pair of shoes",
+      "A glass cup"
     ],
     "correct": "Food",
     "fact": "Plants can also give materials for building.",
@@ -1235,10 +1235,10 @@
     "question": "Do living things need food?",
     "type": "multiple",
     "options": [
-      "No",
-      "Not at all",
       "Yes",
-      "Toys do not eat food"
+      "No",
+      "Only at night",
+      "Only on weekends"
     ],
     "correct": "Yes",
     "fact": "Living things need food to grow.",
@@ -1286,7 +1286,7 @@
       "Puppy",
       "Egg (then tadpole)",
       "Butterfly",
-      "moonlight"
+      "A seed"
     ],
     "correct": "Egg (then tadpole)",
     "fact": "Frogs begin life as eggs in water, hatch into tadpoles with tails, then grow legs as adults.",

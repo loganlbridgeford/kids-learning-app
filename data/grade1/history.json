@@ -5,9 +5,9 @@
     "type": "multiple",
     "options": [
       "A country made of states",
-      "a city",
-      "a continent",
-      "A school desk"
+      "One city only",
+      "A continent",
+      "One school"
     ],
     "correct": "A country made of states",
     "fact": "The United States is made of states that share a national government — A country made of states.",
@@ -36,10 +36,10 @@
     "question": "A state is…",
     "type": "multiple",
     "options": [
-      "A pencil",
-      "A single room",
+      "A city neighborhood",
+      "One classroom",
       "A part of the United States",
-      "a river"
+      "One river"
     ],
     "correct": "A part of the United States",
     "fact": "A state is a part of the United States with its own government and capital.",
@@ -52,10 +52,10 @@
     "question": "A capital city is…",
     "type": "multiple",
     "options": [
-      "A type of hat",
+      "The city with the most people",
       "Where leaders of a state or nation work",
-      "A sandwich",
-      "A toy car"
+      "A city with no leaders",
+      "A farm with no city"
     ],
     "correct": "Where leaders of a state or nation work",
     "fact": "A capital is the city where leaders of a state or nation work — making laws, running courts, and meeting as a government.",
@@ -68,13 +68,13 @@
     "question": "N, S, E, W are…",
     "type": "multiple",
     "options": [
-      "Fruit types",
-      "holidays",
-      "Cardinal directions",
-      "presidents"
+      "Days of the week",
+      "Months of the year",
+      "North, south, east, and west",
+      "Names of presidents"
     ],
-    "correct": "Cardinal directions",
-    "fact": "The four cardinal directions are north, south, east, and west. Learn those first; northeast and southwest are in between.",
+    "correct": "North, south, east, and west",
+    "fact": "N, S, E, and W stand for north, south, east, and west.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
@@ -84,10 +84,10 @@
     "question": "Mount Rushmore shows faces of…",
     "type": "multiple",
     "options": [
-      "Animals",
-      "Cars",
+      "Soldiers only",
+      "Inventors only",
       "Presidents",
-      "Planets"
+      "Teachers only"
     ],
     "correct": "Presidents",
     "fact": "Mount Rushmore in South Dakota shows four presidents: Washington, Jefferson, Theodore Roosevelt, and Lincoln.",
@@ -122,7 +122,7 @@
       "Washington, D.C."
     ],
     "correct": "Washington, D.C.",
-    "fact": "Washington, D.C. is the U.S. capital where Congress meets and the president lives — it is a federal district, not a state.",
+    "fact": "Washington, D.C. is the U.S. capital. Congress meets there, and the president lives there. It is not a state.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
@@ -132,10 +132,10 @@
     "question": "Which ocean is on the East Coast?",
     "type": "multiple",
     "options": [
-      "A desert",
+      "Indian Ocean",
       "Pacific Ocean",
       "Atlantic Ocean",
-      "A mountain"
+      "Arctic Ocean"
     ],
     "correct": "Atlantic Ocean",
     "fact": "The Atlantic Ocean borders the East Coast of the United States.",
@@ -150,8 +150,8 @@
     "type": "multiple",
     "options": [
       "Erase history",
-      "Stop school",
-      "Build rain",
+      "Close every school",
+      "Skip every vote",
       "Choose leaders"
     ],
     "correct": "Choose leaders",
@@ -166,9 +166,9 @@
     "type": "multiple",
     "options": [
       "A member of a country or community",
-      "A spaceship",
-      "A type of tree",
-      "A dessert"
+      "A visitor for one day",
+      "A leader only",
+      "A person from a story"
     ],
     "correct": "A member of a country or community",
     "fact": "A citizen is a legal member of a country or community. Citizens have rights (like voting when old enough) and duties (like obeying laws).",
@@ -187,7 +187,7 @@
       "Penguin"
     ],
     "correct": "Bald eagle",
-    "fact": "The bald eagle is the national bird of the United States and appears on the Great Seal.",
+    "fact": "The bald eagle is the national bird of the United States.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
@@ -197,9 +197,9 @@
     "question": "What is a responsibility?",
     "type": "multiple",
     "options": [
-      "A type of candy",
-      "A favorite cartoon",
-      "A joke",
+      "A toy you want",
+      "A show you like",
+      "A funny story",
       "Something you should do"
     ],
     "correct": "Something you should do",
@@ -229,10 +229,10 @@
     "question": "A hero can be someone who…",
     "type": "multiple",
     "options": [
-      "breaks promises",
-      "a sports score",
+      "Breaks promises",
+      "Wins a game only",
       "Helps others or shows courage",
-      "ignores people in need"
+      "Ignores people in need"
     ],
     "correct": "Helps others or shows courage",
     "fact": "A hero can be someone who helps others or shows courage in a difficult situation.",
@@ -245,10 +245,10 @@
     "question": "Treat the American flag with…",
     "type": "multiple",
     "options": [
-      "Scissors",
-      "Trash",
+      "Disrespect",
+      "A joke",
       "Respect",
-      "Presidents"
+      "Carelessness"
     ],
     "correct": "Respect",
     "fact": "Showing respect for the flag and national symbols honors the country and people who serve it.",
@@ -278,8 +278,8 @@
     "type": "multiple",
     "options": [
       "States",
-      "2",
-      "3",
+      "Cities",
+      "Stripes",
       "Presidents"
     ],
     "correct": "States",
@@ -310,9 +310,9 @@
     "type": "multiple",
     "options": [
       "City",
-      "one kite",
-      "one desk",
-      "Whole galaxy alone"
+      "State",
+      "School",
+      "Family"
     ],
     "correct": "City",
     "fact": "A mayor often helps lead a city and works with the city council.",
@@ -325,10 +325,10 @@
     "question": "A globe is a…",
     "type": "multiple",
     "options": [
-      "Type of shoe",
+      "Flat map",
       "Round model of Earth",
-      "Musical instrument",
-      "Flat napkin"
+      "Book of maps",
+      "Flag"
     ],
     "correct": "Round model of Earth",
     "fact": "A globe is a round model of Earth showing continents and oceans.",
@@ -347,10 +347,10 @@
       "Abraham Lincoln"
     ],
     "correct": "George Washington",
-    "fact": "George Washington was the first U.S. President (1789–1797). He led the Continental Army and later set many traditions for the office.",
+    "fact": "George Washington was the first U.S. President. He served from 1789 to 1797.",
     "difficulty": 1,
     "tier": "foundation",
-    "category": "maps"
+    "category": "community"
   },
   {
     "id": "g1-hist-023",
@@ -358,9 +358,9 @@
     "type": "multiple",
     "options": [
       "Already happened",
-      "A type of candy",
+      "Next week",
       "Tomorrow",
-      "Is happening now"
+      "Happening now"
     ],
     "correct": "Already happened",
     "fact": "Past means something that already happened — it is behind us in time.",
@@ -373,10 +373,10 @@
     "question": "The Liberty Bell is a symbol of…",
     "type": "multiple",
     "options": [
-      "Candy",
-      "Weather",
+      "A sports game",
+      "A kind of weather",
       "Freedom",
-      "Sports scores"
+      "A school bell only"
     ],
     "correct": "Freedom",
     "fact": "The Liberty Bell in Philadelphia became a symbol of freedom. It is linked to Independence Hall, where the nation was born.",
@@ -395,7 +395,7 @@
       "One bakery"
     ],
     "correct": "The country",
-    "fact": "The President leads the country as head of the executive branch — carrying out laws, commanding the military, and representing the U.S. at home and abroad.",
+    "fact": "The President leads the country. The President helps carry out laws and speaks for the United States.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "community"
@@ -405,8 +405,8 @@
     "question": "Who helps keep people safe and may wear a badge?",
     "type": "multiple",
     "options": [
-      "painters",
-      "A mountain",
+      "Painters",
+      "Mail carriers",
       "Police officers",
       "Bakers"
     ],
@@ -421,9 +421,9 @@
     "question": "Why study maps with history?",
     "type": "multiple",
     "options": [
-      "To replace books with socks",
-      "To ban travel",
-      "To erase countries",
+      "To count the pages",
+      "To skip the places",
+      "To forget where things happened",
       "To understand where events happened"
     ],
     "correct": "To understand where events happened",
@@ -469,10 +469,10 @@
     "question": "Veterans Day honors…",
     "type": "multiple",
     "options": [
-      "Presidents and athletes",
-      "a sports team",
+      "Only sports stars",
+      "A sports team",
       "People who served in the military",
-      "presidents"
+      "Only children"
     ],
     "correct": "People who served in the military",
     "fact": "Veterans Day (November 11) honors everyone who has served in the U.S. military — living veterans, not only those who died.",
@@ -482,16 +482,16 @@
   },
   {
     "id": "g1-hist-031",
-    "question": "Memorial Day honors…",
+    "question": "When is Memorial Day?",
     "type": "multiple",
     "options": [
-      "People who died serving the country",
-      "athletes",
-      "teachers",
-      "inventors"
+      "The last Monday in May",
+      "July 4",
+      "January 1",
+      "December 25"
     ],
-    "correct": "People who died serving the country",
-    "fact": "Memorial Day, on the last Monday in May, honors Americans who died while serving in the military.",
+    "correct": "The last Monday in May",
+    "fact": "Memorial Day is the last Monday in May. It honors Americans who died while serving in the military.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "holidays"
@@ -501,10 +501,10 @@
     "question": "The Pledge of Allegiance is a promise to…",
     "type": "multiple",
     "options": [
+      "A sports team",
       "Be loyal to the country and flag",
-      "cook dinner",
-      "watch TV",
-      "play sports"
+      "Cook dinner",
+      "Go to bed"
     ],
     "correct": "Be loyal to the country and flag",
     "fact": "The Pledge of Allegiance is a promise to be loyal to the United States and its flag.",
@@ -546,16 +546,16 @@
   },
   {
     "id": "g1-hist-035",
-    "question": "What does a map key (legend) do?",
+    "question": "On a map, a star often marks what?",
     "type": "multiple",
     "options": [
-      "Names the president",
-      "Explains map symbols",
-      "Counts stars",
-      "Cooks dinner"
+      "A capital city",
+      "A river",
+      "A road",
+      "The ocean"
     ],
-    "correct": "Explains map symbols",
-    "fact": "A map key (legend) explains what the symbols and colors mean — a star for a capital, blue for water, and so on.",
+    "correct": "A capital city",
+    "fact": "A map key may use a star for a capital city. The key tells you what the star means.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "maps"
@@ -615,9 +615,9 @@
     "type": "multiple",
     "options": [
       "A star",
-      "A cartoon",
+      "A moon",
       "Our planet",
-      "A pencil"
+      "A cloud"
     ],
     "correct": "Our planet",
     "fact": "Earth is the planet we live on — the third planet from the sun.",
@@ -630,10 +630,10 @@
     "question": "What is freedom in simple words?",
     "type": "multiple",
     "options": [
-      "following any rules",
+      "Doing whatever you want",
       "Being able to make choices within fair rules",
-      "robots voting",
-      "adults speaking"
+      "Letting toys choose the laws",
+      "Adults only talking"
     ],
     "correct": "Being able to make choices within fair rules",
     "fact": "Freedom means being able to make choices within fair rules that protect everyone.",
@@ -646,9 +646,9 @@
     "question": "A timeline shows…",
     "type": "multiple",
     "options": [
-      "Nothing",
+      "A list of colors",
       "Events in order",
-      "Colorful stickers",
+      "Pictures with no dates",
       "Events mixed up"
     ],
     "correct": "Events in order",
@@ -662,10 +662,10 @@
     "question": "A map helps you…",
     "type": "multiple",
     "options": [
-      "Cook food",
-      "Sleep better",
+      "Cook a meal",
+      "Tell the time",
       "Find places",
-      "Brush teeth"
+      "Name the president"
     ],
     "correct": "Find places",
     "fact": "A map helps you find places and see how they relate — distances, directions, and landmarks.",
@@ -684,7 +684,7 @@
       "A weather report"
     ],
     "correct": "People can share ideas respectfully",
-    "fact": "Freedom of speech means people may share ideas without the government choosing their words. It is one of the First Amendment freedoms.",
+    "fact": "Freedom of speech means people may share ideas without the government choosing their words.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
@@ -694,10 +694,10 @@
     "question": "Who is on the penny?",
     "type": "multiple",
     "options": [
-      "A robot",
-      "A dragon",
+      "George Washington",
+      "Thomas Jefferson",
       "Abraham Lincoln",
-      "A pirate"
+      "Benjamin Franklin"
     ],
     "correct": "Abraham Lincoln",
     "fact": "Abraham Lincoln's portrait is on the U.S. penny.",
@@ -744,7 +744,7 @@
     "options": [
       "The White House",
       "The Capitol",
-      "A lighthouse",
+      "Independence Hall",
       "Mount Rushmore"
     ],
     "correct": "The White House",
@@ -758,10 +758,10 @@
     "question": "A holiday is…",
     "type": "multiple",
     "options": [
-      "A shoe type",
+      "Any Monday",
       "A special day to celebrate or remember",
-      "A worksheet",
-      "A raindrop"
+      "A school worksheet",
+      "A rainy day"
     ],
     "correct": "A special day to celebrate or remember",
     "fact": "A holiday is a special day set aside to celebrate or remember. Some honor history (July 4); others mark seasons or traditions (Thanksgiving).",
@@ -774,10 +774,10 @@
     "question": "History is…",
     "type": "multiple",
     "options": [
-      "live scores",
-      "tomorrow’s weather",
+      "What will happen next year",
+      "The weather today",
       "The story of the past",
-      "lunch menus"
+      "A story that is made up"
     ],
     "correct": "The story of the past",
     "fact": "History is the story of the past — people, events, and how societies changed over time.",
@@ -791,9 +791,9 @@
     "type": "multiple",
     "options": [
       "George Washington",
-      "A wizard",
-      "A dinosaur",
-      "A coach"
+      "Abraham Lincoln",
+      "John Adams",
+      "Thomas Jefferson"
     ],
     "correct": "George Washington",
     "fact": "George Washington, the first U.S. President, has been on the quarter since 1932. He also appears on the $1 bill.",
@@ -806,10 +806,10 @@
     "question": "Indigenous peoples…",
     "type": "multiple",
     "options": [
-      "Live on Mars",
+      "Arrived in America last year",
       "Lived in America long before the U.S. formed",
-      "Arrived yesterday",
-      "Are fictional"
+      "Live only in Europe today",
+      "Started the United States yesterday"
     ],
     "correct": "Lived in America long before the U.S. formed",
     "fact": "Indigenous peoples lived in America long before the United States was formed.",
@@ -822,8 +822,8 @@
     "question": "Oceans are…",
     "type": "multiple",
     "options": [
-      "Sand piles",
-      "Juice rivers",
+      "Wide lakes of fresh water",
+      "Rivers of fresh water",
       "Tiny puddles",
       "Large bodies of salt water"
     ],
@@ -838,13 +838,13 @@
     "question": "Congress helps…",
     "type": "multiple",
     "options": [
-      "bake pies",
+      "Draw cartoons",
       "Make laws",
-      "coach teams",
-      "fly kites"
+      "Coach sports",
+      "Sell tickets"
     ],
     "correct": "Make laws",
-    "fact": "Congress is the lawmaking branch of the U.S. government with the Senate and House.",
+    "fact": "Congress is the group that makes laws for the United States.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
@@ -855,7 +855,7 @@
     "type": "multiple",
     "options": [
       "Thanksgiving",
-      "Tooth fairy day",
+      "New Year's Day",
       "Independence",
       "Halloween"
     ],
@@ -867,13 +867,13 @@
   },
   {
     "id": "g1-hist-055",
-    "question": "Present means…",
+    "question": "On a timeline, present means…",
     "type": "multiple",
     "options": [
       "Happening now",
-      "next year",
-      "a color",
-      "long ago"
+      "Next year",
+      "A long time ago",
+      "Already finished"
     ],
     "correct": "Happening now",
     "fact": "Present means now — what is happening at this moment.",
@@ -902,14 +902,14 @@
     "question": "Who makes many classroom rules?",
     "type": "multiple",
     "options": [
-      "A pencil",
-      "the weather",
-      "Teachers and students together often",
-      "A mountain"
+      "Only visitors",
+      "Only the weather",
+      "Teachers and students together",
+      "Only a new student"
     ],
-    "correct": "Teachers and students together often",
+    "correct": "Teachers and students together",
     "fact": "Classroom rules help us stay safe and be fair.",
-    "wrongFact": "Teachers and students often make classroom rules together.",
+    "wrongFact": "Teachers and students make many classroom rules together.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
@@ -920,12 +920,12 @@
     "type": "multiple",
     "options": [
       "The equator",
-      "A shoelace",
-      "A jump rope",
-      "A crayon line"
+      "A river",
+      "A road",
+      "The edge of the page"
     ],
     "correct": "The equator",
-    "fact": "We learn about the equator.",
+    "fact": "The equator is the line around the middle of Earth. A globe shows that line.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "maps"
@@ -969,7 +969,7 @@
     "options": [
       "Bus drivers",
       "Teachers",
-      "bus seats",
+      "The school bell",
       "Chefs"
     ],
     "correct": "Teachers",
@@ -996,16 +996,16 @@
   },
   {
     "id": "g1-hist-063",
-    "question": "Which ocean is on the West Coast?",
+    "question": "Which ocean is the largest?",
     "type": "multiple",
     "options": [
       "Southern Ocean",
       "Pacific Ocean",
       "Atlantic Ocean",
-      "A forest"
+      "Arctic Ocean"
     ],
     "correct": "Pacific Ocean",
-    "fact": "The Pacific Ocean is the largest ocean and borders the West Coast of the United States.",
+    "fact": "The Pacific Ocean is the largest ocean.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "maps",
@@ -1177,9 +1177,9 @@
     "type": "multiple",
     "options": [
       "A ball, like Earth",
-      "A stop sign",
-      "A book page",
-      "A pair of shoes"
+      "A square box",
+      "A flat map",
+      "A triangle"
     ],
     "correct": "A ball, like Earth",
     "fact": "A globe is round because Earth is round. A flat map has to stretch that round shape onto paper.",
@@ -1210,9 +1210,9 @@
     "type": "multiple",
     "options": [
       "What the symbols mean",
-      "The time of day",
-      "How to cook a meal",
-      "The words of a song"
+      "Which way is north",
+      "The title of the map",
+      "The day you draw it"
     ],
     "correct": "What the symbols mean",
     "fact": "A map key explains the symbols. It might show that a star marks a capital or that a line marks a road.",

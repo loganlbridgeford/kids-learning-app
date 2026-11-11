@@ -5,9 +5,9 @@
     "type": "multiple",
     "options": [
       "Words are made of letters",
-      "A hat",
-      "A bus",
-      "Letters are made of books"
+      "Letters are made of words",
+      "A word is always one letter",
+      "A letter is a whole book"
     ],
     "correct": "Words are made of letters",
     "fact": "Letters make words. Cat is the letters c, a, and t.",
@@ -133,9 +133,9 @@
     "type": "multiple",
     "options": [
       "The most important character",
-      "A tree",
-      "The sun",
-      "A hat"
+      "The title of the book",
+      "The place in the story",
+      "The person who wrote the book"
     ],
     "correct": "The most important character",
     "fact": "The main character is the most important character in the story.",
@@ -182,8 +182,8 @@
     "options": [
       "The game stopped",
       "It rained",
-      "The sun",
-      "A hat"
+      "The sun came out",
+      "The grass grew"
     ],
     "correct": "The game stopped",
     "fact": "The game stopped because it rained. The game stopped is the effect.",
@@ -263,7 +263,7 @@
       "A library fine",
       "The author’s phone number",
       "Words that explain a picture",
-      "A type of shoe"
+      "The title of the book"
     ],
     "correct": "Words that explain a picture",
     "fact": "A caption is text that explains a picture or photograph.",
@@ -277,9 +277,9 @@
     "type": "multiple",
     "options": [
       "It was in the rain",
-      "It was a book",
-      "It was a hat",
-      "It was a rock"
+      "The dog stayed dry",
+      "The dog was reading",
+      "The dog was a book"
     ],
     "correct": "It was in the rain",
     "fact": "A wet dog lets you infer it was in the rain. The sentence did not say rain.",
@@ -468,10 +468,10 @@
     "question": "What is a character?",
     "type": "multiple",
     "options": [
-      "A hat",
-      "A bus",
       "A person or animal in a story",
-      "The sun"
+      "The title of the book",
+      "The place in the story",
+      "The person who wrote the book"
     ],
     "correct": "A person or animal in a story",
     "fact": "A character is a person or animal in a story.",
@@ -644,10 +644,10 @@
     "question": "What is the plot?",
     "type": "multiple",
     "options": [
-      "The title",
-      "A hat",
-      "The sun",
-      "The events in the story"
+      "The events in the story",
+      "The title of the book",
+      "The place in the story",
+      "The person who wrote the book"
     ],
     "correct": "The events in the story",
     "fact": "The plot is what happens in the story.",
@@ -742,8 +742,8 @@
     "options": [
       "The cat",
       "The mat",
-      "The sun",
-      "The page"
+      "The girl",
+      "The title"
     ],
     "correct": "The cat",
     "fact": "The cat is the character. A character is who is in the story.",
@@ -918,8 +918,8 @@
     "options": [
       "She is going somewhere",
       "She is asleep",
-      "The bag is a cat",
-      "She is a bus"
+      "She is eating lunch",
+      "She is staying home"
     ],
     "correct": "She is going somewhere",
     "fact": "A packed bag and a walk to the bus let you infer she is going somewhere.",
@@ -1237,9 +1237,9 @@
     "type": "multiple",
     "options": [
       "Her dog was lost",
-      "She was a bird",
-      "The page ended",
-      "A hat sang"
+      "She wanted a snack",
+      "She was playing tag",
+      "She saw a bird"
     ],
     "correct": "Her dog was lost",
     "fact": "She called because her dog was lost.",
@@ -1253,9 +1253,9 @@
     "type": "multiple",
     "options": [
       "Author",
-      "A hen",
-      "A hat",
-      "A bus"
+      "The person who draws the pictures",
+      "A character in the story",
+      "The reader"
     ],
     "correct": "Author",
     "fact": "The author is the person who writes the book.",
@@ -1286,8 +1286,8 @@
     "options": [
       "Fiction",
       "A true owl report",
-      "A map",
-      "A chart"
+      "A how-to page",
+      "A list of real facts"
     ],
     "correct": "Fiction",
     "fact": "Fiction is a made-up story. A talking goat is made up, so the story is fiction.",
@@ -1318,8 +1318,8 @@
     "options": [
       "How to feed a dog",
       "A dog can run",
-      "The boy has a hat",
-      "Birds can fly"
+      "Dogs can bark",
+      "The bowl is blue"
     ],
     "correct": "How to feed a dog",
     "fact": "The main idea is what the page is mostly about. This page is mostly about feeding a dog, so the main idea is How to feed a dog.",

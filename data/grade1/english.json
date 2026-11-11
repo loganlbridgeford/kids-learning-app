@@ -26,7 +26,7 @@
       "What day is it?"
     ],
     "correct": "What a great day!",
-    "fact": "Exclamations show strong feeling and often end with ! — What a great day!.",
+    "fact": "An exclamation shows strong feeling and ends with an exclamation point. What a great day! is an exclamation.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -91,7 +91,7 @@
       "Look at my hat!"
     ],
     "correct": "Where is my hat?",
-    "fact": "Questions ask for information and usually end with ? — Where is my hat?.",
+    "fact": "A question asks something and ends with a question mark. Where is my hat? is a question.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -235,7 +235,7 @@
       "Birds fly"
     ],
     "correct": "fly",
-    "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
+    "fact": "Fly is the verb in Birds fly south. It names the action. Birds names who, and south names where.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -274,16 +274,16 @@
   },
   {
     "id": "g1-eng-018",
-    "question": "What is a story’s beginning often called?",
+    "question": "What does the beginning of a story tell you?",
     "type": "multiple",
     "options": [
-      "the ending",
-      "The beginning / start",
-      "the title",
-      "the author"
+      "Who is there and where they are",
+      "How the story ends",
+      "Only the writer's name",
+      "Only the page number"
     ],
-    "correct": "The beginning / start",
-    "fact": "The beginning is the start of a story. It tells who is there and where they are.",
+    "correct": "Who is there and where they are",
+    "fact": "The beginning of a story tells who is there and where they are.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -784,7 +784,7 @@
       "A color"
     ],
     "correct": "Two words joined, like sunshine",
-    "fact": "A compound word joins two smaller words, like rain + bow = rainbow.",
+    "fact": "A compound word joins two smaller words. Sunshine is sun plus shine.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
