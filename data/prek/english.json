@@ -199,8 +199,8 @@
     "options": [
       "The title",
       "The last page",
-      "A color",
-      "A number"
+      "The author",
+      "A picture"
     ],
     "correct": "The title",
     "fact": "The name of a story is the title.",
@@ -300,7 +300,7 @@
       "a cat"
     ],
     "correct": "I see a cat.",
-    "fact": "I see a cat. ends with a period. A sentence ends with a period.",
+    "fact": "I see a cat. ends with a period. A telling sentence ends with a period.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -393,7 +393,7 @@
       "An exclamation point (!)",
       "A period (.)",
       "A question mark (?)",
-      "A letter"
+      "Nothing"
     ],
     "correct": "An exclamation point (!)",
     "fact": "An exclamation point shows strong feeling. It looks like this: !",
@@ -439,9 +439,9 @@
     "type": "multiple",
     "options": [
       "Nothing",
-      "A star",
+      "A question mark (?)",
       "A period (.)",
-      "A color"
+      "An exclamation point (!)"
     ],
     "correct": "A period (.)",
     "fact": "A telling sentence ends with a little dot called a period.",
@@ -779,7 +779,7 @@
       "A period",
       "A question mark (?)",
       "An exclamation point",
-      "A letter"
+      "Nothing"
     ],
     "correct": "A question mark (?)",
     "fact": "A question ends with a question mark. It looks like this: ?",
@@ -913,6 +913,7 @@
     "fact": "I see the sun. starts with a capital and ends with a period.",
     "difficulty": 1,
     "tier": "onlevel",
+    "match": "exact",
     "category": "sentences"
   },
   {
@@ -1126,16 +1127,16 @@
   },
   {
     "id": "prek-eng-071",
-    "question": "Which mark goes at the end of “I can hop”?",
+    "question": "Which mark goes at the end of the telling sentence “I can hop”?",
     "type": "multiple",
     "options": [
       "A period",
-      "A letter",
-      "A color",
-      "A number"
+      "A question mark",
+      "An exclamation point",
+      "Nothing"
     ],
     "correct": "A period",
-    "fact": "I can hop is a sentence. A sentence ends with a period.",
+    "fact": "I can hop. is a telling sentence. A telling sentence ends with a period.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"

@@ -21,9 +21,9 @@
     "type": "multiple",
     "options": [
       "A fire",
-      "A song",
-      "A cake",
-      "A hat"
+      "A flood",
+      "A storm",
+      "A parade"
     ],
     "correct": "A fire",
     "fact": "A firefighter puts out a fire.",
@@ -133,9 +133,9 @@
     "type": "multiple",
     "options": [
       "Sick",
-      "A crayon",
-      "A hat",
-      "A drum"
+      "Strong",
+      "Rested",
+      "Tall"
     ],
     "correct": "Sick",
     "fact": "A nurse helps people who are sick.",
@@ -197,10 +197,10 @@
     "question": "Who delivers letters?",
     "type": "multiple",
     "options": [
-      "A cat",
+      "A baker",
       "A postal employee",
-      "A cup",
-      "A hat"
+      "A teacher",
+      "A farmer"
     ],
     "correct": "A postal employee",
     "fact": "A postal employee delivers letters.",
@@ -358,9 +358,9 @@
     "type": "multiple",
     "options": [
       "A school",
-      "A shoe",
-      "A hat",
-      "A cup"
+      "A fire station",
+      "A bakery",
+      "A farm"
     ],
     "correct": "A school",
     "fact": "A teacher works at a school.",
@@ -582,9 +582,9 @@
     "question": "Who helps when you are sick?",
     "type": "multiple",
     "options": [
-      "librarians",
-      "builders",
-      "pilots",
+      "Librarians",
+      "Builders",
+      "Pilots",
       "Doctors and nurses"
     ],
     "correct": "Doctors and nurses",
@@ -758,8 +758,8 @@
     "question": "Who helps keep people safe and may wear a badge?",
     "type": "multiple",
     "options": [
-      "painters",
-      "A mountain",
+      "Painters",
+      "A farmer",
       "Bakers",
       "Police officers"
     ],

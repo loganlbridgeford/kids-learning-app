@@ -1,5 +1,9 @@
 # Kindergarten reading review
 
+## 11 November 2026
+
+Reviewed all 76 questions again. No question changed. Capitalization items already match exactly because the question text says capital letter.
+
 Reviewed all 75 questions in `data/prek/reading.json` on 23 October 2026. The file id stays `prek`. The grade is Kindergarten, Abeka K5.
 
 ## Counts

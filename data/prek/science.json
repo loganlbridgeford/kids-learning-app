@@ -70,9 +70,9 @@
     "type": "multiple",
     "options": [
       "Air that moves",
-      "A kind of rock",
-      "A baby bird",
-      "A flower"
+      "Air that stays still",
+      "Water that falls",
+      "Light from the sun"
     ],
     "correct": "Air that moves",
     "fact": "A kite needs wind to fly.",
@@ -121,9 +121,9 @@
     "type": "multiple",
     "options": [
       "Cloudy",
-      "A pig",
-      "A seed",
-      "A nest"
+      "Sunny",
+      "Rainy",
+      "Windy"
     ],
     "correct": "Cloudy",
     "fact": "Cloudy is a kind of weather.",
@@ -137,9 +137,9 @@
     "type": "multiple",
     "options": [
       "Rain",
-      "A book",
-      "A shoe",
-      "A chair"
+      "Sunny",
+      "Hot",
+      "Cold"
     ],
     "correct": "Rain",
     "fact": "Rain falls from clouds.",
@@ -234,9 +234,9 @@
     "type": "multiple",
     "options": [
       "Sunny",
-      "A crab",
-      "A hole",
-      "A pig"
+      "Cloudy",
+      "Hot",
+      "Cold"
     ],
     "correct": "Sunny",
     "fact": "Sunny is a kind of weather.",
@@ -251,8 +251,8 @@
     "options": [
       "Summer",
       "Winter",
-      "A pencil",
-      "A shoe"
+      "Spring",
+      "Fall"
     ],
     "correct": "Summer",
     "fact": "Many children play outside in summer.",
@@ -299,9 +299,9 @@
     "type": "multiple",
     "options": [
       "They grow",
-      "They all turn to ice",
-      "They become shoes",
-      "They fly away"
+      "They all freeze",
+      "They sleep",
+      "They turn into rocks"
     ],
     "correct": "They grow",
     "fact": "Plants grow in the summer.",
@@ -315,9 +315,9 @@
     "type": "multiple",
     "options": [
       "A farmer",
-      "A cloud",
-      "A shoe",
-      "A book"
+      "A dentist",
+      "A nurse",
+      "A baker"
     ],
     "correct": "A farmer",
     "fact": "Farmers plant seeds.",
@@ -557,9 +557,9 @@
     "type": "multiple",
     "options": [
       "Cricket",
-      "Cow",
-      "Pig",
-      "Fish"
+      "Bumblebee",
+      "Ladybug",
+      "Sea gull"
     ],
     "correct": "Cricket",
     "fact": "A cricket is an insect.",
@@ -573,9 +573,9 @@
     "type": "multiple",
     "options": [
       "A tunnel",
-      "A cloud",
-      "A book",
-      "A shoe"
+      "A nest",
+      "A hole",
+      "A beach"
     ],
     "correct": "A tunnel",
     "fact": "A tunnel can be an animal home.",
@@ -605,9 +605,9 @@
     "type": "multiple",
     "options": [
       "Bumblebee",
-      "Pig",
-      "Cow",
-      "Fish"
+      "Cricket",
+      "Ladybug",
+      "Sea gull"
     ],
     "correct": "Bumblebee",
     "fact": "A bumblebee is an insect.",
@@ -653,9 +653,9 @@
     "type": "multiple",
     "options": [
       "A tiny plant",
-      "A tiny fish",
-      "A rock",
-      "A cloud"
+      "A baby animal",
+      "A pebble",
+      "A drop of milk"
     ],
     "correct": "A tiny plant",
     "fact": "A tiny plant is inside a seed.",
@@ -733,9 +733,9 @@
     "type": "multiple",
     "options": [
       "Windy",
-      "A monkey",
-      "A seed",
-      "A nest"
+      "Hot",
+      "Cold",
+      "Rainy"
     ],
     "correct": "Windy",
     "fact": "Windy is a kind of weather.",
@@ -765,9 +765,9 @@
     "type": "multiple",
     "options": [
       "They change color",
-      "They turn into fish",
-      "They become shoes",
-      "They fly to the moon"
+      "They all stay green",
+      "They grow winter coats",
+      "They sleep all fall"
     ],
     "correct": "They change color",
     "fact": "Fall comes after summer.",
@@ -782,9 +782,9 @@
     "type": "multiple",
     "options": [
       "A kind of wind",
-      "A kind of rock",
-      "A baby pig",
-      "A seed"
+      "A kind of rain",
+      "A kind of snow",
+      "A kind of cloud"
     ],
     "correct": "A kind of wind",
     "fact": "A breeze is a kind of wind.",
@@ -798,9 +798,9 @@
     "type": "multiple",
     "options": [
       "Cold",
-      "A monkey",
-      "A seed",
-      "A nest"
+      "Hot",
+      "Sunny",
+      "Windy"
     ],
     "correct": "Cold",
     "fact": "Cold is a kind of weather.",
@@ -813,9 +813,9 @@
     "question": "Which is weather?",
     "type": "multiple",
     "options": [
-      "A pencil",
-      "Homework",
-      "A backpack",
+      "A pencil, a book, or a chair",
+      "Monday, Tuesday, or Sunday",
+      "Red, blue, or yellow",
       "Rain, sun, wind, or snow"
     ],
     "correct": "Rain, sun, wind, or snow",
@@ -863,9 +863,9 @@
     "type": "multiple",
     "options": [
       "A warm coat",
-      "Eight legs",
-      "A beach",
-      "A seed"
+      "Thinner fur",
+      "New fins",
+      "Extra legs"
     ],
     "correct": "A warm coat",
     "fact": "Some animals grow a warm coat in winter.",
@@ -879,9 +879,9 @@
     "type": "multiple",
     "options": [
       "Sunshine, water, and soil",
-      "Only toys",
-      "Only rocks",
-      "Only shoes"
+      "Only sunshine",
+      "Only water",
+      "Only soil"
     ],
     "correct": "Sunshine, water, and soil",
     "fact": "Seeds need sunshine, water, and soil.",
@@ -927,9 +927,9 @@
     "type": "multiple",
     "options": [
       "Hot",
-      "A crab",
-      "A nest",
-      "A seed"
+      "Cold",
+      "Rainy",
+      "Cloudy"
     ],
     "correct": "Hot",
     "fact": "Hot is a kind of weather.",

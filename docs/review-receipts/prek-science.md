@@ -88,3 +88,16 @@ Family Quiz Night, grade Kindergarten, subject Science. Wrong, `prek-sci-007`. T
 Family Quiz Night, correct, `prek-sci-046`. The screen said "Yes! +200 points" and "Correct: A beach." It did not show a fun fact.
 
 The browser console recorded no errors.
+
+## 11 November 2026
+
+Reviewed all 58 questions again. Nineteen changed. The new choices are the same kind of thing as the answer, and only the keyed choice stays right. Snow as air, water, and dust, and strawberries as seeds to eat, stay. Both lines are on the K5 science page.
+
+`node .cursor/skills/question-bank-review/readability.mjs data/prek/science.json`
+
+- Printed digits: mean 1.87, median 1.75, min -1.32, max 6.81
+- Spoken numerals: mean 1.87, median 1.75, min -1.32, max 6.81
+- Alphabetic tokens: 1176
+- Dolch pre-primer and primer: 36.3%
+- Dolch 220 service words: 53.2%
+- Dolch 220 plus the noun list: 64.0%

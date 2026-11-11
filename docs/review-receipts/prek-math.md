@@ -1,5 +1,9 @@
 # Kindergarten math review
 
+## 11 November 2026
+
+Reviewed all 141 questions again. Arithmetic, before and after, skip counting, coins, clocks, and one half checked out. No question changed.
+
 Reviewed `data/prek/math.json` again on 23 October 2026 against Abeka K5. The stored grade id stays `prek`. Kid-facing text says Kindergarten.
 
 ## Counts

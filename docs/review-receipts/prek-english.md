@@ -133,3 +133,20 @@ Shots:
 - `/opt/cursor/artifacts/kindergarten-english/learn-correct-fun-fact.png`
 
 The schema test is run once after grade 6. The result goes in the pull request body.
+
+## 11 November 2026
+
+Reviewed all 101 questions again. Seven changed. `prek-eng-057` now sets `match` to `exact`, because the grader was also accepting `i see the sun.` The facts on `prek-eng-019` and `prek-eng-071` no longer say every sentence ends with a period. The other four edits replace choices that could not answer the question.
+
+`node .cursor/skills/question-bank-review/readability.mjs data/prek/english.json`
+
+- Printed digits: mean 0.84, median 1.18, min -2.03, max 3.31
+- Spoken numerals: mean 0.85, median 1.18, min -2.03, max 3.31
+- Alphabetic tokens: 2721
+- Dolch pre-primer and primer: 39.9%
+- Dolch 220 service words: 51.2%
+- Dolch 220 plus the noun list: 61.4%
+
+The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975.
+
+Live check on 11 November 2026 used `prek-eng-057` in Learn, Test, and Family Quiz Night. A wrong answer showed Why. A correct Learn or Test answer showed Fun Fact. A correct Family Quiz Night answer showed Yes and Correct and did not show a fun fact.
