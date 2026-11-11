@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/** On-device read-aloud guards — run: node scripts/test-speech.mjs */
 import { readFileSync } from 'node:fs';
 import {
   browserSpeechStartMode,
@@ -68,7 +67,7 @@ await speaker.stop();
 assert(heard[0] === 'TextToSpeech', 'native speech uses the TextToSpeech plugin');
 assert(heard[1].text === 'Which shape looks most like a ball?', 'native speech speaks the question');
 assert(heard[1].lang === 'en-US', 'native speech is English');
-assert(heard[1].category === 'playback', 'native speech plays with the silent switch on');
+assert(heard[1].category === 'playback', 'native speech requests the playback audio category');
 assert(heard[1].rate === 0.88, 'native speech keeps the kid pace');
 assert(heard[2] === 'stop', 'native speech can stop');
 

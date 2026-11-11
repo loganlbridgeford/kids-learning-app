@@ -86,7 +86,7 @@ import {
   answersMatch,
   answerClosingPeriod,
 } from './quiz-engine.js?v=5.3.2';
-import { textForSpeech, choiceSpeechLabel, speakBibleReference, browserSpeechStartMode } from './speech-utils.js?v=5.3.2';
+import { textForSpeech, choiceSpeechLabel, speakBibleReference, browserSpeechStartMode, speechRoute, nativeSpeechSpeaker } from './speech-utils.js?v=5.3.2';
 import {
   createAccess,
   bridgeForWindow,
@@ -1700,6 +1700,8 @@ function stopSpeech() {
   speechGen += 1;
   speechAbort = true;
   stopGrokPlayback();
+  const nativeSpeaker = nativeSpeechSpeaker(window.Capacitor);
+  if (nativeSpeaker) nativeSpeaker.stop();
   const synth = window.speechSynthesis;
   // cancel() on an idle synth makes the next iOS speak() a no-op.
   if (synth && (synth.speaking || synth.pending)) synth.cancel();
@@ -1858,21 +1860,31 @@ async function speakText(rawText, { mathContext = false, bibleContext = false } 
   });
   if (!spoken) return;
 
-  // Device builds must call speak() before the first await. iOS drops the
-  // utterance if the tap's call stack has already returned.
-  if (!grokVoiceAllowed()) {
-    grokAvailable = false;
-  } else {
-    if (grokAvailable === null) await probeGrokVoice();
-    if (grokAvailable) {
+  const allowGrok = grokVoiceAllowed();
+  if (!allowGrok) grokAvailable = false;
+  else if (grokAvailable === null) await probeGrokVoice();
+
+  const nativeSpeaker = nativeSpeechSpeaker(window.Capacitor);
+  const route = speechRoute({
+    grok: allowGrok && grokAvailable === true,
+    native: !!nativeSpeaker,
+  });
+  switch (route) {
+    case 'grok':
       await speakWithGrokVoice(spoken);
       return;
+    case 'native':
+      await nativeSpeaker.speak(spoken);
+      return;
+    case 'browser':
+      if (!window.speechSynthesis) throw new Error('no TTS');
+      await speakWithBrowserVoice(spoken);
+      return;
+    default: {
+      const unknown = route;
+      throw new Error(`unknown speech route ${String(unknown)}`);
     }
   }
-  if (!window.speechSynthesis) {
-    throw new Error('no TTS');
-  }
-  await speakWithBrowserVoice(spoken);
 }
 
 async function withSpeechUi(activeBtn, gen, fn) {

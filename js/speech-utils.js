@@ -163,3 +163,32 @@ export function browserSpeechStartMode({ speaking = false, pending = false, unlo
   if ((speaking || pending) && unlocked) return 'after-cancel';
   return 'now';
 }
+
+export function speechRoute({ grok = false, native = false } = {}) {
+  if (grok) return 'grok';
+  if (native) return 'native';
+  return 'browser';
+}
+
+export function nativeSpeechSpeaker(cap) {
+  const native = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() === true);
+  if (!native || typeof cap.registerPlugin !== 'function') return null;
+  const plugin = cap.registerPlugin('TextToSpeech');
+  if (!plugin || typeof plugin.speak !== 'function') return null;
+  return {
+    speak(text) {
+      return plugin.speak({
+        text,
+        lang: 'en-US',
+        rate: 0.88,
+        pitch: 1.05,
+        volume: 1,
+        category: 'playback',
+      });
+    },
+    stop() {
+      if (typeof plugin.stop !== 'function') return Promise.resolve();
+      return Promise.resolve(plugin.stop()).catch(() => {});
+    },
+  };
+}
