@@ -54,8 +54,8 @@
     "options": [
       "Holding roots and providing water/nutrients",
       "Making food inside the leaf",
-      "Pulling Earth around the sun",
-      "Turning rain into rocks"
+      "Catching sunlight for the plant",
+      "Making the seeds"
     ],
     "correct": "Holding roots and providing water/nutrients",
     "fact": "Soil holds roots and stores water and minerals plants need. The leaf, not the soil, makes food.",
@@ -100,10 +100,10 @@
     "question": "Precipitation can be…",
     "type": "multiple",
     "options": [
-      "sunshine",
+      "Sunshine",
       "Rain, snow, sleet, or hail",
-      "Shadows",
-      "Silence"
+      "Wind",
+      "Lightning"
     ],
     "correct": "Rain, snow, sleet, or hail",
     "fact": "Precipitation is water falling from clouds as rain, snow, sleet, or hail.",
@@ -161,16 +161,16 @@
   },
   {
     "id": "g2-sci-011",
-    "question": "Condensation is gas becoming…",
+    "question": "Dew on cool grass in the morning comes from which change?",
     "type": "multiple",
     "options": [
-      "Solid metal",
-      "Plastic",
-      "Liquid",
-      "Wood"
+      "Condensation",
+      "Evaporation",
+      "Melting",
+      "Freezing"
     ],
-    "correct": "Liquid",
-    "fact": "When a gas cools enough, its particles slow down and become liquid. That change is condensation.",
+    "correct": "Condensation",
+    "fact": "Dew forms when water vapor cools and becomes liquid water. That change is condensation.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -353,16 +353,16 @@
   },
   {
     "id": "g2-sci-023",
-    "question": "Magnets attract some…",
+    "question": "What do like poles of two magnets do?",
     "type": "multiple",
     "options": [
-      "Cotton",
-      "Blocks of wood",
-      "Sheets of paper",
-      "Metals like iron"
+      "They repel",
+      "They always attract",
+      "They turn into wood",
+      "They stop being magnets"
     ],
-    "correct": "Metals like iron",
-    "fact": "A magnet’s invisible field pulls on certain metals, especially iron. Opposite poles attract; like poles repel.",
+    "correct": "They repel",
+    "fact": "Like poles repel. Opposite poles attract.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
@@ -453,7 +453,7 @@
     "type": "multiple",
     "options": [
       "Sunglasses",
-      "Sand",
+      "A cotton shirt",
       "Raincoat or umbrella",
       "Swimsuit"
     ],
@@ -468,10 +468,10 @@
     "question": "Photosynthesis helps plants…",
     "type": "multiple",
     "options": [
-      "Swim",
-      "Melt ice",
+      "Take in water through the roots",
+      "Make flowers",
       "Make food using sunlight",
-      "Hibernate"
+      "Spread seeds"
     ],
     "correct": "Make food using sunlight",
     "fact": "Green plants use sunlight, water, and carbon dioxide to make sugar.",
@@ -486,11 +486,11 @@
     "options": [
       "The wind",
       "A rock that stays put",
-      "A shadow",
-      "A thermometer"
+      "A fence post",
+      "A parked car"
     ],
     "correct": "The wind",
-    "fact": "Wind can carry a seed to a new place. A rock that stays put, a shadow, and a thermometer do not.",
+    "fact": "Wind can carry a seed to a new place. A rock that stays put, a fence post, and a parked car do not.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -517,9 +517,9 @@
     "type": "multiple",
     "options": [
       "Hibernate",
-      "Grow gills",
-      "Turn into rocks",
-      "Orbit the sun"
+      "Grow new leaves",
+      "Lay eggs on the snow",
+      "Change their fur to scales"
     ],
     "correct": "Hibernate",
     "fact": "Hibernation is a winter rest. The body temperature goes down.",
@@ -613,12 +613,12 @@
     "type": "multiple",
     "options": [
       "A chrysalis",
-      "A tadpole",
-      "A seed",
-      "A fossil"
+      "A cocoon",
+      "A caterpillar",
+      "A tadpole"
     ],
     "correct": "A chrysalis",
-    "fact": "A butterfly's resting stage is a chrysalis.",
+    "fact": "A butterfly rests in a chrysalis. A moth spins a cocoon. A caterpillar is the stage before the rest.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -753,16 +753,16 @@
   },
   {
     "id": "g2-sci-048",
-    "question": "What happens to water when it freezes?",
+    "question": "Does ice take more space than the liquid water it came from?",
     "type": "multiple",
     "options": [
-      "It turns into sand",
-      "It becomes ice",
-      "It disappears",
-      "It becomes steam"
+      "Yes, a little more",
+      "No, it takes less space",
+      "No, the space stays the same",
+      "It turns into sand"
     ],
-    "correct": "It becomes ice",
-    "fact": "When water freezes it becomes ice, a solid. That happens at 0°C / 32°F. Ice takes up a little more space than liquid water.",
+    "correct": "Yes, a little more",
+    "fact": "Ice takes up a little more space than the liquid water it came from. Water freezes at 0°C / 32°F.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -772,13 +772,13 @@
     "question": "Water cycle includes…",
     "type": "multiple",
     "options": [
-      "melting and freezing",
+      "Erosion and weathering",
       "Evaporation, condensation, precipitation",
-      "photosynthesis",
-      "moonlight"
+      "Photosynthesis",
+      "Day and night"
     ],
     "correct": "Evaporation, condensation, precipitation",
-    "fact": "The water cycle has three parts. They are evaporation, condensation, and precipitation.",
+    "fact": "The water cycle moves water by evaporation, condensation, and precipitation.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -789,28 +789,28 @@
     "type": "multiple",
     "options": [
       "Nectar",
-      "Iron",
-      "Lava",
-      "Coal"
+      "Petals",
+      "Seeds",
+      "Honey"
     ],
     "correct": "Nectar",
-    "fact": "Honeybees get nectar from flowers.",
+    "fact": "Honeybees get nectar from flowers. They make honey later. They do not collect petals or seeds as that food.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
   },
   {
     "id": "g2-sci-051",
-    "question": "States of matter include…",
+    "question": "Which state of matter keeps its own shape?",
     "type": "multiple",
     "options": [
-      "Hot, cold, warm",
-      "Fast, slow, still",
-      "Red, blue, green",
-      "Solid, liquid, gas"
+      "A solid",
+      "A liquid",
+      "A gas",
+      "All three states"
     ],
-    "correct": "Solid, liquid, gas",
-    "fact": "Three common states of matter are solid, liquid, and gas. Heat or cold can change water among ice, liquid, and vapor.",
+    "correct": "A solid",
+    "fact": "A solid keeps its own shape. A liquid takes the shape of its container. A gas spreads out.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
@@ -823,7 +823,7 @@
       "Venus",
       "Mars",
       "The moon",
-      "moonlight"
+      "The sun"
     ],
     "correct": "The moon",
     "fact": "The moon is Earth’s natural satellite — it orbits Earth and reflects sunlight, which is why it shines at night.",
@@ -853,12 +853,12 @@
     "type": "multiple",
     "options": [
       "Gas",
-      "Plastic",
-      "Solid metal",
-      "Wood"
+      "Solid ice",
+      "A puddle",
+      "A rock"
     ],
     "correct": "Gas",
-    "fact": "Evaporation is liquid water turning into a gas.",
+    "fact": "Evaporation is liquid water turning into a gas. Freezing makes solid ice. A puddle is still liquid.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -1031,7 +1031,7 @@
       "Plants",
       "Only meat",
       "Other animals",
-      "Rocks"
+      "Soil"
     ],
     "correct": "Plants",
     "fact": "Grazers eat plants. They do not eat only meat or other animals.",
@@ -1044,29 +1044,29 @@
     "question": "Recycling helps by…",
     "type": "multiple",
     "options": [
-      "Stopping rainfall",
+      "Using less water",
       "Creating more landfill trash",
       "Turning used materials into new things",
-      "Removing all oxygen"
+      "Planting a tree"
     ],
     "correct": "Turning used materials into new things",
-    "fact": "Recycling turns used materials into new things.",
+    "fact": "Recycling turns used materials into new things. Using less water and planting a tree are different ways to help.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g2-sci-067",
-    "question": "Which one is a constellation?",
+    "question": "Which one is a star pattern?",
     "type": "multiple",
     "options": [
       "The Big Dipper",
-      "A beaver dam",
-      "A lever",
-      "A hurricane"
+      "The Moon",
+      "A planet",
+      "A cloud"
     ],
     "correct": "The Big Dipper",
-    "fact": "The Big Dipper is a constellation.",
+    "fact": "The Big Dipper is a star pattern in the night sky. It is part of a larger constellation. The Moon, a planet, and a cloud are not that pattern.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -1093,12 +1093,12 @@
     "type": "multiple",
     "options": [
       "A meteor",
-      "A fossil",
-      "A pulley",
-      "A pore"
+      "A comet",
+      "A planet",
+      "A star"
     ],
     "correct": "A meteor",
-    "fact": "A shooting star is a meteor.",
+    "fact": "A shooting star is a meteor. A comet, a planet, and a star are different objects.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -1158,8 +1158,8 @@
     "options": [
       "How rocks form",
       "How energy moves between organisms",
-      "How magnets work",
-      "How clocks measure time"
+      "How day and night happen",
+      "How a thermometer works"
     ],
     "correct": "How energy moves between organisms",
     "fact": "A food chain shows how energy moves from one living thing to the next.",
@@ -1205,9 +1205,9 @@
     "type": "multiple",
     "options": [
       "Toward Earth",
-      "sideways",
-      "In a circle",
-      "Nowhere"
+      "Sideways only",
+      "In a circle only",
+      "Away from Earth"
     ],
     "correct": "Toward Earth",
     "fact": "Gravity always pulls toward Earth (or whatever big mass you are near). Jump up, and gravity brings you back down.",
@@ -1238,8 +1238,8 @@
     "options": [
       "Data",
       "The guess they made before the test",
-      "Their safety goggles",
-      "The title of the page"
+      "The safety rules",
+      "The question they asked at the start"
     ],
     "correct": "Data",
     "fact": "After an experiment, scientists study the data they collected.",
@@ -1252,10 +1252,10 @@
     "question": "What do roots do for a plant?",
     "type": "multiple",
     "options": [
-      "Make the plant fly",
-      "Make thunder",
+      "Make food in the leaves",
+      "Make the flowers",
       "Take in water and hold the plant",
-      "change leaf color"
+      "Change leaf color"
     ],
     "correct": "Take in water and hold the plant",
     "fact": "Roots hold the plant in the soil and take in water and minerals. Some roots also store food, like a carrot.",
@@ -1265,16 +1265,16 @@
   },
   {
     "id": "g2-sci-080",
-    "question": "Sound is caused by…",
+    "question": "What makes the sound when you pluck a guitar string?",
     "type": "multiple",
     "options": [
-      "Light waves",
-      "moonlight",
-      "Silence",
-      "Vibrations"
+      "The string vibrating",
+      "The color of the guitar",
+      "The name of the song",
+      "The case it sits in"
     ],
-    "correct": "Vibrations",
-    "fact": "No vibration, no sound. A guitar string, a drum head, and your vocal cords all vibrate to make sound.",
+    "correct": "The string vibrating",
+    "fact": "A guitar string vibrates when you pluck it. That vibration makes the sound.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "matter"
@@ -1286,8 +1286,8 @@
     "options": [
       "We see different parts of its lit side",
       "The moon shrinks",
-      "Earth covers the moon",
-      "The moon turns into a star"
+      "Earth covers the moon every night",
+      "Clouds change its shape"
     ],
     "correct": "We see different parts of its lit side",
     "fact": "We see different parts of the moon's lit side.",
@@ -1381,12 +1381,12 @@
     "type": "multiple",
     "options": [
       "Reuse it",
-      "Melt it",
-      "Orbit it",
-      "Hibernate"
+      "Recycle it into something new",
+      "Throw it away",
+      "Melt it"
     ],
     "correct": "Reuse it",
-    "fact": "To reuse something is to use it again.",
+    "fact": "To reuse something is to use it again. Recycling turns it into a new thing.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -1430,8 +1430,8 @@
     "options": [
       "Survive where it lives",
       "Stop needing food",
-      "Turn into a rock",
-      "Leave Earth"
+      "Have babies of a new kind",
+      "Leave its habitat forever"
     ],
     "correct": "Survive where it lives",
     "fact": "An adaptation helps a living thing survive where it lives.",
@@ -1493,12 +1493,12 @@
     "type": "multiple",
     "options": [
       "Orion",
-      "The ocean",
-      "A lever",
-      "A dam"
+      "The Moon",
+      "The Sun",
+      "A planet"
     ],
     "correct": "Orion",
-    "fact": "Orion is a constellation.",
+    "fact": "Orion is a constellation. The Moon, the Sun, and a planet are not constellations.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -1510,8 +1510,8 @@
     "options": [
       "Hot",
       "Cold",
-      "moonlight",
-      "static electricity"
+      "Warm",
+      "Room temperature"
     ],
     "correct": "Cold",
     "fact": "Ice is cold solid water. It stays ice at or below 0°C / 32°F.",
@@ -1557,12 +1557,12 @@
     "type": "multiple",
     "options": [
       "A lever",
-      "A hurricane",
-      "A fossil",
-      "A pore"
+      "A book",
+      "A tree",
+      "A cup"
     ],
     "correct": "A lever",
-    "fact": "A lever is a machine.",
+    "fact": "A lever is a simple machine. A book, a tree, and a cup are not machines.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
@@ -1585,16 +1585,16 @@
   },
   {
     "id": "g2-sci-100",
-    "question": "Which one is also a machine?",
+    "question": "A wheel and a rope are used to lift a load. What is that machine called?",
     "type": "multiple",
     "options": [
       "A pulley",
-      "A blizzard",
-      "A fossil",
-      "A pore"
+      "A lever",
+      "A wedge",
+      "A ramp"
     ],
     "correct": "A pulley",
-    "fact": "A pulley is a machine.",
+    "fact": "A pulley is a wheel and a rope used to lift a load. A lever, a wedge, and a ramp are other simple machines.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"

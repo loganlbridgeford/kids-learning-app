@@ -22,11 +22,11 @@
     "options": [
       "A city",
       "A farm by itself",
-      "An ocean",
-      "A mountain"
+      "A neighborhood inside one city",
+      "A single house"
     ],
     "correct": "A city",
-    "fact": "A suburb is a community near a city. A farm by itself, an ocean, and a mountain are not.",
+    "fact": "A suburb is a community near a city. A farm by itself, a neighborhood inside one city, and a single house are not what a suburb is near.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -49,16 +49,16 @@
   },
   {
     "id": "g2-hist-004",
-    "question": "A town is smaller than which of these?",
+    "question": "Compared with a city, a town is…",
     "type": "multiple",
     "options": [
-      "A city",
-      "A house",
-      "A street",
-      "A classroom"
+      "Smaller",
+      "Larger",
+      "The same size",
+      "A whole country"
     ],
-    "correct": "A city",
-    "fact": "A town is a smaller community than a city.",
+    "correct": "Smaller",
+    "fact": "A town is a smaller community than a city. It is not a whole country.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "civics"
@@ -71,7 +71,7 @@
       "How much people want",
       "How much is for sale",
       "How much a thing costs",
-      "How many people live in a town"
+      "Who made the thing"
     ],
     "correct": "How much people want",
     "fact": "Demand means how much people want something. Supply is how much is for sale.",
