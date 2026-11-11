@@ -1291,6 +1291,14 @@ body.large-text .read-answer-btn {
   height: 44px;
 }
 
+#app-dialog {
+  z-index: 90;
+}
+
+#unlock-restore {
+  min-height: 44px;
+}
+
 .manage-close-btn,
 .modal-close-x {
   display: inline-flex;
@@ -2253,6 +2261,7 @@ body.theme-campus .continue-card-btn {
 
   .header-stars-pill,
   .manage-open-btn {
+    min-width: 44px;
     min-height: 44px;
   }
 

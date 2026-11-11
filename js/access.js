@@ -10,9 +10,10 @@ import {
   projectAccess,
   quizChargeKey,
   quizPresentation,
+  createChargeSessionId,
 } from './access-rules.js';
 
-export { familyChargeKey, familyPresentation, quizChargeKey, quizPresentation };
+export { familyChargeKey, familyPresentation, quizChargeKey, quizPresentation, createChargeSessionId };
 
 const ACCESS_KEY = 'learningQuest_access_v1';
 const QUOTA_KEY = 'learningQuest_quota_v1';

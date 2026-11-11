@@ -84,6 +84,7 @@ import {
   SESSION_QUESTION_COUNT,
   RECENT_MEMORY_SIZE,
   answersMatch,
+  answerClosingPeriod,
 } from './quiz-engine.js?v=5.3.1';
 import { textForSpeech, choiceSpeechLabel, speakBibleReference, browserSpeechStartMode } from './speech-utils.js?v=5.3.1';
 import {
@@ -93,6 +94,7 @@ import {
   familyPresentation,
   quizChargeKey,
   familyChargeKey,
+  createChargeSessionId,
 } from './access.js?v=5.3.1';
 import {
   recordAnsweredQuestion,
@@ -134,7 +136,6 @@ const UNLOCKS_BY_ID = Object.fromEntries(
   UNLOCKS.map(u => [u.id, `${u.minStars}★`])
 );
 let familyNight = null;
-let familyNightSerial = 0;
 let parentGateIntent = null;
 
 // Temporary values while creating a profile
@@ -272,8 +273,7 @@ const AVATARS = [
 ];
 
 function nextFamilyNightId() {
-  familyNightSerial += 1;
-  return `night-${familyNightSerial}`;
+  return createChargeSessionId();
 }
 
 const injectedUnlockBridge = window.__lqUnlockBridge;
@@ -2070,6 +2070,7 @@ function renderProfileBar() {
       </div>
       <button type="button" onclick="openManageModal()"
               class="manage-open-btn"
+              aria-label="Manage profiles"
               title="Manage profiles">
         <i class="fa-solid fa-sliders"></i><span class="manage-open-label"> Manage</span>
       </button>
@@ -3018,6 +3019,7 @@ let quizStartToken = 0;
 
 async function startQuiz(mode, options = {}) {
   const token = ++quizStartToken;
+  const chargeSession = createChargeSessionId();
   if (quizEngine) {
     quizEngine.abort();
     quizEngine = null;
@@ -3118,7 +3120,7 @@ async function startQuiz(mode, options = {}) {
     timeLimitPerQuestion: currentTestTimerMs,
     onQuestion: (payload) => {
       if (token !== quizStartToken) return;
-      handleNewQuestion(payload);
+      handleNewQuestion(payload, chargeSession);
     },
     onAnswer: (payload) => {
       if (token !== quizStartToken) return;
@@ -3200,10 +3202,10 @@ window.startMissedPracticeFromHome = async function() {
   await startMissedPractice();
 };
 
-function handleNewQuestion(payload) {
+function handleNewQuestion(payload, chargeSession) {
   stopSpeech();
   access.presentQuestion(
-    quizPresentation(currentGrade, quizChargeKey(quizStartToken, payload.index)),
+    quizPresentation(currentGrade, quizChargeKey(chargeSession, payload.index)),
     () => paintQuizQuestion(payload),
   );
 }
@@ -3403,10 +3405,10 @@ function handleAnswer({ question, isCorrect, fact, points, score, selected }) {
       document.getElementById('quiz-current-score').textContent = score;
     }
   } else if (selected == null) {
-    feedbackText.innerHTML = `<span class="text-red-500">Time’s up! The correct answer is <strong>${formatQuizHtml(question.correct)}</strong>.</span>`;
+    feedbackText.innerHTML = `<span class="text-red-500">Time’s up! The correct answer is <strong>${formatQuizHtml(question.correct)}</strong>${answerClosingPeriod(question.correct)}</span>`;
     playQuizSound('wrong');
   } else {
-    feedbackText.innerHTML = `<span class="text-red-500">Not quite. The correct answer is <strong>${formatQuizHtml(question.correct)}</strong>.</span>`;
+    feedbackText.innerHTML = `<span class="text-red-500">Not quite. The correct answer is <strong>${formatQuizHtml(question.correct)}</strong>${answerClosingPeriod(question.correct)}</span>`;
     playQuizSound('wrong');
   }
 
