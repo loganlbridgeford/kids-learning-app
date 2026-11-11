@@ -186,8 +186,8 @@
     "options": [
       "Yes",
       "No",
-      "A shoe",
-      "A cloud"
+      "Only at night",
+      "Only when it rains"
     ],
     "correct": "No",
     "fact": "A rock does not eat or grow, so it is not living.",
@@ -467,8 +467,8 @@
     "options": [
       "Hot",
       "Cold",
-      "A warm stove",
-      "A fire"
+      "Both hot and cold",
+      "Neither hot nor cold"
     ],
     "correct": "Cold",
     "fact": "Ice is cold.",
@@ -514,7 +514,7 @@
     "question": "Why do we see a shadow?",
     "type": "multiple",
     "options": [
-      "Shadows happen underwater",
+      "Light passes through the object",
       "Shadows make their own light",
       "Shadows are wet",
       "Light is blocked by something"
@@ -798,7 +798,7 @@
       "Sand"
     ],
     "correct": "Plants",
-    "fact": "Herbivores eat plants — cows, deer, and rabbits. Animals that eat meat are carnivores.",
+    "fact": "Herbivores eat plants. Cows, deer, and rabbits are herbivores.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1289,7 +1289,7 @@
       "A seed"
     ],
     "correct": "Egg (then tadpole)",
-    "fact": "Frogs begin life as eggs in water, hatch into tadpoles with tails, then grow legs as adults.",
+    "fact": "Frogs begin life as eggs in water, hatch into tadpoles with tails, then grow legs and become adults.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"

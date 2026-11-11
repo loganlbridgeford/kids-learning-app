@@ -1,7 +1,7 @@
 [
   {
     "id": "g1-read-001",
-    "question": "What is the difference between letters and words?",
+    "question": "Which sentence about letters and words is true?",
     "type": "multiple",
     "options": [
       "Words are made of letters",
@@ -293,9 +293,9 @@
     "type": "multiple",
     "options": [
       "Where and when a story happens",
-      "the price",
-      "the author’s birthday",
-      "the page count"
+      "The price",
+      "The author’s birthday",
+      "The page count"
     ],
     "correct": "Where and when a story happens",
     "fact": "Setting is where and when a story happens — a forest at night, a school on Monday, or a spaceship in the future.",
@@ -340,10 +340,10 @@
     "question": "What is a poem often known for?",
     "type": "multiple",
     "options": [
-      "long chapters",
-      "page numbers",
+      "Long chapters",
+      "Page numbers",
       "Rhythm or rhyming words",
-      "no words"
+      "No words"
     ],
     "correct": "Rhythm or rhyming words",
     "fact": "Poems often use rhythm or rhyming words to create musical language.",
@@ -485,9 +485,9 @@
     "type": "multiple",
     "options": [
       "On the cover",
-      "inside shoes",
-      "on the last page",
-      "on a lunchbox"
+      "Inside shoes",
+      "On the last page",
+      "On a lunchbox"
     ],
     "correct": "On the cover",
     "fact": "The title is usually on the front cover (and often the spine). It names the book.",
@@ -580,10 +580,10 @@
     "question": "What is sequence in a story?",
     "type": "multiple",
     "options": [
-      "character names",
+      "Character names",
       "The order events happen",
       "Page numbers",
-      "the title"
+      "The pictures"
     ],
     "correct": "The order events happen",
     "fact": "Sequence is the order events happen from start to finish.",
@@ -725,12 +725,12 @@
     "type": "multiple",
     "options": [
       "A moral or lesson",
-      "cooking steps",
-      "sports scores",
-      "the title"
+      "Cooking steps",
+      "Sports scores",
+      "A lunch menu"
     ],
     "correct": "A moral or lesson",
-    "fact": "Fables often teach a moral or lesson — A moral or lesson.",
+    "fact": "A fable often teaches a moral or lesson. The lesson is the point of the story.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -743,7 +743,7 @@
       "The cat",
       "The mat",
       "The girl",
-      "The title"
+      "The dog"
     ],
     "correct": "The cat",
     "fact": "The cat is the character. A character is who is in the story.",
@@ -1169,16 +1169,16 @@
   },
   {
     "id": "g1-read-074",
-    "question": "Setting is…",
+    "question": "Mia reads under a tree after school. What is the setting?",
     "type": "multiple",
     "options": [
-      "the title",
-      "the villain",
-      "Time and place",
-      "the illustrator"
+      "Under a tree after school",
+      "Mia's name",
+      "The word tree",
+      "The page number"
     ],
-    "correct": "Time and place",
-    "fact": "Setting is when and where — a castle long ago, or a school today. It shapes what can happen.",
+    "correct": "Under a tree after school",
+    "fact": "The setting is under a tree after school. Setting is when and where the story happens.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1322,7 +1322,7 @@
       "The bowl is blue"
     ],
     "correct": "How to feed a dog",
-    "fact": "The main idea is what the page is mostly about. This page is mostly about feeding a dog, so the main idea is How to feed a dog.",
+    "fact": "The main idea is what the page is mostly about. This page is mostly about feeding a dog, so the main idea is how to feed a dog.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1338,7 +1338,7 @@
       "Cats have fur."
     ],
     "correct": "Dogs are the best pets.",
-    "fact": "An opinion tells what someone thinks. Dogs are the best pets. That sentence is an opinion because it uses the word best. The other sentences can be checked, so they are facts.",
+    "fact": "An opinion tells what someone thinks and cannot be checked. Dogs are the best pets is that kind of sentence. The other three sentences can be checked, so they are facts.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"

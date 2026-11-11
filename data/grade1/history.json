@@ -21,12 +21,12 @@
     "type": "multiple",
     "options": [
       "Decide if laws were followed fairly",
-      "plant gardens",
-      "paint houses",
-      "sell tickets"
+      "Plant gardens",
+      "Paint houses",
+      "Sell tickets"
     ],
     "correct": "Decide if laws were followed fairly",
-    "fact": "Courts help settle disagreements using laws — Decide if laws were followed fairly.",
+    "fact": "Courts help decide if laws were followed fairly.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
@@ -100,10 +100,10 @@
     "question": "Thanksgiving is a time to…",
     "type": "multiple",
     "options": [
-      "wear costumes",
-      "hide eggs",
+      "Wear costumes",
+      "Hide eggs",
       "Give thanks",
-      "plant trees"
+      "Plant trees"
     ],
     "correct": "Give thanks",
     "fact": "Thanksgiving is a U.S. holiday when people give thanks and often share a meal with family.",
@@ -571,8 +571,8 @@
       "The months"
     ],
     "correct": "The 13 original colonies",
-    "fact": "The 13 original colonies declared independence from Britain in 1776 and later became the first U.S. states.",
-    "wrongFact": "The 13 stripes stand for the 13 original colonies.",
+    "fact": "The 13 stripes on the flag stand for the 13 original colonies.",
+    "wrongFact": "The stars stand for the 50 states. The stripes stand for the 13 original colonies.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "holidays"
@@ -582,10 +582,10 @@
     "question": "Who delivers letters?",
     "type": "multiple",
     "options": [
-      "chefs",
-      "firefighters",
+      "Chefs",
+      "Firefighters",
       "Mail carriers",
-      "astronauts"
+      "Astronauts"
     ],
     "correct": "Mail carriers",
     "fact": "Mail carriers pick up and deliver letters and packages to homes and businesses.",
@@ -678,12 +678,12 @@
     "question": "Freedom of speech means…",
     "type": "multiple",
     "options": [
-      "A sports score",
-      "People can share ideas respectfully",
+      "People must stay quiet",
+      "People may share ideas",
       "The government picks every word people say",
-      "A weather report"
+      "Only leaders may talk"
     ],
-    "correct": "People can share ideas respectfully",
+    "correct": "People may share ideas",
     "fact": "Freedom of speech means people may share ideas without the government choosing their words.",
     "difficulty": 2,
     "tier": "onlevel",
@@ -908,15 +908,15 @@
       "Only a new student"
     ],
     "correct": "Teachers and students together",
-    "fact": "Classroom rules help us stay safe and be fair.",
-    "wrongFact": "Teachers and students make many classroom rules together.",
+    "fact": "Teachers and students make many classroom rules together.",
+    "wrongFact": "Classroom rules help us stay safe and be fair.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "g1-hist-058",
-    "question": "Which line on a globe do we learn about?",
+    "question": "What do we call the line around the middle of a globe?",
     "type": "multiple",
     "options": [
       "The equator",
@@ -935,10 +935,10 @@
     "question": "Who helps when you are sick?",
     "type": "multiple",
     "options": [
-      "builders",
-      "librarians",
+      "Builders",
+      "Librarians",
       "Doctors and nurses",
-      "pilots"
+      "Pilots"
     ],
     "correct": "Doctors and nurses",
     "fact": "Doctors and nurses help when you are sick by checking symptoms and giving care.",

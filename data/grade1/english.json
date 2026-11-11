@@ -462,7 +462,7 @@
       "Boxies"
     ],
     "correct": "Boxes",
-    "fact": "Plurals often add -s/-es, but some words change form — Boxes.",
+    "fact": "Box ends with x, so the plural adds -es. Boxes means more than one box.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -582,16 +582,16 @@
   },
   {
     "id": "g1-eng-037",
-    "question": "Which word is a proper name?",
+    "question": "Which name should start with a capital letter?",
     "type": "multiple",
     "options": [
-      "Sam",
+      "sam",
       "dog",
       "boy",
       "city"
     ],
-    "correct": "Sam",
-    "fact": "Sam is a proper name. A proper name starts with a capital letter.",
+    "correct": "sam",
+    "fact": "Sam is a person's name, so it starts with a capital S. Dog, boy, and city are ordinary words.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -839,16 +839,16 @@
   },
   {
     "id": "g1-eng-053",
-    "question": "Which word is a proper name of a place?",
+    "question": "Which place name should start with a capital letter?",
     "type": "multiple",
     "options": [
       "river",
       "city",
-      "Florida",
+      "florida",
       "state"
     ],
-    "correct": "Florida",
-    "fact": "Florida is the proper name of a place. It starts with a capital F.",
+    "correct": "florida",
+    "fact": "Florida is the name of a place, so it starts with a capital F. River, city, and state are ordinary words.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "sentences"
@@ -1233,14 +1233,14 @@
       "I likes apples."
     ],
     "correct": "I like apples.",
-    "fact": "I like apples. uses the word I. Me is not that word, and I likes does not match one person.",
+    "fact": "I like apples uses the word I. Me is not that word, and I likes does not match one person.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g1-eng-078",
-    "question": "Which word is opposite of “big”?",
+    "question": "Which word is the opposite of “big”?",
     "type": "multiple",
     "options": [
       "Huge",
