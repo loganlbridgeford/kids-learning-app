@@ -674,7 +674,7 @@
   },
   {
     "id": "g2-eng-044",
-    "question": "___ coats are warm. (belonging)",
+    "question": "Which word shows belonging in this sentence: ___ coats are warm.",
     "type": "multiple",
     "options": [
       "There",
@@ -683,7 +683,7 @@
       "They"
     ],
     "correct": "Their",
-    "fact": "Their shows possession: their coats = the coats that belong to them.",
+    "fact": "Their shows belonging. Their coats means the coats that belong to them.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
@@ -722,7 +722,7 @@
   },
   {
     "id": "g2-eng-047",
-    "question": "___ going to the store. (they are)",
+    "question": "Which word means they are in this sentence: ___ going to the store.",
     "type": "multiple",
     "options": [
       "Theyr",
@@ -731,7 +731,7 @@
       "Their"
     ],
     "correct": "They’re",
-    "fact": "They’re = they are. If you can swap in “they are,” you want they’re, not their or there.",
+    "fact": "They’re means they are. If you can swap in “they are,” you want they’re, not their or there.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
@@ -1140,7 +1140,7 @@
   },
   {
     "id": "g2-eng-074",
-    "question": "Contraction for do not?",
+    "question": "What is the contraction for do not?",
     "type": "multiple",
     "options": [
       "don’t",
