@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createAccess, bridgeForWindow } from '../js/access.js';
 import {
   bannerText,
+  createChargeSessionId,
   decide,
   familyPresentation,
   grandfatherUnlocks,
@@ -125,6 +126,25 @@ const first = decide({
 });
 assert(first.outcome === 'show', 'first school key shows');
 assert(JSON.stringify(first.quota.chargedKeys) === JSON.stringify(['quiz:1:0']), 'first school key is stored');
+
+const reloaded = decide({
+  access: locked,
+  quota: first.quota,
+  today,
+  presentation: { lane: 'school', chargeKey: 'quiz:another-session:0' },
+});
+assert(reloaded.outcome === 'show', 'question 0 of a new quiz still shows');
+assert(reloaded.quota.chargedKeys.length === 2, 'a new quiz charges question 0 again');
+const sameQuestion = decide({
+  access: locked,
+  quota: reloaded.quota,
+  today,
+  presentation: { lane: 'school', chargeKey: 'quiz:another-session:0' },
+});
+assert(sameQuestion.quota.chargedKeys.length === 2, 'the same question is not charged twice');
+
+const sessionIds = new Set(Array.from({ length: 30 }, () => createChargeSessionId()));
+assert(sessionIds.size === 30, 'each quiz and family night gets its own charge id');
 
 const entitledFull = decide({
   access: { entitled: true, originalAppVersion: null },
@@ -511,5 +531,13 @@ assert(projectText.includes('IPHONEOS_DEPLOYMENT_TARGET = 16.0;') === true, 'the
 assert(projectText.includes('IPHONEOS_DEPLOYMENT_TARGET = 15.0;') === false, 'the app target is not iOS 15');
 const pluginPackage = fs.readFileSync(path.join(root, 'packages/unlock/Package.swift'), 'utf8');
 assert(pluginPackage.includes('.iOS(.v16)') === true, 'the unlock package requires iOS 16');
+
+const cssText = fs.readFileSync(path.join(root, 'css/styles.css'), 'utf8');
+const htmlText = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const dialogZ = cssText.match(/#app-dialog\s*\{[^}]*z-index:\s*(\d+)/);
+const paywallAt = htmlText.indexOf('id="unlock-paywall-modal"');
+const paywallZ = htmlText.slice(paywallAt, paywallAt + 180).match(/z-\[(\d+)\]/);
+assert(dialogZ && paywallZ && Number(dialogZ[1]) > Number(paywallZ[1]), 'an unlock alert stacks above the paywall');
+assert(/#unlock-restore\s*\{[^}]*min-height:\s*44px/.test(cssText), 'restore stays a 44px tap target');
 
 console.log('access rules ok');

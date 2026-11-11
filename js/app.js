@@ -84,6 +84,7 @@ import {
   SESSION_QUESTION_COUNT,
   RECENT_MEMORY_SIZE,
   answersMatch,
+  answerClosingPeriod,
 } from './quiz-engine.js?v=5.3.1';
 import { textForSpeech, choiceSpeechLabel, speakBibleReference, browserSpeechStartMode } from './speech-utils.js?v=5.3.1';
 import {
@@ -93,7 +94,13 @@ import {
   familyPresentation,
   quizChargeKey,
   familyChargeKey,
+  createChargeSessionId,
 } from './access.js?v=5.3.1';
+import {
+  recordAnsweredQuestion,
+  requestNativeReview,
+  reviewAtBreak,
+} from './review-prompt.js?v=5.3.1';
 import {
   playFightCelebration,
   highestStageFromEvents,
@@ -129,7 +136,6 @@ const UNLOCKS_BY_ID = Object.fromEntries(
   UNLOCKS.map(u => [u.id, `${u.minStars}★`])
 );
 let familyNight = null;
-let familyNightSerial = 0;
 let parentGateIntent = null;
 
 // Temporary values while creating a profile
@@ -267,8 +273,7 @@ const AVATARS = [
 ];
 
 function nextFamilyNightId() {
-  familyNightSerial += 1;
-  return `night-${familyNightSerial}`;
+  return createChargeSessionId();
 }
 
 const injectedUnlockBridge = window.__lqUnlockBridge;
@@ -1254,6 +1259,42 @@ window.openTestLab = async function(skipGate) {
   }
 };
 
+function noteAnsweredQuestion() {
+  const prev = state.reviewPrompt;
+  const next = recordAnsweredQuestion(prev);
+  state.reviewPrompt = next;
+  if (prev && next.answered === prev.answered && next.asked === !!prev.asked) return;
+  saveState(state);
+}
+
+function reviewGateIsOpen() {
+  return ['lab-parent-gate-modal', 'unlock-paywall-modal'].some((id) => {
+    const el = document.getElementById(id);
+    return !!el && !el.classList.contains('hidden');
+  });
+}
+
+function offerReviewAtBreak() {
+  const decision = reviewAtBreak(state.reviewPrompt, reviewGateIsOpen());
+  state.reviewPrompt = decision.record;
+  if (!decision.ask) return;
+  saveState(state);
+  void requestNativeReview(nativeReviewRequest());
+}
+
+function nativeReviewRequest() {
+  const injected = window.__lqReviewBridge;
+  if (injected && typeof injected.requestReview === 'function') {
+    return () => injected.requestReview();
+  }
+  const cap = window.Capacitor;
+  const native = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() === true);
+  if (!native || typeof cap.registerPlugin !== 'function') return null;
+  const plugin = cap.registerPlugin('InAppReview');
+  if (!plugin || typeof plugin.requestReview !== 'function') return null;
+  return () => plugin.requestReview();
+};
+
 function hideParentGate() {
   const modal = document.getElementById('lab-parent-gate-modal');
   if (modal) {
@@ -2029,6 +2070,7 @@ function renderProfileBar() {
       </div>
       <button type="button" onclick="openManageModal()"
               class="manage-open-btn"
+              aria-label="Manage profiles"
               title="Manage profiles">
         <i class="fa-solid fa-sliders"></i><span class="manage-open-label"> Manage</span>
       </button>
@@ -2977,6 +3019,7 @@ let quizStartToken = 0;
 
 async function startQuiz(mode, options = {}) {
   const token = ++quizStartToken;
+  const chargeSession = createChargeSessionId();
   if (quizEngine) {
     quizEngine.abort();
     quizEngine = null;
@@ -3077,7 +3120,7 @@ async function startQuiz(mode, options = {}) {
     timeLimitPerQuestion: currentTestTimerMs,
     onQuestion: (payload) => {
       if (token !== quizStartToken) return;
-      handleNewQuestion(payload);
+      handleNewQuestion(payload, chargeSession);
     },
     onAnswer: (payload) => {
       if (token !== quizStartToken) return;
@@ -3159,10 +3202,10 @@ window.startMissedPracticeFromHome = async function() {
   await startMissedPractice();
 };
 
-function handleNewQuestion(payload) {
+function handleNewQuestion(payload, chargeSession) {
   stopSpeech();
   access.presentQuestion(
-    quizPresentation(currentGrade, quizChargeKey(quizStartToken, payload.index)),
+    quizPresentation(currentGrade, quizChargeKey(chargeSession, payload.index)),
     () => paintQuizQuestion(payload),
   );
 }
@@ -3343,6 +3386,7 @@ function showSchoolWhy(factEl, question) {
 }
 
 function handleAnswer({ question, isCorrect, fact, points, score, selected }) {
+  noteAnsweredQuestion();
   const feedback = document.getElementById('quiz-feedback');
   const feedbackText = document.getElementById('quiz-feedback-text');
   const factEl = document.getElementById('quiz-fact');
@@ -3361,10 +3405,10 @@ function handleAnswer({ question, isCorrect, fact, points, score, selected }) {
       document.getElementById('quiz-current-score').textContent = score;
     }
   } else if (selected == null) {
-    feedbackText.innerHTML = `<span class="text-red-500">Time’s up! The correct answer is <strong>${formatQuizHtml(question.correct)}</strong>.</span>`;
+    feedbackText.innerHTML = `<span class="text-red-500">Time’s up! The correct answer is <strong>${formatQuizHtml(question.correct)}</strong>${answerClosingPeriod(question.correct)}</span>`;
     playQuizSound('wrong');
   } else {
-    feedbackText.innerHTML = `<span class="text-red-500">Not quite. The correct answer is <strong>${formatQuizHtml(question.correct)}</strong>.</span>`;
+    feedbackText.innerHTML = `<span class="text-red-500">Not quite. The correct answer is <strong>${formatQuizHtml(question.correct)}</strong>${answerClosingPeriod(question.correct)}</span>`;
     playQuizSound('wrong');
   }
 
@@ -3826,6 +3870,7 @@ function showResultsModal({
     void celebrateEl.offsetWidth;
     celebrateEl.classList.add('star-burst');
   }
+  offerReviewAtBreak();
 }
 
 window.closeResultsModal = async function() {
@@ -4201,6 +4246,7 @@ window.submitFamilyNightAnswer = function(choice) {
   const deck = familyNightDeck(player);
   const q = deck[familyNight.qIndex];
   if (!q) return;
+  noteAnsweredQuestion();
   const leftover = familyNight.remainingMs ?? 0;
   player.timeMs = (player.timeMs || 0) + (FAMILY_NIGHT_TIMER_MS - leftover);
   const ok = choice != null && answersMatch(choice, q.correct, q);
@@ -4328,6 +4374,7 @@ function finishFamilyNight() {
     confetti.classList.add('active');
   }
   if (typeof playQuizSound === 'function') playQuizSound('complete');
+  offerReviewAtBreak();
 }
 
 window.closeFamilyNightResults = function() {
