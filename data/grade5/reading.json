@@ -4,10 +4,10 @@
     "question": "A fox and a hen talk through the tale, and the last line states the lesson, Tell the truth. Every important detail is written in the lines above. What kind of tale often has animal characters and a lesson?",
     "type": "multiple",
     "options": [
-      "A sports score",
-      "A photo caption only",
+      "A biography",
+      "A news article",
       "A fable",
-      "A bus map"
+      "A science report"
     ],
     "correct": "A fable",
     "fact": "A fable often uses animal characters to teach a moral. The last line is that lesson. The information written in the passage supports this answer.",
@@ -183,7 +183,7 @@
       "A caption",
       "A symbol of not being free",
       "A rhyme",
-      "A true field guide"
+      "A simile"
     ],
     "correct": "A symbol of not being free",
     "fact": "Symbolism lets an object stand for a bigger idea. The cage stands for a lack of freedom. The important details written in the passage support this answer.",
@@ -247,7 +247,7 @@
       "A cast list",
       "A glossary",
       "A rhyme scheme",
-      "A blank page"
+      "An index"
     ],
     "correct": "A glossary",
     "fact": "A glossary is a list of key words and meanings, often at the back of a book. The important details written in the passage support this answer.",
@@ -273,16 +273,16 @@
   },
   {
     "id": "g5-read-019",
-    "question": "The page says a week has 7 days, and that can be checked on a calendar, and it also says cake is the best food, which is only a taste. The passage supplies the information, detail by detail. Which line is a fact?",
+    "question": "The page says a triangle has 3 sides, and that can be checked, and it also says summer is the best season, which is a judgment. The passage supplies the information, detail by detail. Which line is a fact?",
     "type": "multiple",
     "options": [
+      "Summer is the best season",
       "Recess should be longer",
-      "Cake is the best food",
       "Blue is the prettiest",
-      "A week has 7 days"
+      "A triangle has 3 sides"
     ],
-    "correct": "A week has 7 days",
-    "fact": "A fact can be proved or checked. A week has 7 days. Calling cake the best is an opinion. The important details written in the passage support this answer.",
+    "correct": "A triangle has 3 sides",
+    "fact": "A fact can be proved or checked. A triangle has 3 sides. Calling summer the best is an opinion.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -314,7 +314,7 @@
       "Kites are always red"
     ],
     "correct": "Friends tell the truth",
-    "fact": "The main idea can be a lost kite. The theme is the bigger lesson: friends tell the truth. The information written in the passage supports this answer.",
+    "fact": "The theme is the bigger lesson of the story. In this story, friends tell the truth.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -481,16 +481,16 @@
   },
   {
     "id": "g5-read-035",
-    "question": "A fox and a hen talk through the tale, and the last line states the lesson, Tell the truth. The passage already includes the important information. What kind of tale often has animal characters and a lesson?",
+    "question": "A crow and a pitcher are in a made-up tale, and the last line states the lesson, Keep trying. The passage already includes the important information. What kind of tale often has animal characters and a lesson?",
     "type": "multiple",
     "options": [
-      "A word list",
+      "A diary",
       "A fable",
-      "A sports score",
-      "A photo caption only"
+      "A history article",
+      "A play about a real soldier"
     ],
     "correct": "A fable",
-    "fact": "A fable often uses animal characters to teach a moral. The last line is that lesson. The important details written in the passage support this answer.",
+    "fact": "A fable often uses animal characters to teach a moral. The last line is that lesson.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -548,10 +548,10 @@
     "question": "The lines are short, and the end sounds match: cat, hat, sat, and it is not written as a normal paragraph. The passage already includes the important information. What is this kind of writing often known for?",
     "type": "multiple",
     "options": [
-      "A pie chart",
+      "Long paragraphs that do not rhyme",
       "Rhyme and short lines",
-      "A cast list",
-      "A bus ticket"
+      "A story told as a news report",
+      "Lines with no matching end sounds"
     ],
     "correct": "Rhyme and short lines",
     "fact": "Poetry often uses rhyme, rhythm, and line breaks. These line ends rhyme. The important details written in the passage support this answer.",
@@ -625,7 +625,7 @@
   },
   {
     "id": "g5-read-045",
-    "question": "A photo shows a nest, and the line under it says, This nest is in an oak, and the line sits with the photo, not in the story. Every important detail is written in the lines above. What does that line do?",
+    "question": "A photo shows a bridge, and the line under it says, This bridge crosses the river, and the line sits with the photo, not in the story. Every important detail is written in the lines above. What does that line do?",
     "type": "multiple",
     "options": [
       "It hides the photo",
@@ -634,7 +634,7 @@
       "It is the title of the book"
     ],
     "correct": "It tells about the photo",
-    "fact": "A caption explains a photo, map, or diagram. This caption says the nest is in an oak. The information written in the passage supports this answer.",
+    "fact": "A caption explains a photo, map, or diagram. This caption says the bridge crosses the river.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -673,16 +673,16 @@
   },
   {
     "id": "g5-read-048",
-    "question": "The page says a week has 7 days, and that can be checked on a calendar, and it also says cake is the best food, which is only a taste. The passage already includes the important information. Which line is a fact?",
+    "question": "The page says ice is frozen water, and that can be checked, and it also says dogs are nicer than cats, which is a judgment. The passage already includes the important information. Which line is a fact?",
     "type": "multiple",
     "options": [
-      "Blue is the prettiest",
-      "A week has 7 days",
       "Dogs are nicer than cats",
+      "Ice is frozen water",
+      "Cake is the best food",
       "Recess should be longer"
     ],
-    "correct": "A week has 7 days",
-    "fact": "A fact can be proved or checked. A week has 7 days. Calling cake the best is an opinion. The important details written in the passage support this answer.",
+    "correct": "Ice is frozen water",
+    "fact": "A fact can be proved or checked. Ice is frozen water. Saying dogs are nicer is an opinion.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -790,8 +790,8 @@
     "options": [
       "Chronological",
       "Alphabetical",
-      "A rhyme",
-      "A cast list"
+      "Reverse time order",
+      "No set order"
     ],
     "correct": "Chronological",
     "fact": "Chronological order is time order. 1776 comes before 1787, and 1787 comes before 1789.",
@@ -801,16 +801,16 @@
   },
   {
     "id": "g5-read-058",
-    "question": "A poster says, Come to the park cleanup, and it gives three reasons to help, and it wants the reader to act. The important details are already written in the passage. What is the writer trying to do?",
+    "question": "A poster says, Bring a can for the food drive, and it gives three reasons to give. It wants the reader to act. The important details are already written in the passage. What is the writer trying to do?",
     "type": "multiple",
     "options": [
-      "Get people to help",
-      "Tell a joke about goats",
-      "List owl facts only",
-      "Teach a rhyme"
+      "Get people to give food",
+      "Describe how a park looks",
+      "Tell a funny story",
+      "Teach a spelling rule"
     ],
-    "correct": "Get people to help",
-    "fact": "Persuasive text gives reasons so the reader will agree or act. This poster wants people to help. The information written in the passage supports this answer.",
+    "correct": "Get people to give food",
+    "fact": "Persuasive text gives reasons so the reader will agree or act. This poster wants people to give food.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -945,16 +945,16 @@
   },
   {
     "id": "g5-read-068",
-    "question": "First Eli planted a seed by the step, and next the rain came, and then a sprout showed. Those events make the story. The passage supplies the information, detail by detail. Keep your eyes on this passage. What is the plot?",
+    "question": "First Maya planted a bulb in a pot, and next she set the pot in the sun, and then a green shoot showed. Those events make the story. The passage supplies the information, detail by detail. What is the plot?",
     "type": "multiple",
     "options": [
       "The name of the shop",
       "Only the title of the book",
       "The color of the cover",
-      "Eli planted a seed, rain came, and a sprout showed"
+      "Maya planted a bulb, set it in the sun, and a shoot showed"
     ],
-    "correct": "Eli planted a seed, rain came, and a sprout showed",
-    "fact": "The plot is the chain of events. Planting, rain, and the sprout are the plot. The important details written in the passage support this answer.",
+    "correct": "Maya planted a bulb, set it in the sun, and a shoot showed",
+    "fact": "The plot is the chain of events. Planting, sun, and the shoot are the plot.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1009,7 +1009,7 @@
   },
   {
     "id": "g5-read-072",
-    "question": "A photo shows a nest, and the line under it says, This nest is in an oak, and the line sits with the photo, not in the story. The important details are already written in the passage. What does that line do?",
+    "question": "A photo shows a hen, and the line under it says, This hen lives in the barn, and the line sits with the photo, not in the story. The important details are already written in the passage. What does that line do?",
     "type": "multiple",
     "options": [
       "It tells about the photo",
@@ -1018,7 +1018,7 @@
       "It hides the photo"
     ],
     "correct": "It tells about the photo",
-    "fact": "A caption explains a photo, map, or diagram. This caption says the nest is in an oak. The information written in the passage supports this answer.",
+    "fact": "A caption explains a photo, map, or diagram. This caption says the hen lives in the barn.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1093,9 +1093,9 @@
     "type": "multiple",
     "options": [
       "A rhyme scheme",
-      "A blank page",
+      "An index",
       "A glossary",
-      "The cover art"
+      "A table of contents"
     ],
     "correct": "A glossary",
     "fact": "A glossary is a list of key words and meanings, often at the back of a book. The information written in the passage supports this answer.",
@@ -1121,16 +1121,16 @@
   },
   {
     "id": "g5-read-080",
-    "question": "The book tells the true life of a pilot, from childhood to the first flight, and Ruth wrote it. The pilot did not. The passage already includes the important information. Keep your eyes on this passage. What kind of book is it?",
+    "question": "The book tells the true life of a nurse, from childhood to the first day at the hospital, and Ruth wrote it. The nurse did not. The passage already includes the important information. What kind of book is it?",
     "type": "multiple",
     "options": [
-      "A story the pilot wrote",
+      "A story the nurse wrote",
       "A biography",
       "A joke book",
-      "A blank notebook"
+      "A book of riddles"
     ],
     "correct": "A biography",
-    "fact": "A biography is a life story written by another person. Ruth wrote this one. The important details written in the passage support this answer.",
+    "fact": "A biography is a life story written by another person. Ruth wrote this one.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1185,7 +1185,7 @@
   },
   {
     "id": "g5-read-084",
-    "question": "The story is moving through today when it pauses and shows a day from last year, and then it returns to now. The passage already includes the important information. What is that part?",
+    "question": "The story is moving through the game when it pauses and shows the morning practice, and then it returns to the game. The passage already includes the important information. What is that part?",
     "type": "multiple",
     "options": [
       "A new character with no past",
@@ -1194,7 +1194,7 @@
       "A prediction only"
     ],
     "correct": "A flashback",
-    "fact": "A flashback leaves the present to show an earlier time, then the story can return to now. The important details written in the passage support this answer.",
+    "fact": "A flashback leaves the present to show an earlier time, then the story can return to now.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1217,16 +1217,16 @@
   },
   {
     "id": "g5-read-086",
-    "question": "The wind whispered in the pines, and the leaves danced down the road, and wind cannot really whisper. The passage supplies the information, detail by detail. What human action did the writer give the wind?",
+    "question": "The old house groaned in the wind, and a house cannot really groan. The passage supplies the information, detail by detail. What human action did the writer give the house?",
     "type": "multiple",
     "options": [
-      "A person shut the door",
-      "It was a pine",
-      "The road was long",
-      "It whispered"
+      "It groaned",
+      "It was old",
+      "The wind was strong",
+      "The night was dark"
     ],
-    "correct": "It whispered",
-    "fact": "Personification gives human traits to something that is not human. Whispering is a human action. The important details written in the passage support this answer.",
+    "correct": "It groaned",
+    "fact": "Personification gives human traits to something that is not human. Groaning is a human action.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -1316,10 +1316,10 @@
     "question": "This old tale is make-believe, and it has a wish and a castle. A surprise helper comes at the hard moment. Every important detail is written in the lines above. What does this kind of tale often have?",
     "type": "multiple",
     "options": [
-      "A spelling test",
-      "A blank index",
+      "A true list of kings",
+      "A news report",
       "A wish and a helper",
-      "A list of real kings only"
+      "A biography of a real person"
     ],
     "correct": "A wish and a helper",
     "fact": "Fairy tales are old make-believe stories that often include a wish, magic, or a helper. The information written in the passage supports this answer.",
@@ -1329,16 +1329,16 @@
   },
   {
     "id": "g5-read-093",
-    "question": "The page lists steps to feed a dog: get the bowl, add food, and set it down, and it does not tell a joke or ask you to buy anything. The passage already includes the important information. Answer from this passage alone. Why did the writer write it?",
+    "question": "The page lists steps to wash a dog: wet the coat, add soap, rinse, and dry. It does not tell a joke. The passage already includes the important information. Why did the writer write it?",
     "type": "multiple",
     "options": [
       "To tell a joke only",
-      "To teach facts",
+      "To explain how to wash a dog",
       "To hide the steps",
       "To rhyme"
     ],
-    "correct": "To teach facts",
-    "fact": "The purpose to inform is to teach or explain. These steps explain how to feed a dog. The important details written in the passage support this answer.",
+    "correct": "To explain how to wash a dog",
+    "fact": "The purpose to inform is to teach or explain. These steps explain how to wash a dog.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1393,13 +1393,13 @@
   },
   {
     "id": "g5-read-097",
-    "question": "The guide says the trail is short, and however, the next line says the walk took all day. The passage already includes the important information. What is that next line doing?",
+    "question": "The guide says the trail is short. However, the next line says the walk took all day. The passage already includes the important information. What is that next line doing?",
     "type": "multiple",
     "options": [
-      "Naming the author",
+      "Saying the trail is short again",
       "Showing a difference",
-      "Ending the book",
-      "Listing page numbers"
+      "Giving the steps in time order",
+      "Describing how the trail looks"
     ],
     "correct": "Showing a difference",
     "fact": "However, but, and yet signal contrast. The next line limits the idea that the trail is short. The important details written in the passage support this answer.",
@@ -1473,16 +1473,16 @@
   },
   {
     "id": "g5-read-103",
-    "question": "Jonah wrote the chapters, and Hugo drew every picture, including the hen on the cover. The passage supplies the information, detail by detail. Answer from this passage alone. Who is the illustrator?",
+    "question": "Priya wrote the chapters, and Owen drew every picture, including the fox on the cover. The passage supplies the information, detail by detail. Who is the illustrator?",
     "type": "multiple",
     "options": [
       "The book spine",
-      "Jonah",
+      "Priya",
       "The printer only",
-      "Hugo"
+      "Owen"
     ],
-    "correct": "Hugo",
-    "fact": "The illustrator creates the pictures. Hugo drew them, and Jonah wrote the words. The important details written in the passage support this answer.",
+    "correct": "Owen",
+    "fact": "The illustrator creates the pictures. Owen drew them, and Priya wrote the words.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -1585,16 +1585,16 @@
   },
   {
     "id": "g5-read-111",
-    "question": "Page after page, the story follows Jonah, and a bird sings once and flies off, and then the story goes back to Jonah. The important details are already written in the passage. Stay with these lines. Who is the main character?",
+    "question": "Page after page, the story follows Ruth, and a bell rings once and is still, and then the story goes back to Ruth. The important details are already written in the passage. Who is the main character?",
     "type": "multiple",
     "options": [
-      "Jonah",
-      "The bird",
+      "Ruth",
+      "The bell",
       "The day",
       "The author"
     ],
-    "correct": "Jonah",
-    "fact": "The main character is the person the story follows most. This story follows Jonah, not the bird. The information written in the passage supports this answer.",
+    "correct": "Ruth",
+    "fact": "The main character is the person the story follows most. This story follows Ruth, not the bell.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -1777,16 +1777,16 @@
   },
   {
     "id": "g5-read-123",
-    "question": "Caleb came in dripping, and puddles sat on the step, and the page never says the word rain. The passage already includes the important information. Keep your eyes on this passage. What can you tell from the clues?",
+    "question": "Ivy came in with wet hair, and coats dripped in the hall, and the page never says the word rain. The passage already includes the important information. What can you tell from the clues?",
     "type": "multiple",
     "options": [
-      "Caleb is a fish",
+      "Ivy forgot a coat",
       "It rained",
-      "The step is new",
+      "The hall is new",
       "There is no water"
     ],
     "correct": "It rained",
-    "fact": "An inference uses clues plus what you know. Drips and puddles mean it rained, even though the page did not say so. The important details written in the passage support this answer.",
+    "fact": "An inference uses clues plus what you know. Wet hair and dripping coats mean it rained, even though the page did not say so.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1825,16 +1825,16 @@
   },
   {
     "id": "g5-read-129",
-    "question": "The cover lists Eli as the person who wrote the words, and Nora drew the pictures and did not write the chapters. The passage supplies the information, detail by detail. Nothing outside these lines matters. Who is the author?",
+    "question": "The cover lists Caleb as the person who wrote the words, and Ivy drew the pictures and did not write the chapters. The passage supplies the information, detail by detail. Who is the author?",
     "type": "multiple",
     "options": [
       "The reader",
-      "Nora",
+      "Ivy",
       "The cover itself",
-      "Eli"
+      "Caleb"
     ],
-    "correct": "Eli",
-    "fact": "The author writes the text. The illustrator makes the pictures. Eli is the author. The important details written in the passage support this answer.",
+    "correct": "Caleb",
+    "fact": "The author writes the text. The illustrator makes the pictures. Caleb is the author.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -1860,8 +1860,8 @@
     "question": "Ivy reads about a boat that sails through the sky and talks, and that could not happen in real life. The passage supplies the information, detail by detail. What kind of story is it?",
     "type": "multiple",
     "options": [
-      "A map of a real town",
-      "A bus schedule",
+      "A realistic story",
+      "A biography",
       "A true news story",
       "Fantasy"
     ],
@@ -1905,32 +1905,32 @@
   },
   {
     "id": "g5-read-136",
-    "question": "One story is about a lost dog in town, and another is about a lost hat at camp. The events differ, but in both a friend helps. The passage supplies the information, detail by detail. Keep your eyes on this passage. What theme do they share?",
+    "question": "One story is about a torn coat at school, and another is about a broken kite at the park. The events differ, but in both a friend shares. The passage supplies the information, detail by detail. What theme do they share?",
     "type": "multiple",
     "options": [
       "The same page count",
-      "The same dog",
-      "The same hat",
-      "Friends help"
+      "The same coat",
+      "The same kite",
+      "Friends share"
     ],
-    "correct": "Friends help",
-    "fact": "The same theme can sit inside different plots. Both stories develop the idea that friends help. The important details written in the passage support this answer.",
+    "correct": "Friends share",
+    "fact": "The same theme can sit inside different plots. Both stories develop the idea that friends share.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g5-read-137",
-    "question": "Jonah has a red cup and Caleb has a blue cup, and the colors differ, but both cups hold milk. The important details are already written in the passage. Stay with these lines. How are the cups alike?",
+    "question": "Jonah has a small pail and Caleb has a big pail, and the sizes differ, but both pails hold water. The important details are already written in the passage. How are the pails alike?",
     "type": "multiple",
     "options": [
-      "Both hold milk",
-      "Both cups are red",
-      "Both cups are empty",
-      "Both cups are hats"
+      "Both hold water",
+      "Both pails are small",
+      "Both pails are empty",
+      "Both pails are the same size"
     ],
-    "correct": "Both hold milk",
-    "fact": "Comparing means finding likenesses. Both cups hold milk, even though the colors differ. The information written in the passage supports this answer.",
+    "correct": "Both hold water",
+    "fact": "Comparing means finding likenesses. Both pails hold water, even though the sizes differ.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -1953,16 +1953,16 @@
   },
   {
     "id": "g5-read-139",
-    "question": "Most of the page tells how to feed a hen, step by step, and one line only says the hen is brown. Every important detail is written in the lines above. What is the main idea?",
+    "question": "Most of the page tells how to plant beans, step by step, and one line only says the pot is red. Every important detail is written in the lines above. What is the main idea?",
     "type": "multiple",
     "options": [
       "The author lives on a hill",
-      "Hens can sing",
-      "How to feed a hen",
-      "The hen is brown"
+      "Beans can sing",
+      "How to plant beans",
+      "The pot is red"
     ],
-    "correct": "How to feed a hen",
-    "fact": "The main idea is the most important point. The brown hen is a detail. The page is mostly about how to feed a hen. The information written in the passage supports this answer.",
+    "correct": "How to plant beans",
+    "fact": "The main idea is the most important point. The red pot is a detail. The page is mostly about how to plant beans.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -2033,16 +2033,16 @@
   },
   {
     "id": "g5-read-145",
-    "question": "Owen meets the word creek and turns to the list at the back of the book, and the list says, creek: a small stream. The passage already includes the important information. Stay with these lines. What is that list?",
+    "question": "Ruth meets the word marsh and turns to the list at the back of the book, and the list says, marsh: soft wet land. The passage already includes the important information. What is that list?",
     "type": "multiple",
     "options": [
       "A cast list",
       "A glossary",
       "A rhyme scheme",
-      "A blank page"
+      "An index"
     ],
     "correct": "A glossary",
-    "fact": "A glossary is a list of key words and meanings, often at the back of a book. The important details written in the passage support this answer.",
+    "fact": "A glossary is a list of key words and meanings, often at the back of a book.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "mixed"
@@ -2081,16 +2081,16 @@
   },
   {
     "id": "g5-read-148",
-    "question": "The readers see a sign that the bridge is out, and the rider in the story does not see it and rides on. Every important detail is written in the lines above. This passage is the whole text. What is that gap called?",
+    "question": "The readers see a loose wheel on the wagon, and the driver in the story does not see it and drives on. Every important detail is written in the lines above. What is that gap called?",
     "type": "multiple",
     "options": [
-      "The bridge is new and safe",
-      "A rhyme scheme",
+      "The wheel is new and safe",
+      "A flashback",
       "Dramatic irony",
-      "The rider knows more than the readers"
+      "The driver knows more than the readers"
     ],
     "correct": "Dramatic irony",
-    "fact": "Dramatic irony is the gap between what the audience knows and what a character knows. The information written in the passage supports this answer.",
+    "fact": "Dramatic irony is the gap between what the audience knows and what a character knows.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2129,16 +2129,16 @@
   },
   {
     "id": "g5-read-151",
-    "question": "One chapter says, I lost my hat, so a character is telling it, and a later chapter says, She lost her hat, and the teller is outside the story. The important details are already written in the passage. Answer from this passage alone. What changes?",
+    "question": "One chapter says, I found the key, so a character is telling it, and a later chapter says, He found the key, and the teller is outside the story. The important details are already written in the passage. What changes?",
     "type": "multiple",
     "options": [
       "Who is telling the story",
-      "The color of the hat",
+      "The color of the key",
       "The page size",
       "The font"
     ],
     "correct": "Who is telling the story",
-    "fact": "Point of view is who tells the story. First person uses I. Third person uses he, she, or they. That choice changes what readers know. The information written in the passage supports this answer.",
+    "fact": "Point of view is who tells the story. First person uses I. Third person uses he, she, or they.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "mixed"
@@ -2149,9 +2149,9 @@
     "type": "multiple",
     "options": [
       "Alliteration",
-      "A caption",
-      "A glossary",
-      "A barcode"
+      "Rhyme",
+      "Repetition",
+      "Rhythm"
     ],
     "correct": "Alliteration",
     "fact": "Alliteration repeats a beginning consonant sound, as in big bears.",
@@ -2177,16 +2177,16 @@
   },
   {
     "id": "g5-read-154",
-    "question": "The chapter shows Eli running to the park, finding Nora, and walking home, and a long retell would keep every step. The passage supplies the information, detail by detail. Keep your eyes on this passage. Which line is a summary?",
+    "question": "The chapter shows Luis packing a bag, meeting Owen at the gate, and walking to the creek, and a long retell would keep every step. The passage supplies the information, detail by detail. Which line is a summary?",
     "type": "multiple",
     "options": [
       "A copy of every sentence",
-      "The park has 12 trees, a red bench, and a bell",
-      "Eli flew to the moon and stayed there",
-      "Eli met Nora at the park and went home"
+      "The creek has 12 stones, a red leaf, and a bell",
+      "Luis packed a bag and stayed home",
+      "Luis met Owen at the gate and went to the creek"
     ],
-    "correct": "Eli met Nora at the park and went home",
-    "fact": "A summary stays short and keeps the main events. It leaves out tiny steps. The important details written in the passage support this answer.",
+    "correct": "Luis met Owen at the gate and went to the creek",
+    "fact": "A summary stays short and keeps the main events. It leaves out tiny steps.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2209,16 +2209,16 @@
   },
   {
     "id": "g5-read-156",
-    "question": "The coach said the team is a family, and the players do not share one house or one set of parents. The passage already includes the important information. What did the coach mean by that comparison?",
+    "question": "The coach said the team is a chain, and the players are not made of metal links. The passage already includes the important information. What did the coach mean by that comparison?",
     "type": "multiple",
     "options": [
-      "The coach is a house",
-      "The team cares for each other",
+      "The coach is made of metal",
+      "The players hold the team together",
       "There is no team",
-      "Family means a score"
+      "Each player is a metal link"
     ],
-    "correct": "The team cares for each other",
-    "fact": "A metaphor compares by saying one thing is another. The team is a family means they care for each other. The important details written in the passage support this answer.",
+    "correct": "The players hold the team together",
+    "fact": "A metaphor compares by saying one thing is another. The team is a chain means the players hold the team together.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2257,13 +2257,13 @@
   },
   {
     "id": "g5-read-159",
-    "question": "The tale is made up, yet it is set in a real town in 1860, with real streets from that time, and the main family did not all live. The important details are already written in the passage. What kind of story is it?",
+    "question": "The tale is made up, yet it is set in a real town in 1860, with real streets from that time, and the main family never really lived. The important details are already written in the passage. What kind of story is it?",
     "type": "multiple",
     "options": [
       "Historical fiction",
-      "A lab report",
+      "A true diary from 1860",
       "A story set in a magic cloud",
-      "A list of spelling words"
+      "A biography of a real family"
     ],
     "correct": "Historical fiction",
     "fact": "Historical fiction is invented, but it is set in a real past time. This tale uses 1860. The information written in the passage supports this answer.",
@@ -2337,7 +2337,7 @@
   },
   {
     "id": "g5-read-fill004",
-    "question": "The story is moving through today when it pauses and shows a day from last year, and then it returns to now. Every important detail is written in the lines above. What is that part?",
+    "question": "The story is moving through the hike when it pauses and shows a trip from last summer, and then it returns to the hike. Every important detail is written in the lines above. What is that part?",
     "type": "multiple",
     "options": [
       "The table of contents",
@@ -2346,23 +2346,23 @@
       "The next day"
     ],
     "correct": "A flashback",
-    "fact": "A flashback leaves the present to show an earlier time, then the story can return to now. The information written in the passage supports this answer.",
+    "fact": "A flashback leaves the present to show an earlier time, then the story can return to now.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g5-read-fill005",
-    "question": "Early in the tale, Caleb hears a low rumble and sees a dark line on the horizon, and chapters later, the storm hits. The passage already includes the important information. Keep your eyes on this passage. What was that early rumble?",
+    "question": "Early in the tale, Caleb finds a cracked rail on the bridge, and chapters later, the rail gives way. The passage already includes the important information. What was that cracked rail?",
     "type": "multiple",
     "options": [
-      "A random noise with no link",
-      "A hint about the later storm",
+      "A random crack with no link",
+      "A hint about the later break",
       "The title only",
       "A glossary word"
     ],
-    "correct": "A hint about the later storm",
-    "fact": "Foreshadowing plants a hint so a later event feels earned. The rumble hints at the storm. The important details written in the passage support this answer.",
+    "correct": "A hint about the later break",
+    "fact": "Foreshadowing plants a hint so a later event feels earned. The cracked rail hints at the break.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2373,9 +2373,9 @@
     "type": "multiple",
     "options": [
       "An allegory",
-      "A bus schedule",
-      "A word list",
-      "A photo caption"
+      "A news article",
+      "A realistic story",
+      "A biography"
     ],
     "correct": "An allegory",
     "fact": "An allegory uses the whole story to stand for bigger ideas. The journey stands for a life of faith. The information written in the passage supports this answer.",
@@ -2433,32 +2433,32 @@
   },
   {
     "id": "g5-read-fill010",
-    "question": "The tale keeps showing a caged bird that cannot fly, and the cage is a real object, and it also stands for a lack of freedom. The passage supplies the information, detail by detail. What device is that?",
+    "question": "The tale keeps showing a locked door, and the door is a real object, and it also stands for a fear the child will not name. The passage supplies the information, detail by detail. What device is that?",
     "type": "multiple",
     "options": [
-      "A true field guide",
-      "A list of birds",
+      "A simile",
+      "A rhyme",
       "A caption",
-      "A symbol of not being free"
+      "A symbol of a fear"
     ],
-    "correct": "A symbol of not being free",
-    "fact": "Symbolism lets an object stand for a bigger idea. The cage stands for a lack of freedom. The important details written in the passage support this answer.",
+    "correct": "A symbol of a fear",
+    "fact": "Symbolism lets an object stand for a bigger idea. The locked door stands for a fear.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
   },
   {
     "id": "g5-read-fill011",
-    "question": "Nora has a red cup and Owen has a blue cup, and the colors differ, but both cups hold milk. The important details are already written in the passage. Keep your eyes on this passage. How are the cups alike?",
+    "question": "Nora has a wool hat and Owen has a cotton hat, and the cloth differs, but both hats keep off the sun. The important details are already written in the passage. How are the hats alike?",
     "type": "multiple",
     "options": [
-      "Both hold milk",
-      "Both cups are red",
-      "Both cups are empty",
-      "Both cups are hats"
+      "Both keep off the sun",
+      "Both hats are wool",
+      "Both hats are the same cloth",
+      "Both hats are cotton"
     ],
-    "correct": "Both hold milk",
-    "fact": "Comparing means finding likenesses. Both cups hold milk, even though the colors differ. The information written in the passage supports this answer.",
+    "correct": "Both keep off the sun",
+    "fact": "Comparing means finding likenesses. Both hats keep off the sun, even though the cloth differs.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2529,7 +2529,7 @@
   },
   {
     "id": "g5-read-fill016",
-    "question": "A time line in the chapter lists 9, then 10, then 11, and the events move forward through the morning. The passage already includes the important information. What order is the author using?",
+    "question": "A time line in the chapter lists March, then April, then May, and the events move forward through the spring. The passage already includes the important information. What order is the author using?",
     "type": "multiple",
     "options": [
       "By color",
@@ -2538,7 +2538,7 @@
       "With no order"
     ],
     "correct": "Time order",
-    "fact": "Chronological structure presents events in time order, as this morning time line does. The important details written in the passage support this answer.",
+    "fact": "Chronological structure presents events in time order, as this spring time line does.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "mixed"
@@ -2549,7 +2549,7 @@
     "type": "multiple",
     "options": [
       "The map Priya hid",
-      "Every mind in the town",
+      "The place Priya can see",
       "The private thoughts of Ivy",
       "The words Priya says"
     ],

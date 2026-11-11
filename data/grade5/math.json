@@ -1322,7 +1322,7 @@
       "42"
     ],
     "correct": "42",
-    "fact": "Multiplying by 10 moves the decimal point 1 place(s) to the right: 4.2 × 10 = 42.",
+    "fact": "Multiplying by 10 moves the decimal point 1 place to the right: 4.2 × 10 = 42.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1338,7 +1338,7 @@
       "103.5"
     ],
     "correct": "350",
-    "fact": "Multiplying by 100 moves the decimal point 2 place(s) to the right: 3.5 × 100 = 350.",
+    "fact": "Multiplying by 100 moves the decimal point 2 places to the right: 3.5 × 100 = 350.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1370,7 +1370,7 @@
       "18.0"
     ],
     "correct": "180",
-    "fact": "Multiplying by 100 moves the decimal point 2 place(s) to the right: 1.8 × 100 = 180.",
+    "fact": "Multiplying by 100 moves the decimal point 2 places to the right: 1.8 × 100 = 180.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1386,7 +1386,7 @@
       "7"
     ],
     "correct": "7",
-    "fact": "Multiplying by 10 moves the decimal point 1 place(s) to the right: 0.7 × 10 = 7.",
+    "fact": "Multiplying by 10 moves the decimal point 1 place to the right: 0.7 × 10 = 7.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1402,7 +1402,7 @@
       "12.5"
     ],
     "correct": "125",
-    "fact": "Multiplying by 10 moves the decimal point 1 place(s) to the right: 12.5 × 10 = 125.",
+    "fact": "Multiplying by 10 moves the decimal point 1 place to the right: 12.5 × 10 = 125.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1418,7 +1418,7 @@
       "100.25"
     ],
     "correct": "25",
-    "fact": "Multiplying by 100 moves the decimal point 2 place(s) to the right: 0.25 × 100 = 25.",
+    "fact": "Multiplying by 100 moves the decimal point 2 places to the right: 0.25 × 100 = 25.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1434,7 +1434,7 @@
       "9.09"
     ],
     "correct": "90.9",
-    "fact": "Multiplying by 10 moves the decimal point 1 place(s) to the right: 9.09 × 10 = 90.9.",
+    "fact": "Multiplying by 10 moves the decimal point 1 place to the right: 9.09 × 10 = 90.9.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "multiplication"
@@ -1658,7 +1658,7 @@
       "30.7"
     ],
     "correct": "307",
-    "fact": "3.07 = 307/100, so it is 307 hundredths. The digit 7 is only the hundredths *place* — the whole value is 307 hundredths.",
+    "fact": "3.07 = 307/100, so it is 307 hundredths. The digit 7 is only the hundredths place. The whole value is 307 hundredths.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "number"
@@ -2488,7 +2488,7 @@
       "0.75"
     ],
     "correct": "0.75",
-    "fact": "Dividing by 10 moves the decimal point 1 place(s) left: 7.5 ÷ 10 = 0.75.",
+    "fact": "Dividing by 10 moves the decimal point 1 place left: 7.5 ÷ 10 = 0.75.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
@@ -3984,7 +3984,7 @@
       "1"
     ],
     "correct": "5",
-    "fact": "5 ÷ 1 = 5. 1 groups of 5 make 5. Check by multiplying: 5 times 1 returns 5.",
+    "fact": "5 ÷ 1 = 5. 1 group of 5 makes 5. Check by multiplying: 5 times 1 returns 5.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "division"
