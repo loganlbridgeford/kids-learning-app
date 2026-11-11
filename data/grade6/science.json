@@ -5,9 +5,9 @@
     "type": "multiple",
     "options": [
       "Photosynthesis",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Digestion",
+      "Erosion",
+      "Metamorphosis"
     ],
     "correct": "Photosynthesis",
     "fact": "Leaves carry out photosynthesis.",
@@ -21,9 +21,9 @@
     "type": "multiple",
     "options": [
       "A taproot",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A stem",
+      "A petal",
+      "A spore"
     ],
     "correct": "A taproot",
     "fact": "A taproot is a plant's main root.",
@@ -33,32 +33,32 @@
   },
   {
     "id": "g6-sci-037",
-    "question": "Which root part is listed as the root cap?",
+    "question": "The thimble-shaped cover that protects a growing root tip is called what?",
     "type": "multiple",
     "options": [
       "The root cap",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The stigma",
+      "A petal",
+      "A spore"
     ],
     "correct": "The root cap",
-    "fact": "The root cap is a part of a root.",
+    "fact": "The root cap covers the tip of a root and protects it as the root pushes through soil.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-sci-042",
-    "question": "Which tiny parts of a root are named on this page?",
+    "question": "Which tiny root parts take in water and minerals?",
     "type": "multiple",
     "options": [
       "Root hairs",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Petals",
+      "Cones",
+      "Feathers"
     ],
     "correct": "Root hairs",
-    "fact": "Root hairs are tiny parts of a root.",
+    "fact": "Root hairs are tiny extensions of a root. They take in water and minerals from the soil.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
@@ -69,9 +69,9 @@
     "type": "multiple",
     "options": [
       "The stigma",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The taproot",
+      "The bark",
+      "A spore"
     ],
     "correct": "The stigma",
     "fact": "The stigma is a flower part.",
@@ -81,48 +81,48 @@
   },
   {
     "id": "g6-sci-073",
-    "question": "Which flower part is the ovary?",
+    "question": "Which flower part holds the ovules and can become the fruit?",
     "type": "multiple",
     "options": [
       "The ovary",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The stamen",
+      "The taproot",
+      "A spore"
     ],
     "correct": "The ovary",
-    "fact": "The ovary is a flower part.",
+    "fact": "The ovary is the flower part that holds the ovules. After fertilization it can grow into the fruit.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-sci-075",
-    "question": "Which process is listed with flowers?",
+    "question": "What process joins a sperm cell from pollen with an egg in a flower?",
     "type": "multiple",
     "options": [
       "Fertilization",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Photosynthesis",
+      "Evaporation",
+      "Condensation"
     ],
     "correct": "Fertilization",
-    "fact": "Fertilization is listed with flowers.",
+    "fact": "Fertilization is the joining of the sperm cell and the egg. Pollination only carries the pollen to the flower.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-sci-079",
-    "question": "Which seed part is a cotyledon?",
+    "question": "The seed leaf that stores food for a young plant is called what?",
     "type": "multiple",
     "options": [
       "A cotyledon",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A taproot",
+      "A spore",
+      "The stigma"
     ],
     "correct": "A cotyledon",
-    "fact": "A cotyledon is a seed part on this page.",
+    "fact": "A cotyledon is a seed leaf. It stores food the young plant uses as it starts to grow.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
@@ -149,9 +149,9 @@
     "type": "multiple",
     "options": [
       "Deciduous trees",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Evergreens",
+      "Mosses",
+      "Algae"
     ],
     "correct": "Deciduous trees",
     "fact": "Deciduous trees lose their leaves.",
@@ -181,9 +181,9 @@
     "type": "multiple",
     "options": [
       "Conifers",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Palms",
+      "Grasses",
+      "Ferns"
     ],
     "correct": "Conifers",
     "fact": "Conifers grow cones.",
@@ -197,9 +197,9 @@
     "type": "multiple",
     "options": [
       "Evergreens",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Deciduous trees",
+      "Maples",
+      "Oaks"
     ],
     "correct": "Evergreens",
     "fact": "Evergreens keep their leaves through the year.",
@@ -214,8 +214,8 @@
     "options": [
       "Some gases trapping heat in the atmosphere",
       "Greenhouses blocking all sunlight",
-      "Plants turning into glass",
-      "Winter frost on windows"
+      "A hole in the ozone layer",
+      "Heat coming only from Earth's core"
     ],
     "correct": "Some gases trapping heat in the atmosphere",
     "fact": "The greenhouse effect is some gases trapping heat in the atmosphere.",
@@ -231,7 +231,7 @@
       "Lives on or in a host and harms it",
       "Makes food from sunlight",
       "Breaks down dead logs",
-      "usually kills its host immediately"
+      "Usually kills its host immediately"
     ],
     "correct": "Lives on or in a host and harms it",
     "fact": "A parasite lives on or in a host and harms it. Tapeworms are parasites.",
@@ -245,9 +245,9 @@
     "type": "multiple",
     "options": [
       "Spores",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Flowers",
+      "Cones",
+      "Seeds"
     ],
     "correct": "Spores",
     "fact": "Ferns reproduce with spores.",
@@ -261,9 +261,9 @@
     "type": "multiple",
     "options": [
       "Kelp",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A mushroom",
+      "A fern",
+      "A pine"
     ],
     "correct": "Kelp",
     "fact": "Kelp is a seaweed.",
@@ -273,80 +273,80 @@
   },
   {
     "id": "g6-scie-n001",
-    "question": "Which fungus group is the saprophytes?",
+    "question": "Fungi that feed on dead plants and animals are called what?",
     "type": "multiple",
     "options": [
       "Saprophytes",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Parasites",
+      "Producers",
+      "Green plants"
     ],
     "correct": "Saprophytes",
-    "fact": "Saprophytes are a fungus group on this page.",
+    "fact": "Saprophytes get their food from dead material. Parasites feed on a living host instead.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-scie-n002",
-    "question": "Which item is listed with molds?",
+    "question": "Which medicine was first found in a mold?",
     "type": "multiple",
     "options": [
       "Penicillin",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Steel",
+      "Algin",
+      "Anthracite"
     ],
     "correct": "Penicillin",
-    "fact": "Penicillin is listed with molds.",
+    "fact": "Penicillin was found in a Penicillium mold. It became an important medicine.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-scie-n003",
-    "question": "Which mushroom structure is named the fruiting body?",
+    "question": "The part of a mushroom you see above ground, which releases spores, is called what?",
     "type": "multiple",
     "options": [
       "The fruiting body",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The root cap",
+      "The nucleus",
+      "A seed"
     ],
     "correct": "The fruiting body",
-    "fact": "The fruiting body is a mushroom structure.",
+    "fact": "The fruiting body is the above-ground part of a mushroom. It produces and releases spores.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-scie-n004",
-    "question": "Which organism is listed with pseudopods?",
+    "question": "Which single-celled organism moves with pseudopods, or false feet?",
     "type": "multiple",
     "options": [
       "An amoeba",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A paramecium",
+      "A sponge",
+      "A fern"
     ],
     "correct": "An amoeba",
-    "fact": "An amoeba is listed with pseudopods.",
+    "fact": "An amoeba pushes out pseudopods to move and to catch food. A paramecium uses cilia instead.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-scie-n005",
-    "question": "Which organism is listed with cilia?",
+    "question": "Which single-celled organism moves with tiny hairlike cilia?",
     "type": "multiple",
     "options": [
       "A paramecium",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "An amoeba",
+      "A fern",
+      "A crab"
     ],
     "correct": "A paramecium",
-    "fact": "A paramecium is listed with cilia.",
+    "fact": "A paramecium is covered with cilia. The cilia beat and move the cell through the water.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -373,9 +373,9 @@
     "type": "multiple",
     "options": [
       "A vertebrate",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A jellyfish",
+      "A snail",
+      "An earthworm"
     ],
     "correct": "A vertebrate",
     "fact": "A vertebrate is an animal with a backbone.",
@@ -389,9 +389,9 @@
     "type": "multiple",
     "options": [
       "An invertebrate",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A fish",
+      "A bird",
+      "A frog"
     ],
     "correct": "An invertebrate",
     "fact": "An invertebrate is an animal without a backbone.",
@@ -437,12 +437,12 @@
     "type": "multiple",
     "options": [
       "Complete metamorphosis",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Incomplete metamorphosis",
+      "Photosynthesis",
+      "Germination"
     ],
     "correct": "Complete metamorphosis",
-    "fact": "Complete metamorphosis is one insect change on this page.",
+    "fact": "Complete metamorphosis has four stages: egg, larva, pupa, and adult. A butterfly is one example.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -453,12 +453,12 @@
     "type": "multiple",
     "options": [
       "Incomplete metamorphosis",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Complete metamorphosis",
+      "Photosynthesis",
+      "Pollination"
     ],
     "correct": "Incomplete metamorphosis",
-    "fact": "Incomplete metamorphosis is one insect change on this page.",
+    "fact": "Incomplete metamorphosis has three stages: egg, nymph, and adult. There is no pupa.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -469,9 +469,9 @@
     "type": "multiple",
     "options": [
       "Arachnids",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Insects",
+      "Crustaceans",
+      "Mollusks"
     ],
     "correct": "Arachnids",
     "fact": "Spiders are arachnids.",
@@ -481,16 +481,16 @@
   },
   {
     "id": "g6-scie-n014",
-    "question": "Which group is listed with regeneration?",
+    "question": "Which animal group includes crabs that can regrow a lost claw?",
     "type": "multiple",
     "options": [
       "Crustaceans",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Birds",
+      "Mammals",
+      "Ferns"
     ],
     "correct": "Crustaceans",
-    "fact": "Regeneration is listed with crustaceans.",
+    "fact": "Crabs are crustaceans. A crab can regrow a claw it has lost.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
@@ -501,9 +501,9 @@
     "type": "multiple",
     "options": [
       "Jet propulsion",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Fins on a tail",
+      "Walking on feet",
+      "Flapping wings"
     ],
     "correct": "Jet propulsion",
     "fact": "An octopus swims by jet propulsion.",
@@ -517,9 +517,9 @@
     "type": "multiple",
     "options": [
       "Stinging cells",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Sharp teeth",
+      "A hard shell",
+      "A poison spine"
     ],
     "correct": "Stinging cells",
     "fact": "Jellyfish sting with stinging cells.",
@@ -529,16 +529,16 @@
   },
   {
     "id": "g6-scie-n017",
-    "question": "Chromosomes are listed with which cell part?",
+    "question": "Chromosomes are found in which cell part?",
     "type": "multiple",
     "options": [
       "The nucleus",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The cell wall",
+      "A chloroplast",
+      "The cell membrane"
     ],
     "correct": "The nucleus",
-    "fact": "Chromosomes are listed with the nucleus.",
+    "fact": "Chromosomes are in the nucleus. They carry the cell's instructions.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -549,9 +549,9 @@
     "type": "multiple",
     "options": [
       "The Richter scale",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The Beaufort scale",
+      "A thermometer",
+      "A calendar"
     ],
     "correct": "The Richter scale",
     "fact": "The Richter scale goes with earthquake magnitude.",
@@ -561,16 +561,16 @@
   },
   {
     "id": "g6-scie-n019",
-    "question": "Which boundary word is listed with Earth's layers?",
+    "question": "The boundary between Earth's crust and mantle is called what?",
     "type": "multiple",
     "options": [
       "The Moho",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The epicenter",
+      "The ozone layer",
+      "The Richter scale"
     ],
     "correct": "The Moho",
-    "fact": "The Moho is listed with Earth's layers.",
+    "fact": "The Moho is the boundary between the crust and the mantle. It is short for Mohorovicic discontinuity.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -581,9 +581,9 @@
     "type": "multiple",
     "options": [
       "Anthracite",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Granite",
+      "Marble",
+      "Halite"
     ],
     "correct": "Anthracite",
     "fact": "Anthracite is a type of coal.",
@@ -593,64 +593,64 @@
   },
   {
     "id": "g6-scie-n021",
-    "question": "Which coal type is lignite?",
+    "question": "Which coal is soft brown coal, the lowest rank of coal?",
     "type": "multiple",
     "options": [
       "Lignite",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Anthracite",
+      "Bituminous",
+      "Marble"
     ],
     "correct": "Lignite",
-    "fact": "Lignite is a type of coal.",
+    "fact": "Lignite is brown coal. Anthracite is hard black coal, and bituminous coal is the common soft black coal.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n022",
-    "question": "Which cave formation is a stalactite?",
+    "question": "A cave formation that hangs from the ceiling is called what?",
     "type": "multiple",
     "options": [
       "A stalactite",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A stalagmite",
+      "A fossil bone",
+      "A glacier"
     ],
     "correct": "A stalactite",
-    "fact": "A stalactite is a cave formation.",
+    "fact": "A stalactite hangs from a cave ceiling. Mineral water leaves a deposit as it drips.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n023",
-    "question": "Which cave formation is a stalagmite?",
+    "question": "A cave formation that builds up from the floor is called what?",
     "type": "multiple",
     "options": [
       "A stalagmite",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A stalactite",
+      "A cloud",
+      "A dune"
     ],
     "correct": "A stalagmite",
-    "fact": "A stalagmite is a cave formation.",
+    "fact": "A stalagmite grows up from the cave floor where mineral water drips down.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n024",
-    "question": "Which substance is listed with limestone?",
+    "question": "Limestone is made mostly of which compound?",
     "type": "multiple",
     "options": [
       "Calcium carbonate",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Sodium chloride",
+      "Iron oxide",
+      "Pure gold"
     ],
     "correct": "Calcium carbonate",
-    "fact": "Calcium carbonate is listed with limestone.",
+    "fact": "Limestone is made mostly of calcium carbonate. Seashells are made of the same compound.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -661,9 +661,9 @@
     "type": "multiple",
     "options": [
       "Cassiopeia",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Jupiter",
+      "The Moon",
+      "Halite"
     ],
     "correct": "Cassiopeia",
     "fact": "Cassiopeia is a constellation.",
@@ -673,48 +673,48 @@
   },
   {
     "id": "g6-scie-n026",
-    "question": "Which of these is a refracting telescope?",
+    "question": "A telescope that uses lenses to bend light is called what?",
     "type": "multiple",
     "options": [
       "A refracting telescope",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A reflecting telescope",
+      "A microscope",
+      "A compass"
     ],
     "correct": "A refracting telescope",
-    "fact": "A refracting telescope is a kind of telescope.",
+    "fact": "A refracting telescope uses lenses to bend light. A reflecting telescope uses a mirror.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n027",
-    "question": "Which of these is a reflecting telescope?",
+    "question": "A telescope that uses a mirror to gather light is called what?",
     "type": "multiple",
     "options": [
       "A reflecting telescope",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A refracting telescope",
+      "A microscope",
+      "A thermometer"
     ],
     "correct": "A reflecting telescope",
-    "fact": "A reflecting telescope is a kind of telescope.",
+    "fact": "A reflecting telescope gathers light with a curved mirror. A refracting telescope uses lenses.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n028",
-    "question": "Who does this page call a discoverer of God's laws?",
+    "question": "Who stated the three laws of motion?",
     "type": "multiple",
     "options": [
       "Sir Isaac Newton",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Robert Boyle",
+      "William Herschel",
+      "Galileo Galilei"
     ],
     "correct": "Sir Isaac Newton",
-    "fact": "Sir Isaac Newton is called a discoverer of God's laws.",
+    "fact": "Sir Isaac Newton stated the three laws of motion and described gravity.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "matter"
@@ -725,9 +725,9 @@
     "type": "multiple",
     "options": [
       "Robert Boyle",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Sir Isaac Newton",
+      "William Herschel",
+      "Galileo Galilei"
     ],
     "correct": "Robert Boyle",
     "fact": "Robert Boyle pioneered modern chemistry.",
@@ -741,9 +741,9 @@
     "type": "multiple",
     "options": [
       "Elements",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Clouds",
+      "Fossils",
+      "Rivers"
     ],
     "correct": "Elements",
     "fact": "The periodic table organizes elements.",
@@ -757,9 +757,9 @@
     "type": "multiple",
     "options": [
       "A vacuum",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A solid rock",
+      "Liquid water",
+      "A thick forest"
     ],
     "correct": "A vacuum",
     "fact": "Space is described as a vacuum.",
@@ -773,9 +773,9 @@
     "type": "multiple",
     "options": [
       "Magma",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Lava",
+      "Sediment",
+      "Hail"
     ],
     "correct": "Magma",
     "fact": "Magma is melted rock under the ground.",
@@ -789,9 +789,9 @@
     "type": "multiple",
     "options": [
       "Lava",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Magma",
+      "Granite",
+      "Fog"
     ],
     "correct": "Lava",
     "fact": "Lava is melted rock at the surface.",
@@ -805,9 +805,9 @@
     "type": "multiple",
     "options": [
       "Volcanoes",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Coral reefs",
+      "Glaciers",
+      "Sand dunes"
     ],
     "correct": "Volcanoes",
     "fact": "The Ring of Fire is known for volcanoes.",
@@ -817,32 +817,32 @@
   },
   {
     "id": "g6-scie-n035",
-    "question": "Which earthquake word is the epicenter?",
+    "question": "The point on Earth's surface directly above where an earthquake begins is called what?",
     "type": "multiple",
     "options": [
       "The epicenter",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The focus",
+      "The Moho",
+      "A fumarole"
     ],
     "correct": "The epicenter",
-    "fact": "The epicenter is an earthquake word on this page.",
+    "fact": "The focus is where the earthquake starts underground. The epicenter is the point on the surface straight above the focus.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n036",
-    "question": "Which earthquake word is the focus?",
+    "question": "The underground point where an earthquake begins is called what?",
     "type": "multiple",
     "options": [
       "The focus",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The epicenter",
+      "The ozone layer",
+      "A delta"
     ],
     "correct": "The focus",
-    "fact": "The focus is an earthquake word on this page.",
+    "fact": "The focus is the underground starting point of an earthquake. The epicenter is on the surface above it.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -853,9 +853,9 @@
     "type": "multiple",
     "options": [
       "Gold",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Iron",
+      "Aluminum",
+      "Carbon"
     ],
     "correct": "Gold",
     "fact": "Gold is a precious metal.",
@@ -865,32 +865,32 @@
   },
   {
     "id": "g6-scie-n038",
-    "question": "Which product is listed with iron?",
+    "question": "Which metal is made by adding carbon to iron?",
     "type": "multiple",
     "options": [
       "Steel",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Brass",
+      "Gold",
+      "Wood"
     ],
     "correct": "Steel",
-    "fact": "Steel is listed with iron.",
+    "fact": "Steel is iron with carbon added. That carbon makes the iron harder and stronger.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n039",
-    "question": "Which alloy is listed with copper?",
+    "question": "Which alloy is made from copper and zinc?",
     "type": "multiple",
     "options": [
       "Brass",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Steel",
+      "Gold",
+      "Coal"
     ],
     "correct": "Brass",
-    "fact": "Brass is listed with copper.",
+    "fact": "Brass is an alloy of copper and zinc. Bronze is copper and tin, not zinc.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -901,9 +901,9 @@
     "type": "multiple",
     "options": [
       "The grass family",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The rose family",
+      "The pine family",
+      "The fungus group"
     ],
     "correct": "The grass family",
     "fact": "Cereal grass belongs to the grass family.",
@@ -913,16 +913,16 @@
   },
   {
     "id": "g6-scie-n041",
-    "question": "Which notable tree is the California redwood?",
+    "question": "Which tree is the tallest kind on Earth and grows along the California coast?",
     "type": "multiple",
     "options": [
       "The redwood",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Baobabs",
+      "Cacti",
+      "Palms"
     ],
     "correct": "The redwood",
-    "fact": "The California redwood is a notable tree.",
+    "fact": "Coast redwoods are the tallest trees on Earth. They grow along the California coast.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -933,9 +933,9 @@
     "type": "multiple",
     "options": [
       "A giant sequoia",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A baobab",
+      "A palm",
+      "A cactus"
     ],
     "correct": "A giant sequoia",
     "fact": "The General Sherman tree is a giant sequoia.",
@@ -949,9 +949,9 @@
     "type": "multiple",
     "options": [
       "Fungus",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A fish",
+      "A rock",
+      "A gas"
     ],
     "correct": "Fungus",
     "fact": "Yeast is a fungus.",
@@ -965,9 +965,9 @@
     "type": "multiple",
     "options": [
       "Fungi",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Fish",
+      "Rocks",
+      "Birds"
     ],
     "correct": "Fungi",
     "fact": "Lichens are grouped with fungi.",
@@ -1077,9 +1077,9 @@
     "type": "multiple",
     "options": [
       "Tube feet",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Hooves",
+      "Feathers",
+      "Fins"
     ],
     "correct": "Tube feet",
     "fact": "Sea stars have tube feet.",
@@ -1093,9 +1093,9 @@
     "type": "multiple",
     "options": [
       "Crustaceans",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Mollusks",
+      "Birds",
+      "Ferns"
     ],
     "correct": "Crustaceans",
     "fact": "Krill are crustaceans.",
@@ -1109,9 +1109,9 @@
     "type": "multiple",
     "options": [
       "A gastropod",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A cephalopod",
+      "A crustacean",
+      "A bird"
     ],
     "correct": "A gastropod",
     "fact": "A snail is a gastropod.",
@@ -1121,16 +1121,16 @@
   },
   {
     "id": "g6-scie-n054",
-    "question": "Which word is listed with earthworms?",
+    "question": "The crumbly droppings earthworms leave in soil are called what?",
     "type": "multiple",
     "options": [
       "Castings",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Nectar",
+      "Pollen",
+      "Lava"
     ],
     "correct": "Castings",
-    "fact": "Castings are listed with earthworms.",
+    "fact": "Earthworm castings are the crumbly droppings worms leave in soil. They help the soil.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1141,9 +1141,9 @@
     "type": "multiple",
     "options": [
       "Jellyfish",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Whales",
+      "Ferns",
+      "Birds"
     ],
     "correct": "Jellyfish",
     "fact": "The Portuguese man-of-war is grouped with jellyfish.",
@@ -1157,9 +1157,9 @@
     "type": "multiple",
     "options": [
       "Arachnids",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Insects",
+      "Crustaceans",
+      "Fish"
     ],
     "correct": "Arachnids",
     "fact": "A harvestman is an arachnid.",
@@ -1205,9 +1205,9 @@
     "type": "multiple",
     "options": [
       "Arachnids",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Insects",
+      "Amphibians",
+      "Mollusks"
     ],
     "correct": "Arachnids",
     "fact": "A scorpion is an arachnid.",
@@ -1221,9 +1221,9 @@
     "type": "multiple",
     "options": [
       "Crustaceans",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Birds",
+      "Ferns",
+      "Fish"
     ],
     "correct": "Crustaceans",
     "fact": "Barnacles are crustaceans.",
@@ -1237,9 +1237,9 @@
     "type": "multiple",
     "options": [
       "Cephalopods",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Crustaceans",
+      "Insects",
+      "Birds"
     ],
     "correct": "Cephalopods",
     "fact": "A nautilus is a cephalopod.",
@@ -1253,9 +1253,9 @@
     "type": "multiple",
     "options": [
       "Sea urchins",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Birds",
+      "Insects",
+      "Grasses"
     ],
     "correct": "Sea urchins",
     "fact": "A sand dollar is grouped with sea urchins.",
@@ -1269,9 +1269,9 @@
     "type": "multiple",
     "options": [
       "In fresh water",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "In the open ocean",
+      "In a desert",
+      "In ice only"
     ],
     "correct": "In fresh water",
     "fact": "A hydra lives in fresh water.",
@@ -1285,9 +1285,9 @@
     "type": "multiple",
     "options": [
       "Mosses",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Pines",
+      "Kelp",
+      "Cacti"
     ],
     "correct": "Mosses",
     "fact": "Peat moss comes from mosses.",
@@ -1301,9 +1301,9 @@
     "type": "multiple",
     "options": [
       "Algae",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Mammals",
+      "Ferns",
+      "Birds"
     ],
     "correct": "Algae",
     "fact": "Diatoms are algae.",
@@ -1313,32 +1313,32 @@
   },
   {
     "id": "g6-scie-n066",
-    "question": "Which of these is carrageenan?",
+    "question": "Which seaweed product is used to thicken foods?",
     "type": "multiple",
     "options": [
       "Carrageenan",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Penicillin",
+      "Steel",
+      "Granite"
     ],
     "correct": "Carrageenan",
-    "fact": "Carrageenan is listed with seaweeds.",
+    "fact": "Carrageenan comes from red seaweed. It is used to thicken foods such as ice cream.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-scie-n067",
-    "question": "Which substance is listed with kelp?",
+    "question": "Which thickener comes from kelp?",
     "type": "multiple",
     "options": [
       "Algin",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Penicillin",
+      "Anthracite",
+      "Marble"
     ],
     "correct": "Algin",
-    "fact": "Algin is listed with kelp.",
+    "fact": "Algin comes from kelp, a brown seaweed. It is used to thicken foods and other products.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
@@ -1349,9 +1349,9 @@
     "type": "multiple",
     "options": [
       "The bristlecone pine",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A palm",
+      "A banana tree",
+      "A daisy"
     ],
     "correct": "The bristlecone pine",
     "fact": "The bristlecone pine is a notable tree.",
@@ -1361,32 +1361,32 @@
   },
   {
     "id": "g6-scie-n069",
-    "question": "Which notable tree is the baobab?",
+    "question": "Which African tree stores water in a huge trunk?",
     "type": "multiple",
     "options": [
       "The baobab",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The bristlecone pine",
+      "A cactus",
+      "Kelp"
     ],
     "correct": "The baobab",
-    "fact": "The baobab is a notable tree.",
+    "fact": "The baobab is an African tree with a huge trunk that stores water.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-scie-n070",
-    "question": "Which word is listed with palms?",
+    "question": "The large divided leaves of a palm are called what?",
     "type": "multiple",
     "options": [
       "Fronds",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Needles",
+      "Petals",
+      "Roots"
     ],
     "correct": "Fronds",
-    "fact": "Fronds are listed with palms.",
+    "fact": "A palm's large leaves are called fronds. Pine leaves are needles, not fronds.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1397,9 +1397,9 @@
     "type": "multiple",
     "options": [
       "Palms",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Pines",
+      "Oaks",
+      "Cacti"
     ],
     "correct": "Palms",
     "fact": "Coconuts grow on palms.",
@@ -1409,16 +1409,16 @@
   },
   {
     "id": "g6-scie-n072",
-    "question": "Which tree marks are annual growth rings?",
+    "question": "The rings in a tree trunk that each show one year of growth are called what?",
     "type": "multiple",
     "options": [
       "Annual growth rings",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Fronds",
+      "Gills",
+      "Tides"
     ],
     "correct": "Annual growth rings",
-    "fact": "Annual growth rings are listed with trees.",
+    "fact": "A tree adds one growth ring each year. Counting the rings tells the tree's age.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1429,9 +1429,9 @@
     "type": "multiple",
     "options": [
       "Broadleaf trees",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Pines",
+      "Ferns",
+      "Mosses"
     ],
     "correct": "Broadleaf trees",
     "fact": "Hardwoods come from broadleaf trees.",
@@ -1445,9 +1445,9 @@
     "type": "multiple",
     "options": [
       "Conifer",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A palm",
+      "A cactus",
+      "An oak"
     ],
     "correct": "Conifer",
     "fact": "The Douglas fir is a conifer.",
@@ -1461,9 +1461,9 @@
     "type": "multiple",
     "options": [
       "Knees",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Feathers",
+      "Fins",
+      "Wool"
     ],
     "correct": "Knees",
     "fact": "A bald cypress can grow knees.",
@@ -1473,80 +1473,80 @@
   },
   {
     "id": "g6-scie-n076",
-    "question": "The cedar of Lebanon is a kind of what?",
+    "question": "The cedar of Lebanon, a famous tree of the Bible lands, is which kind of conifer?",
     "type": "multiple",
     "options": [
       "A cedar",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A pine",
+      "A palm",
+      "A cactus"
     ],
     "correct": "A cedar",
-    "fact": "The cedar of Lebanon is a cedar tree.",
+    "fact": "The cedar of Lebanon is a true cedar. It is a conifer, not a palm or a cactus.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-scie-n077",
-    "question": "Which of these is a plant family?",
+    "question": "Daisies and sunflowers belong to which plant family?",
     "type": "multiple",
     "options": [
       "The composite family",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The grass family",
+      "The pine family",
+      "The fungus group"
     ],
     "correct": "The composite family",
-    "fact": "The composite family is a plant family.",
+    "fact": "Daisies and sunflowers are in the composite family. Their flower heads are made of many tiny flowers.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-scie-n078",
-    "question": "Which of these names how long a plant lives?",
+    "question": "A plant that lives two years, with leaves the first year and flowers the second, is called what?",
     "type": "multiple",
     "options": [
       "Biennials",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Annuals",
+      "Perennials",
+      "Conifers"
     ],
     "correct": "Biennials",
-    "fact": "Biennials are a plant life-span group.",
+    "fact": "A biennial lives for two years. An annual lives one year, and a perennial lives for many years.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-scie-n079",
-    "question": "Which plant type is an epiphyte?",
+    "question": "A plant that grows on another plant for support, without taking its food, is called what?",
     "type": "multiple",
     "options": [
       "An epiphyte",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A parasite",
+      "A taproot",
+      "A fungus"
     ],
     "correct": "An epiphyte",
-    "fact": "An epiphyte is a plant type on this page.",
+    "fact": "An epiphyte grows on another plant for a place to sit. It does not take food from that plant the way a parasite does.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-scie-n080",
-    "question": "Which plants are called insectivorous?",
+    "question": "Plants that trap and digest insects are called what?",
     "type": "multiple",
     "options": [
       "Insectivorous plants",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Deciduous trees",
+      "Conifers",
+      "Algae"
     ],
     "correct": "Insectivorous plants",
-    "fact": "Insectivorous plants are named on this page.",
+    "fact": "Insectivorous plants trap and digest insects. A Venus flytrap is one.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1569,32 +1569,32 @@
   },
   {
     "id": "g6-scie-n082",
-    "question": "Which plant form is listed with leaves?",
+    "question": "An underground bud of thick food-storing leaves, such as an onion, is called what?",
     "type": "multiple",
     "options": [
       "A bulb",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A fruit",
+      "A spore",
+      "A cone"
     ],
     "correct": "A bulb",
-    "fact": "A bulb is listed with leaves.",
+    "fact": "A bulb is an underground bud made of thick leaves that store food. An onion is a bulb.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-scie-n083",
-    "question": "Which belts are listed with earthquakes?",
+    "question": "Zones where earthquakes happen again and again are called what?",
     "type": "multiple",
     "options": [
       "Seismic belts",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Time zones",
+      "Jet streams",
+      "Coral reefs"
     ],
     "correct": "Seismic belts",
-    "fact": "Seismic belts are listed with earthquakes.",
+    "fact": "Seismic belts are zones where earthquakes keep happening, often along plate boundaries.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -1633,32 +1633,32 @@
   },
   {
     "id": "g6-scie-n086",
-    "question": "Which wave is listed with earthquakes?",
+    "question": "A huge sea wave set off by an underwater earthquake is called what?",
     "type": "multiple",
     "options": [
       "A tsunami",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A tide",
+      "A fumarole",
+      "A glacier"
     ],
     "correct": "A tsunami",
-    "fact": "A tsunami is listed with earthquakes.",
+    "fact": "A tsunami is a huge sea wave, often set off by an underwater earthquake. A tide is the regular rise and fall of the ocean.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n087",
-    "question": "Which of these is a volcanic feature?",
+    "question": "A vent that releases volcanic gas and steam is called what?",
     "type": "multiple",
     "options": [
       "A fumarole",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A glacier",
+      "A delta",
+      "A sand dune"
     ],
     "correct": "A fumarole",
-    "fact": "A fumarole is a volcanic feature.",
+    "fact": "A fumarole is a volcanic vent that releases steam and gases.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -1697,32 +1697,32 @@
   },
   {
     "id": "g6-scie-n090",
-    "question": "Which volcano type is a caldera?",
+    "question": "A wide crater left when a volcano collapses is called what?",
     "type": "multiple",
     "options": [
       "A caldera",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A shield volcano",
+      "A cinder cone",
+      "A glacier"
     ],
     "correct": "A caldera",
-    "fact": "A caldera is a volcano type.",
+    "fact": "A caldera is a wide crater formed when a volcano collapses into its emptied magma chamber.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n091",
-    "question": "Which volcano type is a shield volcano?",
+    "question": "A broad, gently sloping volcano built by runny lava is called what?",
     "type": "multiple",
     "options": [
       "A shield volcano",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A cinder cone",
+      "A sea cave",
+      "A delta"
     ],
     "correct": "A shield volcano",
-    "fact": "A shield volcano is a volcano type.",
+    "fact": "A shield volcano is broad and gently sloping because its lava is runny and spreads out.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -1761,48 +1761,48 @@
   },
   {
     "id": "g6-scie-n094",
-    "question": "Which igneous word is extrusive?",
+    "question": "Igneous rock that cools from lava on Earth's surface is called what?",
     "type": "multiple",
     "options": [
       "Extrusive",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Intrusive",
+      "Sedimentary",
+      "Metamorphic"
     ],
     "correct": "Extrusive",
-    "fact": "Extrusive is an igneous word on this page.",
+    "fact": "Extrusive igneous rock cools from lava on the surface. Intrusive igneous rock cools from magma underground.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n095",
-    "question": "Which sediment is halite?",
+    "question": "Which mineral is common table salt, or rock salt?",
     "type": "multiple",
     "options": [
       "Halite",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Gypsum",
+      "Granite",
+      "Coal"
     ],
     "correct": "Halite",
-    "fact": "Halite is listed with sediments.",
+    "fact": "Halite is rock salt, the mineral we know as table salt. Its chemical name is sodium chloride.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n096",
-    "question": "Which sediment is gypsum?",
+    "question": "Which soft mineral is used to make plaster?",
     "type": "multiple",
     "options": [
       "Gypsum",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Halite",
+      "Diamond",
+      "Coal"
     ],
     "correct": "Gypsum",
-    "fact": "Gypsum is listed with sediments.",
+    "fact": "Gypsum is a soft mineral used to make plaster and wallboard. Halite is salt, not plaster.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -1825,80 +1825,80 @@
   },
   {
     "id": "g6-scie-n098",
-    "question": "Diamonds can be found in what kind of pipe?",
+    "question": "Diamonds are often mined from a deep volcanic pipe called what?",
     "type": "multiple",
     "options": [
       "A diamond pipe",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A lava cave",
+      "A glacier",
+      "A coral reef"
     ],
     "correct": "A diamond pipe",
-    "fact": "Diamonds can be found in a diamond pipe.",
+    "fact": "Diamonds form deep underground and are carried up in a volcanic pipe. Miners call that pipe a diamond pipe.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n099",
-    "question": "Which gem is a ruby?",
+    "question": "Which red precious gem is a form of corundum?",
     "type": "multiple",
     "options": [
       "A ruby",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "An emerald",
+      "Halite",
+      "Coal"
     ],
     "correct": "A ruby",
-    "fact": "A ruby is a precious stone.",
+    "fact": "A ruby is the red form of the mineral corundum. An emerald is a green gem made of beryl, not corundum.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n100",
-    "question": "Which gem is an emerald?",
+    "question": "Which green precious gem is a form of beryl?",
     "type": "multiple",
     "options": [
       "An emerald",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A ruby",
+      "Granite",
+      "Slate"
     ],
     "correct": "An emerald",
-    "fact": "An emerald is a precious stone.",
+    "fact": "An emerald is the green form of the mineral beryl. A ruby is red corundum, not beryl.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n101",
-    "question": "Which precious metal is platinum?",
+    "question": "Which of these is a precious metal, along with gold?",
     "type": "multiple",
     "options": [
       "Platinum",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Iron",
+      "Aluminum",
+      "Carbon"
     ],
     "correct": "Platinum",
-    "fact": "Platinum is a precious metal.",
+    "fact": "Platinum is a precious metal, like gold. Iron and aluminum are common metals, not precious metals.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n102",
-    "question": "Which common metal is aluminum?",
+    "question": "Which lightweight metal is used in cans and foil?",
     "type": "multiple",
     "options": [
       "Aluminum",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Gold",
+      "Platinum",
+      "Diamond"
     ],
     "correct": "Aluminum",
-    "fact": "Aluminum is a metal on this page.",
+    "fact": "Aluminum is a common lightweight metal. It is used for cans and foil. Gold and platinum are precious metals.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -1909,9 +1909,9 @@
     "type": "multiple",
     "options": [
       "Petroleum",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Granite",
+      "Oxygen",
+      "Sand"
     ],
     "correct": "Petroleum",
     "fact": "Crude oil is petroleum.",
@@ -1925,9 +1925,9 @@
     "type": "multiple",
     "options": [
       "Fractional distillation",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Melting",
+      "Freezing",
+      "Photosynthesis"
     ],
     "correct": "Fractional distillation",
     "fact": "Fractional distillation is used in refining petroleum.",
@@ -1937,32 +1937,32 @@
   },
   {
     "id": "g6-scie-n105",
-    "question": "Which cave type is a solution cave?",
+    "question": "A cave formed when water dissolves limestone is called what?",
     "type": "multiple",
     "options": [
       "A solution cave",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A lava cave",
+      "A sea cave",
+      "A mine shaft"
     ],
     "correct": "A solution cave",
-    "fact": "A solution cave is a cave type.",
+    "fact": "A solution cave forms when water dissolves limestone. A lava cave is left by lava, not by dissolving rock.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n106",
-    "question": "Which cave deposit is moon milk?",
+    "question": "The soft white deposit found in some caves is called what?",
     "type": "multiple",
     "options": [
       "Moon milk",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A stalactite",
+      "Lava",
+      "Granite"
     ],
     "correct": "Moon milk",
-    "fact": "Moon milk is a cave formation.",
+    "fact": "Moon milk is a soft white deposit of calcium minerals found in some caves.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
@@ -1973,9 +1973,9 @@
     "type": "multiple",
     "options": [
       "Auroras",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Tides",
+      "Earthquakes",
+      "Rainbows"
     ],
     "correct": "Auroras",
     "fact": "Auroras go with the magnetosphere.",
@@ -2005,9 +2005,9 @@
     "type": "multiple",
     "options": [
       "Solar wind",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A river",
+      "A glacier",
+      "Ocean tides"
     ],
     "correct": "Solar wind",
     "fact": "The magnetosphere meets the solar wind.",
@@ -2017,32 +2017,32 @@
   },
   {
     "id": "g6-scie-n110",
-    "question": "Which star event is a supernova?",
+    "question": "A star that explodes and briefly outshines its whole galaxy is called what?",
     "type": "multiple",
     "options": [
       "A supernova",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A comet",
+      "An asteroid",
+      "A meteorite"
     ],
     "correct": "A supernova",
-    "fact": "A supernova is a star event on this page.",
+    "fact": "A supernova is the explosion of a star. For a short time it can outshine the rest of its galaxy.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n111",
-    "question": "Which shape is an ellipse?",
+    "question": "The stretched-circle shape of a planet's orbit is called what?",
     "type": "multiple",
     "options": [
       "An ellipse",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A square",
+      "A triangle",
+      "A spiral"
     ],
     "correct": "An ellipse",
-    "fact": "An ellipse is a shape on this page.",
+    "fact": "A planet's orbit is an ellipse, a stretched circle with the Sun at one focus.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
@@ -2065,48 +2065,48 @@
   },
   {
     "id": "g6-scie-n113",
-    "question": "Which small rocky traveler is an asteroid?",
+    "question": "A small rocky body that orbits the Sun, mostly between Mars and Jupiter, is called what?",
     "type": "multiple",
     "options": [
       "An asteroid",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A comet",
+      "A meteorite",
+      "A galaxy"
     ],
     "correct": "An asteroid",
-    "fact": "An asteroid is a small space traveler.",
+    "fact": "An asteroid is a small rocky body orbiting the Sun. Most orbit between Mars and Jupiter.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n114",
-    "question": "Which space rock is a meteorite?",
+    "question": "A space rock that reaches Earth's surface is called what?",
     "type": "multiple",
     "options": [
       "A meteorite",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A meteor that burns up in the air",
+      "An asteroid still in orbit",
+      "A comet's icy tail"
     ],
     "correct": "A meteorite",
-    "fact": "A meteorite is linked with impacts.",
+    "fact": "A meteorite is a space rock that survives the trip and lands on Earth. A meteor is the streak of light in the air.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n115",
-    "question": "Which icy traveler is a comet?",
+    "question": "A small icy body that grows a tail of gas and dust near the Sun is called what?",
     "type": "multiple",
     "options": [
       "A comet",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "An asteroid",
+      "A meteorite",
+      "A moon"
     ],
     "correct": "A comet",
-    "fact": "A comet is a smaller space traveler.",
+    "fact": "A comet is a small icy body. Near the Sun, gas and dust stream off it and form a tail.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -2129,128 +2129,128 @@
   },
   {
     "id": "g6-scie-n117",
-    "question": "Which space telescope is Hubble?",
+    "question": "Which telescope orbits Earth and is named for astronomer Edwin Hubble?",
     "type": "multiple",
     "options": [
       "The Hubble Space Telescope",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A backyard binocular",
+      "A microscope",
+      "A compass"
     ],
     "correct": "The Hubble Space Telescope",
-    "fact": "The Hubble Space Telescope is a space telescope.",
+    "fact": "The Hubble Space Telescope orbits Earth and takes pictures from above the air.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n118",
-    "question": "Which early satellite is Sputnik?",
+    "question": "What was the first artificial satellite, launched in 1957?",
     "type": "multiple",
     "options": [
       "Sputnik",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The Hubble Space Telescope",
+      "The International Space Station",
+      "A comet"
     ],
     "correct": "Sputnik",
-    "fact": "Sputnik is an early satellite on this page.",
+    "fact": "Sputnik was the first artificial satellite. The Soviet Union launched it in 1957.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n119",
-    "question": "Which station is the International Space Station?",
+    "question": "Which spacecraft is a laboratory where crews live in orbit around Earth?",
     "type": "multiple",
     "options": [
       "The International Space Station",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Sputnik",
+      "A comet",
+      "The Moon"
     ],
     "correct": "The International Space Station",
-    "fact": "The International Space Station is a space station.",
+    "fact": "The International Space Station is a laboratory in orbit. Crews live and work there.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n120",
-    "question": "Who worked with Caroline Herschel?",
+    "question": "Who worked with Caroline Herschel studying the stars?",
     "type": "multiple",
     "options": [
       "William Herschel",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Robert Boyle",
+      "Sir Isaac Newton",
+      "Galileo Galilei"
     ],
     "correct": "William Herschel",
-    "fact": "William Herschel is named with Caroline Herschel.",
+    "fact": "William Herschel and his sister Caroline Herschel studied the stars together. William discovered the planet Uranus.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n121",
-    "question": "This page says the universe was created by whom?",
+    "question": "According to the Bible, who created the universe?",
     "type": "multiple",
     "options": [
       "God",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The Moon",
+      "A comet",
+      "A volcano"
     ],
     "correct": "God",
-    "fact": "This page says God created the universe.",
+    "fact": "Genesis 1:1 (ESV) says, \"In the beginning, God created the heavens and the earth.\"",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n122",
-    "question": "Which astronomy tool is a spectroscope?",
+    "question": "Which tool splits starlight into its colors so scientists can study it?",
     "type": "multiple",
     "options": [
       "A spectroscope",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A hammer",
+      "A compass",
+      "A thermometer"
     ],
     "correct": "A spectroscope",
-    "fact": "A spectroscope is an astronomy tool.",
+    "fact": "A spectroscope splits light into a spectrum of colors. Scientists use that spectrum to study stars.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n123",
-    "question": "Which spectrum is listed with light?",
+    "question": "The full range of light, from radio waves to gamma rays, is called what?",
     "type": "multiple",
     "options": [
       "The electromagnetic spectrum",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The Richter scale",
+      "A sound scale",
+      "The rock cycle"
     ],
     "correct": "The electromagnetic spectrum",
-    "fact": "The electromagnetic spectrum is listed with light.",
+    "fact": "The electromagnetic spectrum is the full range of light, including radio waves, visible light, and gamma rays.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
   },
   {
     "id": "g6-scie-n124",
-    "question": "Which wave property is frequency?",
+    "question": "The number of waves that pass a point in one second is called what?",
     "type": "multiple",
     "options": [
       "Frequency",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Wavelength",
+      "Amplitude",
+      "Density"
     ],
     "correct": "Frequency",
-    "fact": "Frequency is a property of a wave.",
+    "fact": "Frequency is how many waves pass a point each second. Wavelength is the distance from one crest to the next.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -2261,9 +2261,9 @@
     "type": "multiple",
     "options": [
       "An electromagnetic wave",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A sound wave",
+      "A water wave",
+      "A rope wave"
     ],
     "correct": "An electromagnetic wave",
     "fact": "Light can travel as an electromagnetic wave.",
@@ -2277,9 +2277,9 @@
     "type": "multiple",
     "options": [
       "The ozone layer",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "The crust",
+      "The mantle",
+      "The core"
     ],
     "correct": "The ozone layer",
     "fact": "The ozone layer is part of Earth's atmosphere.",
@@ -2289,48 +2289,48 @@
   },
   {
     "id": "g6-scie-n127",
-    "question": "Which word is listed with Earth's crust?",
+    "question": "The large moving pieces of Earth's outer shell are called what?",
     "type": "multiple",
     "options": [
       "Plates",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Tides",
+      "Clouds",
+      "Fossils"
     ],
     "correct": "Plates",
-    "fact": "Plates are listed with Earth's crust.",
+    "fact": "Earth's outer shell is broken into plates. The plates move, which causes earthquakes and builds mountains.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n128",
-    "question": "Earth's magnetism is linked with what?",
+    "question": "Moving liquid metal in Earth's core makes a magnetic field most like which device?",
     "type": "multiple",
     "options": [
       "An electromagnet",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A light bulb",
+      "A thermometer",
+      "A mirror"
     ],
     "correct": "An electromagnet",
-    "fact": "An electromagnet is named with Earth's magnetism.",
+    "fact": "Moving liquid metal in Earth's outer core produces the magnetic field, much as an electromagnet does.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n129",
-    "question": "Which set names Earth's three layers here?",
+    "question": "Which set names Earth's three main layers?",
     "type": "multiple",
     "options": [
       "Crust, mantle, and core",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Troposphere, stratosphere, and ozone",
+      "Sand, mud, and shells",
+      "Sun, Moon, and stars"
     ],
     "correct": "Crust, mantle, and core",
-    "fact": "This page names the crust, the mantle, and the core.",
+    "fact": "Earth's three main layers are the crust, the mantle, and the core.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -2341,9 +2341,9 @@
     "type": "multiple",
     "options": [
       "Metamorphic rocks",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Sedimentary rocks",
+      "Clouds",
+      "Rivers"
     ],
     "correct": "Metamorphic rocks",
     "fact": "Metamorphic rocks can be foliated or unfoliated.",
@@ -2353,208 +2353,208 @@
   },
   {
     "id": "g6-scie-n131",
-    "question": "Which coal type is bituminous?",
+    "question": "Which coal is the common soft black coal used as fuel?",
     "type": "multiple",
     "options": [
       "Bituminous",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Anthracite",
+      "Lignite",
+      "Granite"
     ],
     "correct": "Bituminous",
-    "fact": "Bituminous is a type of coal.",
+    "fact": "Bituminous coal is the common soft black coal. Anthracite is harder, and lignite is brown coal.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n132",
-    "question": "Which volcano type is a cinder cone?",
+    "question": "A steep volcano built from piled ash and cinders is called what?",
     "type": "multiple",
     "options": [
       "A cinder cone",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A shield volcano",
+      "A glacier",
+      "A dune"
     ],
     "correct": "A cinder cone",
-    "fact": "A cinder cone is a volcano type.",
+    "fact": "A cinder cone is a steep volcano built from ash and cinders. A shield volcano is low and broad.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n133",
-    "question": "Which eruption style is called Hawaiian?",
+    "question": "A quiet eruption of runny lava, named for the islands where it is common, is called what?",
     "type": "multiple",
     "options": [
       "Hawaiian",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A tsunami",
+      "An earthquake",
+      "A blizzard"
     ],
     "correct": "Hawaiian",
-    "fact": "Hawaiian is one kind of eruption.",
+    "fact": "A Hawaiian eruption is a quiet flow of runny lava. It is named for the volcanoes of Hawaii.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n134",
-    "question": "Which igneous word is intrusive?",
+    "question": "Igneous rock that cools from magma underground is called what?",
     "type": "multiple",
     "options": [
       "Intrusive",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Extrusive",
+      "Sedimentary",
+      "A fossil"
     ],
     "correct": "Intrusive",
-    "fact": "Intrusive is an igneous word on this page.",
+    "fact": "Intrusive igneous rock cools slowly from magma underground. Extrusive rock cools from lava on the surface.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n135",
-    "question": "Which sedimentary rock is breccia?",
+    "question": "Which rock is made of sharp broken pieces cemented together?",
     "type": "multiple",
     "options": [
       "Breccia",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Halite",
+      "Marble",
+      "Obsidian"
     ],
     "correct": "Breccia",
-    "fact": "Breccia is a sedimentary rock.",
+    "fact": "Breccia is a sedimentary rock made of angular, sharp pieces cemented together.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n136",
-    "question": "Which precious metal is silver?",
+    "question": "Which precious metal has long been used in coins and jewelry?",
     "type": "multiple",
     "options": [
       "Silver",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Iron",
+      "Aluminum",
+      "Coal"
     ],
     "correct": "Silver",
-    "fact": "Silver is a precious metal.",
+    "fact": "Silver is a precious metal used in coins and jewelry. Iron and aluminum are common metals.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n137",
-    "question": "Which other alloy is listed with copper?",
+    "question": "Which alloy is made from copper and tin?",
     "type": "multiple",
     "options": [
       "Bronze",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Steel",
+      "Silver",
+      "Coal"
     ],
     "correct": "Bronze",
-    "fact": "Bronze is listed with copper.",
+    "fact": "Bronze is an alloy of copper and tin. Brass is copper and zinc, and steel is iron and carbon.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n138",
-    "question": "Which cave is cut by the sea?",
+    "question": "A cave carved by waves along a coast is called what?",
     "type": "multiple",
     "options": [
       "A sea cave",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A lava cave",
+      "A coal mine",
+      "A glacier"
     ],
     "correct": "A sea cave",
-    "fact": "A sea cave is a cave type.",
+    "fact": "A sea cave is carved by waves pounding a rocky coast.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n139",
-    "question": "Which cave is left by lava?",
+    "question": "A cave left when the outside of a lava flow hardens and the inside drains away is called what?",
     "type": "multiple",
     "options": [
       "A lava cave",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A sea cave",
+      "A coal mine",
+      "A bird nest"
     ],
     "correct": "A lava cave",
-    "fact": "A lava cave is a cave type.",
+    "fact": "A lava cave, or lava tube, is left when flowing lava drains out of a hardened crust.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g6-scie-n140",
-    "question": "Which large hairy spider is a tarantula?",
+    "question": "Which of these is a large hairy spider?",
     "type": "multiple",
     "options": [
       "A tarantula",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A leech",
+      "A snail",
+      "A crab"
     ],
     "correct": "A tarantula",
-    "fact": "A tarantula is a spider.",
+    "fact": "A tarantula is a large hairy spider. It is an arachnid, not a worm, a snail, or a crab.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-scie-n141",
-    "question": "Which spider is a fishing spider?",
+    "question": "Which spider hunts on the surface of water?",
     "type": "multiple",
     "options": [
       "A fishing spider",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A tarantula",
+      "A leech",
+      "A barnacle"
     ],
     "correct": "A fishing spider",
-    "fact": "A fishing spider is a kind of spider.",
+    "fact": "A fishing spider runs on the water surface and hunts small animals there. A tarantula lives on land.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-scie-n142",
-    "question": "Which word is listed with spiders?",
+    "question": "Which breathing organ do many spiders use?",
     "type": "multiple",
     "options": [
       "A book lung",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Gills like a fish",
+      "A swim bladder",
+      "Feathers"
     ],
     "correct": "A book lung",
-    "fact": "A book lung is listed with spiders.",
+    "fact": "Many spiders breathe with book lungs, thin stacked sheets inside the body that look a little like pages.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g6-scie-n143",
-    "question": "Which worm is a leech?",
+    "question": "Which worm attaches to an animal and sucks its blood?",
     "type": "multiple",
     "options": [
       "A leech",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "An earthworm",
+      "A clam",
+      "A sponge"
     ],
     "correct": "A leech",
-    "fact": "A leech is a parasitic worm.",
+    "fact": "A leech is a worm that can attach to an animal and suck blood. An earthworm lives in soil and does not.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -2577,7 +2577,7 @@
   },
   {
     "id": "grade6-science-earth-042",
-    "question": "The moon is listed with what in the oceans?",
+    "question": "The moon's gravity is the main cause of what daily change in the oceans?",
     "type": "multiple",
     "options": [
       "Tides",
@@ -2586,7 +2586,7 @@
       "Volcanoes"
     ],
     "correct": "Tides",
-    "fact": "The moon and the tides are named together.",
+    "fact": "The moon's gravity pulls on the oceans and raises the tides. The sun pulls too, but the moon is the main cause.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -2625,64 +2625,64 @@
   },
   {
     "id": "grade6-science-earth-045",
-    "question": "Which cephalopod is a squid?",
+    "question": "An octopus and a squid both belong to which group?",
     "type": "multiple",
     "options": [
-      "A squid",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Cephalopods",
+      "Insects",
+      "Birds",
+      "Grasses"
     ],
-    "correct": "A squid",
-    "fact": "A squid is a cephalopod.",
+    "correct": "Cephalopods",
+    "fact": "A squid is a cephalopod, the same group as the octopus. They swim by jet propulsion.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "grade6-science-earth-046",
-    "question": "Which sea animal is a sea cucumber?",
+    "question": "A sea cucumber is grouped with sea stars in which group?",
     "type": "multiple",
     "options": [
-      "A sea cucumber",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "Echinoderms",
+      "Insects",
+      "Birds",
+      "Mammals"
     ],
-    "correct": "A sea cucumber",
-    "fact": "A sea cucumber is listed with other strange sea animals.",
+    "correct": "Echinoderms",
+    "fact": "A sea cucumber is an echinoderm, like a sea star and a sand dollar.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "grade6-science-earth-047",
-    "question": "Which sea animal is a coral polyp?",
+    "question": "The tiny animal that builds a coral reef is called what?",
     "type": "multiple",
     "options": [
       "A coral polyp",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A sponge",
+      "A squid",
+      "A whale"
     ],
     "correct": "A coral polyp",
-    "fact": "A coral polyp is a sea animal on this page.",
+    "fact": "A coral polyp is a tiny sea animal. Colonies of polyps build coral reefs.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "grade6-science-earth-048",
-    "question": "Which sea animal is a sponge?",
+    "question": "Which simple sea animal pumps water through pores and has no true organs?",
     "type": "multiple",
     "options": [
       "A sponge",
-      "A song",
-      "A shoe",
-      "A pencil"
+      "A squid",
+      "A crab",
+      "A fish"
     ],
     "correct": "A sponge",
-    "fact": "A sponge is a sea animal on this page.",
+    "fact": "A sponge pumps water through pores in its body. It has no true organs.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -2694,8 +2694,8 @@
     "options": [
       "Igneous rock",
       "Sedimentary rock",
-      "A cloud",
-      "A fossil"
+      "Metamorphic rock",
+      "Magma that has not cooled"
     ],
     "correct": "Igneous rock",
     "fact": "Igneous rock forms when melted rock cools and hardens. Lava from a volcano can become igneous rock.",
@@ -2710,8 +2710,8 @@
     "options": [
       "Sedimentary rock",
       "Igneous rock",
-      "A mammal",
-      "Steam"
+      "Metamorphic rock",
+      "A mineral that never formed a rock"
     ],
     "correct": "Sedimentary rock",
     "fact": "Sedimentary rock forms when sediment piles up in layers and hardens.",
