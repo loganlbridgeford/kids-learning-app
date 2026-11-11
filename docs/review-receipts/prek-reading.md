@@ -2,7 +2,9 @@
 
 ## 11 November 2026
 
-Reviewed all 76 questions again. No question changed. Capitalization items already match exactly because the question text says capital letter.
+Reviewed all 76 questions again. No answer changed. Capitalization items already match exactly because the question text says capital letter.
+
+Later the same day, a few stems and facts that were sentence fragments were rewritten. The color questions were left as they were.
 
 Reviewed all 75 questions in `data/prek/reading.json` on 23 October 2026. The file id stays `prek`. The grade is Kindergarten, Abeka K5.
 

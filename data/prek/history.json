@@ -1,23 +1,23 @@
 [
   {
     "id": "prek-hist-001",
-    "question": "Which person do we learn about?",
+    "question": "Who sailed to America in 1492?",
     "type": "multiple",
     "options": [
       "Christopher Columbus",
-      "A shoe",
-      "A hat",
-      "A cup"
+      "George Washington",
+      "Abraham Lincoln",
+      "Betsy Ross"
     ],
     "correct": "Christopher Columbus",
-    "fact": "We learn about Christopher Columbus.",
+    "fact": "Christopher Columbus sailed to America in 1492.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-002",
-    "question": "A firefighter puts out a what?",
+    "question": "What does a firefighter put out?",
     "type": "multiple",
     "options": [
       "A fire",
@@ -33,32 +33,32 @@
   },
   {
     "id": "prek-hist-003",
-    "question": "Which people do we learn about?",
+    "question": "Who came to America on the Mayflower?",
     "type": "multiple",
     "options": [
       "The Pilgrims",
-      "A shoe",
-      "A hat",
-      "A cup"
+      "Christopher Columbus",
+      "George Washington",
+      "Betsy Ross"
     ],
     "correct": "The Pilgrims",
-    "fact": "We learn about the Pilgrims.",
+    "fact": "The Pilgrims came to America on the Mayflower.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-004",
-    "question": "Which place do we learn about?",
+    "question": "Which country is north of the United States?",
     "type": "multiple",
     "options": [
       "Canada",
-      "A shoe",
-      "A hat",
-      "A cup"
+      "Mexico",
+      "Japan",
+      "Australia"
     ],
     "correct": "Canada",
-    "fact": "We learn about Canada.",
+    "fact": "Canada is the country north of the United States.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
@@ -113,29 +113,29 @@
   },
   {
     "id": "prek-hist-008",
-    "question": "Which person do we learn about?",
+    "question": "Who was the first president of the United States?",
     "type": "multiple",
     "options": [
       "George Washington",
-      "A sock",
-      "A pen",
-      "A ball"
+      "Abraham Lincoln",
+      "Christopher Columbus",
+      "Squanto"
     ],
     "correct": "George Washington",
-    "fact": "We learn about George Washington.",
+    "fact": "George Washington was the first president of the United States.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-009",
-    "question": "A nurse helps people who are what?",
+    "question": "Which word tells how people feel when they need a nurse?",
     "type": "multiple",
     "options": [
       "Sick",
       "Strong",
       "Rested",
-      "Tall"
+      "Happy"
     ],
     "correct": "Sick",
     "fact": "A nurse helps people who are sick.",
@@ -178,16 +178,16 @@
   },
   {
     "id": "prek-hist-012",
-    "question": "Which person do we learn about?",
+    "question": "Who was president during the Civil War?",
     "type": "multiple",
     "options": [
       "Abraham Lincoln",
-      "A kite",
-      "A drum",
-      "A book"
+      "George Washington",
+      "Betsy Ross",
+      "Squanto"
     ],
     "correct": "Abraham Lincoln",
-    "fact": "We learn about Abraham Lincoln.",
+    "fact": "Abraham Lincoln was president during the Civil War.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
@@ -210,29 +210,29 @@
   },
   {
     "id": "prek-hist-014",
-    "question": "Which helper is a pastor?",
+    "question": "Who leads a church?",
     "type": "multiple",
     "options": [
       "A pastor",
       "A firefighter",
       "A dentist",
-      "A veterinarian"
+      "A baker"
     ],
     "correct": "A pastor",
-    "fact": "A pastor is a community helper.",
+    "fact": "A pastor leads a church.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "community"
   },
   {
     "id": "prek-hist-015",
-    "question": "A dentist helps you care for your what?",
+    "question": "What does a dentist help you care for?",
     "type": "multiple",
     "options": [
       "Teeth",
-      "Shoes",
-      "Kites",
-      "Maps"
+      "Eyes",
+      "Ears",
+      "Hair"
     ],
     "correct": "Teeth",
     "fact": "A dentist helps you care for your teeth.",
@@ -258,29 +258,29 @@
   },
   {
     "id": "prek-hist-017",
-    "question": "Which person do we learn about?",
+    "question": "Who found many ways to use peanuts?",
     "type": "multiple",
     "options": [
       "George Washington Carver",
-      "A coat",
-      "A bed",
-      "A cup"
+      "Abraham Lincoln",
+      "Betsy Ross",
+      "Christopher Columbus"
     ],
     "correct": "George Washington Carver",
-    "fact": "We learn about George Washington Carver.",
+    "fact": "George Washington Carver found many ways to use peanuts.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-018",
-    "question": "A postal employee brings what to your home?",
+    "question": "What does a postal employee bring to your home?",
     "type": "multiple",
     "options": [
       "Letters",
-      "Fires",
-      "Teeth",
-      "Pets"
+      "Pizza",
+      "Milk",
+      "Flowers"
     ],
     "correct": "Letters",
     "fact": "A postal employee brings letters to your home.",
@@ -306,7 +306,7 @@
   },
   {
     "id": "prek-hist-020",
-    "question": "A family is the people who do what?",
+    "question": "What does a family do for you?",
     "type": "multiple",
     "options": [
       "Care for you",
@@ -315,7 +315,7 @@
       "Paint a sign"
     ],
     "correct": "Care for you",
-    "fact": "A family is the people who care for you.",
+    "fact": "A family cares for you.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "community"
@@ -338,23 +338,23 @@
   },
   {
     "id": "prek-hist-022",
-    "question": "We learn about England. Which one is England?",
+    "question": "The Pilgrims sailed from which country?",
     "type": "multiple",
     "options": [
       "England",
-      "A sock",
-      "A pen",
-      "A ball"
+      "Mexico",
+      "Japan",
+      "Kenya"
     ],
     "correct": "England",
-    "fact": "We learn about England.",
+    "fact": "The Pilgrims sailed from England.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-023",
-    "question": "A teacher works at a what?",
+    "question": "Where does a teacher work?",
     "type": "multiple",
     "options": [
       "A school",
@@ -402,32 +402,32 @@
   },
   {
     "id": "prek-hist-026",
-    "question": "Which direction do we learn about?",
+    "question": "Which direction is at the top of a map?",
     "type": "multiple",
     "options": [
       "North",
-      "A hat",
-      "A cup",
-      "A pen"
+      "South",
+      "East",
+      "West"
     ],
     "correct": "North",
-    "fact": "We learn about north.",
+    "fact": "North is at the top of a map.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-027",
-    "question": "We learn about Israel. Which one is Israel?",
+    "question": "Which country has the city of Jerusalem?",
     "type": "multiple",
     "options": [
       "Israel",
-      "A kite",
-      "A drum",
-      "A book"
+      "Japan",
+      "Mexico",
+      "Australia"
     ],
     "correct": "Israel",
-    "fact": "We learn about Israel.",
+    "fact": "Jerusalem is a city in Israel.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "maps",
@@ -435,80 +435,80 @@
   },
   {
     "id": "prek-hist-028",
-    "question": "Which person do we learn about?",
+    "question": "Who was the Native American girl at Jamestown?",
     "type": "multiple",
     "options": [
       "Pocahontas",
-      "A truck",
-      "A crayon",
-      "A nap"
+      "Betsy Ross",
+      "Squanto",
+      "George Washington"
     ],
     "correct": "Pocahontas",
-    "fact": "We learn about Pocahontas.",
+    "fact": "Pocahontas was a Native American girl who helped at Jamestown.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-029",
-    "question": "Which landmark do we learn about?",
+    "question": "Which landmark holds a torch?",
     "type": "multiple",
     "options": [
       "The Statue of Liberty",
-      "A sock",
-      "A cup",
-      "A hat"
+      "Mount Rushmore",
+      "The Liberty Bell",
+      "The U.S. flag"
     ],
     "correct": "The Statue of Liberty",
-    "fact": "We learn about the Statue of Liberty.",
+    "fact": "The Statue of Liberty holds a torch.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-030",
-    "question": "Which direction do we learn about?",
+    "question": "Which direction is at the bottom of a map?",
     "type": "multiple",
     "options": [
       "South",
-      "A shoe",
-      "A ball",
-      "A top"
+      "North",
+      "East",
+      "West"
     ],
     "correct": "South",
-    "fact": "We learn about south.",
+    "fact": "South is at the bottom of a map.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-031",
-    "question": "Which direction do we learn about?",
+    "question": "The sun rises in which direction?",
     "type": "multiple",
     "options": [
       "East",
-      "A pig",
-      "A hat",
-      "A cup"
+      "West",
+      "North",
+      "South"
     ],
     "correct": "East",
-    "fact": "We learn about east.",
+    "fact": "The sun rises in the east.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-032",
-    "question": "Which direction do we learn about?",
+    "question": "The sun sets in which direction?",
     "type": "multiple",
     "options": [
       "West",
-      "A cake",
-      "A bell",
-      "A star"
+      "East",
+      "North",
+      "South"
     ],
     "correct": "West",
-    "fact": "We learn about west.",
+    "fact": "The sun sets in the west.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
@@ -519,9 +519,9 @@
     "type": "multiple",
     "options": [
       "Earth",
-      "A shoe",
-      "A hat",
-      "A cup"
+      "The moon",
+      "The sun",
+      "Mars"
     ],
     "correct": "Earth",
     "fact": "A globe is a model of Earth.",
@@ -531,16 +531,16 @@
   },
   {
     "id": "prek-hist-034",
-    "question": "Which line on a globe do we learn about?",
+    "question": "What is the line around the middle of the Earth?",
     "type": "multiple",
     "options": [
       "The equator",
-      "A shoe",
-      "A hat",
-      "A map"
+      "The North Pole",
+      "The South Pole",
+      "The ocean"
     ],
     "correct": "The equator",
-    "fact": "We learn about the equator.",
+    "fact": "The equator is the line around the middle of the Earth.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
@@ -563,16 +563,16 @@
   },
   {
     "id": "prek-hist-036",
-    "question": "Which symbol do we learn about?",
+    "question": "Which symbol has stars and stripes?",
     "type": "multiple",
     "options": [
       "The U.S. flag",
-      "A shoe",
-      "A map",
-      "A boat"
+      "The bald eagle",
+      "The Liberty Bell",
+      "The Statue of Liberty"
     ],
     "correct": "The U.S. flag",
-    "fact": "We learn about the U.S. flag.",
+    "fact": "The U.S. flag has stars and stripes.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
@@ -595,160 +595,160 @@
   },
   {
     "id": "prek-hist-038",
-    "question": "Which place do we learn about?",
+    "question": "Which country is shaped like a boot?",
     "type": "multiple",
     "options": [
       "Italy",
-      "A sock",
-      "A pen",
-      "A ball"
+      "Japan",
+      "Canada",
+      "Mexico"
     ],
     "correct": "Italy",
-    "fact": "We learn about Italy.",
+    "fact": "Italy is shaped like a boot.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-039",
-    "question": "Which place do we learn about?",
+    "question": "Which country is home to llamas?",
     "type": "multiple",
     "options": [
       "Peru",
-      "A kite",
-      "A drum",
-      "A book"
+      "Japan",
+      "England",
+      "Canada"
     ],
     "correct": "Peru",
-    "fact": "We learn about Peru.",
+    "fact": "Llamas live in Peru.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-040",
-    "question": "Which place do we learn about?",
+    "question": "Which country has the Great Wall?",
     "type": "multiple",
     "options": [
       "China",
-      "A coat",
-      "A bed",
-      "A cup"
+      "Peru",
+      "Kenya",
+      "Italy"
     ],
     "correct": "China",
-    "fact": "We learn about China.",
+    "fact": "The Great Wall is in China.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-041",
-    "question": "Which place do we learn about?",
+    "question": "Which place is a group of islands near Florida?",
     "type": "multiple",
     "options": [
       "The Bahamas",
-      "A cake",
-      "A bell",
-      "A star"
+      "Alaska",
+      "China",
+      "Italy"
     ],
     "correct": "The Bahamas",
-    "fact": "We learn about The Bahamas.",
+    "fact": "The Bahamas is a group of islands near Florida.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-042",
-    "question": "Which place do we learn about?",
+    "question": "Which place in the United States is farthest north?",
     "type": "multiple",
     "options": [
       "Alaska",
-      "A hat",
-      "A pig",
-      "A top"
+      "Hawaii",
+      "The Bahamas",
+      "Mexico"
     ],
     "correct": "Alaska",
-    "fact": "We learn about Alaska.",
+    "fact": "Alaska is the farthest north place in the United States.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-043",
-    "question": "Which place do we learn about?",
+    "question": "Which state is a group of islands in the ocean?",
     "type": "multiple",
     "options": [
       "Hawaii",
-      "A desk",
-      "A sock",
-      "A ball"
+      "Alaska",
+      "Canada",
+      "England"
     ],
     "correct": "Hawaii",
-    "fact": "We learn about Hawaii.",
+    "fact": "Hawaii is a state made of islands in the ocean.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-044",
-    "question": "We learn about Japan. Which one is Japan?",
+    "question": "Which country is made of islands in Asia?",
     "type": "multiple",
     "options": [
       "Japan",
-      "A coat",
-      "A bed",
-      "A cup"
+      "Mexico",
+      "Canada",
+      "Italy"
     ],
     "correct": "Japan",
-    "fact": "We learn about Japan.",
+    "fact": "Japan is a country of islands in Asia.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-045",
-    "question": "Which symbol do we learn about?",
+    "question": "Which symbol is a big bell?",
     "type": "multiple",
     "options": [
       "The Liberty Bell",
-      "A lost sock",
-      "A math page",
-      "A rain puddle"
+      "The U.S. flag",
+      "The bald eagle",
+      "Mount Rushmore"
     ],
     "correct": "The Liberty Bell",
-    "fact": "We learn about the Liberty Bell.",
+    "fact": "The Liberty Bell is a big bell.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-046",
-    "question": "Which landmark do we learn about?",
+    "question": "Which landmark shows the faces of four presidents?",
     "type": "multiple",
     "options": [
       "Mount Rushmore",
-      "A kitchen rule",
-      "A traffic sign",
-      "A checkup"
+      "The Statue of Liberty",
+      "The Liberty Bell",
+      "The U.S. flag"
     ],
     "correct": "Mount Rushmore",
-    "fact": "We learn about Mount Rushmore.",
+    "fact": "Mount Rushmore shows the faces of four presidents.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-hist-047",
-    "question": "Which places do we learn about?",
+    "question": "Which places belong to the United States but are not states?",
     "type": "multiple",
     "options": [
       "American territories",
-      "A lost kite",
-      "A broken toy",
-      "A loud game"
+      "Canada",
+      "England",
+      "Japan"
     ],
     "correct": "American territories",
-    "fact": "We learn about American territories.",
+    "fact": "American territories belong to the United States. They are not states.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
@@ -759,7 +759,7 @@
     "type": "multiple",
     "options": [
       "Painters",
-      "A farmer",
+      "Farmers",
       "Bakers",
       "Police officers"
     ],
@@ -771,48 +771,48 @@
   },
   {
     "id": "prek-hist-049",
-    "question": "We learn about Australia. Which one is Australia?",
+    "question": "Which country is home to kangaroos?",
     "type": "multiple",
     "options": [
       "Australia",
-      "A cake",
-      "A bell",
-      "A star"
+      "Canada",
+      "England",
+      "China"
     ],
     "correct": "Australia",
-    "fact": "We learn about Australia.",
+    "fact": "Kangaroos live in Australia.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-050",
-    "question": "We learn about Mexico. Which one is Mexico?",
+    "question": "Which country is south of the United States?",
     "type": "multiple",
     "options": [
       "Mexico",
-      "A tree",
-      "A shoe",
-      "A bell"
+      "Canada",
+      "England",
+      "Japan"
     ],
     "correct": "Mexico",
-    "fact": "We learn about Mexico.",
+    "fact": "Mexico is the country south of the United States.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-hist-051",
-    "question": "Which map do we learn about?",
+    "question": "Which map shows the whole Earth?",
     "type": "multiple",
     "options": [
       "A map of the world",
-      "A pillow",
-      "A crayon",
-      "A song"
+      "A map of the United States",
+      "A map of Canada",
+      "A map of Mexico"
     ],
     "correct": "A map of the world",
-    "fact": "We learn about a map of the world.",
+    "fact": "A map of the world shows the whole Earth.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
@@ -835,16 +835,16 @@
   },
   {
     "id": "prek-hist-053",
-    "question": "Which map do we learn about?",
+    "question": "Which map shows our 50 states?",
     "type": "multiple",
     "options": [
       "A map of the United States",
-      "A pillow",
-      "A crayon",
-      "A song"
+      "A map of the world",
+      "A map of Canada",
+      "A map of Mexico"
     ],
     "correct": "A map of the United States",
-    "fact": "We learn about a map of the United States.",
+    "fact": "A map of the United States shows our 50 states.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
@@ -867,208 +867,208 @@
   },
   {
     "id": "prek-hist-055",
-    "question": "Which symbol do we learn about?",
+    "question": "Which symbol is a bird?",
     "type": "multiple",
     "options": [
       "The bald eagle",
-      "A traffic sign",
-      "A checkup",
-      "A letter"
+      "The U.S. flag",
+      "The Liberty Bell",
+      "The Statue of Liberty"
     ],
     "correct": "The bald eagle",
-    "fact": "We learn about the bald eagle.",
+    "fact": "The bald eagle is a bird. It is a symbol of the United States.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-012",
-    "question": "Which place do we learn about?",
+    "question": "Which city is the capital of the United States?",
     "type": "multiple",
     "options": [
       "Washington, D.C.",
-      "A shoe",
-      "A map",
-      "A boat"
+      "Alaska",
+      "Hawaii",
+      "Canada"
     ],
     "correct": "Washington, D.C.",
-    "fact": "We learn about Washington, D.C.",
+    "fact": "Washington, D.C. is the capital of the United States.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-013",
-    "question": "What words do we learn about on our currency?",
+    "question": "What words are printed on our money?",
     "type": "multiple",
     "options": [
       "In God We Trust",
-      "A flat tire",
-      "A broken toy",
-      "A mean word"
+      "Happy birthday",
+      "The alphabet song",
+      "Twinkle, twinkle, little star"
     ],
     "correct": "In God We Trust",
-    "fact": "In God We Trust is on our currency.",
+    "fact": "“In God We Trust” is printed on our money.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-014",
-    "question": "Which people do we learn about?",
+    "question": "Who lived in America long before the Pilgrims?",
     "type": "multiple",
     "options": [
       "Native Americans",
-      "A lost hat",
-      "A crayon",
-      "A drum"
+      "The Pilgrims",
+      "George Washington",
+      "Betsy Ross"
     ],
     "correct": "Native Americans",
-    "fact": "We learn about Native Americans.",
+    "fact": "Native Americans lived in America long before the Pilgrims.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-015",
-    "question": "The U.S. flag is a what?",
+    "question": "Who do we remember for sewing the first American flag?",
     "type": "multiple",
     "options": [
-      "A symbol",
-      "A shoe",
-      "A pencil",
-      "A cloud"
+      "Betsy Ross",
+      "Pocahontas",
+      "Squanto",
+      "Abraham Lincoln"
     ],
-    "correct": "A symbol",
-    "fact": "The U.S. flag is a symbol.",
+    "correct": "Betsy Ross",
+    "fact": "We remember Betsy Ross for sewing the first American flag.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-016",
-    "question": "The Statue of Liberty is a what?",
+    "question": "Which landmark stands in New York Harbor?",
     "type": "multiple",
     "options": [
-      "A landmark",
-      "A napkin",
-      "A pencil",
-      "A pillow"
+      "The Statue of Liberty",
+      "Mount Rushmore",
+      "The Liberty Bell",
+      "The U.S. flag"
     ],
-    "correct": "A landmark",
-    "fact": "The Statue of Liberty is a landmark.",
+    "correct": "The Statue of Liberty",
+    "fact": "The Statue of Liberty stands in New York Harbor.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-017",
-    "question": "The Liberty Bell is a what?",
+    "question": "Which symbol is in Philadelphia?",
     "type": "multiple",
     "options": [
-      "A symbol",
-      "A kitchen",
-      "A tooth",
-      "A pet"
+      "The Liberty Bell",
+      "The Statue of Liberty",
+      "Mount Rushmore",
+      "The bald eagle"
     ],
-    "correct": "A symbol",
-    "fact": "The Liberty Bell is a symbol.",
+    "correct": "The Liberty Bell",
+    "fact": "The Liberty Bell is in Philadelphia.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-018",
-    "question": "Mount Rushmore is a what?",
+    "question": "Which landmark is carved into a mountain?",
     "type": "multiple",
     "options": [
-      "A landmark",
-      "A pillow",
-      "A crayon",
-      "A snack"
+      "Mount Rushmore",
+      "The Statue of Liberty",
+      "The Liberty Bell",
+      "The U.S. flag"
     ],
-    "correct": "A landmark",
-    "fact": "Mount Rushmore is a landmark.",
+    "correct": "Mount Rushmore",
+    "fact": "Mount Rushmore is carved into a mountain.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-019",
-    "question": "The bald eagle is a what?",
+    "question": "Which bird is a symbol of the United States?",
     "type": "multiple",
     "options": [
-      "A symbol",
-      "A traffic sign",
-      "A checkup",
-      "A letter"
+      "The bald eagle",
+      "A robin",
+      "A penguin",
+      "A chicken"
     ],
-    "correct": "A symbol",
-    "fact": "The bald eagle is a symbol.",
+    "correct": "The bald eagle",
+    "fact": "The bald eagle is a symbol of the United States.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-holidays-020",
-    "question": "Washington, D.C. is a what?",
+    "question": "In which city does the president live and work?",
     "type": "multiple",
     "options": [
-      "A place we learn about",
-      "A broken toy",
-      "A loud yell",
-      "A lost shoe"
+      "Washington, D.C.",
+      "Alaska",
+      "Hawaii",
+      "Canada"
     ],
-    "correct": "A place we learn about",
-    "fact": "Washington, D.C. is a place we learn about.",
+    "correct": "Washington, D.C.",
+    "fact": "The president lives and works in Washington, D.C.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "holidays"
   },
   {
     "id": "prek-history-maps-007",
-    "question": "We learn about The Netherlands. Which one is The Netherlands?",
+    "question": "Which country is known for windmills?",
     "type": "multiple",
     "options": [
       "The Netherlands",
-      "A hat",
-      "A pig",
-      "A top"
+      "Kenya",
+      "Peru",
+      "Alaska"
     ],
     "correct": "The Netherlands",
-    "fact": "We learn about The Netherlands.",
+    "fact": "Windmills are well known in the Netherlands.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-history-maps-008",
-    "question": "Which place do we learn about?",
+    "question": "Which country in Africa is home to lions?",
     "type": "multiple",
     "options": [
       "Kenya",
-      "A desk",
-      "A sock",
-      "A ball"
+      "Canada",
+      "Japan",
+      "England"
     ],
     "correct": "Kenya",
-    "fact": "We learn about Kenya.",
+    "fact": "Lions live in Kenya, a country in Africa.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-history-maps-009",
-    "question": "Canada is a what?",
+    "question": "Which country's flag has a red maple leaf?",
     "type": "multiple",
     "options": [
-      "A country",
-      "A toy",
-      "A color",
-      "A snack"
+      "Canada",
+      "Japan",
+      "Mexico",
+      "England"
     ],
-    "correct": "A country",
-    "fact": "Canada is a country.",
+    "correct": "Canada",
+    "fact": "Canada's flag has a red maple leaf.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1076,16 +1076,16 @@
   },
   {
     "id": "prek-history-maps-010",
-    "question": "England is a what?",
+    "question": "Which country has the city of London?",
     "type": "multiple",
     "options": [
-      "A country",
-      "A shoe",
-      "A hat",
-      "A cup"
+      "England",
+      "Japan",
+      "Mexico",
+      "Kenya"
     ],
-    "correct": "A country",
-    "fact": "England is a country.",
+    "correct": "England",
+    "fact": "London is a city in England.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1093,16 +1093,16 @@
   },
   {
     "id": "prek-history-maps-011",
-    "question": "Israel is a what?",
+    "question": "Which country is the Bible land we learn about?",
     "type": "multiple",
     "options": [
-      "A country",
-      "A drum",
-      "A kite",
-      "A book"
+      "Israel",
+      "China",
+      "Mexico",
+      "Australia"
     ],
-    "correct": "A country",
-    "fact": "Israel is a country.",
+    "correct": "Israel",
+    "fact": "Israel is a land in the Bible.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1110,16 +1110,16 @@
   },
   {
     "id": "prek-history-maps-012",
-    "question": "Japan is a what?",
+    "question": "Which country's flag is a red circle?",
     "type": "multiple",
     "options": [
-      "A country",
-      "A coat",
-      "A bed",
-      "A pen"
+      "Japan",
+      "Canada",
+      "Mexico",
+      "England"
     ],
-    "correct": "A country",
-    "fact": "Japan is a country.",
+    "correct": "Japan",
+    "fact": "Japan's flag is a red circle on white.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1127,16 +1127,16 @@
   },
   {
     "id": "prek-history-maps-013",
-    "question": "Australia is a what?",
+    "question": "Which country is also a continent?",
     "type": "multiple",
     "options": [
-      "A country",
-      "A cake",
-      "A bell",
-      "A star"
+      "Australia",
+      "Japan",
+      "England",
+      "Mexico"
     ],
-    "correct": "A country",
-    "fact": "Australia is a country.",
+    "correct": "Australia",
+    "fact": "Australia is both a country and a continent.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1144,16 +1144,16 @@
   },
   {
     "id": "prek-history-maps-014",
-    "question": "Mexico is a what?",
+    "question": "Which country just south of the United States speaks mostly Spanish?",
     "type": "multiple",
     "options": [
-      "A country",
-      "A tree",
-      "A sock",
-      "A boat"
+      "Mexico",
+      "Canada",
+      "England",
+      "Japan"
     ],
-    "correct": "A country",
-    "fact": "Mexico is a country.",
+    "correct": "Mexico",
+    "fact": "Many people in Mexico speak Spanish.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1161,16 +1161,16 @@
   },
   {
     "id": "prek-history-maps-015",
-    "question": "The Netherlands is a what?",
+    "question": "Which country is known for tulips?",
     "type": "multiple",
     "options": [
-      "A country",
-      "A pig",
-      "A top",
-      "A hat"
+      "The Netherlands",
+      "Kenya",
+      "Peru",
+      "Alaska"
     ],
-    "correct": "A country",
-    "fact": "The Netherlands is a country.",
+    "correct": "The Netherlands",
+    "fact": "Tulips are famous in the Netherlands.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1178,32 +1178,32 @@
   },
   {
     "id": "prek-history-maps-016",
-    "question": "Kenya is a what?",
+    "question": "Which country is in Africa?",
     "type": "multiple",
     "options": [
-      "A country",
-      "A toy",
-      "A color",
-      "A snack"
+      "Kenya",
+      "Canada",
+      "Japan",
+      "England"
     ],
-    "correct": "A country",
-    "fact": "Kenya is a country.",
+    "correct": "Kenya",
+    "fact": "Kenya is a country in Africa.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps"
   },
   {
     "id": "prek-history-maps-017",
-    "question": "Which one is true about Canada?",
+    "question": "Which country next to the United States uses English and French?",
     "type": "multiple",
     "options": [
-      "Canada is a country",
-      "Canada is a shoe",
-      "Canada is a hat",
-      "Canada is a cup"
+      "Canada",
+      "Mexico",
+      "Japan",
+      "China"
     ],
-    "correct": "Canada is a country",
-    "fact": "Canada is a country.",
+    "correct": "Canada",
+    "fact": "People in Canada speak English and French.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1211,16 +1211,16 @@
   },
   {
     "id": "prek-history-maps-018",
-    "question": "Which one is true about Japan?",
+    "question": "In which country in Asia do people often eat with chopsticks?",
     "type": "multiple",
     "options": [
-      "Japan is a country",
-      "Japan is a pillow",
-      "Japan is a button",
-      "Japan is a ladder"
+      "Japan",
+      "Mexico",
+      "Canada",
+      "Italy"
     ],
-    "correct": "Japan is a country",
-    "fact": "Japan is a country.",
+    "correct": "Japan",
+    "fact": "People in Japan often eat with chopsticks.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1228,16 +1228,16 @@
   },
   {
     "id": "prek-history-maps-019",
-    "question": "Which one is true about Mexico?",
+    "question": "Which country's flag has green, white, and red stripes?",
     "type": "multiple",
     "options": [
-      "Mexico is a country",
-      "Mexico is a window",
-      "Mexico is a basket",
-      "Mexico is a candle"
+      "Mexico",
+      "Japan",
+      "Canada",
+      "England"
     ],
-    "correct": "Mexico is a country",
-    "fact": "Mexico is a country.",
+    "correct": "Mexico",
+    "fact": "Mexico's flag has green, white, and red stripes.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",
@@ -1245,16 +1245,16 @@
   },
   {
     "id": "prek-history-maps-020",
-    "question": "Which one is true about England?",
+    "question": "Which country is known for kings and queens?",
     "type": "multiple",
     "options": [
-      "England is a country",
-      "England is a marble",
-      "England is a ribbon",
-      "England is a shovel"
+      "England",
+      "Peru",
+      "Kenya",
+      "The Bahamas"
     ],
-    "correct": "England is a country",
-    "fact": "England is a country.",
+    "correct": "England",
+    "fact": "England is known for kings and queens.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "maps",

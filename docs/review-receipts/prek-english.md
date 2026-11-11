@@ -150,3 +150,5 @@ Reviewed all 101 questions again. Seven changed. `prek-eng-057` now sets `match`
 The formula is the Flesch-Kincaid grade level from Kincaid and others, 1975.
 
 Live check on 11 November 2026 used `prek-eng-057` in Learn, Test, and Family Quiz Night. A wrong answer showed Why. A correct Learn or Test answer showed Fun Fact. A correct Family Quiz Night answer showed Yes and Correct and did not show a fun fact.
+
+Later the same day, quoted example sentences in the facts, and a few stems that were not full sentences, were rewritten. The answers stayed the same.

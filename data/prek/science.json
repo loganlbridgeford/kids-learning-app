@@ -34,32 +34,32 @@
   },
   {
     "id": "prek-sci-003",
-    "question": "Which one needs proper care?",
+    "question": "Which one needs food and water?",
     "type": "multiple",
     "options": [
       "A pet",
       "A rock",
-      "A cloud",
-      "A shoe"
+      "A puddle",
+      "A wagon"
     ],
     "correct": "A pet",
-    "fact": "A pet needs proper care.",
+    "fact": "A pet needs food and water.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "prek-sci-004",
-    "question": "Where can some animals make a home?",
+    "question": "Where do some rabbits live?",
     "type": "multiple",
     "options": [
       "In a hole",
-      "In a book",
-      "In a shoe",
-      "On the moon"
+      "In a bird nest",
+      "In the ocean",
+      "In a beehive"
     ],
     "correct": "In a hole",
-    "fact": "Some animals make a home in a hole.",
+    "fact": "Some rabbits live in a hole.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -100,50 +100,48 @@
   },
   {
     "id": "prek-sci-007",
-    "question": "Which animal is a ladybug?",
+    "question": "Which bug is red with black spots?",
     "type": "multiple",
     "options": [
-      "Ladybug",
-      "Horse",
-      "Cow",
-      "Dog"
+      "A ladybug",
+      "A cricket",
+      "A bumblebee",
+      "An ant"
     ],
-    "correct": "Ladybug",
-    "fact": "A ladybug is small and round.",
-    "wrongFact": "A ladybug is the little bug.",
+    "correct": "A ladybug",
+    "fact": "A ladybug is red with black spots.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "prek-sci-008",
-    "question": "Which kind of weather is cloudy?",
+    "question": "What do we call a sky full of clouds?",
     "type": "multiple",
     "options": [
       "Cloudy",
       "Sunny",
-      "Rainy",
-      "Windy"
+      "Clear",
+      "Snowy"
     ],
     "correct": "Cloudy",
-    "fact": "Cloudy is a kind of weather.",
+    "fact": "A sky full of clouds is cloudy.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "prek-sci-009",
-    "question": "Which one is rainy weather?",
+    "question": "What do we call water that falls from clouds?",
     "type": "multiple",
     "options": [
       "Rain",
-      "Sunny",
-      "Hot",
-      "Cold"
+      "Wind",
+      "Sunshine",
+      "Thunder"
     ],
     "correct": "Rain",
-    "fact": "Rain falls from clouds.",
-    "wrongFact": "Rain is rainy weather.",
+    "fact": "Rain is water that falls from clouds.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -153,29 +151,29 @@
     "question": "What does a seed grow into?",
     "type": "multiple",
     "options": [
-      "The plant it came from",
+      "A plant",
       "A rock",
-      "A fish",
+      "A bird",
       "A cloud"
     ],
-    "correct": "The plant it came from",
-    "fact": "A seed grows into the plant it came from.",
+    "correct": "A plant",
+    "fact": "A seed grows into a plant.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "prek-sci-011",
-    "question": "Which one can move a seed to plant it?",
+    "question": "What can blow a seed to a new spot?",
     "type": "multiple",
     "options": [
       "The wind",
-      "A shoe",
-      "A book",
-      "A light bulb"
+      "A rock",
+      "A nest",
+      "A puddle"
     ],
     "correct": "The wind",
-    "fact": "Wind can help plant seeds.",
+    "fact": "The wind can blow a seed to a new spot.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -198,16 +196,16 @@
   },
   {
     "id": "prek-sci-015",
-    "question": "Which seed can we eat?",
+    "question": "What do we call the baby plant that comes from a seed?",
     "type": "multiple",
     "options": [
-      "Corn",
-      "A rock",
-      "A shoe",
-      "A cloud"
+      "A sprout",
+      "A flower",
+      "A fruit",
+      "A root"
     ],
-    "correct": "Corn",
-    "fact": "Corn is a seed we can eat.",
+    "correct": "A sprout",
+    "fact": "A sprout is the baby plant that comes from a seed.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -263,32 +261,32 @@
   },
   {
     "id": "prek-sci-026",
-    "question": "Which of these can we eat?",
+    "question": "Which part of a plant grows under the ground?",
     "type": "multiple",
     "options": [
-      "Strawberries",
-      "A rock",
-      "A shoe",
-      "A book"
+      "The roots",
+      "The flowers",
+      "The leaves",
+      "The fruit"
     ],
-    "correct": "Strawberries",
-    "fact": "Strawberries are seeds we can eat.",
+    "correct": "The roots",
+    "fact": "Roots grow under the ground.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "prek-sci-027",
-    "question": "Which zoo animal is a monkey?",
+    "question": "Which animal swings in the trees?",
     "type": "multiple",
     "options": [
-      "Monkey",
-      "Cow",
-      "Chicken",
-      "Fish"
+      "A monkey",
+      "A cow",
+      "A chicken",
+      "A fish"
     ],
-    "correct": "Monkey",
-    "fact": "A monkey is a zoo animal.",
+    "correct": "A monkey",
+    "fact": "A monkey swings in the trees.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -300,8 +298,8 @@
     "options": [
       "They grow",
       "They all freeze",
-      "They sleep",
-      "They turn into rocks"
+      "They lose their leaves",
+      "They turn brown"
     ],
     "correct": "They grow",
     "fact": "Plants grow in the summer.",
@@ -392,45 +390,45 @@
   },
   {
     "id": "prek-sci-035",
-    "question": "Which farm animal is a pig?",
+    "question": "Which farm animal says oink?",
     "type": "multiple",
     "options": [
-      "Pig",
-      "Fish",
-      "Crab",
-      "Spider"
+      "A pig",
+      "A cow",
+      "A hen",
+      "A sheep"
     ],
-    "correct": "Pig",
-    "fact": "A pig is a farm animal.",
+    "correct": "A pig",
+    "fact": "A pig says oink.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "prek-sci-036",
-    "question": "Which farm animal is a chicken?",
+    "question": "Which farm animal lays eggs?",
     "type": "multiple",
     "options": [
-      "Chicken",
-      "Starfish",
-      "Monkey",
-      "Bear"
+      "A chicken",
+      "A cow",
+      "A pig",
+      "A sheep"
     ],
-    "correct": "Chicken",
-    "fact": "A chicken is a farm animal.",
+    "correct": "A chicken",
+    "fact": "A chicken lays eggs.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "prek-sci-037",
-    "question": "How do some baby animals come?",
+    "question": "Which one tells how some baby animals are born?",
     "type": "multiple",
     "options": [
       "They are born alive",
-      "They fall as snow",
-      "They turn into rocks",
-      "They become wind"
+      "They grow from seeds",
+      "They fall like rain",
+      "They form from rocks"
     ],
     "correct": "They are born alive",
     "fact": "Some baby animals are born alive.",
@@ -440,16 +438,16 @@
   },
   {
     "id": "prek-sci-038",
-    "question": "Which seashore animal is a crab?",
+    "question": "Which seashore animal has big claws?",
     "type": "multiple",
     "options": [
-      "Crab",
-      "Cow",
-      "Pig",
-      "Bear"
+      "A crab",
+      "A starfish",
+      "A sea gull",
+      "A fish"
     ],
-    "correct": "Crab",
-    "fact": "A crab lives at the seashore.",
+    "correct": "A crab",
+    "fact": "A crab has big claws.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -472,32 +470,32 @@
   },
   {
     "id": "prek-sci-041",
-    "question": "Which bird lives at the seashore?",
+    "question": "Which bird lives by the sea?",
     "type": "multiple",
     "options": [
       "A sea gull",
-      "A pig",
-      "A cow",
-      "A spider"
+      "A chicken",
+      "A parrot",
+      "A turkey"
     ],
     "correct": "A sea gull",
-    "fact": "A sea gull lives at the seashore.",
+    "fact": "A sea gull is a bird that lives by the sea.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "prek-sci-043",
-    "question": "Which one can be an animal home?",
+    "question": "Where do birds keep their eggs?",
     "type": "multiple",
     "options": [
-      "A nest",
-      "A shoe",
-      "A book",
-      "A light bulb"
+      "In a nest",
+      "In a pond",
+      "In a cave",
+      "In a hive"
     ],
-    "correct": "A nest",
-    "fact": "Some animals make a home in a nest.",
+    "correct": "In a nest",
+    "fact": "Birds keep their eggs in a nest.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -507,13 +505,13 @@
     "question": "What do some animals do in winter?",
     "type": "multiple",
     "options": [
-      "Sleep",
-      "Grow eight legs",
-      "Turn into fish",
-      "Plant a beach"
+      "They sleep",
+      "They bloom",
+      "They melt",
+      "They turn into birds"
     ],
-    "correct": "Sleep",
-    "fact": "Some animals sleep in winter.",
+    "correct": "They sleep",
+    "fact": "Some animals sleep through the winter.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -537,48 +535,48 @@
   },
   {
     "id": "prek-sci-046",
-    "question": "Which one is a sandy seashore?",
+    "question": "Which shore is covered with sand?",
     "type": "multiple",
     "options": [
-      "A beach",
+      "A sandy beach",
+      "A rocky shore",
       "A jungle",
-      "A rain forest",
-      "A pond"
+      "A garden"
     ],
-    "correct": "A beach",
-    "fact": "A sandy seashore can be a beach.",
+    "correct": "A sandy beach",
+    "fact": "A sandy beach is a shore covered with sand.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "prek-sci-047",
-    "question": "Which insect is a cricket?",
+    "question": "Which insect chirps at night?",
     "type": "multiple",
     "options": [
-      "Cricket",
-      "Bumblebee",
-      "Ladybug",
-      "Sea gull"
+      "A cricket",
+      "A ladybug",
+      "A bumblebee",
+      "An ant"
     ],
-    "correct": "Cricket",
-    "fact": "A cricket is an insect.",
+    "correct": "A cricket",
+    "fact": "A cricket chirps at night.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "prek-sci-048",
-    "question": "Which animal home is a tunnel?",
+    "question": "Where do some ants live?",
     "type": "multiple",
     "options": [
-      "A tunnel",
-      "A nest",
-      "A hole",
-      "A beach"
+      "In a tunnel in the ground",
+      "In a bird nest",
+      "In the ocean",
+      "In a beehive"
     ],
-    "correct": "A tunnel",
-    "fact": "A tunnel can be an animal home.",
+    "correct": "In a tunnel in the ground",
+    "fact": "Some ants live in a tunnel in the ground.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -589,60 +587,60 @@
     "type": "multiple",
     "options": [
       "Baby animals",
-      "A big snow",
-      "Ice blocks",
-      "A hot stove"
+      "Deep snow",
+      "Thick ice",
+      "The hot summer sun"
     ],
     "correct": "Baby animals",
-    "fact": "Spring is a time for baby animals.",
+    "fact": "Baby animals come in spring.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "prek-sci-050",
-    "question": "Which insect is a bumblebee?",
+    "question": "Which insect buzzes and visits flowers?",
     "type": "multiple",
     "options": [
-      "Bumblebee",
-      "Cricket",
-      "Ladybug",
-      "Sea gull"
+      "A bumblebee",
+      "A cricket",
+      "A ladybug",
+      "An ant"
     ],
-    "correct": "Bumblebee",
-    "fact": "A bumblebee is an insect.",
+    "correct": "A bumblebee",
+    "fact": "A bumblebee buzzes and visits flowers.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "prek-sci-052",
-    "question": "Who cares for the animals?",
+    "question": "God cares for the animals. What do they need to live?",
     "type": "multiple",
     "options": [
-      "God",
-      "A shoe",
-      "A rock",
-      "A cloud"
+      "Food and water",
+      "Only toys",
+      "Only rocks",
+      "Only music"
     ],
-    "correct": "God",
-    "fact": "Animals are under God's care.",
+    "correct": "Food and water",
+    "fact": "God cares for the animals. They need food and water.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "prek-sci-053",
-    "question": "Which seashore is rocky?",
+    "question": "Which shore is covered with rocks?",
     "type": "multiple",
     "options": [
       "A rocky shore",
+      "A sandy beach",
       "A jungle",
-      "A rain forest",
       "A garden"
     ],
     "correct": "A rocky shore",
-    "fact": "A seashore can be rocky.",
+    "fact": "A rocky shore is covered with rocks.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -653,9 +651,9 @@
     "type": "multiple",
     "options": [
       "A tiny plant",
-      "A baby animal",
-      "A pebble",
-      "A drop of milk"
+      "A tiny animal",
+      "A tiny rock",
+      "Nothing"
     ],
     "correct": "A tiny plant",
     "fact": "A tiny plant is inside a seed.",
@@ -669,12 +667,12 @@
     "type": "multiple",
     "options": [
       "Harvest",
-      "A hot swim",
-      "A thunder game",
-      "A beach day"
+      "Planting",
+      "Deep snow",
+      "New baby animals"
     ],
     "correct": "Harvest",
-    "fact": "Fall is harvest time.",
+    "fact": "Fall is a time for harvest.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -685,12 +683,12 @@
     "type": "multiple",
     "options": [
       "They grow",
+      "They shrink",
       "They turn into plants",
-      "They become snow",
-      "They get eight legs"
+      "They become snow"
     ],
     "correct": "They grow",
-    "fact": "Children grow.",
+    "fact": "Children grow as they get bigger.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -713,7 +711,7 @@
   },
   {
     "id": "prek-sci-059",
-    "question": "How many points does snow have?",
+    "question": "How many points does a snowflake have?",
     "type": "multiple",
     "options": [
       "Six",
@@ -722,7 +720,7 @@
       "Ten"
     ],
     "correct": "Six",
-    "fact": "Snow has six points.",
+    "fact": "A snowflake has six points.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
@@ -745,16 +743,16 @@
   },
   {
     "id": "prek-sci-062",
-    "question": "Which food seed can we eat?",
+    "question": "Which part of a plant uses sunshine to make food?",
     "type": "multiple",
     "options": [
-      "Beans",
-      "A rock",
-      "A hat",
-      "A book"
+      "The leaves",
+      "The roots",
+      "The bark",
+      "The seeds"
     ],
-    "correct": "Beans",
-    "fact": "Beans are seeds we can eat.",
+    "correct": "The leaves",
+    "fact": "Leaves use sunshine to make food for the plant.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -766,8 +764,8 @@
     "options": [
       "They change color",
       "They all stay green",
-      "They grow winter coats",
-      "They sleep all fall"
+      "They grow back bigger",
+      "They turn into flowers"
     ],
     "correct": "They change color",
     "fact": "Fall comes after summer.",
@@ -810,49 +808,48 @@
   },
   {
     "id": "prek-sci-067",
-    "question": "Which is weather?",
+    "question": "Which one is weather?",
     "type": "multiple",
     "options": [
-      "A pencil, a book, or a chair",
-      "Monday, Tuesday, or Sunday",
-      "Red, blue, or yellow",
-      "Rain, sun, wind, or snow"
+      "Rain",
+      "A pencil",
+      "Monday",
+      "The color red"
     ],
-    "correct": "Rain, sun, wind, or snow",
-    "fact": "Rain, sun, wind, and snow are weather.",
+    "correct": "Rain",
+    "fact": "Rain is weather.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "prek-sci-069",
-    "question": "Who designed your body?",
+    "question": "God designed your body. What do your lungs help you do?",
     "type": "multiple",
     "options": [
-      "God",
-      "A storm",
-      "A seed",
-      "A crab"
+      "Breathe",
+      "Hear",
+      "Taste",
+      "Walk"
     ],
-    "correct": "God",
-    "fact": "God designed your body.",
+    "correct": "Breathe",
+    "fact": "God designed your body. Your lungs help you breathe.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "prek-sci-070",
-    "question": "Which animal is a bear?",
+    "question": "Which animal sleeps through much of the winter?",
     "type": "multiple",
     "options": [
-      "Bear",
-      "Ant",
-      "Fish",
-      "Bird"
+      "A bear",
+      "A goldfish",
+      "An ant",
+      "A butterfly"
     ],
-    "correct": "Bear",
-    "fact": "A bear has thick fur.",
-    "wrongFact": "A bear is the big furry animal.",
+    "correct": "A bear",
+    "fact": "A bear sleeps through much of the winter.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
@@ -891,32 +888,32 @@
   },
   {
     "id": "prek-sci-073",
-    "question": "Which seashore animal is a starfish?",
+    "question": "Which seashore animal has five arms?",
     "type": "multiple",
     "options": [
-      "Starfish",
-      "Pig",
-      "Cow",
-      "Chicken"
+      "A starfish",
+      "A crab",
+      "A sea gull",
+      "A fish"
     ],
-    "correct": "Starfish",
-    "fact": "A starfish lives at the seashore.",
+    "correct": "A starfish",
+    "fact": "A starfish has five arms.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "prek-sci-074",
-    "question": "Which one can help plant a seed?",
+    "question": "Who can carry a seed to a new place?",
     "type": "multiple",
     "options": [
       "An animal",
-      "A shoe",
-      "A book",
-      "A light bulb"
+      "A rock",
+      "A puddle",
+      "A cloud"
     ],
     "correct": "An animal",
-    "fact": "Animals can help plant seeds.",
+    "fact": "An animal can carry a seed to a new place.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "living"

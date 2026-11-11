@@ -91,7 +91,9 @@ The browser console recorded no errors.
 
 ## 11 November 2026
 
-Reviewed all 58 questions again. Nineteen changed. The new choices are the same kind of thing as the answer, and only the keyed choice stays right. Snow as air, water, and dust, and strawberries as seeds to eat, stay. Both lines are on the K5 science page.
+Reviewed all 58 questions again. Nineteen changed in the first pass. The new choices were the same kind of thing as the answer.
+
+Later the same day, the seed-eating questions were replaced with plant questions. The two items that keyed God now key a science fact. God stays in the question or the fact. Odd object choices were replaced with a real alternative. Snow as air, water, and dust stays, because that line is on the K5 science page.
 
 `node .cursor/skills/question-bank-review/readability.mjs data/prek/science.json`
 

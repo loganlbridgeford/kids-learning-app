@@ -148,7 +148,9 @@ Shots are in `/opt/cursor/artifacts/kindergarten-history/learn-wrong-why.png` an
 
 ## 11 November 2026
 
-Reviewed all 78 questions again. Six changed. Each one had a real question and at least one choice that could not answer it. `prek-hist-037` also capitalized the three lowercase choices. The "which person do we learn about" items were left. Another person from the K5 list would also be a correct answer.
+Reviewed all 78 questions again. Six changed in the first pass. Each one had a real question and at least one choice that could not answer it. `prek-hist-037` also capitalized the three lowercase choices.
+
+Later the same day, the “which person do we learn about” stems were rewritten. Another person from that list would also have been a correct answer, so each new question names one fact. The other choices are people, places, directions, or symbols a kindergartener can tell apart. Squanto and Betsy Ross are in that set. The K5 page names the people and does not print the biographies. The new lines use the ordinary kindergarten facts.
 
 `node .cursor/skills/question-bank-review/readability.mjs data/prek/history.json`
 

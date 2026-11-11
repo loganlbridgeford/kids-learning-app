@@ -2,7 +2,9 @@
 
 ## 11 November 2026
 
-Reviewed all 141 questions again. Arithmetic, before and after, skip counting, coins, clocks, and one half checked out. No question changed.
+Reviewed all 141 questions again. Arithmetic, before and after, skip counting, coins, clocks, and one half checked out. The color pattern in `prek-math-075` stayed as it was.
+
+Later the same day, superlatives gained “the” (“the largest,” “the smallest”), “2 same parts” became “2 equal parts,” and the coin questions say what the coins are worth. The answers did not change.
 
 Reviewed `data/prek/math.json` again on 23 October 2026 against Abeka K5. The stored grade id stays `prek`. Kid-facing text says Kindergarten.
 
