@@ -17,8 +17,8 @@ books|3|Which short prophetic book comes immediately after Hosea?|Joel|Amos|Jona
 books|3|Which book comes immediately after Joel?|Amos|Obadiah|Jonah|Micah|Amos follows Joel. Amos is among the shepherds of Tekoa.|Amos 1:1|Tekoa|after:Joel
 books|3|Which book comes immediately after Amos?|Obadiah|Jonah|Micah|Nahum|Obadiah follows Amos. It is the vision of Obadiah.|Obadiah 1:1|Obadiah|after:Amos
 books|2|Which book comes immediately after Obadiah?|Jonah|Micah|Nahum|Habakkuk|Jonah follows Obadiah. The word of the Lord came to Jonah the son of Amittai.|Jonah 1:1|Jonah|after:Obadiah
-books|3|Which book comes immediately after Micah?|Nahum|Habakkuk|Zephaniah|Haggai|Nahum follows Micah. It is the burden of Nineveh, the book of the vision of Nahum.|Nahum 1:1|Nahum|after:Micah
-books|3|Which book comes immediately after Nahum?|Habakkuk|Zephaniah|Haggai|Zechariah|Habakkuk follows Nahum. The burden which Habakkuk the prophet saw.|Habakkuk 1:1|Habakkuk|after:Nahum
+books|3|Which book comes immediately after Micah?|Nahum|Habakkuk|Zephaniah|Haggai|Nahum follows Micah. It is an oracle concerning Nineveh, the book of the vision of Nahum.|Nahum 1:1|Nahum|after:Micah
+books|3|Which book comes immediately after Nahum?|Habakkuk|Zephaniah|Haggai|Zechariah|Habakkuk follows Nahum. It is the oracle that Habakkuk the prophet saw.|Habakkuk 1:1|Habakkuk|after:Nahum
 books|3|Which book comes immediately after Habakkuk?|Zephaniah|Haggai|Zechariah|Malachi|Zephaniah follows Habakkuk. The word of the Lord came to Zephaniah in the days of Josiah.|Zephaniah 1:1|Josiah|after:Habakkuk
 books|2|Which book comes immediately after Zephaniah?|Haggai|Zechariah|Malachi|Ezra|Haggai follows Zephaniah. The word of the Lord came by Haggai the prophet.|Haggai 1:1|Haggai|after:Zephaniah
 books|3|Which book comes immediately after Haggai?|Zechariah|Malachi|Ezra|Nehemiah|Zechariah follows Haggai. The word of the Lord came to Zechariah the prophet.|Zechariah 1:1|Zechariah/Zacharias|after:Haggai
@@ -30,7 +30,7 @@ characters|3|Why was Naaman angry when Elisha did not come out to him?|He expect
 characters|2|What was Cornelius doing when an angel appeared to him?|Praying|Sleeping on a ship|Building an altar to Baal|Reading Esther|Cornelius saw an angel of God coming to him about the ninth hour of the day.|Acts 10:3|angel
 characters|3|Who worked with Aquila as a tentmaker and traveled with him?|Priscilla|Lydia|Phoebe|Dorcas|Paul found Aquila and his wife Priscilla, and they were tentmakers.|Acts 18:2-3|Priscilla/Prisca|
 characters|2|Who sang hymns with Paul in the Philippian jail?|Silas|Timothy|Luke|Barnabas|About midnight Paul and Silas were praying and singing hymns to God.|Acts 16:25|Silas
-characters|3|Who was an eloquent man, mighty in the Scriptures, from Alexandria?|Apollos|Stephen|Philip|Demetrius|A Jew named Apollos, an Alexandrian by race, came to Ephesus. He was eloquent and mighty in the Scriptures.|Acts 18:24|Apollos
+characters|3|Who was an eloquent man, competent in the Scriptures, from Alexandria?|Apollos|Stephen|Philip|Demetrius|A Jew named Apollos, a native of Alexandria, came to Ephesus. He was an eloquent man, competent in the Scriptures.|Acts 18:24|Apollos
 characters|2|What was the name of Timothy's mother?|Eunice|Lois|Priscilla|Lydia|Paul remembers the sincere faith that dwelt first in Timothy's grandmother Lois and in his mother Eunice.|2 Timothy 1:5|Eunice
 characters|3|What was the name of Timothy's grandmother?|Lois|Eunice|Hannah|Ruth|Paul names Lois as Timothy's grandmother and Eunice as his mother.|2 Timothy 1:5|Lois
 characters|2|Who does Paul call the beloved physician?|Luke|Mark|Silas|Tychicus|Paul says Luke, the beloved physician, and Demas greet the Colossians.|Colossians 4:14|physician
@@ -40,7 +40,7 @@ characters|2|Who was chosen among the seven to serve, and later saw heaven opene
 characters|3|Who explained Isaiah to the Ethiopian official?|Philip|Peter|Apollos|Barnabas|Philip ran to the chariot and asked the Ethiopian if he understood what he was reading from Isaiah.|Acts 8:30|Philip
 characters|2|Who laid hands on Saul in Damascus so he could see again?|Ananias|Peter|Barnabas|Philip|The Lord told Ananias to go to the street called Straight and ask for Saul of Tarsus.|Acts 9:10-17|Ananias
 characters|3|Who lied about the price of a field and died, along with his wife Sapphira?|Ananias|Nicodemus|Joseph of Arimathea|Gamaliel|Ananias kept back part of the price, and Sapphira agreed. After Peter confronted them, each one fell down dead.|Acts 5:1-10|Sapphira
-characters|2|Who is named as high priest the year Peter and John were questioned after the healing?|Caiaphas|Gamaliel|Felix|Agrippa|Peter and John were set before Annas, Caiaphas, and others of the high-priestly family.|Acts 4:6|Caiaphas
+characters|2|Who was gathered with Annas the high priest when Peter and John were questioned?|Caiaphas|Gamaliel|Felix|Agrippa|Peter and John were set before Annas the high priest, and Caiaphas was with him.|Acts 4:6|Caiaphas
 characters|3|Who was the Roman governor who trembled when Paul spoke about righteousness and judgment?|Felix|Festus|Pilate|Gallio|As Paul reasoned about righteousness, self-control, and the judgment to come, Felix was afraid.|Acts 24:25|Felix
 characters|2|Who succeeded Felix and heard Paul's case?|Festus|Gallio|Agrippa|Claudius Lysias|Felix left Paul in prison, and Festus came into Felix's place.|Acts 24:27|Festus
 characters|3|Which king answered Paul by asking if Paul was trying to make him a Christian?|Agrippa|Felix|Festus|Herod the Great|King Agrippa answered Paul with a question about being persuaded to become a Christian. He did not say that he had become one.|Acts 26:28|Agrippa

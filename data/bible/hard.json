@@ -129,7 +129,7 @@
     "id": "bible-hard-characters-003",
     "topic": "characters",
     "level": "hard",
-    "question": "Who is named as high priest the year Peter and John were questioned after the healing?",
+    "question": "Who was gathered with Annas the high priest when Peter and John were questioned?",
     "type": "multiple",
     "options": [
       "Caiaphas",
@@ -138,7 +138,7 @@
       "Agrippa"
     ],
     "correct": "Caiaphas",
-    "fact": "Peter and John were set before Annas, Caiaphas, and others of the high-priestly family.",
+    "fact": "Peter and John were set before Annas the high priest, and Caiaphas was with him.",
     "ref": "Acts 4:6",
     "difficulty": 2,
     "tier": "onlevel"
@@ -229,7 +229,7 @@
     ],
     "correct": "His five brothers",
     "fact": "The rich man asked that Lazarus warn his father's house, for he had five brothers.",
-    "ref": "Luke 16:28",
+    "ref": "Luke 16:28-29",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -237,16 +237,16 @@
     "id": "bible-hard-parables-004",
     "topic": "parables",
     "level": "hard",
-    "question": "The friend at midnight keeps knocking because of what?",
+    "question": "The friend at midnight gets what he needs because of what?",
     "type": "multiple",
     "options": [
-      "His persistence",
+      "His impudence",
       "His wealth",
       "His office",
       "His genealogy"
     ],
-    "correct": "His persistence",
-    "fact": "Jesus said that because of the man's persistence, his friend will rise and give him whatever he needs.",
+    "correct": "His impudence",
+    "fact": "Jesus said that because of the man's impudence, his friend will get up and give him whatever he needs. Impudence means shameless boldness.",
     "ref": "Luke 11:8",
     "difficulty": 2,
     "tier": "onlevel"
@@ -291,7 +291,7 @@
     "id": "bible-hard-kings-002",
     "topic": "kings",
     "level": "hard",
-    "question": "Joash was seven years old when he began to reign. Who had protected him in the temple?",
+    "question": "Joash was seven years old when he began to reign. Who brought the captains into the house of the Lord and showed them the king's son?",
     "type": "multiple",
     "options": [
       "Jehoiada the priest",
@@ -300,7 +300,7 @@
       "Eli"
     ],
     "correct": "Jehoiada the priest",
-    "fact": "Jehoiada brought Joash out and made a covenant, and they made Joash king.",
+    "fact": "Jehoiada brought the captains into the house of the Lord, made a covenant with them, and showed them the king's son.",
     "ref": "2 Kings 11:4",
     "difficulty": 2,
     "tier": "onlevel"
@@ -507,7 +507,7 @@
     "id": "bible-hard-jesus-002",
     "topic": "jesus",
     "level": "hard",
-    "question": "The title on the cross in John was written in Hebrew, Latin, and Greek. What did it call Jesus?",
+    "question": "The title on the cross in John was written in Aramaic, Latin, and Greek. What did it call Jesus?",
     "type": "multiple",
     "options": [
       "The King of the Jews",
@@ -517,7 +517,7 @@
     ],
     "correct": "The King of the Jews",
     "fact": "Pilate wrote, Jesus of Nazareth, the King of the Jews.",
-    "ref": "John 19:19",
+    "ref": "John 19:19-20",
     "difficulty": 2,
     "tier": "onlevel"
   },
@@ -582,13 +582,13 @@
     "question": "Paul said he had fought the good fight and finished what?",
     "type": "multiple",
     "options": [
-      "The course",
+      "The race",
       "The temple",
       "The exile",
       "The flood"
     ],
-    "correct": "The course",
-    "fact": "Paul said he had fought the good fight, finished the course, and kept the faith.",
+    "correct": "The race",
+    "fact": "Paul said he had fought the good fight, finished the race, and kept the faith.",
     "ref": "2 Timothy 4:7",
     "difficulty": 2,
     "tier": "onlevel"
@@ -678,7 +678,7 @@
       "Haggai"
     ],
     "correct": "Nahum",
-    "fact": "Nahum follows Micah. It is the burden of Nineveh, the book of the vision of Nahum.",
+    "fact": "Nahum follows Micah. It is an oracle concerning Nineveh, the book of the vision of Nahum.",
     "ref": "Nahum 1:1",
     "difficulty": 2,
     "tier": "onlevel"
@@ -696,7 +696,7 @@
       "Zechariah"
     ],
     "correct": "Habakkuk",
-    "fact": "Habakkuk follows Nahum. The burden which Habakkuk the prophet saw.",
+    "fact": "Habakkuk follows Nahum. It is the oracle that Habakkuk the prophet saw.",
     "ref": "Habakkuk 1:1",
     "difficulty": 2,
     "tier": "onlevel"
@@ -813,7 +813,7 @@
     "id": "bible-hard-characters-010",
     "topic": "characters",
     "level": "hard",
-    "question": "Who was an eloquent man, mighty in the Scriptures, from Alexandria?",
+    "question": "Who was an eloquent man, competent in the Scriptures, from Alexandria?",
     "type": "multiple",
     "options": [
       "Apollos",
@@ -822,7 +822,7 @@
       "Demetrius"
     ],
     "correct": "Apollos",
-    "fact": "A Jew named Apollos, an Alexandrian by race, came to Ephesus. He was eloquent and mighty in the Scriptures.",
+    "fact": "A Jew named Apollos, a native of Alexandria, came to Ephesus. He was an eloquent man, competent in the Scriptures.",
     "ref": "Acts 18:24",
     "difficulty": 2,
     "tier": "onlevel"
@@ -1092,7 +1092,7 @@
       "Neither"
     ],
     "correct": "The one who first refused and then went",
-    "fact": "Jesus said the son who answered no, and afterward changed his mind and went, did the will of his father.",
+    "fact": "They said the son who answered no, and afterward changed his mind and went, did the will of his father.",
     "ref": "Matthew 21:29-31",
     "difficulty": 2,
     "tier": "onlevel"
@@ -1110,7 +1110,7 @@
       "He will leave the vineyard empty"
     ],
     "correct": "He will destroy those farmers and lease the vineyard to others",
-    "fact": "Jesus said the owner will put those wretches to a miserable death and let out the vineyard to other tenants.",
+    "fact": "They said the owner will put those wretches to a miserable death and let out the vineyard to other tenants.",
     "ref": "Matthew 21:41",
     "difficulty": 2,
     "tier": "onlevel"
@@ -1326,7 +1326,7 @@
       "Pentecost"
     ],
     "correct": "The bow in the cloud",
-    "fact": "Cain received a sign so he would not be killed. Much later God set a bow in the cloud after the flood.",
+    "fact": "The Lord put a mark on Cain so that no one who found him would attack him. Much later God set a bow in the cloud after the flood.",
     "ref": "Genesis 4:15; Genesis 9:13",
     "difficulty": 2,
     "tier": "onlevel"
@@ -1608,13 +1608,13 @@
     "question": "Amos was not a prophet by profession. He was what?",
     "type": "multiple",
     "options": [
-      "A herdsman and a dresser of sycamore trees",
+      "A herdsman and a dresser of sycamore figs",
       "A priest in Jerusalem",
       "A cupbearer",
       "A king"
     ],
-    "correct": "A herdsman and a dresser of sycamore trees",
-    "fact": "Amos said he was a herdsman and a dresser of sycamore fruit, and the Lord took him from following the flock.",
+    "correct": "A herdsman and a dresser of sycamore figs",
+    "fact": "Amos said he was a herdsman and a dresser of sycamore figs, and the Lord took him from following the flock.",
     "ref": "Amos 7:14",
     "difficulty": 2,
     "tier": "onlevel"
@@ -1896,12 +1896,12 @@
     "question": "God told Abram to look at the stars. His offspring would be like what?",
     "type": "multiple",
     "options": [
-      "The dust of the earth and, in another word, as countless as the stars",
+      "As many as the stars, if he could number them",
       "The sand of the seashore",
       "The army of Pharaoh",
       "The stones of the temple"
     ],
-    "correct": "The dust of the earth and, in another word, as countless as the stars",
+    "correct": "As many as the stars, if he could number them",
     "fact": "God brought Abram outside and said his offspring would be like the stars if he could number them.",
     "ref": "Genesis 15:5",
     "difficulty": 2,
@@ -2109,7 +2109,7 @@
     "id": "bible-hard-books-018",
     "topic": "books",
     "level": "hard",
-    "question": "Luke says he investigated everything carefully and wrote an orderly account for whom?",
+    "question": "Luke says he followed all things closely and wrote an orderly account for whom?",
     "type": "multiple",
     "options": [
       "Theophilus",
@@ -2298,7 +2298,7 @@
       "Neither son"
     ],
     "correct": "The one who said no and later went",
-    "fact": "Jesus said the son who refused at first, then changed his mind and went, did the will of his father.",
+    "fact": "They said the son who refused at first, then changed his mind and went, did the will of his father.",
     "ref": "Matthew 21:29-31",
     "difficulty": 3,
     "tier": "onlevel"
@@ -2865,7 +2865,7 @@
     "id": "bible-hard-general-014",
     "topic": "general",
     "level": "hard",
-    "question": "Balaam told Balak he could not go past the word of the Lord to do either less or what?",
+    "question": "Balaam told Balak's servants he could not go past the command of the Lord to do either less or what?",
     "type": "multiple",
     "options": [
       "More",
