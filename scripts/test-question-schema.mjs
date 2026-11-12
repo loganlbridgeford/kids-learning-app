@@ -275,6 +275,22 @@ for (const rel of [...school, ...bible].sort()) {
       }
     }
 
+    if (rel.startsWith(`data${path.sep}grade3${path.sep}`)) {
+      const kidText = [question.question, question.fact, question.wrongFact]
+        .filter((part) => typeof part === 'string')
+        .join('\n');
+      assert(!/\bmost (?:tall|good|big|small|fast|slow|bad)\b/i.test(kidText), `${rel} ${id} uses a broken superlative`);
+      assert(!/\ba what\?/i.test(question.question), `${rel} ${id} asks “a what?”`);
+      assert(!/indigenous peoples/i.test(kidText), `${rel} ${id} says “Indigenous peoples”`);
+      if (rel.endsWith(`${path.sep}history.json`)) {
+        assert(!/listed with|listed as/i.test(kidText), `${rel} ${id} points at a list the student cannot see`);
+      }
+      if (rel.endsWith(`${path.sep}science.json`) && /sprout/i.test(question.question)) {
+        const sproutText = `${question.correct}\n${question.fact}`;
+        assert(!/\blight\b/i.test(sproutText), `${rel} ${id} says seeds need light to sprout`);
+      }
+    }
+
     if (rel.startsWith(`data${path.sep}grade5${path.sep}`)) {
       const kidText = [question.question, question.fact, question.wrongFact, ...question.options]
         .filter((part) => typeof part === 'string')

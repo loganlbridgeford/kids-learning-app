@@ -1,7 +1,7 @@
 [
   {
     "id": "g3-eng-001",
-    "question": "Comparative of tall?",
+    "question": "What is the comparative form of tall?",
     "type": "multiple",
     "options": [
       "More taller",
@@ -10,7 +10,7 @@
       "Tallest"
     ],
     "correct": "Taller",
-    "fact": "Taller is the comparative (comparing two). Tallest is the superlative (the most in a group). Short adjectives often add -er / -est.",
+    "fact": "Taller compares two things. Tallest is for three or more. Short adjectives often add -er or -est.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -33,7 +33,7 @@
   },
   {
     "id": "g3-eng-003",
-    "question": "Article before honest?",
+    "question": "Which article comes before the word honest?",
     "type": "multiple",
     "options": [
       "These",
@@ -81,7 +81,7 @@
   },
   {
     "id": "g3-eng-006",
-    "question": "Prefix re- often means…",
+    "question": "The prefix re- often means…",
     "type": "multiple",
     "options": [
       "Again / back",
@@ -90,7 +90,7 @@
       "Full of"
     ],
     "correct": "Again / back",
-    "fact": "“Again / back” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "fact": "The prefix re- often means again or back, as in redo or return.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -113,7 +113,7 @@
   },
   {
     "id": "g3-eng-009",
-    "question": "Synonym for happy?",
+    "question": "What is a synonym for happy?",
     "type": "multiple",
     "options": [
       "Glad",
@@ -129,7 +129,7 @@
   },
   {
     "id": "g3-eng-010",
-    "question": "An adjective…",
+    "question": "An adjective is a word that…",
     "type": "multiple",
     "options": [
       "Describes a noun",
@@ -145,7 +145,7 @@
   },
   {
     "id": "g3-eng-011",
-    "question": "Comma in a list: best form?",
+    "question": "Which list uses commas correctly?",
     "type": "multiple",
     "options": [
       "apples, bananas and, grapes",
@@ -193,7 +193,7 @@
   },
   {
     "id": "g3-eng-015",
-    "question": "Apostrophe for possession: belonging to the girl?",
+    "question": "Which word shows that something belongs to the girl?",
     "type": "multiple",
     "options": [
       "girls",
@@ -209,7 +209,7 @@
   },
   {
     "id": "g3-eng-016",
-    "question": "The predicate…",
+    "question": "The predicate is the part that…",
     "type": "multiple",
     "options": [
       "Is the first noun",
@@ -305,7 +305,7 @@
   },
   {
     "id": "g3-eng-023",
-    "question": "Dialogue is…",
+    "question": "What is dialogue?",
     "type": "multiple",
     "options": [
       "the setting",
@@ -385,7 +385,7 @@
   },
   {
     "id": "g3-eng-029",
-    "question": "Synonym for begin?",
+    "question": "What is a synonym for begin?",
     "type": "multiple",
     "options": [
       "Start",
@@ -394,14 +394,14 @@
       "Stop"
     ],
     "correct": "Start",
-    "fact": "Synonyms are words with similar meanings — Start.",
+    "fact": "Start means the same as begin. Words like that are synonyms.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-031",
-    "question": "A topic sentence…",
+    "question": "A topic sentence is a sentence that…",
     "type": "multiple",
     "options": [
       "States the paragraph’s main idea",
@@ -449,7 +449,7 @@
   },
   {
     "id": "g3-eng-034",
-    "question": "Which is correct: your or you’re in “___ invited”",
+    "question": "Which word completes this sentence: \"___ invited.\"",
     "type": "multiple",
     "options": [
       "Yours",
@@ -465,7 +465,7 @@
   },
   {
     "id": "g3-eng-035",
-    "question": "Suffix -less often means…",
+    "question": "The suffix -less often means…",
     "type": "multiple",
     "options": [
       "Again",
@@ -497,7 +497,7 @@
   },
   {
     "id": "g3-eng-037",
-    "question": "Proper noun example?",
+    "question": "Which word is an example of a proper noun?",
     "type": "multiple",
     "options": [
       "Florida",
@@ -513,7 +513,7 @@
   },
   {
     "id": "g3-eng-038",
-    "question": "Avoids double negative?",
+    "question": "Which sentence avoids a double negative?",
     "type": "multiple",
     "options": [
       "I don’t have any pencils.",
@@ -562,7 +562,7 @@
   },
   {
     "id": "g3-eng-041",
-    "question": "Question ends with…",
+    "question": "What mark ends a question?",
     "type": "multiple",
     "options": [
       ".",
@@ -594,7 +594,7 @@
   },
   {
     "id": "g3-eng-044",
-    "question": "Antonym for hot?",
+    "question": "What is an antonym for hot?",
     "type": "multiple",
     "options": [
       "Toasty",
@@ -626,7 +626,7 @@
   },
   {
     "id": "g3-eng-047",
-    "question": "Suffix -ful often means…",
+    "question": "The suffix -ful often means…",
     "type": "multiple",
     "options": [
       "Again",
@@ -642,7 +642,7 @@
   },
   {
     "id": "g3-eng-049",
-    "question": "Passive voice example?",
+    "question": "Which sentence is in the passive voice?",
     "type": "multiple",
     "options": [
       "Are the kids eating?",
@@ -651,14 +651,14 @@
       "Eat the cake."
     ],
     "correct": "The cake was eaten by the kids.",
-    "fact": "Passive voice emphasizes what happened — “The game was won by the team.”",
+    "fact": "\"The cake was eaten by the kids\" is passive. The cake receives the action.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-050",
-    "question": "A suffix is added…",
+    "question": "A suffix is added where?",
     "type": "multiple",
     "options": [
       "as a title",
@@ -674,7 +674,7 @@
   },
   {
     "id": "g3-eng-051",
-    "question": "Antonym for noisy?",
+    "question": "What is an antonym for noisy?",
     "type": "multiple",
     "options": [
       "Busy",
@@ -683,19 +683,19 @@
       "Crowded"
     ],
     "correct": "Quiet",
-    "fact": "Antonyms are opposite meanings — Quiet.",
+    "fact": "Quiet is the opposite of noisy. Words like that are antonyms.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-052",
-    "question": "A simile…",
+    "question": "A simile is a comparison that…",
     "type": "multiple",
     "options": [
       "Gives objects human traits",
-      "Is nonfiction",
-      "Is a table of contents",
+      "Compares by saying one thing is another",
+      "Repeats a starting sound",
       "Compares using like or as"
     ],
     "correct": "Compares using like or as",
@@ -706,7 +706,7 @@
   },
   {
     "id": "g3-eng-053",
-    "question": "Plural of mouse?",
+    "question": "What is the plural of mouse?",
     "type": "multiple",
     "options": [
       "Mousees",
@@ -715,7 +715,7 @@
       "Mouses"
     ],
     "correct": "Mice",
-    "fact": "Plurals often add -s/-es, but some words change form — Mice.",
+    "fact": "The plural of mouse is mice. Some plurals change form instead of adding -s.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
@@ -770,7 +770,7 @@
   },
   {
     "id": "g3-eng-057",
-    "question": "Plural of child?",
+    "question": "What is the plural of child?",
     "type": "multiple",
     "options": [
       "Childrens",
@@ -834,7 +834,7 @@
   },
   {
     "id": "g3-eng-061",
-    "question": "They're means…",
+    "question": "What does they're mean?",
     "type": "multiple",
     "options": [
       "Ownership",
@@ -947,7 +947,7 @@
   },
   {
     "id": "g3-eng-068",
-    "question": "A conjunction example?",
+    "question": "Which word is an example of a conjunction?",
     "type": "multiple",
     "options": [
       "And",
@@ -1027,7 +1027,7 @@
   },
   {
     "id": "g3-eng-073",
-    "question": "Number word for 2?",
+    "question": "Which word names the number 2?",
     "type": "multiple",
     "options": [
       "to",
@@ -1091,23 +1091,23 @@
   },
   {
     "id": "g3-eng-077",
-    "question": "Pick the correct spelling for the number 2.",
+    "question": "Pick the correct spelling for the number 8.",
     "type": "multiple",
     "options": [
-      "two",
-      "to",
-      "too",
-      "tue"
+      "eight",
+      "ate",
+      "eate",
+      "aight"
     ],
-    "correct": "two",
-    "fact": "The word two spells the number 2; too and to sound alike but mean different things.",
+    "correct": "eight",
+    "fact": "The number 8 is spelled eight. Ate is the past tense of eat.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "spelling"
   },
   {
     "id": "g3-eng-078",
-    "question": "Homophone pair?",
+    "question": "Which pair is a homophone pair?",
     "type": "multiple",
     "options": [
       "big / large",
@@ -1171,7 +1171,7 @@
   },
   {
     "id": "g3-eng-082",
-    "question": "Correct list commas?",
+    "question": "Which sentence uses commas in a list correctly?",
     "type": "multiple",
     "options": [
       "I bought apples, bananas, and grapes.",
@@ -1187,7 +1187,7 @@
   },
   {
     "id": "g3-eng-083",
-    "question": "Superlative of tall?",
+    "question": "What is the superlative form of tall?",
     "type": "multiple",
     "options": [
       "Tallest",
@@ -1196,14 +1196,14 @@
       "Most tallest"
     ],
     "correct": "Tallest",
-    "fact": "Tallest means the most tall in a group of three or more. Use -est (or most) for the superlative.",
+    "fact": "Tallest is the superlative of tall. Use it for three or more. Short adjectives often add -est.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-084",
-    "question": "Direct object: Maya kicked the ball.",
+    "question": "In the sentence \"Maya kicked the ball,\" which word is the direct object?",
     "type": "multiple",
     "options": [
       "the",
@@ -1219,7 +1219,7 @@
   },
   {
     "id": "g3-eng-085",
-    "question": "Contraction for do not?",
+    "question": "What is the contraction for do not?",
     "type": "multiple",
     "options": [
       "doesn’t",
@@ -1283,7 +1283,7 @@
   },
   {
     "id": "g3-eng-089",
-    "question": "Declarative sentence?",
+    "question": "Which sentence is a statement?",
     "type": "multiple",
     "options": [
       "Close the blinds.",
@@ -1299,7 +1299,7 @@
   },
   {
     "id": "g3-eng-090",
-    "question": "A verb is…",
+    "question": "A verb is a word for…",
     "type": "multiple",
     "options": [
       "An action or state of being",
@@ -1315,7 +1315,7 @@
   },
   {
     "id": "g3-eng-091",
-    "question": "Correct possession?",
+    "question": "Which sentence shows possession correctly?",
     "type": "multiple",
     "options": [
       "The girls’s bike is red.",
@@ -1324,7 +1324,7 @@
       "The girls bike is red."
     ],
     "correct": "The girl’s bike is red.",
-    "fact": "The girl’s bike is red uses ’s to show the bike belongs to the girl. Girls (no apostrophe) would just be plural.",
+    "fact": "Use ’s to show the bike belongs to one girl: The girl’s bike is red. Girls, with no apostrophe, means more than one girl.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1363,7 +1363,7 @@
   },
   {
     "id": "g3-eng-094",
-    "question": "Past tense of walk?",
+    "question": "What is the past tense of walk?",
     "type": "multiple",
     "options": [
       "Walk",
@@ -1379,7 +1379,7 @@
   },
   {
     "id": "g3-eng-095",
-    "question": "The dog ___ barking.",
+    "question": "The cat ___ sleeping.",
     "type": "multiple",
     "options": [
       "were",
@@ -1388,7 +1388,7 @@
       "am"
     ],
     "correct": "is",
-    "fact": "One dog = is barking. Use is with a singular subject in the present progressive.",
+    "fact": "Use is with one cat: The cat is sleeping. Are goes with more than one.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1412,7 +1412,7 @@
   },
   {
     "id": "g3-eng-097",
-    "question": "Supporting details…",
+    "question": "Supporting details are sentences that…",
     "type": "multiple",
     "options": [
       "Explain or prove the main idea",
@@ -1428,7 +1428,7 @@
   },
   {
     "id": "g3-eng-098",
-    "question": "An adverb often…",
+    "question": "An adverb often does what?",
     "type": "multiple",
     "options": [
       "Names a person",
@@ -1604,7 +1604,7 @@
   },
   {
     "id": "g3-eng-109",
-    "question": "A root word is…",
+    "question": "What is a root word?",
     "type": "multiple",
     "options": [
       "The base word",
@@ -1636,7 +1636,7 @@
   },
   {
     "id": "g3-eng-111",
-    "question": "There can mean…",
+    "question": "What can the word there mean?",
     "type": "multiple",
     "options": [
       "A place",
@@ -1652,7 +1652,7 @@
   },
   {
     "id": "g3-eng-112",
-    "question": "Prefix un- often means…",
+    "question": "The prefix un- often means…",
     "type": "multiple",
     "options": [
       "Before",
@@ -1668,7 +1668,7 @@
   },
   {
     "id": "g3-eng-113",
-    "question": "A compound sentence joins…",
+    "question": "A compound sentence joins what?",
     "type": "multiple",
     "options": [
       "Two complete thoughts with a comma + and/but/or",
@@ -1684,7 +1684,7 @@
   },
   {
     "id": "g3-eng-114",
-    "question": "Correct modifier placement?",
+    "question": "Which sentence places the modifier correctly?",
     "type": "multiple",
     "options": [
       "Running quickly the, athlete won.",
@@ -1716,7 +1716,7 @@
   },
   {
     "id": "g3-eng-116",
-    "question": "Homophones sound…",
+    "question": "Homophones sound how?",
     "type": "multiple",
     "options": [
       "Like verbs",
@@ -1748,7 +1748,7 @@
   },
   {
     "id": "g3-eng-118",
-    "question": "Dogs ___ barking.",
+    "question": "The birds ___ singing.",
     "type": "multiple",
     "options": [
       "am",
@@ -1757,14 +1757,14 @@
       "are"
     ],
     "correct": "are",
-    "fact": "More than one dog = are barking. Plural subjects take are, not is.",
+    "fact": "Use are with more than one bird: The birds are singing.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-119",
-    "question": "A noun is…",
+    "question": "A noun is a word for what?",
     "type": "multiple",
     "options": [
       "a describing word",
@@ -1981,7 +1981,7 @@
       "caugght"
     ],
     "correct": "caught",
-    "fact": "The correct spelling is caught. It means the past tense of catch. Caught is the past of catch. The a-u-g-h team replaces the a in catch.",
+    "fact": "Caught is the past tense of catch. The letters augh spell the middle sound.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2349,7 +2349,7 @@
       "wallk"
     ],
     "correct": "walk",
-    "fact": "The correct spelling is walk. It means to move on foot at a normal pace. Walk ends with a silent l. Talk keeps that same silent l.",
+    "fact": "Walk means to move on foot at a normal pace. The l in walk is silent. You hear the k at the end.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2365,7 +2365,7 @@
       "tallk"
     ],
     "correct": "talk",
-    "fact": "The correct spelling is talk. It means to speak. Talk ends with a silent l, just as walk does.",
+    "fact": "Talk means to speak. The l in talk is silent, just as it is in walk.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2525,7 +2525,7 @@
       "earrth"
     ],
     "correct": "earth",
-    "fact": "The correct spelling is earth. It means the planet we live on. Earth uses the letter team th, which makes one sound.",
+    "fact": "The correct spelling is earth. It means the planet we live on. The letters th together make one sound.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2637,7 +2637,7 @@
       "clotthes"
     ],
     "correct": "clothes",
-    "fact": "The correct spelling is clothes. It means things people wear. Clothes, the things people wear, ends with es. Close, without those extra letters, is a different word.",
+    "fact": "Clothes means things people wear. Close is a different word. It does not mean the things people wear.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"

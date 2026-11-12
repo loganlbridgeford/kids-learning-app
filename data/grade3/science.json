@@ -22,8 +22,8 @@
     "options": [
       "The core",
       "The crust",
-      "The moon",
-      "A cloud"
+      "The mantle",
+      "The clouds"
     ],
     "correct": "The core",
     "fact": "The core is the hot center of Earth.",
@@ -53,9 +53,9 @@
     "type": "multiple",
     "options": [
       "A testable guess",
-      "A lab coat",
       "A proven law",
-      "A rock type"
+      "A story you cannot test",
+      "A measurement you already made"
     ],
     "correct": "A testable guess",
     "fact": "A prediction is a guess scientists can test.",
@@ -65,13 +65,13 @@
   },
   {
     "id": "g3-sci-005",
-    "question": "Earth’s natural satellite?",
+    "question": "What is Earth's natural satellite?",
     "type": "multiple",
     "options": [
-      "Venus",
-      "moonlight",
+      "The moon",
+      "The sun",
       "Mars",
-      "The moon"
+      "A comet"
     ],
     "correct": "The moon",
     "fact": "The moon is Earth’s natural satellite — it orbits Earth and reflects sunlight, which is why it shines at night.",
@@ -100,10 +100,10 @@
     "question": "What do plants need to grow?",
     "type": "multiple",
     "options": [
-      "moonlight",
-      "Plastic",
-      "static electricity",
-      "Water, light, and air"
+      "Water, light, and air",
+      "Only moonlight",
+      "Only plastic",
+      "Only rocks"
     ],
     "correct": "Water, light, and air",
     "fact": "Plants need water, light, and air (carbon dioxide). Soil holds roots and provides minerals, but the energy comes from sunlight.",
@@ -118,8 +118,8 @@
     "options": [
       "The crust",
       "The core",
-      "A comet",
-      "A tide"
+      "The mantle",
+      "The clouds"
     ],
     "correct": "The crust",
     "fact": "The crust is Earth's outer layer.",
@@ -133,9 +133,9 @@
     "type": "multiple",
     "options": [
       "Light and heat",
-      "Silence",
-      "Darkness",
-      "Ice cubes for lunch"
+      "Only darkness",
+      "Only cold",
+      "Only silence"
     ],
     "correct": "Light and heat",
     "fact": "The sun gives Earth light and heat. Without it, plants could not make food and the planet would be frozen.",
@@ -145,7 +145,7 @@
   },
   {
     "id": "g3-sci-011",
-    "question": "In a fair test change…",
+    "question": "In a fair test, you change…",
     "type": "multiple",
     "options": [
       "Every variable at once",
@@ -165,9 +165,9 @@
     "type": "multiple",
     "options": [
       "Sunlight",
-      "A bone",
-      "A comet",
-      "A tooth"
+      "Lightning",
+      "Hot lava",
+      "A campfire"
     ],
     "correct": "Sunlight",
     "fact": "Sunlight is solar energy.",
@@ -196,10 +196,10 @@
     "question": "Sound is caused by…",
     "type": "multiple",
     "options": [
+      "Vibrations",
       "Light waves",
-      "Silence",
-      "moonlight",
-      "Vibrations"
+      "Heat",
+      "Color"
     ],
     "correct": "Vibrations",
     "fact": "No vibration, no sound. A guitar string, a drum head, and your vocal cords all vibrate to make sound.",
@@ -261,12 +261,12 @@
     "type": "multiple",
     "options": [
       "A lever",
-      "A cloud",
-      "A bone",
-      "A tide"
+      "A bicycle",
+      "A car",
+      "A computer"
     ],
     "correct": "A lever",
-    "fact": "A lever is a simple machine.",
+    "fact": "A lever is a simple machine. A bicycle, a car, and a computer are made of many parts.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -309,9 +309,9 @@
     "type": "multiple",
     "options": [
       "Away from the sun",
-      "Into the moon",
-      "Onto a cloud",
-      "Into the ocean"
+      "Toward the sun",
+      "Toward the moon",
+      "Straight up"
     ],
     "correct": "Away from the sun",
     "fact": "In winter, that part of Earth leans away from the sun.",
@@ -321,7 +321,7 @@
   },
   {
     "id": "g3-sci-023",
-    "question": "Center of our solar system?",
+    "question": "What is at the center of our solar system?",
     "type": "multiple",
     "options": [
       "The sun",
@@ -341,9 +341,9 @@
     "type": "multiple",
     "options": [
       "Liquid",
-      "Plastic",
-      "Solid metal",
-      "Wood"
+      "Solid",
+      "Gas",
+      "Plasma"
     ],
     "correct": "Liquid",
     "fact": "When a gas cools enough, its particles slow down and become liquid. That change is condensation.",
@@ -356,13 +356,13 @@
     "question": "What do seeds need to sprout?",
     "type": "multiple",
     "options": [
-      "Water, the right temperature, air, and light",
-      "Only toys",
-      "Only rocks",
-      "Only magnets"
+      "Water, the right temperature, and air",
+      "Only sunlight",
+      "Only soil",
+      "Only fertilizer"
     ],
-    "correct": "Water, the right temperature, air, and light",
-    "fact": "Seeds need water, the right temperature, air, and light to sprout.",
+    "correct": "Water, the right temperature, and air",
+    "fact": "Seeds sprout with water, the right temperature, and air. They can sprout in the dark.",
     "difficulty": 2,
     "tier": "foundation",
     "category": "living"
@@ -449,16 +449,16 @@
   },
   {
     "id": "g3-sci-032",
-    "question": "Which one is an energy source from the sun?",
+    "question": "Which of these comes straight from the sun?",
     "type": "multiple",
     "options": [
       "Sunlight",
-      "A bone",
-      "A comet",
-      "A tooth"
+      "Coal",
+      "A battery",
+      "Natural gas"
     ],
     "correct": "Sunlight",
-    "fact": "Sunlight is an energy source from the sun.",
+    "fact": "Sunlight comes straight from the sun. Coal, a battery, and natural gas do not.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
@@ -497,16 +497,16 @@
   },
   {
     "id": "g3-sci-035",
-    "question": "Which one do houses use for energy?",
+    "question": "Which form of energy do many houses use in lamps and outlets?",
     "type": "multiple",
     "options": [
       "Electricity",
-      "A bone",
-      "A comet",
-      "A tooth"
+      "Sound",
+      "Magnetism",
+      "Friction"
     ],
     "correct": "Electricity",
-    "fact": "Houses use electricity for energy.",
+    "fact": "Many houses use electricity in lamps and outlets.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
@@ -549,12 +549,12 @@
     "type": "multiple",
     "options": [
       "A pulley",
-      "A comet",
-      "A fossil",
-      "A bone"
+      "A bicycle",
+      "A car",
+      "A computer"
     ],
     "correct": "A pulley",
-    "fact": "A pulley is a simple machine.",
+    "fact": "A pulley is a simple machine. A bicycle, a car, and a computer are made of many parts.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "matter"
@@ -581,9 +581,9 @@
     "type": "multiple",
     "options": [
       "Water or wind",
-      "A magnet",
-      "A beaker",
-      "A tooth"
+      "Only moonlight",
+      "Only a loud sound",
+      "Only a magnet"
     ],
     "correct": "Water or wind",
     "fact": "Water or wind can cause weathering.",
@@ -629,9 +629,9 @@
     "type": "multiple",
     "options": [
       "Meat",
-      "Rocks",
       "Plants",
-      "Sand"
+      "Both plants and meat",
+      "Neither plants nor meat"
     ],
     "correct": "Meat",
     "fact": "Carnivores are animals that eat other animals, so they mainly eat meat.",
@@ -641,32 +641,32 @@
   },
   {
     "id": "g3-sci-044",
-    "question": "In a fair test you should change…",
+    "question": "Why should you change only one variable in a fair test?",
     "type": "multiple",
     "options": [
-      "No variables",
-      "One variable at a time",
-      "The conclusion first",
-      "Every variable at once"
+      "So you know what caused the result",
+      "So the test takes less time",
+      "So you can skip measuring",
+      "So every variable changes"
     ],
-    "correct": "One variable at a time",
-    "fact": "In a fair test you change only one variable at a time so you know what caused the result.",
+    "correct": "So you know what caused the result",
+    "fact": "If you change only one thing, you can tell what caused the result.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g3-sci-045",
-    "question": "Which animal has a backbone?",
+    "question": "Which group of animals has a backbone?",
     "type": "multiple",
     "options": [
-      "A vertebrate",
-      "A cloud",
-      "A magnet",
-      "A fossil"
+      "Vertebrates",
+      "Invertebrates",
+      "Fungi",
+      "Plants"
     ],
-    "correct": "A vertebrate",
-    "fact": "A vertebrate is an animal with a backbone.",
+    "correct": "Vertebrates",
+    "fact": "Vertebrates are animals with a backbone.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -741,12 +741,12 @@
     "type": "multiple",
     "options": [
       "Wind",
-      "A bone",
-      "A fossil",
-      "A comet"
+      "Sunlight",
+      "Moving water",
+      "Coal"
     ],
     "correct": "Wind",
-    "fact": "Wind is an energy source.",
+    "fact": "Wind is moving air, and it can be an energy source.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
@@ -833,16 +833,16 @@
   },
   {
     "id": "g3-sci-057",
-    "question": "Which animal group is known for instincts?",
+    "question": "Which animal group lives in water when young and can live on land as an adult?",
     "type": "multiple",
     "options": [
       "Amphibians",
-      "Magnets",
-      "Clouds",
-      "Fossils"
+      "Birds",
+      "Fish",
+      "Reptiles"
     ],
     "correct": "Amphibians",
-    "fact": "Amphibians have instincts.",
+    "fact": "Amphibians, such as frogs, begin life in water. Many adults can live on land.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -869,9 +869,9 @@
     "type": "multiple",
     "options": [
       "Air pressure",
-      "A fossil",
-      "A bone",
-      "A magnet"
+      "Moon phases",
+      "Magnetism",
+      "Ocean salt"
     ],
     "correct": "Air pressure",
     "fact": "Air pressure helps make the wind.",
@@ -901,12 +901,12 @@
     "type": "multiple",
     "options": [
       "A ramp",
-      "A bone",
-      "A comet",
-      "A cloud"
+      "A lever",
+      "A pulley",
+      "A wheel"
     ],
     "correct": "A ramp",
-    "fact": "A ramp is an inclined plane. It is a simple machine.",
+    "fact": "A ramp is an inclined plane. A lever, a pulley, and a wheel are other simple machines.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -917,9 +917,9 @@
     "type": "multiple",
     "options": [
       "Enamel",
-      "A leaf",
-      "A cloud",
-      "A tide"
+      "The gum",
+      "The tongue",
+      "The jaw"
     ],
     "correct": "Enamel",
     "fact": "Enamel is the hard covering of a tooth.",
@@ -929,16 +929,16 @@
   },
   {
     "id": "g3-sci-063",
-    "question": "Which part of the ear is the eardrum?",
+    "question": "What do we call the thin skin in the ear that sound makes vibrate?",
     "type": "multiple",
     "options": [
       "The eardrum",
-      "A tooth",
-      "A leaf",
-      "A cloud"
+      "The enamel",
+      "The diaphragm",
+      "The heart"
     ],
     "correct": "The eardrum",
-    "fact": "The eardrum is a part of the ear.",
+    "fact": "The eardrum is the thin skin inside the ear. Sound makes it vibrate.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1009,16 +1009,16 @@
   },
   {
     "id": "g3-sci-069",
-    "question": "Which one is a science tool?",
+    "question": "Which tool holds liquids in a science lab?",
     "type": "multiple",
     "options": [
       "A beaker",
-      "A fossil",
-      "A comet",
-      "A habitat"
+      "A thermometer",
+      "A magnet",
+      "A ruler"
     ],
     "correct": "A beaker",
-    "fact": "A beaker is a science tool.",
+    "fact": "A beaker is a cup-shaped tool that holds liquids in a science lab.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -1089,7 +1089,7 @@
   },
   {
     "id": "g3-sci-074",
-    "question": "Red Planet?",
+    "question": "Which planet is called the Red Planet?",
     "type": "multiple",
     "options": [
       "Mars",
@@ -1157,9 +1157,9 @@
     "type": "multiple",
     "options": [
       "A mixture",
-      "A planet",
-      "A bone",
-      "A tide"
+      "One pure metal",
+      "One rock",
+      "Plain water"
     ],
     "correct": "A mixture",
     "fact": "A mixture is matter mixed together.",
@@ -1269,12 +1269,12 @@
     "type": "multiple",
     "options": [
       "The diaphragm",
-      "A leaf",
-      "A comet",
-      "A fossil"
+      "The femur",
+      "The enamel",
+      "The iris"
     ],
     "correct": "The diaphragm",
-    "fact": "The diaphragm is part of the breathing system.",
+    "fact": "The diaphragm is a muscle that helps you breathe. The femur, the enamel, and the iris do other jobs.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1365,9 +1365,9 @@
     "type": "multiple",
     "options": [
       "Rocks",
-      "Nothing",
+      "Only plants",
       "Both plants and meat",
-      "Rocks and sand"
+      "Neither food nor water"
     ],
     "correct": "Both plants and meat",
     "fact": "Omnivores eat both plants and animals.",
@@ -1425,32 +1425,32 @@
   },
   {
     "id": "g3-sci-100",
-    "question": "Earthquakes happen along a what?",
+    "question": "Earthquakes happen along what?",
     "type": "multiple",
     "options": [
       "A fault",
-      "A leaf",
-      "A comet",
-      "A beaker"
+      "A river",
+      "A beach",
+      "A sand dune"
     ],
     "correct": "A fault",
-    "fact": "Earthquakes happen along a fault.",
+    "fact": "Earthquakes happen along a fault, a crack in Earth's crust.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g3-sci-101",
-    "question": "Which animal has no backbone?",
+    "question": "Which group of animals has no backbone?",
     "type": "multiple",
     "options": [
-      "An invertebrate",
-      "A cloud",
-      "A magnet",
-      "A bone"
+      "Invertebrates",
+      "Vertebrates",
+      "Birds",
+      "Mammals"
     ],
-    "correct": "An invertebrate",
-    "fact": "An invertebrate is an animal with no backbone.",
+    "correct": "Invertebrates",
+    "fact": "Invertebrates are animals with no backbone. Insects and spiders are invertebrates.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1477,7 +1477,7 @@
     "type": "multiple",
     "options": [
       "They create sunlight",
-      "Make sunlight",
+      "They hunt large animals",
       "They stop rainfall",
       "They break down dead material"
     ],
@@ -1541,9 +1541,9 @@
     "type": "multiple",
     "options": [
       "The Big Dipper",
-      "A beaker",
-      "A bone",
-      "A tide"
+      "The sun",
+      "The moon",
+      "Mars"
     ],
     "correct": "The Big Dipper",
     "fact": "The Big Dipper is a constellation.",
@@ -1569,7 +1569,7 @@
   },
   {
     "id": "g3-sci-109",
-    "question": "Cell is…",
+    "question": "What is a cell?",
     "type": "multiple",
     "options": [
       "Basic unit of life",
@@ -1601,16 +1601,16 @@
   },
   {
     "id": "g3-sci-111",
-    "question": "Day and night are caused mainly by…",
+    "question": "What do we call one full spin of Earth?",
     "type": "multiple",
     "options": [
-      "The moon disappearing",
-      "Earth’s rotation",
-      "Earth moving closer to Mars",
-      "Clouds covering the sun"
+      "One day",
+      "One year",
+      "One month",
+      "One hour"
     ],
-    "correct": "Earth’s rotation",
-    "fact": "Day and night happen because Earth rotates (spins) once about every 24 hours. The side facing the sun has day.",
+    "correct": "One day",
+    "fact": "One full spin of Earth is one day. That spin takes about 24 hours.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -1633,23 +1633,23 @@
   },
   {
     "id": "g3-sci-113",
-    "question": "Moon phases occur because…",
+    "question": "About how long is it from one full moon to the next?",
     "type": "multiple",
     "options": [
-      "Clouds paint the moon",
-      "Earth stops weekly",
-      "We see different parts of the lit half as the moon orbits Earth",
-      "The moon turns off like a lamp"
+      "About one month",
+      "About one day",
+      "About one year",
+      "About one hour"
     ],
-    "correct": "We see different parts of the lit half as the moon orbits Earth",
-    "fact": "Moon phases happen because we see different parts of the moon’s sunlit half as the moon orbits Earth. The moon is not actually changing shape.",
+    "correct": "About one month",
+    "fact": "A full moon comes about once a month. That is about 29 days.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g3-sci-114",
-    "question": "Gas plants release that humans need?",
+    "question": "Which gas do plants release that humans need?",
     "type": "multiple",
     "options": [
       "Nitrogen",
@@ -1857,16 +1857,16 @@
   },
   {
     "id": "g3-sci-fill007",
-    "question": "Which one is an energy source from moving water?",
+    "question": "Which of these gets energy from moving water?",
     "type": "multiple",
     "options": [
-      "Moving water",
-      "A bone",
-      "A fossil",
-      "A comet"
+      "A water wheel",
+      "A solar panel",
+      "A windmill",
+      "A campfire"
     ],
-    "correct": "Moving water",
-    "fact": "Moving water is an energy source.",
+    "correct": "A water wheel",
+    "fact": "A water wheel turns when water pushes it. That is energy from moving water.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "matter"
@@ -1878,7 +1878,7 @@
     "options": [
       "Have hair or fur and feed milk to their young",
       "Lay eggs with hard shells and have feathers",
-      "Have scales and are in every case cold",
+      "Have dry scales and are cold-blooded",
       "Breathe with gills"
     ],
     "correct": "Have hair or fur and feed milk to their young",
@@ -2246,8 +2246,8 @@
     "options": [
       "Igneous rock",
       "Sedimentary rock",
-      "A cloud",
-      "A fossil"
+      "Metamorphic rock",
+      "Loose sand"
     ],
     "correct": "Igneous rock",
     "fact": "Igneous rock forms when melted rock cools and hardens. Lava from a volcano can become igneous rock.",
