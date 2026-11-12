@@ -282,12 +282,61 @@ for (const rel of [...school, ...bible].sort()) {
       assert(!/\bmost (?:tall|good|big|small|fast|slow|bad)\b/i.test(kidText), `${rel} ${id} uses a broken superlative`);
       assert(!/\ba what\?/i.test(question.question), `${rel} ${id} asks “a what?”`);
       assert(!/indigenous peoples/i.test(kidText), `${rel} ${id} says “Indigenous peoples”`);
+      for (const bit of [
+        'You can find the information in the passage',
+        'This answer uses the information from the passage',
+      ]) {
+        assert(!kidText.includes(bit), `${rel} ${id} keeps stock filler: ${bit}`);
+      }
       if (rel.endsWith(`${path.sep}history.json`)) {
         assert(!/listed with|listed as/i.test(kidText), `${rel} ${id} points at a list the student cannot see`);
+        assert(!/native american friend/i.test(kidText), `${rel} ${id} says “Native American friend”`);
       }
       if (rel.endsWith(`${path.sep}science.json`) && /sprout/i.test(question.question)) {
         const sproutText = `${question.correct}\n${question.fact}`;
         assert(!/\blight\b/i.test(sproutText), `${rel} ${id} says seeds need light to sprout`);
+      }
+      if (rel.endsWith(`${path.sep}science.json`)) {
+        assert(question.question !== 'Force of gravity pulls\u2026', `${rel} ${id} stem is the fragment “Force of gravity pulls…”`);
+        if (/which earth layer/i.test(question.question)) {
+          for (const option of question.options) {
+            assert(/\b(crust|mantle|core)\b/i.test(String(option)), `${rel} ${id} choice is not an earth layer: ${option}`);
+          }
+        }
+        if (/three main steps of the water cycle/i.test(question.question)) {
+          for (const option of question.options) {
+            assert(/\b(?:and|,)\b/i.test(String(option)), `${rel} ${id} choice is not a process list: ${option}`);
+          }
+        }
+      }
+      if (rel.endsWith(`${path.sep}english.json`)) {
+        const adjective = String(question.question).match(/which word is an adjective in this sentence:\s*(.+)$/i);
+        if (adjective) {
+          const sentence = adjective[1].toLowerCase();
+          for (const option of question.options) {
+            const word = String(option).toLowerCase();
+            assert(sentence.includes(word), `${rel} ${id} choice ${JSON.stringify(option)} is not in the sentence`);
+          }
+        }
+        assert(question.question !== 'A conjunction\u2026', `${rel} ${id} stem is the fragment “A conjunction…”`);
+        assert(!/part of the ending/i.test(question.fact || ''), `${rel} ${id} fact calls a final e part of the ending`);
+        assert(!/red, blue, and green are examples/i.test(kidText), `${rel} ${id} says red, blue, and green are examples`);
+        if (/what does a metaphor do/i.test(question.question)) {
+          for (const option of question.options) {
+            assert(!/names a person|shows an action/i.test(String(option)), `${rel} ${id} metaphor choice is not a comparison: ${option}`);
+          }
+        }
+        if (String(question.fact || '').includes('picture') && /final e/i.test(question.fact)) {
+          assert(!/say its name/i.test(question.fact), `${rel} ${id} fact says the final e makes the vowel say its name`);
+        }
+      }
+      if (rel.endsWith(`${path.sep}reading.json`)) {
+        for (const option of question.options) {
+          assert(
+            !['The barcodes', 'The page sizes', 'The fonts'].includes(option),
+            `${rel} ${id} has a stock book-feature choice: ${option}`,
+          );
+        }
       }
     }
 
