@@ -1,6 +1,6 @@
 # App Store listing — Knights Learning Quest
 
-This draft is for 5.3.2 build 7 and is not submitted. Do not treat an older repo copy as the live listing.
+This draft is for 5.3.3 build 7 and is not submitted. Do not treat an older repo copy as the live listing.
 
 ## Identity
 
@@ -20,7 +20,7 @@ Springboard / home-screen name stays **Learning Quest** (CFBundleDisplayName) so
 
 Family quizzes for preschool through 6th grade. Math, reading, English, science, and history. Top 10 Timed Test scores stay on this device — no account.
 
-## What's New (5.3.2)
+## What's New (5.3.3)
 
 Every school subject stays open. This device includes 20 free questions a day, shared by everyone on it. Bible Trivia stays free. Unlock All is a one-time purchase that removes the daily limit for every learner.
 
