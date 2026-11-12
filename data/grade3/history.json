@@ -1,11 +1,11 @@
 [
   {
     "id": "g3-hist-001",
-    "question": "What is federalism (simple)?",
+    "question": "What is federalism?",
     "type": "multiple",
     "options": [
-      "one mayor for the world",
-      "one classroom rule",
+      "One mayor for the whole world",
+      "One classroom rule",
       "No governments at all",
       "Power shared between national and state governments"
     ],
@@ -58,8 +58,7 @@
       "10 amendments"
     ],
     "correct": "Original colonies",
-    "fact": "The original 13 colonies were British settlements that became the first states after the Revolution.",
-    "wrongFact": "The 13 stripes stand for the 13 original colonies.",
+    "fact": "The 13 stripes stand for the 13 original colonies. Those colonies were British settlements that became the first states.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "us"
@@ -70,9 +69,9 @@
     "type": "multiple",
     "options": [
       "Move to a new country to live",
-      "study maps",
-      "leave home",
-      "visit for one hour"
+      "Visit a new country for one hour",
+      "Study maps of other countries",
+      "Move to a new house in the same town"
     ],
     "correct": "Move to a new country to live",
     "fact": "An immigrant is someone who moves to a new country to live permanently.",
@@ -117,9 +116,9 @@
     "question": "What is the Statue of Liberty a symbol of?",
     "type": "multiple",
     "options": [
-      "a sports team",
-      "a weather report",
-      "a grocery list",
+      "Fear and goodbye",
+      "Rain and snow",
+      "Games and scores",
       "Freedom and welcome"
     ],
     "correct": "Freedom and welcome",
@@ -130,7 +129,7 @@
   },
   {
     "id": "g3-hist-010",
-    "question": "Which Native American friend helped save Jamestown?",
+    "question": "Which Native American helped save Jamestown?",
     "type": "multiple",
     "options": [
       "John Smith",
@@ -139,14 +138,14 @@
       "Booker T. Washington"
     ],
     "correct": "Pocahontas",
-    "fact": "Pocahontas was a Native American friend who helped save Jamestown. John Smith is remembered for founding Jamestown.",
+    "fact": "Pocahontas was a Native American who helped save Jamestown. We learn about John Smith for the founding of Jamestown.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g3-hist-011",
-    "question": "Civil War years (approx.)?",
+    "question": "In about which years was the Civil War fought?",
     "type": "multiple",
     "options": [
       "1914–1918",
@@ -155,7 +154,7 @@
       "1861–1865"
     ],
     "correct": "1861–1865",
-    "fact": "Yes — 1861–1865. The Civil War was a fight over the nation's future, including slavery and unity.",
+    "fact": "The Civil War lasted from 1861 to 1865. It was a fight over the nation's future, including slavery and unity.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -216,9 +215,9 @@
       "Pilgrims",
       "Olympic athletes",
       "Astronauts",
-      "Quaker"
+      "The Quakers"
     ],
-    "correct": "Quaker",
+    "correct": "The Quakers",
     "fact": "William Penn was a Quaker and the founder of Pennsylvania.",
     "difficulty": 2,
     "tier": "onlevel",
@@ -258,7 +257,7 @@
   },
   {
     "id": "g3-hist-018",
-    "question": "Who warned the colonists of a British invasion?",
+    "question": "Who rode to warn colonists that British soldiers were coming?",
     "type": "multiple",
     "options": [
       "Patrick Henry",
@@ -267,7 +266,7 @@
       "George Washington"
     ],
     "correct": "Paul Revere",
-    "fact": "Paul Revere warned the colonists of a British invasion.",
+    "fact": "Paul Revere rode to warn colonists that British soldiers were marching toward Lexington and Concord.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "us"
@@ -322,13 +321,13 @@
   },
   {
     "id": "g3-hist-022",
-    "question": "What is a pioneer (U.S. history sense)?",
+    "question": "What is a pioneer in U.S. history?",
     "type": "multiple",
     "options": [
       "Someone who settles or explores a new area",
-      "A court building",
-      "A type of coin",
-      "A warship"
+      "Someone who never leaves one town",
+      "A soldier who only guards a fort",
+      "A sailor who only crosses the ocean"
     ],
     "correct": "Someone who settles or explores a new area",
     "fact": "Pioneers were early settlers who traveled west to build new communities on the frontier.",
@@ -402,7 +401,7 @@
   },
   {
     "id": "g3-hist-029",
-    "question": "What is the national anthem of the U.S?",
+    "question": "What is the national anthem of the U.S.?",
     "type": "multiple",
     "options": [
       "Row Your Boat",
@@ -418,7 +417,7 @@
   },
   {
     "id": "g3-hist-030",
-    "question": "Benjamin Franklin is studied with which convention?",
+    "question": "Which convention did Benjamin Franklin attend?",
     "type": "multiple",
     "options": [
       "The Alamo",
@@ -427,7 +426,7 @@
       "Constitutional Convention"
     ],
     "correct": "Constitutional Convention",
-    "fact": "Benjamin Franklin is studied with the Constitutional Convention.",
+    "fact": "Benjamin Franklin attended the Constitutional Convention.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -443,14 +442,14 @@
       "Chappie James"
     ],
     "correct": "George Washington",
-    "fact": "George Washington was a general during the War for Independence. He was the first president, and Mount Vernon is listed with him.",
+    "fact": "George Washington was a general during the War for Independence. He was the first president, and his home was Mount Vernon.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "us"
   },
   {
     "id": "g3-hist-032",
-    "question": "Which place is listed with George Washington?",
+    "question": "Which place was George Washington's home?",
     "type": "multiple",
     "options": [
       "Monticello",
@@ -459,7 +458,7 @@
       "The Alamo"
     ],
     "correct": "Mount Vernon",
-    "fact": "Mount Vernon is listed with George Washington.",
+    "fact": "Mount Vernon was George Washington's home.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -491,14 +490,14 @@
       "Barack Obama"
     ],
     "correct": "Thomas Jefferson",
-    "fact": "Thomas Jefferson was the third president. He is also studied with the Declaration of Independence, Monticello, and the Jefferson Memorial.",
+    "fact": "Thomas Jefferson was the third president. He wrote much of the Declaration of Independence, and his home was Monticello.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "us"
   },
   {
     "id": "g3-hist-035",
-    "question": "What was a major cause of the American Revolution (kid-accurate)?",
+    "question": "What was a major cause of the American Revolution?",
     "type": "multiple",
     "options": [
       "They wanted fewer maps",
@@ -514,7 +513,7 @@
   },
   {
     "id": "g3-hist-036",
-    "question": "Which of these places is listed with Thomas Jefferson?",
+    "question": "Which place was Thomas Jefferson's home?",
     "type": "multiple",
     "options": [
       "Mount Vernon",
@@ -523,7 +522,7 @@
       "Plymouth Colony"
     ],
     "correct": "Monticello",
-    "fact": "Monticello is listed with Thomas Jefferson.",
+    "fact": "Monticello was Thomas Jefferson's home.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -562,7 +561,7 @@
   },
   {
     "id": "g3-hist-039",
-    "question": "Which memorial is listed with Thomas Jefferson?",
+    "question": "Which memorial honors Thomas Jefferson?",
     "type": "multiple",
     "options": [
       "Lincoln Memorial",
@@ -571,7 +570,7 @@
       "The Alamo"
     ],
     "correct": "Jefferson Memorial",
-    "fact": "Jefferson Memorial is listed with Thomas Jefferson.",
+    "fact": "The Jefferson Memorial honors Thomas Jefferson.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -674,7 +673,7 @@
   },
   {
     "id": "g3-hist-046",
-    "question": "Daniel Boone is studied with which war?",
+    "question": "Which war did Daniel Boone serve in as a young man?",
     "type": "multiple",
     "options": [
       "Civil War",
@@ -683,7 +682,7 @@
       "World War II"
     ],
     "correct": "French and Indian War",
-    "fact": "Daniel Boone is studied with the French and Indian War.",
+    "fact": "As a young man, Daniel Boone served in the French and Indian War.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -699,7 +698,7 @@
       "George Washington"
     ],
     "correct": "Abraham Lincoln",
-    "fact": "Yes — Abraham Lincoln. The Civil War was a fight over the nation's future, including slavery and unity.",
+    "fact": "Abraham Lincoln issued the Emancipation Proclamation. It declared that enslaved people in the Confederate states were free.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -802,16 +801,16 @@
   },
   {
     "id": "g3-hist-054",
-    "question": "Which speller is listed with Noah Webster?",
+    "question": "Which speller did Noah Webster write?",
     "type": "multiple",
     "options": [
       "The Declaration of Independence",
       "The Blue-Backed Speller",
       "I Have a Dream",
-      "Mount Vernon"
+      "The Constitution"
     ],
     "correct": "The Blue-Backed Speller",
-    "fact": "The Blue-Backed Speller is listed with Noah Webster.",
+    "fact": "Noah Webster wrote the Blue-Backed Speller.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -834,7 +833,7 @@
   },
   {
     "id": "g3-hist-056",
-    "question": "Who were pioneering soldiers and leaders studied with the Alamo?",
+    "question": "Which leaders are part of the story of the Alamo?",
     "type": "multiple",
     "options": [
       "Robert E. Lee and Ulysses S. Grant",
@@ -843,7 +842,7 @@
       "George Washington"
     ],
     "correct": "Davy Crockett and Sam Houston",
-    "fact": "Davy Crockett and Sam Houston were pioneering soldiers and leaders studied with the Alamo.",
+    "fact": "Davy Crockett fought at the Alamo. Sam Houston led the Texas army in that war.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -946,7 +945,7 @@
   },
   {
     "id": "g3-hist-063",
-    "question": "Which memorial is listed with Abraham Lincoln?",
+    "question": "Which memorial honors Abraham Lincoln?",
     "type": "multiple",
     "options": [
       "Jefferson Memorial",
@@ -955,14 +954,14 @@
       "Lincoln Memorial"
     ],
     "correct": "Lincoln Memorial",
-    "fact": "Lincoln Memorial is listed with Abraham Lincoln.",
+    "fact": "The Lincoln Memorial honors Abraham Lincoln.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "us"
   },
   {
     "id": "g3-hist-064",
-    "question": "Abraham Lincoln is studied with which war?",
+    "question": "Abraham Lincoln was president during which war?",
     "type": "multiple",
     "options": [
       "The French and Indian War",
@@ -971,36 +970,36 @@
       "The Vietnam War"
     ],
     "correct": "The Civil War",
-    "fact": "The Civil War is a war Abraham Lincoln is studied with.",
+    "fact": "Abraham Lincoln was president during the Civil War.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g3-hist-065",
-    "question": "Abraham Lincoln ended what?",
+    "question": "Abraham Lincoln worked to end what?",
     "type": "multiple",
     "options": [
-      "The telephone",
-      "The airplane",
       "Slavery",
-      "The dictionary"
+      "The Revolutionary War",
+      "World War I",
+      "The Oregon Trail"
     ],
     "correct": "Slavery",
-    "fact": "Slavery is what Abraham Lincoln ended.",
+    "fact": "Abraham Lincoln worked to end slavery in the United States. The 13th Amendment made slavery illegal after the Civil War.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "us"
   },
   {
     "id": "g3-hist-066",
-    "question": "Veterans Day honors…",
+    "question": "Which people does Veterans Day honor?",
     "type": "multiple",
     "options": [
       "Presidents and athletes",
       "People who served in the military",
-      "a sports team",
-      "presidents’ pets"
+      "Only school children",
+      "People who never served"
     ],
     "correct": "People who served in the military",
     "fact": "Veterans Day (November 11) honors everyone who has served in the U.S. military — living veterans, not only those who died.",
@@ -1074,7 +1073,7 @@
   },
   {
     "id": "g3-hist-071",
-    "question": "Who is studied with the American Red Cross Society?",
+    "question": "Who founded the American Red Cross?",
     "type": "multiple",
     "options": [
       "Dolley Madison",
@@ -1083,7 +1082,7 @@
       "Amelia Earhart"
     ],
     "correct": "Clara Barton",
-    "fact": "Clara Barton is studied with the American Red Cross Society. She is called Angel of the Battlefield.",
+    "fact": "Clara Barton founded the American Red Cross. She is called the Angel of the Battlefield.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -1138,7 +1137,7 @@
   },
   {
     "id": "g3-hist-075",
-    "question": "Maximum elected presidential terms (modern rule)?",
+    "question": "How many times may a president be elected?",
     "type": "multiple",
     "options": [
       "Two",
@@ -1218,12 +1217,12 @@
   },
   {
     "id": "g3-hist-081",
-    "question": "Senators per state?",
+    "question": "How many senators does each state send?",
     "type": "multiple",
     "options": [
-      "a sports team",
-      "Based on mountains",
-      "a weather report",
+      "1",
+      "4",
+      "6",
       "2"
     ],
     "correct": "2",
@@ -1314,7 +1313,7 @@
   },
   {
     "id": "g3-hist-087",
-    "question": "What is reconstruction (simple)?",
+    "question": "What was Reconstruction?",
     "type": "multiple",
     "options": [
       "Writing the Mayflower Compact",
@@ -1378,16 +1377,16 @@
   },
   {
     "id": "g3-hist-092",
-    "question": "Native American / Indigenous nations…",
+    "question": "Which sentence about Native Americans is true?",
     "type": "multiple",
     "options": [
-      "lived in Europe",
-      "Arrived after 1900",
-      "Are fictional stories",
-      "Were the first peoples of these lands"
+      "They lived only in Europe.",
+      "They first arrived after 1900.",
+      "They are only characters in stories.",
+      "They were the first peoples of these lands."
     ],
-    "correct": "Were the first peoples of these lands",
-    "fact": "Indigenous peoples lived in America long before the United States was formed.",
+    "correct": "They were the first peoples of these lands.",
+    "fact": "Native Americans lived in America long before the United States was formed.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -1397,10 +1396,10 @@
     "question": "The American flag is a symbol of…",
     "type": "multiple",
     "options": [
-      "one sports team",
-      "one school lunch",
       "The United States and its ideals",
-      "one city block"
+      "One sports team only",
+      "One school only",
+      "One city only"
     ],
     "correct": "The United States and its ideals",
     "fact": "The American flag is a symbol of the United States and its ideals — unity, liberty, and the 50 states together.",
@@ -1410,11 +1409,11 @@
   },
   {
     "id": "g3-hist-094",
-    "question": "What is voting age for most U.S. federal elections today (general knowledge)?",
+    "question": "What is the voting age for most U.S. federal elections today?",
     "type": "multiple",
     "options": [
       "12",
-      "a sports team",
+      "25",
       "18",
       "10"
     ],
@@ -1570,7 +1569,7 @@
   },
   {
     "id": "g3-hist-104",
-    "question": "What war included Pearl Harbor for the U.S?",
+    "question": "What war included Pearl Harbor for the U.S.?",
     "type": "multiple",
     "options": [
       "World War II",
@@ -1602,7 +1601,7 @@
   },
   {
     "id": "g3-hist-106",
-    "question": "Which ocean is east of the U.S?",
+    "question": "Which ocean is east of the U.S.?",
     "type": "multiple",
     "options": [
       "Pacific",
@@ -1635,7 +1634,7 @@
   },
   {
     "id": "g3-hist-108",
-    "question": "Who is named with Martin Luther King Jr.?",
+    "question": "Which woman is remembered for the civil rights movement along with Martin Luther King Jr.?",
     "type": "multiple",
     "options": [
       "Emily Roebling",
@@ -1644,7 +1643,7 @@
       "Dolley Madison"
     ],
     "correct": "Rosa Parks",
-    "fact": "Rosa Parks is named with Martin Luther King Jr.",
+    "fact": "Rosa Parks and Martin Luther King Jr. are both remembered for the civil rights movement.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -1667,16 +1666,16 @@
   },
   {
     "id": "g3-hist-110",
-    "question": "Which words about segregation are listed with Martin Luther King Jr.?",
+    "question": "Martin Luther King Jr. is known for working to end what?",
     "type": "multiple",
     "options": [
-      "Slavery ends",
-      "Segregation ends",
-      "The French and Indian War",
-      "New technology"
+      "Slavery",
+      "Segregation",
+      "The Revolutionary War",
+      "The gold rush"
     ],
-    "correct": "Segregation ends",
-    "fact": "Segregation ends is listed with Martin Luther King Jr.",
+    "correct": "Segregation",
+    "fact": "Martin Luther King Jr. worked to end segregation and to gain equal rights.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -1724,7 +1723,7 @@
       "The Declaration of Independence"
     ],
     "correct": "The Constitution",
-    "fact": "The United States is made of states that share a national government — The Constitution.",
+    "fact": "The Constitution is the highest law of the United States.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -1781,16 +1780,16 @@
   },
   {
     "id": "g3-hist-117",
-    "question": "Which saying is listed with Ronald Reagan?",
+    "question": "Which saying is Ronald Reagan famous for?",
     "type": "multiple",
     "options": [
       "I Have a Dream",
       "Tear Down This Wall",
       "Make America Great Again",
-      "The Blue-Backed Speller"
+      "A house divided"
     ],
     "correct": "Tear Down This Wall",
-    "fact": "Tear Down This Wall is a saying listed with Ronald Reagan.",
+    "fact": "Ronald Reagan said \"Tear down this wall\" in Berlin in 1987.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -1829,15 +1828,15 @@
   },
   {
     "id": "g3-hist-120",
-    "question": "What does the bald eagle symbolize for the U.S?",
+    "question": "What does the bald eagle symbolize for the U.S.?",
     "type": "multiple",
     "options": [
-      "a sports team",
-      "Strength and freedom (national symbol)",
-      "a weather report",
-      "sports teams"
+      "Weakness and fear",
+      "Strength and freedom",
+      "Rain and snow",
+      "Games and scores"
     ],
-    "correct": "Strength and freedom (national symbol)",
+    "correct": "Strength and freedom",
     "fact": "The bald eagle stands for strength and freedom. It has been the U.S. national symbol since 1782.",
     "difficulty": 1,
     "tier": "onlevel",
@@ -1845,7 +1844,7 @@
   },
   {
     "id": "g3-hist-121",
-    "question": "Which ocean is west of the U.S?",
+    "question": "Which ocean is west of the U.S.?",
     "type": "multiple",
     "options": [
       "Pacific",
@@ -1894,16 +1893,16 @@
   },
   {
     "id": "g3-hist-124",
-    "question": "Chappie James is listed as what kind of general?",
+    "question": "What rank did Chappie James reach?",
     "type": "multiple",
     "options": [
       "A Civil War general",
-      "A 4-Star General",
+      "A four-star general",
       "A Pilgrim leader",
-      "A first president"
+      "The first president"
     ],
-    "correct": "A 4-Star General",
-    "fact": "A 4-Star General is how Chappie James is listed.",
+    "correct": "A four-star general",
+    "fact": "Chappie James became a four-star general in the United States Air Force.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -1958,7 +1957,7 @@
   },
   {
     "id": "g3-hist-128",
-    "question": "Which war is listed with George W. Bush?",
+    "question": "Which war did the United States fight while George W. Bush was president?",
     "type": "multiple",
     "options": [
       "Civil War",
@@ -1967,7 +1966,7 @@
       "French and Indian War"
     ],
     "correct": "War on Terror",
-    "fact": "War on Terror is listed with George W. Bush.",
+    "fact": "After the attacks of September 11, 2001, the United States fought the War on Terror while George W. Bush was president.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -2006,16 +2005,16 @@
   },
   {
     "id": "g3-hist-131",
-    "question": "Which words about technology are listed with George W. Bush?",
+    "question": "In which state was George W. Bush governor before he was president?",
     "type": "multiple",
     "options": [
-      "The telephone",
-      "The light bulb",
-      "New technology",
-      "The airplane"
+      "Texas",
+      "Alaska",
+      "Hawaii",
+      "Maine"
     ],
-    "correct": "New technology",
-    "fact": "New technology is listed with George W. Bush.",
+    "correct": "Texas",
+    "fact": "George W. Bush was governor of Texas before he became president.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -2042,12 +2041,12 @@
     "type": "multiple",
     "options": [
       "A change or addition to the Constitution",
-      "A type of ship",
-      "A sports play",
-      "a sports team"
+      "A speech the president gives",
+      "A map of one state",
+      "A holiday on the calendar"
     ],
     "correct": "A change or addition to the Constitution",
-    "fact": "The U.S. Constitution is the supreme law that sets up the government and protects citizens' rights.",
+    "fact": "An amendment is a change or addition to the Constitution.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -2070,16 +2069,16 @@
   },
   {
     "id": "g3-hist-135",
-    "question": "Which law is listed with Barack Obama?",
+    "question": "Which law is Barack Obama known for?",
     "type": "multiple",
     "options": [
       "The Bill of Rights",
       "Patient Protection and Affordable Care Act",
       "The Declaration of Independence",
-      "The Blue-Backed Speller"
+      "The Constitution"
     ],
     "correct": "Patient Protection and Affordable Care Act",
-    "fact": "The Patient Protection and Affordable Care Act is listed with Barack Obama.",
+    "fact": "The Patient Protection and Affordable Care Act is a law passed while Barack Obama was president.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -2095,7 +2094,7 @@
       "The first president"
     ],
     "correct": "First Hispanic Supreme Court Justice",
-    "fact": "Barack Obama appointed the First Hispanic Supreme Court Justice.",
+    "fact": "Barack Obama appointed Sonia Sotomayor, the first Hispanic Supreme Court justice.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -2134,32 +2133,32 @@
   },
   {
     "id": "g3-hist-fill004",
-    "question": "Which saying is listed with Donald J. Trump?",
+    "question": "Which saying is Donald J. Trump known for?",
     "type": "multiple",
     "options": [
       "Tear Down This Wall",
       "I Have a Dream",
       "Make America Great Again",
-      "Angel of the Battlefield"
+      "The Star-Spangled Banner"
     ],
     "correct": "Make America Great Again",
-    "fact": "Make America Great Again is a saying listed with Donald J. Trump.",
+    "fact": "\"Make America Great Again\" is a saying Donald J. Trump is known for.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g3-hist-fill005",
-    "question": "Which reform is listed with Donald J. Trump?",
+    "question": "What was Donald J. Trump before he was president?",
     "type": "multiple",
     "options": [
-      "A new dictionary",
-      "The telephone",
-      "The airplane",
-      "Immigration reform"
+      "A governor",
+      "A businessman",
+      "A general",
+      "A Pilgrim leader"
     ],
-    "correct": "Immigration reform",
-    "fact": "Immigration reform is listed with Donald J. Trump.",
+    "correct": "A businessman",
+    "fact": "Donald J. Trump was a businessman before he was president.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"

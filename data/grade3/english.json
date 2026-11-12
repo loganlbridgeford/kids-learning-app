@@ -1,7 +1,7 @@
 [
   {
     "id": "g3-eng-001",
-    "question": "Comparative of tall?",
+    "question": "What is the comparative form of tall?",
     "type": "multiple",
     "options": [
       "More taller",
@@ -10,14 +10,14 @@
       "Tallest"
     ],
     "correct": "Taller",
-    "fact": "Taller is the comparative (comparing two). Tallest is the superlative (the most in a group). Short adjectives often add -er / -est.",
+    "fact": "Taller compares two things. Tallest is for three or more. Short adjectives often add -er or -est.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-002",
-    "question": "Which marks go around a person’s exact words?",
+    "question": "Which marks go around a person\u2019s exact words?",
     "type": "multiple",
     "options": [
       "Quotation marks",
@@ -26,14 +26,14 @@
       "An apostrophe only"
     ],
     "correct": "Quotation marks",
-    "fact": "Quotation marks go before and after exact words. Mom said, “Wash your hands.”",
+    "fact": "Quotation marks go before and after exact words. Mom said, \u201cWash your hands.\u201d",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g3-eng-003",
-    "question": "Article before honest?",
+    "question": "Which article comes before the word honest?",
     "type": "multiple",
     "options": [
       "These",
@@ -42,7 +42,7 @@
       "A"
     ],
     "correct": "An",
-    "fact": "Say the word: honest starts with a vowel sound (on-est) because h is silent, so the article is “an honest.”",
+    "fact": "Say the word: honest starts with a vowel sound (on-est) because h is silent, so the article is \u201can honest.\u201d",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -54,23 +54,23 @@
     "options": [
       "the dogs run",
       "dogs are pets",
-      "the dog’s bone",
+      "the dog\u2019s bone",
       "running dogs"
     ],
-    "correct": "the dog’s bone",
-    "fact": "An apostrophe + s shows belonging: the dog’s bone = the bone that belongs to the dog.",
+    "correct": "the dog\u2019s bone",
+    "fact": "An apostrophe + s shows belonging: the dog\u2019s bone = the bone that belongs to the dog.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-005",
-    "question": "Which word is an adjective in this sentence: The bright star shone.",
+    "question": "Which word is an adjective in this sentence: Sam saw the bright star.",
     "type": "multiple",
     "options": [
       "bright",
-      "shone",
-      "and",
+      "saw",
+      "Sam",
       "star"
     ],
     "correct": "bright",
@@ -81,7 +81,7 @@
   },
   {
     "id": "g3-eng-006",
-    "question": "Prefix re- often means…",
+    "question": "The prefix re- often means\u2026",
     "type": "multiple",
     "options": [
       "Again / back",
@@ -90,7 +90,7 @@
       "Full of"
     ],
     "correct": "Again / back",
-    "fact": "“Again / back” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "fact": "The prefix re- often means again or back, as in redo or return.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -113,7 +113,7 @@
   },
   {
     "id": "g3-eng-009",
-    "question": "Synonym for happy?",
+    "question": "What is a synonym for happy?",
     "type": "multiple",
     "options": [
       "Glad",
@@ -122,14 +122,14 @@
       "Angry"
     ],
     "correct": "Glad",
-    "fact": "Synonyms are words with similar meanings — “happy” and “glad” are synonyms.",
+    "fact": "Synonyms are words with similar meanings \u2014 \u201chappy\u201d and \u201cglad\u201d are synonyms.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-010",
-    "question": "An adjective…",
+    "question": "An adjective is a word that\u2026",
     "type": "multiple",
     "options": [
       "Describes a noun",
@@ -138,14 +138,14 @@
       "Ends a question"
     ],
     "correct": "Describes a noun",
-    "fact": "An adjective describes a noun — “blue sky” uses the adjective “blue.”",
+    "fact": "An adjective describes a noun \u2014 \u201cblue sky\u201d uses the adjective \u201cblue.\u201d",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "parts"
   },
   {
     "id": "g3-eng-011",
-    "question": "Comma in a list: best form?",
+    "question": "Which list uses commas correctly?",
     "type": "multiple",
     "options": [
       "apples, bananas and, grapes",
@@ -170,7 +170,7 @@
       "After dinner we played, a game."
     ],
     "correct": "After dinner, we played a game.",
-    "fact": "When a sentence starts with a phrase like “After dinner,” put a comma before the rest of the sentence.",
+    "fact": "When a sentence starts with a phrase like \u201cAfter dinner,\u201d put a comma before the rest of the sentence.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -193,7 +193,7 @@
   },
   {
     "id": "g3-eng-015",
-    "question": "Apostrophe for possession: belonging to the girl?",
+    "question": "Which word shows that something belongs to the girl?",
     "type": "multiple",
     "options": [
       "girls",
@@ -202,14 +202,14 @@
       "girl's"
     ],
     "correct": "girl's",
-    "fact": "An apostrophe shows possession (“girl's”) or forms contractions (“don't”).",
+    "fact": "An apostrophe shows possession (\u201cgirl's\u201d) or forms contractions (\u201cdon't\u201d).",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g3-eng-016",
-    "question": "The predicate…",
+    "question": "The predicate is the part that\u2026",
     "type": "multiple",
     "options": [
       "Is the first noun",
@@ -298,22 +298,22 @@
       "What a busy lab!"
     ],
     "correct": "The lab starts at noon.",
-    "fact": "A declarative sentence states something and ends with a period: “The lab starts at noon.”",
+    "fact": "A declarative sentence states something and ends with a period: \u201cThe lab starts at noon.\u201d",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g3-eng-023",
-    "question": "Dialogue is…",
+    "question": "What is dialogue?",
     "type": "multiple",
     "options": [
       "the setting",
-      "Characters’ spoken words",
+      "Characters\u2019 spoken words",
       "the theme",
       "the title"
     ],
-    "correct": "Characters’ spoken words",
+    "correct": "Characters\u2019 spoken words",
     "fact": "Dialogue is the talking between characters, often shown in quotation marks.",
     "difficulty": 1,
     "tier": "onlevel",
@@ -330,7 +330,7 @@
       "Gimme ur hw tmrw."
     ],
     "correct": "Please submit your homework tomorrow.",
-    "fact": "School writing uses full words and polite sentences: “Please submit your homework tomorrow.” Text shortcuts like “plz” and “ur” are for messages, not classwork.",
+    "fact": "School writing uses full words and polite sentences: \u201cPlease submit your homework tomorrow.\u201d Text shortcuts like \u201cplz\u201d and \u201cur\u201d are for messages, not classwork.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -341,7 +341,7 @@
     "type": "multiple",
     "options": [
       "there",
-      "they’re",
+      "they\u2019re",
       "they",
       "their"
     ],
@@ -353,7 +353,7 @@
   },
   {
     "id": "g3-eng-027",
-    "question": "Which word shows belonging in “Their coats are warm”?",
+    "question": "Which word shows belonging in \u201cTheir coats are warm\u201d?",
     "type": "multiple",
     "options": [
       "Their",
@@ -369,7 +369,7 @@
   },
   {
     "id": "g3-eng-028",
-    "question": "Which word points to a place in “The book is over there”?",
+    "question": "Which word points to a place in \u201cThe book is over there\u201d?",
     "type": "multiple",
     "options": [
       "there",
@@ -385,7 +385,7 @@
   },
   {
     "id": "g3-eng-029",
-    "question": "Synonym for begin?",
+    "question": "What is a synonym for begin?",
     "type": "multiple",
     "options": [
       "Start",
@@ -394,22 +394,22 @@
       "Stop"
     ],
     "correct": "Start",
-    "fact": "Synonyms are words with similar meanings — Start.",
+    "fact": "Start means the same as begin. Words like that are synonyms.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-031",
-    "question": "A topic sentence…",
+    "question": "A topic sentence is a sentence that\u2026",
     "type": "multiple",
     "options": [
-      "States the paragraph’s main idea",
+      "States the paragraph\u2019s main idea",
       "Replaces punctuation",
       "Lists random words",
       "ends an essay"
     ],
-    "correct": "States the paragraph’s main idea",
+    "correct": "States the paragraph\u2019s main idea",
     "fact": "A topic sentence states the main idea of a paragraph.",
     "difficulty": 2,
     "tier": "onlevel",
@@ -433,7 +433,7 @@
   },
   {
     "id": "g3-eng-033",
-    "question": "Which verb is the past of “eat”?",
+    "question": "Which verb is the past of \u201ceat\u201d?",
     "type": "multiple",
     "options": [
       "ate",
@@ -449,23 +449,23 @@
   },
   {
     "id": "g3-eng-034",
-    "question": "Which is correct: your or you’re in “___ invited”",
+    "question": "Which word completes this sentence: \"___ invited.\"",
     "type": "multiple",
     "options": [
       "Yours",
       "Youre",
       "Your",
-      "You’re"
+      "You\u2019re"
     ],
-    "correct": "You’re",
-    "fact": "You’re = you are, so “You’re invited” is correct. Your would mean belonging to you (your backpack).",
+    "correct": "You\u2019re",
+    "fact": "You\u2019re = you are, so \u201cYou\u2019re invited\u201d is correct. Your would mean belonging to you (your backpack).",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-035",
-    "question": "Suffix -less often means…",
+    "question": "The suffix -less often means\u2026",
     "type": "multiple",
     "options": [
       "Again",
@@ -474,14 +474,14 @@
       "Full of"
     ],
     "correct": "Without",
-    "fact": "“Without” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "fact": "\u201cWithout\u201d fits the word-part rule \u2014 prefixes, suffixes, and roots change word meanings.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-036",
-    "question": "Which word means “also” or “as well”?",
+    "question": "Which word means \u201calso\u201d or \u201cas well\u201d?",
     "type": "multiple",
     "options": [
       "tow",
@@ -490,14 +490,14 @@
       "to"
     ],
     "correct": "too",
-    "fact": "Too can mean “also.” To is a preposition or infinitive (to run); two is the number 2.",
+    "fact": "Too can mean \u201calso.\u201d To is a preposition or infinitive (to run); two is the number 2.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-037",
-    "question": "Proper noun example?",
+    "question": "Which word is an example of a proper noun?",
     "type": "multiple",
     "options": [
       "Florida",
@@ -506,23 +506,23 @@
       "city"
     ],
     "correct": "Florida",
-    "fact": "A proper noun is a specific name and is capitalized — “Texas” and “Monday” are proper nouns.",
+    "fact": "A proper noun is a specific name and is capitalized \u2014 \u201cTexas\u201d and \u201cMonday\u201d are proper nouns.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "parts"
   },
   {
     "id": "g3-eng-038",
-    "question": "Avoids double negative?",
+    "question": "Which sentence avoids a double negative?",
     "type": "multiple",
     "options": [
-      "I don’t have any pencils.",
+      "I don\u2019t have any pencils.",
       "I hardly have no erasers.",
-      "I don’t have no pencils.",
-      "I can’t find none."
+      "I don\u2019t have no pencils.",
+      "I can\u2019t find none."
     ],
-    "correct": "I don’t have any pencils.",
-    "fact": "English usually uses one negative: “I don’t have any pencils,” not “I don’t have no pencils.” Two negatives can flip the meaning.",
+    "correct": "I don\u2019t have any pencils.",
+    "fact": "English usually uses one negative: \u201cI don\u2019t have any pencils,\u201d not \u201cI don\u2019t have no pencils.\u201d Two negatives can flip the meaning.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -554,7 +554,7 @@
       "We went to the park."
     ],
     "correct": "We went to the park.",
-    "fact": "“We went to the park.” is a complete past-tense sentence. It starts with a capital and ends with a period.",
+    "fact": "\u201cWe went to the park.\u201d is a complete past-tense sentence. It starts with a capital and ends with a period.",
     "difficulty": 1,
     "tier": "onlevel",
     "match": "exact",
@@ -562,7 +562,7 @@
   },
   {
     "id": "g3-eng-041",
-    "question": "Question ends with…",
+    "question": "What mark ends a question?",
     "type": "multiple",
     "options": [
       ".",
@@ -594,7 +594,7 @@
   },
   {
     "id": "g3-eng-044",
-    "question": "Antonym for hot?",
+    "question": "What is an antonym for hot?",
     "type": "multiple",
     "options": [
       "Toasty",
@@ -603,7 +603,7 @@
       "Warm"
     ],
     "correct": "Cold",
-    "fact": "Antonyms are words with opposite meanings — “hot” and “cold” are antonyms.",
+    "fact": "Antonyms are words with opposite meanings \u2014 \u201chot\u201d and \u201ccold\u201d are antonyms.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
@@ -619,14 +619,14 @@
       "Loudly on the porch."
     ],
     "correct": "The dog barked loudly.",
-    "fact": "“The dog barked loudly” has a subject (the dog) and a predicate (barked loudly), so it is complete.",
+    "fact": "\u201cThe dog barked loudly\u201d has a subject (the dog) and a predicate (barked loudly), so it is complete.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g3-eng-047",
-    "question": "Suffix -ful often means…",
+    "question": "The suffix -ful often means\u2026",
     "type": "multiple",
     "options": [
       "Again",
@@ -635,14 +635,14 @@
       "Full of"
     ],
     "correct": "Full of",
-    "fact": "“Full of” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "fact": "\u201cFull of\u201d fits the word-part rule \u2014 prefixes, suffixes, and roots change word meanings.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
   },
   {
     "id": "g3-eng-049",
-    "question": "Passive voice example?",
+    "question": "Which sentence is in the passive voice?",
     "type": "multiple",
     "options": [
       "Are the kids eating?",
@@ -651,14 +651,14 @@
       "Eat the cake."
     ],
     "correct": "The cake was eaten by the kids.",
-    "fact": "Passive voice emphasizes what happened — “The game was won by the team.”",
+    "fact": "\"The cake was eaten by the kids\" is passive. The cake receives the action.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-050",
-    "question": "A suffix is added…",
+    "question": "A suffix is added where?",
     "type": "multiple",
     "options": [
       "as a title",
@@ -667,14 +667,14 @@
       "at the beginning"
     ],
     "correct": "At the end of a word",
-    "fact": "“At the end of a word” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "fact": "\u201cAt the end of a word\u201d fits the word-part rule \u2014 prefixes, suffixes, and roots change word meanings.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-051",
-    "question": "Antonym for noisy?",
+    "question": "What is an antonym for noisy?",
     "type": "multiple",
     "options": [
       "Busy",
@@ -683,30 +683,30 @@
       "Crowded"
     ],
     "correct": "Quiet",
-    "fact": "Antonyms are opposite meanings — Quiet.",
+    "fact": "Quiet is the opposite of noisy. Words like that are antonyms.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-052",
-    "question": "A simile…",
+    "question": "A simile is a comparison that\u2026",
     "type": "multiple",
     "options": [
       "Gives objects human traits",
-      "Is nonfiction",
-      "Is a table of contents",
+      "Compares by saying one thing is another",
+      "Repeats a starting sound",
       "Compares using like or as"
     ],
     "correct": "Compares using like or as",
-    "fact": "A simile compares using like or as: “busy as a bee.” Both simile and metaphor are figurative language.",
+    "fact": "A simile compares using like or as: \u201cbusy as a bee.\u201d Both simile and metaphor are figurative language.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-053",
-    "question": "Plural of mouse?",
+    "question": "What is the plural of mouse?",
     "type": "multiple",
     "options": [
       "Mousees",
@@ -715,7 +715,7 @@
       "Mouses"
     ],
     "correct": "Mice",
-    "fact": "Plurals often add -s/-es, but some words change form — Mice.",
+    "fact": "The plural of mouse is mice. Some plurals change form instead of adding -s.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
@@ -744,7 +744,7 @@
       "There",
       "Their",
       "They",
-      "They’re"
+      "They\u2019re"
     ],
     "correct": "Their",
     "fact": "Their shows possession: their coats = the coats that belong to them.",
@@ -770,7 +770,7 @@
   },
   {
     "id": "g3-eng-057",
-    "question": "Plural of child?",
+    "question": "What is the plural of child?",
     "type": "multiple",
     "options": [
       "Childrens",
@@ -779,7 +779,7 @@
       "Childes"
     ],
     "correct": "Children",
-    "fact": "A plural noun names more than one — “cats” is the plural of “cat.”",
+    "fact": "A plural noun names more than one \u2014 \u201ccats\u201d is the plural of \u201ccat.\u201d",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -795,14 +795,14 @@
       "Cats"
     ],
     "correct": "Cats",
-    "fact": "Cats is plural — it means more than one cat.",
+    "fact": "Cats is plural \u2014 it means more than one cat.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
   },
   {
     "id": "g3-eng-059",
-    "question": "Which mark follows the greeting in “Dear Sam”?",
+    "question": "Which mark follows the greeting in \u201cDear Sam\u201d?",
     "type": "multiple",
     "options": [
       "A comma",
@@ -818,7 +818,7 @@
   },
   {
     "id": "g3-eng-060",
-    "question": "Which word is a pronoun in “They are my friends”?",
+    "question": "Which word is a pronoun in \u201cThey are my friends\u201d?",
     "type": "multiple",
     "options": [
       "They",
@@ -827,14 +827,14 @@
       "friends"
     ],
     "correct": "They",
-    "fact": "They is a pronoun. It takes the place of the people’s names.",
+    "fact": "They is a pronoun. It takes the place of the people\u2019s names.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g3-eng-061",
-    "question": "They're means…",
+    "question": "What does they're mean?",
     "type": "multiple",
     "options": [
       "Ownership",
@@ -843,7 +843,7 @@
       "A past verb"
     ],
     "correct": "They are",
-    "fact": "They’re is a contraction of they are. Their shows belonging; there is a place. The apostrophe marks missing letters.",
+    "fact": "They\u2019re is a contraction of they are. Their shows belonging; there is a place. The apostrophe marks missing letters.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -891,7 +891,7 @@
       "The game starts at noon."
     ],
     "correct": "we play outside.",
-    "fact": "A sentence starts with a capital letter. “We went to the park.” already has one; “we play outside.” does not.",
+    "fact": "A sentence starts with a capital letter. \u201cWe went to the park.\u201d already has one; \u201cwe play outside.\u201d does not.",
     "difficulty": 1,
     "tier": "onlevel",
     "match": "exact",
@@ -899,12 +899,12 @@
   },
   {
     "id": "g3-eng-065",
-    "question": "A conjunction…",
+    "question": "What does a conjunction do?",
     "type": "multiple",
     "options": [
-      "names places",
-      "describes verbs",
-      "ends sentences",
+      "Names places",
+      "Describes verbs",
+      "Ends sentences",
       "Joins words or clauses"
     ],
     "correct": "Joins words or clauses",
@@ -940,14 +940,14 @@
       "Loud"
     ],
     "correct": "Ball",
-    "fact": "A noun names a thing you can hold, like a ball or book.",
+    "fact": "Ball is a thing you can hold. Run, happy, and loud are not things you can hold.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "parts"
   },
   {
     "id": "g3-eng-068",
-    "question": "A conjunction example?",
+    "question": "Which word is an example of a conjunction?",
     "type": "multiple",
     "options": [
       "And",
@@ -995,7 +995,7 @@
   },
   {
     "id": "g3-eng-071",
-    "question": "Which word means the opposite of “up”?",
+    "question": "Which word means the opposite of \u201cup\u201d?",
     "type": "multiple",
     "options": [
       "Over",
@@ -1004,7 +1004,7 @@
       "Top"
     ],
     "correct": "Down",
-    "fact": "“Down” means the opposite of the other word — antonyms have opposite meanings.",
+    "fact": "\u201cDown\u201d means the opposite of the other word \u2014 antonyms have opposite meanings.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
@@ -1027,7 +1027,7 @@
   },
   {
     "id": "g3-eng-073",
-    "question": "Number word for 2?",
+    "question": "Which word names the number 2?",
     "type": "multiple",
     "options": [
       "to",
@@ -1052,7 +1052,7 @@
       "A helping verb"
     ],
     "correct": "Possession",
-    "fact": "Their is a possessive pronoun — it means belonging to them. There is a place; they’re means they are.",
+    "fact": "Their is a possessive pronoun \u2014 it means belonging to them. There is a place; they\u2019re means they are.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1091,23 +1091,23 @@
   },
   {
     "id": "g3-eng-077",
-    "question": "Pick the correct spelling for the number 2.",
+    "question": "Pick the correct spelling for the number 8.",
     "type": "multiple",
     "options": [
-      "two",
-      "to",
-      "too",
-      "tue"
+      "eight",
+      "ate",
+      "eate",
+      "aight"
     ],
-    "correct": "two",
-    "fact": "The word two spells the number 2; too and to sound alike but mean different things.",
+    "correct": "eight",
+    "fact": "The number 8 is spelled eight. Ate is the past tense of eat.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "spelling"
   },
   {
     "id": "g3-eng-078",
-    "question": "Homophone pair?",
+    "question": "Which pair is a homophone pair?",
     "type": "multiple",
     "options": [
       "big / large",
@@ -1116,23 +1116,23 @@
       "hot / cold"
     ],
     "correct": "flour / flower",
-    "fact": "Homophones sound alike but differ in spelling and meaning — “their,” “there,” and “they're.”",
+    "fact": "Homophones sound alike but differ in spelling and meaning \u2014 \u201ctheir,\u201d \u201cthere,\u201d and \u201cthey're.\u201d",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-079",
-    "question": "Which is correct in “Is this ___ backpack?”",
+    "question": "Which is correct in \u201cIs this ___ backpack?\u201d",
     "type": "multiple",
     "options": [
       "youre",
-      "yours’",
+      "yours\u2019",
       "your",
-      "you’re"
+      "you\u2019re"
     ],
     "correct": "your",
-    "fact": "Your shows belonging: Is this your backpack? You’re would mean you are, which does not fit.",
+    "fact": "Your shows belonging: Is this your backpack? You\u2019re would mean you are, which does not fit.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1171,7 +1171,7 @@
   },
   {
     "id": "g3-eng-082",
-    "question": "Correct list commas?",
+    "question": "Which sentence uses commas in a list correctly?",
     "type": "multiple",
     "options": [
       "I bought apples, bananas, and grapes.",
@@ -1180,14 +1180,14 @@
       "I bought apples bananas and grapes."
     ],
     "correct": "I bought apples, bananas, and grapes.",
-    "fact": "“I bought apples, bananas, and grapes.” shows list punctuation — put a comma between each item, including one before the final \"and.\"",
+    "fact": "\u201cI bought apples, bananas, and grapes.\u201d shows list punctuation \u2014 put a comma between each item, including one before the final \"and.\"",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g3-eng-083",
-    "question": "Superlative of tall?",
+    "question": "What is the superlative form of tall?",
     "type": "multiple",
     "options": [
       "Tallest",
@@ -1196,14 +1196,14 @@
       "Most tallest"
     ],
     "correct": "Tallest",
-    "fact": "Tallest means the most tall in a group of three or more. Use -est (or most) for the superlative.",
+    "fact": "Tallest is the superlative of tall. Use it for three or more. Short adjectives often add -est.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-084",
-    "question": "Direct object: Maya kicked the ball.",
+    "question": "In the sentence \"Maya kicked the ball,\" which word is the direct object?",
     "type": "multiple",
     "options": [
       "the",
@@ -1212,30 +1212,30 @@
       "kicked"
     ],
     "correct": "ball",
-    "fact": "Ask “kicked what?” The answer, ball, is the direct object.",
+    "fact": "Ask \u201ckicked what?\u201d The answer, ball, is the direct object.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-085",
-    "question": "Contraction for do not?",
+    "question": "What is the contraction for do not?",
     "type": "multiple",
     "options": [
-      "doesn’t",
-      "didn’t",
-      "don’t",
+      "doesn\u2019t",
+      "didn\u2019t",
+      "don\u2019t",
       "doing"
     ],
-    "correct": "don’t",
-    "fact": "Don't is the contraction for do not — the apostrophe replaces the o.",
+    "correct": "don\u2019t",
+    "fact": "Don't is the contraction for do not \u2014 the apostrophe replaces the o.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
   },
   {
     "id": "g3-eng-086",
-    "question": "What sound does the letter B make at the start of “ball”?",
+    "question": "What sound does the letter B make at the start of \u201cball\u201d?",
     "type": "multiple",
     "options": [
       "/b/",
@@ -1283,7 +1283,7 @@
   },
   {
     "id": "g3-eng-089",
-    "question": "Declarative sentence?",
+    "question": "Which sentence is a statement?",
     "type": "multiple",
     "options": [
       "Close the blinds.",
@@ -1292,14 +1292,14 @@
       "The sun is bright."
     ],
     "correct": "The sun is bright.",
-    "fact": "A declarative sentence states something and ends with a period: “The sun is bright.” It is not a question or a command.",
+    "fact": "A declarative sentence states something and ends with a period: \u201cThe sun is bright.\u201d It is not a question or a command.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g3-eng-090",
-    "question": "A verb is…",
+    "question": "A verb is a word for\u2026",
     "type": "multiple",
     "options": [
       "An action or state of being",
@@ -1308,23 +1308,23 @@
       "a noun"
     ],
     "correct": "An action or state of being",
-    "fact": "A verb shows an action or state of being — “run,” “is,” and “think” are verbs.",
+    "fact": "A verb shows an action or state of being \u2014 \u201crun,\u201d \u201cis,\u201d and \u201cthink\u201d are verbs.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "parts"
   },
   {
     "id": "g3-eng-091",
-    "question": "Correct possession?",
+    "question": "Which sentence shows possession correctly?",
     "type": "multiple",
     "options": [
-      "The girls’s bike is red.",
+      "The girls\u2019s bike is red.",
       "The girl bikes is red.",
-      "The girl’s bike is red.",
+      "The girl\u2019s bike is red.",
       "The girls bike is red."
     ],
-    "correct": "The girl’s bike is red.",
-    "fact": "The girl’s bike is red uses ’s to show the bike belongs to the girl. Girls (no apostrophe) would just be plural.",
+    "correct": "The girl\u2019s bike is red.",
+    "fact": "Use \u2019s to show the bike belongs to one girl: The girl\u2019s bike is red. Girls, with no apostrophe, means more than one girl.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1340,7 +1340,7 @@
       "sandwich"
     ],
     "correct": "courage",
-    "fact": "A noun names a person, place, thing, or idea — “dog,” “school,” and “freedom” are nouns.",
+    "fact": "A noun names a person, place, thing, or idea \u2014 \u201cdog,\u201d \u201cschool,\u201d and \u201cfreedom\u201d are nouns.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1363,7 +1363,7 @@
   },
   {
     "id": "g3-eng-094",
-    "question": "Past tense of walk?",
+    "question": "What is the past tense of walk?",
     "type": "multiple",
     "options": [
       "Walk",
@@ -1372,14 +1372,14 @@
       "Walked"
     ],
     "correct": "Walked",
-    "fact": "Past tense verbs tell about actions that already happened — “walked” is past tense.",
+    "fact": "Past tense verbs tell about actions that already happened \u2014 \u201cwalked\u201d is past tense.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
   },
   {
     "id": "g3-eng-095",
-    "question": "The dog ___ barking.",
+    "question": "The cat ___ sleeping.",
     "type": "multiple",
     "options": [
       "were",
@@ -1388,7 +1388,7 @@
       "am"
     ],
     "correct": "is",
-    "fact": "One dog = is barking. Use is with a singular subject in the present progressive.",
+    "fact": "Use is with one cat: The cat is sleeping. Are goes with more than one.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1412,7 +1412,7 @@
   },
   {
     "id": "g3-eng-097",
-    "question": "Supporting details…",
+    "question": "Supporting details are sentences that\u2026",
     "type": "multiple",
     "options": [
       "Explain or prove the main idea",
@@ -1421,14 +1421,14 @@
       "Are page numbers"
     ],
     "correct": "Explain or prove the main idea",
-    "fact": "Supporting details explain or prove the main idea. A paragraph’s topic sentence states the idea; details back it up.",
+    "fact": "Supporting details explain or prove the main idea. A paragraph\u2019s topic sentence states the idea; details back it up.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g3-eng-098",
-    "question": "An adverb often…",
+    "question": "An adverb often does what?",
     "type": "multiple",
     "options": [
       "Names a person",
@@ -1437,7 +1437,7 @@
       "Is a comma"
     ],
     "correct": "Describes a verb (how/when/where)",
-    "fact": "An adverb often describes a verb, adjective, or other adverb — “quickly ran” uses the adverb “quickly.”",
+    "fact": "An adverb often describes a verb, adjective, or other adverb \u2014 \u201cquickly ran\u201d uses the adverb \u201cquickly.\u201d",
     "difficulty": 1,
     "tier": "foundation",
     "category": "parts"
@@ -1453,7 +1453,7 @@
       "What a fluffy cat"
     ],
     "correct": "Where is the cat",
-    "fact": "A question ends with a question mark. “Where is the cat?” is an interrogative sentence.",
+    "fact": "A question ends with a question mark. \u201cWhere is the cat?\u201d is an interrogative sentence.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -1469,7 +1469,7 @@
       "She"
     ],
     "correct": "She",
-    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "fact": "A pronoun replaces a noun \u2014 \u201cshe\u201d can replace \u201cMia\u201d so you do not repeat the name.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "parts"
@@ -1485,7 +1485,7 @@
       "Leo"
     ],
     "correct": "frisbee",
-    "fact": "The direct object receives the action. Ask “threw what?” The answer is frisbee.",
+    "fact": "The direct object receives the action. Ask \u201cthrew what?\u201d The answer is frisbee.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -1533,30 +1533,30 @@
       "justice"
     ],
     "correct": "violin",
-    "fact": "A noun names a person, place, thing, or idea — “dog,” “school,” and “freedom” are nouns.",
+    "fact": "A noun names a person, place, thing, or idea \u2014 \u201cdog,\u201d \u201cschool,\u201d and \u201cfreedom\u201d are nouns.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "parts"
   },
   {
     "id": "g3-eng-105",
-    "question": "Which is correct in “The dog wagged ___ tail”",
+    "question": "Which is correct in \u201cThe dog wagged ___ tail\u201d",
     "type": "multiple",
     "options": [
       "it",
-      "its’",
+      "its\u2019",
       "its",
-      "it’s"
+      "it\u2019s"
     ],
     "correct": "its",
-    "fact": "Its (no apostrophe) shows belonging: the dog wagged its tail. It’s always means it is or it has.",
+    "fact": "Its (no apostrophe) shows belonging: the dog wagged its tail. It\u2019s always means it is or it has.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-106",
-    "question": "Which word is the helping verb in “She is running”?",
+    "question": "Which word is the helping verb in \u201cShe is running\u201d?",
     "type": "multiple",
     "options": [
       "is",
@@ -1572,7 +1572,7 @@
   },
   {
     "id": "g3-eng-107",
-    "question": "Which noun does “she” stand for in “Mia is here, and she is kind”?",
+    "question": "Which noun does \u201cshe\u201d stand for in \u201cMia is here, and she is kind\u201d?",
     "type": "multiple",
     "options": [
       "Mia",
@@ -1597,14 +1597,14 @@
       "Rain. Inside."
     ],
     "correct": "Because it rained, we stayed in.",
-    "fact": "A complex sentence has an independent clause plus a dependent clause: “Because it rained, we stayed in.”",
+    "fact": "A complex sentence has an independent clause plus a dependent clause: \u201cBecause it rained, we stayed in.\u201d",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g3-eng-109",
-    "question": "A root word is…",
+    "question": "What is a root word?",
     "type": "multiple",
     "options": [
       "The base word",
@@ -1625,10 +1625,10 @@
     "options": [
       "Mom said Wash your hands.",
       "Mom said, Wash your hands.",
-      "“Mom said, Wash your hands.”",
-      "Mom said, “Wash your hands.”"
+      "\u201cMom said, Wash your hands.\u201d",
+      "Mom said, \u201cWash your hands.\u201d"
     ],
-    "correct": "Mom said, “Wash your hands.”",
+    "correct": "Mom said, \u201cWash your hands.\u201d",
     "fact": "Put quotation marks around the exact words someone says, and use a comma before the quote.",
     "difficulty": 3,
     "tier": "onlevel",
@@ -1636,7 +1636,7 @@
   },
   {
     "id": "g3-eng-111",
-    "question": "There can mean…",
+    "question": "What can the word there mean?",
     "type": "multiple",
     "options": [
       "A place",
@@ -1645,14 +1645,14 @@
       "They are"
     ],
     "correct": "A place",
-    "fact": "There often means a place: “The book is over there.” It can also start a sentence: “There are three cookies.”",
+    "fact": "There often means a place: \u201cThe book is over there.\u201d It can also start a sentence: \u201cThere are three cookies.\u201d",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g3-eng-112",
-    "question": "Prefix un- often means…",
+    "question": "The prefix un- often means\u2026",
     "type": "multiple",
     "options": [
       "Before",
@@ -1661,14 +1661,14 @@
       "Again"
     ],
     "correct": "Not / opposite of",
-    "fact": "“Not / opposite of” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "fact": "\u201cNot / opposite of\u201d fits the word-part rule \u2014 prefixes, suffixes, and roots change word meanings.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-113",
-    "question": "A compound sentence joins…",
+    "question": "A compound sentence joins what?",
     "type": "multiple",
     "options": [
       "Two complete thoughts with a comma + and/but/or",
@@ -1684,7 +1684,7 @@
   },
   {
     "id": "g3-eng-114",
-    "question": "Correct modifier placement?",
+    "question": "Which sentence places the modifier correctly?",
     "type": "multiple",
     "options": [
       "Running quickly the, athlete won.",
@@ -1693,14 +1693,14 @@
       "Running quickly, the athlete won the race."
     ],
     "correct": "Running quickly, the athlete won the race.",
-    "fact": "Put the modifier next to what it describes: “Running quickly, the athlete won.” The athlete was running, not the race.",
+    "fact": "Put the modifier next to what it describes: \u201cRunning quickly, the athlete won.\u201d The athlete was running, not the race.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-115",
-    "question": "Which verb is the past of “go”?",
+    "question": "Which verb is the past of \u201cgo\u201d?",
     "type": "multiple",
     "options": [
       "went",
@@ -1716,7 +1716,7 @@
   },
   {
     "id": "g3-eng-116",
-    "question": "Homophones sound…",
+    "question": "Homophones sound how?",
     "type": "multiple",
     "options": [
       "Like verbs",
@@ -1725,7 +1725,7 @@
       "The same but differ in meaning/spelling"
     ],
     "correct": "The same but differ in meaning/spelling",
-    "fact": "Homophones sound alike but differ in spelling and meaning — “their,” “there,” and “they're.”",
+    "fact": "Homophones sound alike but differ in spelling and meaning \u2014 \u201ctheir,\u201d \u201cthere,\u201d and \u201cthey're.\u201d",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1748,7 +1748,7 @@
   },
   {
     "id": "g3-eng-118",
-    "question": "Dogs ___ barking.",
+    "question": "The birds ___ singing.",
     "type": "multiple",
     "options": [
       "am",
@@ -1757,14 +1757,14 @@
       "are"
     ],
     "correct": "are",
-    "fact": "More than one dog = are barking. Plural subjects take are, not is.",
+    "fact": "Use are with more than one bird: The birds are singing.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
   },
   {
     "id": "g3-eng-119",
-    "question": "A noun is…",
+    "question": "A noun is a word for what?",
     "type": "multiple",
     "options": [
       "a describing word",
@@ -1773,7 +1773,7 @@
       "an action"
     ],
     "correct": "A person, place, thing, or idea",
-    "fact": "A noun names a person, place, thing, or idea — “dog,” “school,” and “freedom” are nouns.",
+    "fact": "A noun names a person, place, thing, or idea \u2014 \u201cdog,\u201d \u201cschool,\u201d and \u201cfreedom\u201d are nouns.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "parts"
@@ -1789,7 +1789,7 @@
       "a preposition"
     ],
     "correct": "Who or what the sentence is about",
-    "fact": "The subject is who or what the sentence is about. In “The fox jumps,” the subject is the fox.",
+    "fact": "The subject is who or what the sentence is about. In \u201cThe fox jumps,\u201d the subject is the fox.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "sentences"
@@ -1892,7 +1892,7 @@
   },
   {
     "id": "g3-eng-fill007",
-    "question": "Add the suffix -ful to care. The new word is…",
+    "question": "Add the suffix -ful to care. The new word is\u2026",
     "type": "multiple",
     "options": [
       "care",
@@ -1981,7 +1981,7 @@
       "caugght"
     ],
     "correct": "caught",
-    "fact": "The correct spelling is caught. It means the past tense of catch. Caught is the past of catch. The a-u-g-h team replaces the a in catch.",
+    "fact": "Caught is the past tense of catch. The letters augh spell the middle sound.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2125,7 +2125,7 @@
       "pictture"
     ],
     "correct": "picture",
-    "fact": "The correct spelling is picture. It means a drawing or photograph. The i in picture is a short vowel, as in pick. The final e is part of the ending.",
+    "fact": "The correct spelling is picture. It means a drawing or photograph. The i in picture is a short vowel, as in pick. The final e is silent, and it does not make that i long.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2349,7 +2349,7 @@
       "wallk"
     ],
     "correct": "walk",
-    "fact": "The correct spelling is walk. It means to move on foot at a normal pace. Walk ends with a silent l. Talk keeps that same silent l.",
+    "fact": "Walk means to move on foot at a normal pace. The l in walk is silent. You hear the k at the end.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2365,7 +2365,7 @@
       "tallk"
     ],
     "correct": "talk",
-    "fact": "The correct spelling is talk. It means to speak. Talk ends with a silent l, just as walk does.",
+    "fact": "Talk means to speak. The l in talk is silent, just as it is in walk.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2484,7 +2484,7 @@
   },
   {
     "id": "grade3-english-spelling-037",
-    "question": "Which spelling means red, blue, and green are examples?",
+    "question": "Which spelling means red, blue, green, or another shade?",
     "type": "multiple",
     "options": [
       "color",
@@ -2493,7 +2493,7 @@
       "collor"
     ],
     "correct": "color",
-    "fact": "The correct spelling is color. It means red, blue, and green are examples. You write o twice in color. Both of those o letters are vowels.",
+    "fact": "The correct spelling is color. It means red, blue, green, or another shade. You write o twice in color. Both of those o letters are vowels.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2525,7 +2525,7 @@
       "earrth"
     ],
     "correct": "earth",
-    "fact": "The correct spelling is earth. It means the planet we live on. Earth uses the letter team th, which makes one sound.",
+    "fact": "The correct spelling is earth. It means the planet we live on. The letters th together make one sound.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2637,7 +2637,7 @@
       "clotthes"
     ],
     "correct": "clothes",
-    "fact": "The correct spelling is clothes. It means things people wear. Clothes, the things people wear, ends with es. Close, without those extra letters, is a different word.",
+    "fact": "Clothes means things people wear. Close is a different word. It does not mean the things people wear.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2653,7 +2653,7 @@
       "womman"
     ],
     "correct": "woman",
-    "fact": "The correct spelling is woman. It means an adult female person. Woman means one adult. The plural women changes the second vowel to e.",
+    "fact": "The correct spelling is woman. It means an adult female person. The plural women changes the second vowel to e.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2909,7 +2909,7 @@
       "away"
     ],
     "correct": "dog",
-    "fact": "A noun names a person, place, or thing. In \"The dog slept.\", the noun is dog. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The dog slept.\", the noun is dog.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -2941,7 +2941,7 @@
       "away"
     ],
     "correct": "teacher",
-    "fact": "A noun names a person, place, or thing. In \"The teacher waved.\", the noun is teacher. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The teacher waved.\", the noun is teacher.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -2973,7 +2973,7 @@
       "away"
     ],
     "correct": "river",
-    "fact": "A noun names a person, place, or thing. In \"The river froze.\", the noun is river. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The river froze.\", the noun is river.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -3005,7 +3005,7 @@
       "away"
     ],
     "correct": "apple",
-    "fact": "A noun names a person, place, or thing. In \"The apple fell.\", the noun is apple. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The apple fell.\", the noun is apple.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -3037,7 +3037,7 @@
       "away"
     ],
     "correct": "farmer",
-    "fact": "A noun names a person, place, or thing. In \"The farmer planted.\", the noun is farmer. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The farmer planted.\", the noun is farmer.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -3069,7 +3069,7 @@
       "away"
     ],
     "correct": "bird",
-    "fact": "A noun names a person, place, or thing. In \"The bird sang.\", the noun is bird. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The bird sang.\", the noun is bird.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -3101,7 +3101,7 @@
       "away"
     ],
     "correct": "child",
-    "fact": "A noun names a person, place, or thing. In \"The child laughed.\", the noun is child. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The child laughed.\", the noun is child.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -3133,7 +3133,7 @@
       "away"
     ],
     "correct": "wagon",
-    "fact": "A noun names a person, place, or thing. In \"The wagon rolled.\", the noun is wagon. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The wagon rolled.\", the noun is wagon.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -3165,7 +3165,7 @@
       "away"
     ],
     "correct": "friend",
-    "fact": "A noun names a person, place, or thing. In \"The friend called.\", the noun is friend. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The friend called.\", the noun is friend.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -3197,7 +3197,7 @@
       "away"
     ],
     "correct": "garden",
-    "fact": "A noun names a person, place, or thing. In \"The garden grew.\", the noun is garden. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The garden grew.\", the noun is garden.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -3229,7 +3229,7 @@
       "away"
     ],
     "correct": "pony",
-    "fact": "A noun names a person, place, or thing. In \"The pony trotted.\", the noun is pony. A noun can follow the word the. The action word in the same sentence cannot.",
+    "fact": "A noun names a person, place, or thing. In \"The pony trotted.\", the noun is pony.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -3257,11 +3257,11 @@
     "options": [
       "Compares by saying one thing is another",
       "Compares using like or as",
-      "Names a person, place, or thing",
-      "Shows an action"
+      "Gives objects human traits",
+      "Repeats a starting sound"
     ],
     "correct": "Compares by saying one thing is another",
-    "fact": "A metaphor compares by saying one thing is another. 'The classroom was a zoo.' It does not use like or as.",
+    "fact": "A metaphor compares by saying one thing is another, as in \u201cThe classroom was a zoo.\u201d It does not use like or as.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
