@@ -277,9 +277,9 @@
     "type": "multiple",
     "options": [
       "The mantle",
-      "The moon",
-      "A cloud",
-      "A leaf"
+      "The crust",
+      "The outer core",
+      "The inner core"
     ],
     "correct": "The mantle",
     "fact": "The mantle is the thick layer of hot rock under the crust. Most of that rock is solid, not a sea of magma.",
@@ -465,12 +465,12 @@
   },
   {
     "id": "g3-sci-033",
-    "question": "Force of gravity pulls…",
+    "question": "Near Earth, which way does gravity pull?",
     "type": "multiple",
     "options": [
-      "sideways",
+      "Sideways",
       "In a circle",
-      "Nowhere",
+      "Away from Earth",
       "Toward Earth"
     ],
     "correct": "Toward Earth",
@@ -1558,8 +1558,8 @@
     "options": [
       "Evaporation, condensation, precipitation",
       "Melting and freezing only",
-      "photosynthesis",
-      "moonlight"
+      "Weathering, erosion, and deposition",
+      "Rotation and revolution only"
     ],
     "correct": "Evaporation, condensation, precipitation",
     "fact": "The water cycle is evaporation, condensation, and precipitation. The same water keeps moving around Earth.",

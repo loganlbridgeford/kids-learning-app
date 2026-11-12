@@ -65,12 +65,12 @@
   },
   {
     "id": "g3-eng-005",
-    "question": "Which word is an adjective in this sentence: The bright star shone.",
+    "question": "Which word is an adjective in this sentence: Sam saw the bright star.",
     "type": "multiple",
     "options": [
       "bright",
-      "shone",
-      "and",
+      "saw",
+      "Sam",
       "star"
     ],
     "correct": "bright",
@@ -899,12 +899,12 @@
   },
   {
     "id": "g3-eng-065",
-    "question": "A conjunction\u2026",
+    "question": "What does a conjunction do?",
     "type": "multiple",
     "options": [
-      "names places",
-      "describes verbs",
-      "ends sentences",
+      "Names places",
+      "Describes verbs",
+      "Ends sentences",
       "Joins words or clauses"
     ],
     "correct": "Joins words or clauses",
@@ -2125,7 +2125,7 @@
       "pictture"
     ],
     "correct": "picture",
-    "fact": "The correct spelling is picture. It means a drawing or photograph. The i in picture is a short vowel, as in pick. The final e is part of the ending.",
+    "fact": "The correct spelling is picture. It means a drawing or photograph. The i in picture is a short vowel, as in pick. The final e is silent, and it does not make that i long.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -2484,7 +2484,7 @@
   },
   {
     "id": "grade3-english-spelling-037",
-    "question": "Which spelling means red, blue, and green are examples?",
+    "question": "Which spelling means red, blue, green, or another shade?",
     "type": "multiple",
     "options": [
       "color",
@@ -2493,7 +2493,7 @@
       "collor"
     ],
     "correct": "color",
-    "fact": "The correct spelling is color. It means red, blue, and green are examples. You write o twice in color. Both of those o letters are vowels.",
+    "fact": "The correct spelling is color. It means red, blue, green, or another shade. You write o twice in color. Both of those o letters are vowels.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
@@ -3257,11 +3257,11 @@
     "options": [
       "Compares by saying one thing is another",
       "Compares using like or as",
-      "Names a person, place, or thing",
-      "Shows an action"
+      "Gives objects human traits",
+      "Repeats a starting sound"
     ],
     "correct": "Compares by saying one thing is another",
-    "fact": "A metaphor compares by saying one thing is another. 'The classroom was a zoo.' It does not use like or as.",
+    "fact": "A metaphor compares by saying one thing is another, as in \u201cThe classroom was a zoo.\u201d It does not use like or as.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"

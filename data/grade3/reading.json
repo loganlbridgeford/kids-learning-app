@@ -97,7 +97,7 @@
   },
   {
     "id": "g3-read-008",
-    "question": "Eli packed a bag and walked to the bus stop, and the bus is coming. You can find the information in the passage. What might Eli do next?",
+    "question": "Eli packed a bag and walked to the bus stop. The bus was coming. What might Eli do next?",
     "type": "multiple",
     "options": [
       "Go to sleep on the stop sign",
@@ -106,7 +106,7 @@
       "Get on the bus"
     ],
     "correct": "Get on the bus",
-    "fact": "You predict from clues. The bag and the bus stop point to getting on the bus. This answer uses the information from the passage.",
+    "fact": "You predict from clues. The bag and the bus stop point to getting on the bus.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "mixed"
@@ -705,13 +705,13 @@
   },
   {
     "id": "g3-read-051",
-    "question": "One story is about a farm. One is about a city. What can you compare?",
+    "question": "One story is about a farm. One is about a city. Which story part can you compare?",
     "type": "multiple",
     "options": [
       "The settings",
-      "The barcodes",
-      "The page sizes",
-      "The fonts"
+      "The characters",
+      "The plots",
+      "The titles"
     ],
     "correct": "The settings",
     "fact": "You can compare the settings. One story happens on a farm, and the other happens in a city.",

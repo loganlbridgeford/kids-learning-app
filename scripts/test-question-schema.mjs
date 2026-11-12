@@ -305,7 +305,7 @@ for (const rel of [...school, ...bible].sort()) {
         }
         if (/three main steps of the water cycle/i.test(question.question)) {
           for (const option of question.options) {
-            assert(/\b(?:and|,)\b/i.test(String(option)), `${rel} ${id} choice is not a process list: ${option}`);
+            assert(/,|\band\b/i.test(String(option)), `${rel} ${id} choice is not a process list: ${option}`);
           }
         }
       }
