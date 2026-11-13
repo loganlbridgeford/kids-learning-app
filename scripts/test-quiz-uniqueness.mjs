@@ -324,6 +324,95 @@ assert(grade4Problems.length === 0, `grade 4 bank problems:\n${grade4Problems.jo
 const grade4Wording = grade4WordingProblems();
 assert(grade4Wording.length === 0, `grade 4 wording problems:\n${grade4Wording.join('\n')}`);
 
+const GRADE4_JOKE_CHOICES = new Set([
+  'a sports team',
+  'a weather report',
+  'a grocery list',
+  'how to cook',
+  'to do homework',
+  'to make music',
+  'to build roads',
+  'to bake cookies',
+  'to practice soccer',
+]);
+const GRADE4_READING_STOCK = [
+  'The passage gives you that information.',
+  'Those lines contain the information you need.',
+  'The information sits in the passage itself.',
+  'A reader can find the information in these lines.',
+  'The information in the passage supports this answer.',
+  'This answer comes from the information in the passage.',
+];
+
+function grade4NightlyProblems() {
+  const problems = [];
+  const banks = new Map();
+  for (const subject of ['english', 'math', 'reading', 'science', 'history']) {
+    const bank = JSON.parse(readFileSync(new URL(`../data/grade4/${subject}.json`, import.meta.url), 'utf8'));
+    banks.set(subject, bank);
+    for (const question of bank) {
+      const blob = JSON.stringify(question);
+      if (/indigenous peoples/i.test(blob)) problems.push(`${question.id} says Indigenous peoples`);
+      if (/millions of years/i.test(blob)) problems.push(`${question.id} says millions of years`);
+      for (const option of question.options || []) {
+        if (GRADE4_JOKE_CHOICES.has(String(option).trim().toLowerCase())) {
+          problems.push(`${question.id} has a joke choice: ${option}`);
+        }
+      }
+      if (subject === 'reading') {
+        for (const phrase of GRADE4_READING_STOCK) {
+          if (blob.includes(phrase)) problems.push(`${question.id} has stock wording: ${phrase}`);
+        }
+      }
+      if (subject === 'science' && String(question.correct).trim().toLowerCase() === 'god') {
+        problems.push(`${question.id} keys God`);
+      }
+    }
+  }
+  const tall = banks.get('english').find(question => question.id === 'g4-eng-059');
+  if (tall && /most tall/i.test(tall.fact)) problems.push('g4-eng-059 fact says most tall');
+  const conjunction = banks.get('english').find(question => question.id === 'g4-eng-021');
+  const conjunctionAgain = banks.get('english').find(question => question.id === 'g4-eng-068');
+  if (
+    conjunction &&
+    conjunctionAgain &&
+    conjunction.correct === conjunctionAgain.correct &&
+    /conjunction/i.test(conjunction.question) &&
+    /conjunction/i.test(conjunctionAgain.question)
+  ) {
+    problems.push('g4-eng-068 repeats the conjunction question g4-eng-021');
+  }
+  const relative = banks.get('english').find(question => question.id === 'g4-eng-132');
+  if (relative && !/relative pronoun/i.test(relative.fact)) {
+    problems.push('g4-eng-132 fact does not explain a relative pronoun');
+  }
+  const puppy = banks.get('reading').find(question => question.id === 'g4-read-044');
+  if (puppy && /into the yard/i.test(puppy.question) && /\bout\b/i.test(puppy.question)) {
+    problems.push('g4-read-044 asks what let the puppy out after the passage says the puppy ran into the yard');
+  }
+  const igneous = banks.get('science').find(question => question.id === 'g4-sci-088');
+  if (igneous) {
+    const wind = (igneous.options || []).filter(option => /wind/i.test(option));
+    if (wind.length > 1) problems.push(`g4-sci-088 repeats wind choices: ${wind.join(', ')}`);
+  }
+  const water = banks.get('science').find(question => question.id === 'g4-sci-027');
+  if (water && (water.options || []).some(option => /photosynthesis|moonlight/i.test(option))) {
+    problems.push('g4-sci-027 has a choice that is not a list of earth processes');
+  }
+  const mayflower = banks.get('history').find(question => question.id === 'g4-hist-001');
+  if (mayflower && /settled at Plymouth and signed/i.test(mayflower.fact)) {
+    problems.push('g4-hist-001 says the Pilgrims settled at Plymouth and signed the Compact');
+  }
+  const veterans = banks.get('history').find(question => question.id === 'g4-hist-121');
+  if (veterans && !/living and dead/i.test(veterans.fact)) {
+    problems.push('g4-hist-121 fact does not say Veterans Day honors the living and the dead');
+  }
+  return problems;
+}
+
+const grade4Nightly = grade4NightlyProblems();
+assert(grade4Nightly.length === 0, `grade 4 nightly problems:\n${grade4Nightly.join('\n')}`);
+
 function grade3Questions() {
   const dir = new URL('../data/grade3/', import.meta.url);
   const questions = [];
