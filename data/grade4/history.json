@@ -1913,10 +1913,10 @@
     "question": "Right is…",
     "type": "multiple",
     "options": [
-      "A rainy day",
+      "A duty the law requires",
       "A freedom you are allowed",
       "A punishment",
-      "A shoe type"
+      "A tax people pay"
     ],
     "correct": "A freedom you are allowed",
     "fact": "A right is a freedom you are allowed to have and that others (including government) should not take away unfairly — like free speech.",
@@ -2028,7 +2028,7 @@
       "Carry out and enforce laws",
       "Write all federal laws",
       "Decide if laws are constitutional",
-      "Print textbooks"
+      "Appoint every member of Congress"
     ],
     "correct": "Carry out and enforce laws",
     "fact": "The President leads the executive branch. Cabinet departments (like Defense or Education) help put laws into action.",
@@ -2073,12 +2073,12 @@
     "question": "Freedom of speech means…",
     "type": "multiple",
     "options": [
-      "Share ideas respectfully",
-      "A sports score",
-      "robots speak",
-      "A tax on imported fruit"
+      "People may share ideas without the government choosing their words",
+      "The government must approve every speech",
+      "Only elected leaders may speak in public",
+      "People may speak only on holidays"
     ],
-    "correct": "Share ideas respectfully",
+    "correct": "People may share ideas without the government choosing their words",
     "fact": "Freedom of speech means people may share ideas without the government choosing their words. It is one of the First Amendment freedoms.",
     "difficulty": 2,
     "tier": "onlevel",
@@ -2118,16 +2118,16 @@
   },
   {
     "id": "g4-hist-143",
-    "question": "WWII U.S. entry linked to…",
+    "question": "In which year did the United States enter World War II?",
     "type": "multiple",
     "options": [
-      "Lexington",
-      "Gettysburg",
-      "Fort Sumter",
-      "Pearl Harbor"
+      "1917",
+      "1939",
+      "1941",
+      "1945"
     ],
-    "correct": "Pearl Harbor",
-    "fact": "Japan attacked Pearl Harbor in 1941, bringing the United States into World War II.",
+    "correct": "1941",
+    "fact": "The United States entered World War II in 1941 after Japan attacked Pearl Harbor.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -2150,16 +2150,16 @@
   },
   {
     "id": "g4-hist-145",
-    "question": "Stripes on the flag stand for…",
+    "question": "What colors are the stripes on the United States flag?",
     "type": "multiple",
     "options": [
-      "The 13 original colonies",
-      "The months",
-      "The 50 states",
-      "The presidents"
+      "Red and white",
+      "Blue and green",
+      "Gold and black",
+      "Only white"
     ],
-    "correct": "The 13 original colonies",
-    "fact": "The flag’s 13 stripes stand for the 13 original colonies that became the first U.S. states.",
+    "correct": "Red and white",
+    "fact": "The stripes on the United States flag are red and white. There are 13 stripes, one for each original colony.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "us"
@@ -2236,7 +2236,7 @@
       "The East Coast",
       "The West Coast",
       "The Gulf Coast only",
-      "The Pacific Coast"
+      "The Great Lakes"
     ],
     "correct": "The East Coast",
     "fact": "The East Coast faces the Atlantic Ocean. The West Coast faces the Pacific Ocean.",
@@ -2346,9 +2346,9 @@
     "question": "The Bill of Rights protects…",
     "type": "multiple",
     "options": [
-      "Sports scores",
-      "State flags",
-      "The President’s powers",
+      "Freedom to ignore every law",
+      "Freedom to take a neighbor's house",
+      "Freedom from any court",
       "Individual freedoms from government overreach"
     ],
     "correct": "Individual freedoms from government overreach",

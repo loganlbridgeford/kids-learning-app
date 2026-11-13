@@ -407,6 +407,38 @@ function grade4NightlyProblems() {
   if (veterans && !/living and dead/i.test(veterans.fact)) {
     problems.push('g4-hist-121 fact does not say Veterans Day honors the living and the dead');
   }
+  const right = banks.get('history').find(question => question.id === 'g4-hist-128');
+  if (right && (right.options || []).some(option => /rainy day|shoe type/i.test(option))) {
+    problems.push('g4-hist-128 has a choice that is not a civic idea');
+  }
+  const speech = banks.get('history').find(question => question.id === 'g4-hist-139');
+  if (speech && /respectfully/i.test(speech.correct)) {
+    problems.push('g4-hist-139 keys a manners rule for freedom of speech');
+  }
+  const stripes = banks.get('history').find(question => question.id === 'g4-hist-053');
+  const stripesAgain = banks.get('history').find(question => question.id === 'g4-hist-145');
+  if (
+    stripes &&
+    stripesAgain &&
+    /stripe/i.test(stripes.question) &&
+    /stripe/i.test(stripesAgain.question) &&
+    /colon/i.test(stripes.correct) &&
+    /colon/i.test(stripesAgain.correct)
+  ) {
+    problems.push('g4-hist-145 repeats what the flag stripes stand for');
+  }
+  const harbor = banks.get('history').find(question => question.id === 'grade4-history-world-010');
+  const harborAgain = banks.get('history').find(question => question.id === 'g4-hist-143');
+  if (harbor && harborAgain && harbor.correct === 'Pearl Harbor' && harborAgain.correct === 'Pearl Harbor') {
+    problems.push('g4-hist-143 repeats the Pearl Harbor answer');
+  }
+  const coast = banks.get('history').find(question => question.id === 'g4-hist-150');
+  if (coast) {
+    const names = new Set((coast.options || []).map(option => String(option).toLowerCase()));
+    if (names.has('the west coast') && names.has('the pacific coast')) {
+      problems.push('g4-hist-150 lists the West Coast twice');
+    }
+  }
   return problems;
 }
 
