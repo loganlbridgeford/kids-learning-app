@@ -277,8 +277,8 @@ function grade4BankProblems() {
 
 const GRADE4_WORDING = [
   { subject: 'english', id: 'g4-eng-013', need: 'cannot tell who or what it means', ban: 'can replace' },
-  { subject: 'english', id: 'g4-eng-025', need: 'One dog uses is', ban: 'who or what the sentence is about' },
-  { subject: 'english', id: 'g4-eng-128', need: 'More than one dog uses are', ban: 'who or what the sentence is about' },
+  { subject: 'english', id: 'g4-eng-025', need: 'The word dog means one, so the verb is is', ban: 'who or what the sentence is about' },
+  { subject: 'english', id: 'g4-eng-128', need: 'The word dogs means more than one, so the verb is are', ban: 'who or what the sentence is about' },
   { subject: 'english', id: 'g4-eng-030', need: 'Courage is an idea', ban: 'freedom' },
   { subject: 'english', id: 'g4-eng-093', need: 'violin is a thing you can see', ban: 'freedom' },
   { subject: 'english', id: 'g4-eng-110', need: 'Played tells what already happened', ban: 'state of being' },
@@ -292,7 +292,7 @@ const GRADE4_WORDING = [
   { subject: 'english', id: 'grade4-english-parts-049', need: 'the noun is bird', ban: 'follow the word the' },
   { subject: 'science', id: 'g4-sci-016', need: 'Most conifers stay green', ban: 'They are evergreen' },
   { subject: 'science', id: 'g4-sci-027', need: 'Rusting and burning', ban: 'melting and freezing' },
-  { subject: 'science', id: 'g4-sci-031', need: 'Stop working in water', ban: 'Work underwater' },
+  { subject: 'science', id: 'g4-sci-031', need: 'Repel only in water', ban: 'Work underwater' },
   { subject: 'science', id: 'g4-sci-110', need: "the moon's gravity is weaker", ban: 'bigger the planet' },
   { subject: 'science', id: 'g4-sci-135', need: 'largest hot desert', ban: 'hottest' },
   { subject: 'science', id: 'g4-sci-139', need: 'Which gas do plants release', ban: 'Gas plants release' },

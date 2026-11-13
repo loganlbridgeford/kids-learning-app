@@ -10,7 +10,7 @@
       "Modern astronauts"
     ],
     "correct": "Pilgrims in 1620",
-    "fact": "The Mayflower brought the Pilgrims to America in 1620. They settled at Plymouth and signed the Mayflower Compact to govern themselves.",
+    "fact": "The Mayflower brought the Pilgrims to America in 1620. They signed the Mayflower Compact aboard the ship before they settled at Plymouth.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -36,9 +36,9 @@
     "question": "Federalism is…",
     "type": "multiple",
     "options": [
-      "One mayor for the world",
-      "one classroom rule",
-      "No government",
+      "All power held by the national government only",
+      "All power held by the states only",
+      "All power held by one king",
       "Power shared between national and state governments"
     ],
     "correct": "Power shared between national and state governments",
@@ -49,13 +49,13 @@
   },
   {
     "id": "g4-hist-005",
-    "question": "Louisiana Purchase…",
+    "question": "What was the Louisiana Purchase?",
     "type": "multiple",
     "options": [
-      "A law book type",
-      "A ship",
+      "Land bought from Spain in 1819",
+      "Land gained from Britain in 1783",
       "Land bought from France (1803)",
-      "A war with Spain"
+      "Land ceded by Mexico in 1848"
     ],
     "correct": "Land bought from France (1803)",
     "fact": "In 1803 President Jefferson bought the Louisiana Territory from France. The deal roughly doubled the size of the United States.",
@@ -97,13 +97,13 @@
   },
   {
     "id": "g4-hist-008",
-    "question": "Senate seats per state?",
+    "question": "How many Senate seats does each state have?",
     "type": "multiple",
     "options": [
-      "a sports team",
-      "Mountains",
-      "a weather report",
-      "2"
+      "2",
+      "1",
+      "50",
+      "100"
     ],
     "correct": "2",
     "fact": "Each state has two Senate seats. That is why the Senate has 100 senators today.",
@@ -116,10 +116,10 @@
     "question": "What is the Statue of Liberty a symbol of?",
     "type": "multiple",
     "options": [
-      "a sports team",
-      "a weather report",
       "Freedom and welcome",
-      "a grocery list"
+      "The king's power",
+      "A closed border",
+      "A tax on tea"
     ],
     "correct": "Freedom and welcome",
     "fact": "The Statue of Liberty stands in New York Harbor as a symbol of freedom and welcome.",
@@ -145,7 +145,7 @@
   },
   {
     "id": "g4-hist-013",
-    "question": "U.S. capital?",
+    "question": "What is the capital of the United States?",
     "type": "multiple",
     "options": [
       "Chicago",
@@ -164,10 +164,10 @@
     "question": "Civil rights movement sought…",
     "type": "multiple",
     "options": [
-      "more holidays for fun",
+      "Laws that keep people separated by race",
       "Equal rights under law",
-      "lower taxes on tea",
-      "new state birds"
+      "A lower voting age for children",
+      "A tax cut with no new rights"
     ],
     "correct": "Equal rights under law",
     "fact": "The civil rights movement fought for equal rights under the law — ending legal segregation and protecting voting rights, especially for Black Americans.",
@@ -177,13 +177,13 @@
   },
   {
     "id": "g4-hist-015",
-    "question": "House seats based on…",
+    "question": "What are seats in the House of Representatives based on?",
     "type": "multiple",
     "options": [
       "Equal for every state",
       "Population",
-      "Coastline",
-      "Mountains"
+      "Land area",
+      "The number of large cities"
     ],
     "correct": "Population",
     "fact": "House seats are based on population. States with more people send more representatives.",
@@ -193,7 +193,7 @@
   },
   {
     "id": "g4-hist-016",
-    "question": "What is the national anthem of the U.S?",
+    "question": "What is the national anthem of the United States?",
     "type": "multiple",
     "options": [
       "The Star-Spangled Banner",
@@ -209,7 +209,7 @@
   },
   {
     "id": "g4-hist-017",
-    "question": "MLK Jr.…",
+    "question": "What is Martin Luther King Jr. known for?",
     "type": "multiple",
     "options": [
       "Led nonviolent civil rights movement",
@@ -244,10 +244,10 @@
     "question": "Liberty Bell symbolizes…",
     "type": "multiple",
     "options": [
-      "a sports team",
-      "a weather report",
-      "a grocery list",
-      "Freedom"
+      "Freedom",
+      "Obedience to a king",
+      "A new tax",
+      "A closed harbor"
     ],
     "correct": "Freedom",
     "fact": "The Liberty Bell in Philadelphia became a symbol of American freedom. It is tied to Independence Hall and the nation’s founding.",
@@ -261,9 +261,9 @@
     "type": "multiple",
     "options": [
       "Symbols on a map",
-      "How to cook",
-      "Who the president is",
-      "How to count stars"
+      "Real distance",
+      "North",
+      "The map's title"
     ],
     "correct": "Symbols on a map",
     "fact": "A map legend is the decoder box. Without it, you might guess wrong about what a star, line, or color stands for.",
@@ -273,16 +273,16 @@
   },
   {
     "id": "g4-hist-021",
-    "question": "Who was the first President?",
+    "question": "Which job did George Washington take in 1789?",
     "type": "multiple",
     "options": [
-      "Thomas Jefferson",
-      "George Washington",
-      "Abraham Lincoln",
-      "Theodore Roosevelt"
+      "First President",
+      "King of England",
+      "Chief justice",
+      "Mayor of Boston"
     ],
-    "correct": "George Washington",
-    "fact": "George Washington was the first U.S. President (1789–1797). He led the Continental Army and later set many traditions for the office.",
+    "correct": "First President",
+    "fact": "In 1789 George Washington became the first President of the United States.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "us"
@@ -341,9 +341,9 @@
     "type": "multiple",
     "options": [
       "How much is stored",
-      "factory size",
+      "How much the item costs",
       "How much people want",
-      "truck speed"
+      "How many shops sell it"
     ],
     "correct": "How much people want",
     "fact": "Demand is how much people want and can buy. When lots of people want a toy, demand is high.",
@@ -369,11 +369,11 @@
   },
   {
     "id": "g4-hist-027",
-    "question": "East Coast ocean?",
+    "question": "Which ocean borders the East Coast of the United States?",
     "type": "multiple",
     "options": [
-      "Desert",
-      "Mountain",
+      "Arctic",
+      "Southern",
       "Pacific",
       "Atlantic"
     ],
@@ -386,13 +386,13 @@
   },
   {
     "id": "g4-hist-028",
-    "question": "Why maps with history?",
+    "question": "Why do we use maps when we study history?",
     "type": "multiple",
     "options": [
-      "Replace books with socks",
-      "Erase countries",
-      "Ban travel",
-      "See where events happened"
+      "See where events happened",
+      "See when a law was signed",
+      "See who wrote a speech",
+      "See how much a coin is worth"
     ],
     "correct": "See where events happened",
     "fact": "History happens in places. A map lets you see oceans, mountains, and borders that shaped those events.",
@@ -402,7 +402,7 @@
   },
   {
     "id": "g4-hist-029",
-    "question": "Presidential veto…",
+    "question": "What does a presidential veto do?",
     "type": "multiple",
     "options": [
       "Deletes Constitution",
@@ -438,8 +438,8 @@
     "type": "multiple",
     "options": [
       "It reuses materials and reduces waste",
-      "It erases history books",
-      "It bans all helpers",
+      "It throws more trash away",
+      "It uses each bottle only once",
       "It creates more pollution on purpose"
     ],
     "correct": "It reuses materials and reduces waste",
@@ -453,8 +453,8 @@
     "question": "Diffusion is…",
     "type": "multiple",
     "options": [
-      "Maps forbidding contact",
-      "one culture",
+      "Keeping every custom inside one town",
+      "One group that never meets another",
       "A wall that blocks every new idea",
       "Spread of ideas/goods between groups"
     ],
@@ -488,7 +488,7 @@
       "Legislative (Congress)",
       "Executive (President)",
       "Judicial (courts)",
-      "The military"
+      "State legislatures"
     ],
     "correct": "Legislative (Congress)",
     "fact": "Congress — the Senate and House — writes and votes on federal laws. The President can sign or veto them.",
@@ -502,9 +502,9 @@
     "type": "multiple",
     "options": [
       "Highest law / plan for government",
-      "A weather map",
-      "A scoreboard",
-      "A menu"
+      "The Declaration of Independence",
+      "A plan for one city only",
+      "The Articles of Confederation"
     ],
     "correct": "Highest law / plan for government",
     "fact": "The U.S. Constitution is the highest law and the plan for government. Written in 1787, it creates Congress, the President, and the courts — every other law has to follow it.",
@@ -520,7 +520,7 @@
       "An area that shares features like climate or culture",
       "usually one city block",
       "The same as a continent",
-      "A kind of river"
+      "Only a border line"
     ],
     "correct": "An area that shares features like climate or culture",
     "fact": "Geographers group places into regions — the Southwest, New England — so they can study what those places have in common.",
@@ -535,8 +535,8 @@
     "options": [
       "The first ten amendments protecting freedoms",
       "The Declaration of Independence",
-      "A map of the 13 colonies",
-      "A list of presidents"
+      "The Articles of Confederation",
+      "The Emancipation Proclamation"
     ],
     "correct": "The first ten amendments protecting freedoms",
     "fact": "Added in 1791, the Bill of Rights protects speech, religion, the press, and fair trials so the new government could not take those away.",
@@ -549,10 +549,10 @@
     "question": "Congress helps…",
     "type": "multiple",
     "options": [
-      "fly kites",
       "Make laws",
-      "coach teams",
-      "bake pies"
+      "Carry out laws",
+      "Decide court cases",
+      "Command the army in battle"
     ],
     "correct": "Make laws",
     "fact": "Congress is the lawmaking branch of the U.S. government with the Senate and House.",
@@ -565,10 +565,10 @@
     "question": "Immigration means…",
     "type": "multiple",
     "options": [
-      "Changing a bulb",
+      "Moving to a new city in the same country",
       "Moving to a new country to live",
-      "Visiting one hour",
-      "Moving a chair"
+      "Visiting a country for one day",
+      "Leaving a country to live somewhere else"
     ],
     "correct": "Moving to a new country to live",
     "fact": "Immigration means moving to a new country to live. The United States has been shaped by many waves of immigrants.",
@@ -581,10 +581,10 @@
     "question": "Citizen is…",
     "type": "multiple",
     "options": [
-      "A spaceship",
-      "A tree type",
-      "Member of a country/community",
-      "A dessert"
+      "A tourist visiting for a week",
+      "A person who belongs to no country",
+      "A ruler of every country",
+      "Member of a country/community"
     ],
     "correct": "Member of a country/community",
     "fact": "A citizen belongs to a country. Citizenship brings rights the government must protect and responsibilities like following laws.",
@@ -597,10 +597,10 @@
     "question": "What is a landform example?",
     "type": "multiple",
     "options": [
-      "a sports team",
       "Mountain, valley, or plain",
-      "a weather report",
-      "a grocery list"
+      "A highway",
+      "A state border",
+      "A city block"
     ],
     "correct": "Mountain, valley, or plain",
     "fact": "A landform is a natural shape of the land — a mountain, valley, plain, plateau, or peninsula.",
@@ -613,10 +613,10 @@
     "question": "Capital city is…",
     "type": "multiple",
     "options": [
-      "A hat type",
-      "A sandwich",
-      "Where government leaders work",
-      "A toy"
+      "The city with the most people",
+      "A city with no government offices",
+      "Any city on the coast",
+      "Where government leaders work"
     ],
     "correct": "Where government leaders work",
     "fact": "A capital city is where a government does its main work. A state capital houses the governor and legislature; Washington, D.C. is the national capital.",
@@ -630,9 +630,9 @@
     "type": "multiple",
     "options": [
       "President",
-      "State birds",
-      "Holidays",
-      "a sports team"
+      "A senator",
+      "A governor",
+      "A mayor"
     ],
     "correct": "President",
     "fact": "The Electoral College is the system that formally elects the U.S. President. Voters in each state choose electors, and those electors cast the official votes.",
@@ -646,9 +646,9 @@
     "type": "multiple",
     "options": [
       "Compare map distance to real distance",
-      "Name the capital city",
-      "Color the oceans",
-      "Find the author’s name"
+      "Find which way is north",
+      "Read what a map symbol means",
+      "Read the map title"
     ],
     "correct": "Compare map distance to real distance",
     "fact": "If one inch equals 100 miles, you can measure the map and estimate real-world distance. Scale turns a drawing into a measuring tool.",
@@ -674,16 +674,16 @@
   },
   {
     "id": "g4-hist-047",
-    "question": "Manifest Destiny idea…",
+    "question": "What was the Manifest Destiny idea?",
     "type": "multiple",
     "options": [
       "19th-c. belief U.S. should expand west",
-      "A moon mission plan",
-      "A WWI treaty",
-      "A colonial tea brand"
+      "A belief the U.S. should stay on the East Coast",
+      "A belief the U.S. should rejoin Britain",
+      "A belief that westward travel should stop"
     ],
     "correct": "19th-c. belief U.S. should expand west",
-    "fact": "Manifest Destiny was a 1800s belief that the United States was meant to expand west across North America. It pushed settlement — and conflict with Native nations and Mexico.",
+    "fact": "Manifest Destiny was a 1800s belief that the United States was meant to expand west across North America. It pushed settlement and conflict with Native American nations and with Mexico.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "us"
@@ -693,10 +693,10 @@
     "question": "Pledge of Allegiance is…",
     "type": "multiple",
     "options": [
-      "A recipe",
+      "The national anthem",
       "A promise of loyalty",
-      "a sports team",
-      "A sports cheer"
+      "A law that sets taxes",
+      "A school cheer"
     ],
     "correct": "A promise of loyalty",
     "fact": "The Pledge of Allegiance is a promise to be loyal to the United States and its flag.",
@@ -709,9 +709,9 @@
     "question": "Culture includes…",
     "type": "multiple",
     "options": [
-      "one toy brand",
-      "one weather type",
-      "one sport",
+      "Only the foods a group eats",
+      "Only the clothes a group wears",
+      "Only one holiday",
       "Language, beliefs, customs, arts"
     ],
     "correct": "Language, beliefs, customs, arts",
@@ -722,16 +722,16 @@
   },
   {
     "id": "g4-hist-050",
-    "question": "Bill of Rights protects…",
+    "question": "How many amendments are in the Bill of Rights?",
     "type": "multiple",
     "options": [
-      "river names",
-      "Individual freedoms from government overreach",
-      "mountain counts",
-      "state capitals list"
+      "10",
+      "13",
+      "27",
+      "50"
     ],
-    "correct": "Individual freedoms from government overreach",
-    "fact": "The Bill of Rights limits government power so people keep individual freedoms like speech, religion, and due process.",
+    "correct": "10",
+    "fact": "The Bill of Rights is the first ten amendments to the Constitution. They were added in 1791.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -741,7 +741,7 @@
     "question": "Prime Meridian is…",
     "type": "multiple",
     "options": [
-      "International Date Line same",
+      "The International Date Line",
       "0° latitude",
       "0° longitude",
       "90° south"
@@ -774,67 +774,67 @@
     "type": "multiple",
     "options": [
       "Presidents",
-      "Months",
+      "The branches of government",
       "50 states",
       "Original colonies"
     ],
     "correct": "Original colonies",
-    "fact": "The 13 stripes stand for the original colonies. Stars were added later as new states joined — now 50 stars, still 13 stripes.",
+    "fact": "The 13 stripes stand for the original colonies. The flag today has 50 stars and 13 stripes.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "civics"
   },
   {
     "id": "g4-hist-055",
-    "question": "Scarcity means…",
+    "question": "A store has 5 toys and 20 children each want one. What is that called?",
     "type": "multiple",
     "options": [
-      "Unlimited everything",
-      "wanting anything",
-      "Not enough for everyone who wants it",
-      "rainy days"
+      "Scarcity",
+      "A surplus",
+      "A free gift for all",
+      "An even trade"
     ],
-    "correct": "Not enough for everyone who wants it",
-    "fact": "Scarcity means there is not enough of something for everyone who wants it. That is why people have to choose and budget.",
+    "correct": "Scarcity",
+    "fact": "Scarcity means there is not enough of something for everyone who wants it. Five toys for twenty children is scarcity.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
   },
   {
     "id": "g4-hist-056",
-    "question": "The Louisiana Purchase (1803)…",
+    "question": "About how much did the United States pay France for the Louisiana Territory?",
     "type": "multiple",
     "options": [
-      "Doubled U.S. land when Jefferson bought it from France",
-      "Ended the Revolution",
-      "Freed enslaved people",
-      "Created the United Nations"
+      "About $15 million",
+      "About $15",
+      "About $15 billion",
+      "Nothing"
     ],
-    "correct": "Doubled U.S. land when Jefferson bought it from France",
-    "fact": "For about $15 million the U.S. bought a huge territory from France. Lewis and Clark were soon sent to explore it.",
+    "correct": "About $15 million",
+    "fact": "In 1803 the United States paid France about $15 million for the Louisiana Territory.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g4-hist-057",
-    "question": "Who can declare war (Constitution)?",
+    "question": "What fraction of each house of Congress must agree to override a presidential veto?",
     "type": "multiple",
     "options": [
-      "Supreme Court",
-      "President alone",
-      "Congress",
-      "Governors"
+      "Two thirds",
+      "One half",
+      "One third",
+      "All but one member"
     ],
-    "correct": "Congress",
-    "fact": "The Constitution gives Congress — not the President alone — the power to declare war, so that big decision is shared.",
+    "correct": "Two thirds",
+    "fact": "Congress can override a veto when two thirds of the House and two thirds of the Senate agree.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g4-hist-058",
-    "question": "West Coast ocean?",
+    "question": "Which ocean borders the West Coast of the United States?",
     "type": "multiple",
     "options": [
       "Atlantic",
@@ -854,9 +854,9 @@
     "question": "Laws help…",
     "type": "multiple",
     "options": [
-      "Stop learning",
-      "Create chaos",
-      "Hide maps",
+      "Let leaders ignore the rules",
+      "Take away every right",
+      "Make daily life less safe",
       "Keep people safe and fair"
     ],
     "correct": "Keep people safe and fair",
@@ -883,15 +883,15 @@
   },
   {
     "id": "g4-hist-061",
-    "question": "Mayor often leads a…",
+    "question": "What does a mayor often lead?",
     "type": "multiple",
     "options": [
-      "City",
-      "Galaxy alone",
-      "a sports team",
-      "a weather report"
+      "A city",
+      "A state",
+      "The whole country",
+      "A classroom"
     ],
-    "correct": "City",
+    "correct": "A city",
     "fact": "A mayor often helps lead a city and works with the city council.",
     "difficulty": 2,
     "tier": "onlevel",
@@ -899,7 +899,7 @@
   },
   {
     "id": "g4-hist-062",
-    "question": "Harriet Tubman…",
+    "question": "What did Harriet Tubman do?",
     "type": "multiple",
     "options": [
       "Wrote anthem",
@@ -931,16 +931,16 @@
   },
   {
     "id": "g4-hist-064",
-    "question": "Main author of Declaration?",
+    "question": "On which day did Congress approve Jefferson's Declaration?",
     "type": "multiple",
     "options": [
-      "Thomas Jefferson",
-      "John Adams",
-      "Benjamin Franklin",
-      "George Washington"
+      "July 4, 1776",
+      "July 4, 1787",
+      "April 12, 1861",
+      "December 7, 1941"
     ],
-    "correct": "Thomas Jefferson",
-    "fact": "Thomas Jefferson was the main author of the Declaration of Independence in 1776.",
+    "correct": "July 4, 1776",
+    "fact": "Congress edited Jefferson's draft and approved the Declaration of Independence on July 4, 1776.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -950,10 +950,10 @@
     "question": "The Declaration of Independence was adopted in…",
     "type": "multiple",
     "options": [
-      "Thanksgiving",
+      "1492",
       "1776",
-      "Halloween",
-      "Labor Day"
+      "1787",
+      "1865"
     ],
     "correct": "1776",
     "fact": "The Declaration of Independence was adopted on July 4, 1776. It announced that the 13 colonies were free from British rule.",
@@ -966,9 +966,9 @@
     "question": "The American flag is a symbol of…",
     "type": "multiple",
     "options": [
-      "one sports team",
-      "one city block",
-      "one school lunch",
+      "One state only",
+      "One city only",
+      "The British Empire",
       "The United States and its ideals"
     ],
     "correct": "The United States and its ideals",
@@ -984,8 +984,8 @@
     "options": [
       "East and west of the Prime Meridian",
       "North and south of the equator",
-      "How tall a mountain is",
-      "Ocean depth"
+      "Only the distance around the equator",
+      "Only the path of the Arctic Circle"
     ],
     "correct": "East and west of the Prime Meridian",
     "fact": "Longitude lines run from pole to pole. 0° is the Prime Meridian in Greenwich, England.",
@@ -998,10 +998,10 @@
     "question": "Rural means…",
     "type": "multiple",
     "options": [
-      "deserts with no people by definition",
-      "a sports team",
+      "A desert with nobody in it by definition",
+      "A busy downtown",
       "Countryside areas",
-      "skyscraper centers"
+      "Skyscraper centers"
     ],
     "correct": "Countryside areas",
     "fact": "Rural means countryside: more open land, fewer people, and often farms. It is the opposite of a crowded city.",
@@ -1014,9 +1014,9 @@
     "question": "Voting helps…",
     "type": "multiple",
     "options": [
-      "Stop school",
-      "Erase history",
-      "Build rain",
+      "Choose every court verdict",
+      "Replace the Constitution",
+      "Command the army",
       "Choose leaders"
     ],
     "correct": "Choose leaders",
@@ -1027,7 +1027,7 @@
   },
   {
     "id": "g4-hist-071",
-    "question": "Natural resource example?",
+    "question": "Which of these is a natural resource?",
     "type": "multiple",
     "options": [
       "Video games",
@@ -1047,9 +1047,9 @@
     "type": "multiple",
     "options": [
       "The Civil War",
-      "a sports team",
-      "The moon landing",
-      "The Revolution"
+      "The Revolutionary War",
+      "World War II",
+      "The War of 1812"
     ],
     "correct": "The Civil War",
     "fact": "Abraham Lincoln was President during the Civil War (1861–1865). His leadership helped preserve the Union.",
@@ -1062,10 +1062,10 @@
     "question": "Veterans Day honors…",
     "type": "multiple",
     "options": [
-      "presidents’ pets",
-      "Presidents and athletes",
-      "a sports team",
-      "People who served in the military"
+      "People who served in the military",
+      "Only people who died in battle",
+      "Only the first President",
+      "People who never served"
     ],
     "correct": "People who served in the military",
     "fact": "Veterans Day (November 11) honors everyone who has served in the U.S. military — living veterans, not only those who died.",
@@ -1079,9 +1079,9 @@
     "type": "multiple",
     "options": [
       "End slavery",
-      "Build more factories",
-      "Map oceans",
-      "Ban all schools"
+      "Keep slavery legal",
+      "Spread slavery into new lands",
+      "Limit freedom to enslavers"
     ],
     "correct": "End slavery",
     "fact": "Abolitionists worked to end slavery. People like Frederick Douglass, Harriet Tubman, and William Lloyd Garrison spoke, wrote, and acted against it.",
@@ -1107,23 +1107,23 @@
   },
   {
     "id": "g4-hist-076",
-    "question": "Federalism means power is…",
+    "question": "Under federalism, who handles most public schools?",
     "type": "multiple",
     "options": [
-      "Shared between the national government and the states",
-      "Held by one king",
-      "In city halls",
-      "In the Supreme Court"
+      "State governments",
+      "The President alone",
+      "The Supreme Court alone",
+      "City parks departments only"
     ],
-    "correct": "Shared between the national government and the states",
-    "fact": "Washington, D.C. handles war and money; states handle most schools and driver’s licenses. Both levels have real power.",
+    "correct": "State governments",
+    "fact": "Under federalism, states handle most public schools. The national government handles jobs such as war and money.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g4-hist-077",
-    "question": "Separation of powers…",
+    "question": "What does separation of powers do?",
     "type": "multiple",
     "options": [
       "Ends elections",
@@ -1139,13 +1139,13 @@
   },
   {
     "id": "g4-hist-078",
-    "question": "N,S,E,W are…",
+    "question": "North, south, east, and west are which directions?",
     "type": "multiple",
     "options": [
-      "a sports team",
-      "a weather report",
-      "Fruits",
-      "Cardinal directions"
+      "Cardinal directions",
+      "Intermediate directions only",
+      "Lines of latitude",
+      "Lines of longitude"
     ],
     "correct": "Cardinal directions",
     "fact": "The four cardinal directions are north, south, east, and west. Learn those first; northeast and southwest are in between.",
@@ -1159,9 +1159,9 @@
     "type": "multiple",
     "options": [
       "North, south, east, and west",
-      "How many people live there",
-      "The date it was drawn",
-      "The price of the land"
+      "How many miles an inch stands for",
+      "What the map symbols mean",
+      "The title of the map"
     ],
     "correct": "North, south, east, and west",
     "fact": "The compass rose is the direction finder. Most maps put north at the top, but the rose tells you for sure.",
@@ -1172,7 +1172,7 @@
   },
   {
     "id": "g4-hist-080",
-    "question": "19th Amendment…",
+    "question": "What did the 19th Amendment guarantee?",
     "type": "multiple",
     "options": [
       "Named capital",
@@ -1191,9 +1191,9 @@
     "question": "Reconstruction was…",
     "type": "multiple",
     "options": [
-      "Building White House",
-      "Writing Mayflower Compact",
-      "Moon exploration",
+      "Building the White House",
+      "Writing the Mayflower Compact",
+      "Writing the Constitution",
       "Rebuilding after the Civil War"
     ],
     "correct": "Rebuilding after the Civil War",
@@ -1204,7 +1204,7 @@
   },
   {
     "id": "g4-hist-082",
-    "question": "Why national holidays?",
+    "question": "Why do we have national holidays?",
     "type": "multiple",
     "options": [
       "Ban flags",
@@ -1223,9 +1223,9 @@
     "question": "Revolutionary War was about…",
     "type": "multiple",
     "options": [
-      "Building airplanes",
-      "Computers",
-      "WWII",
+      "Independence from France",
+      "A war over slavery in the states",
+      "A second war with Britain in 1812",
       "Independence from Britain"
     ],
     "correct": "Independence from Britain",
@@ -1236,7 +1236,7 @@
   },
   {
     "id": "g4-hist-084",
-    "question": "U.S. flag colors?",
+    "question": "What are the colors of the United States flag?",
     "type": "multiple",
     "options": [
       "Orange and purple",
@@ -1252,16 +1252,16 @@
   },
   {
     "id": "g4-hist-085",
-    "question": "The Industrial Revolution is known for…",
+    "question": "During the Industrial Revolution, where did many people move for work?",
     "type": "multiple",
     "options": [
-      "Machines and factories changing how people worked",
-      "The first Thanksgiving",
-      "Ending World War II",
-      "Writing the Constitution"
+      "Cities with factories",
+      "Hunting camps only",
+      "Fishing boats only",
+      "Farms that banned machines"
     ],
-    "correct": "Machines and factories changing how people worked",
-    "fact": "In the 1800s, machines and factories replaced a lot of hand work. Cities grew as people left farms for mill and factory jobs.",
+    "correct": "Cities with factories",
+    "fact": "In the 1800s, machines and factories drew many workers off farms and into cities.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -1284,7 +1284,7 @@
   },
   {
     "id": "g4-hist-087",
-    "question": "Checks and balances…",
+    "question": "What do checks and balances do?",
     "type": "multiple",
     "options": [
       "Remove all courts",
@@ -1300,7 +1300,7 @@
   },
   {
     "id": "g4-hist-088",
-    "question": "Secondary source example?",
+    "question": "Which of these is a secondary source?",
     "type": "multiple",
     "options": [
       "Later textbook interpreting events",
@@ -1319,10 +1319,10 @@
     "question": "Timeline shows…",
     "type": "multiple",
     "options": [
-      "a sports team",
       "Events in order",
-      "a weather report",
-      "a grocery list"
+      "Events by color",
+      "Events by size",
+      "Events with no dates"
     ],
     "correct": "Events in order",
     "fact": "A timeline shows events in the order they happened from earlier to later.",
@@ -1348,23 +1348,23 @@
   },
   {
     "id": "g4-hist-091",
-    "question": "Independence year?",
+    "question": "Americans celebrate Independence Day on which date?",
     "type": "multiple",
     "options": [
-      "1776",
-      "1812",
-      "1865",
-      "1492"
+      "July 4",
+      "July 14",
+      "December 25",
+      "November 11"
     ],
-    "correct": "1776",
-    "fact": "1776 is Independence Year — the Declaration of Independence told the world the colonies were a new nation.",
+    "correct": "July 4",
+    "fact": "Independence Day is July 4. On that day in 1776 the Declaration of Independence was adopted.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g4-hist-092",
-    "question": "Emancipation Proclamation…",
+    "question": "What did the Emancipation Proclamation do?",
     "type": "multiple",
     "options": [
       "Declared enslaved people in Confederate states free",
@@ -1380,64 +1380,64 @@
   },
   {
     "id": "g4-hist-093",
-    "question": "Checks and balances exist so that…",
+    "question": "Which action lets Congress pass a bill after the President says no?",
     "type": "multiple",
     "options": [
-      "No branch of government gets too powerful",
-      "Elections happen every month",
-      "States cannot have governors",
-      "The President writes all laws"
+      "Override the veto",
+      "Sign the bill into law",
+      "Send the bill back to a committee",
+      "Let the bill die without a vote"
     ],
-    "correct": "No branch of government gets too powerful",
-    "fact": "The President can veto a bill; Congress can override; courts can strike down an unconstitutional law. Each branch can check the others.",
+    "correct": "Override the veto",
+    "fact": "Checks and balances let Congress override a veto. That keeps the President from blocking every law alone.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g4-hist-094",
-    "question": "Executive branch…",
+    "question": "Who leads the executive branch?",
     "type": "multiple",
     "options": [
-      "decides court cases",
-      "Carries out laws",
-      "prints textbooks",
-      "Writes every law alone"
+      "The President",
+      "The Chief Justice",
+      "The Speaker of the House",
+      "A state governor"
     ],
-    "correct": "Carries out laws",
-    "fact": "The executive branch, led by the President, carries out and enforces laws passed by Congress.",
+    "correct": "The President",
+    "fact": "The President leads the executive branch. That branch carries out laws passed by Congress.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
   },
   {
     "id": "g4-hist-095",
-    "question": "First President?",
+    "question": "George Washington led which army during the Revolutionary War?",
     "type": "multiple",
     "options": [
-      "John Adams",
-      "George Washington",
-      "Abraham Lincoln",
-      "Thomas Jefferson"
+      "The Continental Army",
+      "The British army",
+      "The Confederate army",
+      "The Union army"
     ],
-    "correct": "George Washington",
-    "fact": "George Washington was the first President of the United States. Americans later called him the “Father of His Country.”",
+    "correct": "The Continental Army",
+    "fact": "George Washington led the Continental Army during the Revolutionary War. He later became the first President.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g4-hist-096",
-    "question": "Latitude lines run…",
+    "question": "Which of these is a line of latitude?",
     "type": "multiple",
     "options": [
-      "diagonal",
-      "North–south",
-      "East–west (measure north/south)",
-      "In spirals"
+      "The equator",
+      "The Prime Meridian",
+      "90° west",
+      "The International Date Line"
     ],
-    "correct": "East–west (measure north/south)",
-    "fact": "Latitude lines run east–west. They measure how far north or south a place is from the equator (0° latitude).",
+    "correct": "The equator",
+    "fact": "The equator is 0° latitude, so it is a latitude line. The Prime Meridian, 90° west, and the International Date Line are longitude lines.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "geography"
@@ -1447,10 +1447,10 @@
     "question": "Cold War was mainly…",
     "type": "multiple",
     "options": [
-      "A sports tournament",
+      "A declared war of U.S. and Soviet armies in Europe",
       "U.S.–Soviet rivalry without direct full war between them",
-      "A colonial tea fight",
-      "A war about winter weather"
+      "The colonies' war with Britain",
+      "The world war fought from 1939 to 1945"
     ],
     "correct": "U.S.–Soviet rivalry without direct full war between them",
     "fact": "The Cold War was a long rivalry between the United States and the Soviet Union. They competed with alliances, nuclear arms, and proxy wars — but not a full direct war with each other.",
@@ -1460,32 +1460,32 @@
   },
   {
     "id": "g4-hist-098",
-    "question": "Legislative branch…",
+    "question": "Which part of Congress has two members from every state?",
     "type": "multiple",
     "options": [
-      "Interprets court cases",
-      "Makes laws",
-      "Enforces laws",
-      "Coaches sports"
+      "The Senate",
+      "The House of Representatives",
+      "The Supreme Court",
+      "The Cabinet"
     ],
-    "correct": "Makes laws",
-    "fact": "The legislative branch is Congress — the Senate and House of Representatives. Its main job is to make federal laws.",
+    "correct": "The Senate",
+    "fact": "The Senate has two members from every state. House seats depend on population. Together they are Congress.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
   },
   {
     "id": "g4-hist-099",
-    "question": "What is a timeline used for?",
+    "question": "A timeline that lists 8, then 9, then 10 is using which order?",
     "type": "multiple",
     "options": [
-      "Naming pets",
-      "Putting events in order",
-      "a sports team",
-      "Coloring"
+      "Time order",
+      "Alphabetical order",
+      "Size order",
+      "Color order"
     ],
-    "correct": "Putting events in order",
-    "fact": "A timeline shows events in the order they happened from earlier to later.",
+    "correct": "Time order",
+    "fact": "A timeline puts events in time order, from earlier to later.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "civics"
@@ -1496,9 +1496,9 @@
     "type": "multiple",
     "options": [
       "States",
-      "2",
-      "3",
-      "Presidents"
+      "The original colonies",
+      "The presidents",
+      "The branches of government"
     ],
     "correct": "States",
     "fact": "Each star is one state. Hawaii’s star made 50 in 1960. The stripes stay at 13 so we remember the first colonies.",
@@ -1511,9 +1511,9 @@
     "question": "Supply is…",
     "type": "multiple",
     "options": [
-      "price tag color",
+      "How much the item costs",
       "How much people want",
-      "store name",
+      "How many shops sell it",
       "How much is available"
     ],
     "correct": "How much is available",
@@ -1524,23 +1524,23 @@
   },
   {
     "id": "g4-hist-102",
-    "question": "Harriet Tubman is best known for…",
+    "question": "After Harriet Tubman escaped, why did she return south many times?",
     "type": "multiple",
     "options": [
-      "Guiding people to freedom on the Underground Railroad",
-      "Writing the Constitution",
-      "Leading the Boston Tea Party",
-      "Inventing the telephone"
+      "To guide more people to freedom",
+      "To write the national anthem",
+      "To invent the telephone",
+      "To fly the first airplane"
     ],
-    "correct": "Guiding people to freedom on the Underground Railroad",
-    "fact": "Tubman escaped slavery, then returned south many times to lead others north. The Underground Railroad was people and safe houses, not a real train.",
+    "correct": "To guide more people to freedom",
+    "fact": "After Harriet Tubman escaped slavery, she returned south many times to guide others to freedom.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g4-hist-103",
-    "question": "The 13th Amendment (1865)…",
+    "question": "What did the 13th Amendment do?",
     "type": "multiple",
     "options": [
       "Abolished slavery in the United States",
@@ -1556,7 +1556,7 @@
   },
   {
     "id": "g4-hist-104",
-    "question": "Lewis and Clark…",
+    "question": "What did Lewis and Clark do?",
     "type": "multiple",
     "options": [
       "Wrote Constitution alone",
@@ -1607,10 +1607,10 @@
     "question": "Urban means…",
     "type": "multiple",
     "options": [
-      "single cabins",
-      "farm fields",
+      "A lonely cabin",
+      "Open farmland",
       "City areas",
-      "a sports team"
+      "A forest with no roads"
     ],
     "correct": "City areas",
     "fact": "Urban means city: many people, buildings, and jobs packed closer together.",
@@ -1620,64 +1620,64 @@
   },
   {
     "id": "g4-hist-108",
-    "question": "Immigration in U.S. history means…",
+    "question": "Ellis Island is remembered as a place where many immigrants did what?",
     "type": "multiple",
     "options": [
-      "Moving to the United States to live",
-      "Visiting for one weekend",
-      "A type of tax",
-      "A Civil War battle"
+      "Arrived in New York and were processed",
+      "Signed the Constitution",
+      "Fought the Civil War",
+      "Landed at Plymouth in 1620"
     ],
-    "correct": "Moving to the United States to live",
-    "fact": "Wave after wave of immigrants built farms, cities, and factories. Ellis Island (1892–1954) processed millions arriving in New York.",
+    "correct": "Arrived in New York and were processed",
+    "fact": "From 1892 to 1954, Ellis Island processed millions of immigrants arriving in New York.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g4-hist-109",
-    "question": "Indigenous peoples…",
+    "question": "Which statement about Native Americans is true?",
     "type": "multiple",
     "options": [
-      "Are fictional",
-      "Live on Mars",
-      "Arrived yesterday",
+      "First arrived with the Pilgrims in 1620",
+      "Came to America only after 1787",
+      "Were not here before Columbus",
       "Lived here long before the U.S. formed"
     ],
     "correct": "Lived here long before the U.S. formed",
-    "fact": "Indigenous peoples lived in America long before the United States was formed.",
+    "fact": "Native Americans lived in America long before the United States was formed.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g4-hist-110",
-    "question": "Washington, D.C. is…",
+    "question": "Washington, D.C. is which kind of place?",
     "type": "multiple",
     "options": [
-      "A mountain range",
-      "The capital of the United States",
-      "An ocean",
-      "The largest state"
+      "A federal district",
+      "A state",
+      "A separate country",
+      "A county in Maryland"
     ],
-    "correct": "The capital of the United States",
-    "fact": "Washington, D.C. is the U.S. capital where Congress meets and the president lives — it is a federal district, not a state.",
+    "correct": "A federal district",
+    "fact": "Washington, D.C. is the U.S. capital. It is a federal district, not a state.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g4-hist-111",
-    "question": "Rosa Parks…",
+    "question": "In which city did Rosa Parks help start the bus boycott?",
     "type": "multiple",
     "options": [
-      "Wrote Constitution",
-      "Invented light bulb",
-      "Discovered Pacific",
-      "Bus protest for equal rights"
+      "Montgomery",
+      "Boston",
+      "Philadelphia",
+      "Chicago"
     ],
-    "correct": "Bus protest for equal rights",
-    "fact": "Rosa Parks refused to give up her bus seat in Montgomery, Alabama, in 1955. Her arrest helped start the Montgomery Bus Boycott for equal rights.",
+    "correct": "Montgomery",
+    "fact": "Rosa Parks was arrested in Montgomery, Alabama, in 1955. Her arrest helped start the Montgomery Bus Boycott.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -1700,23 +1700,23 @@
   },
   {
     "id": "g4-hist-113",
-    "question": "The Civil War (1861–1865) was fought mainly over…",
+    "question": "In which years was the Civil War fought?",
     "type": "multiple",
     "options": [
-      "Slavery and whether states could leave the Union",
-      "Independence from Britain",
-      "Who owned California gold",
-      "World War I alliances"
+      "1861 to 1865",
+      "1775 to 1783",
+      "1914 to 1918",
+      "1812 to 1815"
     ],
-    "correct": "Slavery and whether states could leave the Union",
-    "fact": "Eleven Southern states seceded. The Union fought to keep the nation together; slavery was the core conflict underneath.",
+    "correct": "1861 to 1865",
+    "fact": "The Civil War was fought from 1861 to 1865.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g4-hist-114",
-    "question": "Judicial review idea…",
+    "question": "What is judicial review?",
     "type": "multiple",
     "options": [
       "Courts elect presidents alone",
@@ -1732,16 +1732,16 @@
   },
   {
     "id": "g4-hist-115",
-    "question": "What do the 13 stripes represent?",
+    "question": "How many stripes are on the current United States flag?",
     "type": "multiple",
     "options": [
-      "Current 50 states",
-      "12 months",
-      "10 amendments",
-      "Original colonies"
+      "13",
+      "15",
+      "50",
+      "7"
     ],
-    "correct": "Original colonies",
-    "fact": "The original 13 colonies were British settlements that became the first states after the Revolution.",
+    "correct": "13",
+    "fact": "The current United States flag has 13 stripes. They stand for the 13 original colonies.",
     "wrongFact": "The 13 stripes stand for the 13 original colonies.",
     "difficulty": 1,
     "tier": "onlevel",
@@ -1749,16 +1749,16 @@
   },
   {
     "id": "g4-hist-117",
-    "question": "A secondary source is usually…",
+    "question": "Your history textbook is usually which kind of source?",
     "type": "multiple",
     "options": [
-      "A later book or documentary about the past",
-      "A letter written during the event",
-      "A photo from that day",
-      "A battlefield artifact"
+      "A secondary source",
+      "A primary source from the battle",
+      "A photograph taken that day",
+      "The original letter"
     ],
-    "correct": "A later book or documentary about the past",
-    "fact": "Your textbook is a secondary source: someone later explains what happened. Use it with primary sources, not instead of them.",
+    "correct": "A secondary source",
+    "fact": "A textbook is written later to explain the past, so it is a secondary source.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -1769,9 +1769,9 @@
     "type": "multiple",
     "options": [
       "Decide legal questions fairly",
-      "sell tickets",
-      "paint houses",
-      "plant gardens"
+      "Write the laws",
+      "Carry out the laws",
+      "Command the army"
     ],
     "correct": "Decide legal questions fairly",
     "fact": "Courts decide legal questions fairly. Judges and juries listen to both sides and apply the law, including whether a law matches the Constitution.",
@@ -1781,7 +1781,7 @@
   },
   {
     "id": "g4-hist-119",
-    "question": "Constitution written in…",
+    "question": "In what year was the Constitution written?",
     "type": "multiple",
     "options": [
       "1492",
@@ -1800,10 +1800,10 @@
     "question": "Bald eagle is…",
     "type": "multiple",
     "options": [
-      "a farm animal with no meaning",
-      "a sports team",
+      "A symbol of Britain only",
+      "The national bird of Mexico",
       "A national symbol",
-      "a cartoon"
+      "A common farm bird only"
     ],
     "correct": "A national symbol",
     "fact": "The bald eagle is the national bird of the United States and appears on the Great Seal. It was chosen as a symbol of strength and freedom.",
@@ -1817,12 +1817,12 @@
     "type": "multiple",
     "options": [
       "All who served, living and dead",
-      "The first President",
-      "Inventors of machines",
+      "Only people who died while serving",
+      "Only Revolutionary War soldiers",
       "People who did not serve"
     ],
     "correct": "All who served, living and dead",
-    "fact": "Veterans Day (November 11) thanks living veterans as well as those who served. Memorial Day is specifically for the fallen.",
+    "fact": "Veterans Day on November 11 honors all who served in the military, living and dead. Memorial Day honors those who died while serving.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -1832,9 +1832,9 @@
     "question": "Oceans are…",
     "type": "multiple",
     "options": [
-      "Sand piles",
-      "Juice rivers",
-      "Tiny puddles",
+      "Small freshwater ponds",
+      "Rivers of fresh water",
+      "Narrow saltwater bays",
       "Large saltwater bodies"
     ],
     "correct": "Large saltwater bodies",
@@ -1846,32 +1846,32 @@
   },
   {
     "id": "g4-hist-123",
-    "question": "Cardinal directions are…",
+    "question": "Northeast is which kind of direction?",
     "type": "multiple",
     "options": [
-      "One, two, three",
-      "Up, down, left",
-      "Red, blue, green",
-      "North, south, east, west"
+      "An intermediate direction",
+      "A cardinal direction",
+      "A line of latitude",
+      "A line of longitude"
     ],
-    "correct": "North, south, east, west",
-    "fact": "N, S, E, and W are the four cardinal directions on a compass.",
+    "correct": "An intermediate direction",
+    "fact": "Northeast sits between north and east, so it is an intermediate direction. North, south, east, and west are the cardinal directions.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "civics"
   },
   {
     "id": "g4-hist-124",
-    "question": "Primary source example?",
+    "question": "Which of these is a primary source from the Civil War?",
     "type": "multiple",
     "options": [
-      "Modern summary textbook",
-      "Rumor with no evidence",
-      "Made-up story",
-      "Letter/photo from the time"
+      "A soldier's letter from 1863",
+      "A textbook printed this year",
+      "A novel written in 2020",
+      "A poster drawn last week"
     ],
-    "correct": "Letter/photo from the time",
-    "fact": "A primary source was created at the time: a letter, photo, diary, speech, or artifact from the event itself.",
+    "correct": "A soldier's letter from 1863",
+    "fact": "A primary source comes from the time of the event. A soldier's letter from 1863 is a primary source about the Civil War.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "civics"
@@ -1894,16 +1894,16 @@
   },
   {
     "id": "g4-hist-126",
-    "question": "The equator is…",
+    "question": "Places near the equator are usually which kind of climate?",
     "type": "multiple",
     "options": [
-      "0° latitude around Earth’s middle",
-      "0° longitude through England",
-      "The North Pole",
-      "A river in Africa"
+      "Warm year-round",
+      "Frozen all year",
+      "Dark for six months",
+      "Snowy all year"
     ],
-    "correct": "0° latitude around Earth’s middle",
-    "fact": "Latitude 0° is the equator. Places near it are usually warm; the poles sit at 90° north and south.",
+    "correct": "Warm year-round",
+    "fact": "The equator is 0° latitude. Places near it are usually warm year-round.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "geography"
@@ -2006,7 +2006,7 @@
   },
   {
     "id": "g4-hist-134",
-    "question": "Three branches of government?",
+    "question": "What are the three branches of the U.S. government?",
     "type": "multiple",
     "options": [
       "schools and parks",
@@ -2041,7 +2041,7 @@
     "question": "Tradition is…",
     "type": "multiple",
     "options": [
-      "Lost sock",
+      "A habit used only once",
       "Broken rule",
       "One-time accident",
       "Practice passed down over time"
@@ -2059,7 +2059,7 @@
     "options": [
       "Inventions ended",
       "Trade ended",
-      "Farming changed",
+      "People stopped using tools",
       "Factories/machines changed work"
     ],
     "correct": "Factories/machines changed work",
@@ -2111,7 +2111,7 @@
       "A classroom"
     ],
     "correct": "Nature, like water, trees, soil, or oil",
-    "fact": "People use natural resources to meet needs. Once some (like oil) are used up, they take millions of years to form again.",
+    "fact": "People use natural resources to meet needs. Once a resource such as oil is used up, it cannot be replaced quickly.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -2182,16 +2182,16 @@
   },
   {
     "id": "g4-hist-147",
-    "question": "Bill of Rights is…",
+    "question": "In which year was the Bill of Rights added to the Constitution?",
     "type": "multiple",
     "options": [
-      "A lunch menu",
-      "A map key",
-      "A sports rulebook",
-      "First ten amendments protecting freedoms"
+      "1791",
+      "1776",
+      "1787",
+      "1865"
     ],
-    "correct": "First ten amendments protecting freedoms",
-    "fact": "The Bill of Rights is the first ten amendments to the Constitution. It protects freedoms such as speech, religion, the press, and a fair trial.",
+    "correct": "1791",
+    "fact": "The Bill of Rights was added in 1791. It is the first ten amendments.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -2214,32 +2214,32 @@
   },
   {
     "id": "g4-hist-149",
-    "question": "13th Amendment…",
+    "question": "The 13th Amendment was passed after which war?",
     "type": "multiple",
     "options": [
-      "Women’s suffrage",
-      "Abolished slavery",
-      "Freedom of speech",
-      "Created Senate"
+      "The Civil War",
+      "The Revolutionary War",
+      "World War I",
+      "The War of 1812"
     ],
-    "correct": "Abolished slavery",
-    "fact": "The 13th Amendment (1865) abolished slavery in the United States after the Civil War.",
+    "correct": "The Civil War",
+    "fact": "The 13th Amendment was passed in 1865, after the Civil War. It abolished slavery in the United States.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g4-hist-150",
-    "question": "Which ocean is east of the U.S?",
+    "question": "Which coast of the United States faces the Atlantic Ocean?",
     "type": "multiple",
     "options": [
-      "Atlantic",
-      "Indian",
-      "Southern Ocean",
-      "Pacific"
+      "The East Coast",
+      "The West Coast",
+      "The Gulf Coast only",
+      "The Pacific Coast"
     ],
-    "correct": "Atlantic",
-    "fact": "The Atlantic Ocean is east of the United States. The East Coast faces the Atlantic.",
+    "correct": "The East Coast",
+    "fact": "The East Coast faces the Atlantic Ocean. The West Coast faces the Pacific Ocean.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "geography",
@@ -2247,16 +2247,16 @@
   },
   {
     "id": "g4-hist-fill001",
-    "question": "The U.S. Constitution was written in…",
+    "question": "The Constitution replaced which weaker plan of government?",
     "type": "multiple",
     "options": [
-      "1865",
-      "1776",
-      "1812",
-      "1787"
+      "The Articles of Confederation",
+      "The Declaration of Independence",
+      "The Mayflower Compact",
+      "The Bill of Rights"
     ],
-    "correct": "1787",
-    "fact": "Delegates met in Philadelphia in 1787 to write a stronger plan of government than the Articles of Confederation.",
+    "correct": "The Articles of Confederation",
+    "fact": "Delegates wrote the Constitution in 1787 to replace the Articles of Confederation, which had left the national government too weak.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
@@ -2279,48 +2279,48 @@
   },
   {
     "id": "g4-hist-fill003",
-    "question": "The 13th Amendment…",
+    "question": "Which amendment made slavery illegal in the whole United States?",
     "type": "multiple",
     "options": [
-      "Abolished slavery in the United States",
-      "Created Social Security",
-      "Limited presidents to two terms",
-      "Gave women the vote"
+      "The 13th Amendment",
+      "The 19th Amendment",
+      "The 1st Amendment",
+      "The 22nd Amendment"
     ],
-    "correct": "Abolished slavery in the United States",
-    "fact": "Passed after the Civil War (1865), the 13th Amendment made slavery illegal across the country.",
+    "correct": "The 13th Amendment",
+    "fact": "The 13th Amendment made slavery illegal across the United States. The 19th Amendment is about voting, and the 1st Amendment is about freedoms such as speech.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "us"
   },
   {
     "id": "g4-hist-fill004",
-    "question": "Latitude lines on a map run…",
+    "question": "Latitude measures how far a place is from…",
     "type": "multiple",
     "options": [
-      "Along state borders",
-      "North–south and measure from the prime meridian",
-      "In circles around the poles",
-      "East–west and measure distance from the equator"
+      "The equator",
+      "The prime meridian",
+      "The nearest state capital",
+      "The International Date Line"
     ],
-    "correct": "East–west and measure distance from the equator",
-    "fact": "Latitude is how far north or south you are. The equator is 0° latitude.",
+    "correct": "The equator",
+    "fact": "Latitude measures how far north or south a place is from the equator. The equator is 0° latitude.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "geography"
   },
   {
     "id": "g4-hist-fill005",
-    "question": "Who has the power to declare war in the U.S. government?",
+    "question": "Which part of the Constitution gives Congress the power to declare war?",
     "type": "multiple",
     "options": [
-      "Congress",
-      "The Vice President alone",
-      "State governors",
-      "The Supreme Court"
+      "Article I",
+      "Article II",
+      "Article III",
+      "The Preamble"
     ],
-    "correct": "Congress",
-    "fact": "Article I gives Congress — not the President alone — the power to declare war.",
+    "correct": "Article I",
+    "fact": "Article I gives Congress the power to declare war. The President does not declare war alone.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -2332,7 +2332,7 @@
     "options": [
       "Visit for one afternoon",
       "Live and often become citizens there",
-      "In no case learn any language",
+      "Learn no new language at all",
       "Stay tourists for a long time"
     ],
     "correct": "Live and often become citizens there",
@@ -2368,7 +2368,7 @@
       "Elect a king"
     ],
     "correct": "Make and follow rules for their own colony",
-    "fact": "In 1620 the passengers promised to form a civil body politic — an early written agreement to self-govern.",
+    "fact": "In 1620 the men who signed the Mayflower Compact promised to form a civil body politic and to make rules for the colony.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "civics"
@@ -2760,16 +2760,16 @@
   },
   {
     "id": "grade4-history-world-023",
-    "question": "Which country ruled the thirteen colonies before they declared independence?",
+    "question": "Britain, which ruled the thirteen colonies, is on which continent?",
     "type": "multiple",
     "options": [
-      "Britain",
-      "Spain",
-      "Russia",
-      "Japan"
+      "Europe",
+      "South America",
+      "Australia",
+      "Asia"
     ],
-    "correct": "Britain",
-    "fact": "Britain ruled the thirteen colonies. In 1776 those colonies declared that they were an independent country.",
+    "correct": "Europe",
+    "fact": "Britain is in Europe. It ruled the thirteen colonies in North America before they declared independence.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "world"

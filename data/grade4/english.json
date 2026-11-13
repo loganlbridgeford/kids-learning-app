@@ -1,7 +1,7 @@
 [
   {
     "id": "g4-eng-001",
-    "question": "Which is correct in “The dog wagged ___ tail”",
+    "question": "Which is correct in “The dog wagged ___ tail”?",
     "type": "multiple",
     "options": [
       "it’s",
@@ -20,9 +20,9 @@
     "question": "A verb is…",
     "type": "multiple",
     "options": [
-      "a noun",
-      "a color word",
-      "punctuation",
+      "A word that names a person or thing",
+      "A word that names a color",
+      "A mark that ends a sentence",
       "An action or state of being"
     ],
     "correct": "An action or state of being",
@@ -81,7 +81,7 @@
   },
   {
     "id": "g4-eng-009",
-    "question": "Contraction for do not?",
+    "question": "What is the contraction for do not?",
     "type": "multiple",
     "options": [
       "don't",
@@ -113,7 +113,7 @@
   },
   {
     "id": "g4-eng-011",
-    "question": "Transition word example?",
+    "question": "Which word is a transition word?",
     "type": "multiple",
     "options": [
       "Dog",
@@ -129,7 +129,7 @@
   },
   {
     "id": "g4-eng-012",
-    "question": "Past tense of walk?",
+    "question": "What is the past tense of walk?",
     "type": "multiple",
     "options": [
       "Walks",
@@ -145,7 +145,7 @@
   },
   {
     "id": "g4-eng-013",
-    "question": "Ambiguous pronoun problem?",
+    "question": "When is a pronoun ambiguous?",
     "type": "multiple",
     "options": [
       "When spelling is perfect",
@@ -177,7 +177,7 @@
   },
   {
     "id": "g4-eng-015",
-    "question": "Plural of child?",
+    "question": "What is the plural of child?",
     "type": "multiple",
     "options": [
       "Childs",
@@ -228,9 +228,9 @@
     "question": "What is dialogue?",
     "type": "multiple",
     "options": [
-      "page numbers",
+      "the conflict",
       "the setting",
-      "the cover",
+      "the climax",
       "Talking between characters"
     ],
     "correct": "Talking between characters",
@@ -308,10 +308,10 @@
     "question": "Hyperbole is…",
     "type": "multiple",
     "options": [
-      "An index",
+      "A mild comparison",
       "Extreme exaggeration",
       "A tiny understatement",
-      "A chapter title"
+      "A repeated starting sound"
     ],
     "correct": "Extreme exaggeration",
     "fact": "Hyperbole is extreme exaggeration for effect: “I’ve told you a million times.” Nobody counted to a million.",
@@ -321,7 +321,7 @@
   },
   {
     "id": "g4-eng-025",
-    "question": "Subject-verb: The dog ___ barking.",
+    "question": "Which verb completes the sentence? The dog ___ barking.",
     "type": "multiple",
     "options": [
       "am",
@@ -330,7 +330,7 @@
       "are"
     ],
     "correct": "is",
-    "fact": "One dog uses is.",
+    "fact": "The word dog means one, so the verb is is.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -340,13 +340,13 @@
     "question": "A suffix is added…",
     "type": "multiple",
     "options": [
-      "as a comma",
+      "In the middle of a word",
       "At the end of a word",
-      "as a title",
-      "at the beginning"
+      "On a separate line",
+      "At the beginning of a word"
     ],
     "correct": "At the end of a word",
-    "fact": "“At the end of a word” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "fact": "A suffix is added at the end of a word, as in hope plus less. A prefix is added at the beginning.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
@@ -356,10 +356,10 @@
     "question": "An idiom is…",
     "type": "multiple",
     "options": [
-      "punctuation",
+      "A phrase that means exactly its words",
       "A phrase whose meaning isn't literal",
-      "a syllable",
-      "A letter"
+      "A phrase that compares with like or as",
+      "A phrase that names a person"
     ],
     "correct": "A phrase whose meaning isn't literal",
     "fact": "An idiom does not mean the words by themselves. “Break a leg” means good luck.",
@@ -433,7 +433,7 @@
   },
   {
     "id": "g4-eng-033",
-    "question": "Direct object in: Mia kicked the ball.",
+    "question": "What is the direct object in “Mia kicked the ball”?",
     "type": "multiple",
     "options": [
       "the",
@@ -561,16 +561,16 @@
   },
   {
     "id": "g4-eng-041",
-    "question": "Complex sentence has…",
+    "question": "Which group of words cannot stand alone?",
     "type": "multiple",
     "options": [
-      "one word",
-      "Two fragments",
-      "A letter",
-      "Independent + dependent clause"
+      "Because it rained",
+      "We stayed in.",
+      "The dog barked.",
+      "Sam ran home."
     ],
-    "correct": "Independent + dependent clause",
-    "fact": "A complex sentence has an independent clause plus a dependent clause: “Because it rained, we stayed in.” The because-part cannot stand alone.",
+    "correct": "Because it rained",
+    "fact": "“Because it rained” is a dependent clause. It cannot stand alone. “We stayed in” can, so the full line is a complex sentence.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences"
@@ -599,7 +599,7 @@
       "but",
       "and",
       "or",
-      "the"
+      "because"
     ],
     "correct": "but",
     "fact": "But shows a difference. And adds. Or offers a choice.",
@@ -613,9 +613,9 @@
     "type": "multiple",
     "options": [
       "A complete sentence",
-      "A paragraph",
+      "A sentence with two subjects",
       "An incomplete sentence",
-      "A novel"
+      "A sentence that asks a question"
     ],
     "correct": "An incomplete sentence",
     "fact": "A fragment is an incomplete sentence. It is missing a subject, a verb, or a finished thought.",
@@ -625,7 +625,7 @@
   },
   {
     "id": "g4-eng-046",
-    "question": "Which sentence is declarative",
+    "question": "Which sentence is declarative?",
     "type": "multiple",
     "options": [
       "The lab starts at noon.",
@@ -722,7 +722,7 @@
   },
   {
     "id": "g4-eng-053",
-    "question": "Formal tone example?",
+    "question": "Which sentence uses a formal tone?",
     "type": "multiple",
     "options": [
       "hw plz!!!",
@@ -743,7 +743,7 @@
     "options": [
       "Ownership",
       "They are",
-      "A past verb",
+      "Happening now",
       "A place"
     ],
     "correct": "They are",
@@ -759,8 +759,8 @@
     "options": [
       "uses like or as",
       "Compares by saying one thing is another",
-      "Is a fact",
-      "Is a glossary"
+      "Gives an object human traits",
+      "Repeats a starting sound"
     ],
     "correct": "Compares by saying one thing is another",
     "fact": "A metaphor compares by saying one thing is another: “The classroom was a zoo.” It does not use like or as.",
@@ -787,7 +787,7 @@
   },
   {
     "id": "g4-eng-059",
-    "question": "Superlative of tall?",
+    "question": "What is the superlative of tall?",
     "type": "multiple",
     "options": [
       "Taller",
@@ -796,7 +796,7 @@
       "Most tallest"
     ],
     "correct": "Tallest",
-    "fact": "Tallest means the most tall in a group of three or more. Use -est (or most) for the superlative.",
+    "fact": "Tallest is the superlative of tall. Use it when one thing stands above the others in a group of three or more.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -812,7 +812,7 @@
       "High"
     ],
     "correct": "Down",
-    "fact": "“Down” means the opposite of the other word — antonyms have opposite meanings.",
+    "fact": "Down is the opposite of up. Words with opposite meanings are antonyms.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "words"
@@ -822,9 +822,9 @@
     "question": "What do quotation marks often show?",
     "type": "multiple",
     "options": [
-      "A math problem",
-      "A letter",
-      "A number",
+      "A pause between words",
+      "A missing letter",
+      "The end of a sentence",
       "Someone is talking"
     ],
     "correct": "Someone is talking",
@@ -835,7 +835,7 @@
   },
   {
     "id": "g4-eng-062",
-    "question": "Apostrophe for possession: belonging to the girl?",
+    "question": "Which word shows that something belongs to the girl?",
     "type": "multiple",
     "options": [
       "girl",
@@ -860,14 +860,14 @@
       "Before"
     ],
     "correct": "Without",
-    "fact": "“Without” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "fact": "The suffix -less means without. Hopeless means without hope.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
   },
   {
     "id": "g4-eng-064",
-    "question": "Which sentence uses a comma with a city and state correctly",
+    "question": "Which sentence uses a comma with a city and state correctly?",
     "type": "multiple",
     "options": [
       "We moved to Austin Texas last year.",
@@ -876,7 +876,7 @@
       "We moved to, Austin Texas, last year."
     ],
     "correct": "We moved to Austin, Texas, last year.",
-    "fact": "In U.S. style, put a comma between city and state and usually another after the state: Austin, Texas, last year.",
+    "fact": "Put a comma between the city and the state, and another comma after the state when the sentence continues: Austin, Texas, last year.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
@@ -886,7 +886,7 @@
     "question": "A noun is…",
     "type": "multiple",
     "options": [
-      "punctuation",
+      "a joining word",
       "A person, place, thing, or idea",
       "a describing word",
       "an action"
@@ -904,7 +904,7 @@
     "options": [
       "a preposition",
       "Who or what the sentence is about",
-      "A letter",
+      "the verb",
       "the end mark"
     ],
     "correct": "Who or what the sentence is about",
@@ -921,7 +921,7 @@
       "A place",
       "Possession",
       "They are",
-      "A letter"
+      "Happening now"
     ],
     "correct": "Possession",
     "fact": "Their is a possessive pronoun — it means belonging to them. There is a place; they’re means they are.",
@@ -931,16 +931,16 @@
   },
   {
     "id": "g4-eng-068",
-    "question": "A conjunction example?",
+    "question": "Which word is the conjunction in “We can read or draw”?",
     "type": "multiple",
     "options": [
-      "Quickly",
-      "And",
-      "Blue",
-      "Dog"
+      "or",
+      "read",
+      "draw",
+      "We"
     ],
-    "correct": "And",
-    "fact": "A conjunction (and, but, or) glues words or ideas together so you do not need two tiny sentences.",
+    "correct": "or",
+    "fact": "Or is a conjunction. It joins read and draw and offers a choice.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "parts"
@@ -956,7 +956,7 @@
       "city"
     ],
     "correct": "Sam",
-    "fact": "A proper noun is a specific name and is capitalized — “Texas” and “Monday” are proper nouns.",
+    "fact": "Sam is a specific name, so it is a proper noun. Dog, boy, and city are common nouns.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -972,7 +972,7 @@
       "reads"
     ],
     "correct": "reads",
-    "fact": "Use “reads” here — it makes the sentence grammatically correct.",
+    "fact": "She is one person, so the present-tense verb adds s: reads.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "sentences",
@@ -980,16 +980,16 @@
   },
   {
     "id": "g4-eng-071",
-    "question": "Synonym for happy?",
+    "question": "Which word is a synonym for big?",
     "type": "multiple",
     "options": [
-      "Noisy",
+      "Large",
+      "Tiny",
       "Angry",
-      "Glad",
-      "Tiny"
+      "Quiet"
     ],
-    "correct": "Glad",
-    "fact": "Synonyms are words with similar meanings — “happy” and “glad” are synonyms.",
+    "correct": "Large",
+    "fact": "Large and big are synonyms. They have almost the same meaning.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "words"
@@ -1016,9 +1016,9 @@
     "type": "multiple",
     "options": [
       "She is my friend.",
-      "A letter",
+      "Her is my friend.",
       "she is my friend",
-      "my friend likes pizza."
+      "She are my friend."
     ],
     "correct": "She is my friend.",
     "fact": "A correct sentence has a subject, a verb, and a complete thought, and it starts with a capital: “She is my friend.”",
@@ -1028,7 +1028,7 @@
   },
   {
     "id": "g4-eng-075",
-    "question": "Comma in a list: best form?",
+    "question": "Which list uses commas correctly?",
     "type": "multiple",
     "options": [
       "apples, bananas and, grapes",
@@ -1063,8 +1063,8 @@
     "question": "A simile…",
     "type": "multiple",
     "options": [
-      "Is nonfiction",
-      "Is a table of contents",
+      "Repeats a starting sound",
+      "Says one thing is another, with no like or as",
       "Compares using like or as",
       "Gives objects human traits"
     ],
@@ -1092,7 +1092,7 @@
   },
   {
     "id": "g4-eng-080",
-    "question": "Which sentence is interrogative",
+    "question": "Which sentence is interrogative?",
     "type": "multiple",
     "options": [
       "When does the lab start?",
@@ -1144,8 +1144,8 @@
     "type": "multiple",
     "options": [
       "I like pizza.",
-      "A letter",
-      "like pizza",
+      "Likes pizza.",
+      "The big pizza.",
       "pizza"
     ],
     "correct": "I like pizza.",
@@ -1188,16 +1188,16 @@
   },
   {
     "id": "g4-eng-087",
-    "question": "What is a story’s beginning often called?",
+    "question": "What do we call the opening of a story, when we meet the characters and the setting?",
     "type": "multiple",
     "options": [
-      "The beginning / start",
-      "the author",
-      "the ending",
-      "the title"
+      "The exposition",
+      "The climax",
+      "The ending",
+      "The title"
     ],
-    "correct": "The beginning / start",
-    "fact": "A story’s beginning is often called the beginning or start (sometimes the exposition). It introduces characters and setting.",
+    "correct": "The exposition",
+    "fact": "The exposition is the opening of a story. It introduces the characters and the setting.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1237,7 +1237,7 @@
   },
   {
     "id": "g4-eng-090",
-    "question": "Proper noun example?",
+    "question": "Which word names one specific state?",
     "type": "multiple",
     "options": [
       "Florida",
@@ -1246,14 +1246,14 @@
       "state"
     ],
     "correct": "Florida",
-    "fact": "A proper noun is a specific name and is capitalized — “Texas” and “Monday” are proper nouns.",
+    "fact": "Florida names one specific state, so it is a proper noun. City, river, and state are common nouns.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "parts"
   },
   {
     "id": "g4-eng-091",
-    "question": "Dangling modifier problem…",
+    "question": "What is the problem with a dangling modifier?",
     "type": "multiple",
     "options": [
       "Perfect spelling",
@@ -1269,7 +1269,7 @@
   },
   {
     "id": "g4-eng-092",
-    "question": "Antonym for hot?",
+    "question": "What is an antonym for hot?",
     "type": "multiple",
     "options": [
       "Cold",
@@ -1317,7 +1317,7 @@
   },
   {
     "id": "g4-eng-095",
-    "question": "Which is correct: it’s or its in “___ going to rain”",
+    "question": "Which is correct: it’s or its in “___ going to rain”?",
     "type": "multiple",
     "options": [
       "It’s",
@@ -1349,16 +1349,16 @@
   },
   {
     "id": "g4-eng-097",
-    "question": "Choose the correct article: ___ apple",
+    "question": "Which indefinite article goes before apple?",
     "type": "multiple",
     "options": [
       "A",
-      "A letter",
       "An",
+      "The",
       "Some"
     ],
     "correct": "An",
-    "fact": "“An” is an indefinite article used before a vowel sound — an apple, an hour (silent h).",
+    "fact": "An goes before a vowel sound. Apple starts with a vowel sound, so we say an apple. A is for a consonant sound. The word the is a definite article.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1391,7 +1391,7 @@
       "Again"
     ],
     "correct": "Full of",
-    "fact": "“Full of” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "fact": "The suffix -ful often means full of. Hopeful means full of hope.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1414,7 +1414,7 @@
   },
   {
     "id": "g4-eng-101",
-    "question": "Plural of mouse?",
+    "question": "What is the plural of mouse?",
     "type": "multiple",
     "options": [
       "Mices",
@@ -1462,7 +1462,7 @@
   },
   {
     "id": "g4-eng-107",
-    "question": "Passive voice example?",
+    "question": "Which sentence is in the passive voice?",
     "type": "multiple",
     "options": [
       "The cake was eaten by the kids.",
@@ -1471,7 +1471,7 @@
       "The kids ate the cake."
     ],
     "correct": "The cake was eaten by the kids.",
-    "fact": "Passive voice emphasizes what happened — “The game was won by the team.”",
+    "fact": "“The cake was eaten by the kids” is passive. The cake receives the action. “The kids ate the cake” is active.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "words"
@@ -1482,9 +1482,9 @@
     "type": "multiple",
     "options": [
       "Unrelated and vague",
-      "A letter",
+      "Long but off topic",
       "Relevant and specific",
-      "insults"
+      "Short and random"
     ],
     "correct": "Relevant and specific",
     "fact": "Evidence should be relevant and specific — facts, quotes, or examples that actually support the claim, not a random detail.",
@@ -1532,7 +1532,7 @@
       "Ownership",
       "A place",
       "They are",
-      "A past verb"
+      "Happening now"
     ],
     "correct": "A place",
     "fact": "There often means a place: “The book is over there.” It can also start a sentence: “There are three cookies.”",
@@ -1567,7 +1567,7 @@
       "Run"
     ],
     "correct": "Ball",
-    "fact": "A noun names a thing you can hold, like a ball or book.",
+    "fact": "Ball is a thing you can hold. Happy and loud describe, and run is an action.",
     "difficulty": 1,
     "tier": "onlevel",
     "category": "parts"
@@ -1590,12 +1590,12 @@
   },
   {
     "id": "g4-eng-115",
-    "question": "Which word best completes: The cat ___ on the mat.",
+    "question": "Which word best completes: The cat ___ on the mat?",
     "type": "multiple",
     "options": [
-      "quicklyest",
-      "tables",
-      "blue",
+      "sitted",
+      "sit",
+      "sitting",
       "sat"
     ],
     "correct": "sat",
@@ -1610,8 +1610,8 @@
     "type": "multiple",
     "options": [
       "I like cats and dogs.",
-      "Cats and.",
-      "I like.",
+      "I like cats but dogs.",
+      "I like cats or I dogs.",
       "I like cats dogs."
     ],
     "correct": "I like cats and dogs.",
@@ -1622,16 +1622,16 @@
   },
   {
     "id": "g4-eng-117",
-    "question": "A preposition example?",
+    "question": "Which word is the preposition in “The cat sat between the chairs”?",
     "type": "multiple",
     "options": [
-      "Soft",
-      "Happy",
-      "Jump",
-      "Under"
+      "between",
+      "cat",
+      "sat",
+      "chairs"
     ],
-    "correct": "Under",
-    "fact": "A preposition shows position or relationship — “under,” “between,” and “with” are prepositions.",
+    "correct": "between",
+    "fact": "Between is a preposition. It shows where the cat sat.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
@@ -1641,10 +1641,10 @@
     "question": "A sentence needs…",
     "type": "multiple",
     "options": [
-      "one word",
-      "a picture",
+      "Only a noun",
+      "Only a capital letter",
       "A complete thought (subject + predicate)",
-      "a number"
+      "Only a punctuation mark"
     ],
     "correct": "A complete thought (subject + predicate)",
     "fact": "A sentence needs a complete thought. It has a subject and a predicate.",
@@ -1670,10 +1670,10 @@
   },
   {
     "id": "g4-eng-120",
-    "question": "Active voice example?",
+    "question": "Which sentence is in the active voice?",
     "type": "multiple",
     "options": [
-      "Win the game!",
+      "The prize was given to the team.",
       "Was the game won?",
       "The game was won by the team.",
       "The team won the game."
@@ -1718,7 +1718,7 @@
   },
   {
     "id": "g4-eng-123",
-    "question": "Which is correct: your or you’re in “___ invited”",
+    "question": "Which is correct: your or you’re in “___ invited”?",
     "type": "multiple",
     "options": [
       "Yours",
@@ -1786,8 +1786,8 @@
     "type": "multiple",
     "options": [
       "Two sentences joined incorrectly",
-      "A letter",
-      "A number",
+      "A sentence fragment",
+      "One independent clause",
       "A short complete sentence"
     ],
     "correct": "Two sentences joined incorrectly",
@@ -1798,7 +1798,7 @@
   },
   {
     "id": "g4-eng-128",
-    "question": "Subject-verb: The dogs ___ barking.",
+    "question": "Which verb completes the sentence? The dogs ___ barking.",
     "type": "multiple",
     "options": [
       "be",
@@ -1807,14 +1807,14 @@
       "are"
     ],
     "correct": "are",
-    "fact": "More than one dog uses are.",
+    "fact": "The word dogs means more than one, so the verb is are.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
   },
   {
     "id": "g4-eng-129",
-    "question": "Root of “preview”?",
+    "question": "What is the root of “preview”?",
     "type": "multiple",
     "options": [
       "re",
@@ -1823,7 +1823,7 @@
       "pre"
     ],
     "correct": "view",
-    "fact": "“view” fits the word-part rule — prefixes, suffixes, and roots change word meanings.",
+    "fact": "The root of preview is view. Pre means before, so preview means to view before.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -1846,7 +1846,7 @@
   },
   {
     "id": "g4-eng-131",
-    "question": "Complete sentence?",
+    "question": "Which of these is a complete sentence?",
     "type": "multiple",
     "options": [
       "The dog barked loudly.",
@@ -1862,7 +1862,7 @@
   },
   {
     "id": "g4-eng-132",
-    "question": "Relative pronoun example?",
+    "question": "Which word is a relative pronoun?",
     "type": "multiple",
     "options": [
       "Blue",
@@ -1871,14 +1871,14 @@
       "Softly"
     ],
     "correct": "Who",
-    "fact": "A pronoun replaces a noun — “she” can replace “Mia” so you do not repeat the name.",
+    "fact": "Who is a relative pronoun. It connects a describing clause to a noun, as in “the girl who waved.”",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "parts"
   },
   {
     "id": "g4-eng-133",
-    "question": "Comparative of tall?",
+    "question": "What is the comparative of tall?",
     "type": "multiple",
     "options": [
       "Taller",
@@ -1898,9 +1898,9 @@
     "type": "multiple",
     "options": [
       "The meaning of a word",
-      "Only a picture",
-      "A comma",
-      "A greeting"
+      "The price of the book",
+      "Tomorrow's weather",
+      "A bus schedule"
     ],
     "correct": "The meaning of a word",
     "fact": "A dictionary entry gives the meaning of a word. Guide words help you find that entry.",
@@ -2070,23 +2070,23 @@
   },
   {
     "id": "g4-eng-fill007",
-    "question": "A run-on sentence is…",
+    "question": "Which of these is a run-on?",
     "type": "multiple",
     "options": [
-      "Two sentences jammed together without correct joining",
-      "A sentence with an adjective",
-      "A sentence that is interesting",
-      "A question"
+      "I ran I fell.",
+      "I ran, and I fell.",
+      "I ran.",
+      "Did I run?"
     ],
-    "correct": "Two sentences jammed together without correct joining",
-    "fact": "A run-on jams two sentences together. Fix it with a period, or with a comma and a word such as and or but.",
+    "correct": "I ran I fell.",
+    "fact": "“I ran I fell” jams two sentences together. That is a run-on. A period, or a comma with and, would fix it.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "sentences"
   },
   {
     "id": "g4-eng-fill008",
-    "question": "The prefix re- in rewrite means…",
+    "question": "In the word rewrite, the prefix re- means what?",
     "type": "multiple",
     "options": [
       "not",
@@ -2134,16 +2134,16 @@
   },
   {
     "id": "g4-eng-fill011",
-    "question": "An idiom is a phrase whose meaning is…",
+    "question": "Dad said the math test was a piece of cake. What does that idiom mean?",
     "type": "multiple",
     "options": [
-      "In every case about animals",
-      "A spelling rule",
-      "The dictionary definition",
-      "Different from the literal words"
+      "The test was easy",
+      "The test was made of cake",
+      "The test was a dessert",
+      "The test was too hard"
     ],
-    "correct": "Different from the literal words",
-    "fact": "“Break a leg” is an idiom meaning good luck — not a wish for a broken bone.",
+    "correct": "The test was easy",
+    "fact": "A piece of cake is an idiom. It means the test was easy, not that the test was a dessert.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "words"
@@ -2182,7 +2182,7 @@
   },
   {
     "id": "g4-eng-fill014",
-    "question": "The suffix -less in hopeless means…",
+    "question": "In the word hopeless, the suffix -less means what?",
     "type": "multiple",
     "options": [
       "without",
@@ -2511,7 +2511,7 @@
       "differant"
     ],
     "correct": "different",
-    "fact": "The correct spelling is different. It means not the same. Different has one f, then the letters erent. It is built from differ plus ent.",
+    "fact": "The correct spelling is different. It means not the same. Different is differ plus ent, and differ has two f letters.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "spelling"
