@@ -277,8 +277,8 @@ function grade4BankProblems() {
 
 const GRADE4_WORDING = [
   { subject: 'english', id: 'g4-eng-013', need: 'cannot tell who or what it means', ban: 'can replace' },
-  { subject: 'english', id: 'g4-eng-025', need: 'One dog uses is', ban: 'who or what the sentence is about' },
-  { subject: 'english', id: 'g4-eng-128', need: 'More than one dog uses are', ban: 'who or what the sentence is about' },
+  { subject: 'english', id: 'g4-eng-025', need: 'The word dog means one, so the verb is is', ban: 'who or what the sentence is about' },
+  { subject: 'english', id: 'g4-eng-128', need: 'The word dogs means more than one, so the verb is are', ban: 'who or what the sentence is about' },
   { subject: 'english', id: 'g4-eng-030', need: 'Courage is an idea', ban: 'freedom' },
   { subject: 'english', id: 'g4-eng-093', need: 'violin is a thing you can see', ban: 'freedom' },
   { subject: 'english', id: 'g4-eng-110', need: 'Played tells what already happened', ban: 'state of being' },
@@ -292,7 +292,7 @@ const GRADE4_WORDING = [
   { subject: 'english', id: 'grade4-english-parts-049', need: 'the noun is bird', ban: 'follow the word the' },
   { subject: 'science', id: 'g4-sci-016', need: 'Most conifers stay green', ban: 'They are evergreen' },
   { subject: 'science', id: 'g4-sci-027', need: 'Rusting and burning', ban: 'melting and freezing' },
-  { subject: 'science', id: 'g4-sci-031', need: 'Stop working in water', ban: 'Work underwater' },
+  { subject: 'science', id: 'g4-sci-031', need: 'Repel only in water', ban: 'Work underwater' },
   { subject: 'science', id: 'g4-sci-110', need: "the moon's gravity is weaker", ban: 'bigger the planet' },
   { subject: 'science', id: 'g4-sci-135', need: 'largest hot desert', ban: 'hottest' },
   { subject: 'science', id: 'g4-sci-139', need: 'Which gas do plants release', ban: 'Gas plants release' },
@@ -323,6 +323,127 @@ const grade4Problems = grade4BankProblems();
 assert(grade4Problems.length === 0, `grade 4 bank problems:\n${grade4Problems.join('\n')}`);
 const grade4Wording = grade4WordingProblems();
 assert(grade4Wording.length === 0, `grade 4 wording problems:\n${grade4Wording.join('\n')}`);
+
+const GRADE4_JOKE_CHOICES = new Set([
+  'a sports team',
+  'a weather report',
+  'a grocery list',
+  'how to cook',
+  'to do homework',
+  'to make music',
+  'to build roads',
+  'to bake cookies',
+  'to practice soccer',
+]);
+const GRADE4_READING_STOCK = [
+  'The passage gives you that information.',
+  'Those lines contain the information you need.',
+  'The information sits in the passage itself.',
+  'A reader can find the information in these lines.',
+  'The information in the passage supports this answer.',
+  'This answer comes from the information in the passage.',
+];
+
+function grade4NightlyProblems() {
+  const problems = [];
+  const banks = new Map();
+  for (const subject of ['english', 'math', 'reading', 'science', 'history']) {
+    const bank = JSON.parse(readFileSync(new URL(`../data/grade4/${subject}.json`, import.meta.url), 'utf8'));
+    banks.set(subject, bank);
+    for (const question of bank) {
+      const blob = JSON.stringify(question);
+      if (/indigenous peoples/i.test(blob)) problems.push(`${question.id} says Indigenous peoples`);
+      if (/millions of years/i.test(blob)) problems.push(`${question.id} says millions of years`);
+      for (const option of question.options || []) {
+        if (GRADE4_JOKE_CHOICES.has(String(option).trim().toLowerCase())) {
+          problems.push(`${question.id} has a joke choice: ${option}`);
+        }
+      }
+      if (subject === 'reading') {
+        for (const phrase of GRADE4_READING_STOCK) {
+          if (blob.includes(phrase)) problems.push(`${question.id} has stock wording: ${phrase}`);
+        }
+      }
+      if (subject === 'science' && String(question.correct).trim().toLowerCase() === 'god') {
+        problems.push(`${question.id} keys God`);
+      }
+    }
+  }
+  const tall = banks.get('english').find(question => question.id === 'g4-eng-059');
+  if (tall && /most tall/i.test(tall.fact)) problems.push('g4-eng-059 fact says most tall');
+  const conjunction = banks.get('english').find(question => question.id === 'g4-eng-021');
+  const conjunctionAgain = banks.get('english').find(question => question.id === 'g4-eng-068');
+  if (
+    conjunction &&
+    conjunctionAgain &&
+    conjunction.correct === conjunctionAgain.correct &&
+    /conjunction/i.test(conjunction.question) &&
+    /conjunction/i.test(conjunctionAgain.question)
+  ) {
+    problems.push('g4-eng-068 repeats the conjunction question g4-eng-021');
+  }
+  const relative = banks.get('english').find(question => question.id === 'g4-eng-132');
+  if (relative && !/relative pronoun/i.test(relative.fact)) {
+    problems.push('g4-eng-132 fact does not explain a relative pronoun');
+  }
+  const puppy = banks.get('reading').find(question => question.id === 'g4-read-044');
+  if (puppy && /into the yard/i.test(puppy.question) && /\bout\b/i.test(puppy.question)) {
+    problems.push('g4-read-044 asks what let the puppy out after the passage says the puppy ran into the yard');
+  }
+  const igneous = banks.get('science').find(question => question.id === 'g4-sci-088');
+  if (igneous) {
+    const wind = (igneous.options || []).filter(option => /wind/i.test(option));
+    if (wind.length > 1) problems.push(`g4-sci-088 repeats wind choices: ${wind.join(', ')}`);
+  }
+  const water = banks.get('science').find(question => question.id === 'g4-sci-027');
+  if (water && (water.options || []).some(option => /photosynthesis|moonlight/i.test(option))) {
+    problems.push('g4-sci-027 has a choice that is not a list of earth processes');
+  }
+  const mayflower = banks.get('history').find(question => question.id === 'g4-hist-001');
+  if (mayflower && /settled at Plymouth and signed/i.test(mayflower.fact)) {
+    problems.push('g4-hist-001 says the Pilgrims settled at Plymouth and signed the Compact');
+  }
+  const veterans = banks.get('history').find(question => question.id === 'g4-hist-121');
+  if (veterans && !/living and dead/i.test(veterans.fact)) {
+    problems.push('g4-hist-121 fact does not say Veterans Day honors the living and the dead');
+  }
+  const right = banks.get('history').find(question => question.id === 'g4-hist-128');
+  if (right && (right.options || []).some(option => /rainy day|shoe type/i.test(option))) {
+    problems.push('g4-hist-128 has a choice that is not a civic idea');
+  }
+  const speech = banks.get('history').find(question => question.id === 'g4-hist-139');
+  if (speech && /respectfully/i.test(speech.correct)) {
+    problems.push('g4-hist-139 keys a manners rule for freedom of speech');
+  }
+  const stripes = banks.get('history').find(question => question.id === 'g4-hist-053');
+  const stripesAgain = banks.get('history').find(question => question.id === 'g4-hist-145');
+  if (
+    stripes &&
+    stripesAgain &&
+    /stripe/i.test(stripes.question) &&
+    /stripe/i.test(stripesAgain.question) &&
+    /colon/i.test(stripes.correct) &&
+    /colon/i.test(stripesAgain.correct)
+  ) {
+    problems.push('g4-hist-145 repeats what the flag stripes stand for');
+  }
+  const harbor = banks.get('history').find(question => question.id === 'grade4-history-world-010');
+  const harborAgain = banks.get('history').find(question => question.id === 'g4-hist-143');
+  if (harbor && harborAgain && harbor.correct === 'Pearl Harbor' && harborAgain.correct === 'Pearl Harbor') {
+    problems.push('g4-hist-143 repeats the Pearl Harbor answer');
+  }
+  const coast = banks.get('history').find(question => question.id === 'g4-hist-150');
+  if (coast) {
+    const names = new Set((coast.options || []).map(option => String(option).toLowerCase()));
+    if (names.has('the west coast') && names.has('the pacific coast')) {
+      problems.push('g4-hist-150 lists the West Coast twice');
+    }
+  }
+  return problems;
+}
+
+const grade4Nightly = grade4NightlyProblems();
+assert(grade4Nightly.length === 0, `grade 4 nightly problems:\n${grade4Nightly.join('\n')}`);
 
 function grade3Questions() {
   const dir = new URL('../data/grade3/', import.meta.url);

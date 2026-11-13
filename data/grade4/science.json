@@ -4,10 +4,10 @@
     "question": "Boiling water can produce…",
     "type": "multiple",
     "options": [
-      "Sand",
+      "Ice",
       "Steam / water vapor",
-      "Ice crystals",
-      "Rock layers"
+      "Hail",
+      "Liquid water that stays liquid"
     ],
     "correct": "Steam / water vapor",
     "fact": "When water boils at 212°F, it turns into steam. Steam is water as a gas.",
@@ -36,10 +36,10 @@
     "question": "Why do animals have camouflage?",
     "type": "multiple",
     "options": [
-      "To do homework",
       "To hide from danger or sneak up on food",
-      "To make music",
-      "To build roads"
+      "To show off with bright colors",
+      "To migrate to a warmer place",
+      "To sleep through the winter"
     ],
     "correct": "To hide from danger or sneak up on food",
     "fact": "Camouflage helps animals hide from predators or sneak up on prey by blending into the background.",
@@ -70,8 +70,8 @@
     "options": [
       "Attract",
       "Always repel",
-      "Stop all motion",
-      "Remove all mass"
+      "Have no effect on each other",
+      "Stay the same distance apart"
     ],
     "correct": "Attract",
     "fact": "Opposite charges attract.",
@@ -116,13 +116,13 @@
     "question": "Omnivores eat…",
     "type": "multiple",
     "options": [
-      "Rocks",
-      "Nothing",
-      "Rocks and sand",
-      "Plants and meat"
+      "Plants and meat",
+      "Plants only",
+      "Meat only",
+      "Neither plants nor meat"
     ],
     "correct": "Plants and meat",
-    "fact": "Omnivores eat both plants and animals.",
+    "fact": "Omnivores eat both plants and meat. An animal that eats only plants or only meat is not an omnivore.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
@@ -133,9 +133,9 @@
     "type": "multiple",
     "options": [
       "The embryo",
-      "The bark",
-      "A cloud",
-      "A magnet"
+      "The seed coat",
+      "The stored food",
+      "The flower"
     ],
     "correct": "The embryo",
     "fact": "A seed has an embryo, stored food, and a seed coat.",
@@ -161,7 +161,7 @@
   },
   {
     "id": "g4-sci-014",
-    "question": "Mixture example?",
+    "question": "Which of these is a mixture?",
     "type": "multiple",
     "options": [
       "A single atom",
@@ -182,8 +182,8 @@
     "options": [
       "Conifers",
       "Palms",
-      "Only mosses",
-      "Only mushrooms"
+      "Oaks",
+      "Maples"
     ],
     "correct": "Conifers",
     "fact": "Needleleaf trees are conifers. Most conifers stay green all year.",
@@ -197,9 +197,9 @@
     "type": "multiple",
     "options": [
       "Same as weight on every planet",
-      "volume of air",
+      "How much space an object takes up",
       "Amount of matter",
-      "moonlight"
+      "How hot an object is"
     ],
     "correct": "Amount of matter",
     "fact": "Mass is the amount of matter in an object — how much stuff it contains.",
@@ -241,7 +241,7 @@
   },
   {
     "id": "g4-sci-020",
-    "question": "Renewable resource?",
+    "question": "Which of these is a renewable resource?",
     "type": "multiple",
     "options": [
       "Oil",
@@ -276,10 +276,10 @@
     "question": "What do carnivores eat?",
     "type": "multiple",
     "options": [
-      "Rocks",
       "Meat",
       "Plants",
-      "Sand"
+      "Both plants and meat",
+      "Dead leaves only"
     ],
     "correct": "Meat",
     "fact": "Carnivores are animals that eat other animals, so they mainly eat meat.",
@@ -293,9 +293,9 @@
     "type": "multiple",
     "options": [
       "Slows motion",
-      "Creates planets instantly",
-      "Removes mass",
-      "Stops time"
+      "Speeds motion up by itself",
+      "Has no effect on sliding",
+      "Makes objects heavier"
     ],
     "correct": "Slows motion",
     "fact": "Friction is a force that resists motion when two surfaces rub. It slows a sliding book and lets your shoes grip the floor.",
@@ -308,13 +308,13 @@
     "question": "Which animal has a backbone?",
     "type": "multiple",
     "options": [
-      "A vertebrate",
-      "A cloud",
-      "A magnet",
-      "A mushroom"
+      "A dog",
+      "An earthworm",
+      "A jellyfish",
+      "A snail"
     ],
-    "correct": "A vertebrate",
-    "fact": "A vertebrate has a backbone and an inside skeleton.",
+    "correct": "A dog",
+    "fact": "A dog is a vertebrate. It has a backbone. An earthworm, a jellyfish, and a snail do not.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -326,8 +326,8 @@
     "options": [
       "Rusting and burning",
       "Evaporation, condensation, precipitation",
-      "photosynthesis",
-      "moonlight"
+      "Melting, freezing, and boiling only",
+      "Rotation and revolution only"
     ],
     "correct": "Evaporation, condensation, precipitation",
     "fact": "The water cycle is evaporation, condensation, and precipitation. Water runoff is also part of the water cycle.",
@@ -341,9 +341,9 @@
     "type": "multiple",
     "options": [
       "Nucleus and electrons",
-      "Bones and muscles",
-      "Petals and roots",
-      "Tides and clouds"
+      "Protons and neutrons alone, with no electrons",
+      "Electrons with no nucleus",
+      "Neutrons in orbit and no nucleus"
     ],
     "correct": "Nucleus and electrons",
     "fact": "An atom has a nucleus and electrons.",
@@ -358,8 +358,8 @@
     "options": [
       "Attract (north and south pull together)",
       "usually push apart",
-      "Stop working in water",
-      "Create sound"
+      "Have no effect on each other",
+      "Repel only in water"
     ],
     "correct": "Attract (north and south pull together)",
     "fact": "Opposite poles attract; like poles (north-north or south-south) repel. The Earth itself is a giant magnet, which is why compasses work.",
@@ -372,10 +372,10 @@
     "question": "A food chain shows…",
     "type": "multiple",
     "options": [
-      "Who owns maps",
-      "Who names months",
-      "Who paints flags",
-      "How energy moves between organisms"
+      "How energy moves between organisms",
+      "How rocks break into sand",
+      "How water falls as rain",
+      "How the moon orbits Earth"
     ],
     "correct": "How energy moves between organisms",
     "fact": "A food chain shows how energy moves from one living thing to another.",
@@ -454,8 +454,8 @@
     "options": [
       "Energy of motion",
       "Stored energy",
-      "moonlight",
-      "static electricity"
+      "Energy that is already gone",
+      "Sound energy"
     ],
     "correct": "Stored energy",
     "fact": "Potential energy is stored energy — a stretched rubber band or a book on a high shelf. It can turn into motion later.",
@@ -469,9 +469,9 @@
     "type": "multiple",
     "options": [
       "Bending as it changes medium",
-      "Stopping motion",
-      "Removing oxygen",
-      "Creating fossils"
+      "Bouncing off a surface",
+      "Going straight with no bend",
+      "Being absorbed by a dark object"
     ],
     "correct": "Bending as it changes medium",
     "fact": "Refraction is when light bends as it passes into a new medium like water or glass.",
@@ -486,8 +486,8 @@
     "options": [
       "Water vapor cools and becomes liquid",
       "Ice turns straight into gas",
-      "Rocks melt into lava",
-      "Sound turns into light"
+      "Liquid water becomes ice",
+      "Liquid water becomes vapor"
     ],
     "correct": "Water vapor cools and becomes liquid",
     "fact": "Dew on grass and fog on a mirror are condensation. It is the opposite of evaporation in the water cycle.",
@@ -497,7 +497,7 @@
   },
   {
     "id": "g4-sci-042",
-    "question": "Center of our solar system?",
+    "question": "What is at the center of our solar system?",
     "type": "multiple",
     "options": [
       "Jupiter",
@@ -516,10 +516,10 @@
     "question": "What is soil?",
     "type": "multiple",
     "options": [
+      "Solid rock that has not broken down",
       "Dirt that plants can grow in",
-      "Clouds",
-      "Plastic",
-      "pure water"
+      "Only water with no rock bits",
+      "Sand with no air, water, or dead plants"
     ],
     "correct": "Dirt that plants can grow in",
     "fact": "Soil is a mix of weathered rock, dead plants, water, air, and tiny living things. Roots hold onto it and drink water and nutrients from it.",
@@ -535,7 +535,7 @@
       "Sell toys",
       "Draw cartoons",
       "Ask questions and test ideas about the world",
-      "moonlight"
+      "Memorize facts and never test them"
     ],
     "correct": "Ask questions and test ideas about the world",
     "fact": "A scientist’s job is to ask questions and test ideas about the world — observe, measure, experiment, and change their mind when the evidence says so.",
@@ -545,7 +545,7 @@
   },
   {
     "id": "g4-sci-045",
-    "question": "Nonrenewable resource?",
+    "question": "Which of these is a nonrenewable resource?",
     "type": "multiple",
     "options": [
       "Sunlight",
@@ -593,13 +593,13 @@
   },
   {
     "id": "g4-sci-049",
-    "question": "Earth’s natural satellite?",
+    "question": "What is Earth’s natural satellite?",
     "type": "multiple",
     "options": [
-      "Venus",
-      "moonlight",
       "The moon",
-      "Mars"
+      "A moon of Mars",
+      "A moon of Jupiter",
+      "A moon of Saturn"
     ],
     "correct": "The moon",
     "fact": "The moon is Earth’s natural satellite — it orbits Earth and reflects sunlight, which is why it shines at night.",
@@ -609,7 +609,7 @@
   },
   {
     "id": "g4-sci-050",
-    "question": "Solution example?",
+    "question": "Which of these is a solution?",
     "type": "multiple",
     "options": [
       "A pile of rocks",
@@ -629,9 +629,9 @@
     "type": "multiple",
     "options": [
       "Energy of motion",
-      "A kind of rock",
-      "A moon phase",
-      "A bird beak"
+      "Stored energy",
+      "A force",
+      "The amount of matter"
     ],
     "correct": "Energy of motion",
     "fact": "Kinetic energy is energy of motion.",
@@ -645,9 +645,9 @@
     "type": "multiple",
     "options": [
       "Conservation",
-      "A hurricane",
-      "A fossil",
-      "A moon phase"
+      "Pollution",
+      "Littering",
+      "Waste"
     ],
     "correct": "Conservation",
     "fact": "Conservation is wise care of Earth's resources.",
@@ -693,9 +693,9 @@
     "type": "multiple",
     "options": [
       "A testable idea",
-      "A lab coat",
-      "A tool name",
-      "A final law"
+      "A proven law",
+      "A guess you never test",
+      "The final conclusion"
     ],
     "correct": "A testable idea",
     "fact": "A hypothesis is a testable idea or prediction: “If I do this, then that will happen.” Scientists test it; they do not just believe it.",
@@ -721,7 +721,7 @@
   },
   {
     "id": "g4-sci-057",
-    "question": "Force of gravity pulls…",
+    "question": "Near Earth, which way does gravity pull?",
     "type": "multiple",
     "options": [
       "In a circle",
@@ -730,7 +730,7 @@
       "Nowhere"
     ],
     "correct": "Toward Earth",
-    "fact": "Gravity always pulls toward Earth (or whatever big mass you are near). Jump up, and gravity brings you back down.",
+    "fact": "Near Earth, gravity pulls toward Earth. Jump up, and gravity brings you back down.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "earth"
@@ -753,16 +753,16 @@
   },
   {
     "id": "g4-sci-059",
-    "question": "Carnivores eat…",
+    "question": "Which of these animals is a carnivore?",
     "type": "multiple",
     "options": [
-      "Rocks",
-      "Plants",
-      "Meat",
-      "Sand"
+      "A lion",
+      "A cow",
+      "A rabbit",
+      "A deer"
     ],
-    "correct": "Meat",
-    "fact": "Carnivores are animals that eat other animals, so they mainly eat meat.",
+    "correct": "A lion",
+    "fact": "A lion eats other animals, so it is a carnivore. A cow, a rabbit, and a deer eat plants.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
@@ -788,9 +788,9 @@
     "question": "An ecosystem includes…",
     "type": "multiple",
     "options": [
-      "weather maps",
-      "Video games",
-      "Buildings with no nature",
+      "Only the living things in one place",
+      "Only the weather in one place",
+      "Buildings with no living things",
       "Living and nonliving things interacting"
     ],
     "correct": "Living and nonliving things interacting",
@@ -820,10 +820,10 @@
     "question": "What is steam?",
     "type": "multiple",
     "options": [
-      "Frozen sand",
-      "Melted plastic",
+      "Ice",
+      "Liquid water",
       "Water that has turned into a gas",
-      "A type of rock"
+      "Snow"
     ],
     "correct": "Water that has turned into a gas",
     "fact": "Steam is water that has turned into a gas (water vapor) when it is heated. You see a cloud above a kettle when that hot vapor meets cooler air.",
@@ -836,10 +836,10 @@
     "question": "Evaporation is liquid becoming…",
     "type": "multiple",
     "options": [
-      "Plastic",
+      "Solid",
       "Gas",
-      "Solid metal",
-      "Wood"
+      "Plasma",
+      "The same liquid"
     ],
     "correct": "Gas",
     "fact": "Heat gives water particles enough energy to fly into the air as gas. That is evaporation.",
@@ -853,9 +853,9 @@
     "type": "multiple",
     "options": [
       "An exoskeleton",
-      "A lung",
-      "A petal",
-      "A cloud"
+      "A backbone",
+      "An inside skeleton",
+      "A spinal cord"
     ],
     "correct": "An exoskeleton",
     "fact": "An insect has an exoskeleton. That is an outside skeleton.",
@@ -868,9 +868,9 @@
     "question": "Precipitation can be…",
     "type": "multiple",
     "options": [
-      "Shadows",
-      "Silence",
-      "sunshine",
+      "Sunshine",
+      "Wind with no water",
+      "Fog sitting in the air",
       "Rain, snow, sleet, or hail"
     ],
     "correct": "Rain, snow, sleet, or hail",
@@ -885,9 +885,9 @@
     "type": "multiple",
     "options": [
       "Vibrations",
-      "light waves",
-      "moonlight",
-      "Silence"
+      "Light",
+      "Heat",
+      "Electricity"
     ],
     "correct": "Vibrations",
     "fact": "No vibration, no sound. A guitar string, a drum head, and your vocal cords all vibrate to make sound.",
@@ -913,32 +913,32 @@
   },
   {
     "id": "g4-sci-071",
-    "question": "What kind of skin do amphibians have?",
+    "question": "What kind of skin do frogs and many other amphibians have?",
     "type": "multiple",
     "options": [
       "Smooth and moist",
       "Dry and scaly",
-      "Feathers",
-      "A shell only"
+      "Bumpy and drier",
+      "Wet and scaly"
     ],
     "correct": "Smooth and moist",
-    "fact": "Amphibians have smooth, moist skin.",
+    "fact": "Frogs and many other amphibians have smooth, moist skin. Reptiles have dry scales.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
   },
   {
     "id": "g4-sci-072",
-    "question": "Carnivores mainly eat…",
+    "question": "A carnivore gets its food by doing what?",
     "type": "multiple",
     "options": [
-      "Rocks",
-      "Meat",
-      "Plants",
-      "Sand"
+      "Eating other animals",
+      "Eating only plants",
+      "Making food from sunlight",
+      "Eating only dead leaves"
     ],
-    "correct": "Meat",
-    "fact": "Carnivores are animals that eat other animals, so they mainly eat meat.",
+    "correct": "Eating other animals",
+    "fact": "A carnivore gets food by eating other animals.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "living"
@@ -949,9 +949,9 @@
     "type": "multiple",
     "options": [
       "Force",
-      "Planet",
-      "Habitat",
-      "Mineral"
+      "Energy",
+      "Mass",
+      "Speed"
     ],
     "correct": "Force",
     "fact": "A force is a push or a pull. Forces can start, stop, speed up, slow down, or change the direction of motion.",
@@ -961,7 +961,7 @@
   },
   {
     "id": "g4-sci-075",
-    "question": "Force that pulls objects toward Earth?",
+    "question": "Which force pulls objects toward Earth?",
     "type": "multiple",
     "options": [
       "Electricity",
@@ -997,9 +997,9 @@
     "type": "multiple",
     "options": [
       "The nucleus",
-      "A sepal",
-      "A fault",
-      "A cloud"
+      "An electron",
+      "The electron cloud",
+      "A proton outside the center"
     ],
     "correct": "The nucleus",
     "fact": "The center of an atom is the nucleus.",
@@ -1009,12 +1009,12 @@
   },
   {
     "id": "g4-sci-078",
-    "question": "Three common states of matter?",
+    "question": "What are three common states of matter?",
     "type": "multiple",
     "options": [
-      "Hot, cold, warm",
-      "Hard, soft, rough",
-      "Heavy, light, empty",
+      "Solid and liquid only",
+      "Liquid and gas only",
+      "Plasma only",
       "Solid, liquid, gas"
     ],
     "correct": "Solid, liquid, gas",
@@ -1041,16 +1041,16 @@
   },
   {
     "id": "g4-sci-080",
-    "question": "Sound is made by…",
+    "question": "Which body part vibrates to help you speak?",
     "type": "multiple",
     "options": [
-      "Color",
-      "Smell",
-      "Silence",
-      "Vibrations"
+      "Vocal cords",
+      "Hair",
+      "Fingernails",
+      "Kneecaps"
     ],
-    "correct": "Vibrations",
-    "fact": "Sound is made by vibrations. Those vibrations travel through air (or water or solids) to your ears.",
+    "correct": "Vocal cords",
+    "fact": "Your vocal cords vibrate to make the sound of your voice.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "matter"
@@ -1077,9 +1077,9 @@
     "type": "multiple",
     "options": [
       "A solvent",
-      "A fossil",
-      "A beak",
-      "A moon"
+      "A solute",
+      "A solution",
+      "A suspension"
     ],
     "correct": "A solvent",
     "fact": "A solvent is the liquid that dissolves a solute.",
@@ -1089,16 +1089,16 @@
   },
   {
     "id": "g4-sci-084",
-    "question": "Producers in a food chain are usually…",
+    "question": "Which of these is a consumer?",
     "type": "multiple",
     "options": [
-      "Plants that make their own food",
-      "Lions",
-      "Mushrooms",
-      "Rocks"
+      "A lion",
+      "Grass",
+      "An oak tree",
+      "Algae"
     ],
-    "correct": "Plants that make their own food",
-    "fact": "Plants capture sunlight and make sugar. Every food chain starts with a producer; the rest are consumers or decomposers.",
+    "correct": "A lion",
+    "fact": "A consumer eats food it finds. A lion is a consumer. Grass, oak trees, and algae make their own food.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1108,10 +1108,10 @@
     "question": "Electric current needs…",
     "type": "multiple",
     "options": [
-      "sound waves",
-      "An open break",
       "A closed circuit",
-      "wooden loops"
+      "An open circuit",
+      "Rubber in place of the metal wire",
+      "A magnet with no loop"
     ],
     "correct": "A closed circuit",
     "fact": "Electric current needs a closed circuit — an unbroken loop from the energy source through the wires and back.",
@@ -1125,9 +1125,9 @@
     "type": "multiple",
     "options": [
       "The ability to do work",
-      "A kind of rock",
-      "A moon phase",
-      "A bird beak"
+      "A force",
+      "The amount of matter",
+      "How much space an object takes up"
     ],
     "correct": "The ability to do work",
     "fact": "Energy is the ability to do work.",
@@ -1140,10 +1140,10 @@
     "question": "Igneous rocks form from…",
     "type": "multiple",
     "options": [
-      "pure ice",
+      "Heat and pressure on old rock",
       "Cooled magma or lava",
-      "wind-blown dust",
-      "wind dust"
+      "Layers of mud and shells",
+      "wind-blown dust"
     ],
     "correct": "Cooled magma or lava",
     "fact": "Igneous rocks form when melted rock (magma or lava) cools and hardens.",
@@ -1157,9 +1157,9 @@
     "type": "multiple",
     "options": [
       "The tropical rainforest",
-      "The polar ice",
-      "A parking lot",
-      "The moon"
+      "A northern pine forest",
+      "A tree farm",
+      "A snowy spruce forest"
     ],
     "correct": "The tropical rainforest",
     "fact": "Tropical rainforests have the highest level of biodiversity.",
@@ -1174,8 +1174,8 @@
     "options": [
       "Meat",
       "Plants",
-      "Rocks",
-      "Sand"
+      "Both plants and meat",
+      "Neither plants nor meat"
     ],
     "correct": "Plants",
     "fact": "Herbivores eat plants, not meat.",
@@ -1188,10 +1188,10 @@
     "question": "What happens to water when it freezes?",
     "type": "multiple",
     "options": [
-      "It turns into sand",
+      "It stays a liquid",
       "It becomes ice",
       "It becomes steam",
-      "It disappears"
+      "It becomes dew"
     ],
     "correct": "It becomes ice",
     "fact": "When water freezes it becomes ice, a solid. That happens at 0°C / 32°F. Ice takes up a little more space than liquid water.",
@@ -1204,10 +1204,10 @@
     "question": "The sun gives us what?",
     "type": "multiple",
     "options": [
-      "Silence",
-      "Ice cubes for lunch",
+      "Light but no heat",
+      "Only sound",
       "Light and heat",
-      "Darkness"
+      "Heat but no light"
     ],
     "correct": "Light and heat",
     "fact": "The sun gives Earth light and heat. Without it, plants could not make food and the planet would be frozen.",
@@ -1217,32 +1217,32 @@
   },
   {
     "id": "g4-sci-093",
-    "question": "Day and night are caused by…",
+    "question": "About how long does Earth take to spin once?",
     "type": "multiple",
     "options": [
-      "Earth’s rotation",
-      "Fluffy pillows",
-      "Moon disappearing",
-      "Earth stopping"
+      "About 24 hours",
+      "About 365 days",
+      "About 30 days",
+      "About 1 hour"
     ],
-    "correct": "Earth’s rotation",
-    "fact": "Day and night happen because Earth rotates (spins) once about every 24 hours. The side facing the sun has day.",
+    "correct": "About 24 hours",
+    "fact": "Earth rotates once about every 24 hours. That spin gives us day and night.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g4-sci-094",
-    "question": "Condensation is gas becoming…",
+    "question": "Which change is the opposite of evaporation?",
     "type": "multiple",
     "options": [
-      "Liquid",
-      "Plastic",
-      "Wood",
-      "Solid metal"
+      "Condensation",
+      "Melting",
+      "Boiling",
+      "Freezing"
     ],
-    "correct": "Liquid",
-    "fact": "When a gas cools enough, its particles slow down and become liquid. That change is condensation.",
+    "correct": "Condensation",
+    "fact": "Evaporation turns liquid into gas. Condensation turns gas into liquid. They are opposite changes.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -1268,10 +1268,10 @@
     "question": "Which best shows push or pull?",
     "type": "multiple",
     "options": [
-      "A sleeping rock moved",
-      "A still number",
+      "Reading a page",
+      "Counting numbers",
       "Moving a wagon",
-      "A silent color"
+      "Looking at a color"
     ],
     "correct": "Moving a wagon",
     "fact": "Moving a wagon shows a push or pull — a force that can start, stop, or change motion.",
@@ -1281,16 +1281,16 @@
   },
   {
     "id": "g4-sci-097",
-    "question": "Which simple machine can help lift a load?",
+    "question": "Which simple machine uses a rope and a wheel to lift a load?",
     "type": "multiple",
     "options": [
       "A pulley",
-      "A cloud",
-      "A petal",
-      "A bone"
+      "A lever",
+      "A wedge",
+      "A screw"
     ],
     "correct": "A pulley",
-    "fact": "A pulley is a machine that can help overcome weight.",
+    "fact": "A pulley uses a rope and a wheel to lift a load. A lever, a wedge, and a screw are other simple machines.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -1302,8 +1302,8 @@
     "options": [
       "Lungs",
       "Gills",
-      "Feathers",
-      "Roots"
+      "Skin only",
+      "Air sacs only"
     ],
     "correct": "Lungs",
     "fact": "Mammals and birds breathe oxygen with lungs.",
@@ -1333,9 +1333,9 @@
     "type": "multiple",
     "options": [
       "Care of natural resources",
-      "A blizzard",
-      "A comet",
-      "A gizzard"
+      "Waste of natural resources",
+      "Using resources with no care",
+      "Polluting natural resources"
     ],
     "correct": "Care of natural resources",
     "fact": "Stewardship is care of natural resources.",
@@ -1348,10 +1348,10 @@
     "question": "Erosion is…",
     "type": "multiple",
     "options": [
-      "Plant photosynthesis",
+      "Breaking rock in place",
       "Moving rock/soil by wind, water, or ice",
-      "Making new planets",
-      "Stopping gravity"
+      "Melting rock into magma",
+      "Pressing sediment into layers"
     ],
     "correct": "Moving rock/soil by wind, water, or ice",
     "fact": "Erosion is the movement of rock and soil by wind, water, or ice. A river carving a canyon is erosion over a long time.",
@@ -1381,9 +1381,9 @@
     "type": "multiple",
     "options": [
       "A barometer",
-      "A telescope",
-      "A beak",
-      "A seed coat"
+      "A thermometer",
+      "A rain gauge",
+      "A wind vane"
     ],
     "correct": "A barometer",
     "fact": "A barometer detects changes in air pressure.",
@@ -1429,44 +1429,44 @@
     "type": "multiple",
     "options": [
       "Isaac Newton",
-      "A meteorologist",
-      "A flower",
-      "A fish"
+      "Benjamin Franklin",
+      "Thomas Edison",
+      "Marie Curie"
     ],
     "correct": "Isaac Newton",
-    "fact": "Isaac Newton discovered the laws of motion.",
+    "fact": "Isaac Newton discovered the laws of motion. Franklin, Edison, and Curie are known for other work.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
   },
   {
     "id": "g4-sci-110",
-    "question": "What pulls things down toward the ground?",
+    "question": "Why do you weigh less on the moon than on Earth?",
     "type": "multiple",
     "options": [
-      "Gravity",
-      "Music",
-      "moonlight",
-      "Colors"
+      "The moon's gravity is weaker",
+      "The moon's gravity is stronger",
+      "Your mass stays on Earth",
+      "The moon is a star"
     ],
-    "correct": "Gravity",
-    "fact": "Gravity pulls things toward the ground. You weigh less on the moon because the moon's gravity is weaker.",
+    "correct": "The moon's gravity is weaker",
+    "fact": "You weigh less on the moon because the moon's gravity is weaker. Your mass does not change.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g4-sci-111",
-    "question": "Magnets attract some…",
+    "question": "Which of these metals is not attracted to a magnet?",
     "type": "multiple",
     "options": [
-      "Cotton",
-      "Metals like iron",
-      "Blocks of wood",
-      "Sheets of paper"
+      "Aluminum",
+      "Iron",
+      "Nickel",
+      "Cobalt"
     ],
-    "correct": "Metals like iron",
-    "fact": "A magnet’s invisible field pulls on certain metals, especially iron. Opposite poles attract; like poles repel.",
+    "correct": "Aluminum",
+    "fact": "Magnets attract iron, nickel, and cobalt. Aluminum is a metal that a magnet does not attract.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "matter"
@@ -1476,10 +1476,10 @@
     "question": "Weathering is…",
     "type": "multiple",
     "options": [
-      "Moving rocks by wind/water called erosion",
+      "Moving broken rock to a new place",
       "Breaking rocks into smaller pieces",
-      "Magnetic attraction",
-      "Plant food-making"
+      "Melting rock into magma",
+      "Pressing sediment into rock"
     ],
     "correct": "Breaking rocks into smaller pieces",
     "fact": "Weathering is when forces of nature break rocks down.",
@@ -1495,7 +1495,7 @@
       "Nonrenewable and cannot be used again once burned",
       "Easy to replace in a day",
       "The same as sunlight",
-      "Made of feathers"
+      "Renewable like wind"
     ],
     "correct": "Nonrenewable and cannot be used again once burned",
     "fact": "Fossil fuels are nonrenewable. Once they are burned up, they cannot be used again.",
@@ -1505,16 +1505,16 @@
   },
   {
     "id": "g4-sci-115",
-    "question": "States of matter include…",
+    "question": "Which state of matter keeps its own shape?",
     "type": "multiple",
     "options": [
-      "Solid, liquid, gas",
-      "Hot, cold, warm",
-      "Red, blue, green",
-      "Fast, slow, still"
+      "Solid",
+      "Liquid",
+      "Gas",
+      "Plasma"
     ],
-    "correct": "Solid, liquid, gas",
-    "fact": "Three common states of matter are solid, liquid, and gas. Heat or cold can change water among ice, liquid, and vapor.",
+    "correct": "Solid",
+    "fact": "A solid keeps its own shape. A liquid takes the shape of its container, and a gas spreads out.",
     "difficulty": 1,
     "tier": "foundation",
     "category": "matter"
@@ -1527,7 +1527,7 @@
       "Evaporation",
       "Melting",
       "Freezing",
-      "Sinking"
+      "Condensation"
     ],
     "correct": "Evaporation",
     "fact": "Evaporation is liquid water becoming invisible water vapor. Puddles shrink on a sunny day because of evaporation.",
@@ -1540,10 +1540,10 @@
     "question": "A habitat is…",
     "type": "multiple",
     "options": [
-      "a lab tool",
+      "The food an animal eats",
       "Where an organism lives and gets what it needs",
-      "a type of weather",
-      "a constellation"
+      "The job an animal does in its home",
+      "A group of one kind of animal"
     ],
     "correct": "Where an organism lives and gets what it needs",
     "fact": "A habitat is where an organism lives and gets what it needs to survive. Change the habitat and the living things may have to move or adapt.",
@@ -1572,10 +1572,10 @@
     "question": "Fossils are…",
     "type": "multiple",
     "options": [
-      "Weather forecasts",
+      "Footprints made yesterday",
       "Remains or traces of ancient life",
-      "Living animals today",
-      "Planet names"
+      "Bones from an animal that died last week",
+      "A drawing of a dinosaur"
     ],
     "correct": "Remains or traces of ancient life",
     "fact": "Fossils are remains or traces of ancient plants and animals preserved in rock.",
@@ -1589,9 +1589,9 @@
     "type": "multiple",
     "options": [
       "Make food using sunlight",
-      "Hibernate",
-      "Melt ice",
-      "Swim"
+      "Give off carbon dioxide as their food",
+      "Take in oxygen to make sugar",
+      "Eat soil for food"
     ],
     "correct": "Make food using sunlight",
     "fact": "Photosynthesis is how green plants use sunlight to make food. They also give off oxygen.",
@@ -1604,10 +1604,10 @@
     "question": "Why do some animals hibernate?",
     "type": "multiple",
     "options": [
-      "To bake cookies",
       "To rest and save energy in cold months",
-      "To do homework",
-      "To practice soccer"
+      "To find a mate in the spring only",
+      "To hunt more food in the snow",
+      "To grow a new skeleton"
     ],
     "correct": "To rest and save energy in cold months",
     "fact": "Hibernation is a deep winter rest. Animals slow their bodies down to save energy when food is scarce and weather is cold.",
@@ -1617,16 +1617,16 @@
   },
   {
     "id": "g4-sci-123",
-    "question": "What do herbivores eat?",
+    "question": "Which of these animals is a herbivore?",
     "type": "multiple",
     "options": [
-      "Meat",
-      "Rocks",
-      "Sand",
-      "Plants"
+      "A cow",
+      "A lion",
+      "A hawk",
+      "A shark"
     ],
-    "correct": "Plants",
-    "fact": "Herbivores eat plants, not meat.",
+    "correct": "A cow",
+    "fact": "A cow eats plants, so it is a herbivore. A lion, a hawk, and a shark eat other animals.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1636,10 +1636,10 @@
     "question": "Reflection is light…",
     "type": "multiple",
     "options": [
-      "Stopping",
-      "Turning into gravity",
+      "Bending as it enters water",
+      "Passing through with no change",
       "Bouncing off a surface",
-      "Becoming a solid"
+      "Being absorbed by a dark object"
     ],
     "correct": "Bouncing off a surface",
     "fact": "Reflection is when light bounces off a surface like a mirror.",
@@ -1681,7 +1681,7 @@
   },
   {
     "id": "g4-sci-127",
-    "question": "Red Planet?",
+    "question": "Which planet is called the Red Planet?",
     "type": "multiple",
     "options": [
       "Mercury",
@@ -1697,16 +1697,16 @@
   },
   {
     "id": "g4-sci-128",
-    "question": "What is a habitat?",
+    "question": "Which place could be a frog's habitat?",
     "type": "multiple",
     "options": [
-      "A type of food",
-      "A weather app",
-      "A place where an animal lives",
-      "A school subject"
+      "A pond",
+      "A dry sand dune with no water",
+      "The dark side of the moon",
+      "A pool of lava"
     ],
-    "correct": "A place where an animal lives",
-    "fact": "A habitat is the place an animal or plant lives and finds food, water, shelter, and space. A pond is a frog’s habitat.",
+    "correct": "A pond",
+    "fact": "A habitat is where a living thing finds what it needs. A pond can be a frog's habitat.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -1716,9 +1716,9 @@
     "question": "Day and night happen because Earth does what?",
     "type": "multiple",
     "options": [
-      "Moves to the moon",
+      "Orbits the sun once a year",
       "Spins (rotates)",
-      "Turns into water",
+      "Moves closer to the sun at night",
       "Stops moving"
     ],
     "correct": "Spins (rotates)",
@@ -1729,16 +1729,16 @@
   },
   {
     "id": "g4-sci-131",
-    "question": "What do magnets stick to?",
+    "question": "Why does a magnet stick to a steel refrigerator door?",
     "type": "multiple",
     "options": [
-      "Blocks of wood",
-      "Many metal objects (like iron)",
-      "Sheets of paper",
-      "Clear glass"
+      "Steel contains iron",
+      "Steel is aluminum",
+      "Steel is copper",
+      "Steel is gold"
     ],
-    "correct": "Many metal objects (like iron)",
-    "fact": "Magnets strongly attract iron, nickel, and cobalt — and steels that contain iron. They do not stick to most wood, plastic, or aluminum.",
+    "correct": "Steel contains iron",
+    "fact": "A magnet sticks to a steel door because steel contains iron.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -1764,10 +1764,10 @@
     "question": "Why do we see a shadow?",
     "type": "multiple",
     "options": [
-      "Shadows make their own light",
+      "The object gives off darkness",
       "Light is blocked by something",
-      "Shadows happen underwater",
-      "Shadows are wet"
+      "Light bends around every object with no dark spot",
+      "The sun turns off behind you"
     ],
     "correct": "Light is blocked by something",
     "fact": "Light travels in straight lines. When something blocks those rays, the area behind it stays dark — a shadow.",
@@ -1781,12 +1781,12 @@
     "type": "multiple",
     "options": [
       "Down",
-      "A gill",
-      "A root",
-      "A fault"
+      "Fur",
+      "Scales",
+      "Hair"
     ],
     "correct": "Down",
-    "fact": "Down is a kind of feather. Birds are the only animals with feathers.",
+    "fact": "Down is a kind of feather. Fur, scales, and hair are not feathers.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "living"
@@ -1797,12 +1797,12 @@
     "type": "multiple",
     "options": [
       "The Sahara",
-      "The moon",
-      "A rainforest",
-      "A swamp"
+      "Antarctica",
+      "The Gobi",
+      "The Mojave"
     ],
     "correct": "The Sahara",
-    "fact": "The Sahara is the largest hot desert in the world.",
+    "fact": "The Sahara is the largest hot desert in the world. Antarctica is a larger cold desert. The Gobi and the Mojave are smaller.",
     "difficulty": 3,
     "tier": "onlevel",
     "category": "earth"
@@ -1828,10 +1828,10 @@
     "question": "Sedimentary rocks often form from…",
     "type": "multiple",
     "options": [
+      "Cooled lava",
       "Layers of sediment",
-      "pure lava instantly",
-      "metal melting",
-      "cloud vapor"
+      "Melted rock that cools underground",
+      "Heat and pressure on old rock"
     ],
     "correct": "Layers of sediment",
     "fact": "Sedimentary rocks often form when layers of sediment are pressed together over time.",
@@ -1861,9 +1861,9 @@
     "type": "multiple",
     "options": [
       "Nitrogen",
-      "Iron",
-      "Marble",
-      "Granite"
+      "Chlorine",
+      "Fluorine",
+      "Bromine gas"
     ],
     "correct": "Nitrogen",
     "fact": "Air is made of oxygen, nitrogen, and other gases.",
@@ -1876,9 +1876,9 @@
     "question": "Metamorphic rock forms when…",
     "type": "multiple",
     "options": [
-      "Snow piles up",
-      "Wind paints the surface",
-      "Lava cools in the ocean",
+      "Layers of sediment get pressed",
+      "Melted rock cools and hardens",
+      "Wind piles sand into dunes",
       "Heat and pressure change existing rock"
     ],
     "correct": "Heat and pressure change existing rock",
@@ -1889,32 +1889,32 @@
   },
   {
     "id": "g4-sci-fill002",
-    "question": "The water cycle’s condensation is when…",
+    "question": "Dew on cool morning grass is an example of what?",
     "type": "multiple",
     "options": [
-      "Water vapor cools and becomes liquid droplets",
-      "Ice turns straight into gas",
-      "Rivers stop flowing",
-      "Salt disappears"
+      "Condensation",
+      "Evaporation",
+      "Precipitation",
+      "Freezing"
     ],
-    "correct": "Water vapor cools and becomes liquid droplets",
-    "fact": "Cool air cannot hold as much vapor, so the vapor becomes cloud droplets — condensation.",
+    "correct": "Condensation",
+    "fact": "Dew forms when water vapor in the air cools and becomes liquid on the grass. That is condensation.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "g4-sci-fill003",
-    "question": "A producer in a food chain is usually a…",
+    "question": "Which living thing is a producer?",
     "type": "multiple",
     "options": [
-      "Plant that makes its own food",
-      "Wolf that chases deer",
-      "Hawk that hunts",
-      "Mushroom that decomposes"
+      "Grass",
+      "A wolf",
+      "A hawk",
+      "A mushroom"
     ],
-    "correct": "Plant that makes its own food",
-    "fact": "A producer in a food chain is usually a plant that makes its own food.",
+    "correct": "Grass",
+    "fact": "Grass makes its own food, so it is a producer. A wolf and a hawk eat other animals. A mushroom breaks down dead material.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -1937,16 +1937,16 @@
   },
   {
     "id": "g4-sci-fill005",
-    "question": "Which planet is known as the Red Planet?",
+    "question": "Mars is which planet from the sun?",
     "type": "multiple",
     "options": [
-      "Jupiter",
-      "Mars",
-      "Venus",
-      "Mercury"
+      "The fourth",
+      "The first",
+      "The third",
+      "The eighth"
     ],
-    "correct": "Mars",
-    "fact": "Mars looks reddish because of iron oxide (rust) in its soil and dust.",
+    "correct": "The fourth",
+    "fact": "Mars is the fourth planet from the sun. Mercury is the first, Earth is the third, and Neptune is the eighth.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -1957,9 +1957,9 @@
     "type": "multiple",
     "options": [
       "Sedimentary rock",
-      "Only ice",
-      "Only feathers",
-      "Only clouds"
+      "Granite",
+      "Marble",
+      "Obsidian"
     ],
     "correct": "Sedimentary rock",
     "fact": "Fossils are found in sedimentary rock that has hardened.",
@@ -1988,10 +1988,10 @@
     "question": "Weathering is different from erosion because weathering…",
     "type": "multiple",
     "options": [
-      "Is rain",
-      "Happens in space",
+      "Is the same thing as erosion",
+      "Carries the pieces away but does not break the rock",
       "Breaks rock in place; erosion carries the pieces away",
-      "Creates new planets"
+      "Melts rock into lava"
     ],
     "correct": "Breaks rock in place; erosion carries the pieces away",
     "fact": "Weathering cracks and crumbles rock. Erosion is the moving of those bits by water, wind, or ice.",
@@ -2004,9 +2004,9 @@
     "question": "A circuit must be ___ for a bulb to light.",
     "type": "multiple",
     "options": [
-      "Buried underground",
-      "Open at every wire",
-      "Made of wood",
+      "Open",
+      "Made of rubber wire",
+      "Connected to a magnet instead of a cell",
       "Closed (a complete loop)"
     ],
     "correct": "Closed (a complete loop)",
@@ -2017,48 +2017,48 @@
   },
   {
     "id": "g4-sci-fill010",
-    "question": "Which of these is a simple machine?",
+    "question": "Which simple machine is a bar that turns on a fulcrum?",
     "type": "multiple",
     "options": [
       "A lever",
-      "A cloud",
-      "A petal",
-      "A moon phase"
+      "A pulley",
+      "A screw",
+      "An inclined plane"
     ],
     "correct": "A lever",
-    "fact": "A lever is a simple machine. It can help overcome weight.",
+    "fact": "A lever is a bar that turns on a fulcrum. It can help lift a load.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
   },
   {
     "id": "g4-sci-fill011",
-    "question": "The atmosphere is…",
+    "question": "Which two gases make up most of Earth's air?",
     "type": "multiple",
     "options": [
-      "The Moon’s shadow",
-      "The layer of gases surrounding Earth",
-      "Earth’s solid iron core",
-      "The ocean floor"
+      "Nitrogen and oxygen",
+      "Oxygen and helium",
+      "Carbon dioxide and helium",
+      "Hydrogen and chlorine"
     ],
-    "correct": "The layer of gases surrounding Earth",
-    "fact": "Air is a mixture of gases (mostly nitrogen and oxygen) held by gravity. That mix is the atmosphere.",
+    "correct": "Nitrogen and oxygen",
+    "fact": "Air is mostly nitrogen and oxygen, with smaller amounts of other gases.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
   },
   {
     "id": "g4-sci-fill012",
-    "question": "Camouflage helps an animal…",
+    "question": "An insect that looks like a green leaf is using what?",
     "type": "multiple",
     "options": [
-      "Change the seasons",
-      "Create its own sunlight",
-      "Blend into its surroundings to hide",
-      "Stop needing food"
+      "Camouflage",
+      "Hibernation",
+      "Migration",
+      "Metamorphosis"
     ],
-    "correct": "Blend into its surroundings to hide",
-    "fact": "Color and pattern that match the habitat make it harder for predators — or prey — to see the animal.",
+    "correct": "Camouflage",
+    "fact": "Matching a leaf's color and shape helps an insect hide. That is camouflage.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -2081,16 +2081,16 @@
   },
   {
     "id": "g4-sci-fill014",
-    "question": "Earth’s seasons are caused mainly by…",
+    "question": "What season is it in a hemisphere tilted toward the sun?",
     "type": "multiple",
     "options": [
-      "The Moon blocking the Sun each month",
-      "Earth moving closer in summer",
-      "Clouds turning off the Sun",
-      "Earth’s tilted axis as it orbits the Sun"
+      "Summer",
+      "Winter",
+      "Spring at the same time everywhere",
+      "Fall at the same time everywhere"
     ],
-    "correct": "Earth’s tilted axis as it orbits the Sun",
-    "fact": "The axis tilt (about 23.5°) means one hemisphere leans toward the Sun and gets more direct light — summer.",
+    "correct": "Summer",
+    "fact": "The hemisphere tilted toward the sun gets more direct light and has summer.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -2101,9 +2101,9 @@
     "type": "multiple",
     "options": [
       "Producer",
-      "Top predator",
-      "Rock",
-      "Cloud"
+      "Consumer",
+      "Decomposer",
+      "Top predator"
     ],
     "correct": "Producer",
     "fact": "Energy enters as sunlight captured by producers. Without that first step, the chain has no energy to pass on.",
@@ -2113,16 +2113,16 @@
   },
   {
     "id": "g4-sci-fill016",
-    "question": "Magnets attract objects that contain…",
+    "question": "A compass needle points north because Earth acts like what?",
     "type": "multiple",
     "options": [
-      "Iron (or nickel or cobalt)",
-      "Most plastics",
-      "Glass",
-      "Wood"
+      "A giant magnet",
+      "A giant battery",
+      "A giant lamp",
+      "A giant engine"
     ],
-    "correct": "Iron (or nickel or cobalt)",
-    "fact": "Magnetic force pulls on certain metals, especially iron. That is why a magnet sticks to a steel fridge, not a wooden door.",
+    "correct": "A giant magnet",
+    "fact": "Earth acts like a giant magnet. That is why a compass needle points north.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "matter"
@@ -2133,9 +2133,9 @@
     "type": "multiple",
     "options": [
       "An inside skeleton",
-      "No skeleton",
-      "Only feathers",
-      "Only bark"
+      "An outside skeleton",
+      "No skeleton at all",
+      "A shell with no bones"
     ],
     "correct": "An inside skeleton",
     "fact": "A vertebrate has a backbone and an inside skeleton.",
@@ -2193,16 +2193,16 @@
   },
   {
     "id": "g4-sci-fill021",
-    "question": "A hypothesis should be…",
+    "question": "What should you do with a hypothesis?",
     "type": "multiple",
     "options": [
-      "A wild insult",
-      "Impossible to check",
-      "Testable",
-      "Already the conclusion"
+      "Test it",
+      "Believe it with no test",
+      "Hide the results",
+      "Skip the experiment"
     ],
-    "correct": "Testable",
-    "fact": "A hypothesis should be testable.",
+    "correct": "Test it",
+    "fact": "A hypothesis should be tested. Scientists change their minds when the test says they were wrong.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "living"
@@ -2213,9 +2213,9 @@
     "type": "multiple",
     "options": [
       "A gizzard",
-      "A barometer",
-      "A magnet",
-      "A moon"
+      "A feather",
+      "A wing",
+      "A tail"
     ],
     "correct": "A gizzard",
     "fact": "A gizzard helps a bird break up its food.",
@@ -2262,8 +2262,8 @@
     "options": [
       "Earth",
       "Mars",
-      "A comet",
-      "The ocean floor"
+      "Venus",
+      "Jupiter"
     ],
     "correct": "Earth",
     "fact": "The moon orbits Earth. Earth and the moon together orbit the sun.",
@@ -2289,48 +2289,48 @@
   },
   {
     "id": "grade4-science-earth-047",
-    "question": "The sun is which kind of object?",
+    "question": "Why does the sun look bigger and brighter than other stars?",
     "type": "multiple",
     "options": [
-      "A star",
-      "A planet",
-      "A moon",
-      "A comet"
+      "It is much closer to Earth",
+      "It is the biggest star in the universe",
+      "It is the only star that makes light",
+      "It moves much closer every summer"
     ],
-    "correct": "A star",
-    "fact": "The sun is a star. It is much closer to Earth than the other stars, so it looks large and bright.",
+    "correct": "It is much closer to Earth",
+    "fact": "The sun is a star. It looks bigger and brighter than other stars because it is much closer to Earth.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "grade4-science-earth-048",
-    "question": "How many planets orbit our sun?",
+    "question": "Which of these is one of the eight planets?",
     "type": "multiple",
     "options": [
-      "8",
-      "5",
-      "9",
-      "12"
+      "Mars",
+      "Pluto",
+      "Ceres",
+      "Eris"
     ],
-    "correct": "8",
-    "fact": "Eight planets orbit our sun. Pluto is called a dwarf planet, not one of those eight.",
+    "correct": "Mars",
+    "fact": "Mars is one of the eight planets. Pluto, Ceres, and Eris are dwarf planets, not one of those eight.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
   },
   {
     "id": "grade4-science-earth-049",
-    "question": "Water turning into vapor and rising into the air is called what?",
+    "question": "Which change is evaporation?",
     "type": "multiple",
     "options": [
-      "Evaporation",
-      "Freezing",
-      "Erosion",
-      "Digestion"
+      "A puddle drying up",
+      "Ice melting into water",
+      "Clouds forming",
+      "Rain falling"
     ],
-    "correct": "Evaporation",
-    "fact": "Evaporation is water turning into vapor and rising into the air. Heat from the sun speeds it up.",
+    "correct": "A puddle drying up",
+    "fact": "Evaporation is liquid water turning into vapor. A puddle dries up when its water evaporates. Ice melting is not evaporation. Clouds form by condensation, and rain is precipitation.",
     "difficulty": 2,
     "tier": "onlevel",
     "category": "earth"
@@ -2342,8 +2342,8 @@
     "options": [
       "Condensation",
       "Evaporation",
-      "Eruption",
-      "Photosynthesis"
+      "Precipitation",
+      "Freezing"
     ],
     "correct": "Condensation",
     "fact": "Condensation happens when water vapor cools and becomes tiny droplets. Those droplets make clouds.",
@@ -2357,9 +2357,9 @@
     "type": "multiple",
     "options": [
       "Solid",
+      "Liquid",
       "Gas",
-      "Light",
-      "Sound"
+      "Plasma"
     ],
     "correct": "Solid",
     "fact": "Ice is solid water. The particles are held in a firm shape until the ice melts.",
@@ -2374,8 +2374,8 @@
     "options": [
       "Liquid",
       "Solid",
-      "A shadow",
-      "A sound"
+      "Gas",
+      "Plasma"
     ],
     "correct": "Liquid",
     "fact": "Liquid water takes the shape of its container and can be poured. Ice is the solid form of the same substance.",
@@ -2390,8 +2390,8 @@
     "options": [
       "Gas",
       "Solid",
-      "A rock",
-      "A magnet"
+      "Liquid",
+      "Plasma"
     ],
     "correct": "Gas",
     "fact": "Water vapor is water in the gas state, and it is invisible. The white cloud above a kettle is tiny liquid droplets that formed when that vapor cooled.",
@@ -2405,9 +2405,9 @@
     "type": "multiple",
     "options": [
       "A liquid",
-      "A sound",
-      "A shadow",
-      "A direction on a map"
+      "A gas",
+      "The same solid",
+      "A plasma"
     ],
     "correct": "A liquid",
     "fact": "Melting changes a solid into a liquid. Ice melting into water is a common example.",
@@ -2421,9 +2421,9 @@
     "type": "multiple",
     "options": [
       "A solid",
-      "A sound",
-      "A shadow",
-      "A map symbol"
+      "A gas",
+      "The same liquid",
+      "A plasma"
     ],
     "correct": "A solid",
     "fact": "Freezing changes a liquid into a solid. Water left below its freezing point becomes ice.",
