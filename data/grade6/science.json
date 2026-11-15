@@ -2193,15 +2193,15 @@
   },
   {
     "id": "g6-scie-n121",
-    "question": "According to the Bible, who created the universe?",
+    "question": "According to Genesis 1:1, what did God create in the beginning?",
     "type": "multiple",
     "options": [
-      "God",
-      "The Moon",
-      "A comet",
-      "A volcano"
+      "The heavens and the earth",
+      "Only the Moon",
+      "Only a comet",
+      "Only a volcano"
     ],
-    "correct": "God",
+    "correct": "The heavens and the earth",
     "fact": "Genesis 1:1 (ESV) says, \"In the beginning, God created the heavens and the earth.\"",
     "difficulty": 3,
     "tier": "onlevel",
