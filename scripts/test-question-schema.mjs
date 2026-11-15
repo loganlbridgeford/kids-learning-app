@@ -185,6 +185,12 @@ for (const rel of [...school, ...bible].sort()) {
     }
 
     if (rel.startsWith(`data${path.sep}grade6${path.sep}`)) {
+      if (rel.endsWith(`${path.sep}science.json`)) {
+        assert(
+          String(question.correct).trim().toLowerCase() !== 'god',
+          `${rel} ${id} keys God as the science answer`,
+        );
+      }
       const placeholders = new Set([
         'a song',
         'a shoe',
