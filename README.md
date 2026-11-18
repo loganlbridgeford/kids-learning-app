@@ -15,7 +15,7 @@ Open `http://127.0.0.1:47321/`.
 1. Read the story.
 2. Press **Continue**.
 3. On the call, press **Continue**. The servant stands, then the watch starts.
-4. Tap a shadow to block it. A swipe that ends on a shadow does the same. Tap as the shadow meets the ring to parry.
+4. Hold the stick to move the servant around Daniel. Press **Block** when a shadow is in front of him. Press **Block** as the shadow meets the ring to parry.
 5. Keep Daniel's bar above empty until the timer hits `0:00`.
 
 The round lasts 75 seconds. Add `?t=` and a number of seconds to shorten it. `http://127.0.0.1:47321/?t=10` runs a 10 second watch. A missing or invalid `t` stays at 75 seconds.
