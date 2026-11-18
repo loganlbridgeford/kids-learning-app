@@ -273,6 +273,12 @@ for (const rel of [...school, ...bible].sort()) {
           assert(!['A shoe', 'A hat', 'A cup'].includes(option), `${rel} ${id} offers ${JSON.stringify(option)}`);
         }
       }
+      if (rel.endsWith(`${path.sep}english.json`) && id === 'prek-eng-001') {
+        assert(question.question === 'Which choice is the best sentence?', `${rel} ${id} no longer asks which choice is the best sentence`);
+        assert(!/describing sentence/i.test(question.fact), `${rel} ${id} fact still explains a describing sentence`);
+        assert(question.fact.includes('The small dog barked.'), `${rel} ${id} fact does not name the sentence`);
+        assert(/whole sentence/i.test(question.fact), `${rel} ${id} fact does not say it is a whole sentence`);
+      }
     }
 
     if (rel.startsWith(`data${path.sep}grade3${path.sep}`)) {
