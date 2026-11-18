@@ -262,7 +262,7 @@
       <div id="stick" aria-label="Steer the servant">
         <div id="stick-knob"></div>
       </div>
-      <p id="hint">Steer with the stick. Press Block in front of a shadow. Press as it meets the ring to parry.</p>
+      <p id="hint">Move with the stick. Press Block in front of a shadow. Press at the edge of his reach to parry.</p>
       <button id="action" type="button">Block</button>
     </div>
   </div>
@@ -290,6 +290,10 @@ const timerEl = document.getElementById("timer");
 const scoreEl = document.getElementById("score");
 
 const view = { w: 1, h: 1, cx: 0, cy: 0, ring: 100, band: 46, hurt: 36 };
+const REACH = 112;
+const PARRY_EDGE = 26;
+const DANIEL_GAP = 46;
+const KNIGHT_MARGIN = 18;
 
 function readDuration() {
   const raw = new URLSearchParams(location.search).get("t");
@@ -308,8 +312,11 @@ const game = {
   score: 0,
   blocks: 0,
   parries: 0,
-  knight: -Math.PI / 2,
-  aim: -Math.PI / 2,
+  kx: 0,
+  ky: 0,
+  facing: -Math.PI / 2,
+  moving: false,
+  thrust: 0,
   wisps: [],
   motes: [],
   spawnIn: 0.4,
@@ -324,8 +331,11 @@ const game = {
   pose: 0,
   stickHeld: false,
   actionDown: 0,
-  viewRing: 100,
-  viewBand: 46,
+  viewCx: 0,
+  viewCy: 0,
+  paceShadow: 42,
+  paceKnight: 100,
+  paceMul: 1,
 };
 const stickPtrs = new Map();
 const actionPtrs = new Set();
@@ -375,10 +385,10 @@ function fit() {
   view.cx = r.width / 2;
   view.cy = r.height * 0.48;
   view.ring = Math.max(78, Math.min(r.width, r.height) * 0.27);
-  view.band = 46;
   view.hurt = 34;
-  game.viewRing = view.ring;
-  game.viewBand = view.band;
+  game.viewCx = view.cx;
+  game.viewCy = view.cy;
+  if (game.screen === "fight") clampKnight();
 }
 
 function applyScreen(screen) {
@@ -396,9 +406,9 @@ function applyScreen(screen) {
     game.pose = 0;
     game.riseStart = 0;
   }
-  if (screen === "fight") startFight();
   stage.offsetHeight;
   fit();
+  if (screen === "fight") startFight();
   syncHud();
 }
 
@@ -411,11 +421,18 @@ function startFight() {
   game.parries = 0;
   game.wisps = [];
   game.motes = [];
-  game.spawnIn = 0.35;
+  game.spawnIn = 0.45;
   game.nextId = 1;
   game.seed = 1;
-  game.knight = -Math.PI / 2;
-  game.aim = -Math.PI / 2;
+  game.facing = -Math.PI / 2;
+  game.moving = false;
+  game.thrust = 0;
+  game.kx = view.cx;
+  game.ky = view.cy - (DANIEL_GAP + 8);
+  game.reach = REACH;
+  game.parryEdge = PARRY_EDGE;
+  game.gap = DANIEL_GAP;
+  clampKnight();
   game.flash = 0;
   game.flashKind = "";
   game.hurt = 0;
@@ -456,14 +473,21 @@ function placeWisp(w) {
 
 function watchPace() {
   const u = Math.min(1, game.elapsed / game.duration);
-  return {
-    every: 1.2 - u * 0.68,
-    travel: 1.75 - u * 0.6,
+  const mul = 1 + u * 0.7;
+  const pace = {
+    every: 2.35 / mul,
+    shadow: 38 * mul,
+    knight: 100 * mul,
+    mul,
   };
+  game.paceShadow = pace.shadow;
+  game.paceKnight = pace.knight;
+  game.paceMul = pace.mul;
+  return pace;
 }
 
-function spawnWisp(travel) {
-  if (game.wisps.length >= 5) return;
+function spawnWisp() {
+  if (game.wisps.length >= 4) return;
   const heading = rand() * Math.PI * 2;
   const dist = edgeDist(heading);
   const w = {
@@ -471,7 +495,6 @@ function spawnWisp(travel) {
     heading,
     base: dist,
     phase: rand() * Math.PI * 2,
-    speed: Math.max(40, (dist - view.hurt) / travel),
     x: 0,
     y: 0,
     dist,
@@ -498,20 +521,28 @@ function burst(x, y, color) {
 
 function nearestWisp(angle) {
   let best = null;
+  let bestDist = REACH + 1;
   for (const w of game.wisps) {
-    if (Math.abs(angDiff(w.angle, angle)) >= 0.72) continue;
-    if (w.dist < view.ring - view.band) continue;
-    if (!best || w.dist < best.dist) best = w;
+    const dx = w.x - game.kx;
+    const dy = w.y - game.ky;
+    const dist = Math.hypot(dx, dy);
+    if (dist > REACH || dist >= bestDist) continue;
+    const aim = Math.atan2(dy, dx);
+    if (Math.abs(angDiff(aim, angle)) >= 0.9) continue;
+    best = w;
+    bestDist = dist;
   }
-  return best;
+  if (!best) return null;
+  return { w: best, dist: bestDist };
 }
 
 function strike(angle) {
   if (game.screen !== "fight") return;
-  const w = nearestWisp(angle);
-  if (!w) return;
+  const hit = nearestWisp(angle);
+  if (!hit) return;
+  const w = hit.w;
   game.wisps = game.wisps.filter((item) => item.id !== w.id);
-  const parry = Math.abs(w.dist - view.ring) <= view.band;
+  const parry = hit.dist >= REACH - PARRY_EDGE;
   if (parry) {
     game.score += 250;
     game.parries += 1;
@@ -551,8 +582,14 @@ function steerFromPoint(clientX, clientY) {
   const max = 36;
   const scale = dist > max ? max / dist : 1;
   knob.style.transform = "translate(" + (dx * scale) + "px, " + (dy * scale) + "px)";
-  if (dist < 16) return;
-  game.aim = Math.atan2(dy, dx);
+  if (dist < 16) {
+    game.moving = false;
+    game.thrust = 0;
+    return;
+  }
+  game.moving = true;
+  game.facing = Math.atan2(dy, dx);
+  game.thrust = Math.min(1, (dist - 16) / 20);
 }
 
 function holdPointer(el, e) {
@@ -580,6 +617,8 @@ function onStickUp(e) {
   stickPtrs.delete(e.pointerId);
   syncInputs();
   if (stickPtrs.size === 0) {
+    game.moving = false;
+    game.thrust = 0;
     knob.style.transform = "translate(0px, 0px)";
     return;
   }
@@ -594,7 +633,7 @@ function onActionDown(e) {
   if (actionPtrs.has(e.pointerId)) return;
   actionPtrs.add(e.pointerId);
   syncInputs();
-  strike(game.knight);
+  strike(game.facing);
 }
 
 function onActionUp(e) {
@@ -603,22 +642,37 @@ function onActionUp(e) {
   syncInputs();
 }
 
+function clampKnight() {
+  const m = KNIGHT_MARGIN;
+  game.kx = Math.max(m, Math.min(view.w - m, game.kx));
+  game.ky = Math.max(m, Math.min(view.h - m, game.ky));
+  const dx = game.kx - view.cx;
+  const dy = game.ky - view.cy;
+  const dist = Math.hypot(dx, dy);
+  if (dist >= DANIEL_GAP) return;
+  const nx = dist > 0.001 ? dx / dist : 0;
+  const ny = dist > 0.001 ? dy / dist : -1;
+  game.kx = view.cx + nx * DANIEL_GAP;
+  game.ky = view.cy + ny * DANIEL_GAP;
+}
+
 function moveKnight(dt) {
-  const d = angDiff(game.aim, game.knight);
-  const step = 7.5 * dt;
-  if (Math.abs(d) <= step) game.knight = game.aim;
-  else game.knight += Math.sign(d) * step;
+  if (!game.moving || game.thrust <= 0) return;
+  const speed = game.paceKnight * game.thrust;
+  game.kx += Math.cos(game.facing) * speed * dt;
+  game.ky += Math.sin(game.facing) * speed * dt;
+  clampKnight();
 }
 
 function moveWisps(dt) {
   const next = [];
   for (const w of game.wisps) {
-    w.base -= w.speed * dt;
+    w.base -= game.paceShadow * dt;
     placeWisp(w);
     if (w.dist < view.hurt) {
       game.hp = Math.max(0, game.hp - 34);
       game.hurt = 1;
-      toast("Past the ring", "block");
+      toast("Got through", "block");
       burst(view.cx, view.cy, "#2a2038");
       continue;
     }
@@ -672,7 +726,7 @@ function update(dt, now) {
   const pace = watchPace();
   game.spawnIn -= dt;
   if (game.spawnIn <= 0) {
-    spawnWisp(pace.travel);
+    spawnWisp();
     game.spawnIn = pace.every;
   }
   moveWisps(dt);
@@ -823,11 +877,9 @@ function drawDaniel() {
 }
 
 function drawGuard() {
-  const x = view.cx + Math.cos(game.knight) * view.ring;
-  const y = view.cy + Math.sin(game.knight) * view.ring;
   ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(game.knight);
+  ctx.translate(game.kx, game.ky);
+  ctx.rotate(game.facing);
   ctx.fillStyle = "#3e5c74";
   ctx.beginPath();
   ctx.ellipse(-2, 0, 11, 15, 0, 0, Math.PI * 2);
@@ -877,25 +929,23 @@ function drawWisp(w, now) {
 function drawRing() {
   ctx.beginPath();
   ctx.arc(view.cx, view.cy, view.ring, 0, Math.PI * 2);
-  ctx.strokeStyle = "rgba(228, 211, 180, 0.55)";
+  ctx.strokeStyle = "rgba(228, 211, 180, 0.28)";
   ctx.lineWidth = 2;
   ctx.stroke();
-  if (game.flashKind === "parry" && game.flash > 0) {
-    ctx.beginPath();
-    ctx.arc(view.cx, view.cy, view.ring, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(242, 212, 138, " + game.flash + ")";
-    ctx.lineWidth = 8;
-    ctx.stroke();
-  }
 }
 
 function drawSwing() {
   if (game.flash <= 0) return;
-  const x = view.cx + Math.cos(game.knight) * view.ring;
-  const y = view.cy + Math.sin(game.knight) * view.ring;
+  if (game.flashKind === "parry") {
+    ctx.beginPath();
+    ctx.arc(game.kx, game.ky, REACH, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(242, 212, 138, " + game.flash + ")";
+    ctx.lineWidth = 6;
+    ctx.stroke();
+  }
   ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(game.knight);
+  ctx.translate(game.kx, game.ky);
+  ctx.rotate(game.facing);
   ctx.globalAlpha = game.flash;
   ctx.strokeStyle = game.flashKind === "parry" ? "#f2d48a" : "#d7e2ea";
   ctx.lineWidth = game.flashKind === "parry" ? 6 : 4;
