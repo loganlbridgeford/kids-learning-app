@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Daniel in the Lions' Den</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #241c16;
+    --parchment: #f4ead2;
+    --clay: #8c3d2f;
+    --night: #100e0c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    overflow: hidden;
+    background: #07080c;
+    display: flex;
+    justify-content: center;
+    font-family: Georgia, "Palatino Linotype", Palatino, serif;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #app {
+    width: min(100vw, 480px);
+    height: 100vh;
+    height: 100dvh;
+    position: relative;
+    background: var(--night);
+  }
+  [hidden] { display: none !important; }
+  button {
+    font: 700 18px system-ui, sans-serif;
+    min-height: 52px;
+    border: 0;
+    border-radius: 14px;
+    width: 100%;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 3px solid #f2d48a; outline-offset: 2px; }
+  #story {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 16px 14px;
+    background: radial-gradient(ellipse at 50% 0%, #3c3428 0%, #14110e 58%);
+  }
+  .sheet {
+    flex: 1;
+    overflow: auto;
+    background: var(--parchment);
+    color: var(--ink);
+    border-radius: 18px 18px 10px 10px;
+    padding: 8px 14px 4px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  }
+  .arch { display: flex; justify-content: center; }
+  .arch span {
+    width: 72px;
+    height: 28px;
+    border: 6px solid #8a6238;
+    border-bottom: 0;
+    border-radius: 36px 36px 0 0;
+  }
+  .kicker {
+    margin: 4px 0 0;
+    text-align: center;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font: 600 12px system-ui, sans-serif;
+    color: #6d5646;
+  }
+  h1 {
+    margin: 2px 0 8px;
+    text-align: center;
+    font-size: 24px;
+    line-height: 1.15;
+  }
+  .sheet p { margin: 0 0 8px; font-size: 16px; line-height: 1.32; }
+  #continue-story { margin-top: 12px; background: var(--clay); color: #fff8ee; }
+  #stage { position: relative; height: 100%; background: var(--night); }
+  #view { width: 100%; height: 100%; display: block; touch-action: none; }
+  #hud {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 2;
+    padding: 10px 12px 0;
+    pointer-events: none;
+    color: #f6efe2;
+    font-family: system-ui, sans-serif;
+  }
+  .hud-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .hp { flex: 1; }
+  .hp-top { display: flex; justify-content: space-between; font: 700 14px system-ui, sans-serif; }
+  .hp-track {
+    margin-top: 4px;
+    height: 14px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #241e18;
+    border: 2px solid #e4d3b4;
+  }
+  #health-fill { height: 100%; width: 100%; background: #7d9a62; }
+  #timer { font: 800 30px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .timer-caption { display: block; text-align: right; font: 600 11px system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+  #role, #score-line { margin: 6px 0 0; font: 600 13px system-ui, sans-serif; }
+  #hint {
+    position: absolute;
+    left: 12px; right: 12px; bottom: 10px;
+    z-index: 2;
+    margin: 0;
+    text-align: center;
+    color: #f6efe2;
+    font: 600 14px/1.3 system-ui, sans-serif;
+    text-shadow: 0 1px 2px #000;
+    pointer-events: none;
+  }
+  #toast {
+    position: absolute;
+    top: 30%;
+    left: 0; right: 0;
+    z-index: 3;
+    text-align: center;
+    font: 800 44px Georgia, serif;
+    color: #f2d48a;
+    text-shadow: 0 3px 0 #1a1208;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .sheet-card {
+    position: absolute;
+    left: 12px; right: 12px; bottom: 12px;
+    z-index: 4;
+    background: var(--parchment);
+    color: var(--ink);
+    border-radius: 16px;
+    padding: 14px 14px 12px;
+    max-height: 46%;
+    overflow: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+  .sheet-card h2 { margin: 0 0 8px; font-size: 22px; }
+  .sheet-card p { margin: 0 0 8px; font-size: 16.5px; line-height: 1.35; }
+  .cite { font: 600 12px system-ui, sans-serif; color: #6d5646; }
+  #continue-call, #retry, #replay-win, #replay-lose { margin-top: 8px; }
+  #continue-call, #retry, #replay-win { background: var(--clay); color: #fff8ee; }
+  #replay-lose { background: #e7d7b8; color: var(--ink); }
+  #win { max-height: 58%; }
+</style>
+</head>
+<body>
+<main id="app" data-screen="story">
+  <section id="story">
+    <div class="sheet">
+      <div class="arch" aria-hidden="true"><span></span></div>
+      <p class="kicker">Daniel 6</p>
+      <h1>Daniel in the Lions' Den</h1>
+      <p>King Darius made Daniel one of the high officials over the kingdom. Daniel was trustworthy, and the king planned to set him over the whole kingdom. The other high officials and the satraps looked for something wrong with Daniel. They found nothing. So they made a plan about the law of his God.</p>
+      <p>They asked the king to sign a decree. For thirty days, anyone who prayed to any god or person except the king would be thrown into a den of lions. King Darius signed it. The law of the Medes and Persians could not be changed.</p>
+      <p>Daniel knew the decree was signed. He went home anyway. He opened his windows toward Jerusalem, knelt down, and prayed. He gave thanks three times a day, just as he had always done. The officials found him praying and told the king.</p>
+      <p>The king was distressed. He tried until sunset to save Daniel, but the law stood. Daniel was put into the den. A stone was laid over the mouth of the den, and the king sealed it with his signet. That night the king ate nothing, and sleep left him.</p>
+      <p>At dawn the king hurried to the den. Daniel answered, "My God sent his angel and shut the lions' mouths." Daniel was lifted out. No harm was found on him, because he had trusted in his God.</p>
+    </div>
+    <button id="continue-story" type="button">Continue</button>
+  </section>
+  <div id="stage" hidden>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <div class="hud-row">
+        <div class="hp">
+          <div class="hp-top"><span>Daniel</span><span id="hp">100</span></div>
+          <div class="hp-track"><div id="health-fill"></div></div>
+        </div>
+        <div>
+          <span id="timer">1:15</span>
+          <span class="timer-caption">left</span>
+        </div>
+      </div>
+      <p id="role">Servant on watch</p>
+      <p id="score-line">Score <span id="score">0</span></p>
+    </div>
+    <p id="hint" hidden>Tap a shadow to block it. Tap when it meets the ring to parry.</p>
+    <div id="toast" aria-live="polite"></div>
+    <div id="call-ui" class="sheet-card">
+      <h2>The servant kneels</h2>
+      <p>Stand watch and protect Daniel through the night. Keep the darkness away while he prays.</p>
+      <p>You are a servant. God is the one who delivers him.</p>
+      <button id="continue-call" type="button">Continue</button>
+    </div>
+    <div id="win" class="sheet-card" hidden>
+      <h2>Dawn</h2>
+      <p id="win-verse">My God sent his angel and shut the lions' mouths, and they have not harmed me.</p>
+      <p class="cite">Daniel 6:22</p>
+      <p>Daniel was taken up out of the den, and no kind of harm was found on him, because he had trusted in his God.</p>
+      <p class="cite">Daniel 6:23</p>
+      <p>The servant only stood watch. God delivered Daniel.</p>
+      <button id="replay-win" type="button">Replay from the story</button>
+    </div>
+    <div id="lose" class="sheet-card" hidden>
+      <h2>The watch failed</h2>
+      <p>The shadows got past you. Try the night again.</p>
+      <p>In the Bible story the lions did no harm, because Daniel trusted in his God.</p>
+      <button id="retry" type="button">Retry</button>
+      <button id="replay-lose" type="button">Replay from the story</button>
+    </div>
+  </div>
+</main>
+<script>
+"use strict";
+
+const app = document.getElementById("app");
+const storyEl = document.getElementById("story");
+const stage = document.getElementById("stage");
+const canvas = document.getElementById("view");
+const ctx = canvas.getContext("2d");
+const hud = document.getElementById("hud");
+const hint = document.getElementById("hint");
+const callUi = document.getElementById("call-ui");
+const winPanel = document.getElementById("win");
+const losePanel = document.getElementById("lose");
+const toastEl = document.getElementById("toast");
+const hpEl = document.getElementById("hp");
+const healthFill = document.getElementById("health-fill");
+const timerEl = document.getElementById("timer");
+const scoreEl = document.getElementById("score");
+
+const view = { w: 1, h: 1, cx: 0, cy: 0, ring: 100, band: 46, hurt: 36 };
+
+function readDuration() {
+  const raw = new URLSearchParams(location.search).get("t");
+  if (raw == null || raw === "") return 75;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n <= 0) return 75;
+  return Math.min(n, 600);
+}
+
+const game = {
+  screen: "story",
+  duration: readDuration(),
+  elapsed: 0,
+  left: 75,
+  hp: 100,
+  score: 0,
+  blocks: 0,
+  parries: 0,
+  knight: -Math.PI / 2,
+  aim: -Math.PI / 2,
+  wisps: [],
+  motes: [],
+  spawnIn: 0.4,
+  nextId: 1,
+  seed: 1,
+  flash: 0,
+  flashKind: "",
+  hurt: 0,
+  toastLife: 0,
+  rising: false,
+  riseStart: 0,
+  pose: 0,
+  ptr: null,
+  viewRing: 100,
+  viewBand: 46,
+};
+window.game = game;
+
+function rand() {
+  game.seed = (Math.imul(game.seed, 1664525) + 1013904223) >>> 0;
+  return game.seed / 4294967296;
+}
+
+function angDiff(a, b) {
+  return Math.atan2(Math.sin(a - b), Math.cos(a - b));
+}
+
+function fmt(seconds) {
+  const whole = Math.max(0, Math.ceil(seconds - 0.0001));
+  const m = Math.floor(whole / 60);
+  const s = whole % 60;
+  return m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+function syncHud() {
+  const hp = Math.max(0, Math.round(game.hp));
+  hpEl.textContent = String(hp);
+  healthFill.style.width = hp + "%";
+  healthFill.style.background = hp > 60 ? "#7d9a62" : hp > 30 ? "#c4893a" : "#a33b32";
+  timerEl.textContent = fmt(game.left);
+  scoreEl.textContent = String(game.score);
+}
+
+function toast(text, kind) {
+  game.toastLife = 0.9;
+  toastEl.textContent = text;
+  toastEl.style.opacity = "1";
+  toastEl.style.color = kind === "parry" ? "#f2d48a" : "#e7eef4";
+}
+
+function fit() {
+  const r = canvas.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(r.width * dpr);
+  canvas.height = Math.round(r.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  view.w = r.width;
+  view.h = r.height;
+  view.cx = r.width / 2;
+  view.cy = r.height * 0.48;
+  view.ring = Math.max(78, Math.min(r.width, r.height) * 0.27);
+  view.band = 46;
+  view.hurt = 34;
+  game.viewRing = view.ring;
+  game.viewBand = view.band;
+}
+
+function applyScreen(screen) {
+  game.screen = screen;
+  app.dataset.screen = screen;
+  storyEl.hidden = screen !== "story";
+  stage.hidden = screen === "story";
+  callUi.hidden = screen !== "call";
+  hud.hidden = screen === "story" || screen === "call";
+  hint.hidden = screen !== "fight";
+  winPanel.hidden = screen !== "win";
+  losePanel.hidden = screen !== "lose";
+  if (screen === "call") {
+    game.rising = false;
+    game.pose = 0;
+    game.riseStart = 0;
+  }
+  if (screen === "fight") startFight();
+  stage.offsetHeight;
+  fit();
+  syncHud();
+}
+
+function startFight() {
+  game.elapsed = 0;
+  game.left = game.duration;
+  game.hp = 100;
+  game.score = 0;
+  game.blocks = 0;
+  game.parries = 0;
+  game.wisps = [];
+  game.motes = [];
+  game.spawnIn = 0.35;
+  game.nextId = 1;
+  game.seed = 1;
+  game.knight = -Math.PI / 2;
+  game.aim = -Math.PI / 2;
+  game.flash = 0;
+  game.flashKind = "";
+  game.hurt = 0;
+  game.toastLife = 0;
+  toastEl.textContent = "";
+  toastEl.style.opacity = "0";
+  syncHud();
+}
+
+function beginRise() {
+  if (game.screen !== "call" || game.rising) return;
+  game.rising = true;
+  game.riseStart = performance.now();
+}
+
+function edgeDist(angle) {
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  let best = Infinity;
+  if (cos > 0.001) best = Math.min(best, (view.w - view.cx) / cos);
+  else if (cos < -0.001) best = Math.min(best, (0 - view.cx) / cos);
+  if (sin > 0.001) best = Math.min(best, (view.h - view.cy) / sin);
+  else if (sin < -0.001) best = Math.min(best, (0 - view.cy) / sin);
+  if (!Number.isFinite(best)) best = Math.min(view.w, view.h);
+  return best + 10;
+}
+
+function placeWisp(w) {
+  const off = Math.sin(w.base * 0.045 + w.phase) * 10;
+  const hx = Math.cos(w.heading);
+  const hy = Math.sin(w.heading);
+  w.x = view.cx + hx * w.base - hy * off;
+  w.y = view.cy + hy * w.base + hx * off;
+  w.dist = Math.hypot(w.x - view.cx, w.y - view.cy);
+  w.angle = Math.atan2(w.y - view.cy, w.x - view.cx);
+}
+
+function watchPace() {
+  const u = Math.min(1, game.elapsed / game.duration);
+  return {
+    every: 1.2 - u * 0.68,
+    travel: 1.75 - u * 0.6,
+  };
+}
+
+function spawnWisp(travel) {
+  if (game.wisps.length >= 5) return;
+  const heading = rand() * Math.PI * 2;
+  const dist = edgeDist(heading);
+  const w = {
+    id: game.nextId++,
+    heading,
+    base: dist,
+    phase: rand() * Math.PI * 2,
+    speed: Math.max(40, (dist - view.hurt) / travel),
+    x: 0,
+    y: 0,
+    dist,
+    angle: heading,
+  };
+  placeWisp(w);
+  game.wisps.push(w);
+}
+
+function burst(x, y, color) {
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    const s = 50 + (i % 3) * 24;
+    game.motes.push({
+      x, y,
+      vx: Math.cos(a) * s,
+      vy: Math.sin(a) * s,
+      life: 0.4,
+      color,
+    });
+  }
+  if (game.motes.length > 64) game.motes.splice(0, game.motes.length - 64);
+}
+
+function nearestWisp(angle) {
+  let best = null;
+  let bestDiff = 0.72;
+  for (const w of game.wisps) {
+    const d = Math.abs(angDiff(w.angle, angle));
+    if (d >= bestDiff) continue;
+    if (w.dist < view.ring - view.band) continue;
+    best = w;
+    bestDiff = d;
+  }
+  return best;
+}
+
+function strike(angle) {
+  if (game.screen !== "fight") return;
+  game.aim = angle;
+  const w = nearestWisp(angle);
+  if (!w) return;
+  game.wisps = game.wisps.filter((item) => item.id !== w.id);
+  const parry = Math.abs(w.dist - view.ring) <= view.band;
+  if (parry) {
+    game.score += 250;
+    game.parries += 1;
+    game.flashKind = "parry";
+    toast("Parry", "parry");
+    burst(w.x, w.y, "#f2d48a");
+  } else {
+    game.score += 100;
+    game.blocks += 1;
+    game.flashKind = "block";
+    toast("Block", "block");
+    burst(w.x, w.y, "#c9d5e0");
+  }
+  game.flash = 1;
+  syncHud();
+}
+
+function localPoint(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+
+function onPointerDown(e) {
+  if (game.screen !== "fight") return;
+  canvas.setPointerCapture(e.pointerId);
+  game.ptr = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+}
+
+function onPointerMove(e) {
+  const ptr = game.ptr;
+  if (!ptr || e.pointerId !== ptr.id) return;
+  if (Math.hypot(e.clientX - ptr.x, e.clientY - ptr.y) > 16) ptr.moved = true;
+}
+
+function onPointerUp(e) {
+  if (game.screen === "call") {
+    beginRise();
+    return;
+  }
+  if (game.screen !== "fight") {
+    game.ptr = null;
+    return;
+  }
+  const ptr = game.ptr;
+  const local = localPoint(e);
+  const tapAngle = Math.atan2(local.y - view.cy, local.x - view.cx);
+  let angle = tapAngle;
+  if (ptr && ptr.moved) {
+    const swipe = Math.atan2(e.clientY - ptr.y, e.clientX - ptr.x);
+    angle = nearestWisp(tapAngle) ? tapAngle : swipe;
+  }
+  game.ptr = null;
+  strike(angle);
+}
+
+function moveKnight(dt) {
+  const d = angDiff(game.aim, game.knight);
+  const step = 7.5 * dt;
+  if (Math.abs(d) <= step) game.knight = game.aim;
+  else game.knight += Math.sign(d) * step;
+}
+
+function moveWisps(dt) {
+  const next = [];
+  for (const w of game.wisps) {
+    w.base -= w.speed * dt;
+    placeWisp(w);
+    if (w.dist < view.hurt) {
+      game.hp = Math.max(0, game.hp - 34);
+      game.hurt = 1;
+      toast("Past the ring", "block");
+      burst(view.cx, view.cy, "#2a2038");
+      continue;
+    }
+    next.push(w);
+  }
+  game.wisps = next;
+}
+
+function decayFx(dt) {
+  game.flash = Math.max(0, game.flash - dt * 2.2);
+  game.hurt = Math.max(0, game.hurt - dt * 1.5);
+  if (game.toastLife > 0) {
+    game.toastLife = Math.max(0, game.toastLife - dt);
+    if (game.toastLife === 0) toastEl.style.opacity = "0";
+  }
+  const motes = [];
+  for (const m of game.motes) {
+    m.life -= dt;
+    if (m.life <= 0) continue;
+    m.x += m.vx * dt;
+    m.y += m.vy * dt;
+    motes.push(m);
+  }
+  game.motes = motes;
+}
+
+function endRound(screen) {
+  game.wisps = [];
+  game.toastLife = 0;
+  toastEl.textContent = "";
+  toastEl.style.opacity = "0";
+  syncHud();
+  applyScreen(screen);
+}
+
+function update(dt, now) {
+  if (game.screen === "call") {
+    if (game.rising) {
+      game.pose = Math.min(1, (now - game.riseStart) / 680);
+      if (game.pose >= 1) applyScreen("fight");
+    }
+    return;
+  }
+  if (game.screen !== "fight") {
+    decayFx(dt);
+    return;
+  }
+  game.elapsed += dt;
+  game.left = Math.max(0, game.duration - game.elapsed);
+  const pace = watchPace();
+  game.spawnIn -= dt;
+  if (game.spawnIn <= 0) {
+    spawnWisp(pace.travel);
+    game.spawnIn = pace.every;
+  }
+  moveWisps(dt);
+  moveKnight(dt);
+  decayFx(dt);
+  syncHud();
+  if (game.hp <= 0) {
+    endRound("lose");
+    return;
+  }
+  if (game.left <= 0) endRound("win");
+}
+
+function limb(a, b, width, color) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(a.x, a.y);
+  ctx.lineTo(b.x, b.y);
+  ctx.stroke();
+}
+
+function mix(a, b, t) {
+  return a + (b - a) * t;
+}
+
+function drawServant(pose) {
+  const t = pose;
+  const ground = view.h * 0.46;
+  ctx.save();
+  ctx.translate(view.cx, ground);
+  ctx.fillStyle = "rgba(0,0,0,0.28)";
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 72, 12, 0, 0, Math.PI * 2);
+  ctx.fill();
+  const hip = { x: mix(4, 0, t), y: mix(-32, -78, t) };
+  const shoulder = { x: mix(8, 0, t), y: mix(-64, -124, t) };
+  const head = { x: mix(18, 0, t), y: mix(-76, -148, t) };
+  const knee = { x: mix(-10, -12, t), y: mix(0, -42, t) };
+  const footA = { x: mix(-42, -16, t), y: 0 };
+  const footB = { x: mix(28, 14, t), y: 0 };
+  const hand = { x: mix(18, 16, t), y: mix(-52, -104, t) };
+  limb(footA, knee, 12, "#2a3c4c");
+  limb(knee, hip, 13, "#314858");
+  limb(footB, hip, 12, "#243644");
+  limb(hip, shoulder, 16, "#3e5c74");
+  ctx.fillStyle = "#efd0b0";
+  ctx.beginPath();
+  ctx.arc(hand.x, hand.y, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(head.x, head.y, 13, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#5c3d2a";
+  ctx.beginPath();
+  ctx.arc(head.x, head.y - 1, 13, Math.PI * 1.08, Math.PI * 1.92);
+  ctx.fill();
+  ctx.fillStyle = "#8a6238";
+  ctx.beginPath();
+  ctx.ellipse(mix(48, -26, t), mix(-10, -108, t), 15, 19, mix(-0.4, -0.15, t), 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#e6d2a8";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawCall() {
+  ctx.fillStyle = "#1c1814";
+  ctx.fillRect(0, 0, view.w, view.h);
+  const cx = view.cx;
+  const archY = view.h * 0.58;
+  ctx.fillStyle = "#3a342c";
+  ctx.fillRect(0, 0, view.w, view.h);
+  ctx.fillStyle = "#0c0b09";
+  ctx.beginPath();
+  ctx.arc(cx, archY, Math.min(150, view.w * 0.38), Math.PI, 0);
+  ctx.lineTo(cx + 150, view.h);
+  ctx.lineTo(cx - 150, view.h);
+  ctx.fill();
+  ctx.fillStyle = "#2c261e";
+  ctx.fillRect(0, view.h * 0.46, view.w, view.h);
+  const tx = cx + 108;
+  const ty = view.h * 0.3;
+  const tg = ctx.createRadialGradient(tx, ty, 4, tx, ty, 78);
+  tg.addColorStop(0, "rgba(227, 155, 74, 0.75)");
+  tg.addColorStop(1, "rgba(227, 155, 74, 0)");
+  ctx.fillStyle = tg;
+  ctx.beginPath();
+  ctx.arc(tx, ty, 78, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#e39b4a";
+  ctx.fillRect(tx - 3, ty, 6, 16);
+  drawServant(game.pose);
+}
+
+function drawDen() {
+  const g = ctx.createRadialGradient(view.cx, view.cy, 16, view.cx, view.cy, Math.max(view.w, view.h) * 0.72);
+  g.addColorStop(0, "#5c5348");
+  g.addColorStop(0.5, "#2a261f");
+  g.addColorStop(1, "#0e0c0a");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, view.w, view.h);
+  ctx.strokeStyle = "rgba(120, 104, 84, 0.35)";
+  ctx.lineWidth = 2;
+  for (let i = 1; i <= 4; i++) {
+    ctx.beginPath();
+    ctx.ellipse(view.cx, view.cy, view.ring * 0.55 * i, view.ring * 0.4 * i, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  const lights = [[26, 78], [view.w - 26, 78], [26, view.h - 64], [view.w - 26, view.h - 64]];
+  for (const p of lights) {
+    const tg = ctx.createRadialGradient(p[0], p[1], 2, p[0], p[1], 64);
+    tg.addColorStop(0, "rgba(227, 155, 74, 0.5)");
+    tg.addColorStop(1, "rgba(227, 155, 74, 0)");
+    ctx.fillStyle = tg;
+    ctx.beginPath();
+    ctx.arc(p[0], p[1], 64, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawDaniel() {
+  ctx.save();
+  ctx.translate(view.cx, view.cy);
+  ctx.fillStyle = game.hurt > 0.35 ? "#e4d2b6" : "#c4a574";
+  ctx.beginPath();
+  ctx.ellipse(0, 8, 22, 28, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#8d6848";
+  ctx.beginPath();
+  ctx.ellipse(0, 10, 13, 16, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#efd0b0";
+  ctx.beginPath();
+  ctx.arc(0, -16, 9, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#5c3d2a";
+  ctx.beginPath();
+  ctx.arc(0, -18, 9, Math.PI, 0);
+  ctx.fill();
+  ctx.fillStyle = "#efd0b0";
+  ctx.beginPath();
+  ctx.arc(0, -5, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawGuard() {
+  const x = view.cx + Math.cos(game.knight) * view.ring;
+  const y = view.cy + Math.sin(game.knight) * view.ring;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(game.knight);
+  ctx.fillStyle = "#3e5c74";
+  ctx.beginPath();
+  ctx.ellipse(-2, 0, 11, 15, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#efd0b0";
+  ctx.beginPath();
+  ctx.arc(12, 0, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#5c3d2a";
+  ctx.beginPath();
+  ctx.arc(12, -1, 6, Math.PI, 0);
+  ctx.fill();
+  ctx.fillStyle = "#8a6238";
+  ctx.beginPath();
+  ctx.arc(2, -11, 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#e7eef4";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(6, 9);
+  ctx.lineTo(20, 5);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawWisp(w, now) {
+  const bob = Math.sin(now / 220 + w.phase) * 3;
+  ctx.save();
+  ctx.translate(w.x, w.y + bob);
+  const g = ctx.createRadialGradient(0, 0, 2, 0, 0, 22);
+  g.addColorStop(0, "rgba(88, 70, 120, 0.2)");
+  g.addColorStop(0.4, "rgba(24, 14, 36, 0.92)");
+  g.addColorStop(1, "rgba(8, 6, 12, 0)");
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 20, 15, w.phase, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(-9, 5, 11, 8, 0.6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(8, -4, 9, 7, -0.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawRing() {
+  ctx.beginPath();
+  ctx.arc(view.cx, view.cy, view.ring, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(228, 211, 180, 0.55)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  if (game.flashKind === "parry" && game.flash > 0) {
+    ctx.beginPath();
+    ctx.arc(view.cx, view.cy, view.ring, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(242, 212, 138, " + game.flash + ")";
+    ctx.lineWidth = 8;
+    ctx.stroke();
+  }
+}
+
+function drawSwing() {
+  if (game.flash <= 0) return;
+  const x = view.cx + Math.cos(game.knight) * view.ring;
+  const y = view.cy + Math.sin(game.knight) * view.ring;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(game.knight);
+  ctx.globalAlpha = game.flash;
+  ctx.strokeStyle = game.flashKind === "parry" ? "#f2d48a" : "#d7e2ea";
+  ctx.lineWidth = game.flashKind === "parry" ? 6 : 4;
+  ctx.beginPath();
+  ctx.arc(16, 0, 20, -1.15, 1.15);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawMotes() {
+  for (const m of game.motes) {
+    ctx.globalAlpha = Math.max(0, m.life * 2);
+    ctx.fillStyle = m.color;
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawDawn() {
+  const g = ctx.createLinearGradient(0, 0, 0, view.h);
+  g.addColorStop(0, "rgba(246, 206, 140, 0.94)");
+  g.addColorStop(0.32, "rgba(226, 148, 88, 0.62)");
+  g.addColorStop(1, "rgba(92, 70, 46, 0.18)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, view.w, view.h);
+}
+
+function drawFight(now) {
+  drawDen();
+  drawRing();
+  drawDaniel();
+  for (const w of game.wisps) drawWisp(w, now);
+  drawGuard();
+  drawSwing();
+  drawMotes();
+  if (game.hurt > 0) {
+    ctx.fillStyle = "rgba(120, 24, 18, " + (game.hurt * 0.28) + ")";
+    ctx.fillRect(0, 0, view.w, view.h);
+  }
+  if (game.screen === "win") drawDawn();
+  if (game.screen === "lose") {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
+    ctx.fillRect(0, 0, view.w, view.h);
+  }
+}
+
+function draw(now) {
+  if (view.w < 2) return;
+  if (game.screen === "call") {
+    drawCall();
+    return;
+  }
+  if (game.screen === "fight" || game.screen === "win" || game.screen === "lose") drawFight(now);
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  update(dt, now);
+  draw(now);
+  requestAnimationFrame(frame);
+}
+
+document.getElementById("continue-story").addEventListener("click", () => applyScreen("call"));
+document.getElementById("continue-call").addEventListener("click", beginRise);
+callUi.addEventListener("click", beginRise);
+document.getElementById("retry").addEventListener("click", () => applyScreen("fight"));
+document.getElementById("replay-win").addEventListener("click", () => applyScreen("story"));
+document.getElementById("replay-lose").addEventListener("click", () => applyScreen("story"));
+canvas.addEventListener("pointerdown", onPointerDown);
+canvas.addEventListener("pointermove", onPointerMove);
+canvas.addEventListener("pointerup", onPointerUp);
+canvas.addEventListener("pointercancel", () => { game.ptr = null; });
+window.addEventListener("resize", fit);
+applyScreen("story");
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

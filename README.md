@@ -1,3 +1,25 @@
-# New repo
+# Daniel in the Lions' Den
 
-This repo was created by a Cursor cloud agent.
+A phone shell of Daniel 6. One file, `index.html`, draws the story, the call, and the night watch. No build step and no network assets.
+
+## Play the shell
+
+Serve this folder and open the site in a phone-width browser.
+
+```bash
+python3 -m http.server 47321
+```
+
+Open `http://127.0.0.1:47321/`.
+
+1. Read the story.
+2. Press **Continue**.
+3. On the call, press **Continue**. The servant stands, then the watch starts.
+4. Tap a shadow to block it. A swipe that ends on a shadow does the same. Tap as the shadow meets the ring to parry.
+5. Keep Daniel's bar above empty until the timer hits `0:00`.
+
+The round lasts 75 seconds. Add `?t=` and a number of seconds to shorten it. `http://127.0.0.1:47321/?t=10` runs a 10 second watch. A missing or invalid `t` stays at 75 seconds.
+
+## What the shell keeps fixed
+
+The story page follows Daniel 6. King Darius, the high officials, and the satraps are the people in that chapter. The servant is not an angel, not God, and not the one who saves Daniel. Shadows are the only things he can strike. The win card quotes Daniel 6:22-23.
