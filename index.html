@@ -127,17 +127,22 @@
     background: #e4d3b4;
     pointer-events: none;
   }
-  #action {
+  #shield {
     width: 120px;
     height: 120px;
     min-height: 120px;
     flex: 0 0 120px;
     padding: 0;
     border-radius: 50%;
-    background: var(--clay);
+    border: 3px solid #c5d4de;
+    background: #3e5c74;
     color: #fff8ee;
     font: 800 18px system-ui, sans-serif;
     touch-action: none;
+  }
+  #shield.up {
+    background: #6e8ea6;
+    box-shadow: inset 0 0 0 4px #f2d48a;
   }
   #hud {
     position: absolute;
@@ -262,8 +267,8 @@
       <div id="stick" aria-label="Steer the servant">
         <div id="stick-knob"></div>
       </div>
-      <p id="hint">Move with the stick. Press Block in front of a shadow. Press at the edge of his reach to parry.</p>
-      <button id="action" type="button">Block</button>
+      <p id="hint">Move with the stick. Swipe to clear a shadow. Hold Shield to stop one.</p>
+      <button id="shield" type="button">Shield</button>
     </div>
   </div>
 </main>
@@ -279,8 +284,8 @@ const hud = document.getElementById("hud");
 const callUi = document.getElementById("call-ui");
 const controls = document.getElementById("controls");
 const stick = document.getElementById("stick");
+const shield = document.getElementById("shield");
 const knob = document.getElementById("stick-knob");
-const action = document.getElementById("action");
 const winPanel = document.getElementById("win");
 const losePanel = document.getElementById("lose");
 const toastEl = document.getElementById("toast");
@@ -290,10 +295,10 @@ const timerEl = document.getElementById("timer");
 const scoreEl = document.getElementById("score");
 
 const view = { w: 1, h: 1, cx: 0, cy: 0, ring: 100, band: 46, hurt: 36 };
-const REACH = 112;
-const PARRY_EDGE = 26;
 const DANIEL_GAP = 46;
 const KNIGHT_MARGIN = 18;
+const SHIELD_REACH = 96;
+const SHIELD_ARC = 1.2;
 
 function readDuration() {
   const raw = new URLSearchParams(location.search).get("t");
@@ -310,10 +315,13 @@ const game = {
   left: 75,
   hp: 100,
   score: 0,
-  blocks: 0,
-  parries: 0,
   kx: 0,
   ky: 0,
+  slash: null,
+  trails: [],
+  flashes: [],
+  reach: 168,
+  blade: 36,
   facing: -Math.PI / 2,
   moving: false,
   thrust: 0,
@@ -322,15 +330,14 @@ const game = {
   spawnIn: 0.4,
   nextId: 1,
   seed: 1,
-  flash: 0,
-  flashKind: "",
   hurt: 0,
   toastLife: 0,
   rising: false,
   riseStart: 0,
   pose: 0,
   stickHeld: false,
-  actionDown: 0,
+  shieldUp: false,
+  shieldReach: SHIELD_REACH,
   viewCx: 0,
   viewCy: 0,
   paceShadow: 42,
@@ -338,16 +345,16 @@ const game = {
   paceMul: 1,
 };
 const stickPtrs = new Map();
-const actionPtrs = new Set();
+const shieldPtrs = new Set();
 window.game = game;
+
+function angDiff(a, b) {
+  return Math.atan2(Math.sin(a - b), Math.cos(a - b));
+}
 
 function rand() {
   game.seed = (Math.imul(game.seed, 1664525) + 1013904223) >>> 0;
   return game.seed / 4294967296;
-}
-
-function angDiff(a, b) {
-  return Math.atan2(Math.sin(a - b), Math.cos(a - b));
 }
 
 function fmt(seconds) {
@@ -366,11 +373,11 @@ function syncHud() {
   scoreEl.textContent = String(game.score);
 }
 
-function toast(text, kind) {
+function toast(text) {
   game.toastLife = 0.9;
   toastEl.textContent = text;
   toastEl.style.opacity = "1";
-  toastEl.style.color = kind === "parry" ? "#f2d48a" : "#e7eef4";
+  toastEl.style.color = "#e7eef4";
 }
 
 function fit() {
@@ -417,8 +424,6 @@ function startFight() {
   game.left = game.duration;
   game.hp = 100;
   game.score = 0;
-  game.blocks = 0;
-  game.parries = 0;
   game.wisps = [];
   game.motes = [];
   game.spawnIn = 0.45;
@@ -429,12 +434,13 @@ function startFight() {
   game.thrust = 0;
   game.kx = view.cx;
   game.ky = view.cy - (DANIEL_GAP + 8);
-  game.reach = REACH;
-  game.parryEdge = PARRY_EDGE;
+  game.reach = 168;
+  game.blade = 36;
+  game.slash = null;
+  game.trails = [];
+  game.flashes = [];
   game.gap = DANIEL_GAP;
   clampKnight();
-  game.flash = 0;
-  game.flashKind = "";
   game.hurt = 0;
   game.toastLife = 0;
   toastEl.textContent = "";
@@ -519,55 +525,54 @@ function burst(x, y, color) {
   if (game.motes.length > 64) game.motes.splice(0, game.motes.length - 64);
 }
 
-function nearestWisp(angle) {
-  let best = null;
-  let bestDist = REACH + 1;
+function cutSegment(ax, ay, bx, by) {
+  const abx = bx - ax;
+  const aby = by - ay;
+  const ab2 = abx * abx + aby * aby;
+  const live = [];
   for (const w of game.wisps) {
-    const dx = w.x - game.kx;
-    const dy = w.y - game.ky;
-    const dist = Math.hypot(dx, dy);
-    if (dist > REACH || dist >= bestDist) continue;
-    const aim = Math.atan2(dy, dx);
-    if (Math.abs(angDiff(aim, angle)) >= 0.9) continue;
-    best = w;
-    bestDist = dist;
+    let t = 0;
+    if (ab2 > 0) {
+      t = ((w.x - ax) * abx + (w.y - ay) * aby) / ab2;
+      if (t < 0) t = 0;
+      else if (t > 1) t = 1;
+    }
+    const px = ax + abx * t;
+    const py = ay + aby * t;
+    const dist = Math.hypot(w.x - px, w.y - py);
+    const near = Math.hypot(px - game.kx, py - game.ky);
+    if (dist <= 20 + game.blade && near <= game.reach) {
+      game.score += 100;
+      burst(w.x, w.y, "#f2d48a");
+      game.flashes.push({ x: w.x, y: w.y, life: 0.28 });
+      syncHud();
+      continue;
+    }
+    live.push(w);
   }
-  if (!best) return null;
-  return { w: best, dist: bestDist };
+  game.wisps = live;
 }
 
-function strike(angle) {
-  if (game.screen !== "fight") return;
-  const hit = nearestWisp(angle);
-  if (!hit) return;
-  const w = hit.w;
-  game.wisps = game.wisps.filter((item) => item.id !== w.id);
-  const parry = hit.dist >= REACH - PARRY_EDGE;
-  if (parry) {
-    game.score += 250;
-    game.parries += 1;
-    game.flashKind = "parry";
-    toast("Parry", "parry");
-    burst(w.x, w.y, "#f2d48a");
-  } else {
-    game.score += 100;
-    game.blocks += 1;
-    game.flashKind = "block";
-    toast("Block", "block");
-    burst(w.x, w.y, "#c9d5e0");
-  }
-  game.flash = 1;
-  syncHud();
+function shieldBlocks(threat) {
+  if (!game.shieldUp) return false;
+  const dx = threat.x - game.kx;
+  const dy = threat.y - game.ky;
+  const dist = Math.hypot(dx, dy);
+  if (dist > SHIELD_REACH) return false;
+  const aim = Math.atan2(dy, dx);
+  return Math.abs(angDiff(aim, game.facing)) <= SHIELD_ARC;
 }
 
 function syncInputs() {
   game.stickHeld = stickPtrs.size > 0;
-  game.actionDown = actionPtrs.size;
+  game.shieldUp = shieldPtrs.size > 0;
+  shield.classList.toggle("up", game.shieldUp);
 }
 
 function clearInputs() {
   stickPtrs.clear();
-  actionPtrs.clear();
+  shieldPtrs.clear();
+  game.slash = null;
   syncInputs();
   knob.style.transform = "translate(0px, 0px)";
 }
@@ -626,20 +631,62 @@ function onStickUp(e) {
   steerFromPoint(last.x, last.y);
 }
 
-function onActionDown(e) {
+function onShieldDown(e) {
   if (game.screen !== "fight") return;
   e.preventDefault();
-  holdPointer(action, e);
-  if (actionPtrs.has(e.pointerId)) return;
-  actionPtrs.add(e.pointerId);
+  holdPointer(shield, e);
+  shieldPtrs.add(e.pointerId);
   syncInputs();
-  strike(game.facing);
 }
 
-function onActionUp(e) {
-  if (!actionPtrs.has(e.pointerId)) return;
-  actionPtrs.delete(e.pointerId);
+function onShieldUp(e) {
+  if (!shieldPtrs.has(e.pointerId)) return;
+  shieldPtrs.delete(e.pointerId);
   syncInputs();
+}
+
+function viewPoint(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+
+function endSlash() {
+  if (game.slash && game.slash.pts.length >= 2) {
+    game.trails.push({ pts: game.slash.pts.slice(), life: 0.55 });
+  }
+  game.slash = null;
+}
+
+function onViewDown(e) {
+  if (game.screen !== "fight") return;
+  if (game.slash) return;
+  e.preventDefault();
+  holdPointer(canvas, e);
+  game.slash = { id: e.pointerId, pts: [viewPoint(e)] };
+}
+
+function onViewMove(e) {
+  if (!game.slash || game.slash.id !== e.pointerId) return;
+  e.preventDefault();
+  const p = viewPoint(e);
+  const pts = game.slash.pts;
+  const prev = pts[pts.length - 1];
+  const dx = p.x - prev.x;
+  const dy = p.y - prev.y;
+  if (dx * dx + dy * dy < 36) return;
+  pts.push(p);
+  cutSegment(prev.x, prev.y, p.x, p.y);
+}
+
+function onViewUp(e) {
+  if (game.screen === "call") beginRise();
+  if (!game.slash || game.slash.id !== e.pointerId) return;
+  endSlash();
+}
+
+function onViewCancel(e) {
+  if (!game.slash || game.slash.id !== e.pointerId) return;
+  endSlash();
 }
 
 function clampKnight() {
@@ -667,12 +714,13 @@ function moveKnight(dt) {
 function moveWisps(dt) {
   const next = [];
   for (const w of game.wisps) {
-    w.base -= game.paceShadow * dt;
+    if (shieldBlocks(w)) w.base += 90 * dt;
+    else w.base -= game.paceShadow * dt;
     placeWisp(w);
     if (w.dist < view.hurt) {
       game.hp = Math.max(0, game.hp - 34);
       game.hurt = 1;
-      toast("Got through", "block");
+      toast("Got through");
       burst(view.cx, view.cy, "#2a2038");
       continue;
     }
@@ -682,12 +730,23 @@ function moveWisps(dt) {
 }
 
 function decayFx(dt) {
-  game.flash = Math.max(0, game.flash - dt * 2.2);
   game.hurt = Math.max(0, game.hurt - dt * 1.5);
   if (game.toastLife > 0) {
     game.toastLife = Math.max(0, game.toastLife - dt);
     if (game.toastLife === 0) toastEl.style.opacity = "0";
   }
+  const trails = [];
+  for (const trail of game.trails) {
+    trail.life -= dt;
+    if (trail.life > 0) trails.push(trail);
+  }
+  game.trails = trails;
+  const flashes = [];
+  for (const flash of game.flashes) {
+    flash.life -= dt;
+    if (flash.life > 0) flashes.push(flash);
+  }
+  game.flashes = flashes;
   const motes = [];
   for (const m of game.motes) {
     m.life -= dt;
@@ -905,6 +964,21 @@ function drawGuard() {
   ctx.restore();
 }
 
+function drawShield() {
+  if (!game.shieldUp) return;
+  ctx.save();
+  ctx.translate(game.kx, game.ky);
+  ctx.rotate(game.facing);
+  ctx.fillStyle = "rgba(198, 214, 224, 0.9)";
+  ctx.strokeStyle = "#f2d48a";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.ellipse(30, 0, 11, 20, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+
 function drawWisp(w, now) {
   const bob = Math.sin(now / 220 + w.phase) * 3;
   ctx.save();
@@ -934,25 +1008,28 @@ function drawRing() {
   ctx.stroke();
 }
 
-function drawSwing() {
-  if (game.flash <= 0) return;
-  if (game.flashKind === "parry") {
+function strokeSlash(pts, alpha) {
+  if (pts.length < 2) return;
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.strokeStyle = "rgba(244, 236, 214, " + alpha + ")";
+  ctx.lineWidth = 11;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.stroke();
+}
+
+function drawSlash() {
+  if (game.slash) strokeSlash(game.slash.pts, 0.95);
+  for (const trail of game.trails) strokeSlash(trail.pts, trail.life / 0.55 * 0.85);
+  for (const flash of game.flashes) {
     ctx.beginPath();
-    ctx.arc(game.kx, game.ky, REACH, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(242, 212, 138, " + game.flash + ")";
-    ctx.lineWidth = 6;
+    ctx.arc(flash.x, flash.y, 16, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(244, 236, 214, " + (flash.life / 0.28) + ")";
+    ctx.lineWidth = 3;
     ctx.stroke();
   }
-  ctx.save();
-  ctx.translate(game.kx, game.ky);
-  ctx.rotate(game.facing);
-  ctx.globalAlpha = game.flash;
-  ctx.strokeStyle = game.flashKind === "parry" ? "#f2d48a" : "#d7e2ea";
-  ctx.lineWidth = game.flashKind === "parry" ? 6 : 4;
-  ctx.beginPath();
-  ctx.arc(16, 0, 20, -1.15, 1.15);
-  ctx.stroke();
-  ctx.restore();
 }
 
 function drawMotes() {
@@ -981,8 +1058,9 @@ function drawFight(now) {
   drawDaniel();
   for (const w of game.wisps) drawWisp(w, now);
   drawGuard();
-  drawSwing();
+  drawShield();
   drawMotes();
+  drawSlash();
   if (game.hurt > 0) {
     ctx.fillStyle = "rgba(120, 24, 18, " + (game.hurt * 0.28) + ")";
     ctx.fillRect(0, 0, view.w, view.h);
@@ -1018,16 +1096,17 @@ callUi.addEventListener("click", beginRise);
 document.getElementById("retry").addEventListener("click", () => applyScreen("fight"));
 document.getElementById("replay-win").addEventListener("click", () => applyScreen("story"));
 document.getElementById("replay-lose").addEventListener("click", () => applyScreen("story"));
-canvas.addEventListener("pointerup", () => {
-  if (game.screen === "call") beginRise();
-});
+canvas.addEventListener("pointerdown", onViewDown);
+canvas.addEventListener("pointermove", onViewMove);
+canvas.addEventListener("pointerup", onViewUp);
+canvas.addEventListener("pointercancel", onViewCancel);
+shield.addEventListener("pointerdown", onShieldDown);
+shield.addEventListener("pointerup", onShieldUp);
+shield.addEventListener("pointercancel", onShieldUp);
 stick.addEventListener("pointerdown", onStickDown);
 stick.addEventListener("pointermove", onStickMove);
 stick.addEventListener("pointerup", onStickUp);
 stick.addEventListener("pointercancel", onStickUp);
-action.addEventListener("pointerdown", onActionDown);
-action.addEventListener("pointerup", onActionUp);
-action.addEventListener("pointercancel", onActionUp);
 document.addEventListener("touchmove", (e) => {
   if (game.screen === "fight") e.preventDefault();
 }, { passive: false });
