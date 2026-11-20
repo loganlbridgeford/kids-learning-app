@@ -350,6 +350,7 @@ for (const rel of [...school, ...bible].sort()) {
       const kidText = [question.question, question.fact, question.wrongFact, ...question.options]
         .filter((part) => typeof part === 'string')
         .join('\n');
+      assert(!/\bmost (?:tall|good|big|small|fast|slow|bad)\b/i.test(kidText), `${rel} ${id} uses a broken superlative`);
       assert(!kidText.includes('(s)'), `${rel} ${id} still has a plural template leftover`);
       assert(!/\*[A-Za-z][^*]*\*/.test(kidText), `${rel} ${id} uses asterisk emphasis the quiz cannot show`);
       assert(!/\b1 groups\b/.test(kidText), `${rel} ${id} says 1 groups`);

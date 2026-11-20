@@ -6,7 +6,7 @@ Progress (stars, profiles, high scores) saves **on this device only** — no acc
 
 ## Version
 
-**5.3.4** build 7. Every school subject stays open. This device includes 20 free questions a day, shared by everyone on it. Bible Trivia stays free. Unlock All is a one-time purchase that removes the daily limit for every learner. Native iOS wrap is in `ios/`.
+**5.3.5** build 9. Every school subject stays open. This device includes 20 free questions a day, shared by everyone on it. Bible Trivia stays free. Unlock All is a one-time purchase that removes the daily limit for every learner. Native iOS wrap is in `ios/`.
 
 ## How to run
 
@@ -19,7 +19,7 @@ python3 -m http.server 8080
 
 Then open: [http://127.0.0.1:8080/](http://127.0.0.1:8080/)
 
-On a phone on the same Wi-Fi, use the Mac’s LAN address on port 8080. If the page looks old, hard-refresh (**⌘⇧R**). The version under the welcome title should read **v5.3.4**.
+On a phone on the same Wi-Fi, use the Mac’s LAN address on port 8080. If the page looks old, hard-refresh (**⌘⇧R**). The version under the welcome title should read **v5.3.5**.
 
 ### Grok Voice (natural read-aloud)
 
