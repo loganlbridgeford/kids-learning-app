@@ -18,7 +18,7 @@ function assert(cond, msg) {
   if (!cond) throw new Error(msg);
 }
 
-assert(APP_VERSION === '5.3.4', 'APP_VERSION is 5.3.4');
+assert(APP_VERSION === '5.3.5', 'APP_VERSION is 5.3.5');
 assert(LEADERBOARD_SIZE === 10, 'board size 10');
 assert(BOARD_SUBJECT_IDS.join(',') === 'math,reading,english,science,history', 'All-subject order');
 
