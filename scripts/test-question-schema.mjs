@@ -504,6 +504,33 @@ for (const rel of school.sort()) {
       assert(!grade2Junk.has(key), `${rel} ${question.id} has a junk choice ${JSON.stringify(option)}`);
     }
 
+    if (question.id === 'g2-hist-049') {
+      const spoken = `${question.question}\n${question.fact}\n${question.options.join('\n')}`;
+      assert(!/indigenous/i.test(spoken), `${rel} ${question.id} still says Indigenous`);
+      assert(
+        question.question === 'Native American nations…',
+        `${rel} ${question.id} stem is ${JSON.stringify(question.question)}`,
+      );
+      assert(
+        question.fact === 'Native Americans lived in America long before the United States was formed.',
+        `${rel} ${question.id} fact is ${JSON.stringify(question.fact)}`,
+      );
+      assert(question.options.includes('Lived in Europe'), `${rel} ${question.id} Europe choice is not capitalized`);
+      assert(question.correct === 'Were the first peoples of these lands', `${rel} ${question.id} changed the answer key`);
+    }
+
+    if (question.id === 'g2-eng-040') {
+      assert(
+        !/noun names a thing you can hold/i.test(question.fact),
+        `${rel} ${question.id} still says a noun names a thing you can hold`,
+      );
+      assert(
+        question.fact === 'A ball is a noun. It names a thing you can hold.',
+        `${rel} ${question.id} fact is ${JSON.stringify(question.fact)}`,
+      );
+      assert(question.correct === 'Ball', `${rel} ${question.id} changed the answer key`);
+    }
+
     if (!rel.endsWith(`${path.sep}math.json`)) continue;
     const value = arithmeticValue(question);
     if (value == null) continue;
