@@ -185,6 +185,12 @@ for (const rel of [...school, ...bible].sort()) {
     }
 
     if (rel.startsWith(`data${path.sep}grade6${path.sep}`)) {
+      if (rel.endsWith(`${path.sep}science.json`)) {
+        assert(
+          String(question.correct).trim().toLowerCase() !== 'god',
+          `${rel} ${id} keys God as the science answer`,
+        );
+      }
       const placeholders = new Set([
         'a song',
         'a shoe',
@@ -273,6 +279,12 @@ for (const rel of [...school, ...bible].sort()) {
           assert(!['A shoe', 'A hat', 'A cup'].includes(option), `${rel} ${id} offers ${JSON.stringify(option)}`);
         }
       }
+      if (rel.endsWith(`${path.sep}english.json`) && id === 'prek-eng-001') {
+        assert(question.question === 'Which choice is the best sentence?', `${rel} ${id} no longer asks which choice is the best sentence`);
+        assert(!/describing sentence/i.test(question.fact), `${rel} ${id} fact still explains a describing sentence`);
+        assert(question.fact.includes('The small dog barked.'), `${rel} ${id} fact does not name the sentence`);
+        assert(/whole sentence/i.test(question.fact), `${rel} ${id} fact does not say it is a whole sentence`);
+      }
     }
 
     if (rel.startsWith(`data${path.sep}grade3${path.sep}`)) {
@@ -344,6 +356,7 @@ for (const rel of [...school, ...bible].sort()) {
       const kidText = [question.question, question.fact, question.wrongFact, ...question.options]
         .filter((part) => typeof part === 'string')
         .join('\n');
+      assert(!/\bmost (?:tall|good|big|small|fast|slow|bad)\b/i.test(kidText), `${rel} ${id} uses a broken superlative`);
       assert(!kidText.includes('(s)'), `${rel} ${id} still has a plural template leftover`);
       assert(!/\*[A-Za-z][^*]*\*/.test(kidText), `${rel} ${id} uses asterisk emphasis the quiz cannot show`);
       assert(!/\b1 groups\b/.test(kidText), `${rel} ${id} says 1 groups`);
