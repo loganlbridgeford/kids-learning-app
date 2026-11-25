@@ -120,7 +120,6 @@ const timerEl = document.getElementById("timer");
 const scoreEl = document.getElementById("score");
 
 const REACH = 4.6;
-const SLASH_PX = 80;
 const SHIELD_REACH = 2.6;
 const SHIELD_ARC = 1.25;
 const ROOM = 6.5;
@@ -152,20 +151,67 @@ const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 80);
 const knightPos = new THREE.Vector3(0, 0, -2.5);
 const knight = new THREE.Group();
 scene.add(knight);
-const cloth = new THREE.MeshStandardMaterial({ color: 0x3e5c74, roughness: 0.85 });
-const skin = new THREE.MeshStandardMaterial({ color: 0xefd0b0, roughness: 0.7 });
-const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.72, 2, 8), cloth);
+const armor = new THREE.MeshStandardMaterial({
+  color: 0xc5ced6,
+  roughness: 0.4,
+  metalness: 0.62,
+  emissive: 0x6d7882,
+  emissiveIntensity: 0.42,
+});
+const capeMat = new THREE.MeshStandardMaterial({
+  color: 0x1c3f8c,
+  roughness: 0.72,
+  metalness: 0.04,
+  emissive: 0x1a3d86,
+  emissiveIntensity: 0.5,
+  side: THREE.DoubleSide,
+});
+const gold = new THREE.MeshStandardMaterial({
+  color: 0xd4b15a,
+  roughness: 0.38,
+  metalness: 0.5,
+  emissive: 0x9a7428,
+  emissiveIntensity: 0.55,
+});
+const skin = new THREE.MeshStandardMaterial({ color: 0xefd0b0, roughness: 0.7, emissive: 0x5c4638, emissiveIntensity: 0.16 });
+const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.72, 2, 8), armor);
 body.position.y = 0.78;
 knight.add(body);
 const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), skin);
 head.position.y = 1.42;
 knight.add(head);
+const cape = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 1.02), capeMat);
+cape.position.set(0, 0.9, -0.2);
+knight.add(cape);
+function trim(w, h, d, x, y, z) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), gold);
+  mesh.position.set(x, y, z);
+  knight.add(mesh);
+}
+trim(0.82, 0.055, 0.045, 0, 1.38, -0.18);
+trim(0.82, 0.05, 0.045, 0, 0.42, -0.2);
+trim(0.045, 0.98, 0.04, -0.39, 0.9, -0.19);
+trim(0.045, 0.98, 0.04, 0.39, 0.9, -0.19);
 const shieldMesh = new THREE.Mesh(
   new THREE.BoxGeometry(0.1, 0.56, 0.4),
-  new THREE.MeshStandardMaterial({ color: 0xc6d6e0, roughness: 0.45, metalness: 0.1 })
+  new THREE.MeshStandardMaterial({
+    color: 0xd5dee6,
+    roughness: 0.4,
+    metalness: 0.48,
+    emissive: 0x6e7a86,
+    emissiveIntensity: 0.32,
+  })
 );
 shieldMesh.position.set(0.22, 0.95, 0.42);
 knight.add(shieldMesh);
+const fill = new THREE.PointLight(0xfff4e4, 4.5, 2.2, 2);
+fill.position.set(0, 1.5, -0.85);
+fill.layers.set(1);
+knight.add(fill);
+knight.traverse((obj) => {
+  if (obj.isMesh) obj.layers.enable(1);
+});
+camera.layers.enable(1);
 const BELT_ANGLE = 0.78;
 const belt = new THREE.SpotLight(0xfff0cc, 36, 11.5, BELT_ANGLE, 0.82, 1.5);
 belt.position.set(0, 1.55, 0.2);
@@ -180,7 +226,10 @@ const seat = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 0.28, 2, 8), robe);
 seat.rotation.z = Math.PI / 2;
 seat.position.y = 0.34;
 daniel.add(seat);
-const dhead = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6), skin);
+const dhead = new THREE.Mesh(
+  new THREE.SphereGeometry(0.18, 8, 6),
+  new THREE.MeshStandardMaterial({ color: 0xefd0b0, roughness: 0.7 })
+);
 dhead.position.set(0, 0.72, 0.05);
 daniel.add(dhead);
 
@@ -281,8 +330,7 @@ let nextId = 1;
 let fps = 0;
 const wisps = [];
 const arrows = [];
-const trails = [];
-const flashes = [];
+const swings = [];
 const stick = { id: null, ang: 0, thrust: 0 };
 const shieldIds = new Set();
 const lookPtr = { id: null, pts: [] };
@@ -358,59 +406,20 @@ function project(pos) {
   };
 }
 
-function distToSeg(px, py, ax, ay, bx, by) {
-  const dx = bx - ax;
-  const dy = by - ay;
-  const len2 = dx * dx + dy * dy;
-  let t = 0;
-  if (len2 > 0) {
-    t = ((px - ax) * dx + (py - ay) * dy) / len2;
-    if (t < 0) t = 0;
-    else if (t > 1) t = 1;
-  }
-  const x = ax + dx * t;
-  const y = ay + dy * t;
-  return Math.hypot(px - x, py - y);
-}
-
-function cut(a, b) {
+function fellInFront() {
   for (const wisp of wisps) {
     if (!wisp.alive) continue;
-    if (!inFront(wisp.pos, REACH, 1.2)) continue;
-    const p = project(wisp.pos);
-    if (p.behind) continue;
-    if (distToSeg(p.sx, p.sy, a.x, a.y, b.x, b.y) > SLASH_PX) continue;
+    if (!inFront(wisp.pos, REACH, 1.05)) continue;
     wisp.alive = false;
     score += 100;
-    flashes.push({ x: p.sx, y: p.sy, life: 0.3 });
   }
-}
-
-function slash(pts) {
-  trails.push({ pts: pts.map((p) => ({ x: p.x, y: p.y })), life: 0.65 });
-  for (let i = 1; i < pts.length; i++) cut(pts[i - 1], pts[i]);
-  syncHud();
 }
 
 function swordSlash() {
   if (screen !== "fight") return;
-  const pts = [];
-  const rings = [1.5, 2.8, 4.1];
-  for (let r = 0; r < rings.length; r++) {
-    const row = [];
-    for (let i = 0; i <= 8; i++) {
-      const ang = -1.05 + (2.1 * i) / 8;
-      const p = project({
-        x: knightPos.x + Math.sin(yaw + ang) * rings[r],
-        y: 1.05,
-        z: knightPos.z + Math.cos(yaw + ang) * rings[r],
-      });
-      if (!p.behind) row.push({ x: p.sx, y: p.sy });
-    }
-    if (r % 2 === 1) row.reverse();
-    for (const p of row) pts.push(p);
-  }
-  if (pts.length >= 2) slash(pts);
+  swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36 });
+  fellInFront();
+  syncHud();
 }
 
 function onSwordDown(e) {
@@ -518,8 +527,7 @@ function resetRound() {
   for (const arrow of arrows) scene.remove(arrow.mesh);
   wisps.length = 0;
   arrows.length = 0;
-  trails.length = 0;
-  flashes.length = 0;
+  swings.length = 0;
   seed = 1;
   elapsed = 0;
   hp = 100;
@@ -634,7 +642,7 @@ function onLookUp(e) {
   }
   const a = lookPtr.pts[0];
   const b = lookPtr.pts[lookPtr.pts.length - 1];
-  if (lookPtr.pts.length >= 2 && Math.hypot(b.x - a.x, b.y - a.y) > 24) slash(lookPtr.pts);
+  if (lookPtr.pts.length >= 2 && Math.hypot(b.x - a.x, b.y - a.y) > 24) swordSlash();
   lookPtr.id = null;
   lookPtr.pts = [];
 }
@@ -660,10 +668,13 @@ function moveKnight(dt, speed) {
     const axes = groundAxes();
     const mx = axes.fx * screenUp + axes.rx * screenRight;
     const mz = axes.fz * screenUp + axes.rz * screenRight;
-    tx = mx * speed * stick.thrust;
-    tz = mz * speed * stick.thrust;
+    const along = Math.abs(screenUp);
+    const lateral = Math.abs(screenRight);
+    const speedScale = (along + lateral * 0.75) / (along + lateral || 1);
+    tx = mx * speed * stick.thrust * speedScale;
+    tz = mz * speed * stick.thrust * speedScale;
     const face = Math.atan2(mx, mz);
-    yaw += angDiff(face, yaw) * (1 - Math.exp(-dt * 9));
+    yaw += angDiff(face, yaw) * (1 - Math.exp(-dt * 5.6));
   }
   const rate = stick.thrust > 0 ? 17.8 : 21;
   const blend = 1 - Math.exp(-dt * rate);
@@ -747,7 +758,7 @@ function moveArrows(dt) {
 }
 
 function placeCamera(dt) {
-  camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 2.5));
+  camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 1.55));
   const back = 7.4;
   const height = (back + 2.4) * Math.tan(TILT);
   const fx = Math.sin(camYaw);
@@ -763,23 +774,29 @@ function placeCamera(dt) {
 
 function drawFx() {
   pen.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  pen.lineWidth = 12;
+  pen.lineWidth = 8;
   pen.lineCap = "round";
   pen.lineJoin = "round";
-  const strokes = trails.slice();
-  if (lookPtr.pts.length > 1) strokes.push({ pts: lookPtr.pts, life: 0.65 });
-  for (const trail of strokes) {
-    pen.strokeStyle = "rgba(244, 236, 214, " + (trail.life / 0.65) + ")";
+  for (const swing of swings) {
+    pen.strokeStyle = "rgba(244, 236, 214, " + (swing.life / 0.36) + ")";
     pen.beginPath();
-    pen.moveTo(trail.pts[0].x, trail.pts[0].y);
-    for (let i = 1; i < trail.pts.length; i++) pen.lineTo(trail.pts[i].x, trail.pts[i].y);
-    pen.stroke();
-  }
-  for (const flash of flashes) {
-    pen.strokeStyle = "rgba(244, 236, 214, " + (flash.life / 0.3) + ")";
-    pen.lineWidth = 4;
-    pen.beginPath();
-    pen.arc(flash.x, flash.y, 18, 0, Math.PI * 2);
+    let started = false;
+    for (let i = 0; i <= 16; i++) {
+      const ang = -0.95 + (1.9 * i) / 16;
+      const p = project({
+        x: swing.x + Math.sin(swing.yaw + ang) * 1.55,
+        y: 1.05,
+        z: swing.z + Math.cos(swing.yaw + ang) * 1.55,
+      });
+      if (p.behind) {
+        started = false;
+        continue;
+      }
+      if (!started) {
+        pen.moveTo(p.sx, p.sy);
+        started = true;
+      } else pen.lineTo(p.sx, p.sy);
+    }
     pen.stroke();
   }
 }
@@ -833,13 +850,9 @@ function update(dt) {
   moveWisps(dt, speeds.wisp);
   moveArrows(dt);
   if (screen === "fight" && duration - elapsed <= 0) finish("win");
-  for (let i = trails.length - 1; i >= 0; i--) {
-    trails[i].life -= dt;
-    if (trails[i].life <= 0) trails.splice(i, 1);
-  }
-  for (let i = flashes.length - 1; i >= 0; i--) {
-    flashes[i].life -= dt;
-    if (flashes[i].life <= 0) flashes.splice(i, 1);
+  for (let i = swings.length - 1; i >= 0; i--) {
+    swings[i].life -= dt;
+    if (swings[i].life <= 0) swings.splice(i, 1);
   }
   syncHud();
   publish();
