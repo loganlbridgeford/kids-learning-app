@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Daniel in the den, a tilted watch</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233e5c74'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #140e0c; overflow: hidden; touch-action: none; }
+  #view, #fx, #look { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #view { z-index: 1; display: block; }
+  #fx { z-index: 2; pointer-events: none; }
+  #look { z-index: 3; bottom: 158px; }
+  #hud {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 5;
+    padding: 10px 12px 0; pointer-events: none; color: #f6efe2;
+    font-family: system-ui, sans-serif;
+  }
+  .hud-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .hp { flex: 1; }
+  .hp-top { display: flex; justify-content: space-between; font: 700 14px system-ui, sans-serif; }
+  .hp-track { margin-top: 4px; height: 14px; border-radius: 8px; overflow: hidden; background: #241e18; border: 2px solid #e4d3b4; }
+  #health-fill { height: 100%; width: 100%; background: #7d9a62; }
+  #timer { font: 800 30px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .timer-caption { display: block; text-align: right; font: 600 11px system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+  #role, #score-line { margin: 6px 0 0; font: 600 13px system-ui, sans-serif; }
+  #stick, #shield {
+    position: fixed; bottom: 18px; z-index: 6; touch-action: none;
+  }
+  #stick {
+    left: 16px; width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(244, 234, 210, 0.16); border: 3px solid #e4d3b4;
+  }
+  #knob {
+    position: absolute; left: 50%; top: 50%; width: 52px; height: 52px;
+    margin: -26px 0 0 -26px; border-radius: 50%; background: #e4d3b4; pointer-events: none;
+  }
+  #shield {
+    right: 16px; width: 120px; height: 120px; border-radius: 50%;
+    border: 3px solid #c5d4de; background: #3e5c74; color: #fff8ee;
+    font: 800 18px system-ui, sans-serif;
+  }
+  #shield.up { background: #6e8ea6; box-shadow: inset 0 0 0 4px #f2d48a; }
+  #hint {
+    position: fixed; left: 148px; right: 148px; bottom: 48px; z-index: 6;
+    margin: 0; text-align: center; color: #f6efe2; pointer-events: none;
+    font: 600 13px/1.25 system-ui, sans-serif;
+  }
+  #end {
+    position: fixed; left: 12px; right: 12px; bottom: 150px; z-index: 7;
+    background: #f3e6d0; color: #2a2118; border-radius: 16px; padding: 14px;
+  }
+  #end h2 { margin: 0 0 8px; font: 700 22px Georgia, serif; }
+  #end p { margin: 0 0 8px; font: 17px/1.35 system-ui, sans-serif; }
+  #retry {
+    width: 100%; min-height: 48px; border: 0; border-radius: 12px;
+    background: #8d4a32; color: #fff8ee; font: 800 18px system-ui, sans-serif;
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<canvas id="fx"></canvas>
+<div id="look"></div>
+<div id="hud">
+  <div class="hud-row">
+    <div class="hp">
+      <div class="hp-top"><span>Daniel</span><span id="hp">100</span></div>
+      <div class="hp-track"><div id="health-fill"></div></div>
+    </div>
+    <div>
+      <span id="timer">1:15</span>
+      <span class="timer-caption">left</span>
+    </div>
+  </div>
+  <p id="role">Servant on watch</p>
+  <p id="score-line">Score <span id="score">0</span></p>
+</div>
+<div id="stick" aria-label="Move the servant"><div id="knob"></div></div>
+<p id="hint">Move with the stick. Swipe to slash. Hold Shield.</p>
+<button id="shield" type="button">Shield</button>
+<div id="end" hidden>
+  <h2 id="end-title">The watch held</h2>
+  <p id="end-copy">The servant only stood watch. God delivered Daniel.</p>
+  <button id="retry" type="button">Retry</button>
+</div>
+<script type="module">
+import * as THREE from "three";
+
+const view = document.getElementById("view");
+const fx = document.getElementById("fx");
+const pen = fx.getContext("2d");
+const look = document.getElementById("look");
+const stickEl = document.getElementById("stick");
+const knob = document.getElementById("knob");
+const shieldBtn = document.getElementById("shield");
+const endEl = document.getElementById("end");
+const endTitle = document.getElementById("end-title");
+const endCopy = document.getElementById("end-copy");
+const hpEl = document.getElementById("hp");
+const healthFill = document.getElementById("health-fill");
+const timerEl = document.getElementById("timer");
+const scoreEl = document.getElementById("score");
+
+const REACH = 4.6;
+const SLASH_PX = 80;
+const SHIELD_REACH = 2.6;
+const SHIELD_ARC = 1.25;
+const ROOM = 6.5;
+const CONE = 1.05;
+const TILT = 55 * Math.PI / 180;
+
+function readDuration() {
+  const raw = new URLSearchParams(location.search).get("t");
+  if (raw == null || raw === "") return 75;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n <= 0) return 75;
+  return Math.min(n, 600);
+}
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: view,
+  antialias: false,
+  alpha: false,
+  powerPreference: "high-performance",
+  preserveDrawingBuffer: true,
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.setClearColor(0x140e0c, 1);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x140e0c, 16, 36);
+const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 80);
+
+const knightPos = new THREE.Vector3(0, 0, -2.5);
+const knight = new THREE.Group();
+scene.add(knight);
+const cloth = new THREE.MeshStandardMaterial({ color: 0x3e5c74, roughness: 0.85 });
+const skin = new THREE.MeshStandardMaterial({ color: 0xefd0b0, roughness: 0.7 });
+const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.72, 2, 8), cloth);
+body.position.y = 0.78;
+knight.add(body);
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), skin);
+head.position.y = 1.42;
+knight.add(head);
+const shieldMesh = new THREE.Mesh(
+  new THREE.BoxGeometry(0.1, 0.56, 0.4),
+  new THREE.MeshStandardMaterial({ color: 0xc6d6e0, roughness: 0.45, metalness: 0.1 })
+);
+shieldMesh.position.set(0.22, 0.95, 0.42);
+knight.add(shieldMesh);
+const cone = new THREE.Mesh(
+  new THREE.ConeGeometry(2.2, 5.2, 14, 1, true),
+  new THREE.MeshBasicMaterial({
+    color: 0xf0c14a,
+    transparent: true,
+    opacity: 0.34,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  })
+);
+cone.rotation.x = Math.PI / 2;
+cone.position.set(0, 1.05, 2.7);
+knight.add(cone);
+
+const daniel = new THREE.Group();
+scene.add(daniel);
+const robe = new THREE.MeshStandardMaterial({ color: 0xc4a574, roughness: 0.9 });
+const seat = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 0.28, 2, 8), robe);
+seat.rotation.z = Math.PI / 2;
+seat.position.y = 0.34;
+daniel.add(seat);
+const dhead = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6), skin);
+dhead.position.set(0, 0.72, 0.05);
+daniel.add(dhead);
+
+const floor = new THREE.Mesh(
+  new THREE.CircleGeometry(7.4, 24),
+  new THREE.MeshStandardMaterial({ color: 0x6a4632, roughness: 1 })
+);
+floor.rotation.x = -Math.PI / 2;
+scene.add(floor);
+const wallMat = new THREE.MeshStandardMaterial({ color: 0x3d2a22, roughness: 1 });
+function addWall(x, z, sx, sz) {
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(sx, 3.2, sz), wallMat);
+  wall.position.set(x, 1.6, z);
+  scene.add(wall);
+}
+addWall(0, 7.5, 16, 0.5);
+addWall(0, -7.5, 16, 0.5);
+addWall(7.5, 0, 0.5, 15);
+addWall(-7.5, 0, 0.5, 15);
+
+scene.add(new THREE.HemisphereLight(0xffe0c2, 0x4a3024, 0.9));
+scene.add(new THREE.AmbientLight(0xc4a07a, 0.35));
+function torch(x, z) {
+  const bulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.12, 6, 5),
+    new THREE.MeshBasicMaterial({ color: 0xffb15a })
+  );
+  bulb.position.set(x, 1.7, z);
+  scene.add(bulb);
+  const light = new THREE.PointLight(0xffa24a, 6, 11, 2);
+  light.position.copy(bulb.position);
+  scene.add(light);
+}
+torch(5.4, 5.4);
+torch(-5.4, 5.4);
+torch(5.4, -5.4);
+torch(-5.4, -5.4);
+
+const archerMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1 });
+const archer = new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 0), archerMat);
+archer.position.set(6.05, 1.15, 0);
+archer.scale.set(0.85, 1.55, 0.85);
+scene.add(archer);
+const bow = new THREE.Mesh(
+  new THREE.TorusGeometry(0.46, 0.045, 4, 8, Math.PI),
+  new THREE.MeshBasicMaterial({ color: 0x2a2030 })
+);
+bow.position.set(5.5, 1.2, 0);
+bow.rotation.z = Math.PI / 2;
+bow.rotation.y = Math.PI / 2;
+scene.add(bow);
+
+const wispGeo = new THREE.IcosahedronGeometry(0.4, 0);
+const arrowGeo = new THREE.CylinderGeometry(0.07, 0.07, 1.15, 6);
+const arrowMat = new THREE.MeshBasicMaterial({ color: 0xf0d7a4 });
+const up = new THREE.Vector3(0, 1, 0);
+const proj = new THREE.Vector3();
+
+const duration = readDuration();
+const pub = {
+  ready: false,
+  screen: "fight",
+  hp: 100,
+  score: 0,
+  left: duration,
+  fps: 0,
+  frames: 0,
+  yaw: 0,
+  camYaw: 0,
+  x: 0,
+  z: 0,
+  shieldUp: false,
+  reach: REACH,
+  enemies: [],
+  arrows: [],
+};
+window.game = pub;
+
+let seed = 1;
+let elapsed = 0;
+let hp = 100;
+let score = 0;
+let yaw = 0;
+let camYaw = 0;
+let screen = "fight";
+let spawnIn = 0.55;
+let shotIn = 2.5;
+let wispHits = 0;
+let arrowHits = 0;
+let blockedShots = 0;
+let nextId = 1;
+let fps = 0;
+const wisps = [];
+const arrows = [];
+const trails = [];
+const flashes = [];
+const stick = { id: null, ang: 0, thrust: 0 };
+const shieldIds = new Set();
+const lookPtr = { id: null, pts: [] };
+
+function rand() {
+  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+  return seed / 4294967296;
+}
+
+function angDiff(a, b) {
+  return Math.atan2(Math.sin(a - b), Math.cos(a - b));
+}
+
+function fmt(seconds) {
+  const whole = Math.max(0, Math.ceil(seconds - 0.0001));
+  const m = Math.floor(whole / 60);
+  const s = whole % 60;
+  return m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+function pace() {
+  const u = Math.min(1, elapsed / duration);
+  const mul = 1 + u * 0.7;
+  return { mul, knight: 4.6 * mul, wisp: 0.7 * mul, every: 3.6 / mul, arrow: 1.85, shot: 11 / mul };
+}
+
+function syncHud() {
+  const shown = Math.max(0, Math.round(hp));
+  hpEl.textContent = String(shown);
+  healthFill.style.width = shown + "%";
+  healthFill.style.background = shown > 60 ? "#7d9a62" : shown > 30 ? "#c4893a" : "#a33b32";
+  timerEl.textContent = fmt(Math.max(0, duration - elapsed));
+  scoreEl.textContent = String(score);
+}
+
+function holdPointer(el, e) {
+  if (e.isTrusted) el.setPointerCapture(e.pointerId);
+}
+
+function clearInputs() {
+  stick.id = null;
+  stick.thrust = 0;
+  shieldIds.clear();
+  lookPtr.id = null;
+  lookPtr.pts = [];
+  knob.style.transform = "translate(0px, 0px)";
+  shieldBtn.classList.toggle("up", false);
+  shieldMesh.visible = false;
+}
+
+function forward(out) {
+  out.set(Math.sin(yaw), 0, Math.cos(yaw));
+  return out;
+}
+
+function inFront(pos, reach, arc) {
+  const dx = pos.x - knightPos.x;
+  const dz = pos.z - knightPos.z;
+  if (Math.hypot(dx, dz) > reach) return false;
+  return Math.abs(angDiff(Math.atan2(dx, dz), yaw)) <= arc;
+}
+
+function shieldBlocks(pos) {
+  return shieldIds.size > 0 && inFront(pos, SHIELD_REACH, SHIELD_ARC);
+}
+
+function project(pos) {
+  proj.set(pos.x, pos.y, pos.z).project(camera);
+  return {
+    sx: (proj.x * 0.5 + 0.5) * window.innerWidth,
+    sy: (-proj.y * 0.5 + 0.5) * window.innerHeight,
+    behind: proj.z > 1,
+  };
+}
+
+function distToSeg(px, py, ax, ay, bx, by) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const len2 = dx * dx + dy * dy;
+  let t = 0;
+  if (len2 > 0) {
+    t = ((px - ax) * dx + (py - ay) * dy) / len2;
+    if (t < 0) t = 0;
+    else if (t > 1) t = 1;
+  }
+  const x = ax + dx * t;
+  const y = ay + dy * t;
+  return Math.hypot(px - x, py - y);
+}
+
+function cut(a, b) {
+  for (const wisp of wisps) {
+    if (!wisp.alive) continue;
+    if (!inFront(wisp.pos, REACH, 1.2)) continue;
+    const p = project(wisp.pos);
+    if (p.behind) continue;
+    if (distToSeg(p.sx, p.sy, a.x, a.y, b.x, b.y) > SLASH_PX) continue;
+    wisp.alive = false;
+    score += 100;
+    flashes.push({ x: p.sx, y: p.sy, life: 0.3 });
+  }
+}
+
+function slash(pts) {
+  trails.push({ pts: pts.map((p) => ({ x: p.x, y: p.y })), life: 0.65 });
+  for (let i = 1; i < pts.length; i++) cut(pts[i - 1], pts[i]);
+  syncHud();
+}
+
+function spawnWisp() {
+  if (wisps.filter((w) => w.alive).length >= 4) return;
+  const ang = rand() * Math.PI * 2;
+  const pos = new THREE.Vector3(Math.sin(ang) * 6.15, 0.75, Math.cos(ang) * 6.15);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x241430,
+    emissive: 0x1a1030,
+    roughness: 1,
+    transparent: true,
+    opacity: 1,
+  });
+  const mesh = new THREE.Mesh(wispGeo, mat);
+  mesh.position.copy(pos);
+  scene.add(mesh);
+  wisps.push({ id: nextId++, alive: true, pos, mesh, mat });
+}
+
+function spawnArrow() {
+  if (arrows.length >= 2) return;
+  const pos = new THREE.Vector3(5.45, 1.15, 0);
+  const vel = new THREE.Vector3(-1, -0.04, 0).normalize().multiplyScalar(pace().arrow);
+  const mesh = new THREE.Mesh(arrowGeo, arrowMat);
+  mesh.position.copy(pos);
+  scene.add(mesh);
+  arrows.push({ id: nextId++, pos: pos.clone(), vel, mesh });
+}
+
+function hurt(amount) {
+  hp = Math.max(0, hp - amount);
+  syncHud();
+  if (hp <= 0) finish("lose");
+}
+
+function finish(next) {
+  if (screen !== "fight") return;
+  screen = next;
+  clearInputs();
+  endEl.hidden = false;
+  if (next === "win") {
+    endTitle.textContent = "The watch held";
+    endCopy.textContent = "The servant only stood watch. God delivered Daniel.";
+  } else {
+    endTitle.textContent = "The watch failed";
+    endCopy.textContent = "The shadows got past you. In the Bible story the lions did no harm, because Daniel trusted in his God.";
+  }
+}
+
+function resetRound() {
+  for (const wisp of wisps) scene.remove(wisp.mesh);
+  for (const arrow of arrows) scene.remove(arrow.mesh);
+  wisps.length = 0;
+  arrows.length = 0;
+  trails.length = 0;
+  flashes.length = 0;
+  seed = 1;
+  elapsed = 0;
+  hp = 100;
+  score = 0;
+  yaw = 0;
+  camYaw = 0;
+  screen = "fight";
+  spawnIn = 0.55;
+  shotIn = 4.2;
+  wispHits = 0;
+  arrowHits = 0;
+  blockedShots = 0;
+  nextId = 1;
+  knightPos.set(0, 0, -2.5);
+  endEl.hidden = true;
+  clearInputs();
+  syncHud();
+}
+
+function resize() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(dpr);
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  fx.width = Math.round(w * dpr);
+  fx.height = Math.round(h * dpr);
+  pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function steerFrom(clientX, clientY) {
+  const r = stickEl.getBoundingClientRect();
+  const dx = clientX - (r.left + r.width / 2);
+  const dy = clientY - (r.top + r.height / 2);
+  const dist = Math.hypot(dx, dy);
+  const max = 36;
+  const scale = dist > max ? max / dist : 1;
+  knob.style.transform = "translate(" + (dx * scale) + "px, " + (dy * scale) + "px)";
+  if (dist < 16) {
+    stick.thrust = 0;
+    return;
+  }
+  stick.ang = Math.atan2(dy, dx);
+  stick.thrust = Math.min(1, (dist - 16) / 20);
+}
+
+function onStickDown(e) {
+  if (screen !== "fight") return;
+  e.preventDefault();
+  holdPointer(stickEl, e);
+  stick.id = e.pointerId;
+  steerFrom(e.clientX, e.clientY);
+}
+
+function onStickMove(e) {
+  if (e.pointerId !== stick.id) return;
+  e.preventDefault();
+  steerFrom(e.clientX, e.clientY);
+}
+
+function onStickUp(e) {
+  if (e.pointerId !== stick.id) return;
+  stick.id = null;
+  stick.thrust = 0;
+  knob.style.transform = "translate(0px, 0px)";
+}
+
+function onShieldDown(e) {
+  if (screen !== "fight") return;
+  e.preventDefault();
+  holdPointer(shieldBtn, e);
+  shieldIds.add(e.pointerId);
+  shieldBtn.classList.add("up");
+}
+
+function onShieldUp(e) {
+  if (!shieldIds.has(e.pointerId)) return;
+  shieldIds.delete(e.pointerId);
+  shieldBtn.classList.toggle("up", shieldIds.size > 0);
+}
+
+function onLookDown(e) {
+  if (screen !== "fight" || lookPtr.id !== null) return;
+  e.preventDefault();
+  holdPointer(look, e);
+  lookPtr.id = e.pointerId;
+  lookPtr.pts = [{ x: e.clientX, y: e.clientY }];
+}
+
+function onLookMove(e) {
+  if (e.pointerId !== lookPtr.id) return;
+  e.preventDefault();
+  const prev = lookPtr.pts[lookPtr.pts.length - 1];
+  if ((e.clientX - prev.x) ** 2 + (e.clientY - prev.y) ** 2 > 36) {
+    lookPtr.pts.push({ x: e.clientX, y: e.clientY });
+  }
+}
+
+function onLookUp(e) {
+  if (e.pointerId !== lookPtr.id) return;
+  const prev = lookPtr.pts[lookPtr.pts.length - 1];
+  if ((e.clientX - prev.x) ** 2 + (e.clientY - prev.y) ** 2 > 16) {
+    lookPtr.pts.push({ x: e.clientX, y: e.clientY });
+  }
+  const a = lookPtr.pts[0];
+  const b = lookPtr.pts[lookPtr.pts.length - 1];
+  if (lookPtr.pts.length >= 2 && Math.hypot(b.x - a.x, b.y - a.y) > 24) slash(lookPtr.pts);
+  lookPtr.id = null;
+  lookPtr.pts = [];
+}
+
+function moveKnight(dt, speed) {
+  if (stick.thrust <= 0) return;
+  const fwdW = -Math.sin(stick.ang);
+  const rightW = Math.cos(stick.ang);
+  const mx = Math.sin(camYaw) * fwdW + Math.cos(camYaw) * rightW;
+  const mz = Math.cos(camYaw) * fwdW - Math.sin(camYaw) * rightW;
+  const face = Math.atan2(mx, mz);
+  yaw += angDiff(face, yaw) * Math.min(1, dt * 10);
+  const step = speed * stick.thrust * dt;
+  knightPos.x += mx * step;
+  knightPos.z += mz * step;
+  knightPos.x = Math.max(-ROOM, Math.min(ROOM, knightPos.x));
+  knightPos.z = Math.max(-ROOM, Math.min(ROOM, knightPos.z));
+  const dist = Math.hypot(knightPos.x, knightPos.z);
+  if (dist < 1.15) {
+    const n = dist > 0.001 ? dist : 1;
+    knightPos.x = knightPos.x / n * 1.15;
+    knightPos.z = knightPos.z / n * 1.15;
+  }
+}
+
+function moveWisps(dt, speed) {
+  for (const wisp of wisps) {
+    if (!wisp.alive) continue;
+    const dx = -wisp.pos.x;
+    const dz = -wisp.pos.z;
+    const dist = Math.hypot(dx, dz) || 1;
+    if (shieldBlocks(wisp.pos)) {
+      const ax = wisp.pos.x - knightPos.x;
+      const az = wisp.pos.z - knightPos.z;
+      const ad = Math.hypot(ax, az) || 1;
+      wisp.pos.x += (ax / ad) * 3.4 * dt;
+      wisp.pos.z += (az / ad) * 3.4 * dt;
+    } else {
+      wisp.pos.x += (dx / dist) * speed * dt;
+      wisp.pos.z += (dz / dist) * speed * dt;
+      if (Math.hypot(wisp.pos.x, wisp.pos.z) < 0.95) {
+        wisp.alive = false;
+        wispHits += 1;
+        hurt(8);
+      }
+    }
+    wisp.mesh.position.copy(wisp.pos);
+    const aim = Math.abs(angDiff(Math.atan2(wisp.pos.x - knightPos.x, wisp.pos.z - knightPos.z), yaw));
+    const seen = aim < CONE && (wisp.pos.z - knightPos.z) * Math.cos(yaw) + (wisp.pos.x - knightPos.x) * Math.sin(yaw) > 0;
+    wisp.mat.opacity = seen ? 1 : 0.22;
+    wisp.mat.emissive.setHex(seen ? 0x5a3490 : 0x140c18);
+    wisp.mat.color.setHex(seen ? 0x553070 : 0x1c1224);
+  }
+  for (let i = wisps.length - 1; i >= 0; i--) {
+    if (wisps[i].alive) continue;
+    scene.remove(wisps[i].mesh);
+    wisps.splice(i, 1);
+  }
+}
+
+function moveArrows(dt) {
+  for (let i = arrows.length - 1; i >= 0; i--) {
+    const arrow = arrows[i];
+    arrow.pos.addScaledVector(arrow.vel, dt);
+    arrow.mesh.position.copy(arrow.pos);
+    arrow.mesh.quaternion.setFromUnitVectors(up, arrow.vel.clone().normalize());
+    const blocked = shieldBlocks(arrow.pos);
+    const hitDaniel = Math.hypot(arrow.pos.x, arrow.pos.z) < 0.7;
+    if (blocked || hitDaniel || arrow.pos.x < -1.2) {
+      if (blocked) blockedShots += 1;
+      else if (hitDaniel) {
+        arrowHits += 1;
+        hurt(4);
+      }
+      scene.remove(arrow.mesh);
+      arrows.splice(i, 1);
+    }
+  }
+}
+
+function placeCamera(dt) {
+  camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 3.2));
+  const back = 7.4;
+  const height = (back + 2.4) * Math.tan(TILT);
+  const fx = Math.sin(camYaw);
+  const fz = Math.cos(camYaw);
+  camera.position.set(
+    knightPos.x - fx * back,
+    height,
+    knightPos.z - fz * back
+  );
+  camera.lookAt(knightPos.x + fx * 2.4, 0.15, knightPos.z + fz * 2.4);
+}
+
+function drawFx() {
+  pen.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  pen.lineWidth = 12;
+  pen.lineCap = "round";
+  pen.lineJoin = "round";
+  const strokes = trails.slice();
+  if (lookPtr.pts.length > 1) strokes.push({ pts: lookPtr.pts, life: 0.65 });
+  for (const trail of strokes) {
+    pen.strokeStyle = "rgba(244, 236, 214, " + (trail.life / 0.65) + ")";
+    pen.beginPath();
+    pen.moveTo(trail.pts[0].x, trail.pts[0].y);
+    for (let i = 1; i < trail.pts.length; i++) pen.lineTo(trail.pts[i].x, trail.pts[i].y);
+    pen.stroke();
+  }
+  for (const flash of flashes) {
+    pen.strokeStyle = "rgba(244, 236, 214, " + (flash.life / 0.3) + ")";
+    pen.lineWidth = 4;
+    pen.beginPath();
+    pen.arc(flash.x, flash.y, 18, 0, Math.PI * 2);
+    pen.stroke();
+  }
+}
+
+function publish() {
+  pub.ready = true;
+  pub.screen = screen;
+  pub.hp = hp;
+  pub.score = score;
+  pub.left = Math.max(0, duration - elapsed);
+  pub.fps = fps;
+  pub.frames += 1;
+  pub.yaw = yaw;
+  pub.camYaw = camYaw;
+  pub.x = knightPos.x;
+  pub.z = knightPos.z;
+  pub.shieldUp = shieldIds.size > 0;
+  pub.wispHits = wispHits;
+  pub.arrowHits = arrowHits;
+  pub.blockedShots = blockedShots;
+  pub.enemies = wisps.filter((w) => w.alive).map((w) => {
+    const p = project(w.pos);
+    return { id: w.id, x: w.pos.x, y: w.pos.y, z: w.pos.z, sx: p.sx, sy: p.sy, behind: p.behind };
+  });
+  pub.arrows = arrows.map((a) => {
+    const p = project(a.pos);
+    return { id: a.id, x: a.pos.x, y: a.pos.y, z: a.pos.z, sx: p.sx, sy: p.sy, behind: p.behind };
+  });
+}
+
+function update(dt) {
+  if (screen !== "fight") {
+    publish();
+    return;
+  }
+  elapsed += dt;
+  const speeds = pace();
+  spawnIn -= dt;
+  if (spawnIn <= 0) {
+    spawnWisp();
+    spawnIn = speeds.every;
+  }
+  shotIn -= dt;
+  if (shotIn <= 0) {
+    spawnArrow();
+    shotIn = speeds.shot;
+  }
+  moveKnight(dt, speeds.knight);
+  moveWisps(dt, speeds.wisp);
+  moveArrows(dt);
+  if (screen === "fight" && duration - elapsed <= 0) finish("win");
+  for (let i = trails.length - 1; i >= 0; i--) {
+    trails[i].life -= dt;
+    if (trails[i].life <= 0) trails.splice(i, 1);
+  }
+  for (let i = flashes.length - 1; i >= 0; i--) {
+    flashes[i].life -= dt;
+    if (flashes[i].life <= 0) flashes.splice(i, 1);
+  }
+  syncHud();
+  publish();
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  fps = fps * 0.9 + (dt > 0 ? 1 / dt : 0) * 0.1;
+  shieldMesh.visible = shieldIds.size > 0;
+  knight.position.copy(knightPos);
+  knight.rotation.y = yaw;
+  update(dt);
+  placeCamera(dt);
+  renderer.render(scene, camera);
+  drawFx();
+  requestAnimationFrame(frame);
+}
+
+stickEl.addEventListener("pointerdown", onStickDown);
+stickEl.addEventListener("pointermove", onStickMove);
+stickEl.addEventListener("pointerup", onStickUp);
+stickEl.addEventListener("pointercancel", onStickUp);
+shieldBtn.addEventListener("pointerdown", onShieldDown);
+shieldBtn.addEventListener("pointerup", onShieldUp);
+shieldBtn.addEventListener("pointercancel", onShieldUp);
+look.addEventListener("pointerdown", onLookDown);
+look.addEventListener("pointermove", onLookMove);
+look.addEventListener("pointerup", onLookUp);
+look.addEventListener("pointercancel", onLookUp);
+document.getElementById("retry").addEventListener("click", resetRound);
+window.addEventListener("resize", resize);
+resize();
+resetRound();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
