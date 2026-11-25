@@ -267,6 +267,10 @@ let hp = 100;
 let score = 0;
 let yaw = 0;
 let camYaw = 0;
+let velX = 0;
+let velZ = 0;
+let camX = 0;
+let camZ = -9.9;
 let screen = "fight";
 let spawnIn = 0.55;
 let shotIn = 2.5;
@@ -302,7 +306,7 @@ function fmt(seconds) {
 function pace() {
   const u = Math.min(1, elapsed / duration);
   const mul = 1 + u * 0.7;
-  return { mul, knight: 4.6 * mul, wisp: 0.7 * mul, every: 3.6 / mul, arrow: 1.85, shot: 11 / mul };
+  return { mul, knight: 3.08 * mul, wisp: 0.7 * mul, every: 3.6 / mul, arrow: 1.85, shot: 11 / mul };
 }
 
 function syncHud() {
@@ -522,6 +526,10 @@ function resetRound() {
   score = 0;
   yaw = 0;
   camYaw = 0;
+  velX = 0;
+  velZ = 0;
+  camX = 0;
+  camZ = -9.9;
   screen = "fight";
   spawnIn = 0.55;
   shotIn = 4.2;
@@ -554,14 +562,16 @@ function steerFrom(clientX, clientY) {
   const dy = clientY - (r.top + r.height / 2);
   const dist = Math.hypot(dx, dy);
   const max = 36;
+  const dead = 8;
   const scale = dist > max ? max / dist : 1;
   knob.style.transform = "translate(" + (dx * scale) + "px, " + (dy * scale) + "px)";
-  if (dist < 16) {
+  if (dist <= dead) {
     stick.thrust = 0;
     return;
   }
   stick.ang = Math.atan2(dy, dx);
-  stick.thrust = Math.min(1, (dist - 16) / 20);
+  const along = Math.min(1, (dist - dead) / (max - dead));
+  stick.thrust = Math.pow(along, 1.35);
 }
 
 function onStickDown(e) {
@@ -642,17 +652,29 @@ function groundAxes() {
 }
 
 function moveKnight(dt, speed) {
-  if (stick.thrust <= 0) return;
-  const screenRight = Math.cos(stick.ang);
-  const screenUp = -Math.sin(stick.ang);
-  const axes = groundAxes();
-  const mx = axes.fx * screenUp + axes.rx * screenRight;
-  const mz = axes.fz * screenUp + axes.rz * screenRight;
-  const face = Math.atan2(mx, mz);
-  yaw += angDiff(face, yaw) * Math.min(1, dt * 10);
-  const step = speed * stick.thrust * dt;
-  knightPos.x += mx * step;
-  knightPos.z += mz * step;
+  let tx = 0;
+  let tz = 0;
+  if (stick.thrust > 0) {
+    const screenRight = Math.cos(stick.ang);
+    const screenUp = -Math.sin(stick.ang);
+    const axes = groundAxes();
+    const mx = axes.fx * screenUp + axes.rx * screenRight;
+    const mz = axes.fz * screenUp + axes.rz * screenRight;
+    tx = mx * speed * stick.thrust;
+    tz = mz * speed * stick.thrust;
+    const face = Math.atan2(mx, mz);
+    yaw += angDiff(face, yaw) * (1 - Math.exp(-dt * 9));
+  }
+  const rate = stick.thrust > 0 ? 17.8 : 21;
+  const blend = 1 - Math.exp(-dt * rate);
+  velX += (tx - velX) * blend;
+  velZ += (tz - velZ) * blend;
+  if (stick.thrust <= 0 && velX * velX + velZ * velZ < 0.0004) {
+    velX = 0;
+    velZ = 0;
+  }
+  knightPos.x += velX * dt;
+  knightPos.z += velZ * dt;
   knightPos.x = Math.max(-ROOM, Math.min(ROOM, knightPos.x));
   knightPos.z = Math.max(-ROOM, Math.min(ROOM, knightPos.z));
   const dist = Math.hypot(knightPos.x, knightPos.z);
@@ -725,16 +747,17 @@ function moveArrows(dt) {
 }
 
 function placeCamera(dt) {
-  camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 3.2));
+  camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 2.5));
   const back = 7.4;
   const height = (back + 2.4) * Math.tan(TILT);
   const fx = Math.sin(camYaw);
   const fz = Math.cos(camYaw);
-  camera.position.set(
-    knightPos.x - fx * back,
-    height,
-    knightPos.z - fz * back
-  );
+  const tx = knightPos.x - fx * back;
+  const tz = knightPos.z - fz * back;
+  const follow = 1 - Math.exp(-dt * 6);
+  camX += (tx - camX) * follow;
+  camZ += (tz - camZ) * follow;
+  camera.position.set(camX, height, camZ);
   camera.lookAt(knightPos.x + fx * 2.4, 0.15, knightPos.z + fz * 2.4);
 }
 
@@ -773,6 +796,8 @@ function publish() {
   pub.camYaw = camYaw;
   pub.x = knightPos.x;
   pub.z = knightPos.z;
+  pub.speed = Math.hypot(velX, velZ);
+  pub.top = pace().knight;
   pub.shieldUp = shieldIds.size > 0;
   pub.wispHits = wispHits;
   pub.arrowHits = arrowHits;
@@ -832,6 +857,8 @@ function publishView() {
   pub.fz = axes.fz;
   pub.rx = axes.rx;
   pub.rz = axes.rz;
+  pub.cx = camera.position.x;
+  pub.cz = camera.position.z;
 }
 
 let last = performance.now();
