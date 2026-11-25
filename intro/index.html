@@ -125,28 +125,29 @@ const begin = document.getElementById("begin");
 const skip = document.getElementById("skip");
 const ctx = view.getContext("2d");
 
-const END = 76.2;
+const END = 71.6;
 const cues = [
   { at: 0.6, dur: 2.5, text: "A story inspired by Scripture.", ref: "" },
   { at: 3.6, dur: 3.4, text: "In the beginning, God created the heavens and the earth.", ref: "Genesis 1:1" },
-  { at: 7.4, dur: 3.2, text: "He made the stars.", ref: "" },
-  { at: 10.9, dur: 3.3, text: "He gathered the waters.", ref: "" },
-  { at: 14.6, dur: 3.2, text: "He formed the earth.", ref: "" },
-  { at: 18.2, dur: 3.4, text: "He made the animals.", ref: "" },
-  { at: 22.0, dur: 3.4, text: "And his greatest creation: man and woman.", ref: "" },
-  { at: 26.0, dur: 3.4, text: "God also made beings to serve him. Some were warriors.", ref: "" },
-  { at: 35.4, dur: 3.0, text: "The Knight rose, ready to defend them.", ref: "" },
-  { at: 38.8, dur: 3.4, text: "Stand down. It is not your time.", ref: "", god: true },
-  { at: 42.6, dur: 2.8, text: "The Knight obeyed.", ref: "" },
-  { at: 48.2, dur: 2.8, text: "They were sent out of Eden.", ref: "" },
-  { at: 51.2, dur: 2.6, text: "They toiled the ground.", ref: "" },
-  { at: 54.0, dur: 3.2, text: "People filled the earth, and so did evil.", ref: "" },
-  { at: 57.4, dur: 2.6, text: "Two brothers brought offerings.", ref: "" },
-  { at: 60.2, dur: 2.6, text: "One walked away alone.", ref: "" },
-  { at: 63.0, dur: 2.4, text: "The world grew darker.", ref: "" },
-  { at: 65.6, dur: 2.8, text: "God would flood the earth.", ref: "" },
-  { at: 68.6, dur: 3.0, text: "Noah stood by the ark with his tools.", ref: "" },
-  { at: 71.8, dur: 3.8, text: "Arise. Go protect Noah.", ref: "", god: true }
+  { at: 7.3, dur: 3.2, text: "He made the stars.", ref: "" },
+  { at: 10.7, dur: 3.3, text: "He gathered the waters.", ref: "" },
+  { at: 14.2, dur: 3.2, text: "He formed the earth.", ref: "" },
+  { at: 17.6, dur: 3.4, text: "He made the animals.", ref: "" },
+  { at: 22.0, dur: 3.8, text: "And his greatest creation: man and woman.", ref: "" },
+  { at: 25.8, dur: 3.8, text: "God also made beings to serve him. Some were warriors.", ref: "" },
+  { at: 29.6, dur: 3.8, text: "It did not take long for evil to enter the world.", ref: "" },
+  { at: 33.4, dur: 3.2, text: "The Knight rose, ready to defend them.", ref: "" },
+  { at: 36.6, dur: 3.6, text: "\"Stand down. It is not your time.\"", ref: "", god: true },
+  { at: 40.2, dur: 2.8, text: "The Knight obeyed.", ref: "" },
+  { at: 44.2, dur: 2.8, text: "They were sent out of Eden.", ref: "" },
+  { at: 47.2, dur: 2.6, text: "They toiled the ground.", ref: "" },
+  { at: 50.0, dur: 3.2, text: "People filled the earth, and so did evil.", ref: "" },
+  { at: 53.4, dur: 2.6, text: "Two brothers brought offerings.", ref: "" },
+  { at: 56.2, dur: 2.6, text: "One walked away alone.", ref: "" },
+  { at: 59.0, dur: 2.4, text: "The world grew darker.", ref: "" },
+  { at: 61.6, dur: 2.8, text: "God would flood the earth.", ref: "" },
+  { at: 64.6, dur: 3.0, text: "Noah stood by the ark with his tools.", ref: "" },
+  { at: 67.8, dur: 3.8, text: "\"Arise. Go protect Noah.\"", ref: "", god: true }
 ];
 
 function rnd(seed) {
@@ -550,67 +551,137 @@ function drawVoid() {
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, W, H);
 }
+function cruiseOf(t) {
+  const dive = Math.max(0, Math.min(t, 13.9) - 10.5) * 0.35;
+  const run = Math.max(0, Math.min(t, 21.0) - 13.9);
+  const hold = Math.max(0, Math.min(t, 22.0) - 21.0) * 0.16;
+  const go = Math.max(0, t - 22.0) * 1.2;
+  return dive + run + hold + go;
+}
+function scrolledHill(w, base, amp, color, shift) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(-20, base + 20);
+  for (let x = -20; x <= w + 20; x += 16) {
+    const u = x + shift;
+    const n = 0.45 + Math.sin(u * 0.013) * 0.25 + Math.sin(u * 0.005 + 2) * 0.2;
+    ctx.lineTo(x, base - amp * n + Math.sin(u * 0.03) * 5);
+  }
+  ctx.lineTo(w + 20, base + 900);
+  ctx.lineTo(-20, base + 900);
+  ctx.fill();
+}
 function drawCreation(t) {
   const w = W;
   const h = H;
-  const drop = span(t, 7.4, 10.8);
-  const descend = span(t, 15.5, 20.5);
-  const horizon = h * (1.12 - drop * 0.58 - descend * 0.12);
-  const g = ctx.createLinearGradient(0, 0, 0, Math.max(horizon, h * 0.4));
-  g.addColorStop(0, mix("#070b18", "#8ec4d8", span(t, 12.5, 16)));
-  g.addColorStop(1, mix("#1a2748", "#d7ecff", span(t, 13, 17)));
+  const approach = span(t, 10.5, 13.9);
+  const r = lerp(72, h * 2.65, approach);
+  const cy = lerp(h * 0.46, h * 0.4 + r, approach);
+  const cx = w * 0.5;
+  const horizon = cy - r;
+  const fly = span(t, 22.05, 25.35);
+  const zoom = 1 + fly * 0.9;
+  const flow = cruiseOf(t);
+  const skyK = span(t, 12.6, 15.0);
+
+  ctx.save();
+  ctx.translate(w * 0.46, h * 0.78);
+  ctx.scale(zoom, zoom);
+  ctx.translate(-w * 0.46, -h * 0.78);
+
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, mix("#070b18", "#9ecfec", skyK));
+  g.addColorStop(1, mix("#10182e", "#e5f3e4", skyK));
   ctx.fillStyle = g;
-  ctx.fillRect(0, 0, w, h);
-  const scroll = (t - 7) * 22;
+  ctx.fillRect(-240, -240, w + 480, h + 700);
+  ctx.save();
+  ctx.globalAlpha *= 1 - skyK;
+  const starDrift = (t - 7) * 10;
   stars.forEach((s) => {
-    const y = ((s.y * h * 1.4 - scroll) % (h * 1.2) + h * 1.2) % (h * 1.2);
-    if (y > horizon - 8) return;
-    const tw = 0.45 + Math.sin(t * 2.2 + s.p) * 0.55;
-    glow(s.x * w, y, s.r * 3.2, "rgba(255,246,220," + tw + ")", "rgba(255,246,220,0)");
+    const y = ((s.y * h * 1.35 - starDrift) % (h * 1.25) + h * 1.25) % (h * 1.25);
+    const tw = 0.4 + Math.sin(t * 2.1 + s.p) * 0.6;
+    glow(s.x * w, y, s.r * 3.1, "rgba(255,246,220," + tw + ")", "rgba(255,246,220,0)");
   });
-  if (drop > 0.02) ocean(w, h, horizon, t);
-  const land = span(t, 14.2, 17.6);
-  if (land > 0.02) {
-    hill(w, h * 0.98, 70 * land + descend * 20, mix("#6a8f4e", "#8fb56a", descend), 5, t);
-    hill(w, h * 0.99, 36 * land, "#5d8a48", 9, t);
+  ctx.restore();
+
+  const oceanG = ctx.createRadialGradient(cx - r * 0.32, cy - r * 0.38, r * 0.08, cx, cy, r);
+  oceanG.addColorStop(0, "#d5f4fb");
+  oceanG.addColorStop(0.42, "#1c7eaa");
+  oceanG.addColorStop(1, "#0b3c56");
+  ctx.fillStyle = oceanG;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fill();
+  if (approach < 0.92) {
+    ctx.strokeStyle = "rgba(170,220,235," + (0.7 * (1 - approach)) + ")";
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
+    ctx.stroke();
   }
-  const life = span(t, 17.6, 19.4);
-  if (life > 0.02) {
-    const ground = h * 0.9;
-    deer(lerp(-30, w * 0.28, span(t, 17.8, 21.2)), ground, 1, t * 4);
-    rabbit(lerp(w + 20, w * 0.62, span(t, 18.2, 21.4)), ground - 4, 1, t);
-    bird(w * 0.4 + Math.sin(t * 0.8) * 30, h * 0.28 + Math.sin(t * 1.4) * 8, 1, t);
-    bird(w * 0.58 + Math.sin(t * 0.7 + 1) * 24, h * 0.22, 0.8, t + 1);
-  }
-  const eden = span(t, 20.6, 22.0);
-  if (eden > 0.02) {
-    const zin = span(t, 22.2, 24.8);
-    const zout = span(t, 25.0, 27.0);
-    const zoom = 1 + 0.48 * zin * (1 - zout);
+  if (approach < 0.78) {
     ctx.save();
-    ctx.globalAlpha *= eden;
-    const sky = ctx.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, "#b9ddf2");
-    sky.addColorStop(0.45, "#e7f4d4");
-    sky.addColorStop(1, "#6e9a4c");
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, w, h);
-    ctx.translate(w * 0.42, h * 0.58);
-    ctx.scale(zoom, zoom);
-    ctx.translate(-w * 0.42, -h * 0.58);
-    const ground = h * 0.84;
-    garden(w, h, t, ground);
-    tree(w * 0.78, ground + 8, 0.9, "#2f6a3e");
-    drawPerson(w * 0.32, ground, h * 0.34, { robe: "#d7c4a2", hair: "#6b4428" }, t * 2);
-    drawPerson(w * 0.5, ground, h * 0.32, { robe: "#7f9a78", hair: "#3a241c", long: true }, t * 2 + 0.8);
-    if (zout > 0.02) {
-      ctx.save();
-      ctx.globalAlpha *= zout;
-      drawKnight(lerp(w * 0.98, w * 0.74, zout), ground + 6, h * 0.4, 0, 0, t);
-      ctx.restore();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.clip();
+    for (let i = 0; i < 5; i++) {
+      ctx.strokeStyle = i % 2 ? "rgba(226,246,250,0.5)" : "rgba(8,50,74,0.28)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      const base = cy + (i - 2) * r * 0.22 + Math.sin(t + i) * 4;
+      for (let x = cx - r; x <= cx + r; x += 12) {
+        const y = base + Math.sin(x * 0.04 + t * 1.8 + i) * 6;
+        if (x <= cx - r) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
     }
     ctx.restore();
   }
+  const rise = span(t, 14.3, 17.2);
+  const ashore = span(t, 17.2, 19.3);
+  const shift = flow * 90;
+  if (rise > 0.02) {
+    const crest = Math.max(horizon, h * 0.36) ;
+    scrolledHill(w, crest + 6, lerp(6, 52, rise), "#7ea85a", shift * 0.45);
+    scrolledHill(w, crest + 16, lerp(4, 28, rise), "#5f8d45", shift * 0.45 + 30);
+  }
+  if (approach > 0.62 && ashore < 0.995) {
+    const waterTop = lerp(Math.max(horizon, h * 0.34) + 22, h + 80, ashore);
+    ocean(w, h, waterTop, t + flow);
+  }
+  if (ashore > 0.04) {
+    const landBase = lerp(h * 0.72, h * 0.56, ashore);
+    scrolledHill(w, landBase, 70, "#8fb56a", shift);
+    scrolledHill(w, landBase + 34, 36, "#5e8a46", shift * 1.1 + 24);
+    for (let i = 0; i < 5; i++) {
+      const px = ((i * 160 - shift) % (w + 200) + (w + 200)) % (w + 200) - 60;
+      tree(px, landBase + 18 + (i % 3) * 14, 0.35 + ashore * 0.4, i % 2 ? "#2f6a3e" : "#245833");
+    }
+    const skyTop = ctx.createLinearGradient(0, 0, 0, h * 0.42);
+    skyTop.addColorStop(0, "#b9e0f4");
+    skyTop.addColorStop(1, "#e8f6ea");
+    ctx.fillStyle = skyTop;
+    ctx.fillRect(-40, -40, w + 80, Math.max(0, landBase - 78));
+  }
+  const life = span(t, 17.6, 19.0);
+  if (life > 0.03) {
+    const ground = h * 0.9;
+    deer(((w * 0.55 - shift * 0.25) % (w + 40) + w) % w, h * 0.84, lerp(0.7, 1.05, life), t * 3);
+    rabbit(((w * 0.78 - shift * 0.28) % (w + 30) + w) % w, h * 0.82, lerp(0.55, 0.9, life), t);
+    bird(w * 0.3 + Math.sin(t * 0.8) * 24, h * 0.22 + Math.sin(t) * 8, 1, t);
+    bird(w * 0.66 + Math.sin(t * 0.7 + 1) * 16, h * 0.16, 0.75, t + 1);
+  }
+  const near = span(t, 20.5, 22.3);
+  if (near > 0.02) {
+    const ground = h * 0.9;
+    tree(w * 0.16, ground + 6, 0.35 + near * 0.45, "#2f6a3e");
+    tree(w * 0.84, ground + 10, 0.4 + near * 0.5, "#245833");
+    const ph = lerp(h * 0.05, h * 0.26, near);
+    drawPerson(w * 0.36, ground, ph, { robe: "#d7c4a2", hair: "#6b4428" }, t * 2);
+    drawPerson(w * 0.54, ground, ph * 0.94, { robe: "#7f9a78", hair: "#3a241c", long: true }, t * 2 + 0.7);
+  }
+  ctx.restore();
 }
 function drawSerpent(t) {
   const w = W;
@@ -625,10 +696,10 @@ function drawSerpent(t) {
   orb(tx - 6, crown - 4, 11);
   orb(tx + 26, crown + 10, 9);
   orb(tx - 28, crown + 18, 8);
-  const walk = span(t, 29.4, 31.8);
+  const walk = span(t, 29.6, 31.5);
   drawPerson(lerp(w * 0.02, w * 0.22, walk), ground, h * 0.32, { robe: "#d7c4a2", hair: "#6b4428" }, t * 6);
   drawPerson(lerp(w * 0.14, w * 0.38, walk), ground, h * 0.3, { robe: "#7f9a78", hair: "#3a241c", long: true }, t * 6 + 0.6);
-  const slide = span(t, 30.2, 33.4);
+  const slide = span(t, 30.3, 33.0);
   const reach = lerp(24, 188, slide);
   ctx.strokeStyle = "#2f6a40";
   ctx.lineWidth = 10;
@@ -664,37 +735,41 @@ function skyFill(top, bottom) {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
 }
-function drawRose(t) {
-  skyFill("#6d7c70", "#d9c7a4");
-  const ground = H * 0.9;
-  hill(W, ground, 20, "#3f5a40", 5, t);
-  tree(W * 0.16, ground, 0.75, "#243f2c");
-  drawPerson(W * 0.18, ground, H * 0.2, { robe: "#d7c4a2", hair: "#6b4428" }, 0);
-  drawPerson(W * 0.3, ground, H * 0.19, { robe: "#7f9a78", hair: "#3a241c", long: true }, 0);
-  ctx.fillStyle = "rgba(12,8,16,0.92)";
-  ctx.beginPath();
-  ctx.moveTo(W * 0.46, ground);
-  ctx.bezierCurveTo(W * 0.4, ground - 80, W * 0.42, ground - 150, W * 0.48, ground - 170);
-  ctx.bezierCurveTo(W * 0.54, ground - 140, W * 0.56, ground - 70, W * 0.52, ground);
-  ctx.fill();
-  const up = span(t, 35.4, 36.8);
-  drawKnight(W * 0.74, ground, H * 0.46, 0, up, t);
-}
-function drawStand(t) {
-  skyFill("#1c2430", "#8d97a4");
-  lightShaft(W, H, t);
-  ctx.fillStyle = "#3a4650";
-  ctx.fillRect(0, H * 0.78, W, H);
-  const lower = span(t, 38.3, 39.2);
-  drawKnight(W * 0.5, H * 0.9, H * 0.48, 0, 1 - lower, t);
-}
-function drawObey(t) {
-  skyFill("#243040", "#b7c0b4");
-  ctx.fillStyle = "#5c6a5a";
-  ctx.fillRect(0, H * 0.76, W, H);
-  glow(W * 0.5, H * 0.12, 80, "rgba(255,232,190,0.4)", "rgba(255,232,190,0)");
-  const k = span(t, 42.6, 44.2);
-  drawKnight(W * 0.5, H * 0.9, H * 0.5, k, 0, t);
+function drawHall(t) {
+  const w = W;
+  const h = H;
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, "#fff8e8");
+  g.addColorStop(0.42, "#f0d7a6");
+  g.addColorStop(1, "#c9b48e");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  lightShaft(w, h, t);
+  disk(w * 0.18, h * 0.66, 80, 18, "rgba(255,252,246,0.55)");
+  disk(w * 0.72, h * 0.7, 110, 22, "rgba(255,250,242,0.42)");
+  ctx.fillStyle = "#f4efe4";
+  ctx.fillRect(0, h * 0.74, w, h);
+  ctx.strokeStyle = "rgba(176, 148, 96, 0.35)";
+  ctx.lineWidth = 1;
+  for (let y = h * 0.78; y < h; y += 22) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y + 8);
+    ctx.stroke();
+  }
+  for (const x of [0.14, 0.86]) {
+    ctx.fillStyle = "#fbf7ef";
+    ctx.fillRect(w * x - 16, h * 0.16, 32, h * 0.6);
+    ctx.fillStyle = "#e7d7b0";
+    ctx.fillRect(w * x - 26, h * 0.14, 52, 16);
+    ctx.fillRect(w * x - 26, h * 0.72, 52, 14);
+  }
+  let ready = 0;
+  let kneel = 0;
+  if (t >= 33.4 && t < 36.6) ready = span(t, 33.4, 34.9);
+  else if (t >= 36.6 && t < 40.2) ready = 1 - span(t, 36.6, 37.3);
+  else if (t >= 40.2) kneel = span(t, 40.2, 41.5);
+  drawKnight(w * 0.5, h * 0.92, h * 0.48, kneel, ready, t);
 }
 function drawEat(t) {
   skyFill("#f6e2b8", "#d7ecff");
@@ -704,7 +779,7 @@ function drawEat(t) {
   const crown = ground - 108 * 1.15;
   orb(W * 0.72 - 8, crown - 2, 10);
   orb(W * 0.72 + 24, crown + 12, 8);
-  const lift = span(t, 45.6, 46.8);
+  const lift = span(t, 43.2, 44.0);
   drawPerson(W * 0.36, ground, H * 0.36, { robe: "#d7c4a2", hair: "#6b4428", fruit: true, lift: lift }, 0);
   drawPerson(W * 0.54, ground, H * 0.34, { robe: "#7f9a78", hair: "#3a241c", long: true }, 0);
 }
@@ -717,7 +792,7 @@ function drawExile(t) {
   ctx.fillStyle = "#8d6a48";
   ctx.fillRect(W * 0.26, H * 0.42, 22, H * 0.32);
   ctx.fillRect(W * 0.42, H * 0.42, 22, H * 0.32);
-  const walk = (t - 48) * 18;
+  const walk = (t - 44.2) * 36;
   drawPerson(W * 0.5 + walk, H * 0.9, H * 0.3, { robe: "#d7c4a2", hair: "#6b4428" }, t * 6);
   drawPerson(W * 0.64 + walk, H * 0.9, H * 0.28, { robe: "#7f9a78", hair: "#3a241c", long: true }, t * 6 + 0.5);
 }
@@ -748,12 +823,12 @@ function drawToil(t) {
   ctx.restore();
 }
 function drawCrowd(t) {
-  const k = span(t, 54, 57.2);
+  const k = span(t, 50, 53.2);
   skyFill(mix("#f3ddb4", "#3a342e", k), mix("#d7ecff", "#5c564e", k));
   ctx.fillStyle = mix("#c4b08a", "#3a342e", k);
   ctx.fillRect(0, H * 0.74, W, H);
   for (let i = 0; i < 6; i++) {
-    const spread = (t - 54) * (8 + i * 3);
+    const spread = (t - 50) * (8 + i * 3);
     const dir = i < 3 ? -1 : 1;
     drawPerson(W * 0.5 + dir * spread + (i - 2.5) * 8, H * 0.9, H * 0.2, {
       robe: i % 2 ? "#6a5a48" : "#8d7a58",
@@ -781,7 +856,7 @@ function drawAlone(t) {
   skyFill("#141820", "#3a4454");
   ctx.fillStyle = "#2a2724";
   ctx.fillRect(0, H * 0.7, W, H);
-  const x = lerp(W * 0.7, W * 0.32, span(t, 60.2, 62.8));
+  const x = lerp(W * 0.7, W * 0.32, span(t, 56.2, 58.8));
   drawPerson(x, H * 0.88, H * 0.34, { robe: "#6a5a48", hair: "#2a2118" }, t * 6);
 }
 function drawDark(t) {
@@ -795,7 +870,7 @@ function drawFlood(t) {
   skyFill("#1a1e28", "#3a4454");
   ctx.fillStyle = "rgba(210,216,224,0.2)";
   for (let i = 0; i < 6; i++) disk(40 + i * 70, 36 + Math.sin(t + i) * 6, 36, 12, "rgba(210,216,224,0.16)");
-  const rise = span(t, 65.6, 68.4);
+  const rise = span(t, 61.6, 64.4);
   ctx.strokeStyle = "rgba(190,206,220,0.55)";
   ctx.lineWidth = 1.5;
   for (let i = 0; i < 28; i++) {
@@ -846,7 +921,7 @@ function drawCall(t) {
   ctx.lineTo(W * 0.84, H * 0.58);
   ctx.lineTo(W * 0.96, H * 0.76);
   ctx.stroke();
-  const rise = span(t, 73.6, 75.6);
+  const rise = span(t, 69.6, 71.4);
   drawKnight(W * 0.42, H * 0.9, H * 0.5, 1 - rise, rise * 0.25, t);
 }
 function drawDoor(t) {
@@ -863,22 +938,21 @@ function drawDoor(t) {
 
 const scenes = [
   { t0: 0, t1: 3.6, draw: drawTitle },
-  { t0: 3.0, t1: 7.6, draw: drawVoid },
-  { t0: 7.0, t1: 30.0, draw: drawCreation },
-  { t0: 29.3, t1: 35.8, draw: drawSerpent },
-  { t0: 35.1, t1: 39.0, draw: drawRose },
-  { t0: 38.4, t1: 42.8, draw: drawStand },
-  { t0: 42.2, t1: 46.0, draw: drawObey },
-  { t0: 45.4, t1: 48.6, draw: drawEat },
-  { t0: 48.0, t1: 51.6, draw: drawExile },
-  { t0: 51.0, t1: 54.4, draw: drawToil },
-  { t0: 53.8, t1: 57.8, draw: drawCrowd },
-  { t0: 57.2, t1: 60.6, draw: drawGifts },
-  { t0: 60.0, t1: 63.4, draw: drawAlone },
-  { t0: 62.8, t1: 66.0, draw: drawDark },
-  { t0: 65.4, t1: 69.0, draw: drawFlood },
-  { t0: 68.4, t1: 72.2, draw: drawNoah },
-  { t0: 71.6, t1: 90, draw: drawCall }
+  { t0: 3.0, t1: 7.7, draw: drawVoid },
+  { t0: 7.15, t1: 25.8, draw: drawCreation },
+  { t0: 25.8, t1: 29.6, draw: drawHall },
+  { t0: 29.6, t1: 33.4, draw: drawSerpent },
+  { t0: 33.4, t1: 43.0, draw: drawHall },
+  { t0: 43.0, t1: 44.2, draw: drawEat },
+  { t0: 44.2, t1: 47.2, draw: drawExile },
+  { t0: 47.2, t1: 50.0, draw: drawToil },
+  { t0: 50.0, t1: 53.4, draw: drawCrowd },
+  { t0: 53.4, t1: 56.2, draw: drawGifts },
+  { t0: 56.2, t1: 59.0, draw: drawAlone },
+  { t0: 59.0, t1: 61.6, draw: drawDark },
+  { t0: 61.6, t1: 64.6, draw: drawFlood },
+  { t0: 64.6, t1: 67.8, draw: drawNoah },
+  { t0: 67.8, t1: 90, draw: drawCall }
 ];
 
 let W = 390;
