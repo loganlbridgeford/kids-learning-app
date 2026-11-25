@@ -116,7 +116,6 @@ const SLASH_PX = 80;
 const SHIELD_REACH = 2.6;
 const SHIELD_ARC = 1.25;
 const ROOM = 6.5;
-const CONE = 1.05;
 const TILT = 55 * Math.PI / 180;
 
 function readDuration() {
@@ -136,10 +135,10 @@ const renderer = new THREE.WebGLRenderer({
 });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.setClearColor(0x140e0c, 1);
+renderer.setClearColor(0x0c0908, 1);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x140e0c, 16, 36);
+scene.fog = new THREE.Fog(0x0c0908, 14, 32);
 const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 80);
 
 const knightPos = new THREE.Vector3(0, 0, -2.5);
@@ -159,19 +158,12 @@ const shieldMesh = new THREE.Mesh(
 );
 shieldMesh.position.set(0.22, 0.95, 0.42);
 knight.add(shieldMesh);
-const cone = new THREE.Mesh(
-  new THREE.ConeGeometry(2.2, 5.2, 14, 1, true),
-  new THREE.MeshBasicMaterial({
-    color: 0xf0c14a,
-    transparent: true,
-    opacity: 0.34,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-  })
-);
-cone.rotation.x = Math.PI / 2;
-cone.position.set(0, 1.05, 2.7);
-knight.add(cone);
+const BELT_ANGLE = 0.78;
+const belt = new THREE.SpotLight(0xfff0cc, 36, 11.5, BELT_ANGLE, 0.82, 1.5);
+belt.position.set(0, 1.55, 0.2);
+belt.target.position.set(0, 0.02, 4.4);
+knight.add(belt);
+knight.add(belt.target);
 
 const daniel = new THREE.Group();
 scene.add(daniel);
@@ -186,11 +178,11 @@ daniel.add(dhead);
 
 const floor = new THREE.Mesh(
   new THREE.CircleGeometry(7.4, 24),
-  new THREE.MeshStandardMaterial({ color: 0x6a4632, roughness: 1 })
+  new THREE.MeshStandardMaterial({ color: 0x3a241c, roughness: 1 })
 );
 floor.rotation.x = -Math.PI / 2;
 scene.add(floor);
-const wallMat = new THREE.MeshStandardMaterial({ color: 0x3d2a22, roughness: 1 });
+const wallMat = new THREE.MeshStandardMaterial({ color: 0x241814, roughness: 1 });
 function addWall(x, z, sx, sz) {
   const wall = new THREE.Mesh(new THREE.BoxGeometry(sx, 3.2, sz), wallMat);
   wall.position.set(x, 1.6, z);
@@ -201,8 +193,8 @@ addWall(0, -7.5, 16, 0.5);
 addWall(7.5, 0, 0.5, 15);
 addWall(-7.5, 0, 0.5, 15);
 
-scene.add(new THREE.HemisphereLight(0xffe0c2, 0x4a3024, 0.9));
-scene.add(new THREE.AmbientLight(0xc4a07a, 0.35));
+scene.add(new THREE.HemisphereLight(0x3a3028, 0x120c0a, 0.16));
+scene.add(new THREE.AmbientLight(0x1a120e, 0.05));
 function torch(x, z) {
   const bulb = new THREE.Mesh(
     new THREE.SphereGeometry(0.12, 6, 5),
@@ -210,7 +202,7 @@ function torch(x, z) {
   );
   bulb.position.set(x, 1.7, z);
   scene.add(bulb);
-  const light = new THREE.PointLight(0xffa24a, 6, 11, 2);
+  const light = new THREE.PointLight(0xff9236, 7, 5.4, 2);
   light.position.copy(bulb.position);
   scene.add(light);
 }
@@ -233,7 +225,9 @@ bow.rotation.z = Math.PI / 2;
 bow.rotation.y = Math.PI / 2;
 scene.add(bow);
 
-const wispGeo = new THREE.IcosahedronGeometry(0.4, 0);
+const wispGeo = new THREE.IcosahedronGeometry(0.42, 0);
+const coreGeo = new THREE.IcosahedronGeometry(0.2, 0);
+const eyeGeo = new THREE.SphereGeometry(0.05, 6, 5);
 const arrowGeo = new THREE.CylinderGeometry(0.07, 0.07, 1.15, 6);
 const arrowMat = new THREE.MeshBasicMaterial({ color: 0xf0d7a4 });
 const up = new THREE.Vector3(0, 1, 0);
@@ -386,21 +380,62 @@ function slash(pts) {
   syncHud();
 }
 
+function smoothstep(edge0, edge1, x) {
+  const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
+function litAmount(pos) {
+  const dx = pos.x - knightPos.x;
+  const dz = pos.z - knightPos.z;
+  const ahead = dx * Math.sin(yaw) + dz * Math.cos(yaw);
+  if (ahead <= 0.05) return 0;
+  const aim = Math.abs(angDiff(Math.atan2(dx, dz), yaw));
+  const beam = smoothstep(BELT_ANGLE + 0.22, BELT_ANGLE * 0.28, aim);
+  const fall = smoothstep(9.5, 2.2, Math.hypot(dx, dz));
+  return beam * fall;
+}
+
 function spawnWisp() {
   if (wisps.filter((w) => w.alive).length >= 4) return;
   const ang = rand() * Math.PI * 2;
   const pos = new THREE.Vector3(Math.sin(ang) * 6.15, 0.75, Math.cos(ang) * 6.15);
   const mat = new THREE.MeshStandardMaterial({
-    color: 0x241430,
-    emissive: 0x1a1030,
+    color: 0x140e16,
+    emissive: 0x050308,
     roughness: 1,
     transparent: true,
-    opacity: 1,
+    opacity: 0.14,
+    depthWrite: false,
   });
   const mesh = new THREE.Mesh(wispGeo, mat);
+  const coreMat = new THREE.MeshStandardMaterial({
+    color: 0x5c3478,
+    emissive: 0x2a1248,
+    roughness: 0.6,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+  });
+  const core = new THREE.Mesh(coreGeo, coreMat);
+  core.scale.setScalar(1.15);
+  mesh.add(core);
+  const eyeMat = new THREE.MeshBasicMaterial({
+    color: 0x4a2c12,
+    transparent: true,
+    opacity: 0.35,
+    depthWrite: false,
+  });
+  const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
+  const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
+  leftEye.position.set(-0.12, 0.08, 0.32);
+  rightEye.position.set(0.12, 0.08, 0.32);
+  mesh.scale.setScalar(1.35);
+  mesh.add(leftEye);
+  mesh.add(rightEye);
   mesh.position.copy(pos);
   scene.add(mesh);
-  wisps.push({ id: nextId++, alive: true, pos, mesh, mat });
+  wisps.push({ id: nextId++, alive: true, pos, mesh, mat, coreMat, eyeMat, lit: 0 });
 }
 
 function spawnArrow() {
@@ -553,12 +588,25 @@ function onLookUp(e) {
   lookPtr.pts = [];
 }
 
+function groundAxes() {
+  camera.updateMatrixWorld();
+  const e = camera.matrixWorld.elements;
+  let rx = e[0];
+  let rz = e[2];
+  let fx = -e[8];
+  let fz = -e[10];
+  const rl = Math.hypot(rx, rz) || 1;
+  const fl = Math.hypot(fx, fz) || 1;
+  return { rx: rx / rl, rz: rz / rl, fx: fx / fl, fz: fz / fl };
+}
+
 function moveKnight(dt, speed) {
   if (stick.thrust <= 0) return;
-  const fwdW = -Math.sin(stick.ang);
-  const rightW = Math.cos(stick.ang);
-  const mx = Math.sin(camYaw) * fwdW + Math.cos(camYaw) * rightW;
-  const mz = Math.cos(camYaw) * fwdW - Math.sin(camYaw) * rightW;
+  const screenRight = Math.cos(stick.ang);
+  const screenUp = -Math.sin(stick.ang);
+  const axes = groundAxes();
+  const mx = axes.fx * screenUp + axes.rx * screenRight;
+  const mz = axes.fz * screenUp + axes.rz * screenRight;
   const face = Math.atan2(mx, mz);
   yaw += angDiff(face, yaw) * Math.min(1, dt * 10);
   const step = speed * stick.thrust * dt;
@@ -596,11 +644,17 @@ function moveWisps(dt, speed) {
       }
     }
     wisp.mesh.position.copy(wisp.pos);
-    const aim = Math.abs(angDiff(Math.atan2(wisp.pos.x - knightPos.x, wisp.pos.z - knightPos.z), yaw));
-    const seen = aim < CONE && (wisp.pos.z - knightPos.z) * Math.cos(yaw) + (wisp.pos.x - knightPos.x) * Math.sin(yaw) > 0;
-    wisp.mat.opacity = seen ? 1 : 0.22;
-    wisp.mat.emissive.setHex(seen ? 0x5a3490 : 0x140c18);
-    wisp.mat.color.setHex(seen ? 0x553070 : 0x1c1224);
+    const lit = litAmount(wisp.pos);
+    wisp.lit = lit;
+    wisp.mat.opacity = 0.14 + 0.86 * lit;
+    wisp.mat.color.setRGB(0.07 + 0.42 * lit, 0.04 + 0.1 * lit, 0.08 + 0.36 * lit);
+    wisp.mat.emissive.setRGB(0.015 + 0.42 * lit, 0.008 + 0.08 * lit, 0.02 + 0.48 * lit);
+    wisp.coreMat.opacity = lit;
+    wisp.coreMat.color.setRGB(0.25 + 0.45 * lit, 0.08 + 0.1 * lit, 0.3 + 0.4 * lit);
+    wisp.coreMat.emissive.setRGB(0.35 * lit, 0.1 * lit, 0.5 * lit);
+    const glow = 0.18 + 0.82 * lit;
+    wisp.eyeMat.color.setRGB(glow, 0.45 * glow, 0.12 * glow);
+    wisp.eyeMat.opacity = 0.28 + 0.72 * lit;
   }
   for (let i = wisps.length - 1; i >= 0; i--) {
     if (wisps[i].alive) continue;
@@ -684,7 +738,7 @@ function publish() {
   pub.blockedShots = blockedShots;
   pub.enemies = wisps.filter((w) => w.alive).map((w) => {
     const p = project(w.pos);
-    return { id: w.id, x: w.pos.x, y: w.pos.y, z: w.pos.z, sx: p.sx, sy: p.sy, behind: p.behind };
+    return { id: w.id, x: w.pos.x, y: w.pos.y, z: w.pos.z, sx: p.sx, sy: p.sy, behind: p.behind, lit: w.lit };
   });
   pub.arrows = arrows.map((a) => {
     const p = project(a.pos);
@@ -725,6 +779,20 @@ function update(dt) {
   publish();
 }
 
+const viewProj = new THREE.Matrix4();
+const viewProjOut = new Array(16);
+function publishView() {
+  camera.updateMatrixWorld();
+  viewProj.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+  for (let i = 0; i < 16; i++) viewProjOut[i] = viewProj.elements[i];
+  pub.vp = viewProjOut;
+  const axes = groundAxes();
+  pub.fx = axes.fx;
+  pub.fz = axes.fz;
+  pub.rx = axes.rx;
+  pub.rz = axes.rz;
+}
+
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
@@ -735,6 +803,7 @@ function frame(now) {
   knight.rotation.y = yaw;
   update(dt);
   placeCamera(dt);
+  publishView();
   renderer.render(scene, camera);
   drawFx();
   requestAnimationFrame(frame);
