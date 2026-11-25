@@ -160,7 +160,6 @@ const SHIELD_ARC = 1.25;
 const TILT = 55 * Math.PI / 180;
 const BELT_ANGLE = 0.78;
 const OPEN_END = 22.8;
-const VIC_END = 22.6;
 
 const openCues = [
   { at: 0.4, dur: 3.3, text: "Noah found favor in the eyes of the Lord.", ref: "Genesis 6:8" },
@@ -178,6 +177,8 @@ const vicCues = [
   { at: 14.6, dur: 3.4, text: "The dove returns with an olive leaf.", ref: "Genesis 8:11" },
   { at: 18.2, dur: 4.2, text: "\"I set my bow in the cloud.\"", ref: "Genesis 9:13", god: true }
 ];
+const KNEEL_AT = vicCues[vicCues.length - 1].at + vicCues[vicCues.length - 1].dur;
+const VIC_END = KNEEL_AT + 3.5;
 
 const params = new URLSearchParams(location.search);
 const skipOpen = params.get("skip") === "1";
@@ -1325,60 +1326,75 @@ function lightShaft(w, h, t) {
 }
 function drawKnightFigure(x, y, h, kneel) {
   const u = h / 260;
+  const k = Math.max(0, Math.min(1, kneel));
+  const drop = k * 36 * u;
   c2.save();
-  c2.translate(x, y + kneel * 10);
+  c2.translate(x, y + k * 18);
   c2.fillStyle = "#1c3f8c";
   c2.beginPath();
-  c2.moveTo(-16 * u, -88 * u);
-  c2.quadraticCurveTo(-42 * u, -36 * u, -26 * u, 0);
-  c2.lineTo(26 * u, 0);
-  c2.quadraticCurveTo(42 * u, -36 * u, 16 * u, -88 * u);
+  c2.moveTo(-16 * u, -88 * u + drop);
+  c2.quadraticCurveTo((-46 - k * 10) * u, -30 * u + drop * 0.35, (-30 - k * 8) * u, -4 * u);
+  c2.lineTo((30 + k * 8) * u, -4 * u);
+  c2.quadraticCurveTo((46 + k * 10) * u, -30 * u + drop * 0.35, 16 * u, -88 * u + drop);
   c2.fill();
   c2.strokeStyle = "#e2b54e";
   c2.lineWidth = 2;
   c2.stroke();
   c2.fillStyle = "#c4a574";
-  if (kneel > 0.45) c2.fillRect(-20 * u, -14 * u, 40 * u, 9 * u);
-  else {
+  if (k < 0.45) {
     c2.fillRect(-10 * u, -26 * u, 8 * u, 26 * u);
     c2.fillRect(3 * u, -26 * u, 8 * u, 26 * u);
+  } else {
+    c2.fillRect(6 * u, -12 * u, 16 * u, 8 * u);
   }
   c2.fillStyle = "#d5dee6";
-  c2.fillRect(-13 * u, -72 * u, 26 * u, 48 * u);
+  c2.fillRect(-13 * u, -72 * u + drop, 26 * u, 46 * u);
   c2.fillStyle = "#1e4f9a";
-  c2.fillRect(-8 * u, -66 * u, 16 * u, 28 * u);
-  c2.fillStyle = "#e2b54e";
-  c2.fillRect(-13 * u, -72 * u, 26 * u, 3 * u);
-  c2.fillRect(-13 * u, -40 * u, 26 * u, 4 * u);
+  c2.fillRect(-8 * u, -66 * u + drop, 16 * u, 26 * u);
+  c2.fillStyle = "rgba(255, 231, 160, 0.85)";
+  c2.fillRect(-16 * u, -42 * u + drop, 32 * u, 8 * u);
+  c2.fillStyle = "#f0d078";
+  c2.fillRect(-13 * u, -40 * u + drop, 26 * u, 4 * u);
   c2.fillStyle = "#2a5caa";
   c2.beginPath();
-  c2.moveTo(-28 * u, -66 * u);
-  c2.lineTo(-16 * u, -66 * u);
-  c2.lineTo(-16 * u, -46 * u);
-  c2.lineTo(-22 * u, -38 * u);
-  c2.lineTo(-28 * u, -46 * u);
+  c2.moveTo(-28 * u, -66 * u + drop);
+  c2.lineTo(-16 * u, -66 * u + drop);
+  c2.lineTo(-16 * u, -46 * u + drop);
+  c2.lineTo(-22 * u, -38 * u + drop);
+  c2.lineTo(-28 * u, -46 * u + drop);
   c2.closePath();
   c2.fill();
   c2.fillStyle = "#e2b54e";
   c2.beginPath();
-  c2.moveTo(-22 * u, -58 * u);
-  c2.lineTo(-20 * u, -52 * u);
-  c2.lineTo(-22 * u, -46 * u);
-  c2.lineTo(-24 * u, -52 * u);
+  c2.moveTo(-22 * u, -58 * u + drop);
+  c2.lineTo(-20 * u, -52 * u + drop);
+  c2.lineTo(-22 * u, -46 * u + drop);
+  c2.lineTo(-24 * u, -52 * u + drop);
   c2.fill();
+  if (k >= 0.45) {
+    c2.fillStyle = "#d5dee6";
+    c2.beginPath();
+    c2.ellipse(-16 * u, -6 * u, 13 * u, 7 * u, 0, 0, Math.PI * 2);
+    c2.fill();
+    c2.strokeStyle = "#e2b54e";
+    c2.lineWidth = 2;
+    c2.stroke();
+  }
   c2.fillStyle = "#f0c9a0";
   c2.beginPath();
-  c2.arc(0, -90 * u, 13 * u, 0, Math.PI * 2);
+  c2.arc(0, -90 * u + drop, 13 * u, 0, Math.PI * 2);
   c2.fill();
   c2.fillStyle = "#e7eef4";
   c2.beginPath();
-  c2.arc(0, -94 * u, 13 * u, Math.PI, 0);
+  c2.arc(0, -94 * u + drop, 13 * u, Math.PI, 0);
   c2.fill();
-  disk(-4.5 * u, -90 * u, 1.8 * u, 2 * u, "#2f6fbe");
-  disk(4.5 * u, -90 * u, 1.8 * u, 2 * u, "#2f6fbe");
+  disk(-4.5 * u, -90 * u + drop, 1.8 * u, 2 * u, "#2f6fbe");
+  disk(4.5 * u, -90 * u + drop, 1.8 * u, 2 * u, "#2f6fbe");
   c2.save();
-  c2.translate(22 * u, -36 * u);
-  c2.rotate(kneel > 0.45 ? 1.1 : 0.35);
+  c2.translate(22 * u, -34 * u + drop);
+  c2.rotate(0.35 + k * 0.85);
+  c2.fillStyle = "rgba(255, 231, 160, 0.55)";
+  c2.fillRect(-5 * u, -36 * u, 10 * u, 34 * u);
   c2.fillStyle = "#ffe7a0";
   c2.fillRect(-2 * u, -34 * u, 4 * u, 32 * u);
   c2.fillStyle = "#e2b54e";
@@ -1504,8 +1520,9 @@ function drawVictory(t) {
       c2.stroke();
     }
     c2.globalAlpha = 1;
-    lightShaft(w, h, t);
-    drawKnightFigure(w * 0.84, h * 0.9, h * 0.3, 1);
+    if (t < KNEEL_AT) lightShaft(w, h, t);
+    const kneel = span(t, KNEEL_AT, KNEEL_AT + 1);
+    drawKnightFigure(w * 0.62, h * 0.8, h * 0.42, kneel);
   }
 }
 
