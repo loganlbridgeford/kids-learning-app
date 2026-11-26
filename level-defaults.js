@@ -14,6 +14,7 @@ export const LEVEL_DEFAULTS = {
   cameraLookAhead: 2.6,
   cameraTilt,
   cameraHeight: (cameraBack + cameraPivot) * Math.tan(cameraTilt * Math.PI / 180),
+  swordRange: 3.6,
   waveArcDeg: 105,
   waveRotateDeg: 120,
   waveStartDeg: -90,

@@ -157,7 +157,7 @@ const refEl = document.getElementById("ref");
 const skipBtn = document.getElementById("skip");
 const beginBtn = document.getElementById("begin");
 
-const REACH = 4.6;
+const REACH = LEVEL.swordRange;
 const SHIELD_REACH = 2.6;
 const SHIELD_ARC = 1.25;
 const TILT = 55 * Math.PI / 180;
@@ -1082,6 +1082,7 @@ function publish() {
     archerUp,
     cameraBack: Math.hypot(camera.position.x - knightPos.x, camera.position.z - knightPos.z),
     cameraHeight: camera.position.y,
+    swordRange: LEVEL.swordRange,
     waveArcDeg: LEVEL.waveArcDeg,
     waveRotateDeg: LEVEL.waveRotateDeg,
     archerWindupSec: LEVEL.archerWindupSec,
