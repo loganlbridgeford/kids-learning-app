@@ -14,6 +14,9 @@ export const LEVEL_DEFAULTS = {
   cameraLookAhead: 2.6,
   cameraTilt,
   cameraHeight: (cameraBack + cameraPivot) * Math.tan(cameraTilt * Math.PI / 180),
-  spawnArc: 360,
-  spreadMode: "even"
+  waveArcDeg: 105,
+  waveRotateDeg: 120,
+  waveStartDeg: -90,
+  archerWindupSec: 1.5,
+  arrowTargets: ["noah"]
 };

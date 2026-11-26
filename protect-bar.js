@@ -1,12 +1,17 @@
+let styled = false;
+
 export function mountProtectBar(parent, options = {}) {
-  const style = document.createElement("style");
-  style.textContent = [
-    ".protect-bar { margin-top: 8px; }",
-    ".protect-top { display: flex; justify-content: space-between; font: 700 14px system-ui, sans-serif; }",
-    ".protect-track { margin-top: 4px; height: 12px; border-radius: 8px; overflow: hidden; background: #241e18; border: 2px solid #e4d3b4; }",
-    ".protect-fill { height: 100%; width: 0%; background: #c4893a; }"
-  ].join("");
-  document.head.appendChild(style);
+  if (!styled) {
+    styled = true;
+    const style = document.createElement("style");
+    style.textContent = [
+      ".protect-bar { margin-top: 8px; }",
+      ".protect-top { display: flex; justify-content: space-between; font: 700 14px system-ui, sans-serif; }",
+      ".protect-track { margin-top: 4px; height: 12px; border-radius: 8px; overflow: hidden; background: #241e18; border: 2px solid #e4d3b4; }",
+      ".protect-fill { height: 100%; width: 0%; background: #c4893a; }"
+    ].join("");
+    document.head.appendChild(style);
+  }
   const root = document.createElement("div");
   root.className = "protect-bar";
   const top = document.createElement("div");
@@ -22,6 +27,7 @@ export function mountProtectBar(parent, options = {}) {
   track.append(fill);
   root.append(top, track);
   parent.append(root);
+  if (options.color) fill.style.background = options.color;
   function set(percent) {
     const p = Math.max(0, Math.min(100, Math.round(Number(percent) || 0)));
     fill.style.width = p + "%";

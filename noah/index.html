@@ -19,9 +19,6 @@
     padding: max(10px, env(safe-area-inset-top)) 12px 0; pointer-events: none; color: #f6efe2;
     font-family: system-ui, sans-serif;
   }
-  .hp-top { display: flex; justify-content: space-between; font: 700 14px system-ui, sans-serif; }
-  .track { margin-top: 4px; height: 12px; border-radius: 8px; overflow: hidden; background: #241e18; border: 2px solid #e4d3b4; }
-  #hp-fill { height: 100%; width: 100%; background: #7d9a62; }
   #wave-label {
     position: fixed; left: 0; right: 0; top: 24%; z-index: 6; margin: 0;
     text-align: center; pointer-events: none; opacity: 0;
@@ -107,13 +104,10 @@
 <canvas id="fx"></canvas>
 <canvas id="cine"></canvas>
 <div id="look"></div>
-<div id="hud">
-  <div class="hp-top"><span>Noah</span><span id="hp">100</span></div>
-  <div class="track"><div id="hp-fill"></div></div>
-</div>
+<div id="hud"></div>
 <p id="wave-label">Wave 1</p>
 <div id="stick" aria-label="Move the servant"><div id="knob"></div></div>
-<p id="hint">Move with the stick. Tap Sword or swipe. Hold Shield.</p>
+<p id="hint">Move with the stick. Tap Sword or swipe. Tap Shield to block.</p>
 <button id="sword" type="button">Sword</button>
 <button id="shield" type="button">Shield</button>
 <div id="say"><p id="line"></p><p id="ref"></p></div>
@@ -126,7 +120,10 @@
 <script type="module">
 import * as THREE from "three";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
+import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
+
+const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"] });
 
 const view = document.getElementById("view");
 const fx = document.getElementById("fx");
@@ -142,10 +139,11 @@ const endEl = document.getElementById("end");
 const endTitle = document.getElementById("end-title");
 const endCopy = document.getElementById("end-copy");
 const retryBtn = document.getElementById("retry");
-const hpEl = document.getElementById("hp");
-const hpFill = document.getElementById("hp-fill");
 const waveLabel = document.getElementById("wave-label");
-const protectBar = mountProtectBar(document.getElementById("hud"), { label: "Ark" });
+const hud = document.getElementById("hud");
+const noahBar = mountProtectBar(hud, { label: "Noah", value: 100, color: "#7d9a62" });
+const arkBar = mountProtectBar(hud, { label: "Ark", value: 100, color: "#8d4a32" });
+const buildBar = mountProtectBar(hud, { label: "Build", value: 0, color: "#c4893a" });
 const say = document.getElementById("say");
 const lineEl = document.getElementById("line");
 const refEl = document.getElementById("ref");
@@ -199,8 +197,8 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.setClearColor(0x10141c, 1);
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x10141c, LEVEL_DEFAULTS.fogNear, LEVEL_DEFAULTS.fogFar);
-const camera = new THREE.PerspectiveCamera(68, 1, 0.1, LEVEL_DEFAULTS.cameraFar);
+scene.fog = new THREE.Fog(0x10141c, LEVEL.fogNear, LEVEL.fogFar);
+const camera = new THREE.PerspectiveCamera(68, 1, 0.1, LEVEL.cameraFar);
 
 const knightPos = new THREE.Vector3(0, 0, -3.3);
 const knight = new THREE.Group();
@@ -475,7 +473,7 @@ roster.forEach((row, i) => {
 });
 
 const ground = new THREE.Mesh(
-  new THREE.CircleGeometry(LEVEL_DEFAULTS.arenaRadius, 28),
+  new THREE.CircleGeometry(LEVEL.arenaRadius, 28),
   new THREE.MeshStandardMaterial({ color: 0x243024, roughness: 1 })
 );
 ground.rotation.x = -Math.PI / 2;
@@ -486,25 +484,29 @@ const moon = new THREE.DirectionalLight(0xb7c4de, 0.28);
 moon.position.set(-6, 10, -4);
 scene.add(moon);
 
-const archerMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1 });
+const archerMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 1 });
 const archer = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 0), archerMat);
-const standDir = new THREE.Vector3(-1, 0, -0.28).normalize();
-archer.position.set(
-  noah.position.x + standDir.x * LEVEL_DEFAULTS.archerMinDistance,
-  1.15,
-  noah.position.z + standDir.z * LEVEL_DEFAULTS.archerMinDistance
-);
-const attackOrigin = archer.position.clone().addScaledVector(standDir, -0.55);
-attackOrigin.y = 1.2;
-let arrowsFired = 0;
-let arrowsLanded = 0;
-let archerUp = true;
 archer.scale.set(0.85, 1.5, 0.85);
 scene.add(archer);
+const attackOrigin = new THREE.Vector3();
 const bow = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, 4, 8, Math.PI), new THREE.MeshBasicMaterial({ color: 0x2a2030 }));
-bow.position.set(attackOrigin.x, 1.2, attackOrigin.z);
 bow.rotation.z = Math.PI / 2;
 scene.add(bow);
+const aimPositions = new Float32Array(6);
+const aimGeo = new THREE.BufferGeometry();
+aimGeo.setAttribute("position", new THREE.BufferAttribute(aimPositions, 3));
+const aimLine = new THREE.Line(aimGeo, new THREE.LineBasicMaterial({ color: 0xff2233 }));
+aimLine.visible = false;
+aimLine.frustumCulled = false;
+scene.add(aimLine);
+let arrowsFired = 0;
+let arrowsLanded = 0;
+let arrowsDeflected = 0;
+let archerUp = true;
+let windup = null;
+const windupLog = [];
+const archerLog = [];
+const arrowLog = [];
 
 const wispGeo = new THREE.IcosahedronGeometry(0.42, 0);
 const coreGeo = new THREE.IcosahedronGeometry(0.2, 0);
@@ -538,8 +540,10 @@ let wave = 1;
 let waveElapsed = 0;
 let breathLeft = 0;
 let spawned = 0;
-let spawnSerial = 0;
 const spawnMarks = [];
+let arkHp = 100;
+let blocking = false;
+let blockUntil = 0;
 let labelUntil = 0;
 let wavesCleared = 0;
 let shotIn = 2.2;
@@ -575,11 +579,9 @@ function holdPointer(el, e) {
   if (e.isTrusted) el.setPointerCapture(e.pointerId);
 }
 function syncHud() {
-  const shown = Math.max(0, Math.round(hp));
-  hpEl.textContent = String(shown);
-  hpFill.style.width = shown + "%";
-  hpFill.style.background = shown > 60 ? "#7d9a62" : shown > 30 ? "#c4893a" : "#a33b32";
-  protectBar.set(progress);
+  noahBar.set(hp);
+  arkBar.set(arkHp);
+  buildBar.set(progress);
   waveLabel.textContent = "Wave " + wave;
   waveLabel.style.opacity = elapsed < labelUntil ? "1" : "0";
 }
@@ -587,6 +589,8 @@ function clearInputs() {
   stick.id = null;
   stick.thrust = 0;
   shieldIds.clear();
+  blocking = false;
+  blockUntil = 0;
   lookPtr.id = null;
   lookPtr.pts = [];
   knob.style.transform = "translate(0px, 0px)";
@@ -603,8 +607,22 @@ function inFront(pos, reach, arc) {
   if (Math.hypot(dx, dz) > reach) return false;
   return Math.abs(angDiff(Math.atan2(dx, dz), yaw)) <= arc;
 }
+function blockActive() {
+  return blocking && elapsed < blockUntil;
+}
+function beginBlock() {
+  if (screen !== "fight") return;
+  blockUntil = elapsed + armorTier().blockWindowSec;
+  blocking = true;
+  shieldBtn.classList.add("up");
+}
+function endBlock() {
+  blocking = false;
+  shieldIds.clear();
+  shieldBtn.classList.remove("up");
+}
 function shieldBlocks(pos) {
-  return shieldIds.size > 0 && inFront(pos, SHIELD_REACH, SHIELD_ARC);
+  return blockActive() && inFront(pos, SHIELD_REACH, SHIELD_ARC);
 }
 function project(pos) {
   proj.set(pos.x, pos.y, pos.z).project(camera);
@@ -626,7 +644,10 @@ function swordSlash() {
   swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36 });
   pub.slashes += 1;
   fellInFront();
-  if (archerUp && inFront(archer.position, REACH, 1.05)) archerUp = false;
+  if (archerUp && inFront(archer.position, REACH, 1.05)) {
+    archerUp = false;
+    clearWindup();
+  }
 }
 function litAmount(pos) {
   const dx = pos.x - knightPos.x;
@@ -639,7 +660,7 @@ function litAmount(pos) {
   return beam * fall;
 }
 function clampKnight() {
-  const box = LEVEL_DEFAULTS.bounds;
+  const box = LEVEL.bounds;
   knightPos.x = Math.max(box.minX, Math.min(box.maxX, knightPos.x));
   knightPos.z = Math.max(box.minZ, Math.min(box.maxZ, knightPos.z));
   const x = knightPos.x;
@@ -684,9 +705,10 @@ function startle(from) {
     a.awayZ = dz / d;
   }
 }
-function hurt(amount) {
-  if (screen !== "fight") return;
-  hp = Math.max(0, hp - amount);
+function hurtTarget(name, amount) {
+  if (screen !== "fight" || amount <= 0) return;
+  if (name === "ark") arkHp = Math.max(0, arkHp - amount);
+  else hp = Math.max(0, hp - amount);
   syncHud();
   if (hp <= 0) {
     screen = "lose";
@@ -698,8 +720,53 @@ function hurt(amount) {
     endEl.hidden = false;
   }
 }
+function hurt(amount) {
+  hurtTarget("noah", amount);
+}
+const ARK_AIM = { x: 0, z: 2.35 };
+function waveDirection(w) {
+  const start = LEVEL.waveStartDeg * Math.PI / 180;
+  return start + (w - 1) * LEVEL.waveRotateDeg * Math.PI / 180;
+}
+function targetPoint(name) {
+  if (name === "ark") return { name, x: ARK_AIM.x, z: ARK_AIM.z, y: 1.3, r: 1.55 };
+  return { name: "noah", x: noah.position.x, z: noah.position.z, y: 0.9, r: 0.75 };
+}
+function placeArcher(w) {
+  const angle = waveDirection(w);
+  let dist = LEVEL.archerMinDistance;
+  let x = noah.position.x;
+  let z = noah.position.z;
+  for (let i = 0; i < 12; i++) {
+    x = noah.position.x + Math.sin(angle) * dist;
+    z = noah.position.z + Math.cos(angle) * dist;
+    const dNoah = Math.hypot(x - noah.position.x, z - noah.position.z);
+    const dArk = Math.hypot(x - ARK_AIM.x, z - ARK_AIM.z);
+    if (dNoah >= LEVEL.archerMinDistance - 0.05 && dArk >= LEVEL.archerMinDistance - 0.05) break;
+    dist += 1;
+  }
+  archer.position.set(x, 1.15, z);
+  attackOrigin.set(x - Math.sin(angle) * 0.55, 1.2, z - Math.cos(angle) * 0.55);
+  bow.position.set(attackOrigin.x, 1.2, attackOrigin.z);
+  archerUp = true;
+  clearWindup();
+  archerLog.push({
+    wave: w,
+    x,
+    z,
+    angle: angle * 180 / Math.PI,
+    distNoah: Math.hypot(x - noah.position.x, z - noah.position.z),
+    distArk: Math.hypot(x - ARK_AIM.x, z - ARK_AIM.z)
+  });
+}
+function clearWindup() {
+  windup = null;
+  aimLine.visible = false;
+  archerMat.emissive.setHex(0x120818);
+  archerMat.emissiveIntensity = 1;
+}
 function ringRadius() {
-  const box = LEVEL_DEFAULTS.bounds;
+  const box = LEVEL.bounds;
   const clear = Math.min(
     noah.position.x - box.minX,
     box.maxX - noah.position.x,
@@ -709,24 +776,28 @@ function ringRadius() {
   if (duration <= 12) return Math.min(8.8, clear);
   return clear;
 }
-function plannedSpawns() {
-  let total = 0;
-  for (let w = 1; w <= 3; w++) {
-    const base = [2, 3, 4][w - 1] || 4;
-    total += duration <= 12 ? base : base + 3;
+function endpointSlot(slot, count) {
+  const order = [];
+  let lo = 0;
+  let hi = count - 1;
+  while (lo <= hi) {
+    order.push(lo);
+    if (hi !== lo) order.push(hi);
+    lo += 1;
+    hi -= 1;
   }
-  return total;
+  return order[Math.min(slot, order.length - 1)];
 }
-function spawnAngle(index) {
-  const arc = LEVEL_DEFAULTS.spawnArc * Math.PI / 180;
-  if (LEVEL_DEFAULTS.spreadMode === "random") return -arc / 2 + rand() * arc;
-  const slots = Math.max(1, plannedSpawns());
-  const slot = index % slots;
-  return -arc / 2 + (slot + 0.5) * (arc / slots);
+function spawnAngle(slot, count) {
+  const center = waveDirection(wave);
+  const arc = LEVEL.waveArcDeg * Math.PI / 180;
+  if (count <= 1) return center;
+  const placed = endpointSlot(slot, count);
+  return center - arc / 2 + placed * (arc / (count - 1));
 }
 function spawnWisp() {
   if (wisps.filter((w) => w.alive).length >= (duration <= 12 ? 4 : 5)) return;
-  const angle = spawnAngle(spawnSerial);
+  const angle = spawnAngle(spawned, waveBudget());
   const radius = ringRadius();
   const x = noah.position.x + Math.sin(angle) * radius;
   const z = noah.position.z + Math.cos(angle) * radius;
@@ -747,21 +818,63 @@ function spawnWisp() {
   scene.add(mesh);
   const id = nextId++;
   wisps.push({ id, alive: true, pos, mesh, mat, coreMat, eyeMat, lit: 0, angle });
-  spawnMarks.push({ id, kind: "wisp", angle: angle * 180 / Math.PI, x, z });
-  spawnSerial += 1;
+  spawnMarks.push({
+    id,
+    kind: "wisp",
+    wave,
+    angle: angle * 180 / Math.PI,
+    center: waveDirection(wave) * 180 / Math.PI,
+    arc: LEVEL.waveArcDeg,
+    x,
+    z
+  });
   spawned += 1;
 }
-function spawnArrow() {
-  if (!archerUp || arrows.length >= 2 || screen !== "fight") return;
-  arrowsFired += 1;
+function startWindup() {
+  if (!archerUp || windup || screen !== "fight") return;
+  const names = LEVEL.arrowTargets;
+  const name = names[arrowsFired % names.length];
+  const point = targetPoint(name);
+  windup = { left: LEVEL.archerWindupSec, target: name, aim: point, started: elapsed };
+  windupLog.push({ start: elapsed, release: null, target: name });
+  aimLine.visible = true;
+  archerMat.emissive.setHex(0xff3344);
+  archerMat.emissiveIntensity = 1.4;
+}
+function tickWindup(dt) {
+  if (!windup) return;
+  windup.left -= dt;
+  const from = archer.position;
+  const to = windup.aim;
+  aimPositions[0] = from.x;
+  aimPositions[1] = 1.25;
+  aimPositions[2] = from.z;
+  aimPositions[3] = to.x;
+  aimPositions[4] = to.y;
+  aimPositions[5] = to.z;
+  aimGeo.attributes.position.needsUpdate = true;
+  if (windup.left > 0) return;
+  releaseArrow();
+}
+function releaseArrow() {
+  const shot = windup;
+  windup = null;
+  aimLine.visible = false;
+  archerMat.emissive.setHex(0x120818);
+  archerMat.emissiveIntensity = 1;
+  if (!shot || !archerUp || screen !== "fight") return;
+  const entry = windupLog[windupLog.length - 1];
+  if (entry && entry.release == null) entry.release = elapsed;
   const origin = attackOrigin.clone();
-  const aim = new THREE.Vector3(noah.position.x, 0.9, noah.position.z).sub(origin);
+  const aim = new THREE.Vector3(shot.aim.x, shot.aim.y, shot.aim.z).sub(origin);
   if (aim.length() < 0.2) return;
   const vel = aim.normalize().multiplyScalar(duration <= 12 ? 2.1 : 2.6);
   const mesh = new THREE.Mesh(arrowGeo, arrowMat);
   mesh.position.copy(origin);
   scene.add(mesh);
-  arrows.push({ id: nextId++, pos: origin.clone(), vel, mesh });
+  arrows.push({ id: nextId++, pos: origin.clone(), vel, mesh, target: shot.target });
+  arrowsFired += 1;
+  shotIn = duration <= 12 ? 4.8 : 6.5;
 }
 function moveKnight(dt) {
   const speed = 3.08;
@@ -841,14 +954,24 @@ function moveArrows(dt) {
     arrow.mesh.position.copy(arrow.pos);
     arrow.mesh.quaternion.setFromUnitVectors(up, arrow.vel.clone().normalize());
     const blocked = shieldBlocks(arrow.pos);
-    const hit = Math.hypot(arrow.pos.x - noah.position.x, arrow.pos.z - noah.position.z) < 0.75;
-    const far = arrow.pos.length() > LEVEL_DEFAULTS.arenaRadius + 4;
+    const aim = targetPoint(arrow.target || "noah");
+    const hit = Math.hypot(arrow.pos.x - aim.x, arrow.pos.z - aim.z) < aim.r;
+    const far = arrow.pos.length() > LEVEL.arenaRadius + 4;
     if (blocked || hit || far) {
-      if (!blocked && hit) {
+      const damage = blocked ? Math.max(0, 4 - armorTier().blockStrength) : (hit ? 4 : 0);
+      if (blocked && damage === 0) arrowsDeflected += 1;
+      if (damage > 0) {
         arrowsLanded += 1;
         startle(arrow.pos);
-        hurt(4);
+        hurtTarget(aim.name, damage);
       }
+      arrowLog.push({
+        target: aim.name,
+        blocked: blocked && damage === 0,
+        damage,
+        noah: Math.max(0, Math.round(hp)),
+        ark: Math.max(0, Math.round(arkHp))
+      });
       scene.remove(arrow.mesh);
       arrows.splice(i, 1);
     }
@@ -887,10 +1010,10 @@ function updateFight(dt, now) {
     const budget = waveBudget();
     const interval = waveLen / (budget + 0.15);
     if (spawned < budget && waveElapsed >= spawned * interval) spawnWisp();
-    shotIn -= dt;
-    if (shotIn <= 0) {
-      spawnArrow();
-      shotIn = duration <= 12 ? 4.8 : 6.5;
+    if (windup) tickWindup(dt);
+    else {
+      shotIn -= dt;
+      if (shotIn <= 0) startWindup();
     }
     if (waveElapsed >= waveLen) {
       if (wave >= 3) {
@@ -907,12 +1030,14 @@ function updateFight(dt, now) {
       }
       wavesCleared = wave;
       wave += 1;
+      placeArcher(wave);
       breathLeft = breathDur;
       waveElapsed = 0;
       spawned = 0;
       labelUntil = elapsed + breathDur + 0.6;
     }
   }
+  if (blocking && elapsed >= blockUntil) endBlock();
   moveKnight(dt);
   moveWisps(dt);
   moveArrows(dt);
@@ -932,6 +1057,7 @@ function resetRound() {
   seed = 7;
   elapsed = 0;
   hp = 100;
+  arkHp = 100;
   progress = 0;
   yaw = 0;
   camYaw = 0;
@@ -946,8 +1072,11 @@ function resetRound() {
   arrowsFired = 0;
   arrowsLanded = 0;
   archerUp = true;
-  spawnSerial = 0;
   spawnMarks.length = 0;
+  windupLog.length = 0;
+  archerLog.length = 0;
+  arrowLog.length = 0;
+  clearWindup();
   labelUntil = 1.4;
   noahScare = 0;
   nextId = 1;
@@ -955,6 +1084,7 @@ function resetRound() {
   pub.slashes = 0;
   knightPos.set(0, 0, -3.3);
   noah.position.copy(noahHome);
+  placeArcher(1);
   for (const a of animals) {
     a.scare = 0;
     a.group.position.set(a.hx, a.hy, a.hz);
@@ -968,8 +1098,8 @@ function resetRound() {
 }
 function placeCamera(dt) {
   camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 1.55));
-  const back = LEVEL_DEFAULTS.cameraBack;
-  const height = LEVEL_DEFAULTS.cameraHeight;
+  const back = LEVEL.cameraBack;
+  const height = LEVEL.cameraHeight;
   const fx = Math.sin(camYaw);
   const fz = Math.cos(camYaw);
   const tx = knightPos.x - fx * back;
@@ -978,7 +1108,7 @@ function placeCamera(dt) {
   camX += (tx - camX) * follow;
   camZ += (tz - camZ) * follow;
   camera.position.set(camX, height, camZ);
-  camera.lookAt(knightPos.x + fx * LEVEL_DEFAULTS.cameraLookAhead, 0.7, knightPos.z + fz * LEVEL_DEFAULTS.cameraLookAhead);
+  camera.lookAt(knightPos.x + fx * LEVEL.cameraLookAhead, 0.7, knightPos.z + fz * LEVEL.cameraLookAhead);
 }
 function groundAxes() {
   camera.updateMatrixWorld();
@@ -1056,7 +1186,7 @@ function onShieldDown(e) {
   e.preventDefault();
   holdPointer(shieldBtn, e);
   shieldIds.add(e.pointerId);
-  shieldBtn.classList.add("up");
+  beginBlock();
 }
 function onShieldUp(e) {
   if (!shieldIds.has(e.pointerId)) return;
@@ -1106,19 +1236,21 @@ function publish() {
   pub.ready = true;
   pub.screen = screen;
   pub.hp = Math.max(0, Math.round(hp));
+  pub.arkHp = Math.max(0, Math.round(arkHp));
   pub.progress = Math.max(0, Math.min(100, Math.round(progress)));
   pub.wave = wave;
   pub.wavesCleared = wavesCleared;
   pub.enemies = wisps.filter((w) => w.alive).map((w) => ({ id: w.id, x: w.pos.x, y: w.pos.y, z: w.pos.z, lit: w.lit }));
+  pub.arrows = arrows.map((a) => ({ id: a.id, x: a.pos.x, z: a.pos.z, target: a.target }));
   pub.x = knightPos.x;
   pub.z = knightPos.z;
   pub.yaw = yaw;
   const nx = noah.position.x;
   const nz = noah.position.z;
-  const box = LEVEL_DEFAULTS.bounds;
+  const box = LEVEL.bounds;
   pub.level = {
     arenaRadius: ground.geometry.parameters.radius,
-    archerMinDistance: LEVEL_DEFAULTS.archerMinDistance,
+    archerMinDistance: LEVEL.archerMinDistance,
     minX: box.minX,
     maxX: box.maxX,
     minZ: box.minZ,
@@ -1133,13 +1265,25 @@ function publish() {
     attackDistance: Math.hypot(attackOrigin.x - nx, attackOrigin.z - nz),
     arrowsFired,
     arrowsLanded,
+    arrowsDeflected,
     archerUp,
     cameraBack: Math.hypot(camera.position.x - knightPos.x, camera.position.z - knightPos.z),
     cameraHeight: camera.position.y,
-    spawnArc: LEVEL_DEFAULTS.spawnArc,
-    spreadMode: LEVEL_DEFAULTS.spreadMode
+    waveArcDeg: LEVEL.waveArcDeg,
+    waveRotateDeg: LEVEL.waveRotateDeg,
+    archerWindupSec: LEVEL.archerWindupSec,
+    arrowTargets: LEVEL.arrowTargets.slice(),
+    blockWindowSec: armorTier().blockWindowSec,
+    blockStrength: armorTier().blockStrength
   };
-  pub.spawns = spawnMarks.map((mark) => ({ id: mark.id, kind: mark.kind, angle: mark.angle, x: mark.x, z: mark.z }));
+  pub.spawns = spawnMarks.map((mark) => ({
+    id: mark.id, kind: mark.kind, wave: mark.wave, angle: mark.angle, center: mark.center, arc: mark.arc, x: mark.x, z: mark.z
+  }));
+  pub.archerLog = archerLog.map((row) => Object.assign({}, row));
+  pub.windupLog = windupLog.map((row) => Object.assign({}, row));
+  pub.arrowLog = arrowLog.map((row) => Object.assign({}, row));
+  pub.windup = windup ? { target: windup.target, left: windup.left, started: windup.started, aim: aimLine.visible, glow: archerMat.emissive.getHex() } : null;
+  pub.blocking = blockActive();
 }
 pub.seek = (x, z) => {
   const dx = x - knightPos.x;
@@ -1169,6 +1313,8 @@ pub.chase = (x, z) => {
   clampKnight();
 };
 pub.overwhelm = () => hurt(100);
+pub.block = beginBlock;
+pub.releaseBlock = endBlock;
 
 function words(cues, t) {
   if (screen === "done" || screen === "fight" || screen === "lose") {
@@ -1618,7 +1764,7 @@ function drawVictory(t) {
 function publishView() {
   knight.position.copy(knightPos);
   knight.rotation.y = yaw;
-  shieldMesh.position.z = shieldIds.size > 0 ? 0.4 : 0.28;
+  shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
 }
 let last = performance.now();
 function frame(now) {
