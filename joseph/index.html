@@ -215,9 +215,9 @@ const renderer = new THREE.WebGLRenderer({
 });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.setClearColor(0x2a2218, 1);
+renderer.setClearColor(0x6e5c46, 1);
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x3a3024, LEVEL.fogNear, LEVEL.fogFar);
+scene.fog = new THREE.Fog(0x7d6a52, LEVEL.fogNear, LEVEL.fogFar);
 const camera = new THREE.PerspectiveCamera(68, 1, 0.1, LEVEL.cameraFar);
 
 const knightPos = new THREE.Vector3(0, 0, -3.3);
@@ -331,7 +331,7 @@ flock(-3.4, 4.1);
 flock(2.6, 4.6);
 flock(-5.8, 5.5);
 const joseph = new THREE.Group();
-const robe = new THREE.MeshStandardMaterial({ color: 0xc45a3a, roughness: 1 });
+const robe = new THREE.MeshStandardMaterial({ color: 0xd06a48, roughness: 1 });
 const jbody = new THREE.Mesh(new THREE.CapsuleGeometry(0.18, 0.46, 2, 6), robe);
 jbody.position.y = 0.52;
 joseph.add(jbody);
@@ -343,19 +343,27 @@ for (const [y, color] of [[0.38, 0x2a4f9a], [0.58, 0xe2b54e], [0.74, 0x3d7a4a]])
 const jhead = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), skin);
 jhead.position.y = 1.02;
 joseph.add(jhead);
+const feet = new THREE.Mesh(
+  new THREE.RingGeometry(0.32, 0.52, 24),
+  new THREE.MeshStandardMaterial({ color: 0xb08958, roughness: 1 })
+);
+feet.rotation.x = -Math.PI / 2;
+feet.position.y = 0.02;
+joseph.add(feet);
+joseph.scale.setScalar(1.3);
 joseph.position.set(0.25, 0, 1.45);
 scene.add(joseph);
 const josephHome = joseph.position.clone();
 
 const ground = new THREE.Mesh(
   new THREE.CircleGeometry(LEVEL.arenaRadius, 28),
-  new THREE.MeshStandardMaterial({ color: 0x6d6344, roughness: 1 })
+  new THREE.MeshStandardMaterial({ color: 0x8a7a58, roughness: 1 })
 );
 ground.rotation.x = -Math.PI / 2;
 scene.add(ground);
-scene.add(new THREE.HemisphereLight(0xc48a62, 0x2a1c12, 0.55));
-scene.add(new THREE.AmbientLight(0x3a2418, 0.28));
-const moon = new THREE.DirectionalLight(0xe7b48a, 0.35);
+scene.add(new THREE.HemisphereLight(0xc48a62, 0x5a4030, 1.55));
+scene.add(new THREE.AmbientLight(0x8a6248, 0.95));
+const moon = new THREE.DirectionalLight(0xe7b48a, 0.5);
 moon.position.set(-6, 10, -4);
 scene.add(moon);
 
@@ -383,8 +391,7 @@ const windupLog = [];
 const archerLog = [];
 const arrowLog = [];
 
-const wispGeo = new THREE.IcosahedronGeometry(0.42, 0);
-const coreGeo = new THREE.IcosahedronGeometry(0.2, 0);
+const wispGeo = new THREE.SphereGeometry(0.48, 8, 6);
 const eyeGeo = new THREE.SphereGeometry(0.05, 6, 5);
 const arrowGeo = new THREE.CylinderGeometry(0.06, 0.06, 1.05, 5);
 const arrowMat = new THREE.MeshBasicMaterial({ color: 0xf0d7a4 });
@@ -641,22 +648,19 @@ function spawnWisp() {
   const x = joseph.position.x + Math.sin(angle) * radius;
   const z = joseph.position.z + Math.cos(angle) * radius;
   const pos = new THREE.Vector3(x, 0.75, z);
-  const mat = new THREE.MeshStandardMaterial({ color: 0x140e16, emissive: 0x050308, roughness: 1, transparent: true, opacity: 0.16, depthWrite: false });
+  const mat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 0.55 });
   const mesh = new THREE.Mesh(wispGeo, mat);
-  const coreMat = new THREE.MeshStandardMaterial({ color: 0x5c3478, emissive: 0x2a1248, roughness: 0.6, transparent: true, opacity: 0, depthWrite: false });
-  const core = new THREE.Mesh(coreGeo, coreMat);
-  mesh.add(core);
-  const eyeMat = new THREE.MeshBasicMaterial({ color: 0x4a2c12, transparent: true, opacity: 0.35, depthWrite: false });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: 0x4a2c12 });
   const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
   const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
-  leftEye.position.set(-0.12, 0.08, 0.32);
-  rightEye.position.set(0.12, 0.08, 0.32);
-  mesh.scale.setScalar(1.3);
+  leftEye.position.set(-0.16, 0.18, 0.46);
+  rightEye.position.set(0.16, 0.18, 0.46);
+  mesh.scale.set(0.82, 1.4, 0.82);
   mesh.add(leftEye); mesh.add(rightEye);
   mesh.position.copy(pos);
   scene.add(mesh);
   const id = nextId++;
-  wisps.push({ id, alive: true, pos, mesh, mat, coreMat, eyeMat, lit: 0, angle });
+  wisps.push({ id, alive: true, pos, mesh, mat, eyeMat, lit: 0, angle });
   spawnMarks.push({
     id,
     kind: "wisp",
@@ -769,16 +773,12 @@ function moveWisps(dt) {
       }
     }
     wisp.mesh.position.copy(wisp.pos);
+    wisp.mesh.lookAt(knightPos.x, wisp.pos.y, knightPos.z);
     const lit = litAmount(wisp.pos);
     wisp.lit = lit;
-    wisp.mat.opacity = 0.14 + 0.86 * lit;
-    wisp.mat.color.setRGB(0.07 + 0.42 * lit, 0.04 + 0.1 * lit, 0.08 + 0.36 * lit);
-    wisp.mat.emissive.setRGB(0.015 + 0.42 * lit, 0.008 + 0.08 * lit, 0.02 + 0.48 * lit);
-    wisp.coreMat.opacity = lit;
-    wisp.coreMat.emissive.setRGB(0.35 * lit, 0.1 * lit, 0.5 * lit);
-    const glow = 0.18 + 0.82 * lit;
+    wisp.mat.emissiveIntensity = 0.4 + 0.35 * lit;
+    const glow = 0.25 + 0.75 * lit;
     wisp.eyeMat.color.setRGB(glow, 0.45 * glow, 0.12 * glow);
-    wisp.eyeMat.opacity = 0.28 + 0.72 * lit;
   }
   for (let i = wisps.length - 1; i >= 0; i--) {
     if (wisps[i].alive) continue;
