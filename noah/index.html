@@ -19,11 +19,9 @@
     padding: max(10px, env(safe-area-inset-top)) 12px 0; pointer-events: none; color: #f6efe2;
     font-family: system-ui, sans-serif;
   }
-  .hp-top, .ark-top { display: flex; justify-content: space-between; font: 700 14px system-ui, sans-serif; }
+  .hp-top { display: flex; justify-content: space-between; font: 700 14px system-ui, sans-serif; }
   .track { margin-top: 4px; height: 12px; border-radius: 8px; overflow: hidden; background: #241e18; border: 2px solid #e4d3b4; }
   #hp-fill { height: 100%; width: 100%; background: #7d9a62; }
-  #ark-fill { height: 100%; width: 0%; background: #c4893a; }
-  .ark-top { margin-top: 8px; }
   #wave-label {
     position: fixed; left: 0; right: 0; top: 24%; z-index: 6; margin: 0;
     text-align: center; pointer-events: none; opacity: 0;
@@ -112,8 +110,6 @@
 <div id="hud">
   <div class="hp-top"><span>Noah</span><span id="hp">100</span></div>
   <div class="track"><div id="hp-fill"></div></div>
-  <div class="ark-top"><span>Ark</span><span id="ark-num">0%</span></div>
-  <div class="track"><div id="ark-fill"></div></div>
 </div>
 <p id="wave-label">Wave 1</p>
 <div id="stick" aria-label="Move the servant"><div id="knob"></div></div>
@@ -130,6 +126,7 @@
 <script type="module">
 import * as THREE from "three";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
+import { mountProtectBar } from "../protect-bar.js";
 
 const view = document.getElementById("view");
 const fx = document.getElementById("fx");
@@ -147,9 +144,8 @@ const endCopy = document.getElementById("end-copy");
 const retryBtn = document.getElementById("retry");
 const hpEl = document.getElementById("hp");
 const hpFill = document.getElementById("hp-fill");
-const arkFill = document.getElementById("ark-fill");
-const arkNum = document.getElementById("ark-num");
 const waveLabel = document.getElementById("wave-label");
+const protectBar = mountProtectBar(document.getElementById("hud"), { label: "Ark" });
 const say = document.getElementById("say");
 const lineEl = document.getElementById("line");
 const refEl = document.getElementById("ref");
@@ -542,6 +538,8 @@ let wave = 1;
 let waveElapsed = 0;
 let breathLeft = 0;
 let spawned = 0;
+let spawnSerial = 0;
+const spawnMarks = [];
 let labelUntil = 0;
 let wavesCleared = 0;
 let shotIn = 2.2;
@@ -581,9 +579,7 @@ function syncHud() {
   hpEl.textContent = String(shown);
   hpFill.style.width = shown + "%";
   hpFill.style.background = shown > 60 ? "#7d9a62" : shown > 30 ? "#c4893a" : "#a33b32";
-  const p = Math.max(0, Math.min(100, Math.round(progress)));
-  arkFill.style.width = p + "%";
-  arkNum.textContent = p + "%";
+  protectBar.set(progress);
   waveLabel.textContent = "Wave " + wave;
   waveLabel.style.opacity = elapsed < labelUntil ? "1" : "0";
 }
@@ -702,11 +698,38 @@ function hurt(amount) {
     endEl.hidden = false;
   }
 }
+function ringRadius() {
+  const box = LEVEL_DEFAULTS.bounds;
+  const clear = Math.min(
+    noah.position.x - box.minX,
+    box.maxX - noah.position.x,
+    noah.position.z - box.minZ,
+    box.maxZ - noah.position.z
+  ) - 1.4;
+  if (duration <= 12) return Math.min(8.8, clear);
+  return clear;
+}
+function plannedSpawns() {
+  let total = 0;
+  for (let w = 1; w <= 3; w++) {
+    const base = [2, 3, 4][w - 1] || 4;
+    total += duration <= 12 ? base : base + 3;
+  }
+  return total;
+}
+function spawnAngle(index) {
+  const arc = LEVEL_DEFAULTS.spawnArc * Math.PI / 180;
+  if (LEVEL_DEFAULTS.spreadMode === "random") return -arc / 2 + rand() * arc;
+  const slots = Math.max(1, plannedSpawns());
+  const slot = index % slots;
+  return -arc / 2 + (slot + 0.5) * (arc / slots);
+}
 function spawnWisp() {
   if (wisps.filter((w) => w.alive).length >= (duration <= 12 ? 4 : 5)) return;
-  const box = LEVEL_DEFAULTS.bounds;
-  const x = (rand() * 2 - 1) * (duration <= 12 ? 3.1 : Math.abs(box.maxX) * 0.72);
-  const z = duration <= 12 ? -5.1 - rand() * 0.6 : box.minZ + 1.5;
+  const angle = spawnAngle(spawnSerial);
+  const radius = ringRadius();
+  const x = noah.position.x + Math.sin(angle) * radius;
+  const z = noah.position.z + Math.cos(angle) * radius;
   const pos = new THREE.Vector3(x, 0.75, z);
   const mat = new THREE.MeshStandardMaterial({ color: 0x140e16, emissive: 0x050308, roughness: 1, transparent: true, opacity: 0.16, depthWrite: false });
   const mesh = new THREE.Mesh(wispGeo, mat);
@@ -722,7 +745,10 @@ function spawnWisp() {
   mesh.add(leftEye); mesh.add(rightEye);
   mesh.position.copy(pos);
   scene.add(mesh);
-  wisps.push({ id: nextId++, alive: true, pos, mesh, mat, coreMat, eyeMat, lit: 0 });
+  const id = nextId++;
+  wisps.push({ id, alive: true, pos, mesh, mat, coreMat, eyeMat, lit: 0, angle });
+  spawnMarks.push({ id, kind: "wisp", angle: angle * 180 / Math.PI, x, z });
+  spawnSerial += 1;
   spawned += 1;
 }
 function spawnArrow() {
@@ -920,6 +946,8 @@ function resetRound() {
   arrowsFired = 0;
   arrowsLanded = 0;
   archerUp = true;
+  spawnSerial = 0;
+  spawnMarks.length = 0;
   labelUntil = 1.4;
   noahScare = 0;
   nextId = 1;
@@ -940,8 +968,8 @@ function resetRound() {
 }
 function placeCamera(dt) {
   camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 1.55));
-  const back = 7.6;
-  const height = (back + 2.2) * Math.tan(TILT);
+  const back = LEVEL_DEFAULTS.cameraBack;
+  const height = LEVEL_DEFAULTS.cameraHeight;
   const fx = Math.sin(camYaw);
   const fz = Math.cos(camYaw);
   const tx = knightPos.x - fx * back;
@@ -950,7 +978,7 @@ function placeCamera(dt) {
   camX += (tx - camX) * follow;
   camZ += (tz - camZ) * follow;
   camera.position.set(camX, height, camZ);
-  camera.lookAt(knightPos.x + fx * 2.6, 0.7, knightPos.z + fz * 2.6);
+  camera.lookAt(knightPos.x + fx * LEVEL_DEFAULTS.cameraLookAhead, 0.7, knightPos.z + fz * LEVEL_DEFAULTS.cameraLookAhead);
 }
 function groundAxes() {
   camera.updateMatrixWorld();
@@ -1105,8 +1133,13 @@ function publish() {
     attackDistance: Math.hypot(attackOrigin.x - nx, attackOrigin.z - nz),
     arrowsFired,
     arrowsLanded,
-    archerUp
+    archerUp,
+    cameraBack: Math.hypot(camera.position.x - knightPos.x, camera.position.z - knightPos.z),
+    cameraHeight: camera.position.y,
+    spawnArc: LEVEL_DEFAULTS.spawnArc,
+    spreadMode: LEVEL_DEFAULTS.spreadMode
   };
+  pub.spawns = spawnMarks.map((mark) => ({ id: mark.id, kind: mark.kind, angle: mark.angle, x: mark.x, z: mark.z }));
 }
 pub.seek = (x, z) => {
   const dx = x - knightPos.x;
