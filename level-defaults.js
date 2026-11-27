@@ -19,5 +19,15 @@ export const LEVEL_DEFAULTS = {
   waveRotateDeg: 120,
   waveStartDeg: -90,
   archerWindupSec: 1.5,
+  meleePerWave: 2,
+  meleeSwingDamage: 14,
+  meleeWindupSec: 1.5,
+  meleeGuardConeDeg: 110,
+  meleeMoveSpeed: 2.6,
+  meleeWeapons: [
+    { kind: "sword", reach: 2.6 },
+    { kind: "spear", reach: 3.2 },
+    { kind: "club", reach: 2.3 }
+  ],
   arrowTargets: ["noah"]
 };
