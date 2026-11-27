@@ -309,7 +309,7 @@ members[2].position.set(0.04, 0, -0.48);
 for (const member of members) familyRoot.add(member);
 familyRoot.position.set(0, 0, PATH_START);
 scene.add(familyRoot);
-const familyLamp = new THREE.PointLight(0xffd2a0, 7, 6.5, 2);
+const familyLamp = new THREE.PointLight(0xffd2a0, 10, 16, 1.35);
 familyLamp.position.set(0, 1.5, 0.2);
 familyRoot.add(familyLamp);
 
@@ -363,7 +363,7 @@ const path = new THREE.Mesh(
 path.rotation.x = -Math.PI / 2;
 path.position.set(0, 0.01, 4.2);
 scene.add(path);
-const pool = new THREE.PointLight(0xffe0b0, 10, 8, 2);
+const pool = new THREE.PointLight(0xffe0b0, 12, 20, 1.35);
 pool.position.set(0, 1.7, 0.2);
 knight.add(pool);
 scene.add(new THREE.HemisphereLight(0x3a3428, 0x0a0908, 0.35));
@@ -372,6 +372,13 @@ scene.add(new THREE.AmbientLight(0x2a241c, 0.18));
 const archerMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 0.55 });
 const archer = new THREE.Mesh(new THREE.SphereGeometry(0.48, 8, 6), archerMat);
 archer.scale.set(0.85, 1.45, 0.85);
+const archerRim = new THREE.Mesh(
+  new THREE.TorusGeometry(0.62, 0.045, 6, 20),
+  new THREE.MeshBasicMaterial({ color: 0xff4455, transparent: true, opacity: 0.9 })
+);
+archerRim.rotation.x = Math.PI / 2;
+archerRim.visible = false;
+archer.add(archerRim);
 scene.add(archer);
 const attackOrigin = new THREE.Vector3();
 const bow = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.045, 4, 10, Math.PI), new THREE.MeshBasicMaterial({ color: 0xd7c4a4 }));
@@ -641,8 +648,9 @@ function placeArcher(w) {
 function clearWindup() {
   windup = null;
   aimLine.visible = false;
+  archerRim.visible = false;
   archerMat.emissive.setHex(0x120818);
-  archerMat.emissiveIntensity = 1;
+  archerMat.emissiveIntensity = 0.55;
 }
 function ringRadius() {
   const box = LEVEL.bounds;
@@ -760,9 +768,11 @@ function parrySpirit(spirit) {
   spirit.windup = 0;
   spirit.swing = 0;
   spirit.stagger = 0.7;
-  spirit.arc.visible = false;
-  spirit.mat.emissive.setHex(0x120818);
-  spark((spirit.pos.x + knightPos.x) / 2, 1.1, (spirit.pos.z + knightPos.z) / 2);
+      spirit.arc.visible = false;
+      spirit.rim.visible = false;
+      spirit.mat.emissive.setHex(0x120818);
+      spirit.mat.emissiveIntensity = 0.45;
+      spark((spirit.pos.x + knightPos.x) / 2, 1.1, (spirit.pos.z + knightPos.z) / 2);
 }
 function trySpiritHit(spirit) {
   const dx = knightPos.x - spirit.pos.x;
@@ -803,13 +813,19 @@ function spawnSpirits() {
     const held = weaponMesh(weapon.kind);
     mesh.add(held);
     const arc = new THREE.Mesh(
-      new THREE.TorusGeometry(Math.max(1.2, weapon.reach), 0.05, 4, 20, 1.8),
+      new THREE.TorusGeometry(Math.max(1.2, weapon.reach), 0.08, 4, 20, 1.8),
       new THREE.MeshBasicMaterial({ color: 0xff4455 })
     );
     arc.rotation.x = Math.PI / 2;
     arc.position.set(0, 0.02, 0.2);
     arc.visible = false;
     mesh.add(arc);
+    const rimMat = new THREE.MeshBasicMaterial({ color: 0xff4455, transparent: true, opacity: 0.85 });
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.045, 6, 20), rimMat);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = 0.02;
+    rim.visible = false;
+    mesh.add(rim);
     const pos = new THREE.Vector3(x, 0.78, z);
     mesh.position.copy(pos);
     const facing = Math.atan2(knightPos.x - x, knightPos.z - z);
@@ -825,6 +841,8 @@ function spawnSpirits() {
       mat,
       held,
       arc,
+      rim,
+      rimMat,
       facing,
       windup: 0,
       swing: 0,
@@ -863,8 +881,10 @@ function moveSpirits(dt) {
       spirit.windup -= dt;
       spirit.held.rotation.y = 0.45 + (-1.2 - 0.45) * u;
       spirit.arc.visible = true;
-      spirit.mat.emissive.setHex(0xff3344);
-      spirit.mat.emissiveIntensity = 0.4 + u;
+      spirit.rim.visible = true;
+      spirit.rimMat.opacity = 0.4 + 0.5 * u;
+      spirit.mat.emissive.setHex(0x120818);
+      spirit.mat.emissiveIntensity = 0.45;
       if (spirit.windup <= 0) {
         spirit.windup = 0;
         spirit.swing = SWING_DUR;
@@ -886,12 +906,14 @@ function moveSpirits(dt) {
         spirit.swing = 0;
         spirit.stagger = 0.55;
         spirit.arc.visible = false;
+        spirit.rim.visible = false;
         spirit.mat.emissive.setHex(0x120818);
         spirit.mat.emissiveIntensity = 0.45;
         spirit.held.rotation.y = 0.35;
       }
     } else if (spirit.windup <= 0) {
       spirit.arc.visible = false;
+      spirit.rim.visible = false;
       spirit.held.rotation.y = 0.35;
       spirit.mat.emissive.setHex(0x120818);
       spirit.mat.emissiveIntensity = 0.45;
@@ -921,8 +943,9 @@ function startWindup() {
   windup = { left: LEVEL.archerWindupSec, target: name, aim: point, started: elapsed };
   windupLog.push({ start: elapsed, release: null, target: name });
   aimLine.visible = true;
-  archerMat.emissive.setHex(0xff3344);
-  archerMat.emissiveIntensity = 1.4;
+  archerRim.visible = true;
+  archerMat.emissive.setHex(0x120818);
+  archerMat.emissiveIntensity = 0.55;
 }
 function tickWindup(dt) {
   if (!windup) return;
@@ -943,8 +966,9 @@ function releaseArrow() {
   const shot = windup;
   windup = null;
   aimLine.visible = false;
+  archerRim.visible = false;
   archerMat.emissive.setHex(0x120818);
-  archerMat.emissiveIntensity = 1;
+  archerMat.emissiveIntensity = 0.55;
   if (!shot || !archerUp || screen !== "fight") return;
   const entry = windupLog[windupLog.length - 1];
   if (entry && entry.release == null) entry.release = elapsed;
