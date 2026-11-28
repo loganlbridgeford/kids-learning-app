@@ -460,22 +460,21 @@ function cloudTex(shift) {
   canvas.height = 128;
   const g = canvas.getContext("2d");
   const lumps = [
-    [62, 56, 42, 0.62],
-    [44, 70, 30, 0.4],
-    [82, 64, 28, 0.38],
-    [56, 40, 24, 0.34],
-    [74, 82, 26, 0.36],
-    [50, 54, 18, 0.26],
-    [68, 48, 16, 0.22]
+    [64, 62, 54, 0.95],
+    [42, 74, 36, 0.72],
+    [86, 66, 34, 0.7],
+    [58, 40, 32, 0.62],
+    [74, 88, 30, 0.58]
   ];
   lumps.forEach((lump, i) => {
     const x = lump[0] + shift[i % shift.length];
     const y = lump[1] + shift[(i + 3) % shift.length];
     const rad = lump[2];
     const a = lump[3];
-    const grd = g.createRadialGradient(x, y, rad * 0.08, x, y, rad);
+    const grd = g.createRadialGradient(x, y, rad * 0.15, x, y, rad);
     grd.addColorStop(0, "rgba(255,255,255," + a + ")");
-    grd.addColorStop(0.42, "rgba(255,255,255," + (a * 0.45) + ")");
+    grd.addColorStop(0.55, "rgba(255,255,255," + (a * 0.72) + ")");
+    grd.addColorStop(0.82, "rgba(255,255,255," + (a * 0.22) + ")");
     grd.addColorStop(1, "rgba(255,255,255,0)");
     g.fillStyle = grd;
     g.fillRect(0, 0, 128, 128);
@@ -488,46 +487,48 @@ const puffTex = [cloudTex([0, 4, -3, 2, -4, 3, 1]), cloudTex([3, -2, 4, -5, 2, -
 function addPuff(x, y, z, w, h, tone, tex) {
   const mat = new THREE.SpriteMaterial({
     map: puffTex[tex],
-    color: tone === 2 ? 0xfff1d2 : tone === 1 ? 0xfffaf6 : 0xc9bfb4,
+    color: tone === 2 ? 0xffe0b0 : tone === 1 ? 0xf4f0e8 : 0x6e675f,
     transparent: true,
-    opacity: tone === 2 ? 0.58 : tone === 1 ? 0.9 : 0.84,
+    opacity: tone === 2 ? 0.5 : tone === 1 ? 0.92 : 0.94,
     depthWrite: false
   });
   const sprite = new THREE.Sprite(mat);
   sprite.position.set(x, y, z);
-  sprite.scale.set(w * 1.12, h * 1.12, 1);
+  sprite.scale.set(w * 1.45, h, 1);
   sprite.renderOrder = 1;
   pillar.add(sprite);
   pillarPuffs.push({ mesh: sprite, x, y, z, phase: pillarPuffs.length * 1.37 });
 }
 [
-  [-2.3, 1.2, -1.15, 4.2, 2.7, 0, 0],
-  [0.2, 1.05, -1.35, 4.4, 2.9, 0, 1],
-  [2.4, 1.4, -0.7, 3.8, 2.5, 0, 0],
-  [-1.3, 1.9, 0.55, 3.4, 2.3, 2, 1],
-  [1.1, 2.0, 0.85, 3.2, 2.2, 2, 0],
-  [-2.4, 3.1, -0.8, 4.0, 2.8, 0, 1],
-  [0.15, 2.9, -1.0, 4.3, 3.0, 1, 0],
-  [2.3, 3.3, -0.25, 3.6, 2.6, 1, 1],
-  [-1.2, 3.5, 0.7, 3.3, 2.3, 2, 0],
-  [1.2, 3.65, 0.9, 3.1, 2.15, 2, 1],
-  [-1.8, 4.9, -0.55, 3.7, 2.7, 0, 0],
-  [0.5, 4.7, -0.7, 4.0, 2.9, 1, 1],
-  [2.2, 5.05, 0.2, 3.3, 2.4, 1, 0],
-  [-0.6, 5.2, 0.75, 3.1, 2.2, 2, 1],
-  [0.9, 6.3, -0.35, 3.3, 2.4, 1, 0],
-  [-0.7, 6.45, 0.5, 2.8, 2.05, 2, 1],
-  [0.2, 7.6, 0.1, 2.5, 1.9, 1, 0],
-  [-0.2, 8.5, 0.35, 2.0, 1.55, 2, 1]
+  [0.42, 0.85, -0.16, 2.15, 2.35, 0, 0],
+  [-0.38, 1.15, -0.08, 2.05, 2.3, 0, 1],
+  [0, 1.05, 0.02, 1.9, 2.5, 1, 1],
+  [-0.03, 1.2, 0.2, 1.55, 2.2, 2, 0],
+  [0.4, 2.45, -0.14, 2.2, 2.45, 0, 1],
+  [-0.36, 2.7, -0.1, 2.0, 2.35, 0, 0],
+  [0.02, 2.65, 0.02, 1.95, 2.6, 1, 0],
+  [0, 2.8, 0.2, 1.5, 2.25, 2, 1],
+  [0.03, 4.05, -0.12, 2.1, 2.4, 0, 0],
+  [0, 4.25, 0.02, 1.85, 2.55, 1, 1],
+  [-0.02, 4.4, 0.18, 1.45, 2.2, 2, 0],
+  [0.02, 5.65, -0.1, 1.95, 2.35, 0, 1],
+  [0, 5.85, 0.02, 1.75, 2.5, 1, 0],
+  [0, 6.0, 0.18, 1.35, 2.15, 2, 1],
+  [-0.02, 7.25, -0.08, 1.8, 2.3, 0, 0],
+  [0, 7.45, 0.02, 1.6, 2.4, 1, 1],
+  [0, 7.6, 0.16, 1.25, 2.05, 2, 0],
+  [0, 8.85, 0.0, 1.5, 2.2, 1, 1],
+  [0, 9.0, 0.14, 1.15, 1.9, 2, 0],
+  [0, 10.05, 0.04, 1.15, 1.55, 2, 1]
 ].forEach((p) => addPuff(p[0], p[1], p[2], p[3], p[4], p[5], p[6]));
 const fire = new THREE.Group();
-fire.position.set(0.2, 3.3, 0.55);
-[[0.1, 0.1, 0.2, 1.7, 2.2], [-0.55, 0.9, 0.35, 1.2, 1.6], [0.6, 1.15, 0.15, 1.15, 1.5], [0.15, -0.85, 0.4, 1.35, 1.7], [-0.2, 2.0, 0.25, 1.0, 1.35]].forEach((p) => {
+fire.position.set(0, 5.4, 0.34);
+[[0, -3.2, 0.05, 0.7, 2.4], [0.04, -1.4, 0.08, 0.62, 2.2], [-0.02, 0.4, 0.06, 0.58, 2.1], [0.02, 2.2, 0.08, 0.5, 1.8], [0, 3.6, 0.04, 0.42, 1.5]].forEach((p) => {
   const ember = new THREE.Sprite(new THREE.SpriteMaterial({
     map: puffTex[0],
     color: 0xffb15a,
     transparent: true,
-    opacity: 0.34,
+    opacity: 0.42,
     depthWrite: false,
     blending: THREE.AdditiveBlending
   }));
@@ -538,9 +539,9 @@ fire.position.set(0.2, 3.3, 0.55);
 });
 pillar.add(fire);
 const pillarLight = new THREE.PointLight(0xffb45a, 18, 22, 1.6);
-pillarLight.position.set(0.2, 3.2, 1.2);
+pillarLight.position.set(0, 5.2, 0.85);
 pillar.add(pillarLight);
-pillar.position.set(1.15, 0, -2.35);
+pillar.position.set(0, 0, -0.08);
 scene.add(pillar);
 
 const arena = new THREE.Group();
@@ -1503,7 +1504,7 @@ function idleWorld(dt, now) {
   familyScare = Math.max(0, familyScare - dt * 1.6);
   const along = Math.min(1, progress / 100);
   familyRoot.position.z = PATH_START + (HOME_Z - PATH_START) * along - familyScare * 0.18;
-  familyRoot.position.x = Math.sin(t * 1.4) * 0.05;
+  familyRoot.position.x = -3.35 + Math.sin(t * 1.4) * 0.05;
   members.forEach((member, i) => {
     member.position.y = Math.abs(Math.sin(t * 2.6 + i)) * 0.035;
     member.rotation.y = Math.sin(t * 0.8 + i) * 0.08;
@@ -1513,15 +1514,16 @@ function idleWorld(dt, now) {
   const open = seaOpen();
   seaLeft.position.x = -7 - open;
   seaRight.position.x = 7 + open;
-  pillar.position.z = -2.2;
+  pillar.position.x = 0;
+  pillar.position.z = -0.08;
   pillarLight.intensity = 16 + Math.sin(t * 1.8) * 2.4;
-  fire.rotation.y = t * 0.18;
+  fire.rotation.y = t * 0.12;
   for (let i = 0; i < pillarPuffs.length; i++) {
     const puff = pillarPuffs[i];
-    const w = t * 0.42 + puff.phase;
-    puff.mesh.position.x = puff.x + Math.sin(w) * 0.14;
-    puff.mesh.position.y = puff.y + Math.sin(w * 0.75 + 0.6) * 0.09;
-    puff.mesh.position.z = puff.z + Math.cos(w * 0.62) * 0.1;
+    const w = t * 0.38 + puff.phase;
+    puff.mesh.position.x = puff.x + Math.sin(w) * 0.035;
+    puff.mesh.position.y = puff.y + Math.sin(w * 0.7 + 0.6) * 0.11;
+    puff.mesh.position.z = puff.z + Math.cos(w * 0.55) * 0.03;
   }
   knightPos.x = Math.max(-half + 0.55, Math.min(half - 0.55, knightPos.x));
   const home = familyCenter();
@@ -1888,8 +1890,8 @@ function resetRound() {
   nextId = 1;
   pub.win = null;
   pub.slashes = 0;
-  knightPos.set(0, 0, -2.2);
-  familyRoot.position.set(0, 0, PATH_START);
+  knightPos.set(0, 0, -0.42);
+  familyRoot.position.set(-3.35, 0, PATH_START);
   placeArcher(1);
   spawnSpirits();
   knightHp.reset();
