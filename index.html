@@ -333,6 +333,8 @@
 <script type="module">
 import { LEVEL_DEFAULTS as LEVEL } from "./level-defaults.js";
 import { mountKnightBar, createKnightVitals } from "./knight-hp.js";
+import { arcHitsBody, SWORD_HITS } from "./sword-hit.js";
+import { createStrikeBuffer, bindStrikePress } from "./knight-strike.js";
 
 const app = document.getElementById("app");
 const storyEl = document.getElementById("story");
@@ -387,6 +389,7 @@ const game = {
   slash: null,
   trails: [],
   flashes: [],
+  ticks: [],
   reach: 168,
   blade: 36,
   facing: -Math.PI / 2,
@@ -627,6 +630,7 @@ function startFight() {
   game.slash = null;
   game.trails = [];
   game.flashes = [];
+  game.ticks = [];
   game.gap = DANIEL_GAP;
   clampKnight();
   game.hurt = 0;
@@ -742,6 +746,7 @@ function spawnWave(wave) {
       guarded: 0,
       phase: rand() * 6,
       alive: true,
+      hits: weapon.kind === "sword" ? SWORD_HITS : 1,
     });
   }
   const rim = placeOnRing(center, LEVEL.archerMinDistance * unitPx());
@@ -953,27 +958,25 @@ function cutSegment(ax, ay, bx, by) {
   game.wisps = live;
   for (const s of game.spirits) {
     if (!s.alive || s.guarded > 0) continue;
-    let t = 0;
-    if (ab2 > 0) {
-      t = ((s.x - ax) * abx + (s.y - ay) * aby) / ab2;
-      if (t < 0) t = 0;
-      else if (t > 1) t = 1;
-    }
-    const px = ax + abx * t;
-    const py = ay + aby * t;
-    const dist = Math.hypot(s.x - px, s.y - py);
-    const near = Math.hypot(px - game.kx, py - game.ky);
-    if (dist > 16 || near > game.reach + 4) continue;
-    const toKnight = Math.atan2(game.ky - s.y, game.kx - s.x);
-    const cone = LEVEL.meleeGuardConeDeg * Math.PI / 180;
-    if (s.kind === "sword" && Math.abs(angDiff(s.facing, toKnight)) <= cone / 2) {
-      parrySpirit(s, px, py);
+    const body = 18;
+    if (!arcHitsBody(game.kx, game.ky, Math.PI / 2 - game.facing, s.x, s.y, game.reach, body, 1.05)) continue;
+    if (s.hits == null) s.hits = s.kind === "sword" ? SWORD_HITS : 1;
+    s.hits -= 1;
+    const away = Math.atan2(s.y - game.ky, s.x - game.kx);
+    s.x += Math.cos(away) * 8;
+    s.y += Math.sin(away) * 8;
+    s.stagger = 0.22;
+    s.windup = 0;
+    s.swing = 0;
+    burst(s.x, s.y, "#f2d48a");
+    game.flashes.push({ x: s.x, y: s.y, life: 0.28 });
+    game.ticks.push({ x: s.x, y: s.y - 22, life: 0.45, text: s.hits > 0 ? String(s.hits) : "out" });
+    if (s.hits > 0) {
+      syncHud();
       continue;
     }
     s.alive = false;
     game.score += 100;
-    burst(s.x, s.y, "#d9d3c6");
-    game.flashes.push({ x: s.x, y: s.y, life: 0.28 });
     toast("Cut through");
     syncHud();
   }
@@ -1069,11 +1072,12 @@ function strike() {
   cutSegment(game.kx, game.ky, endX, endY);
   game.trails.push({ arc: true, x: game.kx, y: game.ky, facing: game.facing, life: 0.32 });
 }
+const strikeBuffer = createStrikeBuffer(() => strike());
 function onStrikeDown(e) {
   if (game.screen !== "fight") return;
   e.preventDefault();
   holdPointer(strikeBtn, e);
-  strike();
+  strikeBuffer.press();
 }
 function onStrikeUp() {
   strikeBtn.classList.remove("on");
@@ -1209,6 +1213,14 @@ function decayFx(dt) {
   }
   if (game.shake > 0) game.shake = Math.max(0, game.shake - dt);
   if (game.swingAnim > 0) game.swingAnim = Math.max(0, game.swingAnim - dt);
+  strikeBuffer.tick(dt);
+  const ticks = [];
+  for (const tick of game.ticks) {
+    tick.life -= dt;
+    tick.y -= 18 * dt;
+    if (tick.life > 0) ticks.push(tick);
+  }
+  game.ticks = ticks;
   for (const s of game.spirits) {
     if (s.guarded > 0) s.guarded = Math.max(0, s.guarded - dt);
   }
@@ -1735,6 +1747,14 @@ function drawMotes() {
     ctx.fill();
   }
   ctx.globalAlpha = 1;
+  ctx.font = "700 14px system-ui, sans-serif";
+  ctx.textAlign = "center";
+  for (const tick of game.ticks) {
+    ctx.globalAlpha = Math.max(0, tick.life / 0.45);
+    ctx.fillStyle = "#fff6e4";
+    ctx.fillText(tick.text, tick.x, tick.y);
+  }
+  ctx.globalAlpha = 1;
 }
 
 function drawDawn() {
@@ -1908,6 +1928,12 @@ function drawSpirit(s, now) {
     ctx.stroke();
   }
   heldWeapon(s.kind, spiritArm(s));
+  if (s.kind === "sword" && s.hits != null) {
+    for (let i = 0; i < SWORD_HITS; i++) {
+      ctx.fillStyle = i < s.hits ? "#f2d48a" : "#3a3028";
+      ctx.fillRect(-8 + i * 3.4, -24, 2.4, 2.4);
+    }
+  }
   ctx.restore();
 }
 
@@ -2107,6 +2133,7 @@ canvas.addEventListener("pointerdown", onViewDown);
 canvas.addEventListener("pointermove", onViewMove);
 canvas.addEventListener("pointerup", onViewUp);
 canvas.addEventListener("pointercancel", onViewCancel);
+bindStrikePress(strikeBtn, strikeBuffer, () => game.screen === "fight");
 strikeBtn.addEventListener("pointerdown", onStrikeDown);
 strikeBtn.addEventListener("pointerup", onStrikeUp);
 strikeBtn.addEventListener("pointercancel", onStrikeUp);
@@ -2128,7 +2155,7 @@ window.addEventListener("keydown", (e) => {
   if (game.screen !== "fight" || e.repeat) return;
   if (e.key === "j" || e.key === "J") {
     e.preventDefault();
-    strike();
+    strikeBuffer.press();
   } else if (e.key === "k" || e.key === "K") {
     e.preventDefault();
     game.holdShield(true);

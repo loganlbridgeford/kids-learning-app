@@ -1,5 +1,8 @@
+import { arcHitsBody, SWORD_HITS } from "./sword-hit.js";
+
 const SWING_ARC = 0.7;
 const SWING_DUR = 0.32;
+const sparks = [];
 
 function angDiff(a, b) {
   return Math.atan2(Math.sin(a - b), Math.cos(a - b));
@@ -110,13 +113,26 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
     mesh.position.copy(pos);
     const facing = Math.atan2(knight.x - x, knight.z - z);
     mesh.rotation.y = facing;
+    const hits = spec.hits || (spec.kind === "sword" ? SWORD_HITS : 1);
+    const pips = new THREE.Group();
+    if (spec.kind === "sword") {
+      for (let i = 0; i < hits; i++) {
+        const pip = new THREE.Mesh(
+          new THREE.BoxGeometry(0.08, 0.08, 0.08),
+          new THREE.MeshBasicMaterial({ color: 0xf2d48a })
+        );
+        pip.position.set((i - (hits - 1) / 2) * 0.14, 1.2, 0.1);
+        pips.add(pip);
+      }
+      mesh.add(pips);
+    }
     scene.add(mesh);
     spirits.push({
       id: nextId++,
       kind: spec.kind,
       reach: spec.reach,
       boss: !!spec.boss,
-      hits: spec.hits || 1,
+      hits,
       alive: true,
       pos,
       mesh,
@@ -130,8 +146,26 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       swing: 0,
       stagger: 0,
       guarded: 0,
-      struck: false
+      struck: false,
+      pips
     });
+  }
+
+  function syncPips(spirit) {
+    if (!spirit.pips) return;
+    spirit.pips.children.forEach((pip, i) => {
+      pip.visible = i < spirit.hits;
+    });
+  }
+
+  function burst(x, z) {
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.16, 6, 5),
+      new THREE.MeshBasicMaterial({ color: 0xfff1c2 })
+    );
+    mesh.position.set(x, 1.15, z);
+    scene.add(mesh);
+    sparks.push({ mesh, life: 0.28 });
   }
 
   function spawn(wave) {
@@ -250,23 +284,28 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       }
       spirit.mesh.position.copy(spirit.pos);
     }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      sparks[i].life -= dt;
+      sparks[i].mesh.scale.setScalar(1 + (0.28 - sparks[i].life) * 3);
+      if (sparks[i].life <= 0) {
+        scene.remove(sparks[i].mesh);
+        sparks.splice(i, 1);
+      }
+    }
   }
 
-  function cut(inFront) {
+  function cut() {
     const knight = hooks.knight();
+    const yaw = knight.yaw || 0;
     for (const spirit of spirits) {
-      if (!spirit.alive || spirit.guarded > 0) continue;
-      if (!inFront(spirit.pos, level.swordRange, 1.05)) continue;
-      const toKnight = Math.atan2(knight.x - spirit.pos.x, knight.z - spirit.pos.z);
-      const cone = level.meleeGuardConeDeg * Math.PI / 180;
-      if (spirit.kind === "sword" && Math.abs(angDiff(spirit.facing, toKnight)) <= cone / 2) {
-        spirit.guarded = 0.25;
-        shove(spirit, knight.x, knight.z, 1.15, 0.7);
-        continue;
-      }
+      if (!spirit.alive) continue;
+      const body = 0.62 * (spirit.mesh.scale.x > 1.2 ? 1.4 : 1);
+      if (!arcHitsBody(knight.x, knight.z, yaw, spirit.pos.x, spirit.pos.z, level.swordRange, body, 1.05)) continue;
       spirit.hits -= 1;
+      syncPips(spirit);
+      burst(spirit.pos.x, spirit.pos.z);
       if (spirit.hits > 0) {
-        shove(spirit, knight.x, knight.z, 1.15, 0.55);
+        shove(spirit, knight.x, knight.z, 0.32, 0.22);
         continue;
       }
       spirit.alive = false;

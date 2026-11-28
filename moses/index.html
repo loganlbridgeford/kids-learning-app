@@ -146,6 +146,7 @@ import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
 import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
 import { attachShadowMelee } from "../shadow-melee.js";
+import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["basket"] });
 
@@ -274,6 +275,11 @@ swordGrp.add(guard);
 swordGrp.position.set(-0.34, 0.78, 0.18);
 swordGrp.rotation.z = 0.55;
 knight.add(swordGrp);
+const swordSwing = createSwordSwing(swordGrp);
+const strikeBuffer = createStrikeBuffer(() => {
+  swordSwing.start();
+  swordSlash();
+});
 const fill = new THREE.PointLight(0xfff4e4, 4.5, 2.2, 2);
 fill.position.set(0, 1.5, -0.85);
 fill.layers.set(1);
@@ -826,6 +832,7 @@ const melee = attachShadowMelee(THREE, scene, LEVEL, {
     if (knightHp.wound(LEVEL.meleeSwingDamage)) showLose();
   }
 });
+pub.melee = melee;
 function updateFight(dt, now) {
   if (screen !== "fight") return;
   elapsed += dt;
@@ -876,6 +883,8 @@ function updateFight(dt, now) {
     swings[i].life -= dt;
     if (swings[i].life <= 0) swings.splice(i, 1);
   }
+  strikeBuffer.tick(dt);
+  swordSwing.tick(dt);
   syncHud();
 }
 function resetRound() {
@@ -1006,7 +1015,7 @@ function onSwordDown(e) {
   e.preventDefault();
   holdPointer(swordBtn, e);
   swordBtn.classList.add("on");
-  swordSlash();
+  strikeBuffer.press();
 }
 function onSwordUp() { swordBtn.classList.remove("on"); }
 function onShieldDown(e) {
@@ -1040,7 +1049,7 @@ function onLookUp(e) {
   if ((e.clientX - prev.x) ** 2 + (e.clientY - prev.y) ** 2 > 16) lookPtr.pts.push({ x: e.clientX, y: e.clientY });
   const a = lookPtr.pts[0];
   const b = lookPtr.pts[lookPtr.pts.length - 1];
-  if (lookPtr.pts.length >= 2 && Math.hypot(b.x - a.x, b.y - a.y) > 24) swordSlash();
+  if (lookPtr.pts.length >= 2 && Math.hypot(b.x - a.x, b.y - a.y) > 24) strikeBuffer.press();
   lookPtr.id = null;
   lookPtr.pts = [];
 }
@@ -1484,7 +1493,7 @@ window.addEventListener("keydown", (e) => {
   if (e.key === "j" || e.key === "J") {
     e.preventDefault();
     swordBtn.classList.add("on");
-    swordSlash();
+    strikeBuffer.press();
   } else if (e.key === "k" || e.key === "K") {
     e.preventDefault();
     beginBlock();
@@ -1494,6 +1503,7 @@ window.addEventListener("keyup", (e) => {
   if (e.key === "j" || e.key === "J") swordBtn.classList.remove("on");
   if (e.key === "k" || e.key === "K") endBlock();
 });
+bindStrikePress(swordBtn, strikeBuffer, () => screen === "fight");
 swordBtn.addEventListener("pointerdown", onSwordDown);
 swordBtn.addEventListener("pointerup", onSwordUp);
 swordBtn.addEventListener("pointercancel", onSwordUp);

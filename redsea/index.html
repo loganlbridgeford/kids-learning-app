@@ -92,6 +92,16 @@
     position: fixed; left: 16px; right: 16px; top: 50%; transform: translateY(-50%); z-index: 9;
     background: #f3e6d0; color: #2a2118; border-radius: 16px; padding: 18px; text-align: center;
   }
+  #boss-card {
+    position: fixed; left: 16px; right: 16px; top: 50%; transform: translateY(-50%); z-index: 9;
+    background: #f3e6d0; color: #2a2118; border-radius: 16px; padding: 18px; text-align: center;
+  }
+  #boss-card h2 { margin: 0 0 8px; font: 700 26px Georgia, serif; }
+  #boss-card p { margin: 0 0 14px; font: 17px/1.35 system-ui, sans-serif; }
+  #boss-go {
+    width: 100%; min-height: 52px; border: 0; border-radius: 14px;
+    background: #1e4f9a; color: #fff8ee; font: 800 18px system-ui, sans-serif;
+  }
   #end h2 { margin: 0 0 8px; font: 700 26px Georgia, serif; }
   #end p { margin: 0 0 12px; font: 17px/1.35 system-ui, sans-serif; }
   #retry, #next {
@@ -133,6 +143,11 @@
 <div id="say"><p id="line"></p><p id="ref"></p></div>
 <button id="skip" type="button">Skip</button>
 <button id="begin" type="button" hidden>Begin</button>
+<div id="boss-card" hidden>
+  <h2>Spirit of Fear</h2>
+  <p>The Spirit of Fear blocks the way. Stand firm.</p>
+  <button id="boss-go" type="button">Stand firm</button>
+</div>
 <div id="end" hidden>
   <h2 id="end-title">Level complete</h2>
   <p id="end-copy"></p>
@@ -144,6 +159,8 @@ import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
 import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
+import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
+import { arcHitsBody, SWORD_HITS } from "../sword-hit.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["people"] });
 
@@ -167,6 +184,8 @@ const knightBar = mountKnightBar(hud);
 const knightHp = createKnightVitals(knightBar, LEVEL);
 const familiesBar = mountProtectBar(hud, { label: "People", value: 100, color: "#c4a574" });
 const homeBar = mountProtectBar(hud, { label: "Path", value: 0, color: "#7eb6c9" });
+const fearBar = mountProtectBar(hud, { label: "Spirit of Fear", value: 100, color: "#7a4a86" });
+fearBar.root.hidden = true;
 const say = document.getElementById("say");
 const lineEl = document.getElementById("line");
 const refEl = document.getElementById("ref");
@@ -269,6 +288,11 @@ swordGrp.add(guard);
 swordGrp.position.set(-0.34, 0.78, 0.18);
 swordGrp.rotation.z = 0.55;
 knight.add(swordGrp);
+const swordSwing = createSwordSwing(swordGrp);
+const strikeBuffer = createStrikeBuffer(() => {
+  swordSwing.start();
+  swordSlash();
+});
 const fill = new THREE.PointLight(0xfff4e4, 4.5, 2.2, 2);
 fill.position.set(0, 1.5, -0.85);
 fill.layers.set(1);
@@ -379,14 +403,20 @@ function egyptUnit(x, banner) {
   const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.16), cloth);
   flag.position.set(-0.32, 1.32, 0.04);
   g.add(flag);
+  const dust = new THREE.Mesh(
+    new THREE.SphereGeometry(0.28, 6, 5),
+    new THREE.MeshBasicMaterial({ color: 0xc4b49a, transparent: true, opacity: 0.45 })
+  );
+  dust.position.set(0, 0.16, -0.35);
+  g.add(dust);
   g.position.set(x, 0, 0);
-  g.scale.setScalar(0.72);
+  g.scale.setScalar(1.55);
   return g;
 }
 const egypt = new THREE.Group();
 const banners = [0x9a3a32, 0xc4a06a, 0x8d4a32, 0x9a3a32, 0xc4a06a];
-for (let i = 0; i < 5; i++) egypt.add(egyptUnit(-4.6 + i * 2.3, banners[i]));
-egypt.position.set(0, 0, -7.2);
+for (let i = 0; i < 5; i++) egypt.add(egyptUnit(-8.2 + i * 4.1, banners[i]));
+egypt.position.set(0, 0, -9.4);
 scene.add(egypt);
 const seaMat = new THREE.MeshStandardMaterial({ color: 0x2f86c4, roughness: 0.28, metalness: 0.05, emissive: 0x14557a, emissiveIntensity: 0.7 });
 const seaLeft = new THREE.Mesh(new THREE.BoxGeometry(16, 5.2, 6), seaMat);
@@ -403,24 +433,112 @@ dry.rotation.x = -Math.PI / 2;
 dry.position.set(0, 0.03, 9.2);
 scene.add(dry);
 const pillar = new THREE.Group();
-const cloudMat = new THREE.MeshStandardMaterial({ color: 0xf7f1e4, roughness: 1, emissive: 0xfff4dc, emissiveIntensity: 0.4 });
-for (const spot of [[0, 4.4, 0, 1.15], [0.55, 5.2, 0.15, 0.82], [-0.5, 5.0, -0.1, 0.74]]) {
-  const puff = new THREE.Mesh(new THREE.SphereGeometry(spot[3], 8, 6), cloudMat);
-  puff.position.set(spot[0], spot[1], spot[2]);
-  pillar.add(puff);
-}
+const cloudMat = new THREE.MeshStandardMaterial({
+  color: 0xf7f1e4, roughness: 1, emissive: 0xfff6e4, emissiveIntensity: 0.55,
+  transparent: true, opacity: 0.55
+});
+const cloudEdge = new THREE.MeshStandardMaterial({
+  color: 0xfffaf2, roughness: 1, emissive: 0xfff4dc, emissiveIntensity: 0.7,
+  transparent: true, opacity: 0.28
+});
 const fire = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.28, 0.72, 3.4, 8),
-  new THREE.MeshBasicMaterial({ color: 0xffb15a, transparent: true, opacity: 0.78 })
+  new THREE.CylinderGeometry(0.34, 0.62, 8.4, 12),
+  new THREE.MeshBasicMaterial({ color: 0xff6a1a, transparent: true, opacity: 0.95 })
 );
-fire.position.y = 1.8;
+fire.position.y = 4.2;
 pillar.add(fire);
-const pillarLight = new THREE.PointLight(0xffc56a, 16, 26, 1.3);
-pillarLight.position.y = 2.4;
+const fireCore = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.14, 0.26, 8.6, 8),
+  new THREE.MeshBasicMaterial({ color: 0xfff0b0 })
+);
+fireCore.position.y = 4.2;
+pillar.add(fireCore);
+for (let i = 0; i < 9; i++) {
+  const y = 0.7 + i * 0.95;
+  const puff = new THREE.Mesh(new THREE.SphereGeometry(0.85 + (i % 3) * 0.12, 8, 6), cloudMat);
+  puff.position.set(Math.sin(i * 1.3) * 0.22, y, Math.cos(i * 0.9) * 0.16);
+  pillar.add(puff);
+  const haze = new THREE.Mesh(new THREE.SphereGeometry(1.35, 8, 6), cloudEdge);
+  haze.position.set(Math.cos(i) * 0.28, y, Math.sin(i * 0.6) * 0.12);
+  pillar.add(haze);
+}
+const pillarLight = new THREE.PointLight(0xffb45a, 28, 34, 1.2);
+pillarLight.position.y = 4.2;
 pillar.add(pillarLight);
 pillar.position.set(0, 0, -5.6);
-pillar.scale.setScalar(0.62);
 scene.add(pillar);
+
+const arena = new THREE.Group();
+const arenaFloor = new THREE.Mesh(
+  new THREE.CircleGeometry(8.2, 28),
+  new THREE.MeshStandardMaterial({ color: 0x2a241c, roughness: 1 })
+);
+arenaFloor.rotation.x = -Math.PI / 2;
+arenaFloor.position.y = 0.04;
+arena.add(arenaFloor);
+const wallMat = new THREE.MeshStandardMaterial({ color: 0x161311, roughness: 1 });
+for (let i = 0; i < 18; i++) {
+  const a = (i / 18) * Math.PI * 2;
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(1.5, 3.4, 0.55), wallMat);
+  wall.position.set(Math.sin(a) * 7.2, 1.7, Math.cos(a) * 7.2);
+  wall.lookAt(0, 1.7, 0);
+  arena.add(wall);
+}
+arena.visible = false;
+scene.add(arena);
+const fearMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x2a1030, roughness: 1, emissiveIntensity: 0.7 });
+const fearMesh = new THREE.Group();
+const fearBody = new THREE.Mesh(new THREE.SphereGeometry(0.62, 10, 8), fearMat);
+fearBody.scale.set(1.45, 2.5, 1.45);
+fearBody.position.y = 1.55;
+fearMesh.add(fearBody);
+const fearEye = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.1, 0.08), new THREE.MeshBasicMaterial({ color: 0xe2b15a }));
+fearEye.position.set(0, 2.15, 0.72);
+fearMesh.add(fearEye);
+const fearBlade = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.08, 2.1), new THREE.MeshBasicMaterial({ color: 0xf7f1e4 }));
+fearBlade.position.set(0.95, 1.45, 0.55);
+fearMesh.add(fearBlade);
+const sweepMark = new THREE.Mesh(
+  new THREE.RingGeometry(1.4, 4.5, 28, 1, -1.15, 2.3),
+  new THREE.MeshBasicMaterial({ color: 0xff4455, transparent: true, opacity: 0.45, side: THREE.DoubleSide })
+);
+sweepMark.rotation.x = -Math.PI / 2;
+sweepMark.position.y = 0.08;
+sweepMark.visible = false;
+fearMesh.add(sweepMark);
+const ringMark = new THREE.Mesh(
+  new THREE.RingGeometry(3.15, 3.55, 32),
+  new THREE.MeshBasicMaterial({ color: 0xc43a55, transparent: true, opacity: 0.7, side: THREE.DoubleSide })
+);
+ringMark.rotation.x = -Math.PI / 2;
+ringMark.position.y = 0.08;
+ringMark.visible = false;
+fearMesh.add(ringMark);
+const lungeMark = new THREE.Mesh(
+  new THREE.BoxGeometry(0.35, 0.04, 3.2),
+  new THREE.MeshBasicMaterial({ color: 0xff4455, transparent: true, opacity: 0.75 })
+);
+lungeMark.position.set(0, 0.1, 1.8);
+lungeMark.visible = false;
+fearMesh.add(lungeMark);
+fearMesh.visible = false;
+scene.add(fearMesh);
+const fear = {
+  hp: 8,
+  max: 8,
+  phase: "move",
+  pattern: 0,
+  timer: 0.7,
+  pos: new THREE.Vector3(0, 0, 3.2),
+  facing: Math.PI,
+  lungeFrom: new THREE.Vector3(),
+  lungeTo: new THREE.Vector3(),
+  resolved: false,
+  bonusPunish: false
+};
+const FEAR_PATTERNS = ["sweep", "lunge", "ring"];
+const bossCard = document.getElementById("boss-card");
+let inBoss = false;
 
 const ground = new THREE.Mesh(
   new THREE.CircleGeometry(LEVEL.arenaRadius, 28),
@@ -463,7 +581,6 @@ aimGeo.setAttribute("position", new THREE.BufferAttribute(aimPositions, 3));
 const aimLine = new THREE.Line(aimGeo, new THREE.LineBasicMaterial({ color: 0xff2233 }));
 aimLine.visible = false;
 aimLine.frustumCulled = false;
-scene.add(aimLine);
 let arrowsFired = 0;
 let arrowsLanded = 0;
 let arrowsDeflected = 0;
@@ -492,7 +609,6 @@ const pub = {
   enemies: [], win: null, slashes: 0
 };
 window.game = pub;
-
 let seed = 1;
 let elapsed = 0;
 let hp = 100;
@@ -519,6 +635,7 @@ let familyScare = 0;
 let nextId = 1;
 const wisps = [];
 const spirits = [];
+pub.foes = spirits;
 const arrows = [];
 const swings = [];
 const stick = { id: null, ang: 0, thrust: 0 };
@@ -579,7 +696,7 @@ function blockActive() {
   return blocking && elapsed < blockUntil;
 }
 function beginBlock() {
-  if (screen !== "fight") return;
+  if (!inArena()) return;
   blockUntil = elapsed + armorTier().blockWindowSec;
   blocking = true;
   shieldBtn.classList.add("up");
@@ -608,27 +725,28 @@ function fellInFront() {
   }
   for (const spirit of spirits) {
     if (!spirit.alive) continue;
-    if (!inFront(spirit.pos, REACH, 1.05)) continue;
-    const toKnight = Math.atan2(knightPos.x - spirit.pos.x, knightPos.z - spirit.pos.z);
-    const cone = LEVEL.meleeGuardConeDeg * Math.PI / 180;
-    if (spirit.kind === "sword" && Math.abs(angDiff(spirit.facing, toKnight)) <= cone / 2) parrySpirit(spirit);
-    else {
-      spirit.hits = (spirit.hits || 1) - 1;
-      if (spirit.hits > 0) {
-        const away = Math.atan2(spirit.pos.x - knightPos.x, spirit.pos.z - knightPos.z);
-        spirit.pos.x += Math.sin(away) * 1.15;
-        spirit.pos.z += Math.cos(away) * 1.15;
-        spirit.windup = 0;
-        spirit.swing = 0;
-        spirit.stagger = 0.55;
-      } else spirit.alive = false;
-    }
+    if (!arcHitsBody(knightPos.x, knightPos.z, yaw, spirit.pos.x, spirit.pos.z, REACH, 0.62, 1.05)) continue;
+    if (spirit.hits == null) spirit.hits = spirit.kind === "sword" ? SWORD_HITS : 1;
+    spirit.hits -= 1;
+    spark((spirit.pos.x + knightPos.x) / 2, 1.15, (spirit.pos.z + knightPos.z) / 2);
+    const away = Math.atan2(spirit.pos.x - knightPos.x, spirit.pos.z - knightPos.z);
+    spirit.pos.x += Math.sin(away) * 0.32;
+    spirit.pos.z += Math.cos(away) * 0.32;
+    spirit.stagger = 0.22;
+    spirit.windup = 0;
+    spirit.swing = 0;
+    if (spirit.pips) spirit.pips.children.forEach((pip, i) => { pip.visible = i < spirit.hits; });
+    if (spirit.hits <= 0) spirit.alive = false;
   }
 }
 function swordSlash() {
-  if (screen !== "fight") return;
+  if (!inArena()) return;
   swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36 });
   pub.slashes += 1;
+  if (screen === "boss") {
+    landOnFear();
+    return;
+  }
   fellInFront();
   if (archerUp && inFront(archer.position, REACH, 1.05)) {
     archerUp = false;
@@ -673,14 +791,29 @@ function nearestGuard(pos) {
 function startle() {
   familyScare = 1;
 }
+function inArena() {
+  return screen === "fight" || screen === "boss";
+}
 function showLose() {
-  if (screen === "lose" || screen === "victory" || screen === "done") return;
+  if (screen === "lose" || screen === "bosslose" || screen === "victory" || screen === "done") return;
+  if (inBoss) {
+    screen = "bosslose";
+    document.body.className = "lose";
+    clearInputs();
+    endTitle.textContent = "The watch failed";
+    endCopy.textContent = "Fear got past your guard. Stand firm and try the arena again.";
+    retryBtn.hidden = false;
+    retryBtn.textContent = "Retry";
+    endEl.hidden = false;
+    return;
+  }
   screen = "lose";
   document.body.className = "lose";
   clearInputs();
   endTitle.textContent = "The way closed.";
   endCopy.textContent = "The sea stayed shut. Try again.";
   retryBtn.hidden = false;
+  retryBtn.textContent = "Retry";
   endEl.hidden = false;
 }
 function hurtTarget(name, amount) {
@@ -805,7 +938,7 @@ const sparks = [];
 const SWING_ARC = 0.7;
 const SWING_DUR = 0.32;
 function spark(x, y, z) {
-  const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.12, 6, 5), new THREE.MeshBasicMaterial({ color: 0xf2d48a }));
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 6), new THREE.MeshBasicMaterial({ color: 0xfff1c2 }));
   mesh.position.set(x, y, z);
   scene.add(mesh);
   sparks.push({ mesh, life: 0.35 });
@@ -924,6 +1057,16 @@ function spawnSpirits() {
     rim.position.y = 0.02;
     rim.visible = false;
     mesh.add(rim);
+    const maxHits = weapon.kind === "sword" ? SWORD_HITS : 1;
+    const pips = new THREE.Group();
+    if (weapon.kind === "sword") {
+      for (let n = 0; n < maxHits; n++) {
+        const pip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), new THREE.MeshBasicMaterial({ color: 0xf2d48a }));
+        pip.position.set((n - (maxHits - 1) / 2) * 0.14, 1.2, 0.1);
+        pips.add(pip);
+      }
+      mesh.add(pips);
+    }
     const pos = new THREE.Vector3(x, 0.78, z);
     mesh.position.copy(pos);
     const facing = Math.atan2(knightPos.x - x, knightPos.z - z);
@@ -947,16 +1090,9 @@ function spawnSpirits() {
       stagger: 0,
       guarded: 0,
       struck: false,
-      hits: 1
+      hits: maxHits,
+      pips
     });
-  }
-  if (wave === 1 && spirits.length && !spirits.some((s) => s.boss)) {
-    const boss = spirits[0];
-    boss.boss = true;
-    boss.hits = 3;
-    boss.kind = "sword";
-    boss.reach = 2.8;
-    boss.mesh.scale.set(0.86 * 1.7, 1.42 * 1.7, 0.86 * 1.7);
   }
 }
 function moveSpirits(dt) {
@@ -1050,7 +1186,7 @@ function startWindup() {
   const point = targetPoint(name);
   windup = { left: LEVEL.archerWindupSec, target: name, aim: point, started: elapsed };
   windupLog.push({ start: elapsed, release: null, target: name });
-  aimLine.visible = true;
+  aimLine.visible = false;
   archerRim.visible = true;
   archerMat.emissive.setHex(0x120818);
   archerMat.emissiveIntensity = 0.55;
@@ -1218,6 +1354,219 @@ function idleWorld(dt, now) {
   const home = familyCenter();
   archer.lookAt(home.x, 1.15, home.z);
 }
+function setWorldVisible(on) {
+  egypt.visible = on;
+  seaLeft.visible = on;
+  seaRight.visible = on;
+  dry.visible = on;
+  pillar.visible = on;
+  path.visible = on;
+  ground.visible = on;
+  familyRoot.visible = on;
+  archer.visible = on;
+  bow.visible = on;
+  arena.visible = !on;
+  fearMesh.visible = !on;
+}
+function hideFearMarks() {
+  sweepMark.visible = false;
+  ringMark.visible = false;
+  lungeMark.visible = false;
+}
+function showFearMark() {
+  hideFearMarks();
+  const name = FEAR_PATTERNS[fear.pattern];
+  if (name === "sweep") sweepMark.visible = true;
+  else if (name === "ring") ringMark.visible = true;
+  else lungeMark.visible = true;
+}
+function openBossIntro() {
+  clearWindup();
+  for (const wisp of wisps) scene.remove(wisp.mesh);
+  for (const spirit of spirits) scene.remove(spirit.mesh);
+  for (const arrow of arrows) scene.remove(arrow.mesh);
+  wisps.length = 0;
+  spirits.length = 0;
+  arrows.length = 0;
+  setWorldVisible(false);
+  knightPos.set(0, 0, -2.4);
+  yaw = 0;
+  fear.hp = fear.max;
+  fear.phase = "move";
+  fear.timer = 0.7;
+  fear.pattern = 0;
+  fear.resolved = false;
+  fear.bonusPunish = false;
+  fear.pos.set(0, 0, 3.2);
+  fearBar.set(100);
+  fearBar.root.hidden = false;
+  familiesBar.root.hidden = true;
+  homeBar.root.hidden = true;
+  hideFearMarks();
+  fearMesh.position.set(fear.pos.x, 0, fear.pos.z);
+  fearMesh.rotation.y = Math.PI;
+  inBoss = true;
+  knightHp.reset();
+  cine.style.display = "none";
+  say.style.opacity = "0";
+  screen = "bossintro";
+  document.body.className = "cine";
+  bossCard.hidden = false;
+  clearInputs();
+  pub.boss = "intro";
+}
+function startBoss() {
+  bossCard.hidden = true;
+  endEl.hidden = false;
+  endEl.hidden = true;
+  setWorldVisible(false);
+  fear.hp = fear.max;
+  fear.phase = "move";
+  fear.timer = 0.55;
+  fear.pattern = 0;
+  fear.resolved = false;
+  fear.bonusPunish = false;
+  fear.pos.set(0, 0, 3.2);
+  fearBar.set(100);
+  fearBar.root.hidden = false;
+  hideFearMarks();
+  inBoss = true;
+  knightHp.reset();
+  knightPos.set(0, 0, -2.4);
+  yaw = 0;
+  velX = 0;
+  velZ = 0;
+  screen = "boss";
+  document.body.className = "fight";
+  clearInputs();
+  pub.boss = "fight";
+}
+function winBoss() {
+  inBoss = false;
+  pub.boss = "won";
+  pub.win = { hp: knightHp.hp, wavesCleared: 3, progress: 100, boss: true };
+  fearBar.root.hidden = true;
+  bossCard.hidden = true;
+  hideFearMarks();
+  fearMesh.visible = false;
+  screen = "victory";
+  cine.style.display = "";
+  cineT = 0;
+  skipBtn.hidden = true;
+  document.body.className = "cine";
+  clearInputs();
+  endEl.hidden = true;
+}
+function hurtKnight(amount) {
+  if (knightHp.wound(amount)) showLose();
+}
+function resolveFearHit() {
+  if (fear.resolved) return;
+  fear.resolved = true;
+  const name = FEAR_PATTERNS[fear.pattern];
+  const dx = knightPos.x - fear.pos.x;
+  const dz = knightPos.z - fear.pos.z;
+  const dist = Math.hypot(dx, dz);
+  if (name === "sweep") {
+    const aim = Math.atan2(dx, dz);
+    if (dist > 1.15 && dist < 4.6 && Math.abs(angDiff(aim, fear.facing)) <= 1.15) hurtKnight(18);
+  } else if (name === "lunge") {
+    const landed = Math.hypot(knightPos.x - fear.lungeTo.x, knightPos.z - fear.lungeTo.z) < 1.2;
+    if (landed && shieldBlocks(fear.pos)) fear.bonusPunish = true;
+    else if (landed) hurtKnight(22);
+  } else if (dist < 3.5) hurtKnight(16);
+}
+function landOnFear() {
+  if (fear.phase !== "punish" || fear.hp <= 0) {
+    spark(fear.pos.x, 1.3, fear.pos.z);
+    return;
+  }
+  if (!arcHitsBody(knightPos.x, knightPos.z, yaw, fear.pos.x, fear.pos.z, REACH, 0.9, 1.05)) return;
+  fear.hp -= 1;
+  fearBar.set((fear.hp / fear.max) * 100);
+  spark(fear.pos.x, 1.4, fear.pos.z);
+  const away = Math.atan2(fear.pos.x - knightPos.x, fear.pos.z - knightPos.z);
+  fear.pos.x += Math.sin(away) * 0.45;
+  fear.pos.z += Math.cos(away) * 0.45;
+  pub.bossHits = fear.max - fear.hp;
+  if (fear.hp <= 0) winBoss();
+}
+function updateBoss(dt) {
+  if (screen !== "boss") return;
+  fear.timer -= dt;
+  const name = FEAR_PATTERNS[fear.pattern];
+  if (fear.phase !== "act") fear.facing = Math.atan2(knightPos.x - fear.pos.x, knightPos.z - fear.pos.z);
+  if (fear.phase === "move") {
+    const orbit = Math.atan2(fear.pos.x - knightPos.x, fear.pos.z - knightPos.z) + dt * 1.1;
+    const tx = knightPos.x + Math.sin(orbit) * 3.5;
+    const tz = knightPos.z + Math.cos(orbit) * 3.5;
+    fear.pos.x += (tx - fear.pos.x) * Math.min(1, dt * 2.2);
+    fear.pos.z += (tz - fear.pos.z) * Math.min(1, dt * 2.2);
+    if (fear.timer <= 0) {
+      fear.phase = "telegraph";
+      fear.timer = 0.9;
+      fear.resolved = false;
+      fear.bonusPunish = false;
+      showFearMark();
+      pub.bossPhase = "telegraph";
+      pub.bossPattern = name;
+    }
+  } else if (fear.phase === "telegraph") {
+    sweepMark.material.opacity = 0.28 + Math.abs(Math.sin(fear.timer * 10)) * 0.35;
+    if (fear.timer <= 0) {
+      fear.phase = "act";
+      fear.timer = name === "lunge" ? 0.32 : 0.28;
+      fear.lungeFrom.copy(fear.pos);
+      fear.lungeTo.set(
+        knightPos.x - Math.sin(fear.facing) * 0.8,
+        0,
+        knightPos.z - Math.cos(fear.facing) * 0.8
+      );
+      pub.bossPhase = "act";
+    }
+  } else if (fear.phase === "act") {
+    if (name === "lunge") {
+      const u = 1 - Math.max(fear.timer, 0) / 0.32;
+      fear.pos.lerpVectors(fear.lungeFrom, fear.lungeTo, Math.min(1, u));
+    }
+    if (fear.timer <= 0) {
+      resolveFearHit();
+      hideFearMarks();
+      fear.phase = "punish";
+      fear.timer = fear.bonusPunish ? 1.6 : 1.25;
+      pub.bossPhase = "punish";
+    }
+  } else if (fear.timer <= 0 && fear.hp > 0) {
+    fear.pattern = (fear.pattern + 1) % FEAR_PATTERNS.length;
+    fear.phase = "move";
+    fear.timer = 0.7;
+    pub.bossPhase = "move";
+  }
+  const span = Math.hypot(fear.pos.x, fear.pos.z);
+  if (span > 5.6) {
+    fear.pos.x *= 5.6 / span;
+    fear.pos.z *= 5.6 / span;
+  }
+  fearMesh.position.set(fear.pos.x, 0, fear.pos.z);
+  fearMesh.rotation.y = fear.facing;
+  if (blocking && elapsed >= blockUntil) endBlock();
+  moveKnight(dt);
+  const kd = Math.hypot(knightPos.x, knightPos.z);
+  if (kd > 6.2) {
+    knightPos.x *= 6.2 / kd;
+    knightPos.z *= 6.2 / kd;
+  }
+  knightHp.tick(dt);
+  swordSwing.tick(dt);
+  strikeBuffer.tick(dt);
+  for (let i = swings.length - 1; i >= 0; i--) {
+    swings[i].life -= dt;
+    if (swings[i].life <= 0) swings.splice(i, 1);
+  }
+  fearBar.set((fear.hp / fear.max) * 100);
+  pub.bx = fear.pos.x;
+  pub.bz = fear.pos.z;
+}
 function updateFight(dt, now) {
   if (screen !== "fight") return;
   elapsed += dt;
@@ -1238,13 +1587,7 @@ function updateFight(dt, now) {
       if (wave >= 3) {
         progress = 100;
         wavesCleared = 3;
-        pub.win = { hp: Math.max(0, Math.round(hp)), wavesCleared: 3, progress: 100 };
-        screen = "victory";
-        skipBtn.hidden = true;
-        cineT = 0;
-        document.body.className = "cine";
-        clearInputs();
-        endEl.hidden = true;
+        openBossIntro();
         return;
       }
       wavesCleared = wave;
@@ -1268,9 +1611,19 @@ function updateFight(dt, now) {
     swings[i].life -= dt;
     if (swings[i].life <= 0) swings.splice(i, 1);
   }
+  strikeBuffer.tick(dt);
+  swordSwing.tick(dt);
   syncHud();
 }
 function resetRound() {
+  inBoss = false;
+  setWorldVisible(true);
+  fearBar.root.hidden = true;
+  familiesBar.root.hidden = false;
+  homeBar.root.hidden = false;
+  bossCard.hidden = true;
+  cine.style.display = "";
+  hideFearMarks();
   for (const wisp of wisps) scene.remove(wisp.mesh);
   for (const spirit of spirits) scene.remove(spirit.mesh);
   for (const flare of sparks) scene.remove(flare.mesh);
@@ -1379,7 +1732,7 @@ function steerFrom(clientX, clientY) {
   stick.thrust = Math.pow(along, 1.35);
 }
 function onStickDown(e) {
-  if (screen !== "fight") return;
+  if (!inArena()) return;
   e.preventDefault();
   holdPointer(stickEl, e);
   stick.id = e.pointerId;
@@ -1397,15 +1750,15 @@ function onStickUp(e) {
   knob.style.transform = "translate(0px, 0px)";
 }
 function onSwordDown(e) {
-  if (screen !== "fight") return;
+  if (!inArena()) return;
   e.preventDefault();
   holdPointer(swordBtn, e);
   swordBtn.classList.add("on");
-  swordSlash();
+  strikeBuffer.press();
 }
 function onSwordUp() { swordBtn.classList.remove("on"); }
 function onShieldDown(e) {
-  if (screen !== "fight") return;
+  if (!inArena()) return;
   e.preventDefault();
   holdPointer(shieldBtn, e);
   shieldIds.add(e.pointerId);
@@ -1417,7 +1770,7 @@ function onShieldUp(e) {
   shieldBtn.classList.toggle("up", shieldIds.size > 0);
 }
 function onLookDown(e) {
-  if (screen !== "fight" || lookPtr.id !== null) return;
+  if (!inArena() || lookPtr.id !== null) return;
   e.preventDefault();
   holdPointer(look, e);
   lookPtr.id = e.pointerId;
@@ -1435,7 +1788,7 @@ function onLookUp(e) {
   if ((e.clientX - prev.x) ** 2 + (e.clientY - prev.y) ** 2 > 16) lookPtr.pts.push({ x: e.clientX, y: e.clientY });
   const a = lookPtr.pts[0];
   const b = lookPtr.pts[lookPtr.pts.length - 1];
-  if (lookPtr.pts.length >= 2 && Math.hypot(b.x - a.x, b.y - a.y) > 24) swordSlash();
+  if (lookPtr.pts.length >= 2 && Math.hypot(b.x - a.x, b.y - a.y) > 24) strikeBuffer.press();
   lookPtr.id = null;
   lookPtr.pts = [];
 }
@@ -1724,30 +2077,68 @@ function drawStaff(x, y, h) {
 function drawChariot(x, y) {
   c2.save();
   c2.translate(x, y);
+  c2.scale(1.7, 1.7);
+  c2.fillStyle = "rgba(196, 180, 154, 0.6)";
+  c2.beginPath();
+  c2.ellipse(-40, 4, 22, 7, 0, 0, Math.PI * 2);
+  c2.fill();
   c2.fillStyle = "#8a4e32";
-  c2.fillRect(-6, -18, 12, 7);
-  c2.fillRect(-4, -24, 8, 7);
-  c2.fillStyle = "#6b4228";
-  c2.fillRect(-11, -10, 22, 9);
-  c2.strokeStyle = "#c4a06a";
+  c2.beginPath();
+  c2.ellipse(22, -18, 18, 8, 0, 0, Math.PI * 2);
+  c2.fill();
+  c2.fillRect(34, -28, 6, 16);
+  c2.beginPath();
+  c2.ellipse(42, -30, 9, 5, 0.3, 0, Math.PI * 2);
+  c2.fill();
+  c2.fillStyle = "#6a3518";
+  c2.beginPath();
+  c2.moveTo(38, -34);
+  c2.lineTo(44, -42);
+  c2.lineTo(48, -34);
+  c2.fill();
+  c2.fillStyle = "#8a4e32";
+  c2.fillRect(10, -16, 4, 16);
+  c2.fillRect(20, -16, 4, 16);
+  c2.fillRect(30, -14, 4, 14);
+  c2.fillRect(40, -14, 3, 14);
+  c2.strokeStyle = "#6b4228";
   c2.lineWidth = 2;
   c2.beginPath();
-  c2.arc(-8, 0, 5, 0, Math.PI * 2);
+  c2.moveTo(4, -16);
+  c2.lineTo(18, -18);
   c2.stroke();
-  c2.beginPath();
-  c2.arc(8, 0, 5, 0, Math.PI * 2);
-  c2.stroke();
-  c2.strokeStyle = "#6b4228";
-  c2.beginPath();
-  c2.moveTo(3, -10);
-  c2.lineTo(6, -30);
-  c2.stroke();
+  c2.fillStyle = "#5c3a22";
+  c2.fillRect(-22, -22, 30, 16);
+  c2.fillStyle = "#c4a06a";
+  c2.fillRect(-20, -26, 26, 5);
+  c2.strokeStyle = "#e2b54e";
+  c2.lineWidth = 2.5;
+  for (const wx of [-16, 2]) {
+    c2.beginPath();
+    c2.arc(wx, 0, 11, 0, Math.PI * 2);
+    c2.stroke();
+    c2.beginPath();
+    c2.moveTo(wx - 8, 0);
+    c2.lineTo(wx + 8, 0);
+    c2.moveTo(wx, -8);
+    c2.lineTo(wx, 8);
+    c2.stroke();
+  }
+  c2.fillStyle = "#d8c4a0";
+  c2.fillRect(-12, -42, 10, 20);
   c2.fillStyle = "#9a3a32";
   c2.beginPath();
-  c2.moveTo(-2, -28);
-  c2.lineTo(-14, -22);
-  c2.lineTo(-2, -16);
+  c2.moveTo(-16, -42);
+  c2.lineTo(-2, -42);
+  c2.lineTo(0, -54);
+  c2.lineTo(-18, -50);
   c2.fill();
+  c2.strokeStyle = "#6b4228";
+  c2.lineWidth = 2;
+  c2.beginPath();
+  c2.moveTo(-4, -32);
+  c2.lineTo(8, -56);
+  c2.stroke();
   c2.restore();
 }
 function drawWaters(w, seaTop, shore, gap) {
@@ -1766,7 +2157,6 @@ function drawOpen(t) {
   sky("#7f9aaf", "#243646");
   c2.fillStyle = "#6d5838";
   c2.fillRect(0, shore, w, h - shore);
-  for (let i = 0; i < 5; i++) drawChariot(w * (0.12 + i * 0.19), h - 36);
   drawWaters(w, seaTop, shore, 0);
   lightShaft(w, h, t);
   const feet = shore + 6;
@@ -1775,6 +2165,7 @@ function drawOpen(t) {
   drawPerson(w * 0.68, feet, h * 0.1, "#e7d3b0", "#2a2118", t + 1.1);
   drawPerson(w * 0.3, feet, h * 0.16, "#d8c4a0", "#2a2118", 0);
   drawStaff(w * 0.3, feet, h * 0.16);
+  for (let i = 0; i < 3; i++) drawChariot(w * (0.2 + i * 0.3), h * 0.82);
   if (t >= openCues[2].at) {
     const rise = span(t, CALL_AT + 0.4, CALL_AT + 2.1);
     drawKnightFigure(w * 0.48, h * 0.86, h * 0.32, 1 - rise);
@@ -1836,10 +2227,12 @@ function frame(now) {
   } else if (screen === "done") {
     drawVictory(VIC_END - 0.2);
     say.style.opacity = "0";
-  } else {
+  } else if (screen === "boss") {
+    updateBoss(dt);
+  } else if (screen !== "bossintro" && screen !== "bosslose") {
     updateFight(dt, now);
   }
-  if (screen === "fight" || screen === "lose") {
+  if (screen === "fight" || screen === "lose" || screen === "boss" || screen === "bossintro" || screen === "bosslose") {
     publishView();
     placeCamera(dt);
     renderer.render(scene, camera);
@@ -1853,15 +2246,16 @@ stickEl.addEventListener("pointerdown", onStickDown);
 stickEl.addEventListener("pointermove", onStickMove);
 stickEl.addEventListener("pointerup", onStickUp);
 stickEl.addEventListener("pointercancel", onStickUp);
+bindStrikePress(swordBtn, strikeBuffer, () => screen === "fight" || screen === "boss");
 swordBtn.addEventListener("pointerdown", onSwordDown);
 swordBtn.addEventListener("pointerup", onSwordUp);
 swordBtn.addEventListener("pointercancel", onSwordUp);
 window.addEventListener("keydown", (e) => {
-  if (screen !== "fight" || e.repeat) return;
+  if (!inArena() || e.repeat) return;
   if (e.key === "j" || e.key === "J") {
     e.preventDefault();
     swordBtn.classList.add("on");
-    swordSlash();
+    strikeBuffer.press();
   } else if (e.key === "k" || e.key === "K") {
     e.preventDefault();
     beginBlock();
@@ -1878,7 +2272,13 @@ look.addEventListener("pointerdown", onLookDown);
 look.addEventListener("pointermove", onLookMove);
 look.addEventListener("pointerup", onLookUp);
 look.addEventListener("pointercancel", onLookUp);
-retryBtn.addEventListener("click", resetRound);
+retryBtn.addEventListener("click", () => {
+  if (screen === "bosslose") startBoss();
+  else resetRound();
+});
+document.getElementById("boss-go").addEventListener("click", () => {
+  if (screen === "bossintro") startBoss();
+});
 function beginFight() {
   if (screen !== "open") return;
   beginBtn.hidden = true;
