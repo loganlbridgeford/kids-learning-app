@@ -427,16 +427,16 @@ function egyptUnit(x, banner) {
     new THREE.SphereGeometry(0.34, 8, 6),
     new THREE.MeshBasicMaterial({ color: 0xc4b49a, transparent: true, opacity: 0.35 })
   );
-  dust.position.set(0, 0.2, -0.55);
+  dust.position.set(0, 0.28, -0.18);
   g.add(dust);
   g.position.set(x, 0, 0);
-  g.scale.setScalar(1.65);
+  g.scale.setScalar(1.12);
   return g;
 }
 const egypt = new THREE.Group();
 const banners = [0x9a3a32, 0xc4a06a, 0x8d4a32, 0x9a3a32, 0xc4a06a];
-for (let i = 0; i < 5; i++) egypt.add(egyptUnit(-8.2 + i * 4.1, banners[i]));
-egypt.position.set(0, 0, -9.4);
+for (let i = 0; i < 5; i++) egypt.add(egyptUnit(-4.6 + i * 2.15, banners[i]));
+egypt.position.set(0, 0, -3.95);
 scene.add(egypt);
 const seaMat = new THREE.MeshStandardMaterial({ color: 0x2f86c4, roughness: 0.28, metalness: 0.05, emissive: 0x14557a, emissiveIntensity: 0.7 });
 const seaLeft = new THREE.Mesh(new THREE.BoxGeometry(16, 5.2, 6), seaMat);
@@ -453,53 +453,94 @@ dry.rotation.x = -Math.PI / 2;
 dry.position.set(0, 0.03, 9.2);
 scene.add(dry);
 const pillar = new THREE.Group();
-const cloudMat = new THREE.MeshStandardMaterial({
-  color: 0xf4efe4, roughness: 1, emissive: 0xfff4e0, emissiveIntensity: 0.4,
-  transparent: true, opacity: 0.34, depthWrite: false
+const pillarPuffs = [];
+function cloudTex(shift) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 128;
+  canvas.height = 128;
+  const g = canvas.getContext("2d");
+  const lumps = [
+    [62, 56, 42, 0.62],
+    [44, 70, 30, 0.4],
+    [82, 64, 28, 0.38],
+    [56, 40, 24, 0.34],
+    [74, 82, 26, 0.36],
+    [50, 54, 18, 0.26],
+    [68, 48, 16, 0.22]
+  ];
+  lumps.forEach((lump, i) => {
+    const x = lump[0] + shift[i % shift.length];
+    const y = lump[1] + shift[(i + 3) % shift.length];
+    const rad = lump[2];
+    const a = lump[3];
+    const grd = g.createRadialGradient(x, y, rad * 0.08, x, y, rad);
+    grd.addColorStop(0, "rgba(255,255,255," + a + ")");
+    grd.addColorStop(0.42, "rgba(255,255,255," + (a * 0.45) + ")");
+    grd.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 128, 128);
+  });
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.needsUpdate = true;
+  return tex;
+}
+const puffTex = [cloudTex([0, 4, -3, 2, -4, 3, 1]), cloudTex([3, -2, 4, -5, 2, -1, 5])];
+function addPuff(x, y, z, w, h, tone, tex) {
+  const mat = new THREE.SpriteMaterial({
+    map: puffTex[tex],
+    color: tone === 2 ? 0xfff1d2 : tone === 1 ? 0xfffaf6 : 0xc9bfb4,
+    transparent: true,
+    opacity: tone === 2 ? 0.58 : tone === 1 ? 0.9 : 0.84,
+    depthWrite: false
+  });
+  const sprite = new THREE.Sprite(mat);
+  sprite.position.set(x, y, z);
+  sprite.scale.set(w * 1.12, h * 1.12, 1);
+  sprite.renderOrder = 1;
+  pillar.add(sprite);
+  pillarPuffs.push({ mesh: sprite, x, y, z, phase: pillarPuffs.length * 1.37 });
+}
+[
+  [-2.3, 1.2, -1.15, 4.2, 2.7, 0, 0],
+  [0.2, 1.05, -1.35, 4.4, 2.9, 0, 1],
+  [2.4, 1.4, -0.7, 3.8, 2.5, 0, 0],
+  [-1.3, 1.9, 0.55, 3.4, 2.3, 2, 1],
+  [1.1, 2.0, 0.85, 3.2, 2.2, 2, 0],
+  [-2.4, 3.1, -0.8, 4.0, 2.8, 0, 1],
+  [0.15, 2.9, -1.0, 4.3, 3.0, 1, 0],
+  [2.3, 3.3, -0.25, 3.6, 2.6, 1, 1],
+  [-1.2, 3.5, 0.7, 3.3, 2.3, 2, 0],
+  [1.2, 3.65, 0.9, 3.1, 2.15, 2, 1],
+  [-1.8, 4.9, -0.55, 3.7, 2.7, 0, 0],
+  [0.5, 4.7, -0.7, 4.0, 2.9, 1, 1],
+  [2.2, 5.05, 0.2, 3.3, 2.4, 1, 0],
+  [-0.6, 5.2, 0.75, 3.1, 2.2, 2, 1],
+  [0.9, 6.3, -0.35, 3.3, 2.4, 1, 0],
+  [-0.7, 6.45, 0.5, 2.8, 2.05, 2, 1],
+  [0.2, 7.6, 0.1, 2.5, 1.9, 1, 0],
+  [-0.2, 8.5, 0.35, 2.0, 1.55, 2, 1]
+].forEach((p) => addPuff(p[0], p[1], p[2], p[3], p[4], p[5], p[6]));
+const fire = new THREE.Group();
+fire.position.set(0.2, 3.3, 0.55);
+[[0.1, 0.1, 0.2, 1.7, 2.2], [-0.55, 0.9, 0.35, 1.2, 1.6], [0.6, 1.15, 0.15, 1.15, 1.5], [0.15, -0.85, 0.4, 1.35, 1.7], [-0.2, 2.0, 0.25, 1.0, 1.35]].forEach((p) => {
+  const ember = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: puffTex[0],
+    color: 0xffb15a,
+    transparent: true,
+    opacity: 0.34,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  }));
+  ember.position.set(p[0], p[1], p[2]);
+  ember.scale.set(p[3], p[4], 1);
+  ember.renderOrder = 2;
+  fire.add(ember);
 });
-const cloudEdge = new THREE.MeshStandardMaterial({
-  color: 0xfffaf4, roughness: 1, emissive: 0xfff6e8, emissiveIntensity: 0.3,
-  transparent: true, opacity: 0.14, depthWrite: false
-});
-const fire = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.16, 0.28, 7.6, 16),
-  new THREE.MeshBasicMaterial({ color: 0xff7a2a, transparent: true, opacity: 0.9 })
-);
-fire.position.y = 3.8;
-fire.renderOrder = 3;
 pillar.add(fire);
-const fireCore = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.07, 0.12, 7.8, 12),
-  new THREE.MeshBasicMaterial({ color: 0xfff0b0 })
-);
-fireCore.position.y = 3.8;
-fireCore.renderOrder = 4;
-pillar.add(fireCore);
-const fireBase = new THREE.Mesh(
-  new THREE.ConeGeometry(0.26, 0.5, 12),
-  new THREE.MeshBasicMaterial({ color: 0xffb45a })
-);
-fireBase.position.y = 0.32;
-pillar.add(fireBase);
-const baseGlow = new THREE.Mesh(
-  new THREE.CircleGeometry(1.15, 20),
-  new THREE.MeshBasicMaterial({ color: 0xffc48a, transparent: true, opacity: 0.45, side: THREE.DoubleSide })
-);
-baseGlow.rotation.x = -Math.PI / 2;
-baseGlow.position.y = 0.05;
-pillar.add(baseGlow);
-const column = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.7, 7.6, 20), cloudMat);
-column.position.y = 3.9;
-column.renderOrder = 1;
-pillar.add(column);
-const soft = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 1.02, 7.1, 20), cloudEdge);
-soft.position.y = 3.8;
-soft.renderOrder = 1;
-pillar.add(soft);
-const pillarLight = new THREE.PointLight(0xffb45a, 22, 16, 1.4);
-pillarLight.position.y = 3.2;
+const pillarLight = new THREE.PointLight(0xffb45a, 18, 22, 1.6);
+pillarLight.position.set(0.2, 3.2, 1.2);
 pillar.add(pillarLight);
-pillar.position.set(2.6, 0, -5.6);
+pillar.position.set(1.15, 0, -2.35);
 scene.add(pillar);
 
 const arena = new THREE.Group();
@@ -1472,9 +1513,16 @@ function idleWorld(dt, now) {
   const open = seaOpen();
   seaLeft.position.x = -7 - open;
   seaRight.position.x = 7 + open;
-  pillar.position.z = -5.6;
-  pillarLight.intensity = 15 + Math.sin(t * 1.8) * 2;
-  fire.rotation.y = t * 0.35;
+  pillar.position.z = -2.2;
+  pillarLight.intensity = 16 + Math.sin(t * 1.8) * 2.4;
+  fire.rotation.y = t * 0.18;
+  for (let i = 0; i < pillarPuffs.length; i++) {
+    const puff = pillarPuffs[i];
+    const w = t * 0.42 + puff.phase;
+    puff.mesh.position.x = puff.x + Math.sin(w) * 0.14;
+    puff.mesh.position.y = puff.y + Math.sin(w * 0.75 + 0.6) * 0.09;
+    puff.mesh.position.z = puff.z + Math.cos(w * 0.62) * 0.1;
+  }
   knightPos.x = Math.max(-half + 0.55, Math.min(half - 0.55, knightPos.x));
   const home = familyCenter();
   archer.lookAt(home.x, 1.15, home.z);
