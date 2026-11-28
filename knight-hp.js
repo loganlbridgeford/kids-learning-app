@@ -8,9 +8,7 @@ function ensureStyle() {
     ".knight-bar { margin-top: 8px; }",
     ".knight-top { display: flex; justify-content: space-between; font: 700 14px system-ui, sans-serif; color: #f6efe2; }",
     ".knight-track { margin-top: 4px; height: 12px; border-radius: 8px; overflow: hidden; background: #241e18; border: 2px solid #d5dde6; }",
-    ".knight-fill { height: 100%; width: 100%; background: #7f97ad; }",
-    ".knight-bar.hit .knight-track { border-color: #e7b15a; }",
-    ".knight-bar.hit .knight-fill { background: #c4563a; }"
+    ".knight-fill { height: 100%; width: 100%; background: #7f97ad; }"
   ].join("");
   document.head.appendChild(style);
 }
@@ -37,14 +35,8 @@ export function mountKnightBar(parent) {
     fill.style.width = p + "%";
     num.textContent = p + "%";
   }
-  function pulse() {
-    root.classList.add("hit");
-  }
-  function calm() {
-    root.classList.remove("hit");
-  }
   set(100);
-  return { root, set, pulse, calm };
+  return { root, set };
 }
 
 export function createKnightVitals(bar, level) {
@@ -55,14 +47,12 @@ export function createKnightVitals(bar, level) {
   let flash = 0;
   const veil = document.createElement("div");
   veil.setAttribute("aria-hidden", "true");
-  veil.style.cssText = "position:fixed;inset:0;z-index:6;pointer-events:none;background:rgba(160,32,24,0);";
+  veil.style.cssText = "position:fixed;inset:0;z-index:4;pointer-events:none;background:rgba(160,32,24,0);";
   document.body.appendChild(veil);
   function paint() {
     bar.set((hp / max) * 100);
     const alpha = flash > 0 ? (flash / 0.22) * 0.32 : 0;
     veil.style.background = "rgba(160,32,24," + alpha + ")";
-    if (flash > 0) bar.pulse();
-    else bar.calm();
   }
   return {
     reset() {
