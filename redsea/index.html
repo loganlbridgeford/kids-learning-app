@@ -329,27 +329,65 @@ const familyLamp = new THREE.PointLight(0xffd2a0, 18, 28, 1.2);
 familyLamp.position.set(0, 1.5, 0.2);
 familyRoot.add(familyLamp);
 
-function shadowRank() {
+function egyptUnit(x, banner) {
   const g = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 0.4 });
-  const eyeMat = new THREE.MeshBasicMaterial({ color: 0xe2b15a });
-  for (let i = 0; i < 5; i++) {
-    const body = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 6), mat);
-    body.scale.set(0.9, 1.55, 0.9);
-    body.position.set(0, 0.9, -1.6 + i * 2.05);
-    const left = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 5), eyeMat);
-    const right = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 5), eyeMat);
-    left.position.set(-0.14, 0.16, 0.42);
-    right.position.set(0.14, 0.16, 0.42);
-    body.add(left);
-    body.add(right);
-    g.add(body);
+  const hide = new THREE.MeshStandardMaterial({ color: 0x8a4e32, roughness: 1 });
+  const wood = new THREE.MeshStandardMaterial({ color: 0x6b4228, roughness: 1 });
+  const metal = new THREE.MeshStandardMaterial({ color: 0xc4a06a, roughness: 0.55, metalness: 0.15 });
+  const cloth = new THREE.MeshStandardMaterial({ color: banner, roughness: 1, side: THREE.DoubleSide });
+  const horse = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.72), hide);
+  horse.position.set(0, 0.46, 0.62);
+  g.add(horse);
+  const neck = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.26, 0.16), hide);
+  neck.position.set(0, 0.64, 0.98);
+  neck.rotation.x = -0.45;
+  g.add(neck);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.14, 0.26), hide);
+  head.position.set(0, 0.74, 1.14);
+  g.add(head);
+  for (const spot of [[-0.08, 0.38], [0.08, 0.38], [-0.08, 0.78], [0.08, 0.78]]) {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.34, 0.05), hide);
+    leg.position.set(spot[0], 0.17, spot[1]);
+    g.add(leg);
   }
-  scene.add(g);
+  const car = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.28, 0.4), wood);
+  car.position.set(0, 0.38, -0.02);
+  g.add(car);
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.16, 0.04), wood);
+  rail.position.set(0, 0.58, 0.16);
+  g.add(rail);
+  for (const side of [-1, 1]) {
+    const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.03, 5, 12), metal);
+    wheel.rotation.y = Math.PI / 2;
+    wheel.position.set(side * 0.34, 0.22, -0.02);
+    g.add(wheel);
+  }
+  const driver = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.28, 0.12), hide);
+  driver.position.set(0, 0.7, 0.02);
+  g.add(driver);
+  const spear = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.15, 5), wood);
+  spear.position.set(0.16, 1.05, 0.02);
+  spear.rotation.z = -0.12;
+  g.add(spear);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.14, 5), metal);
+  tip.position.set(0.22, 1.6, 0.02);
+  tip.rotation.z = -0.12;
+  g.add(tip);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 1.05, 4), wood);
+  pole.position.set(-0.18, 0.95, 0.04);
+  g.add(pole);
+  const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.16), cloth);
+  flag.position.set(-0.32, 1.32, 0.04);
+  g.add(flag);
+  g.position.set(x, 0, 0);
+  g.scale.setScalar(0.72);
   return g;
 }
-const leftRank = shadowRank();
-const rightRank = shadowRank();
+const egypt = new THREE.Group();
+const banners = [0x9a3a32, 0xc4a06a, 0x8d4a32, 0x9a3a32, 0xc4a06a];
+for (let i = 0; i < 5; i++) egypt.add(egyptUnit(-4.6 + i * 2.3, banners[i]));
+egypt.position.set(0, 0, -7.2);
+scene.add(egypt);
 const seaMat = new THREE.MeshStandardMaterial({ color: 0x2f86c4, roughness: 0.28, metalness: 0.05, emissive: 0x14557a, emissiveIntensity: 0.7 });
 const seaLeft = new THREE.Mesh(new THREE.BoxGeometry(16, 5.2, 6), seaMat);
 const seaRight = new THREE.Mesh(new THREE.BoxGeometry(16, 5.2, 6), seaMat);
@@ -373,14 +411,15 @@ for (const spot of [[0, 4.4, 0, 1.15], [0.55, 5.2, 0.15, 0.82], [-0.5, 5.0, -0.1
 }
 const fire = new THREE.Mesh(
   new THREE.CylinderGeometry(0.28, 0.72, 3.4, 8),
-  new THREE.MeshBasicMaterial({ color: 0xffb15a, transparent: true, opacity: 0.42 })
+  new THREE.MeshBasicMaterial({ color: 0xffb15a, transparent: true, opacity: 0.78 })
 );
 fire.position.y = 1.8;
 pillar.add(fire);
 const pillarLight = new THREE.PointLight(0xffc56a, 16, 26, 1.3);
 pillarLight.position.y = 2.4;
 pillar.add(pillarLight);
-pillar.position.set(0.2, 0, 6.5);
+pillar.position.set(0, 0, -5.6);
+pillar.scale.setScalar(0.62);
 scene.add(pillar);
 
 const ground = new THREE.Mesh(
@@ -1169,12 +1208,10 @@ function idleWorld(dt, now) {
   });
   mosesMan.rotation.y = Math.sin(t * 0.6) * 0.04;
   const half = laneHalf();
-  leftRank.position.x = -half - 1.15;
-  rightRank.position.x = half + 1.15;
   const open = seaOpen();
   seaLeft.position.x = -7 - open;
   seaRight.position.x = 7 + open;
-  pillar.position.z = 6.2 + along * 7;
+  pillar.position.z = -5.6;
   pillarLight.intensity = 15 + Math.sin(t * 1.8) * 2;
   fire.rotation.y = t * 0.35;
   knightPos.x = Math.max(-half + 0.55, Math.min(half - 0.55, knightPos.x));
@@ -1684,22 +1721,38 @@ function drawStaff(x, y, h) {
   c2.lineTo(x + 26 * u, y - 108 * u);
   c2.stroke();
 }
-function drawRanks(w, shore, pinch) {
-  c2.fillStyle = "#140c18";
-  for (let i = 0; i < 5; i++) {
-    const y = shore + 36 + i * 34;
-    const inset = pinch * (i / 4);
-    c2.beginPath();
-    c2.ellipse(34 + inset, y, 28, 36, 0, 0, Math.PI * 2);
-    c2.fill();
-    c2.beginPath();
-    c2.ellipse(w - 34 - inset, y, 28, 36, 0, 0, Math.PI * 2);
-    c2.fill();
-  }
+function drawChariot(x, y) {
+  c2.save();
+  c2.translate(x, y);
+  c2.fillStyle = "#8a4e32";
+  c2.fillRect(-6, -18, 12, 7);
+  c2.fillRect(-4, -24, 8, 7);
+  c2.fillStyle = "#6b4228";
+  c2.fillRect(-11, -10, 22, 9);
+  c2.strokeStyle = "#c4a06a";
+  c2.lineWidth = 2;
+  c2.beginPath();
+  c2.arc(-8, 0, 5, 0, Math.PI * 2);
+  c2.stroke();
+  c2.beginPath();
+  c2.arc(8, 0, 5, 0, Math.PI * 2);
+  c2.stroke();
+  c2.strokeStyle = "#6b4228";
+  c2.beginPath();
+  c2.moveTo(3, -10);
+  c2.lineTo(6, -30);
+  c2.stroke();
+  c2.fillStyle = "#9a3a32";
+  c2.beginPath();
+  c2.moveTo(-2, -28);
+  c2.lineTo(-14, -22);
+  c2.lineTo(-2, -16);
+  c2.fill();
+  c2.restore();
 }
 function drawWaters(w, seaTop, shore, gap) {
   const mid = w * 0.5;
-  c2.fillStyle = "#1c5c86";
+  c2.fillStyle = "#2f86c4";
   c2.fillRect(0, seaTop, Math.max(0, mid - gap), shore - seaTop);
   c2.fillRect(mid + gap, seaTop, Math.max(0, mid - gap), shore - seaTop);
   c2.fillStyle = "#d7c4a0";
@@ -1713,8 +1766,7 @@ function drawOpen(t) {
   sky("#7f9aaf", "#243646");
   c2.fillStyle = "#6d5838";
   c2.fillRect(0, shore, w, h - shore);
-  const pinch = t < openCues[1].at ? 8 : 22;
-  drawRanks(w, shore, pinch);
+  for (let i = 0; i < 5; i++) drawChariot(w * (0.12 + i * 0.19), h - 36);
   drawWaters(w, seaTop, shore, 0);
   lightShaft(w, h, t);
   const feet = shore + 6;
