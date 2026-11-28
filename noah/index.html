@@ -109,8 +109,8 @@
 <div id="hud"></div>
 <p id="wave-label">Wave 1</p>
 <div id="stick" aria-label="Move the servant"><div id="knob"></div></div>
-<p id="hint">Move with the stick. Tap Sword or swipe. Tap Shield to block.</p>
-<button id="sword" type="button">Sword</button>
+<p id="hint">Tap Strike or press J. Hold Shield or K. Step beside a sword.</p>
+<button id="sword" type="button">Strike</button>
 <button id="shield" type="button">Shield</button>
 <div id="say"><p id="line"></p><p id="ref"></p></div>
 <button id="skip" type="button">Skip</button>
@@ -125,6 +125,8 @@ import * as THREE from "three";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
+import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
+import { attachShadowMelee } from "../shadow-melee.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"] });
 
@@ -144,6 +146,8 @@ const endCopy = document.getElementById("end-copy");
 const retryBtn = document.getElementById("retry");
 const waveLabel = document.getElementById("wave-label");
 const hud = document.getElementById("hud");
+const knightBar = mountKnightBar(hud);
+const knightHp = createKnightVitals(knightBar, LEVEL);
 const noahBar = mountProtectBar(hud, { label: "Noah", value: 100, color: "#7d9a62" });
 const arkBar = mountProtectBar(hud, { label: "Ark", value: 100, color: "#8d4a32" });
 const buildBar = mountProtectBar(hud, { label: "Build", value: 0, color: "#c4893a" });
@@ -647,6 +651,7 @@ function swordSlash() {
   swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36 });
   pub.slashes += 1;
   fellInFront();
+  melee.cut(inFront);
   if (archerUp && inFront(archer.position, REACH, 1.05)) {
     archerUp = false;
     clearWindup();
@@ -708,20 +713,22 @@ function startle(from) {
     a.awayZ = dz / d;
   }
 }
+function showLose() {
+  if (screen === "lose" || screen === "victory" || screen === "done") return;
+  screen = "lose";
+  document.body.className = "lose";
+  clearInputs();
+  endTitle.textContent = "Noah is overwhelmed";
+  endCopy.textContent = "The shadows got too close. The animals are safe. Try again.";
+  retryBtn.hidden = false;
+  endEl.hidden = false;
+}
 function hurtTarget(name, amount) {
   if (screen !== "fight" || amount <= 0) return;
   if (name === "ark") arkHp = Math.max(0, arkHp - amount);
   else hp = Math.max(0, hp - amount);
   syncHud();
-  if (hp <= 0) {
-    screen = "lose";
-    document.body.className = "lose";
-    clearInputs();
-    endTitle.textContent = "Noah is overwhelmed";
-    endCopy.textContent = "The shadows got too close. The animals are safe. Try again.";
-    retryBtn.hidden = false;
-    endEl.hidden = false;
-  }
+  if (hp <= 0) showLose();
 }
 function hurt(amount) {
   hurtTarget("noah", amount);
@@ -1002,6 +1009,14 @@ function idleWorld(dt, now) {
     if (a.kind === "sheep") a.group.position.y += Math.abs(Math.sin(t * 3 + a.phase)) * 0.04;
   }
 }
+const melee = attachShadowMelee(THREE, scene, LEVEL, {
+  origin: () => ({ x: noah.position.x, z: noah.position.z }),
+  knight: () => ({ x: knightPos.x, z: knightPos.z, yaw }),
+  blocks: (pos) => shieldBlocks(pos),
+  onLanded: () => {
+    if (knightHp.wound(LEVEL.meleeSwingDamage)) showLose();
+  }
+});
 function updateFight(dt, now) {
   if (screen !== "fight") return;
   elapsed += dt;
@@ -1034,6 +1049,7 @@ function updateFight(dt, now) {
       wavesCleared = wave;
       wave += 1;
       placeArcher(wave);
+      melee.spawn(wave);
       breathLeft = breathDur;
       waveElapsed = 0;
       spawned = 0;
@@ -1044,6 +1060,8 @@ function updateFight(dt, now) {
   moveKnight(dt);
   moveWisps(dt);
   moveArrows(dt);
+  melee.update(dt);
+  knightHp.tick(dt);
   idleWorld(dt, now);
   for (let i = swings.length - 1; i >= 0; i--) {
     swings[i].life -= dt;
@@ -1088,6 +1106,9 @@ function resetRound() {
   knightPos.set(0, 0, -3.3);
   noah.position.copy(noahHome);
   placeArcher(1);
+  melee.clear();
+  melee.spawn(1);
+  knightHp.reset();
   for (const a of animals) {
     a.scare = 0;
     a.group.position.set(a.hx, a.hy, a.hz);
@@ -1812,6 +1833,21 @@ stickEl.addEventListener("pointerdown", onStickDown);
 stickEl.addEventListener("pointermove", onStickMove);
 stickEl.addEventListener("pointerup", onStickUp);
 stickEl.addEventListener("pointercancel", onStickUp);
+window.addEventListener("keydown", (e) => {
+  if (screen !== "fight" || e.repeat) return;
+  if (e.key === "j" || e.key === "J") {
+    e.preventDefault();
+    swordBtn.classList.add("on");
+    swordSlash();
+  } else if (e.key === "k" || e.key === "K") {
+    e.preventDefault();
+    beginBlock();
+  }
+});
+window.addEventListener("keyup", (e) => {
+  if (e.key === "j" || e.key === "J") swordBtn.classList.remove("on");
+  if (e.key === "k" || e.key === "K") endBlock();
+});
 swordBtn.addEventListener("pointerdown", onSwordDown);
 swordBtn.addEventListener("pointerup", onSwordUp);
 swordBtn.addEventListener("pointercancel", onSwordUp);

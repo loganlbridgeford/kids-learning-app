@@ -116,8 +116,8 @@
 <div id="hud"><p id="level-tag">Level 2</p></div>
 <p id="wave-label">Wave 1</p>
 <div id="stick" aria-label="Move the servant"><div id="knob"></div></div>
-<p id="hint">Move with the stick. Tap Sword or swipe. Tap Shield to block.</p>
-<button id="sword" type="button">Sword</button>
+<p id="hint">Tap Strike or press J. Hold Shield or K. Step beside a sword.</p>
+<button id="sword" type="button">Strike</button>
 <button id="shield" type="button">Shield</button>
 <div id="say"><p id="line"></p><p id="ref"></p></div>
 <button id="skip" type="button">Skip</button>
@@ -133,6 +133,8 @@ import * as THREE from "three";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
+import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
+import { attachShadowMelee } from "../shadow-melee.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["lot"] });
 
@@ -152,6 +154,8 @@ const endCopy = document.getElementById("end-copy");
 const retryBtn = document.getElementById("retry");
 const waveLabel = document.getElementById("wave-label");
 const hud = document.getElementById("hud");
+const knightBar = mountKnightBar(hud);
+const knightHp = createKnightVitals(knightBar, LEVEL);
 const lotBar = mountProtectBar(hud, { label: "Lot", value: 100, color: "#7d9a62" });
 const rescueBar = mountProtectBar(hud, { label: "Rescue", value: 0, color: "#c4893a" });
 const say = document.getElementById("say");
@@ -503,6 +507,7 @@ function swordSlash() {
   swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36 });
   pub.slashes += 1;
   fellInFront();
+  melee.cut(inFront);
   if (archerUp && inFront(archer.position, REACH, 1.05)) {
     archerUp = false;
     clearWindup();
@@ -538,19 +543,21 @@ function nearestGuard(pos) {
 function startle() {
   lotScare = 1;
 }
+function showLose() {
+  if (screen === "lose" || screen === "victory" || screen === "done") return;
+  screen = "lose";
+  document.body.className = "lose";
+  clearInputs();
+  endTitle.textContent = "Lot is still captive";
+  endCopy.textContent = "The shadows got too close. Try again.";
+  retryBtn.hidden = false;
+  endEl.hidden = false;
+}
 function hurtTarget(name, amount) {
   if (screen !== "fight" || amount <= 0) return;
   hp = Math.max(0, hp - amount);
   syncHud();
-  if (hp <= 0) {
-    screen = "lose";
-    document.body.className = "lose";
-    clearInputs();
-    endTitle.textContent = "Lot is still captive";
-    endCopy.textContent = "The shadows got too close. Try again.";
-    retryBtn.hidden = false;
-    endEl.hidden = false;
-  }
+  if (hp <= 0) showLose();
 }
 function hurt(amount) {
   hurtTarget("lot", amount);
@@ -809,6 +816,14 @@ function idleWorld(dt, now) {
   lot.position.z = lotHome.z - lotScare * 0.18;
   flame.scale.y = 0.85 + Math.sin(t * 11) * 0.2;
 }
+const melee = attachShadowMelee(THREE, scene, LEVEL, {
+  origin: () => ({ x: lot.position.x, z: lot.position.z }),
+  knight: () => ({ x: knightPos.x, z: knightPos.z, yaw }),
+  blocks: (pos) => shieldBlocks(pos),
+  onLanded: () => {
+    if (knightHp.wound(LEVEL.meleeSwingDamage)) showLose();
+  }
+});
 function updateFight(dt, now) {
   if (screen !== "fight") return;
   elapsed += dt;
@@ -841,6 +856,7 @@ function updateFight(dt, now) {
       wavesCleared = wave;
       wave += 1;
       placeArcher(wave);
+      melee.spawn(wave);
       breathLeft = breathDur;
       waveElapsed = 0;
       spawned = 0;
@@ -851,6 +867,8 @@ function updateFight(dt, now) {
   moveKnight(dt);
   moveWisps(dt);
   moveArrows(dt);
+  melee.update(dt);
+  knightHp.tick(dt);
   idleWorld(dt, now);
   for (let i = swings.length - 1; i >= 0; i--) {
     swings[i].life -= dt;
@@ -894,6 +912,9 @@ function resetRound() {
   knightPos.set(0, 0, -3.3);
   lot.position.copy(lotHome);
   placeArcher(1);
+  melee.clear();
+  melee.spawn(1);
+  knightHp.reset();
   screen = "fight";
   document.body.className = "fight";
   endEl.hidden = true;
@@ -1459,6 +1480,21 @@ stickEl.addEventListener("pointerdown", onStickDown);
 stickEl.addEventListener("pointermove", onStickMove);
 stickEl.addEventListener("pointerup", onStickUp);
 stickEl.addEventListener("pointercancel", onStickUp);
+window.addEventListener("keydown", (e) => {
+  if (screen !== "fight" || e.repeat) return;
+  if (e.key === "j" || e.key === "J") {
+    e.preventDefault();
+    swordBtn.classList.add("on");
+    swordSlash();
+  } else if (e.key === "k" || e.key === "K") {
+    e.preventDefault();
+    beginBlock();
+  }
+});
+window.addEventListener("keyup", (e) => {
+  if (e.key === "j" || e.key === "J") swordBtn.classList.remove("on");
+  if (e.key === "k" || e.key === "K") endBlock();
+});
 swordBtn.addEventListener("pointerdown", onSwordDown);
 swordBtn.addEventListener("pointerup", onSwordUp);
 swordBtn.addEventListener("pointercancel", onSwordUp);

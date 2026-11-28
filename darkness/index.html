@@ -94,10 +94,12 @@
   }
   #end h2 { margin: 0 0 8px; font: 700 26px Georgia, serif; }
   #end p { margin: 0 0 12px; font: 17px/1.35 system-ui, sans-serif; }
-  #retry {
+  #retry, #next {
     width: 100%; min-height: 48px; border: 0; border-radius: 12px;
     background: #8d4a32; color: #fff8ee; font: 800 18px system-ui, sans-serif;
   }
+  #next { display: none; margin-top: 8px; background: #1e4f9a; text-decoration: none; line-height: 48px; }
+  body.done #next { display: block; }
   #begin {
     position: fixed; left: 16px; right: 16px; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 8;
     min-height: 52px; border: 0; border-radius: 14px;
@@ -135,12 +137,14 @@
   <h2 id="end-title">Level complete</h2>
   <p id="end-copy"></p>
   <button id="retry" type="button">Retry</button>
+  <a id="next" href="../redsea/">Next level</a>
 </div>
 <script type="module">
 import * as THREE from "three";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
+import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["families"] });
 
@@ -160,6 +164,8 @@ const endCopy = document.getElementById("end-copy");
 const retryBtn = document.getElementById("retry");
 const waveLabel = document.getElementById("wave-label");
 const hud = document.getElementById("hud");
+const knightBar = mountKnightBar(hud);
+const knightHp = createKnightVitals(knightBar, LEVEL);
 const familiesBar = mountProtectBar(hud, { label: "Families", value: 100, color: "#c4a574" });
 const homeBar = mountProtectBar(hud, { label: "Home", value: 0, color: "#e7b15a" });
 const say = document.getElementById("say");
@@ -591,19 +597,21 @@ function nearestGuard(pos) {
 function startle() {
   familyScare = 1;
 }
+function showLose() {
+  if (screen === "lose" || screen === "victory" || screen === "done") return;
+  screen = "lose";
+  document.body.className = "lose";
+  clearInputs();
+  endTitle.textContent = "The darkness swallowed the path.";
+  endCopy.textContent = "The way home went dark. Try again.";
+  retryBtn.hidden = false;
+  endEl.hidden = false;
+}
 function hurtTarget(name, amount) {
   if (screen !== "fight" || amount <= 0) return;
   hp = Math.max(0, hp - amount);
   syncHud();
-  if (hp <= 0) {
-    screen = "lose";
-    document.body.className = "lose";
-    clearInputs();
-    endTitle.textContent = "The darkness swallowed the path.";
-    endCopy.textContent = "The way home went dark. Try again.";
-    retryBtn.hidden = false;
-    endEl.hidden = false;
-  }
+  if (hp <= 0) showLose();
 }
 function hurt(amount) {
   hurtTarget("families", amount);
@@ -784,12 +792,20 @@ function trySpiritHit(spirit) {
   if (shieldBlocks(spirit.pos)) {
     spark(knightPos.x, 1.15, knightPos.z);
     const away = Math.atan2(spirit.pos.x - knightPos.x, spirit.pos.z - knightPos.z);
-    spirit.pos.x += Math.sin(away) * 0.75;
-    spirit.pos.z += Math.cos(away) * 0.75;
+    spirit.pos.x += Math.sin(away) * LEVEL.spiritPushback;
+    spirit.pos.z += Math.cos(away) * LEVEL.spiritPushback;
+    spirit.windup = 0;
+    spirit.swing = 0;
+    spirit.blocked = true;
+    spirit.arc.visible = false;
+    spirit.rim.visible = false;
+    spirit.mat.emissive.setHex(0x120818);
+    spirit.mat.emissiveIntensity = 0.45;
     return;
   }
-  spark(knightPos.x, 1.05, knightPos.z);
-  hurt(LEVEL.meleeSwingDamage);
+  const before = knightHp.hp;
+  if (knightHp.wound(LEVEL.meleeSwingDamage)) showLose();
+  if (knightHp.hp < before) spark(knightPos.x, 1.05, knightPos.z);
 }
 function spawnSpirits() {
   const count = Math.max(0, LEVEL.meleePerWave);
@@ -905,7 +921,8 @@ function moveSpirits(dt) {
       }
       if (spirit.swing <= 0) {
         spirit.swing = 0;
-        spirit.stagger = 0.55;
+        spirit.stagger = spirit.blocked ? LEVEL.spiritStaggerSec : 0.55;
+        spirit.blocked = false;
         spirit.arc.visible = false;
         spirit.rim.visible = false;
         spirit.mat.emissive.setHex(0x120818);
@@ -1141,6 +1158,7 @@ function updateFight(dt, now) {
   moveSpirits(dt);
   moveArrows(dt);
   idleWorld(dt, now);
+  knightHp.tick(dt);
   for (let i = swings.length - 1; i >= 0; i--) {
     swings[i].life -= dt;
     if (swings[i].life <= 0) swings.splice(i, 1);
@@ -1188,6 +1206,7 @@ function resetRound() {
   familyRoot.position.set(0, 0, PATH_START);
   placeArcher(1);
   spawnSpirits();
+  knightHp.reset();
   screen = "fight";
   document.body.className = "fight";
   endEl.hidden = true;

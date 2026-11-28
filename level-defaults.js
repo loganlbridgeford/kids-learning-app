@@ -29,5 +29,9 @@ export const LEVEL_DEFAULTS = {
     { kind: "spear", reach: 3.2 },
     { kind: "club", reach: 2.3 }
   ],
+  knightMaxHp: 100,
+  knightInvulnSec: 0.85,
+  spiritPushback: 1.4,
+  spiritStaggerSec: 0.45,
   arrowTargets: ["noah"]
 };

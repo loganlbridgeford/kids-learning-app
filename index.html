@@ -281,6 +281,7 @@
 </main>
 <script type="module">
 import { LEVEL_DEFAULTS as LEVEL } from "./level-defaults.js";
+import { mountKnightBar, createKnightVitals } from "./knight-hp.js";
 
 const app = document.getElementById("app");
 const storyEl = document.getElementById("story");
@@ -288,6 +289,8 @@ const stage = document.getElementById("stage");
 const canvas = document.getElementById("view");
 const ctx = canvas.getContext("2d");
 const hud = document.getElementById("hud");
+const knightBar = mountKnightBar(hud);
+const knightHp = createKnightVitals(knightBar, LEVEL);
 const callUi = document.getElementById("call-ui");
 const controls = document.getElementById("controls");
 const strikeBtn = document.getElementById("strike");
@@ -466,6 +469,8 @@ function startFight() {
   game.elapsed = 0;
   game.left = game.duration;
   game.hp = 100;
+  game.knightDown = false;
+  knightHp.reset();
   game.score = 0;
   game.wisps = [];
   game.spirits = [];
@@ -656,11 +661,17 @@ function trySpiritHit(s) {
     game.clang = { x: mx, y: my, life: 0.35 };
     toast("Shield held");
     const away = Math.atan2(s.y - game.ky, s.x - game.kx);
-    s.x += Math.cos(away) * 18;
-    s.y += Math.sin(away) * 18;
+    const shove = LEVEL.spiritPushback * unitPx();
+    s.x += Math.cos(away) * shove;
+    s.y += Math.sin(away) * shove;
+    s.windup = 0;
+    s.swing = 0;
+    s.blocked = true;
     return;
   }
-  game.hp = Math.max(0, game.hp - LEVEL.meleeSwingDamage);
+  const before = knightHp.hp;
+  if (knightHp.wound(LEVEL.meleeSwingDamage)) game.knightDown = true;
+  if (knightHp.hp >= before) return;
   game.hurt = 1;
   game.swingsLanded += 1;
   toast("Swing landed");
@@ -706,7 +717,8 @@ function moveSpirits(dt) {
       }
       if (s.swing <= 0) {
         s.swing = 0;
-        s.stagger = 0.55;
+        s.stagger = s.blocked ? LEVEL.spiritStaggerSec : 0.55;
+        s.blocked = false;
       }
     }
   }
@@ -1101,7 +1113,13 @@ function update(dt, now) {
     moveArcher(dt);
   }
   decayFx(dt);
+  knightHp.tick(dt);
   syncHud();
+  if (game.knightDown || knightHp.hp <= 0) {
+    game.knightDown = false;
+    endRound("lose");
+    return;
+  }
   if (game.hp <= 0) {
     endRound("lose");
     return;
