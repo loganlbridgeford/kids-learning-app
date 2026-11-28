@@ -96,15 +96,19 @@
     touch-action: none;
   }
   #controls {
-    flex: 0 0 150px;
-    height: 150px;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 4px 12px max(12px, env(safe-area-inset-bottom));
+    background: #14110e;
+    touch-action: none;
+  }
+  #pad {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 6px 16px 14px;
-    background: #14110e;
-    touch-action: none;
   }
   #stick {
     width: 120px;
@@ -127,19 +131,20 @@
     background: #e4d3b4;
     pointer-events: none;
   }
-  #shield {
-    width: 120px;
-    height: 120px;
-    min-height: 120px;
-    flex: 0 0 120px;
+  #strike, #shield {
+    width: 88px;
+    height: 88px;
+    min-height: 88px;
+    flex: 0 0 88px;
     padding: 0;
     border-radius: 50%;
-    border: 3px solid #c5d4de;
-    background: #3e5c74;
     color: #fff8ee;
-    font: 800 18px system-ui, sans-serif;
+    font: 800 16px system-ui, sans-serif;
     touch-action: none;
   }
+  #strike { border: 3px solid #e4d3b4; background: #8d4a32; }
+  #strike.on { background: #c4893a; }
+  #shield { border: 3px solid #c5d4de; background: #3e5c74; }
   #shield.up {
     background: #6e8ea6;
     box-shadow: inset 0 0 0 4px #f2d48a;
@@ -169,11 +174,10 @@
   .timer-caption { display: block; text-align: right; font: 600 11px system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
   #role, #score-line { margin: 6px 0 0; font: 600 13px system-ui, sans-serif; }
   #hint {
-    flex: 1;
     margin: 0;
     text-align: center;
     color: #f6efe2;
-    font: 600 13px/1.25 system-ui, sans-serif;
+    font: 600 14px/1.25 system-ui, sans-serif;
     pointer-events: none;
   }
   #toast {
@@ -264,11 +268,14 @@
       <button id="replay-lose" type="button">Replay from the story</button>
     </div>
     <div id="controls" hidden>
-      <div id="stick" aria-label="Steer the servant">
-        <div id="stick-knob"></div>
+      <p id="hint">Tap Strike or press J. Hold Shield or K. Step beside a sword.</p>
+      <div id="pad">
+        <div id="stick" aria-label="Steer the servant">
+          <div id="stick-knob"></div>
+        </div>
+        <button id="strike" type="button">Strike</button>
+        <button id="shield" type="button">Shield</button>
       </div>
-      <p id="hint">Step beside a sword. Shield a red swing.</p>
-      <button id="shield" type="button">Shield</button>
     </div>
   </div>
 </main>
@@ -283,6 +290,7 @@ const ctx = canvas.getContext("2d");
 const hud = document.getElementById("hud");
 const callUi = document.getElementById("call-ui");
 const controls = document.getElementById("controls");
+const strikeBtn = document.getElementById("strike");
 const stick = document.getElementById("stick");
 const shield = document.getElementById("shield");
 const knob = document.getElementById("stick-knob");
@@ -901,6 +909,23 @@ function onStickUp(e) {
   steerFromPoint(last.x, last.y);
 }
 
+function strike() {
+  if (game.screen !== "fight") return;
+  strikeBtn.classList.add("on");
+  const endX = game.kx + Math.cos(game.facing) * game.reach;
+  const endY = game.ky + Math.sin(game.facing) * game.reach;
+  cutSegment(game.kx, game.ky, endX, endY);
+  game.trails.push({ pts: [{ x: game.kx, y: game.ky }, { x: endX, y: endY }], life: 0.45 });
+}
+function onStrikeDown(e) {
+  if (game.screen !== "fight") return;
+  e.preventDefault();
+  holdPointer(strikeBtn, e);
+  strike();
+}
+function onStrikeUp() {
+  strikeBtn.classList.remove("on");
+}
 function onShieldDown(e) {
   if (game.screen !== "fight") return;
   e.preventDefault();
@@ -1601,6 +1626,9 @@ canvas.addEventListener("pointerdown", onViewDown);
 canvas.addEventListener("pointermove", onViewMove);
 canvas.addEventListener("pointerup", onViewUp);
 canvas.addEventListener("pointercancel", onViewCancel);
+strikeBtn.addEventListener("pointerdown", onStrikeDown);
+strikeBtn.addEventListener("pointerup", onStrikeUp);
+strikeBtn.addEventListener("pointercancel", onStrikeUp);
 shield.addEventListener("pointerdown", onShieldDown);
 shield.addEventListener("pointerup", onShieldUp);
 shield.addEventListener("pointercancel", onShieldUp);
@@ -1615,6 +1643,20 @@ document.addEventListener("gesturestart", (e) => {
   if (game.screen === "fight") e.preventDefault();
 });
 window.addEventListener("resize", fit);
+window.addEventListener("keydown", (e) => {
+  if (game.screen !== "fight" || e.repeat) return;
+  if (e.key === "j" || e.key === "J") {
+    e.preventDefault();
+    strike();
+  } else if (e.key === "k" || e.key === "K") {
+    e.preventDefault();
+    game.holdShield(true);
+  }
+});
+window.addEventListener("keyup", (e) => {
+  if (e.key === "k" || e.key === "K") game.holdShield(false);
+  if (e.key === "j" || e.key === "J") strikeBtn.classList.remove("on");
+});
 game.place = (x, y) => {
   game.kx = x;
   game.ky = y;

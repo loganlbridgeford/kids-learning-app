@@ -264,6 +264,7 @@ swordGrp.add(guard);
 swordGrp.position.set(-0.34, 0.78, 0.18);
 swordGrp.rotation.z = 0.55;
 knight.add(swordGrp);
+knight.scale.set(1.85, 1.85, 1.85);
 const fill = new THREE.PointLight(0xfff4e4, 4.5, 2.2, 2);
 fill.position.set(0, 1.5, -0.85);
 fill.layers.set(1);
@@ -281,7 +282,7 @@ function familyMember(robeColor, s) {
   const g = new THREE.Group();
   const robe = new THREE.Mesh(
     new THREE.CapsuleGeometry(0.16 * s, 0.42 * s, 2, 6),
-    new THREE.MeshStandardMaterial({ color: robeColor, roughness: 1, emissive: robeColor, emissiveIntensity: 0.08 })
+    new THREE.MeshStandardMaterial({ color: robeColor, roughness: 1, emissive: robeColor, emissiveIntensity: 0.2 })
   );
   robe.position.y = 0.46 * s;
   g.add(robe);
@@ -307,9 +308,10 @@ members[0].position.set(-0.62, 0, 0.15);
 members[1].position.set(0.66, 0, 0.05);
 members[2].position.set(0.04, 0, -0.48);
 for (const member of members) familyRoot.add(member);
+familyRoot.scale.set(1.75, 1.75, 1.75);
 familyRoot.position.set(0, 0, PATH_START);
 scene.add(familyRoot);
-const familyLamp = new THREE.PointLight(0xffd2a0, 10, 16, 1.35);
+const familyLamp = new THREE.PointLight(0xffd2a0, 18, 28, 1.2);
 familyLamp.position.set(0, 1.5, 0.2);
 familyRoot.add(familyLamp);
 
@@ -363,11 +365,11 @@ const path = new THREE.Mesh(
 path.rotation.x = -Math.PI / 2;
 path.position.set(0, 0.01, 4.2);
 scene.add(path);
-const pool = new THREE.PointLight(0xffe0b0, 12, 20, 1.35);
+const pool = new THREE.PointLight(0xffe0b0, 16, 30, 1.2);
 pool.position.set(0, 1.7, 0.2);
 knight.add(pool);
-scene.add(new THREE.HemisphereLight(0x3a3428, 0x0a0908, 0.35));
-scene.add(new THREE.AmbientLight(0x2a241c, 0.18));
+scene.add(new THREE.HemisphereLight(0x5a4a38, 0x1a1410, 0.55));
+scene.add(new THREE.AmbientLight(0x4a4036, 0.42));
 
 const archerMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 0.55 });
 const archer = new THREE.Mesh(new THREE.SphereGeometry(0.48, 8, 6), archerMat);
