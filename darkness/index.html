@@ -125,8 +125,8 @@
 <div id="hud"><p id="level-tag">Level 7</p></div>
 <p id="wave-label">Wave 1</p>
 <div id="stick" aria-label="Move the servant"><div id="knob"></div></div>
-<p id="hint">Step beside a sword. Shield a red swing.</p>
-<button id="sword" type="button">Sword</button>
+<p id="hint">Tap Strike or press J. Hold Shield or K. Step beside a sword.</p>
+<button id="sword" type="button">Strike</button>
 <button id="shield" type="button">Shield</button>
 <div id="say"><p id="line"></p><p id="ref"></p></div>
 <button id="skip" type="button">Skip</button>
@@ -264,7 +264,6 @@ swordGrp.add(guard);
 swordGrp.position.set(-0.34, 0.78, 0.18);
 swordGrp.rotation.z = 0.55;
 knight.add(swordGrp);
-knight.scale.set(1.85, 1.85, 1.85);
 const fill = new THREE.PointLight(0xfff4e4, 4.5, 2.2, 2);
 fill.position.set(0, 1.5, -0.85);
 fill.layers.set(1);
@@ -308,7 +307,7 @@ members[0].position.set(-0.62, 0, 0.15);
 members[1].position.set(0.66, 0, 0.05);
 members[2].position.set(0.04, 0, -0.48);
 for (const member of members) familyRoot.add(member);
-familyRoot.scale.set(1.75, 1.75, 1.75);
+familyRoot.scale.set(1.45, 1.45, 1.45);
 familyRoot.position.set(0, 0, PATH_START);
 scene.add(familyRoot);
 const familyLamp = new THREE.PointLight(0xffd2a0, 18, 28, 1.2);
@@ -1696,6 +1695,21 @@ stickEl.addEventListener("pointercancel", onStickUp);
 swordBtn.addEventListener("pointerdown", onSwordDown);
 swordBtn.addEventListener("pointerup", onSwordUp);
 swordBtn.addEventListener("pointercancel", onSwordUp);
+window.addEventListener("keydown", (e) => {
+  if (screen !== "fight" || e.repeat) return;
+  if (e.key === "j" || e.key === "J") {
+    e.preventDefault();
+    swordBtn.classList.add("on");
+    swordSlash();
+  } else if (e.key === "k" || e.key === "K") {
+    e.preventDefault();
+    beginBlock();
+  }
+});
+window.addEventListener("keyup", (e) => {
+  if (e.key === "j" || e.key === "J") swordBtn.classList.remove("on");
+  if (e.key === "k" || e.key === "K") endBlock();
+});
 shieldBtn.addEventListener("pointerdown", onShieldDown);
 shieldBtn.addEventListener("pointerup", onShieldUp);
 shieldBtn.addEventListener("pointercancel", onShieldUp);
