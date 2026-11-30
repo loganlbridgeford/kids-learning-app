@@ -1,6 +1,6 @@
 # Daniel in the Lions' Den
 
-A phone shell of Daniel 6. One file, `index.html`, draws the story, the call, and the night watch. No build step and no network assets.
+A phone shell of Daniel 6. `index.html` draws the story, the call, and the night watch. The den's painted characters are posed in `den-anim.js` from the cutouts in `assets/concept/parts/`. No build step and no network assets.
 
 ## Play the shell
 
