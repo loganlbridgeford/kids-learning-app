@@ -383,6 +383,7 @@ const art = {
   lionRight: loadArt("lion-right.png"),
   denFloor: loadArt("parts/den-floor.png"),
   denWall: loadArt("parts/den-wall.png"),
+  flagstone: loadArt("parts/flagstone.jpg"),
 };
 
 function hudClear() {
@@ -1128,12 +1129,19 @@ function strike() {
   if (game.screen !== "fight") return;
   if (game.lesson === "strike") advanceLesson();
   else if (game.lesson === "fight") tone("strike");
-  game.swingAnim = 0.32;
+  game.swingAnim = 0.7;
+  game.swingFacing = game.facing;
   strikeBtn.classList.add("on");
   const endX = game.kx + Math.cos(game.facing) * game.reach;
   const endY = game.ky + Math.sin(game.facing) * game.reach;
   cutSegment(game.kx, game.ky, endX, endY);
-  game.trails.push({ arc: true, x: game.kx, y: game.ky, facing: game.facing, life: 0.32 });
+  game.trails.push({
+    arc: true,
+    x: game.kx + Math.cos(game.facing) * 18,
+    y: game.ky - 30 + Math.sin(game.facing) * 8,
+    facing: game.facing,
+    life: 0.62,
+  });
 }
 const strikeBuffer = createStrikeBuffer(() => strike());
 function onStrikeDown(e) {
@@ -1457,105 +1465,25 @@ function drawDen() {
   ctx.fillStyle = "#16110e";
   ctx.fillRect(0, top, w, h - top + 12);
   const wall = 34;
-  function courses(x, side) {
-    let y = top;
-    let i = 0;
-    while (y < h) {
-      const bh = 32 + Math.floor(denRand(i * 19 + side * 7) * 26);
-      const tone = 62 + Math.floor(denRand(i * 11 + side) * 22);
-      const wallTex = art.denWall;
-      if (wallTex.complete && wallTex.naturalWidth) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(x, y, wall, bh - 2);
-        ctx.clip();
-        const sy = Math.floor(denRand(i * 3 + side) * Math.max(1, wallTex.height - 20));
-        ctx.drawImage(wallTex, 0, sy, wallTex.width, 24, x - 2, y, wall + 4, bh);
-        ctx.restore();
-      } else {
-        ctx.fillStyle = "rgb(" + (tone + 8) + "," + (tone - 2) + "," + (tone - 14) + ")";
-        ctx.fillRect(x, y, wall, bh - 2);
+  const stone = art.flagstone;
+  const tile = 460;
+  if (stone.complete && stone.naturalWidth) {
+    const yStart = Math.floor(top / tile) * tile;
+    for (let y = yStart; y < h + tile; y += tile) {
+      for (let x = Math.floor(-tile); x < w + tile; x += tile) {
+        ctx.drawImage(stone, x, y, tile, tile);
       }
-      const lip = side === 1 ? x + wall - 5 : x;
-      ctx.fillStyle = "rgba(255, 214, 176, 0.16)";
-      ctx.fillRect(lip, y, 5, bh - 2);
-      ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
-      ctx.fillRect(x, y + bh - 3, wall, 2);
-      if (denRand(i * 13 + side) > 0.55) {
-        ctx.fillStyle = "rgba(20, 12, 8, 0.35)";
-        ctx.fillRect(x + 6, y + 4, 1, bh - 10);
-      }
-      y += bh;
-      i++;
     }
+  } else {
+    ctx.fillStyle = "#5a4a3a";
+    ctx.fillRect(0, top, w, h - top + 20);
   }
-  courses(0, 1);
-  courses(w - wall, 2);
-  ctx.fillStyle = "#5a4a3a";
-  ctx.fillRect(wall - 6, top, w - (wall - 6) * 2, h - top + 20);
-  let y = top + 2;
-  let row = 1;
-  while (y < h + 20) {
-    const rh = 44 + Math.floor(denRand(row * 29) * 38);
-    let x = wall - 2;
-    let col = 1;
-    const lead = Math.floor(denRand(row * 5) * 78);
-    const widths = [];
-    let remain = w - wall * 2 + 6;
-    if (lead > 18 && lead < remain - 40) {
-      widths.push(lead);
-      remain -= lead;
-    }
-    while (remain > 36) {
-      const rw = 64 + Math.floor(denRand(row * 97 + col * 17) * 96);
-      const ww = Math.min(rw, remain);
-      widths.push(ww);
-      remain -= ww;
-      col++;
-      if (remain <= 36) {
-        widths[widths.length - 1] += remain;
-        remain = 0;
-      }
-    }
-    for (let i = 0; i < widths.length; i++) {
-      const ww = widths[i];
-      const dist = Math.hypot(x + ww * 0.5 - view.cx, y + rh * 0.5 - (view.cy + 6));
-      const light = Math.max(0, 1 - dist / 230);
-      const n = denRand(row * 53 + i * 9 + 3);
-      const R = Math.min(214, 112 + n * 30 + light * 78);
-      const G = Math.min(170, 96 + n * 18 + light * 40);
-      const B = Math.min(124, 78 + n * 10 + light * 6);
-      const j = (k) => (denRand(row * 41 + i * 13 + k) - 0.5) * 7;
-      ctx.beginPath();
-      ctx.moveTo(x + 1.5 + j(1), y + 1.5 + j(2));
-      ctx.lineTo(x + ww - 1.5 + j(3), y + 1.5 + j(4));
-      ctx.lineTo(x + ww - 1.5 + j(5), y + rh - 1.5 + j(6));
-      ctx.lineTo(x + 1.5 + j(7), y + rh - 1.5 + j(8));
-      ctx.closePath();
-      const floorTex = art.denFloor;
-      if (floorTex.complete && floorTex.naturalWidth) {
-        ctx.save();
-        ctx.clip();
-        const sx = Math.floor(denRand(row * 17 + i * 3) * Math.max(1, floorTex.width - 70));
-        const sy = Math.floor(denRand(row * 9 + i) * Math.max(1, floorTex.height - 50));
-        ctx.drawImage(floorTex, sx, sy, 72, 52, x, y, ww, rh);
-        const bevel = ctx.createLinearGradient(x, y, x, y + rh);
-        bevel.addColorStop(0, "rgba(255, 226, 190, 0.16)");
-        bevel.addColorStop(0.18, "rgba(255, 226, 190, 0)");
-        bevel.addColorStop(0.82, "rgba(40, 24, 12, 0)");
-        bevel.addColorStop(1, "rgba(40, 24, 12, 0.28)");
-        ctx.fillStyle = bevel;
-        ctx.fillRect(x, y, ww, rh);
-        ctx.restore();
-      } else {
-        ctx.fillStyle = "rgb(" + (R | 0) + "," + (G | 0) + "," + (B | 0) + ")";
-        ctx.fill();
-      }
-      x += ww;
-    }
-    y += rh;
-    row++;
-  }
+  ctx.fillStyle = "rgba(18, 12, 8, 0.42)";
+  ctx.fillRect(0, top, wall, h - top + 20);
+  ctx.fillRect(w - wall, top, wall, h - top + 20);
+  ctx.fillStyle = "rgba(255, 214, 176, 0.14)";
+  ctx.fillRect(wall - 5, top, 5, h - top + 20);
+  ctx.fillRect(w - wall, top, 5, h - top + 20);
   const vig = ctx.createRadialGradient(view.cx, view.cy + 10, 30, view.cx, view.cy + 30, Math.max(w, h) * 0.78);
   vig.addColorStop(0, "rgba(0,0,0,0)");
   vig.addColorStop(0.42, "rgba(12,8,5,0.04)");
@@ -1838,7 +1766,7 @@ function drawGuardFallback(now) {
   let sang = Math.atan2(fy, fx);
   if (raised && game.swingAnim <= 0) sang = -1.05;
   if (game.swingAnim > 0) {
-    const u = 1 - game.swingAnim / 0.32;
+    const u = 1 - game.swingAnim / 0.7;
     sang = game.facing - 1.15 + u * 2.15;
     ctx.strokeStyle = "rgba(244, 226, 168, 0.95)";
     ctx.lineWidth = 3;
@@ -1907,20 +1835,23 @@ function drawSlash() {
   if (game.slash) strokeSlash(game.slash.pts, 0.95);
   for (const trail of game.trails) {
     if (trail.arc) {
-      const a = Math.max(0, trail.life / 0.32);
+      const a = Math.max(0, trail.life / 0.62);
       ctx.save();
-      ctx.translate(trail.x + 4, trail.y - 3);
-      ctx.strokeStyle = "rgba(255, 196, 90, " + (0.45 * a) + ")";
-      ctx.lineWidth = 8;
+      ctx.translate(trail.x, trail.y);
+      ctx.rotate(trail.facing);
       ctx.lineCap = "round";
+      ctx.lineJoin = "round";
       ctx.beginPath();
-      ctx.arc(0, 0, 16, trail.facing - 1.15, trail.facing + 1.0);
+      ctx.moveTo(-10, 14);
+      ctx.quadraticCurveTo(28, -48, 64, 4);
+      ctx.strokeStyle = "rgba(255, 168, 48, " + (0.72 * a) + ")";
+      ctx.lineWidth = 22;
       ctx.stroke();
-      ctx.strokeStyle = "rgba(255, 244, 214, " + (0.95 * a) + ")";
-      ctx.lineWidth = 2.4;
-      ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.arc(0, 0, 16, trail.facing - 1.15, trail.facing + 1.0);
+      ctx.moveTo(-6, 10);
+      ctx.quadraticCurveTo(24, -40, 58, 2);
+      ctx.strokeStyle = "rgba(255, 250, 230, " + a + ")";
+      ctx.lineWidth = 7;
       ctx.stroke();
       ctx.restore();
     } else strokeSlash(trail.pts, trail.life / 0.55 * 0.85);
