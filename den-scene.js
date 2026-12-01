@@ -346,7 +346,6 @@ export function createDen(canvas) {
   aimLine.visible = false;
   aimLine.frustumCulled = false;
   scene.add(aimLine);
-  const arrowGeo = new THREE.CylinderGeometry(0.06, 0.06, 1.05, 5);
   const arrowMat = new THREE.MeshBasicMaterial({ color: 0xf0d7a4 });
   const arrowUp = new THREE.Vector3(0, 1, 0);
   const arrows = [];
@@ -605,7 +604,13 @@ export function createDen(canvas) {
     const aim = new THREE.Vector3(shot.aim.x, shot.aim.y, shot.aim.z).sub(origin);
     if (aim.length() < 0.2) return;
     const vel = aim.normalize().multiplyScalar(duration <= 12 ? 2.1 : 2.6);
-    const mesh = new THREE.Mesh(arrowGeo, arrowMat);
+    const mesh = new THREE.Group();
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.9, 6), arrowMat);
+    const head = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.36, 7), arrowMat);
+    head.position.y = 0.58;
+    const fletch = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 0.03), arrowMat);
+    fletch.position.y = -0.38;
+    mesh.add(shaft, head, fletch);
     mesh.position.copy(origin);
     mesh.quaternion.setFromUnitVectors(arrowUp, vel.clone().normalize());
     scene.add(mesh);
@@ -952,34 +957,40 @@ export function createDen(canvas) {
     };
   }
 
+  function strokeSwing(swing, width, style) {
+    pen.lineWidth = width;
+    pen.strokeStyle = style;
+    pen.beginPath();
+    let started = false;
+    for (let i = 0; i <= 16; i += 1) {
+      const ang = -0.95 + (1.9 * i) / 16;
+      const p = project({
+        x: swing.x + Math.sin(swing.yaw + ang) * 1.55,
+        y: 1.05,
+        z: swing.z + Math.cos(swing.yaw + ang) * 1.55,
+      });
+      if (p.behind) {
+        started = false;
+        continue;
+      }
+      if (!started) {
+        pen.moveTo(p.sx, p.sy);
+        started = true;
+      } else pen.lineTo(p.sx, p.sy);
+    }
+    pen.stroke();
+  }
+
   function drawFx() {
     const w = fx.clientWidth || fx.width;
     const h = fx.clientHeight || fx.height;
     pen.clearRect(0, 0, w, h);
-    pen.lineWidth = 8;
     pen.lineCap = "round";
     pen.lineJoin = "round";
     for (const swing of swings) {
-      pen.strokeStyle = "rgba(244, 236, 214, " + swing.life / 0.36 + ")";
-      pen.beginPath();
-      let started = false;
-      for (let i = 0; i <= 16; i += 1) {
-        const ang = -0.95 + (1.9 * i) / 16;
-        const p = project({
-          x: swing.x + Math.sin(swing.yaw + ang) * 1.55,
-          y: 1.05,
-          z: swing.z + Math.cos(swing.yaw + ang) * 1.55,
-        });
-        if (p.behind) {
-          started = false;
-          continue;
-        }
-        if (!started) {
-          pen.moveTo(p.sx, p.sy);
-          started = true;
-        } else pen.lineTo(p.sx, p.sy);
-      }
-      pen.stroke();
+      const fade = swing.life / 0.36;
+      strokeSwing(swing, 14, "rgba(42, 28, 16, " + 0.9 * fade + ")");
+      strokeSwing(swing, 7, "rgba(244, 236, 214, " + fade + ")");
     }
   }
 
