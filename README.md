@@ -23,9 +23,3 @@ The round lasts 75 seconds. Add `?t=` and a number of seconds to shorten it. `ht
 ## What the shell keeps fixed
 
 The story page follows Daniel 6. King Darius, the high officials, and the satraps are the people in that chapter. The servant is not an angel, not God, and not the one who saves Daniel. Shadows are the only things he can strike. The win card quotes Daniel 6:22-23.
-
-## A 3D trial
-
-`3d/index.html` is a separate behind-the-shoulder trial of the same watch. It does not change the flat game. Open `http://127.0.0.1:47321/3d/`. The page loads Three.js from a CDN.
-
-The stick moves the servant relative to the camera. A fast flick slashes. A slower drag on the right side turns. Hold **Shield** to stop a shadow or an arrow in front of him. The shield does not remove a shadow. `?t=10` shortens this round too.
