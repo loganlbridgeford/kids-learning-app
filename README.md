@@ -16,7 +16,7 @@ Open `http://127.0.0.1:47321/`.
 2. Press **Continue**.
 3. On the call, press **Continue**. The servant stands, then the watch starts.
 4. Press the **arrow keys** to move the knight through the den. He stays off Daniel. Press **S** to strike. Hold **D** to block. The on-screen stick, Strike, and Shield do the same.
-5. The lions stay calm unless the knight touches one. A touch makes that lion swipe. A block from that direction stops the swipe. A strike pushes the lion back and does not remove it. Keep the knight standing until the timer hits `0:00`.
+5. Shadows come in around Daniel the same way they do on the other nights. A strike cuts a shadow in front of the knight. Hold block to stop a swing. The lions stay calm unless the knight touches one. A touch makes that lion swipe. A block from that direction stops the swipe. A strike pushes the lion back and does not remove it. Keep Daniel safe and the knight standing until the timer hits `0:00`.
 
 The round lasts 75 seconds. Add `?t=` and a number of seconds to shorten it. `http://127.0.0.1:47321/?t=10` runs a 10 second watch. A missing or invalid `t` stays at 75 seconds.
 

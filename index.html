@@ -328,7 +328,7 @@
     </div>
     <div id="lose" class="sheet-card" hidden>
       <h2>The watch failed</h2>
-      <p>A lion's swipe got through. Try the night again.</p>
+      <p id="lose-line">A lion's swipe got through. Try the night again.</p>
       <p>In the Bible story the lions did no harm, because Daniel trusted in his God.</p>
       <button id="retry" type="button">Retry</button>
       <button id="replay-lose" type="button">Replay from the story</button>
@@ -375,6 +375,7 @@ const shield = document.getElementById("shield");
 const knob = document.getElementById("stick-knob");
 const winPanel = document.getElementById("win");
 const losePanel = document.getElementById("lose");
+const loseLine = document.getElementById("lose-line");
 const toastEl = document.getElementById("toast");
 const coach = document.getElementById("coach");
 const storyArt = document.getElementById("story-art");
@@ -693,6 +694,7 @@ function startFight() {
   game.left = game.duration;
   game.hp = 100;
   game.knightDown = false;
+  game.failLine = "";
   knightHp.reset();
   game.score = 0;
   game.wisps = [];
@@ -1349,6 +1351,7 @@ function decayFx(dt) {
 }
 
 function endRound(screen) {
+  if (screen === "lose" && game.failLine) loseLine.textContent = game.failLine;
   game.wisps = [];
   game.spirits = [];
   game.archer = null;
@@ -1403,14 +1406,26 @@ function update(dt, now) {
     game.score += 10 * result.blocks;
     tone("shield");
   }
-  for (let i = 0; i < result.wounds; i += 1) {
+  for (let i = 0; i < result.lionWounds; i += 1) {
     tone("hit");
+    game.failLine = "A lion's swipe got through. Try the night again.";
     if (knightHp.wound(LEVEL.meleeSwingDamage)) game.knightDown = true;
+  }
+  for (let i = 0; i < result.shadowWounds; i += 1) {
+    tone("hit");
+    game.failLine = "A shadow's swing got through. Try the night again.";
+    if (knightHp.wound(LEVEL.meleeSwingDamage)) game.knightDown = true;
+  }
+  if (result.danielHits > 0) {
+    game.hp = Math.max(0, game.hp - 8 * result.danielHits);
+    game.hurt = 1;
+    if (game.hp <= 0) game.failLine = "A shadow reached Daniel. Try the night again.";
+    tone("hit");
   }
   decayFx(dt);
   knightHp.tick(dt);
   syncHud();
-  if (game.knightDown || knightHp.hp <= 0) {
+  if (game.knightDown || knightHp.hp <= 0 || game.hp <= 0) {
     game.knightDown = false;
     endRound("lose");
     return;

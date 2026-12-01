@@ -1,12 +1,18 @@
 import * as THREE from "three";
+import { LEVEL_DEFAULTS as LEVEL } from "./level-defaults.js";
+import { createSwordSwing } from "./knight-strike.js";
+import { attachShadowMelee } from "./shadow-melee.js";
 
-const PIT = 8.2;
-const WALK = 5.1;
-const DANIEL_KEEP = 1.45;
-const KNIGHT_R = 0.46;
-const SPEED = 3.35;
-const TOUCH = 1.2;
-const SWORD = 1.75;
+const PIT = 22;
+const DANIEL_KEEP = 1.35;
+const KNIGHT_R = 0.38;
+const SPEED = 3.08;
+const TOUCH = 1.05;
+const REACH = LEVEL.swordRange;
+const LION_REACH = 1.75;
+const SHIELD_REACH = 2.6;
+const SHIELD_ARC = 1.25;
+const BELT_ANGLE = 0.78;
 
 function metal(color, roughness, metalness, emissive, emissiveIntensity) {
   return new THREE.MeshStandardMaterial({
@@ -22,13 +28,34 @@ function part(geo, material) {
   return new THREE.Mesh(geo, material);
 }
 
-function yawOf(x, z) {
-  return Math.atan2(-x, -z);
+function angDiff(a, b) {
+  return Math.atan2(Math.sin(a - b), Math.cos(a - b));
 }
 
-function approach(current, desired, dt, rate) {
-  const delta = Math.atan2(Math.sin(desired - current), Math.cos(desired - current));
-  return current + delta * Math.min(1, dt * rate);
+function smoothstep(edge0, edge1, x) {
+  const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0 || 1)));
+  return t * t * (3 - 2 * t);
+}
+
+function readDuration() {
+  const raw = new URLSearchParams(location.search).get("t");
+  if (raw == null || raw === "") return 75;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n <= 0) return 75;
+  return Math.min(n, 600);
+}
+
+function endpointSlot(slot, count) {
+  const order = [];
+  let lo = 0;
+  let hi = count - 1;
+  while (lo <= hi) {
+    order.push(lo);
+    if (hi !== lo) order.push(hi);
+    lo += 1;
+    hi -= 1;
+  }
+  return order[Math.min(slot, order.length - 1)];
 }
 
 function makeKnight() {
@@ -118,8 +145,8 @@ function makeKnight() {
   const grip = part(new THREE.CylinderGeometry(0.028, 0.03, 0.16, 8), leather);
   grip.position.y = -0.1;
   sword.add(blade, cross, grip);
-  sword.position.set(0, -0.22, -0.02);
-  armR.userData.lower.add(sword);
+  sword.position.set(-0.34, 0.78, 0.18);
+  sword.rotation.z = 0.55;
 
   const shield = new THREE.Group();
   const plate = part(new THREE.CylinderGeometry(0.3, 0.3, 0.06, 24), cloth);
@@ -136,8 +163,18 @@ function makeKnight() {
   armL.userData.lower.add(shield);
 
   body.add(pelvis, torso, belt, scarf, cape, pauldronL, pauldronR, head, hair, bangs, eye(-0.09), eye(0.09), armL, armR);
-  root.add(legs, body);
+  const turn = new THREE.Group();
+  turn.rotation.y = Math.PI;
+  turn.add(legs, body);
+  root.add(turn);
+  root.add(sword);
+  const beltLight = new THREE.SpotLight(0xfff0cc, 36, 11.5, BELT_ANGLE, 0.82, 1.5);
+  beltLight.position.set(0, 1.55, 0.2);
+  beltLight.target.position.set(0, 0.02, 4.4);
+  root.add(beltLight);
+  root.add(beltLight.target);
   root.userData.rig = { legL, legR, armL, armR, cape, body };
+  root.userData.sword = sword;
   return root;
 }
 
@@ -171,7 +208,7 @@ function buildRoom(scene) {
   flagstone.colorSpace = THREE.SRGBColorSpace;
   flagstone.wrapS = THREE.RepeatWrapping;
   flagstone.wrapT = THREE.RepeatWrapping;
-  flagstone.repeat.set(4, 4);
+  flagstone.repeat.set(8, 8);
 
   const floor = new THREE.Mesh(
     new THREE.CircleGeometry(PIT, 64),
@@ -205,7 +242,7 @@ function buildRoom(scene) {
   scene.add(lip);
 
   const ground = new THREE.Mesh(
-    new THREE.CircleGeometry(18, 32),
+    new THREE.CircleGeometry(48, 40),
     new THREE.MeshStandardMaterial({ color: 0x161310, roughness: 1 })
   );
   ground.rotation.x = -Math.PI / 2;
@@ -214,20 +251,15 @@ function buildRoom(scene) {
 }
 
 function keepKnightOut(x, z) {
-  let nx = x;
-  let nz = z;
+  const box = LEVEL.bounds;
+  let nx = Math.max(box.minX, Math.min(box.maxX, x));
+  let nz = Math.max(box.minZ, Math.min(box.maxZ, z));
   const center = Math.hypot(nx, nz);
   const inner = DANIEL_KEEP + KNIGHT_R;
   if (center < inner) {
     const scale = inner / (center || 1);
     nx *= scale;
     nz *= scale;
-  }
-  const wall = WALK;
-  const outer = Math.hypot(nx, nz);
-  if (outer > wall) {
-    nx *= wall / outer;
-    nz *= wall / outer;
   }
   return { x: nx, z: nz };
 }
@@ -240,30 +272,33 @@ export function createDen(canvas) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x100e0c);
-  scene.fog = new THREE.Fog(0x2a241c, 14, 28);
-  const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 80);
+  scene.background = new THREE.Color(0x14110e);
+  scene.fog = new THREE.Fog(0x1c1814, LEVEL.fogNear, LEVEL.fogFar);
+  const camera = new THREE.PerspectiveCamera(68, 1, 0.1, LEVEL.cameraFar);
 
-  const hemi = new THREE.HemisphereLight(0xfff0d4, 0x3a3028, 1.15);
-  const key = new THREE.DirectionalLight(0xffe0b0, 1.8);
-  key.position.set(-4, 9, 3);
-  scene.add(new THREE.AmbientLight(0xfff2dc, 0.45));
-  const fill = new THREE.PointLight(0xe39b4a, 8, 16);
+  const hemi = new THREE.HemisphereLight(0xfff0d4, 0x3a3028, 0.85);
+  const key = new THREE.DirectionalLight(0xffe0b0, 1.25);
+  key.position.set(-4, 12, 3);
+  scene.add(new THREE.AmbientLight(0xfff2dc, 0.28));
+  const fill = new THREE.PointLight(0xe39b4a, 4, 18);
   fill.position.set(0, 3.4, 0.4);
   scene.add(hemi, key, fill);
   buildRoom(scene);
 
   const knight = makeKnight();
+  knight.scale.setScalar(0.82);
   scene.add(knight);
   const rig = knight.userData.rig;
+  const sword = knight.userData.sword;
+  const swordSwing = createSwordSwing(sword);
 
-  const daniel = cutout("assets/concept/daniel-watch.png", 1.9);
+  const daniel = cutout("assets/concept/daniel-watch.png", 1.65);
   daniel.position.y = 0;
   scene.add(daniel);
 
   const lions = [0.4, 2.45, 4.35].map((angle, index) => {
-    const mesh = cutout("assets/concept/lion-calm.png", 0.92);
-    const home = { x: Math.cos(angle) * 2.55, z: Math.sin(angle) * 2.55 };
+    const mesh = cutout("assets/concept/lion-calm.png", 1.05);
+    const home = { x: Math.cos(angle) * 2.35, z: Math.sin(angle) * 2.35 };
     mesh.position.set(home.x, 0.05, home.z);
     scene.add(mesh);
     return {
@@ -279,33 +314,242 @@ export function createDen(canvas) {
     };
   });
 
-  const cam = new THREE.Vector3(0, 4.6, 8);
-  const look = new THREE.Vector3(0, 1, 2);
+  const fx = document.createElement("canvas");
+  fx.id = "den-fx";
+  fx.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;";
+  canvas.insertAdjacentElement("afterend", fx);
+  const pen = fx.getContext("2d");
+  const proj = new THREE.Vector3();
+
+  const wispGeo = new THREE.IcosahedronGeometry(0.42, 0);
+  const coreGeo = new THREE.IcosahedronGeometry(0.22, 0);
+  const eyeGeo = new THREE.SphereGeometry(0.05, 6, 5);
+  const wisps = [];
+  const swings = [];
+
+  const duration = readDuration();
+  const breathDur = duration <= 12 ? 0.55 : 2;
+  const waveLen = Math.max(4, (duration - breathDur * 2) / 3);
+
   let yaw = 0;
   let camYaw = 0;
+  let camX = 0;
+  let camZ = -LEVEL.cameraBack;
+  let velX = 0;
+  let velZ = 0;
   let walk = 0;
-  let swing = 0;
+  let slash = 0;
   let blocking = false;
   let clock = 0;
+  let lastDt = 1 / 60;
+  let allowHarm = false;
+  let shadowWounds = 0;
+  let guardCount = 0;
+  let wave = 1;
+  let waveElapsed = 0;
+  let spawned = 0;
+  let breathLeft = 0;
   /** @type {"fight" | "win" | "lose"} */
   let phase = "fight";
+
+  const melee = attachShadowMelee(THREE, scene, LEVEL, {
+    origin: () => ({ x: 0, z: 0 }),
+    knight: () => ({ x: knight.position.x, z: knight.position.z, yaw }),
+    blocks: (pos) => {
+      const blocked = blocking && inFront(pos, SHIELD_REACH, SHIELD_ARC);
+      if (blocked) guardCount += 1;
+      return blocked;
+    },
+    onLanded: () => {
+      if (allowHarm) shadowWounds += 1;
+    },
+  });
+
+  function inFront(pos, reach, arc) {
+    const dx = pos.x - knight.position.x;
+    const dz = pos.z - knight.position.z;
+    if (Math.hypot(dx, dz) > reach) return false;
+    return Math.abs(angDiff(Math.atan2(dx, dz), yaw)) <= arc;
+  }
+
+  function waveDirection(w) {
+    const start = LEVEL.waveStartDeg * Math.PI / 180;
+    return start + (w - 1) * LEVEL.waveRotateDeg * Math.PI / 180;
+  }
+
+  function spawnAngle(slot, count) {
+    const center = waveDirection(wave);
+    const arc = LEVEL.waveArcDeg * Math.PI / 180;
+    if (count <= 1) return center;
+    const placed = endpointSlot(slot, count);
+    return center - arc / 2 + placed * (arc / (count - 1));
+  }
+
+  function ringRadius() {
+    const box = LEVEL.bounds;
+    const clear = Math.min(-box.minX, box.maxX, -box.minZ, box.maxZ) - 1.4;
+    if (duration <= 12) return Math.min(8.8, clear);
+    return clear;
+  }
+
+  function waveBudget() {
+    const base = [2, 3, 4][wave - 1] || 4;
+    return duration <= 12 ? base : base + 3;
+  }
+
+  function clearWisps() {
+    for (const wisp of wisps) scene.remove(wisp.mesh);
+    wisps.length = 0;
+  }
+
+  function spawnWisp() {
+    if (wisps.filter((wisp) => wisp.alive).length >= (duration <= 12 ? 4 : 5)) return;
+    const count = waveBudget();
+    const angle = spawnAngle(spawned, count);
+    const radius = ringRadius();
+    const x = Math.sin(angle) * radius;
+    const z = Math.cos(angle) * radius;
+    const pos = new THREE.Vector3(x, 0.75, z);
+    const mat = new THREE.MeshStandardMaterial({
+      color: 0x140e16,
+      emissive: 0x050308,
+      roughness: 1,
+      transparent: true,
+      opacity: 0.16,
+      depthWrite: false,
+    });
+    const mesh = new THREE.Mesh(wispGeo, mat);
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: 0x5c3478,
+      emissive: 0x2a1248,
+      roughness: 0.6,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+    });
+    mesh.add(new THREE.Mesh(coreGeo, coreMat));
+    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x4a2c12, transparent: true, opacity: 0.35, depthWrite: false });
+    const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
+    const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
+    leftEye.position.set(-0.12, 0.08, 0.32);
+    rightEye.position.set(0.12, 0.08, 0.32);
+    mesh.scale.setScalar(1.3);
+    mesh.add(leftEye, rightEye);
+    mesh.position.copy(pos);
+    scene.add(mesh);
+    wisps.push({ alive: true, pos, mesh, mat, coreMat, eyeMat });
+    spawned += 1;
+  }
+
+  function litAmount(pos) {
+    const dx = pos.x - knight.position.x;
+    const dz = pos.z - knight.position.z;
+    const ahead = dx * Math.sin(yaw) + dz * Math.cos(yaw);
+    if (ahead <= 0.05) return 0;
+    const aim = Math.abs(angDiff(Math.atan2(dx, dz), yaw));
+    const beam = smoothstep(BELT_ANGLE + 0.22, BELT_ANGLE * 0.28, aim);
+    const fall = smoothstep(9.5, 2.2, Math.hypot(dx, dz));
+    return beam * fall;
+  }
+
+  function cutWisps() {
+    for (const wisp of wisps) {
+      if (!wisp.alive) continue;
+      if (!inFront(wisp.pos, REACH, 1.05)) continue;
+      wisp.alive = false;
+    }
+  }
+
+  function moveWisps(dt, harm) {
+    const speed = duration <= 12 ? 1.25 : 1.35 + wave * 0.12;
+    let danielHits = 0;
+    for (const wisp of wisps) {
+      if (!wisp.alive) continue;
+      const tx = -wisp.pos.x;
+      const tz = -wisp.pos.z;
+      const dist = Math.hypot(tx, tz) || 1;
+      if (blocking && inFront(wisp.pos, SHIELD_REACH, SHIELD_ARC)) {
+        const ax = wisp.pos.x - knight.position.x;
+        const az = wisp.pos.z - knight.position.z;
+        const ad = Math.hypot(ax, az) || 1;
+        wisp.pos.x += (ax / ad) * 3.2 * dt;
+        wisp.pos.z += (az / ad) * 3.2 * dt;
+      } else {
+        wisp.pos.x += (tx / dist) * speed * dt;
+        wisp.pos.z += (tz / dist) * speed * dt;
+        if (dist < 1.05 && harm) {
+          wisp.alive = false;
+          danielHits += 1;
+        }
+      }
+      wisp.mesh.position.copy(wisp.pos);
+      const lit = litAmount(wisp.pos);
+      wisp.mat.opacity = 0.14 + 0.86 * lit;
+      wisp.mat.color.setRGB(0.07 + 0.42 * lit, 0.04 + 0.1 * lit, 0.08 + 0.36 * lit);
+      wisp.mat.emissive.setRGB(0.015 + 0.42 * lit, 0.008 + 0.08 * lit, 0.02 + 0.48 * lit);
+      wisp.coreMat.opacity = lit;
+      wisp.coreMat.emissive.setRGB(0.35 * lit, 0.1 * lit, 0.5 * lit);
+      const glow = 0.18 + 0.82 * lit;
+      wisp.eyeMat.color.setRGB(glow, 0.45 * glow, 0.12 * glow);
+      wisp.eyeMat.opacity = 0.28 + 0.72 * lit;
+    }
+    for (let i = wisps.length - 1; i >= 0; i -= 1) {
+      if (wisps[i].alive) continue;
+      scene.remove(wisps[i].mesh);
+      wisps.splice(i, 1);
+    }
+    return danielHits;
+  }
+
+  function tickWaves(dt, harm) {
+    if (!harm) return;
+    if (breathLeft > 0) {
+      breathLeft -= dt;
+      return;
+    }
+    waveElapsed += dt;
+    const budget = waveBudget();
+    const interval = waveLen / (budget + 0.15);
+    if (spawned < budget && waveElapsed >= spawned * interval) spawnWisp();
+    if (waveElapsed < waveLen) return;
+    wave = wave >= 3 ? 1 : wave + 1;
+    melee.spawn(wave);
+    breathLeft = breathDur;
+    waveElapsed = 0;
+    spawned = 0;
+  }
 
   function resize(width, height) {
     if (width < 2 || height < 2) return;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    fx.width = Math.round(width * dpr);
+    fx.height = Math.round(height * dpr);
+    pen.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function reset() {
     yaw = 0;
     camYaw = 0;
+    velX = 0;
+    velZ = 0;
     walk = 0;
-    swing = 0;
+    slash = 0;
     blocking = false;
     phase = "fight";
-    knight.position.set(0, 0, 4.15);
+    wave = 1;
+    waveElapsed = 0;
+    spawned = 0;
+    breathLeft = 0;
+    swings.length = 0;
+    knight.position.set(0, 0, -3.3);
     knight.rotation.set(0, 0, 0);
+    sword.rotation.z = 0.55;
+    sword.rotation.x = 0;
+    camX = knight.position.x - Math.sin(yaw) * LEVEL.cameraBack;
+    camZ = knight.position.z - Math.cos(yaw) * LEVEL.cameraBack;
     for (const lion of lions) {
       lion.ox = 0;
       lion.oz = 0;
@@ -313,9 +557,13 @@ export function createDen(canvas) {
       lion.swipe = 0;
       lion.cool = 0;
       lion.hit = false;
+      lion.mesh.userData.pushed = false;
       lion.mesh.position.set(lion.home.x, 0.05, lion.home.z);
       lion.mesh.rotation.set(0, 0, 0);
     }
+    clearWisps();
+    melee.clear();
+    melee.spawn(1);
   }
 
   function poseKnight(dt, moving) {
@@ -325,9 +573,8 @@ export function createDen(canvas) {
     rig.legL.rotation.x = step * 0.7;
     rig.legR.rotation.x = -step * 0.7;
     const armSwing = moving ? -step * 0.45 : Math.sin(clock * 1.2) * 0.06;
-    const strikeU = swing > 0 ? Math.sin((1 - swing / 0.42) * Math.PI) : 0;
-    rig.armR.rotation.x = -0.35 + armSwing - strikeU * 1.7;
-    rig.armR.rotation.z = -0.15 - strikeU * 0.35;
+    rig.armR.rotation.x = -0.3 + armSwing;
+    rig.armR.rotation.z = -0.15;
     if (blocking) {
       rig.armL.rotation.x = -1.25;
       rig.armL.rotation.z = 0.35;
@@ -355,26 +602,52 @@ export function createDen(canvas) {
    */
   function step(dt, input, options) {
     clock += dt;
-    if (swing > 0) swing = Math.max(0, swing - dt);
-    if (input.strike && swing <= 0) swing = 0.42;
+    lastDt = dt;
+    allowHarm = options.harm && phase === "fight";
+    shadowWounds = 0;
+    guardCount = 0;
     blocking = input.block && phase === "fight";
+    if (slash > 0) slash = Math.max(0, slash - dt);
 
-    const forward = new THREE.Vector3(-Math.sin(camYaw), 0, -Math.cos(camYaw));
-    const right = new THREE.Vector3(Math.cos(camYaw), 0, -Math.sin(camYaw));
-    const move = new THREE.Vector3();
-    if (phase === "fight") {
-      move.addScaledVector(forward, input.forward);
-      move.addScaledVector(right, input.strafe);
+    let tx = 0;
+    let tz = 0;
+    const thrust = phase === "fight" ? Math.hypot(input.forward, input.strafe) : 0;
+    if (thrust > 0.001) {
+      const fx = Math.sin(camYaw);
+      const fz = Math.cos(camYaw);
+      const rx = Math.cos(camYaw);
+      const rz = -Math.sin(camYaw);
+      const mx = fx * input.forward + rx * input.strafe;
+      const mz = fz * input.forward + rz * input.strafe;
+      const len = Math.hypot(mx, mz) || 1;
+      const scale = Math.min(1, thrust);
+      tx = (mx / len) * SPEED * scale;
+      tz = (mz / len) * SPEED * scale;
+      yaw += angDiff(Math.atan2(mx, mz), yaw) * (1 - Math.exp(-dt * 5.6));
     }
-    const moving = move.lengthSq() > 0.01 && phase === "fight";
-    if (moving) {
-      move.normalize().multiplyScalar(SPEED * dt * Math.min(1, Math.hypot(input.forward, input.strafe)));
-      const next = keepKnightOut(knight.position.x + move.x, knight.position.z + move.z);
+    const rate = thrust > 0.001 ? 17.8 : 21;
+    const blend = 1 - Math.exp(-dt * rate);
+    velX += (tx - velX) * blend;
+    velZ += (tz - velZ) * blend;
+    if (thrust <= 0.001 && velX * velX + velZ * velZ < 0.0004) {
+      velX = 0;
+      velZ = 0;
+    }
+    const moving = velX * velX + velZ * velZ > 0.0004 && phase === "fight";
+    if (phase === "fight") {
+      const next = keepKnightOut(knight.position.x + velX * dt, knight.position.z + velZ * dt);
       knight.position.x = next.x;
       knight.position.z = next.z;
-      yaw = approach(yaw, yawOf(move.x, move.z), dt, 10);
-      walk += dt * 8;
+      if (moving) walk += dt * 8;
     }
+    if (input.strike && phase === "fight") {
+      swordSwing.start();
+      slash = 0.32;
+      swings.push({ x: knight.position.x, z: knight.position.z, yaw, life: 0.36 });
+      cutWisps();
+      melee.cut();
+    }
+    swordSwing.tick(dt);
     knight.rotation.y = yaw;
     poseKnight(dt, moving);
 
@@ -383,12 +656,13 @@ export function createDen(canvas) {
     daniel.scale.y = 1 + breath * 0.012;
     faceCutout(daniel, Math.sin(clock * 0.7) * 0.06);
 
-    let wounds = 0;
+    let lionWounds = 0;
     let blocks = 0;
     const kx = knight.position.x;
     const kz = knight.position.z;
-    const face = new THREE.Vector2(-Math.sin(yaw), -Math.cos(yaw));
-    const swordHot = swing > 0.12 && swing < 0.34;
+    const faceX = Math.sin(yaw);
+    const faceZ = Math.cos(yaw);
+    const swordHot = slash > 0.08 && slash < 0.26;
 
     for (const lion of lions) {
       lion.ox *= Math.max(0, 1 - dt * 1.8);
@@ -415,11 +689,12 @@ export function createDen(canvas) {
           const lz = hz;
           const dist = Math.hypot(kx - lx, kz - lz);
           if (dist < TOUCH + 0.25) {
-            const aim = new THREE.Vector2(lx - kx, lz - kz);
-            const len = aim.length() || 1;
-            const dot = (aim.x / len) * face.x + (aim.y / len) * face.y;
+            const aimX = lx - kx;
+            const aimZ = lz - kz;
+            const len = Math.hypot(aimX, aimZ) || 1;
+            const dot = (aimX / len) * faceX + (aimZ / len) * faceZ;
             if (blocking && dot > 0.25) blocks += 1;
-            else if (options.harm) wounds += 1;
+            else if (options.harm) lionWounds += 1;
           }
         }
         if (lion.swipe >= 0.62) {
@@ -441,8 +716,8 @@ export function createDen(canvas) {
         const dx = lion.mesh.position.x - kx;
         const dz = lion.mesh.position.z - kz;
         const dist = Math.hypot(dx, dz);
-        const dot = dist > 0.001 ? (dx / dist) * face.x + (dz / dist) * face.y : 0;
-        if (dist < SWORD && dot > 0.45 && !lion.mesh.userData.pushed) {
+        const dot = dist > 0.001 ? (dx / dist) * faceX + (dz / dist) * faceZ : 0;
+        if (dist < LION_REACH && dot > 0.45 && !lion.mesh.userData.pushed) {
           lion.mesh.userData.pushed = true;
           const away = dist > 0.001 ? dist : 1;
           lion.ox += (dx / away) * 0.85;
@@ -452,7 +727,23 @@ export function createDen(canvas) {
       if (!swordHot) lion.mesh.userData.pushed = false;
     }
 
-    return { wounds, blocks };
+    let danielHits = 0;
+    if (phase === "fight") {
+      tickWaves(dt, options.harm);
+      danielHits = moveWisps(dt, options.harm);
+      melee.update(dt);
+    }
+    for (let i = swings.length - 1; i >= 0; i -= 1) {
+      swings[i].life -= dt;
+      if (swings[i].life <= 0) swings.splice(i, 1);
+    }
+
+    return {
+      lionWounds,
+      shadowWounds,
+      blocks: blocks + guardCount,
+      danielHits,
+    };
   }
 
   function setPhase(next) {
@@ -469,31 +760,76 @@ export function createDen(canvas) {
     }
   }
 
-  function render() {
-    const behind = new THREE.Vector3(Math.sin(camYaw), 0, Math.cos(camYaw));
-    const focus = new THREE.Vector3(knight.position.x, 0.9, knight.position.z);
-    const want = focus.clone().addScaledVector(behind, 3.7);
-    want.y = 2.9;
-    const maxCam = PIT - 0.85;
-    const camRadius = Math.hypot(want.x, want.z);
-    if (camRadius > maxCam) {
-      want.x *= maxCam / camRadius;
-      want.z *= maxCam / camRadius;
+  function placeCamera(dt) {
+    camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 1.55));
+    const back = LEVEL.cameraBack;
+    const height = LEVEL.cameraHeight;
+    const fx = Math.sin(camYaw);
+    const fz = Math.cos(camYaw);
+    const tx = knight.position.x - fx * back;
+    const tz = knight.position.z - fz * back;
+    const follow = 1 - Math.exp(-dt * 6);
+    camX += (tx - camX) * follow;
+    camZ += (tz - camZ) * follow;
+    camera.position.set(camX, height, camZ);
+    camera.lookAt(
+      knight.position.x + fx * LEVEL.cameraLookAhead,
+      0.7,
+      knight.position.z + fz * LEVEL.cameraLookAhead
+    );
+  }
+
+  function project(pos) {
+    proj.set(pos.x, pos.y, pos.z).project(camera);
+    const w = fx.clientWidth || fx.width;
+    const h = fx.clientHeight || fx.height;
+    return {
+      sx: (proj.x * 0.5 + 0.5) * w,
+      sy: (-proj.y * 0.5 + 0.5) * h,
+      behind: proj.z > 1,
+    };
+  }
+
+  function drawFx() {
+    const w = fx.clientWidth || fx.width;
+    const h = fx.clientHeight || fx.height;
+    pen.clearRect(0, 0, w, h);
+    pen.lineWidth = 8;
+    pen.lineCap = "round";
+    pen.lineJoin = "round";
+    for (const swing of swings) {
+      pen.strokeStyle = "rgba(244, 236, 214, " + swing.life / 0.36 + ")";
+      pen.beginPath();
+      let started = false;
+      for (let i = 0; i <= 16; i += 1) {
+        const ang = -0.95 + (1.9 * i) / 16;
+        const p = project({
+          x: swing.x + Math.sin(swing.yaw + ang) * 1.55,
+          y: 1.05,
+          z: swing.z + Math.cos(swing.yaw + ang) * 1.55,
+        });
+        if (p.behind) {
+          started = false;
+          continue;
+        }
+        if (!started) {
+          pen.moveTo(p.sx, p.sy);
+          started = true;
+        } else pen.lineTo(p.sx, p.sy);
+      }
+      pen.stroke();
     }
-    const ahead = focus.clone().lerp(new THREE.Vector3(0, 1.35, 0), 0.5);
-    ahead.y = 1.45;
-    const follow = phase === "fight" ? 0.12 : 0.05;
-    cam.lerp(want, follow);
-    look.lerp(ahead, follow);
-    camYaw = approach(camYaw, yaw, 0.016, 6);
-    camera.position.copy(cam);
-    camera.lookAt(look);
+  }
+
+  function render() {
+    placeCamera(lastDt);
     if (phase === "win") {
       hemi.intensity = THREE.MathUtils.lerp(hemi.intensity, 1.35, 0.04);
       hemi.color.lerp(new THREE.Color(0xffe0b0), 0.04);
       scene.fog.color.lerp(new THREE.Color(0x6a5340), 0.04);
     }
     renderer.render(scene, camera);
+    drawFx();
   }
 
   function snapshot() {
@@ -501,8 +837,16 @@ export function createDen(canvas) {
       x: knight.position.x,
       z: knight.position.z,
       yaw,
-      swing,
+      slash,
+      swordZ: sword.rotation.z,
       blocking,
+      camX: camera.position.x,
+      camY: camera.position.y,
+      camZ: camera.position.z,
+      fov: camera.fov,
+      spirits: melee.spirits.length,
+      wisps: wisps.filter((wisp) => wisp.alive).length,
+      swings: swings.length,
       lions: lions.map((lion) => ({
         mode: lion.mode,
         x: lion.mesh.position.x,
