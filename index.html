@@ -1422,6 +1422,12 @@ function update(dt, now) {
     if (game.hp <= 0) game.failLine = "A shadow reached Daniel. Try the night again.";
     tone("hit");
   }
+  if (result.arrowHits > 0) {
+    game.hp = Math.max(0, game.hp - 4 * result.arrowHits);
+    game.hurt = 1;
+    if (game.hp <= 0) game.failLine = "An arrow got through. Try the night again.";
+    tone("hit");
+  }
   decayFx(dt);
   knightHp.tick(dt);
   syncHud();

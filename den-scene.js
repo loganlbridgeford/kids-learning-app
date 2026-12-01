@@ -296,13 +296,23 @@ export function createDen(canvas) {
   daniel.position.y = 0;
   scene.add(daniel);
 
-  const lions = [0.4, 2.45, 4.35].map((angle, index) => {
-    const mesh = cutout("assets/concept/lion-calm.png", 1.05);
-    const home = { x: Math.cos(angle) * 2.35, z: Math.sin(angle) * 2.35 };
+  const lionShadow = new THREE.MeshBasicMaterial({
+    color: 0x120c08,
+    transparent: true,
+    opacity: 0.62,
+    depthWrite: false,
+  });
+  const lions = [0.15, 1.7, 2.9].map((angle, index) => {
+    const mesh = cutout("assets/concept/lion-calm.png", 1.9);
+    const home = { x: Math.cos(angle) * 3.15, z: Math.sin(angle) * 3.15 };
     mesh.position.set(home.x, 0.05, home.z);
-    scene.add(mesh);
+    const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.15, 24), lionShadow);
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.position.set(home.x, 0.03, home.z);
+    scene.add(mesh, shadow);
     return {
       mesh,
+      shadow,
       home,
       ox: 0,
       oz: 0,
@@ -313,6 +323,37 @@ export function createDen(canvas) {
       phase: index * 1.3,
     };
   });
+
+  const archerMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 1 });
+  const archer = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 0), archerMat);
+  archer.scale.set(1.05, 1.9, 1.05);
+  const archerEye = new THREE.MeshBasicMaterial({ color: 0xe2b15a });
+  const archerEyeGeo = new THREE.SphereGeometry(0.07, 6, 5);
+  const archerEyeL = new THREE.Mesh(archerEyeGeo, archerEye);
+  const archerEyeR = new THREE.Mesh(archerEyeGeo, archerEye);
+  archerEyeL.position.set(-0.16, 0.16, 0.42);
+  archerEyeR.position.set(0.16, 0.16, 0.42);
+  archer.add(archerEyeL, archerEyeR);
+  scene.add(archer);
+  const attackOrigin = new THREE.Vector3();
+  const bow = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, 4, 8, Math.PI), new THREE.MeshBasicMaterial({ color: 0x2a2030 }));
+  bow.rotation.z = Math.PI / 2;
+  scene.add(bow);
+  const aimPositions = new Float32Array(6);
+  const aimGeo = new THREE.BufferGeometry();
+  aimGeo.setAttribute("position", new THREE.BufferAttribute(aimPositions, 3));
+  const aimLine = new THREE.Line(aimGeo, new THREE.LineBasicMaterial({ color: 0xff2233 }));
+  aimLine.visible = false;
+  aimLine.frustumCulled = false;
+  scene.add(aimLine);
+  const arrowGeo = new THREE.CylinderGeometry(0.06, 0.06, 1.05, 5);
+  const arrowMat = new THREE.MeshBasicMaterial({ color: 0xf0d7a4 });
+  const arrowUp = new THREE.Vector3(0, 1, 0);
+  const arrows = [];
+  let archerUp = true;
+  let windup = null;
+  let shotIn = 0.45;
+  let arrowsFired = 0;
 
   const fx = document.createElement("canvas");
   fx.id = "den-fx";
@@ -514,9 +555,106 @@ export function createDen(canvas) {
     if (waveElapsed < waveLen) return;
     wave = wave >= 3 ? 1 : wave + 1;
     melee.spawn(wave);
+    placeArcher(wave);
     breathLeft = breathDur;
     waveElapsed = 0;
     spawned = 0;
+  }
+
+  function placeArcher(w) {
+    const angle = -0.5 - (w - 1) * 0.45;
+    const dist = 7.6;
+    const x = Math.sin(angle) * dist;
+    const z = Math.cos(angle) * dist;
+    archer.position.set(x, 1.15, z);
+    attackOrigin.set(x - Math.sin(angle) * 0.55, 1.2, z - Math.cos(angle) * 0.55);
+    bow.position.set(attackOrigin.x, 1.2, attackOrigin.z);
+    archer.lookAt(0, archer.position.y, 0);
+    bow.lookAt(0, 1.2, 0);
+    archerUp = true;
+    windup = null;
+    aimLine.visible = false;
+    archerMat.emissive.setHex(0x120818);
+    archerMat.emissiveIntensity = 1;
+  }
+
+  function clearWindup() {
+    windup = null;
+    aimLine.visible = false;
+    archerMat.emissive.setHex(0x120818);
+    archerMat.emissiveIntensity = 1;
+  }
+
+  function startWindup() {
+    if (!archerUp || windup || phase !== "fight") return;
+    const aim = { x: 0, z: 0, y: 0.9, r: 0.9 };
+    windup = { left: LEVEL.archerWindupSec, aim };
+    aimLine.visible = true;
+    archerMat.emissive.setHex(0xff3344);
+    archerMat.emissiveIntensity = 1.4;
+  }
+
+  function releaseArrow() {
+    const shot = windup;
+    windup = null;
+    aimLine.visible = false;
+    archerMat.emissive.setHex(0x120818);
+    archerMat.emissiveIntensity = 1;
+    if (!shot || !archerUp || phase !== "fight") return;
+    const origin = attackOrigin.clone();
+    const aim = new THREE.Vector3(shot.aim.x, shot.aim.y, shot.aim.z).sub(origin);
+    if (aim.length() < 0.2) return;
+    const vel = aim.normalize().multiplyScalar(duration <= 12 ? 2.1 : 2.6);
+    const mesh = new THREE.Mesh(arrowGeo, arrowMat);
+    mesh.position.copy(origin);
+    mesh.quaternion.setFromUnitVectors(arrowUp, vel.clone().normalize());
+    scene.add(mesh);
+    arrows.push({ pos: origin.clone(), vel, mesh });
+    arrowsFired += 1;
+    shotIn = duration <= 12 ? 4.8 : 6.5;
+  }
+
+  function tickWindup(dt) {
+    if (!windup) return;
+    windup.left -= dt;
+    aimPositions[0] = archer.position.x;
+    aimPositions[1] = 1.25;
+    aimPositions[2] = archer.position.z;
+    aimPositions[3] = windup.aim.x;
+    aimPositions[4] = windup.aim.y;
+    aimPositions[5] = windup.aim.z;
+    aimGeo.attributes.position.needsUpdate = true;
+    if (windup.left > 0) return;
+    releaseArrow();
+  }
+
+  function moveArrows(dt, harm) {
+    let arrowHits = 0;
+    for (let i = arrows.length - 1; i >= 0; i -= 1) {
+      const arrow = arrows[i];
+      arrow.pos.addScaledVector(arrow.vel, dt);
+      arrow.mesh.position.copy(arrow.pos);
+      arrow.mesh.quaternion.setFromUnitVectors(arrowUp, arrow.vel.clone().normalize());
+      const blocked = blocking && inFront(arrow.pos, SHIELD_REACH, SHIELD_ARC);
+      const hit = Math.hypot(arrow.pos.x, arrow.pos.z) < 0.9;
+      const far = arrow.pos.length() > LEVEL.arenaRadius + 4;
+      if (!blocked && !hit && !far) continue;
+      if (blocked) guardCount += 1;
+      else if (hit && harm) arrowHits += 1;
+      scene.remove(arrow.mesh);
+      arrows.splice(i, 1);
+    }
+    return arrowHits;
+  }
+
+  function tickArcher(dt, harm) {
+    if (!harm) return 0;
+    if (windup) tickWindup(dt);
+    else if (archerUp) {
+      shotIn -= dt;
+      if (shotIn <= 0) startWindup();
+    }
+    return moveArrows(dt, harm);
   }
 
   function resize(width, height) {
@@ -550,6 +688,12 @@ export function createDen(canvas) {
     sword.rotation.x = 0;
     camX = knight.position.x - Math.sin(yaw) * LEVEL.cameraBack;
     camZ = knight.position.z - Math.cos(yaw) * LEVEL.cameraBack;
+    placeCamera(1);
+    for (const arrow of arrows) scene.remove(arrow.mesh);
+    arrows.length = 0;
+    shotIn = 0.45;
+    arrowsFired = 0;
+    placeArcher(1);
     for (const lion of lions) {
       lion.ox = 0;
       lion.oz = 0;
@@ -559,6 +703,7 @@ export function createDen(canvas) {
       lion.hit = false;
       lion.mesh.userData.pushed = false;
       lion.mesh.position.set(lion.home.x, 0.05, lion.home.z);
+      lion.shadow.position.set(lion.home.x, 0.03, lion.home.z);
       lion.mesh.rotation.set(0, 0, 0);
     }
     clearWisps();
@@ -613,12 +758,9 @@ export function createDen(canvas) {
     let tz = 0;
     const thrust = phase === "fight" ? Math.hypot(input.forward, input.strafe) : 0;
     if (thrust > 0.001) {
-      const fx = Math.sin(camYaw);
-      const fz = Math.cos(camYaw);
-      const rx = Math.cos(camYaw);
-      const rz = -Math.sin(camYaw);
-      const mx = fx * input.forward + rx * input.strafe;
-      const mz = fz * input.forward + rz * input.strafe;
+      const axes = groundAxes();
+      const mx = axes.fx * input.forward + axes.rx * input.strafe;
+      const mz = axes.fz * input.forward + axes.rz * input.strafe;
       const len = Math.hypot(mx, mz) || 1;
       const scale = Math.min(1, thrust);
       tx = (mx / len) * SPEED * scale;
@@ -646,6 +788,10 @@ export function createDen(canvas) {
       swings.push({ x: knight.position.x, z: knight.position.z, yaw, life: 0.36 });
       cutWisps();
       melee.cut();
+      if (archerUp && inFront(archer.position, REACH, 1.05)) {
+        archerUp = false;
+        clearWindup();
+      }
     }
     swordSwing.tick(dt);
     knight.rotation.y = yaw;
@@ -706,6 +852,7 @@ export function createDen(canvas) {
       const px = hx + ((kx - hx) / toKnight) * lunge * 0.55;
       const pz = hz + ((kz - hz) / toKnight) * lunge * 0.55;
       lion.mesh.position.set(px, 0.05 + Math.sin(clock * 1.3 + lion.phase) * 0.02, pz);
+      lion.shadow.position.set(px, 0.03, pz);
       lion.mesh.rotation.x = lunge * 0.55;
       const sway = Math.sin(clock * 0.8 + lion.phase) * 0.05;
       faceCutout(lion.mesh, sway);
@@ -728,9 +875,11 @@ export function createDen(canvas) {
     }
 
     let danielHits = 0;
+    let arrowHits = 0;
     if (phase === "fight") {
       tickWaves(dt, options.harm);
       danielHits = moveWisps(dt, options.harm);
+      arrowHits = tickArcher(dt, options.harm);
       melee.update(dt);
     }
     for (let i = swings.length - 1; i >= 0; i -= 1) {
@@ -743,6 +892,7 @@ export function createDen(canvas) {
       shadowWounds,
       blocks: blocks + guardCount,
       danielHits,
+      arrowHits,
     };
   }
 
@@ -758,6 +908,18 @@ export function createDen(canvas) {
         throw new Error("Unknown den phase " + unexpected);
       }
     }
+  }
+
+  function groundAxes() {
+    camera.updateMatrixWorld();
+    const e = camera.matrixWorld.elements;
+    const rx = e[0];
+    const rz = e[2];
+    const fx = -e[8];
+    const fz = -e[10];
+    const rl = Math.hypot(rx, rz) || 1;
+    const fl = Math.hypot(fx, fz) || 1;
+    return { rx: rx / rl, rz: rz / rl, fx: fx / fl, fz: fz / fl };
   }
 
   function placeCamera(dt) {
@@ -846,6 +1008,8 @@ export function createDen(canvas) {
       fov: camera.fov,
       spirits: melee.spirits.length,
       wisps: wisps.filter((wisp) => wisp.alive).length,
+      archer: { x: archer.position.x, z: archer.position.z, up: archerUp, aiming: aimLine.visible },
+      arrows: arrows.length,
       swings: swings.length,
       lions: lions.map((lion) => ({
         mode: lion.mode,
