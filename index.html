@@ -99,10 +99,16 @@
     background: var(--night);
     touch-action: none;
   }
-  #view {
+  #viewport {
+    position: relative;
     flex: 1 1 auto;
-    width: 100%;
     min-height: 0;
+  }
+  #view, #den {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     display: block;
     touch-action: none;
   }
@@ -261,6 +267,13 @@
   #app[data-lesson="strike"] #strike,
   #app[data-lesson="shield"] #shield { box-shadow: 0 0 0 4px #f2d48a; }
 </style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"
+  }
+}
+</script>
 </head>
 <body>
 <main id="app" data-screen="story">
@@ -278,7 +291,10 @@
     <button id="continue-story" type="button">Continue</button>
   </section>
   <div id="stage" hidden>
-    <canvas id="view"></canvas>
+    <div id="viewport">
+      <canvas id="view"></canvas>
+      <canvas id="den" hidden></canvas>
+    </div>
     <div id="hud" hidden>
       <div class="hud-row">
         <div class="hp">
@@ -312,14 +328,14 @@
     </div>
     <div id="lose" class="sheet-card" hidden>
       <h2>The watch failed</h2>
-      <p>The shadows got past you. Try the night again.</p>
+      <p>A lion's swipe got through. Try the night again.</p>
       <p>In the Bible story the lions did no harm, because Daniel trusted in his God.</p>
       <button id="retry" type="button">Retry</button>
       <button id="replay-lose" type="button">Replay from the story</button>
     </div>
-    <p id="coach" hidden>Drag the stick to move.</p>
+    <p id="coach" hidden>Press the arrow keys to move.</p>
     <div id="controls" hidden>
-      <p id="hint">Tap Strike or press J. Hold Shield or K. Step beside a sword.</p>
+      <p id="hint">Arrow keys move. S strikes. D blocks.</p>
       <div id="pad">
         <div id="stick" aria-label="Steer the servant">
           <div id="stick-knob"></div>
@@ -336,11 +352,17 @@ import { mountKnightBar, createKnightVitals } from "./knight-hp.js";
 import { arcHitsBody, SWORD_HITS } from "./sword-hit.js";
 import { createStrikeBuffer, bindStrikePress } from "./knight-strike.js";
 import { drawKnightRig, drawSpiritRig, drawDanielRig, drawLionRig, drawDeaths, drawDust, noteDeath } from "./den-anim.js";
+import { createDen } from "./den-scene.js";
 
 const app = document.getElementById("app");
 const storyEl = document.getElementById("story");
 const stage = document.getElementById("stage");
+const viewport = document.getElementById("viewport");
 const canvas = document.getElementById("view");
+const denCanvas = document.getElementById("den");
+const den = createDen(denCanvas);
+const keys = { ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false, block: false };
+let strikeEdge = false;
 const ctx = canvas.getContext("2d");
 const hud = document.getElementById("hud");
 const knightBar = mountKnightBar(hud);
@@ -572,10 +594,10 @@ function showLesson(name) {
   app.dataset.lesson = name;
   coach.hidden = false;
   coach.textContent = name === "move"
-    ? "Drag the stick to move."
+    ? "Press the arrow keys to move."
     : name === "strike"
-      ? "Tap Strike."
-      : "Hold Shield.";
+      ? "Press S to strike."
+      : "Hold D to block.";
 }
 
 function advanceLesson() {
@@ -619,7 +641,7 @@ function toast(text) {
 }
 
 function fit() {
-  const r = canvas.getBoundingClientRect();
+  const r = viewport.getBoundingClientRect();
   if (r.width < 2 || r.height < 2) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.round(r.width * dpr);
@@ -635,6 +657,7 @@ function fit() {
   game.viewCy = view.cy;
   if (view.w > 40) syncReach();
   if (game.screen === "fight") clampKnight();
+  den.resize(r.width, r.height);
 }
 
 function applyScreen(screen) {
@@ -656,9 +679,12 @@ function applyScreen(screen) {
     game.pose = 0;
     game.riseStart = 0;
   }
+  const inDen = screen === "fight" || screen === "win" || screen === "lose";
+  denCanvas.hidden = !inDen;
   stage.offsetHeight;
   fit();
   if (screen === "fight") startFight();
+  if (screen === "win" || screen === "lose") den.setPhase(screen);
   syncHud();
 }
 
@@ -703,6 +729,8 @@ function startFight() {
   toastEl.textContent = "";
   toastEl.style.opacity = "0";
   clearInputs();
+  den.reset();
+  den.setPhase("fight");
   showLesson(game.taught ? "fight" : "move");
   syncHud();
 }
@@ -1057,10 +1085,14 @@ function shieldBlocks(threat) {
   return Math.abs(angDiff(aim, game.facing)) <= SHIELD_ARC;
 }
 
+function paintShield() {
+  shield.classList.toggle("up", game.shieldUp || keys.block);
+}
+
 function syncInputs() {
   game.stickHeld = stickPtrs.size > 0;
   game.shieldUp = shieldPtrs.size > 0;
-  shield.classList.toggle("up", game.shieldUp);
+  paintShield();
 }
 
 function clearInputs() {
@@ -1125,8 +1157,27 @@ function onStickUp(e) {
   steerFromPoint(last.x, last.y);
 }
 
+function readMoveInput() {
+  let forward = 0;
+  let strafe = 0;
+  if (keys.ArrowUp) forward += 1;
+  if (keys.ArrowDown) forward -= 1;
+  if (keys.ArrowRight) strafe += 1;
+  if (keys.ArrowLeft) strafe -= 1;
+  if (game.moving && game.thrust > 0) {
+    forward += -Math.sin(game.facing) * game.thrust;
+    strafe += Math.cos(game.facing) * game.thrust;
+  }
+  forward = Math.max(-1, Math.min(1, forward));
+  strafe = Math.max(-1, Math.min(1, strafe));
+  const strikeNow = strikeEdge;
+  strikeEdge = false;
+  return { forward, strafe, strike: strikeNow, block: game.shieldUp || keys.block };
+}
+
 function strike() {
   if (game.screen !== "fight") return;
+  strikeEdge = true;
   if (game.lesson === "strike") advanceLesson();
   else if (game.lesson === "fight") tone("strike");
   game.swingAnim = 0.7;
@@ -1320,17 +1371,24 @@ function update(dt, now) {
     }
     return;
   }
+  if (game.screen === "win" || game.screen === "lose") {
+    den.step(dt, { forward: 0, strafe: 0, strike: false, block: false }, { harm: false });
+    decayFx(dt);
+    return;
+  }
   if (game.screen !== "fight") {
     decayFx(dt);
     return;
   }
+  const input = readMoveInput();
   if (game.lesson !== "fight") {
-    moveKnight(dt);
-    if (game.lesson === "move" && game.thrust > 0.35) {
+    den.step(dt, input, { harm: false });
+    const moving = Math.abs(input.forward) > 0.35 || Math.abs(input.strafe) > 0.35;
+    if (game.lesson === "move" && moving) {
       game.stepped += dt;
       if (game.stepped > 0.28) advanceLesson();
     }
-    if (game.lesson === "shield" && game.shieldUp) {
+    if (game.lesson === "shield" && input.block) {
       game.held += dt;
       if (game.held > 0.32) advanceLesson();
     }
@@ -1340,28 +1398,20 @@ function update(dt, now) {
   }
   game.elapsed += dt;
   game.left = Math.max(0, game.duration - game.elapsed);
-  const pace = watchPace();
-  ensureWave();
-  if (!game.hold) {
-    game.spawnIn -= dt;
-    if (game.spawnIn <= 0) {
-      spawnWisp();
-      game.spawnIn = pace.every;
-    }
-    moveWisps(dt);
-    moveKnight(dt);
-    moveSpirits(dt);
-    moveArcher(dt);
+  const result = den.step(dt, input, { harm: true });
+  if (result.blocks > 0) {
+    game.score += 10 * result.blocks;
+    tone("shield");
+  }
+  for (let i = 0; i < result.wounds; i += 1) {
+    tone("hit");
+    if (knightHp.wound(LEVEL.meleeSwingDamage)) game.knightDown = true;
   }
   decayFx(dt);
   knightHp.tick(dt);
   syncHud();
   if (game.knightDown || knightHp.hp <= 0) {
     game.knightDown = false;
-    endRound("lose");
-    return;
-  }
-  if (game.hp <= 0) {
     endRound("lose");
     return;
   }
@@ -2234,7 +2284,7 @@ function draw(now) {
     drawCall();
     return;
   }
-  if (game.screen === "fight" || game.screen === "win" || game.screen === "lose") drawFight(now);
+  if (game.screen === "fight" || game.screen === "win" || game.screen === "lose") den.render();
 }
 
 let last = performance.now();
@@ -2281,18 +2331,29 @@ document.addEventListener("gesturestart", (e) => {
 });
 window.addEventListener("resize", fit);
 window.addEventListener("keydown", (e) => {
-  if (game.screen !== "fight" || e.repeat) return;
-  if (e.key === "j" || e.key === "J") {
+  if (game.screen !== "fight") return;
+  if (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    e.preventDefault();
+    keys[e.key] = true;
+    return;
+  }
+  if (e.repeat) return;
+  if (e.key === "s" || e.key === "S" || e.key === "j" || e.key === "J") {
     e.preventDefault();
     strikeBuffer.press();
-  } else if (e.key === "k" || e.key === "K") {
+  } else if (e.key === "d" || e.key === "D" || e.key === "k" || e.key === "K") {
     e.preventDefault();
-    game.holdShield(true);
+    keys.block = true;
+    paintShield();
   }
 });
 window.addEventListener("keyup", (e) => {
-  if (e.key === "k" || e.key === "K") game.holdShield(false);
-  if (e.key === "j" || e.key === "J") strikeBtn.classList.remove("on");
+  if (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "ArrowLeft" || e.key === "ArrowRight") keys[e.key] = false;
+  if (e.key === "d" || e.key === "D" || e.key === "k" || e.key === "K") {
+    keys.block = false;
+    paintShield();
+  }
+  if (e.key === "s" || e.key === "S" || e.key === "j" || e.key === "J") strikeBtn.classList.remove("on");
 });
 game.place = (x, y) => {
   game.kx = x;
@@ -2303,9 +2364,10 @@ game.lookAt = (x, y) => {
   game.facing = Math.atan2(y - game.ky, x - game.kx);
 };
 game.holdShield = (on) => {
-  game.shieldUp = !!on;
-  shield.classList.toggle("up", game.shieldUp);
+  keys.block = !!on;
+  paintShield();
 };
+window.denWatch = den;
 game.cut = (x, y) => {
   const dx = x - game.kx;
   const dy = y - game.ky;
