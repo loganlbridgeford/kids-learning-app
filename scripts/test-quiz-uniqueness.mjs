@@ -298,6 +298,8 @@ const GRADE4_WORDING = [
   { subject: 'science', id: 'g4-sci-139', need: 'Which gas do plants release', ban: 'Gas plants release' },
   { subject: 'history', id: 'g4-hist-075', need: 'Stores do not close', ban: 'Stores does not' },
   { subject: 'history', id: 'g4-hist-104', need: 'traveled on to the Pacific', ban: 'Mississippi to the Pacific' },
+  { subject: 'english', id: 'g4-eng-115', need: '“The cat sat on the mat” is a classic', ban: 'mat is a classic' },
+  { subject: 'reading', id: 'g4-read-fill003', need: 'That is how the buses differ', ban: 'To compare is to notice what is not the same' },
 ];
 
 function grade4WordingProblems() {
