@@ -3,6 +3,7 @@ import { LEVEL_DEFAULTS as LEVEL } from "./level-defaults.js";
 import { createSwordSwing } from "./knight-strike.js";
 import { mountKnightRig } from "./knight-rig.js";
 import { attachShadowMelee } from "./shadow-melee.js";
+import { makePerson, makeLion as buildLion, makeHouse, stoneMaterial, stepPerson } from "./cast.js";
 
 const PIT = 22;
 const DANIEL_KEEP = 1.35;
@@ -60,104 +61,32 @@ function endpointSlot(slot, count) {
 }
 
 function makeDaniel() {
-  const g = new THREE.Group();
-  const robe = metal(0xd7c4a2, 0.9, 0.02, 0x3a2a18, 0.15);
-  const skin = metal(0xc48a62, 0.75, 0.02);
-  const hair = metal(0xf4f1ea, 0.68, 0);
-  const body = part(new THREE.CapsuleGeometry(0.34, 0.72, 5, 10), robe);
-  body.position.y = 0.8;
-  const sash = part(new THREE.BoxGeometry(0.52, 0.08, 0.38), metal(0x6a2a22, 0.8, 0.05));
-  sash.position.y = 0.72;
-  const head = part(new THREE.SphereGeometry(0.2, 14, 12), skin);
-  head.position.y = 1.5;
-  const beard = part(new THREE.SphereGeometry(0.15, 10, 8), hair);
-  beard.position.set(0, 1.32, 0.08);
-  beard.scale.set(1.05, 0.9, 0.7);
-  const hairCap = part(new THREE.SphereGeometry(0.18, 10, 8), hair);
-  hairCap.position.y = 1.6;
-  hairCap.scale.set(1.05, 0.5, 1);
-  function eye(x) {
-    const e = part(new THREE.SphereGeometry(0.028, 8, 6), metal(0x1a2430, 0.3, 0));
-    e.position.set(x, 1.52, 0.16);
-    return e;
-  }
-  const handL = part(new THREE.SphereGeometry(0.07, 8, 6), skin);
-  const handR = handL.clone();
-  handL.position.set(-0.08, 1.08, 0.24);
-  handR.position.set(0.08, 1.08, 0.24);
-  g.add(body, sash, head, beard, hairCap, eye(-0.07), eye(0.07), handL, handR);
-  g.userData.chest = body;
-  return g;
+  const person = makePerson(THREE, {
+    robe: 0xd7c4a2,
+    hair: 0xf4f1ea,
+    beard: true,
+    skin: 0xc48a62,
+    sash: 0x6a2a22,
+    iris: 0x3a4a28
+  });
+  person.userData.chest = person.children[0];
+  return person;
 }
 
 function makeLion() {
+  const lion = buildLion(THREE);
+  lion.rotation.y = -Math.PI / 2;
   const root = new THREE.Group();
-  const fur = metal(0xc9843a, 0.7, 0.04, 0x4a2a10, 0.18);
-  const maneMat = metal(0x6e3a14, 0.86, 0.02, 0x2a1408, 0.12);
-  const dark = metal(0x24160f, 0.8, 0);
-  const body = part(new THREE.CapsuleGeometry(0.34, 0.9, 6, 10), fur);
-  body.rotation.x = Math.PI / 2;
-  body.position.set(0, 0.78, 0);
-  const chest = part(new THREE.SphereGeometry(0.38, 12, 10), fur);
-  chest.position.set(0, 0.84, 0.48);
-  const mane = part(new THREE.SphereGeometry(0.4, 12, 10), maneMat);
-  mane.scale.set(1.15, 1.05, 0.72);
-  mane.position.set(0, 1.0, 0.55);
-  const headPivot = new THREE.Group();
-  headPivot.position.set(0, 0.98, 1.22);
-  const head = part(new THREE.SphereGeometry(0.26, 12, 10), fur);
-  head.scale.set(1, 0.92, 1.12);
-  const snout = part(new THREE.SphereGeometry(0.13, 8, 6), fur);
-  snout.position.set(0, -0.06, 0.22);
-  const nose = part(new THREE.SphereGeometry(0.05, 6, 5), dark);
-  nose.position.set(0, -0.02, 0.32);
-  const jaw = new THREE.Group();
-  jaw.position.set(0, -0.1, 0.12);
-  const jawMesh = part(new THREE.BoxGeometry(0.12, 0.06, 0.18), fur);
-  jawMesh.position.set(0, -0.02, 0.08);
-  jaw.add(jawMesh);
-  function ear(x) {
-    const e = part(new THREE.ConeGeometry(0.07, 0.14, 6), fur);
-    e.position.set(x, 0.22, -0.02);
-    return e;
-  }
-  function eye(x) {
-    const e = part(new THREE.SphereGeometry(0.055, 8, 6), metal(0xf0c14a, 0.25, 0.05, 0xf0c14a, 0.8));
-    e.position.set(x, 0.04, 0.2);
-    const pupil = part(new THREE.SphereGeometry(0.02, 6, 5), dark);
-    pupil.position.set(x, 0.04, 0.24);
-    return [e, pupil];
-  }
-  headPivot.add(head, snout, nose, jaw, ear(-0.16), ear(0.16), ...eye(-0.09), ...eye(0.09));
-  function limb(x, z) {
-    const hip = new THREE.Group();
-    hip.position.set(x, 0.7, z);
-    const thigh = part(new THREE.CapsuleGeometry(0.09, 0.16, 3, 6), fur);
-    thigh.position.y = -0.14;
-    const knee = new THREE.Group();
-    knee.position.y = -0.28;
-    const shin = part(new THREE.CapsuleGeometry(0.07, 0.14, 3, 6), fur);
-    shin.position.y = -0.12;
-    const paw = part(new THREE.BoxGeometry(0.16, 0.08, 0.22), dark);
-    paw.position.set(0, -0.26, 0.04);
-    knee.add(shin, paw);
-    hip.add(thigh, knee);
-    hip.userData.knee = knee;
-    return hip;
-  }
-  const legFL = limb(-0.22, 0.42);
-  const legFR = limb(0.22, 0.42);
-  const legBL = limb(-0.2, -0.42);
-  const legBR = limb(0.2, -0.42);
-  const tail = new THREE.Group();
-  tail.position.set(0, 0.86, -0.62);
-  const tailMesh = part(new THREE.CapsuleGeometry(0.045, 0.55, 3, 6), fur);
-  tailMesh.position.y = 0.28;
-  const tuft = part(new THREE.SphereGeometry(0.09, 6, 5), maneMat);
-  tuft.position.y = 0.58;
-  tail.add(tailMesh, tuft);
-  root.add(body, chest, mane, headPivot, legFL, legFR, legBL, legBR, tail);
-  root.userData.rig = { head: headPivot, jaw, paw: legFR, tail, legs: [legFL, legFR, legBL, legBR], chest };
+  root.add(lion);
+  const rig = lion.userData.rig;
+  root.userData.rig = {
+    head: rig.head,
+    paw: rig.paw,
+    tail: rig.tail,
+    legs: rig.legs,
+    jaw: { rotation: { x: 0 } },
+    chest: lion.children[0]
+  };
   return root;
 }
 
@@ -187,11 +116,13 @@ function buildRoom(scene) {
   scene.add(rim);
 
   const wall = new THREE.Mesh(
-    new THREE.CylinderGeometry(PIT + 0.15, PIT + 1.15, 3.2, 48, 1, true),
-    new THREE.MeshStandardMaterial({ color: 0x241c18, roughness: 0.96, metalness: 0, side: THREE.DoubleSide })
+    new THREE.CylinderGeometry(PIT + 0.15, PIT + 1.15, 2.2, 48, 1, true),
+    stoneMaterial(THREE, 0x4a3c32)
   );
-  wall.position.y = 1.7;
+  wall.material.side = THREE.DoubleSide;
+  wall.position.y = 1.15;
   scene.add(wall);
+  buildCity(scene);
 
   const lip = new THREE.Mesh(
     new THREE.TorusGeometry(PIT + 1.15, 0.28, 8, 48),
@@ -208,6 +139,43 @@ function buildRoom(scene) {
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.04;
   scene.add(ground);
+}
+
+function buildCity(scene) {
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2 + 0.35;
+    const r = 26.5;
+    const house = makeHouse(THREE, {
+      stone: i % 2 === 0 ? 0x8d7358 : 0x6a5344,
+      banner: i % 3 === 0 ? 0x8a2e2e : 0
+    });
+    house.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
+    house.rotation.y = Math.atan2(-house.position.x, -house.position.z);
+    house.scale.setScalar(1.7);
+    scene.add(house);
+  }
+  const stone = stoneMaterial(THREE, 0x7a6858);
+  const zig = new THREE.Group();
+  [7.4, 5.4, 3.6, 2.1].forEach((w, i) => {
+    const tier = new THREE.Mesh(new THREE.BoxGeometry(w, 1.25, w * 0.82), stone);
+    tier.position.y = 0.65 + i * 1.25;
+    zig.add(tier);
+  });
+  const stair = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.35, 3.2), stone);
+  stair.position.set(0, 0.4, 4.6);
+  zig.add(stair);
+  zig.position.set(2, 0, 32);
+  scene.add(zig);
+  const cityLamp = new THREE.PointLight(0xffb060, 40, 48, 2);
+  cityLamp.position.set(2, 7, 30);
+  scene.add(cityLamp);
+  for (const spot of [[7.5, 27.5], [-5.5, 28.5], [0, 24.5]]) {
+    const house = makeHouse(THREE, { stone: 0x8d7358, banner: 0xc4a574 });
+    house.position.set(spot[0], 0, spot[1]);
+    house.rotation.y = Math.PI;
+    house.scale.setScalar(1.8);
+    scene.add(house);
+  }
 }
 
 function keepKnightOut(x, z) {
@@ -228,7 +196,7 @@ function keepKnightOut(x, z) {
  * @param {HTMLCanvasElement} canvas
  */
 export function createDen(canvas) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
@@ -283,21 +251,14 @@ export function createDen(canvas) {
     };
   });
 
-  const archerMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 1 });
-  const archer = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 0), archerMat);
-  archer.scale.set(1.05, 1.9, 1.05);
-  const archerEye = new THREE.MeshBasicMaterial({ color: 0xe2b15a });
-  const archerEyeGeo = new THREE.SphereGeometry(0.07, 6, 5);
-  const archerEyeL = new THREE.Mesh(archerEyeGeo, archerEye);
-  const archerEyeR = new THREE.Mesh(archerEyeGeo, archerEye);
-  archerEyeL.position.set(-0.16, 0.16, 0.42);
-  archerEyeR.position.set(0.16, 0.16, 0.42);
-  archer.add(archerEyeL, archerEyeR);
+  const archer = makePerson(THREE, { robe: 0x3a2428, hair: 0x1a120c, skin: 0xc48a62, iris: 0x2a1810, sash: 0x2a1814 });
+  const archerMat = archer.children[0].material;
   scene.add(archer);
   const attackOrigin = new THREE.Vector3();
-  const bow = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, 4, 8, Math.PI), new THREE.MeshBasicMaterial({ color: 0x2a2030 }));
+  const bow = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.025, 6, 10, Math.PI), new THREE.MeshStandardMaterial({ color: 0x6a4428, roughness: 0.7 }));
   bow.rotation.z = Math.PI / 2;
-  scene.add(bow);
+  bow.position.set(0.02, -0.28, 0.08);
+  archer.userData.rig.armL.add(bow);
   const aimPositions = new Float32Array(6);
   const aimGeo = new THREE.BufferGeometry();
   aimGeo.setAttribute("position", new THREE.BufferAttribute(aimPositions, 3));
@@ -350,7 +311,8 @@ export function createDen(canvas) {
   let spawned = 0;
   let breathLeft = 0;
   /** @type {"fight" | "win" | "lose"} */
-  let phase = "fight";
+  let phase = "story";
+  let viewMode = "story";
 
   const melee = attachShadowMelee(THREE, scene, LEVEL, {
     origin: () => ({ x: 0, z: 0 }),
@@ -525,11 +487,9 @@ export function createDen(canvas) {
     const dist = 7.6;
     const x = Math.sin(angle) * dist;
     const z = Math.cos(angle) * dist;
-    archer.position.set(x, 1.15, z);
-    attackOrigin.set(x - Math.sin(angle) * 0.55, 1.2, z - Math.cos(angle) * 0.55);
-    bow.position.set(attackOrigin.x, 1.2, attackOrigin.z);
-    archer.lookAt(0, archer.position.y, 0);
-    bow.lookAt(0, 1.2, 0);
+    archer.position.set(x, 0, z);
+    attackOrigin.set(x - Math.sin(angle) * 0.55, 1.15, z - Math.cos(angle) * 0.55);
+    archer.rotation.y = Math.atan2(-x, -z);
     archerUp = true;
     windup = null;
     aimLine.visible = false;
@@ -678,18 +638,18 @@ export function createDen(canvas) {
 
   function poseLion(lion, lunge) {
     const rig = lion.mesh.userData.rig;
-    const step = Math.sin(clock * 1.3 + lion.phase);
+    const step = Math.sin(clock * 2.2 + lion.phase);
     rig.legs.forEach((leg, i) => {
-      const s = i % 2 === 0 ? step : -step;
-      leg.rotation.x = s * 0.22;
-      leg.userData.knee.rotation.x = Math.max(0, -s) * 0.35;
+      const s = i === 0 || i === 3 ? step : -step;
+      leg.rotation.x = s * 0.55 * (1 - lunge * 0.4);
+      if (leg.userData.knee) leg.userData.knee.rotation.x = Math.max(0, -s) * 0.75;
     });
-    rig.head.rotation.x = -0.12 - lunge * 0.9;
-    rig.jaw.rotation.x = 0.15 + lunge * 0.55;
-    rig.paw.rotation.x = -0.15 - lunge * 1.35;
-    rig.tail.rotation.x = -0.8 + Math.sin(clock * 1.7 + lion.phase) * 0.35;
-    rig.tail.rotation.y = Math.sin(clock * 1.4 + lion.phase) * 0.4;
-    rig.chest.scale.y = 1 + Math.sin(clock * 1.5 + lion.phase) * 0.04;
+    rig.head.rotation.y = Math.sin(clock * 1.2 + lion.phase) * 0.08;
+    rig.head.rotation.x = -lunge * 0.35;
+    rig.paw.rotation.x = -lunge * 1.2;
+    rig.tail.rotation.y = Math.sin(clock * 1.6 + lion.phase) * 0.4;
+    rig.tail.rotation.z = Math.sin(clock * 1.3 + lion.phase) * 0.18;
+    if (rig.chest) rig.chest.scale.y = 1 + Math.sin(clock * 1.5 + lion.phase) * 0.03;
   }
 
   function poseKnight(dt, moving) {
@@ -714,7 +674,7 @@ export function createDen(canvas) {
       const dx = nx - lion.mesh.position.x;
       const dz = nz - lion.mesh.position.z;
       const dist = Math.hypot(dx, dz);
-      const min = 1.35;
+      const min = 1.55;
       if (dist < min) {
         const scale = min / (dist || 1);
         nx = lion.mesh.position.x + dx * scale;
@@ -784,6 +744,8 @@ export function createDen(canvas) {
     const breath = Math.sin(clock * 1.3);
     daniel.userData.chest.scale.y = 1 + breath * 0.035;
     daniel.rotation.y = Math.atan2(-knight.position.x, -knight.position.z);
+    stepPerson(daniel, clock, 0.4);
+    if (archerUp) stepPerson(archer, clock, 1.2);
 
     let lionWounds = 0;
     let blocks = 0;
@@ -884,6 +846,11 @@ export function createDen(canvas) {
       case "win":
       case "lose":
         phase = next;
+        viewMode = "game";
+        return;
+      case "story":
+        phase = next;
+        viewMode = "story";
         return;
       default: {
         const unexpected = next;
@@ -921,9 +888,24 @@ export function createDen(canvas) {
       0.7,
       knight.position.z + fz * LEVEL.cameraLookAhead
     );
+    if (viewMode === "story") {
+      camera.position.set(3.2, 1.85, 4.8);
+      camera.lookAt(0.3, 1.05, 0.2);
+      return;
+    }
     if (new URLSearchParams(location.search).get("shot") !== "1") return;
     if (new URLSearchParams(location.search).get("cam") === "game") return;
     const poseName = new URLSearchParams(location.search).get("pose") || "walk";
+    if (poseName === "city") {
+      camera.position.set(0, 3.4, 14);
+      camera.lookAt(2, 1.6, 30);
+      return;
+    }
+    if (poseName === "daniel") {
+      camera.position.set(0.05, 1.38, 1.45);
+      camera.lookAt(0, 1.32, 0);
+      return;
+    }
     if (poseName === "lion" || poseName === "swipe") {
       const lion = lions[0];
       const ly = lion.mesh.rotation.y;
@@ -1029,6 +1011,11 @@ export function createDen(canvas) {
     };
   }
 
+  function lookStory() {
+    viewMode = "story";
+    phase = "story";
+  }
+
   reset();
-  return { resize, reset, step, render, setPhase, snapshot };
+  return { resize, reset, step, render, setPhase, lookStory, snapshot };
 }
