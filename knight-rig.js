@@ -333,15 +333,17 @@ export function mountKnightRig(THREE, knight) {
       swordGrp.rotation.x = 0.08 + (moving ? armOpp * 0.12 : breath * 0.04);
     }
     if (blocking) {
-      armL.rotation.x = -2.05;
-      armL.rotation.z = 0.42;
-      foreL.rotation.x = -0.55;
-      shield.rotation.x = -armL.rotation.x - foreL.rotation.x;
+      armL.rotation.set(-1.05, 0.15, 1.15);
+      foreL.rotation.set(-1.25, 0, -0.35);
+      shield.rotation.set(2.15, -0.15, -0.45);
+      shield.position.set(-0.12, -0.12, 0.2);
+      shield.scale.set(1.55, 1.7, 1.55);
     } else {
-      shield.rotation.x = 0;
-      armL.rotation.x = 0.12 - armOpp * 0.45 * walkBlend + (1 - walkBlend) * breath * 0.05;
-      armL.rotation.z = 0.18;
-      foreL.rotation.x = 0.2 * walkBlend;
+      shield.rotation.set(0, 0, 0);
+      shield.position.set(0.02, -0.28, 0.08);
+      shield.scale.set(1, 1, 1);
+      armL.rotation.set(0.12 - armOpp * 0.45 * walkBlend + (1 - walkBlend) * breath * 0.05, 0, 0.18);
+      foreL.rotation.set(0.2 * walkBlend, 0, 0);
     }
     const capeSwing = moving ? Math.sin(phase * Math.PI * 2) * 0.18 : breath * 0.06;
     cape.rotation.x = 0.2 + capeSwing + (blocking ? 0.08 : 0);
