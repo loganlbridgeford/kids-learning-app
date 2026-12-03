@@ -24,8 +24,83 @@ function endpointSlot(slot, count) {
 export function attachShadowMelee(THREE, scene, level, hooks) {
   const spirits = [];
   let nextId = 1;
-  const bodyGeo = new THREE.SphereGeometry(0.48, 8, 6);
   const eyeGeo = new THREE.SphereGeometry(0.05, 6, 5);
+
+  function spiritPalette(kind) {
+    if (kind === "spear") return { skin: 0x143038, cloth: 0x1d5560, horn: 0xb7fff0, eye: 0x7dfff0 };
+    if (kind === "club") return { skin: 0x4a2a18, cloth: 0x8a3e22, horn: 0xf0c56a, eye: 0xffb15a };
+    return { skin: 0x3a2458, cloth: 0x6a3488, horn: 0xf0e6ff, eye: 0xff5a7a };
+  }
+
+  function spiritLeg(side, leather, steel) {
+    const hip = new THREE.Group();
+    hip.position.set(side * 0.12, 0, 0);
+    const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.16, 3, 6), leather);
+    thigh.position.y = -0.14;
+    const knee = new THREE.Group();
+    knee.position.y = -0.28;
+    const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.14, 3, 6), steel);
+    shin.position.y = -0.12;
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.06, 0.2), steel);
+    foot.position.set(0, -0.26, 0.04);
+    knee.add(shin, foot);
+    hip.add(thigh, knee);
+    hip.userData.knee = knee;
+    return hip;
+  }
+
+  function buildSpirit(kind) {
+    const pal = spiritPalette(kind);
+    const mat = new THREE.MeshStandardMaterial({ color: pal.skin, emissive: 0x120818, roughness: 0.86, emissiveIntensity: 0.45 });
+    const cloth = new THREE.MeshStandardMaterial({ color: pal.cloth, roughness: 0.9, side: THREE.DoubleSide, emissive: pal.cloth, emissiveIntensity: 0.18 });
+    const hornMat = new THREE.MeshStandardMaterial({ color: pal.horn, roughness: 0.4, emissive: pal.horn, emissiveIntensity: 0.25 });
+    const leather = new THREE.MeshStandardMaterial({ color: 0x2a1814, roughness: 1 });
+    const root = new THREE.Group();
+    const legL = spiritLeg(-1, leather, mat);
+    const legR = spiritLeg(1, leather, mat);
+    legL.position.y = -0.05;
+    legR.position.y = -0.05;
+    root.add(legL, legR);
+    const spine = new THREE.Group();
+    root.add(spine);
+    const bulky = kind === "club" ? 1.25 : kind === "spear" ? 0.82 : 1;
+    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.2 * bulky, 0.28, 4, 8), mat);
+    torso.position.y = 0.22;
+    torso.scale.set(1, kind === "spear" ? 1.25 : 1, 0.85);
+    spine.add(torso);
+    if (kind !== "club") {
+      const cloak = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.7), cloth);
+      cloak.position.set(0, 0.12, -0.16);
+      cloak.rotation.x = 0.25;
+      spine.add(cloak);
+    }
+    const head = new THREE.Mesh(new THREE.SphereGeometry(kind === "club" ? 0.2 : 0.16, 10, 8), mat);
+    head.position.y = kind === "spear" ? 0.62 : 0.52;
+    spine.add(head);
+    const hornL = new THREE.Mesh(new THREE.ConeGeometry(0.05, kind === "club" ? 0.22 : 0.16, 5), hornMat);
+    hornL.position.set(-0.08, head.position.y + 0.12, 0);
+    hornL.rotation.z = 0.5;
+    const hornR = hornL.clone();
+    hornR.position.x = 0.08;
+    hornR.rotation.z = -0.5;
+    spine.add(hornL, hornR);
+    const eyeMat = new THREE.MeshBasicMaterial({ color: pal.eye });
+    const left = new THREE.Mesh(eyeGeo, eyeMat);
+    const right = new THREE.Mesh(eyeGeo, eyeMat);
+    left.position.set(-0.06, head.position.y + 0.02, 0.13);
+    right.position.set(0.06, head.position.y + 0.02, 0.13);
+    if (kind === "spear") right.visible = false;
+    spine.add(left, right);
+    const arm = new THREE.Group();
+    arm.position.set(0.24 * bulky, 0.28, 0.04);
+    const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.12, 3, 6), mat);
+    upper.position.y = -0.1;
+    upper.rotation.z = -0.4;
+    arm.add(upper);
+    spine.add(arm);
+    root.userData.rig = { legL, legR, arm, spine, cloak: spine.children.find((c) => c.geometry && c.geometry.type === "PlaneGeometry") };
+    return { root, mat };
+  }
 
   function waveDirection(w) {
     const start = level.waveStartDeg * Math.PI / 180;
@@ -82,19 +157,15 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
     const radius = spec.radius || 6.2;
     const x = origin.x + Math.sin(angle) * radius;
     const z = origin.z + Math.cos(angle) * radius;
-    const mat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 0.45 });
-    const mesh = new THREE.Mesh(bodyGeo, mat);
+    const built = buildSpirit(spec.kind);
+    const mat = built.mat;
+    const mesh = built.root;
     const scale = spec.scale || 1;
-    mesh.scale.set(0.86 * scale, 1.42 * scale, 0.86 * scale);
-    const eyeMat = new THREE.MeshBasicMaterial({ color: 0xe2b15a });
-    const left = new THREE.Mesh(eyeGeo, eyeMat);
-    const right = new THREE.Mesh(eyeGeo, eyeMat);
-    left.position.set(-0.16, 0.18, 0.46);
-    right.position.set(0.16, 0.18, 0.46);
-    mesh.add(left);
-    mesh.add(right);
+    mesh.scale.set(scale, scale, scale);
     const held = weaponMesh(spec.kind);
-    mesh.add(held);
+    const arm = mesh.userData.rig.arm;
+    held.position.set(0.05, -0.28, 0.12);
+    arm.add(held);
     const arc = new THREE.Mesh(
       new THREE.TorusGeometry(Math.max(1.2, spec.reach), 0.08, 4, 20, 1.8),
       new THREE.MeshBasicMaterial({ color: 0xff4455 })
@@ -102,14 +173,16 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
     arc.rotation.x = Math.PI / 2;
     arc.position.set(0, 0.02, 0.2);
     arc.visible = false;
+    arc.userData.gameplay = true;
     mesh.add(arc);
     const rimMat = new THREE.MeshBasicMaterial({ color: 0xff4455, transparent: true, opacity: 0.85 });
     const rim = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.045, 6, 20), rimMat);
     rim.rotation.x = Math.PI / 2;
     rim.position.y = 0.02;
     rim.visible = false;
+    rim.userData.gameplay = true;
     mesh.add(rim);
-    const pos = new THREE.Vector3(x, 0.78, z);
+    const pos = new THREE.Vector3(x, 0, z);
     mesh.position.copy(pos);
     const facing = Math.atan2(knight.x - x, knight.z - z);
     mesh.rotation.y = facing;
@@ -125,7 +198,9 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
         pips.add(pip);
       }
       mesh.add(pips);
+      pips.userData.gameplay = true;
     }
+    if (hooks.dressSpirit) hooks.dressSpirit(mesh, spec.kind);
     scene.add(mesh);
     spirits.push({
       id: nextId++,
@@ -212,6 +287,25 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
     spirit.mat.emissiveIntensity = 0.45;
   }
 
+  function poseSpirit(spirit, stepping) {
+    const rig = spirit.mesh.userData.rig;
+    if (!rig) return;
+    const phase = performance.now() / 280 + spirit.id;
+    const step = stepping ? Math.sin(phase) : Math.sin(phase * 0.35) * 0.12;
+    rig.legL.rotation.x = step * 0.75;
+    rig.legR.rotation.x = -step * 0.75;
+    rig.legL.userData.knee.rotation.x = Math.max(0, -step) * 0.9;
+    rig.legR.userData.knee.rotation.x = Math.max(0, step) * 0.9;
+    const wind = spirit.windup > 0 ? 1 - spirit.windup / Math.max(0.2, level.meleeWindupSec) : 0;
+    const swing = spirit.swing > 0 ? 1 - spirit.swing / SWING_DUR : 0;
+    if (wind > 0) rig.arm.rotation.x = -0.35 - wind * 1.15;
+    else if (swing > 0) rig.arm.rotation.x = -1.5 + Math.sin(Math.min(1, swing) * Math.PI) * 1.7;
+    else rig.arm.rotation.x = 0.15 - step * 0.35;
+    rig.spine.rotation.x = spirit.stagger > 0 ? 0.5 : Math.sin(phase * 0.4) * 0.04;
+    rig.spine.position.y = stepping ? Math.abs(step) * 0.04 : Math.sin(phase * 0.4) * 0.015;
+    if (rig.cloak) rig.cloak.rotation.x = 0.25 + (stepping ? step * 0.2 : Math.sin(phase * 0.3) * 0.08);
+  }
+
   function update(dt) {
     const knight = hooks.knight();
     const speed = level.meleeMoveSpeed;
@@ -220,6 +314,7 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       if (spirit.guarded > 0) spirit.guarded = Math.max(0, spirit.guarded - dt);
       if (spirit.stagger > 0) {
         spirit.stagger -= dt;
+        poseSpirit(spirit, false);
         spirit.mesh.position.copy(spirit.pos);
         spirit.mesh.rotation.y = spirit.facing;
         continue;
@@ -281,6 +376,14 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
         spirit.arc.visible = false;
         spirit.rim.visible = false;
         spirit.held.rotation.y = 0.35;
+      }
+      poseSpirit(spirit, !busy && dist > spirit.reach * 0.92);
+      const actor = spirit.mesh.userData.actor;
+      if (actor) {
+        const stepping = !busy && dist > spirit.reach * 0.92;
+        const clip = spirit.stagger > 0 ? "Hit_A" : (spirit.swing > 0 || spirit.windup > 0) ? "1H_Melee_Attack_Slice_Horizontal" : stepping ? "Walking_A" : "Idle";
+        actor.play(clip, 0.12);
+        actor.tick(dt);
       }
       spirit.mesh.position.copy(spirit.pos);
     }
