@@ -115,7 +115,8 @@
   </div>
   <a id="begin" href="../noah/">Begin</a>
 </div>
-<script>
+<script type="module">
+import { drawRiggedKnight, drawWalkingPerson } from "../knight-draw.js";
 const app = document.getElementById("app");
 const view = document.getElementById("view");
 const say = document.getElementById("say");
@@ -221,222 +222,25 @@ function tree(x, ground, s, leaf) {
   disk(x - 26 * s, ground - 86 * s, 26 * s, 22 * s, "#245833");
   disk(x + 24 * s, ground - 90 * s, 24 * s, 20 * s, "#3d7a48");
 }
-function star4(x, y, r) {
-  ctx.beginPath();
-  ctx.moveTo(x, y - r);
-  ctx.lineTo(x + r * 0.28, y - r * 0.28);
-  ctx.lineTo(x + r, y);
-  ctx.lineTo(x + r * 0.28, y + r * 0.28);
-  ctx.lineTo(x, y + r);
-  ctx.lineTo(x - r * 0.28, y + r * 0.28);
-  ctx.lineTo(x - r, y);
-  ctx.lineTo(x - r * 0.28, y - r * 0.28);
-  ctx.closePath();
-}
-
 function drawPerson(x, y, h, o, phase) {
-  const u = h / 120;
-  const bob = Math.abs(Math.sin(phase || 0)) * 3 * u;
-  ctx.save();
-  ctx.translate(x, y - bob);
-  disk(0, 2, 16 * u, 5 * u, "rgba(30,20,10,0.28)");
-  ctx.fillStyle = o.robe || "#c4a574";
-  ctx.beginPath();
-  ctx.moveTo(-17 * u, -78 * u);
-  ctx.quadraticCurveTo(-22 * u, -36 * u, -15 * u, -2 * u);
-  ctx.lineTo(15 * u, -2 * u);
-  ctx.quadraticCurveTo(22 * u, -36 * u, 17 * u, -78 * u);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle = o.robe || "#c4a574";
-  ctx.fillRect(-26 * u, -70 * u, 12 * u, 32 * u);
-  ctx.fillRect(14 * u, -70 * u, 12 * u, 32 * u);
-  ctx.fillStyle = "#f0c9a0";
-  ctx.beginPath();
-  ctx.arc(-20 * u, -38 * u, 4 * u, 0, Math.PI * 2);
-  ctx.arc(20 * u, -38 * u, 4 * u, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(0, -92 * u, 13 * u, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = o.hair || "#5c3b28";
-  ctx.beginPath();
-  ctx.arc(0, -97 * u, 14 * u, Math.PI, 0);
-  ctx.fill();
-  if (o.long) {
-    ctx.fillRect(-12 * u, -96 * u, 7 * u, 30 * u);
-    ctx.fillRect(6 * u, -94 * u, 7 * u, 24 * u);
+  drawWalkingPerson(ctx, x, y, h, o, phase || 0);
+  if (o.fruit) {
+    const u = h / 120;
+    const bob = Math.abs(Math.sin(phase || 0)) * 3 * u;
+    orb(x - 18 * u, y - bob - 46 * u - (o.lift || 0) * 28 * u, 11 * u);
   }
-  if (o.beard) {
-    ctx.beginPath();
-    ctx.ellipse(0, -82 * u, 8 * u, 11 * u, 0, 0, Math.PI);
-    ctx.fill();
-  }
-  disk(-4.5 * u, -94 * u, 1.3 * u, 1.5 * u, "#2a2118");
-  disk(4.5 * u, -94 * u, 1.3 * u, 1.5 * u, "#2a2118");
-  if (o.fruit) orb(-18 * u, -46 * u - (o.lift || 0) * 28 * u, 11 * u);
-  ctx.restore();
 }
 
-function drawStandKnight(x, y, h, ready, t) {
-  const u = h / 220;
-  const flap = Math.sin(t * 1.3) * 5 * u;
-  ctx.save();
-  ctx.translate(x, y);
-  disk(0, 4, 28 * u, 8 * u, "rgba(20,14,10,0.35)");
-  ctx.fillStyle = "#1a4a96";
-  ctx.beginPath();
-  ctx.moveTo(-24 * u, -168 * u);
-  ctx.quadraticCurveTo(-72 * u - flap, -100 * u, -46 * u - flap, -8 * u);
-  ctx.lineTo(46 * u + flap, -8 * u);
-  ctx.quadraticCurveTo(70 * u + flap, -100 * u, 24 * u, -168 * u);
-  ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = "#e2b54e";
-  ctx.lineWidth = 3 * u;
-  ctx.stroke();
-  ctx.fillStyle = "#b7c2cc";
-  ctx.fillRect(-16 * u, -62 * u, 12 * u, 54 * u);
-  ctx.fillRect(4 * u, -62 * u, 12 * u, 54 * u);
-  ctx.fillStyle = "#6b4a32";
-  ctx.fillRect(-18 * u, -14 * u, 16 * u, 12 * u);
-  ctx.fillRect(2 * u, -14 * u, 16 * u, 12 * u);
-  knightBody(u, t, ready);
-  ctx.restore();
-}
-
-function drawKneelKnight(x, y, h, t) {
-  const u = h / 220;
-  ctx.save();
-  ctx.translate(x, y);
-  disk(8 * u, 6 * u, 46 * u, 10 * u, "rgba(20,14,10,0.35)");
-  ctx.fillStyle = "#1a4a96";
-  ctx.beginPath();
-  ctx.moveTo(-18 * u, -108 * u);
-  ctx.quadraticCurveTo(-86 * u, -62 * u, -52 * u, -2 * u);
-  ctx.quadraticCurveTo(2 * u, 10 * u, 56 * u, 0);
-  ctx.quadraticCurveTo(80 * u, -58 * u, 18 * u, -108 * u);
-  ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = "#e2b54e";
-  ctx.lineWidth = 3 * u;
-  ctx.stroke();
-  ctx.fillStyle = "#c5ced6";
-  ctx.beginPath();
-  ctx.ellipse(-4 * u, -18 * u, 34 * u, 14 * u, 0.08, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.ellipse(30 * u, -10 * u, 16 * u, 11 * u, -0.55, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = "#6b4a32";
-  ctx.beginPath();
-  ctx.ellipse(44 * u, -2 * u, 9 * u, 5.5 * u, -0.2, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.save();
-  ctx.translate(0, 62 * u);
-  knightBody(u, t, 0);
-  ctx.restore();
-  ctx.restore();
-}
-
-function knightBody(u, t, ready) {
-  ctx.fillStyle = "#d5dee6";
-  ctx.beginPath();
-  ctx.moveTo(-26 * u, -168 * u);
-  ctx.lineTo(26 * u, -168 * u);
-  ctx.lineTo(22 * u, -96 * u);
-  ctx.lineTo(-22 * u, -96 * u);
-  ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = "#8b98a4";
-  ctx.lineWidth = 2 * u;
-  ctx.stroke();
-  ctx.fillStyle = "#2458a8";
-  ctx.fillRect(-14 * u, -150 * u, 28 * u, 58 * u);
-  ctx.strokeStyle = "#e2b54e";
-  ctx.strokeRect(-14 * u, -150 * u, 28 * u, 58 * u);
-  const pulse = 0.75 + Math.sin(t * 3) * 0.25;
-  glow(0, -108 * u, 24 * u, "rgba(255,214,110," + pulse + ")", "rgba(255,214,110,0)");
-  ctx.fillStyle = "#f0d078";
-  ctx.fillRect(-18 * u, -114 * u, 36 * u, 10 * u);
-  ctx.fillStyle = "#fff6d0";
-  ctx.beginPath();
-  ctx.arc(0, -109 * u, 5 * u, 0, Math.PI * 2);
-  ctx.fill();
-  disk(-30 * u, -160 * u, 12 * u, 10 * u, "#e7eef3");
-  disk(30 * u, -160 * u, 12 * u, 10 * u, "#e7eef3");
-  const armDrop = (1 - ready) * 26 * u;
-  ctx.fillStyle = "#d5dee6";
-  ctx.fillRect(-40 * u, -158 * u, 12 * u, 36 * u + armDrop);
-  ctx.fillRect(28 * u, -158 * u, 12 * u, 34 * u);
-  ctx.fillStyle = "#f0c9a0";
-  ctx.beginPath();
-  ctx.arc(-34 * u, -120 * u + armDrop, 5 * u, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(0, -186 * u, 18 * u, 0, Math.PI * 2);
-  ctx.fill();
-  disk(-11 * u, -196 * u, 9 * u, 7 * u, "#d5dee8");
-  disk(11 * u, -196 * u, 8 * u, 6.5 * u, "#c5d0dc");
-  disk(0, -202 * u, 12 * u, 8 * u, "#e7eef4");
-  disk(-5 * u, -210 * u, 7 * u, 5 * u, "#f4f7fb");
-  disk(7 * u, -208 * u, 6 * u, 4.5 * u, "#f7fafc");
-  disk(-6 * u, -184 * u, 2.3 * u, 2.6 * u, "#2f6fbe");
-  disk(6 * u, -184 * u, 2.3 * u, 2.6 * u, "#2f6fbe");
-  disk(-6 * u, -184 * u, 1 * u, 1.1 * u, "#10243a");
-  disk(6 * u, -184 * u, 1 * u, 1.1 * u, "#10243a");
-  ctx.strokeStyle = "#c9957a";
-  ctx.lineWidth = 1.4 * u;
-  ctx.beginPath();
-  ctx.arc(0, -176 * u, 5 * u, 0.2, Math.PI - 0.2);
-  ctx.stroke();
-  ctx.save();
-  ctx.translate(34 * u, -132 * u);
-  ctx.fillStyle = "#1e4f9a";
-  ctx.beginPath();
-  ctx.moveTo(-16 * u, -22 * u);
-  ctx.lineTo(16 * u, -22 * u);
-  ctx.lineTo(14 * u, 8 * u);
-  ctx.quadraticCurveTo(0, 28 * u, -14 * u, 8 * u);
-  ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = "#e8c56a";
-  ctx.lineWidth = 3 * u;
-  ctx.stroke();
-  ctx.fillStyle = "#f0d078";
-  star4(0, -4 * u, 10 * u);
-  ctx.fill();
-  ctx.restore();
-  ctx.save();
-  const ang = lerp(Math.PI * 1.12, -0.5, ready);
-  ctx.translate(lerp(-36, -54, ready) * u, lerp(-116, -158, ready) * u + (1 - ready) * 26 * u);
-  ctx.rotate(ang);
-  glow(0, -36 * u, 16 * u, "rgba(255,220,120,0.55)", "rgba(255,220,120,0)");
-  ctx.fillStyle = "#f6e7a8";
-  ctx.fillRect(-3 * u, -78 * u, 6 * u, 62 * u);
-  ctx.fillStyle = "#fff8dc";
-  ctx.fillRect(-1.2 * u, -74 * u, 2.4 * u, 54 * u);
-  ctx.fillStyle = "#e2b54e";
-  ctx.fillRect(-12 * u, -18 * u, 24 * u, 6 * u);
-  ctx.fillRect(-3 * u, -16 * u, 6 * u, 16 * u);
-  ctx.restore();
-}
-
-function drawKnight(x, y, h, kneel, ready, t) {
-  if (kneel > 0.04 && kneel < 0.96) {
-    ctx.save();
-    ctx.globalAlpha *= 1 - kneel;
-    drawStandKnight(x, y, h, ready, t);
-    ctx.restore();
-    ctx.save();
-    ctx.globalAlpha *= kneel;
-    drawKneelKnight(x, y, h, t);
-    ctx.restore();
-  } else if (kneel >= 0.96) {
-    drawKneelKnight(x, y, h, t);
-  } else {
-    drawStandKnight(x, y, h, ready, t);
-  }
+function drawKnight(x, y, h, kneel, ready, time, walk, phase, hurt) {
+  drawRiggedKnight(ctx, x, y, h, {
+    kneel,
+    ready,
+    walk: walk || 0,
+    phase: phase == null ? time * 0.4 : phase,
+    time,
+    facing: 1,
+    hurt: hurt || 0
+  });
 }
 
 function deer(x, y, s, phase) {
@@ -745,31 +549,77 @@ function drawHall(t) {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
   lightShaft(w, h, t);
-  disk(w * 0.18, h * 0.66, 80, 18, "rgba(255,252,246,0.55)");
-  disk(w * 0.72, h * 0.7, 110, 22, "rgba(255,250,242,0.42)");
-  ctx.fillStyle = "#f4efe4";
-  ctx.fillRect(0, h * 0.74, w, h);
-  ctx.strokeStyle = "rgba(176, 148, 96, 0.35)";
-  ctx.lineWidth = 1;
-  for (let y = h * 0.78; y < h; y += 22) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(w, y + 8);
-    ctx.stroke();
+  const floorY = h * 0.7;
+  ctx.fillStyle = "#e4d2b0";
+  ctx.fillRect(0, floorY, w, h);
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 5; col++) {
+      const x = col * (w / 5) + (row % 2) * 10;
+      const y = floorY + row * 26;
+      ctx.fillStyle = (row + col) % 2 === 0 ? "#f6edd8" : "#d8c09a";
+      ctx.fillRect(x + 3, y + 3, w / 5 - 8, 20);
+    }
   }
-  for (const x of [0.14, 0.86]) {
-    ctx.fillStyle = "#fbf7ef";
-    ctx.fillRect(w * x - 16, h * 0.16, 32, h * 0.6);
-    ctx.fillStyle = "#e7d7b0";
-    ctx.fillRect(w * x - 26, h * 0.14, 52, 16);
-    ctx.fillRect(w * x - 26, h * 0.72, 52, 14);
+  for (const spot of [0.3, 0.7]) {
+    ctx.fillStyle = spot < 0.5 ? "#8a3a32" : "#2c5a46";
+    ctx.fillRect(w * spot - 30, h * 0.2, 60, h * 0.34);
+    ctx.strokeStyle = "#f6e7a8";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(w * spot - 22, h * 0.24, 44, h * 0.22);
+    disk(w * spot, h * 0.32, 9, 9, "#f6e7a8");
+  }
+  for (const x of [0.12, 0.88]) {
+    const cx = w * x;
+    ctx.fillStyle = "#f7f1e4";
+    ctx.fillRect(cx - 18, h * 0.1, 36, h * 0.62);
+    ctx.fillStyle = "rgba(176, 140, 88, 0.45)";
+    for (const dx of [-9, 0, 9]) ctx.fillRect(cx + dx, h * 0.14, 2, h * 0.54);
+    ctx.fillStyle = "#e7d3b0";
+    ctx.fillRect(cx - 30, h * 0.08, 60, 16);
+    ctx.fillRect(cx - 30, h * 0.7, 60, 14);
+    ctx.fillStyle = "#8d5a32";
+    ctx.fillRect(cx - 16, h * 0.68, 32, 16);
+    ctx.fillStyle = "#2f6a3e";
+    disk(cx, h * 0.64, 18, 12, "#2f6a3e");
+    disk(cx - 10, h * 0.66, 10, 8, "#3d7a48");
+  }
+  for (const x of [0.28, 0.72]) {
+    ctx.strokeStyle = "#c4a574";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(w * x, h * 0.06);
+    ctx.lineTo(w * x, h * 0.16);
+    ctx.stroke();
+    disk(w * x, h * 0.18, 16, 16, "rgba(255, 214, 120, 0.35)");
+    disk(w * x, h * 0.18, 7, 7, "#ffe08a");
   }
   let ready = 0;
   let kneel = 0;
-  if (t >= 33.4 && t < 36.6) ready = span(t, 33.4, 34.9);
-  else if (t >= 36.6 && t < 40.2) ready = 1 - span(t, 36.6, 37.3);
-  else if (t >= 40.2) kneel = span(t, 40.2, 41.5);
-  drawKnight(w * 0.5, h * 0.92, h * 0.48, kneel, ready, t);
+  let walk = 0;
+  let phase = t * 1.35;
+  let kx = w * 0.5;
+  if (t < 29.6) {
+    const enter = span(t, 26.0, 28.4);
+    kx = lerp(w * -0.05, w * 0.5, enter);
+    walk = enter < 0.98 ? 1 : 1 - span(t, 28.4, 29.1);
+  }
+  if (t >= 33.4 && t < 36.6) ready = span(t, 33.4, 35.2);
+  else if (t >= 36.6 && t < 40.2) ready = 1 - span(t, 36.6, 37.6);
+  else if (t >= 40.2) kneel = span(t, 40.2, 41.6);
+  const hit = t >= 28.65 && t <= 29.4 ? Math.sin(((t - 28.65) / 0.75) * Math.PI) : 0;
+  if (t >= 28.45 && t <= 29.45) {
+    const u = Math.min(1, Math.max(0, (t - 28.45) / 0.55));
+    const bx = lerp(w * 0.22, kx + 28, u);
+    const by = lerp(h * 0.16, h * 0.52, u * u);
+    ctx.save();
+    ctx.translate(bx, by);
+    ctx.rotate(0.5 + u * 1.4);
+    ctx.fillStyle = "#6b4428";
+    ctx.fillRect(-5, -26, 10, 52);
+    disk(0, -28, 14, 9, "#2f6a3e");
+    ctx.restore();
+  }
+  drawKnight(kx, h * 0.92, h * 0.48, kneel, ready, t, walk, phase, hit);
 }
 function drawEat(t) {
   skyFill("#f6e2b8", "#d7ecff");
@@ -922,7 +772,7 @@ function drawCall(t) {
   ctx.lineTo(W * 0.96, H * 0.76);
   ctx.stroke();
   const rise = span(t, 69.6, 71.4);
-  drawKnight(W * 0.42, H * 0.9, H * 0.5, 1 - rise, rise * 0.25, t);
+  drawKnight(W * 0.42, H * 0.9, H * 0.5, 1 - rise, rise, t);
 }
 function drawDoor(t) {
   skyFill("#1a120e", "#3a2a22");
@@ -958,6 +808,10 @@ const scenes = [
 let W = 390;
 let H = 844;
 let t = 0;
+const jumpQuery = new URLSearchParams(location.search);
+const jumpAt = Number(jumpQuery.get("at"));
+const holdStill = jumpQuery.get("still") === "1";
+if (Number.isFinite(jumpAt) && jumpAt > 0) t = jumpAt;
 let ended = false;
 let endAge = 0;
 let last = performance.now();
@@ -1027,17 +881,22 @@ function finish() {
   setTimeout(() => { location.href = "../noah/"; }, 12000);
 }
 
+let stillFrames = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  if (!ended) {
+  if (!ended && !holdStill) {
     t += dt;
     if (t >= END) finish();
-  } else {
+  } else if (ended) {
     endAge += dt;
   }
   paint();
   words();
+  if (holdStill) {
+    stillFrames += 1;
+    if (stillFrames > 6) return;
+  }
   requestAnimationFrame(frame);
 }
 
