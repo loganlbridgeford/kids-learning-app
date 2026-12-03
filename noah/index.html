@@ -96,7 +96,8 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
   }
 }
 </script>
@@ -131,6 +132,7 @@ import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight
 import { mountKnightRig } from "../knight-rig.js";
 import { drawRiggedKnight } from "../knight-draw.js";
 import { makePerson, makeLion as buildLion, makeElephant as buildElephant, makeGiraffe as buildGiraffe, makeSheep as buildSheep, makeBird as buildBird, stepPerson, stepQuadruped, woodMaterial, sandMaterial, makeRock, makeBarrel } from "../cast.js";
+import { loadGltf, createActor, PACK } from "../pack.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"] });
 
@@ -223,6 +225,7 @@ camera.layers.enable(1);
 const swordSwing = createSwordSwing(swordGrp);
 const strikeBuffer = createStrikeBuffer(() => {
   swordSwing.start();
+  knight.userData.swingingUntil = performance.now() + 480;
   swordSlash();
 });
 
@@ -357,7 +360,10 @@ scene.add(moon);
 
 const archerMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 1 });
 const archer = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 0), archerMat);
-archer.scale.set(0.85, 1.5, 0.85);
+archer.scale.set(1, 1, 1);
+archer.material.transparent = true;
+archer.material.opacity = 0;
+archer.material.depthWrite = false;
 scene.add(archer);
 const attackOrigin = new THREE.Vector3();
 const bow = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, 4, 8, Math.PI), new THREE.MeshBasicMaterial({ color: 0x2a2030 }));
@@ -619,7 +625,7 @@ function placeArcher(w) {
     if (dNoah >= LEVEL.archerMinDistance - 0.05 && dArk >= LEVEL.archerMinDistance - 0.05) break;
     dist += 1;
   }
-  archer.position.set(x, 1.15, z);
+  archer.position.set(x, 0, z);
   attackOrigin.set(x - Math.sin(angle) * 0.55, 1.2, z - Math.cos(angle) * 0.55);
   bow.position.set(attackOrigin.x, 1.2, attackOrigin.z);
   archerUp = true;
@@ -871,14 +877,26 @@ function idleWorld(dt, now) {
       a.group.userData.wings[1].rotation.z = -flap;
     }
     if (a.kind === "sheep") a.group.position.y += Math.abs(Math.sin(t * 3 + a.phase)) * 0.04;
-    stepQuadruped(a.group, t, a.phase);
+    if (a.actor) {
+      const clip = a.kind === "bird" ? "walk" : (a.scare > 0.2 ? "run" : "idle");
+      a.actor.play(clip, 0.2);
+      a.actor.tick(dt);
+    } else stepQuadruped(a.group, t, a.phase);
   }
-  stepPerson(noah, t, 0.4);
+  if (noah.userData.actor) {
+    noah.userData.actor.play(noahScare > 0.2 ? "Walking_A" : "Idle", 0.2);
+    noah.userData.actor.tick(dt);
+  } else stepPerson(noah, t, 0.4);
+  if (archer.userData.actor) {
+    archer.userData.actor.play(windup ? "1H_Ranged_Aiming" : "Idle", 0.15);
+    archer.userData.actor.tick(dt);
+  }
 }
 const melee = attachShadowMelee(THREE, scene, LEVEL, {
   origin: () => ({ x: noah.position.x, z: noah.position.z }),
   knight: () => ({ x: knightPos.x, z: knightPos.z, yaw }),
   blocks: (pos) => shieldBlocks(pos),
+  dressSpirit,
   onLanded: () => {
     if (knightHp.wound(LEVEL.meleeSwingDamage)) showLose();
   }
@@ -1628,6 +1646,22 @@ function publishView(dt) {
     downed: screen === "lose",
     phase
   });
+  const knightActor = knight.userData.actor;
+  if (knightActor) {
+    const nowMs = performance.now();
+    if (knightHp.hp < (knight.userData.shownHp ?? 100)) knight.userData.hitUntil = nowMs + 420;
+    knight.userData.shownHp = knightHp.hp;
+    const blockingNow = shot ? pose === "block" : blockActive();
+    const swinging = nowMs < (knight.userData.swingingUntil || 0) || (shot && (pose === "wind" || pose === "strike"));
+    let clip = "Idle";
+    if (screen === "lose") clip = "Death_A";
+    else if (nowMs < (knight.userData.hitUntil || 0)) clip = "Hit_A";
+    else if (blockingNow) clip = "Blocking";
+    else if (swinging) clip = "1H_Melee_Attack_Slice_Horizontal";
+    else if (moving) clip = "Walking_A";
+    knightActor.play(clip, 0.1);
+    knightActor.tick(dt || 0.016);
+  }
   if (shot && pose === "wind") swordSwing.at(0.41);
   if (shot && pose === "strike") swordSwing.at(0.58);
   if (shot && knight.userData.pose) {
@@ -1725,8 +1759,108 @@ skipBtn.addEventListener("click", (e) => {
   e.preventDefault();
   if (screen === "open") resetRound();
 });
+function hideMeshes(root) {
+  root.traverse((obj) => {
+    if (obj.isMesh) obj.visible = false;
+  });
+}
+function addProp(gltf, x, y, z, scale, yaw) {
+  const model = gltf.scene.clone(true);
+  model.position.set(x, y, z);
+  model.scale.setScalar(scale);
+  model.rotation.y = yaw || 0;
+  model.traverse((obj) => { if (obj.isMesh) obj.frustumCulled = false; });
+  scene.add(model);
+  return model;
+}
+let spiritGltf = null;
+const pendingSpirits = [];
+function applySpirit(mesh, kind) {
+  mesh.traverse((obj) => {
+    if (!obj.isMesh) return;
+    let keep = false;
+    let parent = obj;
+    while (parent) {
+      if (parent.userData && parent.userData.gameplay) { keep = true; break; }
+      parent = parent.parent;
+    }
+    if (!keep) obj.visible = false;
+  });
+  const key = kind === "club" ? "skeleton-mage" : "skeleton";
+  const actor = createActor(THREE, spiritGltf[key], { scale: 0.5, y: 0 });
+  mesh.add(actor.model);
+  mesh.userData.actor = actor;
+}
+function dressSpirit(mesh, kind) {
+  if (!spiritGltf) {
+    pendingSpirits.push({ mesh, kind });
+    return;
+  }
+  applySpirit(mesh, kind);
+}
+async function dressWorld() {
+  hideMeshes(knight);
+  hideMeshes(noah);
+  hideMeshes(ark);
+  hideMeshes(bow);
+  for (const animal of animals) hideMeshes(animal.group);
+  const keys = ["knight", "mage", "hood", "lion", "elephant", "giraffe", "pig", "parrot", "skeleton", "skeleton-mage", "deck", "barrel", "torch", "home-red", "home-blue", "home-green", "tower", "rockA", "rockC", "rockE", "treeA", "treeB"];
+  const gltf = {};
+  await Promise.all(keys.map(async (key) => { gltf[key] = await loadGltf(PACK[key]); }));
+  const knightActor = createActor(THREE, gltf.knight, { scale: 0.62, y: 0.1 });
+  knight.add(knightActor.model);
+  knight.userData.actor = knightActor;
+  const noahActor = createActor(THREE, gltf.mage, { scale: 0.5, y: 0.09 });
+  noah.add(noahActor.model);
+  noah.userData.actor = noahActor;
+  const archerActor = createActor(THREE, gltf.hood, { scale: 0.58, y: 0.1 });
+  archer.add(archerActor.model);
+  archer.userData.actor = archerActor;
+  const animalKey = { lion: "lion", elephant: "elephant", giraffe: "giraffe", sheep: "pig", bird: "parrot" };
+  const animalScale = { lion: 0.68, elephant: 0.95, giraffe: 1.15, sheep: 0.5, bird: 0.22 };
+  for (const animal of animals) {
+    const actor = createActor(THREE, gltf[animalKey[animal.kind]], { scale: animalScale[animal.kind], yaw: Math.PI / 2 });
+    animal.group.add(actor.model);
+    animal.actor = actor;
+  }
+  const deck = gltf.deck.scene.clone(true);
+  deck.scale.set(1.9, 1, 0.55);
+  deck.position.set(0, 0.22, 0);
+  ark.add(deck);
+  const cabin = gltf["home-red"].scene.clone(true);
+  cabin.scale.setScalar(1.7);
+  cabin.position.set(-2.4, 0.28, 0);
+  ark.add(cabin);
+  const barrel = gltf.barrel.scene.clone(true);
+  barrel.scale.setScalar(0.7);
+  barrel.position.set(2.3, 0.28, 0.35);
+  ark.add(barrel);
+  const torch = gltf.torch.scene.clone(true);
+  torch.scale.setScalar(0.8);
+  torch.position.set(0.4, 0.28, -0.7);
+  ark.add(torch);
+  const props = [
+    ["treeA", -8.5, 0, -4, 4.2, 0.4],
+    ["treeB", 7.2, 0, -6.5, 3.6, 1.2],
+    ["treeA", -6.4, 0, 8.2, 3.4, 0.2],
+    ["treeB", 9.1, 0, 5.5, 4, 2.1],
+    ["rockA", -5.2, 0, -2.4, 7, 0.5],
+    ["rockC", 4.8, 0, -3.6, 8, 1.1],
+    ["rockE", 6.4, 0, 3.2, 6.5, 0.3],
+    ["rockA", -7.8, 0, 2.6, 5.5, 1.7],
+    ["home-blue", -9.2, 0, 6.4, 3.4, 0.6],
+    ["home-green", 8.6, 0, -2.2, 2.8, -0.4],
+    ["tower", 2.4, 0, -9.4, 2.2, 0.2]
+  ];
+  for (const [key, x, y, z, scale, yaw] of props) addProp(gltf[key], x, y, z, scale, yaw);
+  ground.material.color.setHex(0x6d8a45);
+  spiritGltf = { skeleton: gltf.skeleton, "skeleton-mage": gltf["skeleton-mage"] };
+  for (const pending of pendingSpirits) applySpirit(pending.mesh, pending.kind);
+  pendingSpirits.length = 0;
+}
 window.addEventListener("resize", resize);
 resize();
+dressWorld();
 if (skipOpen) resetRound();
 else {
   document.body.className = "cine";
