@@ -4,6 +4,7 @@ import { createSwordSwing } from "./knight-strike.js";
 import { mountKnightRig } from "./knight-rig.js";
 import { attachShadowMelee } from "./shadow-melee.js";
 import { makePerson, makeLion as buildLion, makeHouse, stoneMaterial, stepPerson } from "./cast.js";
+import { loadGltf, createActor, PACK } from "./pack.js";
 
 const PIT = 22;
 const DANIEL_KEEP = 1.35;
@@ -152,6 +153,7 @@ function buildCity(scene) {
     house.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
     house.rotation.y = Math.atan2(-house.position.x, -house.position.z);
     house.scale.setScalar(1.7);
+    house.userData.placeholder = true;
     scene.add(house);
   }
   const stone = stoneMaterial(THREE, 0x7a6858);
@@ -174,6 +176,7 @@ function buildCity(scene) {
     house.position.set(spot[0], 0, spot[1]);
     house.rotation.y = Math.PI;
     house.scale.setScalar(1.8);
+    house.userData.placeholder = true;
     scene.add(house);
   }
 }
@@ -314,8 +317,11 @@ export function createDen(canvas) {
   let phase = "story";
   let viewMode = "story";
 
+  let spiritGltf = null;
+  const pendingSpirits = [];
   const melee = attachShadowMelee(THREE, scene, LEVEL, {
     origin: () => ({ x: 0, z: 0 }),
+    dressSpirit,
     knight: () => ({ x: knight.position.x, z: knight.position.z, yaw }),
     blocks: (pos) => {
       const blocked = blocking && inFront(pos, SHIELD_REACH, SHIELD_ARC);
@@ -637,6 +643,12 @@ export function createDen(canvas) {
   }
 
   function poseLion(lion, lunge) {
+    if (lion.actor) {
+      const clip = lunge > 0.15 ? "gesture-negative" : "idle";
+      lion.actor.play(clip, 0.12);
+      lion.actor.tick(lastDt || 0.016);
+      return;
+    }
     const rig = lion.mesh.userData.rig;
     const step = Math.sin(clock * 2.2 + lion.phase);
     rig.legs.forEach((leg, i) => {
@@ -665,6 +677,20 @@ export function createDen(canvas) {
     });
     if (shot && pose === "wind") swordSwing.at(0.41);
     if (shot && pose === "strike") swordSwing.at(0.58);
+    const actor = knight.userData.actor;
+    if (actor) {
+      const nowMs = performance.now();
+      const movingNow = shot ? pose === "walk" || pose === "wind" || pose === "strike" : moving;
+      const blockingNow = shot ? pose === "block" : blocking;
+      const swinging = nowMs < (knight.userData.swingingUntil || 0) || (shot && (pose === "wind" || pose === "strike"));
+      let clip = "Idle";
+      if (phase === "lose") clip = "Death_A";
+      else if (blockingNow) clip = "Blocking";
+      else if (swinging) clip = "1H_Melee_Attack_Slice_Horizontal";
+      else if (movingNow) clip = "Walking_A";
+      actor.play(clip, 0.1);
+      actor.tick(dt || 0.016);
+    }
   }
 
   function pushOffLions(x, z) {
@@ -728,6 +754,7 @@ export function createDen(canvas) {
     }
     if (input.strike && phase === "fight") {
       swordSwing.start();
+      knight.userData.swingingUntil = performance.now() + 480;
       slash = 0.32;
       swings.push({ x: knight.position.x, z: knight.position.z, yaw, life: 0.36 });
       cutWisps();
@@ -742,10 +769,16 @@ export function createDen(canvas) {
     poseKnight(dt, moving);
 
     const breath = Math.sin(clock * 1.3);
-    daniel.userData.chest.scale.y = 1 + breath * 0.035;
+    if (daniel.userData.chest) daniel.userData.chest.scale.y = 1 + breath * 0.035;
     daniel.rotation.y = Math.atan2(-knight.position.x, -knight.position.z);
-    stepPerson(daniel, clock, 0.4);
-    if (archerUp) stepPerson(archer, clock, 1.2);
+    if (daniel.userData.actor) {
+      daniel.userData.actor.play("Idle", 0.2);
+      daniel.userData.actor.tick(dt);
+    } else stepPerson(daniel, clock, 0.4);
+    if (archer.userData.actor) {
+      archer.userData.actor.play(windup ? "1H_Ranged_Aiming" : "Idle", 0.15);
+      archer.userData.actor.tick(dt);
+    } else if (archerUp) stepPerson(archer, clock, 1.2);
 
     let lionWounds = 0;
     let blocks = 0;
@@ -799,6 +832,8 @@ export function createDen(canvas) {
       lion.mesh.position.set(px, 0, pz);
       lion.shadow.position.set(px, 0.03, pz);
       lion.mesh.rotation.y = Math.atan2(kx - px, kz - pz);
+      const shotPose = new URLSearchParams(location.search).get("pose");
+      if (new URLSearchParams(location.search).get("shot") === "1" && shotPose === "swipe" && lion === lions[0]) lunge = 0.95;
       poseLion(lion, lunge);
 
       if (swordHot && phase === "fight") {
@@ -1017,5 +1052,90 @@ export function createDen(canvas) {
   }
 
   reset();
+  function hideMeshes(root) {
+    root.traverse((obj) => { if (obj.isMesh) obj.visible = false; });
+  }
+  function applySpirit(mesh, kind) {
+    mesh.traverse((obj) => {
+      if (!obj.isMesh) return;
+      let keep = false;
+      let parent = obj;
+      while (parent) {
+        if (parent.userData && parent.userData.gameplay) { keep = true; break; }
+        parent = parent.parent;
+      }
+      if (!keep) obj.visible = false;
+    });
+    const key = kind === "club" ? "skeleton-mage" : "skeleton";
+    const actor = createActor(THREE, spiritGltf[key], { scale: 0.5 });
+    mesh.add(actor.model);
+    mesh.userData.actor = actor;
+  }
+  function dressSpirit(mesh, kind) {
+    if (!spiritGltf) {
+      pendingSpirits.push({ mesh, kind });
+      return;
+    }
+    applySpirit(mesh, kind);
+  }
+  function addProp(gltf, x, y, z, scale, yaw) {
+    const model = gltf.scene.clone(true);
+    model.position.set(x, y, z);
+    model.scale.setScalar(scale);
+    model.rotation.y = yaw || 0;
+    scene.add(model);
+  }
+  async function dressDen() {
+    hideMeshes(knight);
+    hideMeshes(daniel);
+    hideMeshes(archer);
+    for (const lion of lions) hideMeshes(lion.mesh);
+    scene.traverse((obj) => {
+      if (obj.userData && obj.userData.placeholder) hideMeshes(obj);
+    });
+    const keys = ["knight", "mage", "hood", "lion", "skeleton", "skeleton-mage", "home-red", "home-blue", "home-green", "tower", "castle", "rockA", "rockC", "column", "torch", "barrel"];
+    const gltf = {};
+    await Promise.all(keys.map(async (key) => { gltf[key] = await loadGltf(PACK[key]); }));
+    const knightActor = createActor(THREE, gltf.knight, { scale: 0.62, y: 0.1 });
+    knight.add(knightActor.model);
+    knight.userData.actor = knightActor;
+    const danielActor = createActor(THREE, gltf.mage, { scale: 0.5, y: 0.09 });
+    daniel.add(danielActor.model);
+    daniel.userData.actor = danielActor;
+    const archerActor = createActor(THREE, gltf.hood, { scale: 0.58, y: 0.1 });
+    archer.add(archerActor.model);
+    archer.userData.actor = archerActor;
+    for (const lion of lions) {
+      const actor = createActor(THREE, gltf.lion, { scale: 0.78 });
+      lion.mesh.add(actor.model);
+      lion.actor = actor;
+    }
+    const ring = [
+      ["home-red", 8, 0],
+      ["home-blue", 8, 1.2],
+      ["home-green", 8, 2.4],
+      ["tower", 8, 3.5],
+      ["home-red", 8, 4.4],
+      ["home-blue", 8, 5.3],
+      ["castle", 1.35, 0.2]
+    ];
+    ring.forEach(([key, scale, yaw], i) => {
+      const radius = key === "castle" ? 30 : 25.5;
+      const a = key === "castle" ? 0.15 : (i / 6) * Math.PI * 2;
+      addProp(gltf[key], Math.sin(a) * radius, 0, Math.cos(a) * radius, scale, yaw);
+    });
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      addProp(gltf.column, Math.sin(a) * 20.2, 0, Math.cos(a) * 20.2, 1.4, a);
+      addProp(i % 2 ? gltf.rockC : gltf.rockA, Math.sin(a + 0.3) * 16.5, 0, Math.cos(a + 0.3) * 16.5, 6, a);
+    }
+    addProp(gltf.torch, 1.2, 0, 1.4, 1.1, 0);
+    addProp(gltf.barrel, -1.6, 0, 2.2, 0.8, 0.4);
+    spiritGltf = { skeleton: gltf.skeleton, "skeleton-mage": gltf["skeleton-mage"] };
+    for (const pending of pendingSpirits) applySpirit(pending.mesh, pending.kind);
+    pendingSpirits.length = 0;
+  }
+  dressDen();
+
   return { resize, reset, step, render, setPhase, lookStory, snapshot };
 }

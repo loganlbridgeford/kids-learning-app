@@ -173,14 +173,16 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
     arc.rotation.x = Math.PI / 2;
     arc.position.set(0, 0.02, 0.2);
     arc.visible = false;
+    arc.userData.gameplay = true;
     mesh.add(arc);
     const rimMat = new THREE.MeshBasicMaterial({ color: 0xff4455, transparent: true, opacity: 0.85 });
     const rim = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.045, 6, 20), rimMat);
     rim.rotation.x = Math.PI / 2;
     rim.position.y = 0.02;
     rim.visible = false;
+    rim.userData.gameplay = true;
     mesh.add(rim);
-    const pos = new THREE.Vector3(x, 0.58, z);
+    const pos = new THREE.Vector3(x, 0, z);
     mesh.position.copy(pos);
     const facing = Math.atan2(knight.x - x, knight.z - z);
     mesh.rotation.y = facing;
@@ -196,7 +198,9 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
         pips.add(pip);
       }
       mesh.add(pips);
+      pips.userData.gameplay = true;
     }
+    if (hooks.dressSpirit) hooks.dressSpirit(mesh, spec.kind);
     scene.add(mesh);
     spirits.push({
       id: nextId++,
@@ -374,6 +378,13 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
         spirit.held.rotation.y = 0.35;
       }
       poseSpirit(spirit, !busy && dist > spirit.reach * 0.92);
+      const actor = spirit.mesh.userData.actor;
+      if (actor) {
+        const stepping = !busy && dist > spirit.reach * 0.92;
+        const clip = spirit.stagger > 0 ? "Hit_A" : (spirit.swing > 0 || spirit.windup > 0) ? "1H_Melee_Attack_Slice_Horizontal" : stepping ? "Walking_A" : "Idle";
+        actor.play(clip, 0.12);
+        actor.tick(dt);
+      }
       spirit.mesh.position.copy(spirit.pos);
     }
     for (let i = sparks.length - 1; i >= 0; i--) {

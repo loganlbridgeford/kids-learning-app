@@ -270,7 +270,8 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
   }
 }
 </script>
@@ -407,6 +408,7 @@ const art = {
   denFloor: loadArt("parts/den-floor.png"),
   denWall: loadArt("parts/den-wall.png"),
   flagstone: loadArt("parts/flagstone.jpg"),
+  denKey: loadArt("lions-den-key-art.jpg"),
 };
 
 function hudClear() {
@@ -2262,7 +2264,9 @@ function drawStoryArt() {
   }
   const g = storyCtx;
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.drawImage(denCanvas, 0, 0, r.width, r.height);
+  const painted = art.denKey;
+  if (painted.complete && painted.naturalWidth) g.drawImage(painted, 0, 0, r.width, r.height);
+  else g.drawImage(denCanvas, 0, 0, r.width, r.height);
 }
 
 function draw(now) {
