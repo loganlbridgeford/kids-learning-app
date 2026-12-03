@@ -96,7 +96,8 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
   }
 }
 </script>
@@ -128,6 +129,10 @@ import { mountProtectBar } from "../protect-bar.js";
 import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
 import { attachShadowMelee } from "../shadow-melee.js";
 import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
+import { mountKnightRig } from "../knight-rig.js";
+import { drawRiggedKnight } from "../knight-draw.js";
+import { makePerson, makeLion as buildLion, makeElephant as buildElephant, makeGiraffe as buildGiraffe, makeSheep as buildSheep, makeBird as buildBird, stepPerson, stepQuadruped, woodMaterial, sandMaterial, makeRock, makeBarrel } from "../cast.js";
+import { loadGltf, createActor, PACK } from "../pack.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"] });
 
@@ -211,72 +216,22 @@ const camera = new THREE.PerspectiveCamera(68, 1, 0.1, LEVEL.cameraFar);
 const knightPos = new THREE.Vector3(0, 0, -3.3);
 const knight = new THREE.Group();
 scene.add(knight);
-const armor = new THREE.MeshStandardMaterial({ color: 0xc5ced6, roughness: 0.4, metalness: 0.62, emissive: 0x6d7882, emissiveIntensity: 0.42 });
-const capeMat = new THREE.MeshStandardMaterial({ color: 0x1c3f8c, roughness: 0.72, metalness: 0.04, emissive: 0x1a3d86, emissiveIntensity: 0.5, side: THREE.DoubleSide });
-const gold = new THREE.MeshStandardMaterial({ color: 0xd4b15a, roughness: 0.38, metalness: 0.5, emissive: 0x9a7428, emissiveIntensity: 0.55 });
-const skin = new THREE.MeshStandardMaterial({ color: 0xefd0b0, roughness: 0.7, emissive: 0x5c4638, emissiveIntensity: 0.16 });
-const hairMat = new THREE.MeshStandardMaterial({ color: 0xd5dde6, roughness: 0.55, metalness: 0.2, emissive: 0x9aa4b0, emissiveIntensity: 0.35 });
-const swordMat = new THREE.MeshStandardMaterial({ color: 0xf0d078, roughness: 0.3, metalness: 0.6, emissive: 0xffe08a, emissiveIntensity: 0.85 });
-const shieldMat = new THREE.MeshStandardMaterial({ color: 0x1e4f9a, roughness: 0.45, metalness: 0.3, emissive: 0x163e86, emissiveIntensity: 0.4 });
-const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.72, 2, 8), armor);
-body.position.y = 0.78;
-knight.add(body);
-const tabard = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.5, 0.06), capeMat);
-tabard.position.set(0, 0.98, 0.26);
-knight.add(tabard);
-const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), skin);
-head.position.y = 1.42;
-knight.add(head);
-const hair = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), hairMat);
-hair.position.y = 1.56;
-hair.scale.set(1.15, 0.55, 1.05);
-knight.add(hair);
-const cape = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 1.05), capeMat);
-cape.position.set(0, 0.86, -0.22);
-knight.add(cape);
-function trim(w, h, d, x, y, z) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), gold);
-  mesh.position.set(x, y, z);
-  knight.add(mesh);
-}
-trim(0.82, 0.05, 0.04, 0, 1.36, -0.2);
-trim(0.5, 0.045, 0.05, 0, 0.72, 0.28);
-const shieldMesh = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.56, 0.42), shieldMat);
-shieldMesh.position.set(0.34, 0.98, 0.28);
-knight.add(shieldMesh);
-const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.08, 0), gold);
-star.scale.set(1, 1.3, 0.25);
-star.position.set(0.4, 1.02, 0.28);
-knight.add(star);
-const swordGrp = new THREE.Group();
-const blade = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.78, 0.035), swordMat);
-blade.position.y = 0.36;
-swordGrp.add(blade);
-const guard = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.045, 0.05), gold);
-swordGrp.add(guard);
-swordGrp.position.set(-0.34, 0.78, 0.18);
-swordGrp.rotation.z = 0.55;
-knight.add(swordGrp);
+const knightRig = mountKnightRig(THREE, knight);
+const swordGrp = knightRig.swordGrp;
+const shieldMesh = knightRig.shieldMesh;
+const skin = knightRig.skin;
+const gold = knightRig.gold;
+camera.layers.enable(1);
 const swordSwing = createSwordSwing(swordGrp);
 const strikeBuffer = createStrikeBuffer(() => {
   swordSwing.start();
+  knight.userData.swingingUntil = performance.now() + 480;
   swordSlash();
 });
-const fill = new THREE.PointLight(0xfff4e4, 4.5, 2.2, 2);
-fill.position.set(0, 1.5, -0.85);
-fill.layers.set(1);
-knight.add(fill);
-knight.traverse((obj) => { if (obj.isMesh) obj.layers.enable(1); });
-camera.layers.enable(1);
-const belt = new THREE.SpotLight(0xfff0cc, 36, 11.5, BELT_ANGLE, 0.82, 1.5);
-belt.position.set(0, 1.55, 0.2);
-belt.target.position.set(0, 0.02, 4.4);
-knight.add(belt);
-knight.add(belt.target);
 
-const wood = new THREE.MeshStandardMaterial({ color: 0x8d5a32, roughness: 0.88 });
-const woodDark = new THREE.MeshStandardMaterial({ color: 0x5a381f, roughness: 0.92 });
-const plankMat = new THREE.MeshStandardMaterial({ color: 0xc4893a, roughness: 0.8 });
+const wood = woodMaterial(THREE, 0x8d5a32, 1.5);
+const woodDark = woodMaterial(THREE, 0x5a381f, 1.2);
+const plankMat = woodMaterial(THREE, 0xc4893a, 2.2);
 const ark = new THREE.Group();
 scene.add(ark);
 ark.position.set(0, 0, 2.35);
@@ -309,161 +264,42 @@ ark.add(lamp);
 const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 5), new THREE.MeshBasicMaterial({ color: 0xffc98a }));
 bulb.position.copy(lamp.position);
 ark.add(bulb);
+const deck = new THREE.Mesh(new THREE.PlaneGeometry(7.1, 1.9), plankMat);
+deck.rotation.x = -Math.PI / 2;
+deck.position.set(0, 0.36, 0);
+ark.add(deck);
+const rope = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.045, 8, 14), woodDark);
+rope.rotation.x = Math.PI / 2;
+rope.position.set(1.4, 0.42, -0.35);
+ark.add(rope);
+const barrel = makeBarrel(THREE);
+barrel.position.set(-2.1, 0.36, 0.35);
+ark.add(barrel);
+const barrel2 = makeBarrel(THREE);
+barrel2.position.set(-1.55, 0.36, -0.2);
+barrel2.rotation.y = 0.4;
+ark.add(barrel2);
 
-const robeMat = new THREE.MeshStandardMaterial({ color: 0xc4a574, roughness: 0.9 });
-const noah = new THREE.Group();
+const noah = makePerson(THREE, { robe: 0xc4a574, hair: 0xf2f0ea, beard: true, skin: 0xe0b090, sash: 0x6a2e24 });
 scene.add(noah);
-const nbody = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.7, 2, 6), robeMat);
-nbody.position.y = 0.7;
-noah.add(nbody);
-const nhead = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6), skin);
-nhead.position.y = 1.28;
-noah.add(nhead);
-const beard = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 5), new THREE.MeshStandardMaterial({ color: 0xd5d0c8, roughness: 0.8 }));
-beard.position.set(0, 1.16, 0.1);
-beard.scale.set(1, 0.7, 0.6);
-noah.add(beard);
 const hammer = new THREE.Group();
-const hHandle = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.55, 0.05), woodDark);
-hHandle.position.y = 0.2;
+const hHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.48, 8), woodDark);
 hammer.add(hHandle);
-box(hammer, 0.28, 0.08, 0.08, 0, 0.48, 0, woodDark);
-hammer.position.set(0.32, 0.85, 0.1);
-noah.add(hammer);
+const hHead = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.1, 8), woodDark);
+hHead.rotation.z = Math.PI / 2;
+hHead.position.y = 0.26;
+hammer.add(hHead);
+hammer.position.set(0.05, -0.42, 0.06);
+noah.userData.rig.armR.add(hammer);
 noah.position.set(1.7, 0, 0.95);
+noah.rotation.y = Math.PI;
 
 const animals = [];
-function makeLion() {
-  const g = new THREE.Group();
-  const fur = new THREE.MeshStandardMaterial({ color: 0xd0893c, roughness: 0.75 });
-  const mane = new THREE.MeshStandardMaterial({ color: 0x8a4e16, roughness: 0.85 });
-  const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.5, 3, 6), fur);
-  b.rotation.z = Math.PI / 2;
-  b.position.y = 0.38;
-  g.add(b);
-  const h = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6), fur);
-  h.position.set(0.42, 0.5, 0);
-  g.add(h);
-  const m = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 6), mane);
-  m.scale.set(0.85, 0.85, 0.7);
-  m.position.set(0.36, 0.55, 0);
-  g.add(m);
-  const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.45, 4), fur);
-  tail.position.set(-0.42, 0.48, 0);
-  tail.rotation.z = Math.PI / 2.4;
-  g.add(tail);
-  return g;
-}
-function makeElephant() {
-  const g = new THREE.Group();
-  const hide = new THREE.MeshStandardMaterial({ color: 0x9aa0a4, roughness: 0.85 });
-  const b = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 6), hide);
-  b.scale.set(1.25, 0.9, 0.85);
-  b.position.y = 0.55;
-  g.add(b);
-  const h = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), hide);
-  h.position.set(0.48, 0.72, 0);
-  g.add(h);
-  const earL = new THREE.Mesh(new THREE.SphereGeometry(0.2, 6, 5), hide);
-  earL.scale.set(0.35, 1, 0.15);
-  earL.position.set(0.4, 0.78, 0.2);
-  const earR = earL.clone();
-  earR.position.z = -0.2;
-  g.add(earL); g.add(earR);
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.45, 5), hide);
-  trunk.position.set(0.62, 0.48, 0);
-  trunk.rotation.z = 0.7;
-  g.add(trunk);
-  g.userData.trunk = trunk;
-  const tusk = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.22, 4), new THREE.MeshStandardMaterial({ color: 0xf3efe4, roughness: 0.5 }));
-  tusk.position.set(0.58, 0.58, 0.08);
-  tusk.rotation.z = -1.1;
-  const tusk2 = tusk.clone();
-  tusk2.position.z = -0.08;
-  g.add(tusk); g.add(tusk2);
-  for (const z of [-0.18, 0.18]) {
-    for (const x of [-0.2, 0.16]) {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.32, 5), hide);
-      leg.position.set(x, 0.16, z);
-      g.add(leg);
-    }
-  }
-  return g;
-}
-function makeGiraffe() {
-  const g = new THREE.Group();
-  const hide = new THREE.MeshStandardMaterial({ color: 0xe2b15a, roughness: 0.7 });
-  const spot = new THREE.MeshStandardMaterial({ color: 0x6b3e16, roughness: 0.8 });
-  const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.45, 3, 5), hide);
-  b.rotation.z = Math.PI / 2;
-  b.position.y = 0.7;
-  g.add(b);
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 1.15, 6), hide);
-  neck.position.set(0.28, 1.35, 0);
-  neck.rotation.z = 0.15;
-  g.add(neck);
-  const h = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), hide);
-  h.position.set(0.36, 1.95, 0);
-  g.add(h);
-  for (let i = 0; i < 4; i++) {
-    const s = new THREE.Mesh(new THREE.SphereGeometry(0.06, 5, 4), spot);
-    s.position.set(-0.1 + (i % 2) * 0.22, 0.75 + Math.floor(i / 2) * 0.22, 0.12);
-    g.add(s);
-  }
-  for (const x of [-0.18, 0.12]) {
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.7, 4), hide);
-    leg.position.set(x, 0.35, 0.1);
-    const leg2 = leg.clone();
-    leg2.position.z = -0.1;
-    g.add(leg); g.add(leg2);
-  }
-  const oss = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.12, 4), spot);
-  oss.position.set(0.32, 2.08, 0.04);
-  const oss2 = oss.clone();
-  oss2.position.z = -0.04;
-  g.add(oss); g.add(oss2);
-  return g;
-}
-function makeSheep() {
-  const g = new THREE.Group();
-  const wool = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 1 });
-  const face = new THREE.MeshStandardMaterial({ color: 0x2a241c, roughness: 0.8 });
-  const b = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 6), wool);
-  b.position.y = 0.38;
-  g.add(b);
-  const b2 = new THREE.Mesh(new THREE.SphereGeometry(0.18, 6, 5), wool);
-  b2.position.set(-0.16, 0.42, 0);
-  g.add(b2);
-  const h = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 5), face);
-  h.position.set(0.22, 0.42, 0);
-  g.add(h);
-  for (const x of [-0.1, 0.08]) {
-    for (const z of [-0.08, 0.08]) {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.16, 4), face);
-      leg.position.set(x, 0.08, z);
-      g.add(leg);
-    }
-  }
-  return g;
-}
-function makeBird() {
-  const g = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({ color: 0xd8e4ea, roughness: 0.6, side: THREE.DoubleSide });
-  const b = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 5), mat);
-  b.scale.set(1.4, 0.8, 0.8);
-  g.add(b);
-  const wing = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.12), mat);
-  wing.position.set(0, 0.02, 0.08);
-  const wing2 = wing.clone();
-  wing2.position.z = -0.08;
-  g.add(wing); g.add(wing2);
-  g.userData.wings = [wing, wing2];
-  const beak = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.1, 4), new THREE.MeshStandardMaterial({ color: 0xe2b15a }));
-  beak.rotation.z = -Math.PI / 2;
-  beak.position.x = 0.16;
-  g.add(beak);
-  return g;
-}
+function makeLion() { return buildLion(THREE); }
+function makeElephant() { return buildElephant(THREE); }
+function makeGiraffe() { return buildGiraffe(THREE); }
+function makeSheep() { return buildSheep(THREE); }
+function makeBird() { return buildBird(THREE); }
 const roster = [
   ["lion", -3.6, 0.5, 0],
   ["lion", -4.55, 1.25, 0],
@@ -485,12 +321,37 @@ roster.forEach((row, i) => {
   animals.push({ kind: row[0], group, hx: row[1], hy: row[3], hz: row[2], scare: 0, awayX: 0, awayZ: 0, phase: i * 0.7 });
 });
 
-const ground = new THREE.Mesh(
-  new THREE.CircleGeometry(LEVEL.arenaRadius, 28),
-  new THREE.MeshStandardMaterial({ color: 0x243024, roughness: 1 })
-);
+const groundGeo = new THREE.CircleGeometry(LEVEL.arenaRadius, 64);
+const groundPos = groundGeo.attributes.position;
+for (let i = 0; i < groundPos.count; i++) {
+  const x = groundPos.getX(i);
+  const y = groundPos.getY(i);
+  const r = Math.hypot(x, y);
+  const edge = Math.min(1, Math.max(0, (r - 5.5) / 7));
+  const h = Math.sin(x * 0.42) * Math.cos(y * 0.31) * 0.42 * (0.15 + edge);
+  groundPos.setZ(i, h);
+}
+groundGeo.computeVertexNormals();
+const ground = new THREE.Mesh(groundGeo, sandMaterial(THREE, false));
 ground.rotation.x = -Math.PI / 2;
 scene.add(ground);
+const grass = matteGrass();
+for (let i = 0; i < 28; i++) {
+  const a = (i / 28) * Math.PI * 2;
+  const r = 7.2 + (i % 4) * 0.7;
+  const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.42 + (i % 3) * 0.12, 5), grass);
+  tuft.position.set(Math.cos(a) * r, 0.18, Math.sin(a) * r);
+  tuft.rotation.z = (i % 2 === 0 ? 0.2 : -0.15);
+  scene.add(tuft);
+}
+function matteGrass() {
+  return new THREE.MeshStandardMaterial({ color: 0x3d6a32, roughness: 0.9 });
+}
+for (const spot of [[-6.2, 1.4, 1.3], [6.4, -1.2, 0.9], [-2.8, -4.6, 0.7], [3.2, 5.1, 1.1], [7.1, 3.4, 0.6], [-8.2, -2.4, 1.6], [8.4, 2.2, 1.4], [0.4, -7.6, 1.2]]) {
+  const rock = makeRock(THREE, spot[2]);
+  rock.position.set(spot[0], 0, spot[1]);
+  scene.add(rock);
+}
 scene.add(new THREE.HemisphereLight(0x6a7388, 0x12140c, 0.38));
 scene.add(new THREE.AmbientLight(0x1a2030, 0.18));
 const moon = new THREE.DirectionalLight(0xb7c4de, 0.28);
@@ -499,7 +360,10 @@ scene.add(moon);
 
 const archerMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 1 });
 const archer = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 0), archerMat);
-archer.scale.set(0.85, 1.5, 0.85);
+archer.scale.set(1, 1, 1);
+archer.material.transparent = true;
+archer.material.opacity = 0;
+archer.material.depthWrite = false;
 scene.add(archer);
 const attackOrigin = new THREE.Vector3();
 const bow = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, 4, 8, Math.PI), new THREE.MeshBasicMaterial({ color: 0x2a2030 }));
@@ -761,7 +625,7 @@ function placeArcher(w) {
     if (dNoah >= LEVEL.archerMinDistance - 0.05 && dArk >= LEVEL.archerMinDistance - 0.05) break;
     dist += 1;
   }
-  archer.position.set(x, 1.15, z);
+  archer.position.set(x, 0, z);
   attackOrigin.set(x - Math.sin(angle) * 0.55, 1.2, z - Math.cos(angle) * 0.55);
   bow.position.set(attackOrigin.x, 1.2, attackOrigin.z);
   archerUp = true;
@@ -994,7 +858,7 @@ function moveArrows(dt) {
   }
 }
 function idleWorld(dt, now) {
-  const t = now * 0.001;
+  const t = params.get("shot") === "1" && params.get("ph") != null ? Number(params.get("ph")) : now * 0.001;
   hammer.rotation.z = -0.5 + Math.sin(t * 7) * (noahScare > 0.2 ? 0.15 : 0.85);
   noahScare = Math.max(0, noahScare - dt * 1.6);
   noah.position.z = noahHome.z - noahScare * 0.28;
@@ -1013,12 +877,26 @@ function idleWorld(dt, now) {
       a.group.userData.wings[1].rotation.z = -flap;
     }
     if (a.kind === "sheep") a.group.position.y += Math.abs(Math.sin(t * 3 + a.phase)) * 0.04;
+    if (a.actor) {
+      const clip = a.kind === "bird" ? "walk" : (a.scare > 0.2 ? "run" : "idle");
+      a.actor.play(clip, 0.2);
+      a.actor.tick(dt);
+    } else stepQuadruped(a.group, t, a.phase);
+  }
+  if (noah.userData.actor) {
+    noah.userData.actor.play(noahScare > 0.2 ? "Walking_A" : "Idle", 0.2);
+    noah.userData.actor.tick(dt);
+  } else stepPerson(noah, t, 0.4);
+  if (archer.userData.actor) {
+    archer.userData.actor.play(windup ? "1H_Ranged_Aiming" : "Idle", 0.15);
+    archer.userData.actor.tick(dt);
   }
 }
 const melee = attachShadowMelee(THREE, scene, LEVEL, {
   origin: () => ({ x: noah.position.x, z: noah.position.z }),
   knight: () => ({ x: knightPos.x, z: knightPos.z, yaw }),
   blocks: (pos) => shieldBlocks(pos),
+  dressSpirit,
   onLanded: () => {
     if (knightHp.wound(LEVEL.meleeSwingDamage)) showLose();
   }
@@ -1142,6 +1020,31 @@ function placeCamera(dt) {
   camZ += (tz - camZ) * follow;
   camera.position.set(camX, height, camZ);
   camera.lookAt(knightPos.x + fx * LEVEL.cameraLookAhead, 0.7, knightPos.z + fz * LEVEL.cameraLookAhead);
+  if (params.get("shot") === "1" && params.get("pose") === "cast") {
+    camera.position.set(5.4, 2.6, 6.2);
+    camera.lookAt(0.2, 0.9, 2.4);
+    return;
+  }
+  if (params.get("shot") === "1" && params.get("pose") === "noah") {
+    camera.position.set(1.7, 1.5, -1.5);
+    camera.lookAt(1.7, 1.28, 0.95);
+    return;
+  }
+  if (params.get("shot") === "1" && params.get("pose") === "herd") {
+    camera.position.set(-1.15, 1.05, 0.55);
+    camera.lookAt(-2.7, 0.95, 0.5);
+    return;
+  }
+  if (params.get("shot") === "1" && params.get("cam") !== "game") {
+    const fx = Math.sin(yaw);
+    const fz = Math.cos(yaw);
+    const rx = Math.cos(yaw);
+    const rz = -Math.sin(yaw);
+    const poseName = params.get("pose");
+    const ahead = poseName === "strike" || poseName === "block" ? 2.3 : poseName === "wind" ? 0.25 : 1.1;
+    camera.position.set(knightPos.x - rx * 2.3 + fx * ahead, 1.35, knightPos.z - rz * 2.3 + fz * ahead);
+    camera.lookAt(knightPos.x, 0.85, knightPos.z);
+  }
 }
 function groundAxes() {
   camera.updateMatrixWorld();
@@ -1594,82 +1497,14 @@ function lightShaft(w, h, t) {
   c2.fill();
 }
 function drawKnightFigure(x, y, h, kneel) {
-  const u = h / 260;
-  const k = Math.max(0, Math.min(1, kneel));
-  const drop = k * 36 * u;
-  c2.save();
-  c2.translate(x, y + k * 18);
-  c2.fillStyle = "#1c3f8c";
-  c2.beginPath();
-  c2.moveTo(-16 * u, -88 * u + drop);
-  c2.quadraticCurveTo((-46 - k * 10) * u, -30 * u + drop * 0.35, (-30 - k * 8) * u, -4 * u);
-  c2.lineTo((30 + k * 8) * u, -4 * u);
-  c2.quadraticCurveTo((46 + k * 10) * u, -30 * u + drop * 0.35, 16 * u, -88 * u + drop);
-  c2.fill();
-  c2.strokeStyle = "#e2b54e";
-  c2.lineWidth = 2;
-  c2.stroke();
-  c2.fillStyle = "#c4a574";
-  if (k < 0.45) {
-    c2.fillRect(-10 * u, -26 * u, 8 * u, 26 * u);
-    c2.fillRect(3 * u, -26 * u, 8 * u, 26 * u);
-  } else {
-    c2.fillRect(6 * u, -12 * u, 16 * u, 8 * u);
-  }
-  c2.fillStyle = "#d5dee6";
-  c2.fillRect(-13 * u, -72 * u + drop, 26 * u, 46 * u);
-  c2.fillStyle = "#1e4f9a";
-  c2.fillRect(-8 * u, -66 * u + drop, 16 * u, 26 * u);
-  c2.fillStyle = "rgba(255, 231, 160, 0.85)";
-  c2.fillRect(-16 * u, -42 * u + drop, 32 * u, 8 * u);
-  c2.fillStyle = "#f0d078";
-  c2.fillRect(-13 * u, -40 * u + drop, 26 * u, 4 * u);
-  c2.fillStyle = "#2a5caa";
-  c2.beginPath();
-  c2.moveTo(-28 * u, -66 * u + drop);
-  c2.lineTo(-16 * u, -66 * u + drop);
-  c2.lineTo(-16 * u, -46 * u + drop);
-  c2.lineTo(-22 * u, -38 * u + drop);
-  c2.lineTo(-28 * u, -46 * u + drop);
-  c2.closePath();
-  c2.fill();
-  c2.fillStyle = "#e2b54e";
-  c2.beginPath();
-  c2.moveTo(-22 * u, -58 * u + drop);
-  c2.lineTo(-20 * u, -52 * u + drop);
-  c2.lineTo(-22 * u, -46 * u + drop);
-  c2.lineTo(-24 * u, -52 * u + drop);
-  c2.fill();
-  if (k >= 0.45) {
-    c2.fillStyle = "#d5dee6";
-    c2.beginPath();
-    c2.ellipse(-16 * u, -6 * u, 13 * u, 7 * u, 0, 0, Math.PI * 2);
-    c2.fill();
-    c2.strokeStyle = "#e2b54e";
-    c2.lineWidth = 2;
-    c2.stroke();
-  }
-  c2.fillStyle = "#f0c9a0";
-  c2.beginPath();
-  c2.arc(0, -90 * u + drop, 13 * u, 0, Math.PI * 2);
-  c2.fill();
-  c2.fillStyle = "#e7eef4";
-  c2.beginPath();
-  c2.arc(0, -94 * u + drop, 13 * u, Math.PI, 0);
-  c2.fill();
-  disk(-4.5 * u, -90 * u + drop, 1.8 * u, 2 * u, "#2f6fbe");
-  disk(4.5 * u, -90 * u + drop, 1.8 * u, 2 * u, "#2f6fbe");
-  c2.save();
-  c2.translate(22 * u, -34 * u + drop);
-  c2.rotate(0.35 + k * 0.85);
-  c2.fillStyle = "rgba(255, 231, 160, 0.55)";
-  c2.fillRect(-5 * u, -36 * u, 10 * u, 34 * u);
-  c2.fillStyle = "#ffe7a0";
-  c2.fillRect(-2 * u, -34 * u, 4 * u, 32 * u);
-  c2.fillStyle = "#e2b54e";
-  c2.fillRect(-5 * u, -4 * u, 10 * u, 3 * u);
-  c2.restore();
-  c2.restore();
+  drawRiggedKnight(c2, x, y, h, {
+    kneel,
+    ready: 0,
+    time: performance.now() / 1000,
+    walk: 0,
+    phase: performance.now() / 900,
+    facing: 1
+  });
 }
 function drawOpen(t) {
   const w = window.innerWidth;
@@ -1795,15 +1630,64 @@ function drawVictory(t) {
   }
 }
 
-function publishView() {
+function publishView(dt) {
   knight.position.copy(knightPos);
   knight.rotation.y = yaw;
-  shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
+  const shot = params.get("shot") === "1";
+  const pose = params.get("pose") || "walk";
+  const moving = shot ? pose !== "block" && pose !== "idle" : velX * velX + velZ * velZ > 0.05;
+  let phase = null;
+  if (shot && pose === "walk") phase = Number(params.get("until") || 1000) / 620;
+  if (shot && (pose === "wind" || pose === "strike")) phase = pose === "wind" ? 0.35 : 0.72;
+  knightRig.update(dt || 0.016, {
+    moving,
+    blocking: shot ? pose === "block" : blockActive(),
+    hp: knightHp.hp,
+    downed: screen === "lose",
+    phase
+  });
+  const knightActor = knight.userData.actor;
+  if (knightActor) {
+    const nowMs = performance.now();
+    if (knightHp.hp < (knight.userData.shownHp ?? 100)) knight.userData.hitUntil = nowMs + 420;
+    knight.userData.shownHp = knightHp.hp;
+    const blockingNow = shot ? pose === "block" : blockActive();
+    const swinging = nowMs < (knight.userData.swingingUntil || 0) || (shot && (pose === "wind" || pose === "strike"));
+    let clip = "Idle";
+    if (screen === "lose") clip = "Death_A";
+    else if (nowMs < (knight.userData.hitUntil || 0)) clip = "Hit_A";
+    else if (blockingNow) clip = "Blocking";
+    else if (swinging) clip = "1H_Melee_Attack_Slice_Horizontal";
+    else if (moving) clip = "Walking_A";
+    knightActor.play(clip, 0.1);
+    knightActor.tick(dt || 0.016);
+  }
+  if (shot && pose === "wind") swordSwing.at(0.41);
+  if (shot && pose === "strike") swordSwing.at(0.58);
+  if (shot && knight.userData.pose) {
+    knight.userData.pose.sx = swordGrp.rotation.x;
+    knight.userData.pose.sz = swordGrp.rotation.z;
+  }
 }
 let last = performance.now();
+let shotStart = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  if (params.get("shot") === "1" && screen === "fight") {
+    if (!shotStart) shotStart = now;
+    const shotT = now - shotStart;
+    const pose = params.get("pose") || "walk";
+    const until = Number(params.get("until") || 1100);
+    if (pose === "walk" || pose === "strike" || pose === "wind") pub.seek(8, -1);
+    else stick.thrust = 0;
+    const swingAt = pose === "wind" ? until - 200 : until - 340;
+    if ((pose === "strike" || pose === "wind") && shotT > swingAt && shotT < swingAt + 60) strikeBuffer.press();
+    if (pose === "block") {
+      blocking = true;
+      blockUntil = elapsed + 8;
+    }
+  }
   if (screen === "open") {
     cineT += dt;
     drawOpen(cineT);
@@ -1829,13 +1713,15 @@ function frame(now) {
     updateFight(dt, now);
   }
   if (screen === "fight" || screen === "lose") {
-    publishView();
+    publishView(dt);
     placeCamera(dt);
     renderer.render(scene, camera);
     drawFx();
   }
   publish();
-  requestAnimationFrame(frame);
+  const until = Number(params.get("until") || 1100);
+  const shotT = shotStart ? now - shotStart : 0;
+  if (!(params.get("shot") === "1" && shotStart && shotT > until)) requestAnimationFrame(frame);
 }
 
 stickEl.addEventListener("pointerdown", onStickDown);
@@ -1873,8 +1759,108 @@ skipBtn.addEventListener("click", (e) => {
   e.preventDefault();
   if (screen === "open") resetRound();
 });
+function hideMeshes(root) {
+  root.traverse((obj) => {
+    if (obj.isMesh) obj.visible = false;
+  });
+}
+function addProp(gltf, x, y, z, scale, yaw) {
+  const model = gltf.scene.clone(true);
+  model.position.set(x, y, z);
+  model.scale.setScalar(scale);
+  model.rotation.y = yaw || 0;
+  model.traverse((obj) => { if (obj.isMesh) obj.frustumCulled = false; });
+  scene.add(model);
+  return model;
+}
+let spiritGltf = null;
+const pendingSpirits = [];
+function applySpirit(mesh, kind) {
+  mesh.traverse((obj) => {
+    if (!obj.isMesh) return;
+    let keep = false;
+    let parent = obj;
+    while (parent) {
+      if (parent.userData && parent.userData.gameplay) { keep = true; break; }
+      parent = parent.parent;
+    }
+    if (!keep) obj.visible = false;
+  });
+  const key = kind === "club" ? "skeleton-mage" : "skeleton";
+  const actor = createActor(THREE, spiritGltf[key], { scale: 0.5, y: 0 });
+  mesh.add(actor.model);
+  mesh.userData.actor = actor;
+}
+function dressSpirit(mesh, kind) {
+  if (!spiritGltf) {
+    pendingSpirits.push({ mesh, kind });
+    return;
+  }
+  applySpirit(mesh, kind);
+}
+async function dressWorld() {
+  hideMeshes(knight);
+  hideMeshes(noah);
+  hideMeshes(ark);
+  hideMeshes(bow);
+  for (const animal of animals) hideMeshes(animal.group);
+  const keys = ["knight", "mage", "hood", "lion", "elephant", "giraffe", "pig", "parrot", "skeleton", "skeleton-mage", "deck", "barrel", "torch", "home-red", "home-blue", "home-green", "tower", "rockA", "rockC", "rockE", "treeA", "treeB"];
+  const gltf = {};
+  await Promise.all(keys.map(async (key) => { gltf[key] = await loadGltf(PACK[key]); }));
+  const knightActor = createActor(THREE, gltf.knight, { scale: 0.62, y: 0.1 });
+  knight.add(knightActor.model);
+  knight.userData.actor = knightActor;
+  const noahActor = createActor(THREE, gltf.mage, { scale: 0.5, y: 0.09 });
+  noah.add(noahActor.model);
+  noah.userData.actor = noahActor;
+  const archerActor = createActor(THREE, gltf.hood, { scale: 0.58, y: 0.1 });
+  archer.add(archerActor.model);
+  archer.userData.actor = archerActor;
+  const animalKey = { lion: "lion", elephant: "elephant", giraffe: "giraffe", sheep: "pig", bird: "parrot" };
+  const animalScale = { lion: 0.68, elephant: 0.95, giraffe: 1.15, sheep: 0.5, bird: 0.22 };
+  for (const animal of animals) {
+    const actor = createActor(THREE, gltf[animalKey[animal.kind]], { scale: animalScale[animal.kind], yaw: Math.PI / 2 });
+    animal.group.add(actor.model);
+    animal.actor = actor;
+  }
+  const deck = gltf.deck.scene.clone(true);
+  deck.scale.set(1.9, 1, 0.55);
+  deck.position.set(0, 0.22, 0);
+  ark.add(deck);
+  const cabin = gltf["home-red"].scene.clone(true);
+  cabin.scale.setScalar(1.7);
+  cabin.position.set(-2.4, 0.28, 0);
+  ark.add(cabin);
+  const barrel = gltf.barrel.scene.clone(true);
+  barrel.scale.setScalar(0.7);
+  barrel.position.set(2.3, 0.28, 0.35);
+  ark.add(barrel);
+  const torch = gltf.torch.scene.clone(true);
+  torch.scale.setScalar(0.8);
+  torch.position.set(0.4, 0.28, -0.7);
+  ark.add(torch);
+  const props = [
+    ["treeA", -8.5, 0, -4, 4.2, 0.4],
+    ["treeB", 7.2, 0, -6.5, 3.6, 1.2],
+    ["treeA", -6.4, 0, 8.2, 3.4, 0.2],
+    ["treeB", 9.1, 0, 5.5, 4, 2.1],
+    ["rockA", -5.2, 0, -2.4, 7, 0.5],
+    ["rockC", 4.8, 0, -3.6, 8, 1.1],
+    ["rockE", 6.4, 0, 3.2, 6.5, 0.3],
+    ["rockA", -7.8, 0, 2.6, 5.5, 1.7],
+    ["home-blue", -9.2, 0, 6.4, 3.4, 0.6],
+    ["home-green", 8.6, 0, -2.2, 2.8, -0.4],
+    ["tower", 2.4, 0, -9.4, 2.2, 0.2]
+  ];
+  for (const [key, x, y, z, scale, yaw] of props) addProp(gltf[key], x, y, z, scale, yaw);
+  ground.material.color.setHex(0x6d8a45);
+  spiritGltf = { skeleton: gltf.skeleton, "skeleton-mage": gltf["skeleton-mage"] };
+  for (const pending of pendingSpirits) applySpirit(pending.mesh, pending.kind);
+  pendingSpirits.length = 0;
+}
 window.addEventListener("resize", resize);
 resize();
+dressWorld();
 if (skipOpen) resetRound();
 else {
   document.body.className = "cine";
