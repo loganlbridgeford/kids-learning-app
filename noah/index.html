@@ -128,6 +128,8 @@ import { mountProtectBar } from "../protect-bar.js";
 import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
 import { attachShadowMelee } from "../shadow-melee.js";
 import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
+import { mountKnightRig } from "../knight-rig.js";
+import { drawRiggedKnight } from "../knight-draw.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"] });
 
@@ -211,68 +213,17 @@ const camera = new THREE.PerspectiveCamera(68, 1, 0.1, LEVEL.cameraFar);
 const knightPos = new THREE.Vector3(0, 0, -3.3);
 const knight = new THREE.Group();
 scene.add(knight);
-const armor = new THREE.MeshStandardMaterial({ color: 0xc5ced6, roughness: 0.4, metalness: 0.62, emissive: 0x6d7882, emissiveIntensity: 0.42 });
-const capeMat = new THREE.MeshStandardMaterial({ color: 0x1c3f8c, roughness: 0.72, metalness: 0.04, emissive: 0x1a3d86, emissiveIntensity: 0.5, side: THREE.DoubleSide });
-const gold = new THREE.MeshStandardMaterial({ color: 0xd4b15a, roughness: 0.38, metalness: 0.5, emissive: 0x9a7428, emissiveIntensity: 0.55 });
-const skin = new THREE.MeshStandardMaterial({ color: 0xefd0b0, roughness: 0.7, emissive: 0x5c4638, emissiveIntensity: 0.16 });
-const hairMat = new THREE.MeshStandardMaterial({ color: 0xd5dde6, roughness: 0.55, metalness: 0.2, emissive: 0x9aa4b0, emissiveIntensity: 0.35 });
-const swordMat = new THREE.MeshStandardMaterial({ color: 0xf0d078, roughness: 0.3, metalness: 0.6, emissive: 0xffe08a, emissiveIntensity: 0.85 });
-const shieldMat = new THREE.MeshStandardMaterial({ color: 0x1e4f9a, roughness: 0.45, metalness: 0.3, emissive: 0x163e86, emissiveIntensity: 0.4 });
-const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.72, 2, 8), armor);
-body.position.y = 0.78;
-knight.add(body);
-const tabard = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.5, 0.06), capeMat);
-tabard.position.set(0, 0.98, 0.26);
-knight.add(tabard);
-const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), skin);
-head.position.y = 1.42;
-knight.add(head);
-const hair = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), hairMat);
-hair.position.y = 1.56;
-hair.scale.set(1.15, 0.55, 1.05);
-knight.add(hair);
-const cape = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 1.05), capeMat);
-cape.position.set(0, 0.86, -0.22);
-knight.add(cape);
-function trim(w, h, d, x, y, z) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), gold);
-  mesh.position.set(x, y, z);
-  knight.add(mesh);
-}
-trim(0.82, 0.05, 0.04, 0, 1.36, -0.2);
-trim(0.5, 0.045, 0.05, 0, 0.72, 0.28);
-const shieldMesh = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.56, 0.42), shieldMat);
-shieldMesh.position.set(0.34, 0.98, 0.28);
-knight.add(shieldMesh);
-const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.08, 0), gold);
-star.scale.set(1, 1.3, 0.25);
-star.position.set(0.4, 1.02, 0.28);
-knight.add(star);
-const swordGrp = new THREE.Group();
-const blade = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.78, 0.035), swordMat);
-blade.position.y = 0.36;
-swordGrp.add(blade);
-const guard = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.045, 0.05), gold);
-swordGrp.add(guard);
-swordGrp.position.set(-0.34, 0.78, 0.18);
-swordGrp.rotation.z = 0.55;
-knight.add(swordGrp);
+const knightRig = mountKnightRig(THREE, knight);
+const swordGrp = knightRig.swordGrp;
+const shieldMesh = knightRig.shieldMesh;
+const skin = knightRig.skin;
+const gold = knightRig.gold;
+camera.layers.enable(1);
 const swordSwing = createSwordSwing(swordGrp);
 const strikeBuffer = createStrikeBuffer(() => {
   swordSwing.start();
   swordSlash();
 });
-const fill = new THREE.PointLight(0xfff4e4, 4.5, 2.2, 2);
-fill.position.set(0, 1.5, -0.85);
-fill.layers.set(1);
-knight.add(fill);
-knight.traverse((obj) => { if (obj.isMesh) obj.layers.enable(1); });
-camera.layers.enable(1);
-const belt = new THREE.SpotLight(0xfff0cc, 36, 11.5, BELT_ANGLE, 0.82, 1.5);
-belt.position.set(0, 1.55, 0.2);
-belt.target.position.set(0, 0.02, 4.4);
-knight.add(belt);
-knight.add(belt.target);
 
 const wood = new THREE.MeshStandardMaterial({ color: 0x8d5a32, roughness: 0.88 });
 const woodDark = new THREE.MeshStandardMaterial({ color: 0x5a381f, roughness: 0.92 });
@@ -1142,6 +1093,16 @@ function placeCamera(dt) {
   camZ += (tz - camZ) * follow;
   camera.position.set(camX, height, camZ);
   camera.lookAt(knightPos.x + fx * LEVEL.cameraLookAhead, 0.7, knightPos.z + fz * LEVEL.cameraLookAhead);
+  if (params.get("shot") === "1" && params.get("cam") !== "game") {
+    const fx = Math.sin(yaw);
+    const fz = Math.cos(yaw);
+    const rx = Math.cos(yaw);
+    const rz = -Math.sin(yaw);
+    const poseName = params.get("pose");
+    const ahead = poseName === "strike" || poseName === "block" ? 2.3 : poseName === "wind" ? 0.25 : 1.1;
+    camera.position.set(knightPos.x - rx * 2.3 + fx * ahead, 1.35, knightPos.z - rz * 2.3 + fz * ahead);
+    camera.lookAt(knightPos.x, 0.85, knightPos.z);
+  }
 }
 function groundAxes() {
   camera.updateMatrixWorld();
@@ -1594,82 +1555,14 @@ function lightShaft(w, h, t) {
   c2.fill();
 }
 function drawKnightFigure(x, y, h, kneel) {
-  const u = h / 260;
-  const k = Math.max(0, Math.min(1, kneel));
-  const drop = k * 36 * u;
-  c2.save();
-  c2.translate(x, y + k * 18);
-  c2.fillStyle = "#1c3f8c";
-  c2.beginPath();
-  c2.moveTo(-16 * u, -88 * u + drop);
-  c2.quadraticCurveTo((-46 - k * 10) * u, -30 * u + drop * 0.35, (-30 - k * 8) * u, -4 * u);
-  c2.lineTo((30 + k * 8) * u, -4 * u);
-  c2.quadraticCurveTo((46 + k * 10) * u, -30 * u + drop * 0.35, 16 * u, -88 * u + drop);
-  c2.fill();
-  c2.strokeStyle = "#e2b54e";
-  c2.lineWidth = 2;
-  c2.stroke();
-  c2.fillStyle = "#c4a574";
-  if (k < 0.45) {
-    c2.fillRect(-10 * u, -26 * u, 8 * u, 26 * u);
-    c2.fillRect(3 * u, -26 * u, 8 * u, 26 * u);
-  } else {
-    c2.fillRect(6 * u, -12 * u, 16 * u, 8 * u);
-  }
-  c2.fillStyle = "#d5dee6";
-  c2.fillRect(-13 * u, -72 * u + drop, 26 * u, 46 * u);
-  c2.fillStyle = "#1e4f9a";
-  c2.fillRect(-8 * u, -66 * u + drop, 16 * u, 26 * u);
-  c2.fillStyle = "rgba(255, 231, 160, 0.85)";
-  c2.fillRect(-16 * u, -42 * u + drop, 32 * u, 8 * u);
-  c2.fillStyle = "#f0d078";
-  c2.fillRect(-13 * u, -40 * u + drop, 26 * u, 4 * u);
-  c2.fillStyle = "#2a5caa";
-  c2.beginPath();
-  c2.moveTo(-28 * u, -66 * u + drop);
-  c2.lineTo(-16 * u, -66 * u + drop);
-  c2.lineTo(-16 * u, -46 * u + drop);
-  c2.lineTo(-22 * u, -38 * u + drop);
-  c2.lineTo(-28 * u, -46 * u + drop);
-  c2.closePath();
-  c2.fill();
-  c2.fillStyle = "#e2b54e";
-  c2.beginPath();
-  c2.moveTo(-22 * u, -58 * u + drop);
-  c2.lineTo(-20 * u, -52 * u + drop);
-  c2.lineTo(-22 * u, -46 * u + drop);
-  c2.lineTo(-24 * u, -52 * u + drop);
-  c2.fill();
-  if (k >= 0.45) {
-    c2.fillStyle = "#d5dee6";
-    c2.beginPath();
-    c2.ellipse(-16 * u, -6 * u, 13 * u, 7 * u, 0, 0, Math.PI * 2);
-    c2.fill();
-    c2.strokeStyle = "#e2b54e";
-    c2.lineWidth = 2;
-    c2.stroke();
-  }
-  c2.fillStyle = "#f0c9a0";
-  c2.beginPath();
-  c2.arc(0, -90 * u + drop, 13 * u, 0, Math.PI * 2);
-  c2.fill();
-  c2.fillStyle = "#e7eef4";
-  c2.beginPath();
-  c2.arc(0, -94 * u + drop, 13 * u, Math.PI, 0);
-  c2.fill();
-  disk(-4.5 * u, -90 * u + drop, 1.8 * u, 2 * u, "#2f6fbe");
-  disk(4.5 * u, -90 * u + drop, 1.8 * u, 2 * u, "#2f6fbe");
-  c2.save();
-  c2.translate(22 * u, -34 * u + drop);
-  c2.rotate(0.35 + k * 0.85);
-  c2.fillStyle = "rgba(255, 231, 160, 0.55)";
-  c2.fillRect(-5 * u, -36 * u, 10 * u, 34 * u);
-  c2.fillStyle = "#ffe7a0";
-  c2.fillRect(-2 * u, -34 * u, 4 * u, 32 * u);
-  c2.fillStyle = "#e2b54e";
-  c2.fillRect(-5 * u, -4 * u, 10 * u, 3 * u);
-  c2.restore();
-  c2.restore();
+  drawRiggedKnight(c2, x, y, h, {
+    kneel,
+    ready: 0,
+    time: performance.now() / 1000,
+    walk: 0,
+    phase: performance.now() / 900,
+    facing: 1
+  });
 }
 function drawOpen(t) {
   const w = window.innerWidth;
@@ -1795,15 +1688,48 @@ function drawVictory(t) {
   }
 }
 
-function publishView() {
+function publishView(dt) {
   knight.position.copy(knightPos);
   knight.rotation.y = yaw;
-  shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
+  const shot = params.get("shot") === "1";
+  const pose = params.get("pose") || "walk";
+  const moving = shot ? pose !== "block" && pose !== "idle" : velX * velX + velZ * velZ > 0.05;
+  let phase = null;
+  if (shot && pose === "walk") phase = Number(params.get("until") || 1000) / 620;
+  if (shot && (pose === "wind" || pose === "strike")) phase = pose === "wind" ? 0.35 : 0.72;
+  knightRig.update(dt || 0.016, {
+    moving,
+    blocking: shot ? pose === "block" : blockActive(),
+    hp: knightHp.hp,
+    downed: screen === "lose",
+    phase
+  });
+  if (shot && pose === "wind") swordSwing.at(0.41);
+  if (shot && pose === "strike") swordSwing.at(0.58);
+  if (shot && knight.userData.pose) {
+    knight.userData.pose.sx = swordGrp.rotation.x;
+    knight.userData.pose.sz = swordGrp.rotation.z;
+  }
 }
 let last = performance.now();
+let shotStart = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  if (params.get("shot") === "1" && screen === "fight") {
+    if (!shotStart) shotStart = now;
+    const shotT = now - shotStart;
+    const pose = params.get("pose") || "walk";
+    const until = Number(params.get("until") || 1100);
+    if (pose === "walk" || pose === "strike" || pose === "wind") pub.seek(8, -1);
+    else stick.thrust = 0;
+    const swingAt = pose === "wind" ? until - 200 : until - 340;
+    if ((pose === "strike" || pose === "wind") && shotT > swingAt && shotT < swingAt + 60) strikeBuffer.press();
+    if (pose === "block") {
+      blocking = true;
+      blockUntil = elapsed + 8;
+    }
+  }
   if (screen === "open") {
     cineT += dt;
     drawOpen(cineT);
@@ -1829,13 +1755,15 @@ function frame(now) {
     updateFight(dt, now);
   }
   if (screen === "fight" || screen === "lose") {
-    publishView();
+    publishView(dt);
     placeCamera(dt);
     renderer.render(scene, camera);
     drawFx();
   }
   publish();
-  requestAnimationFrame(frame);
+  const until = Number(params.get("until") || 1100);
+  const shotT = shotStart ? now - shotStart : 0;
+  if (!(params.get("shot") === "1" && shotStart && shotT > until)) requestAnimationFrame(frame);
 }
 
 stickEl.addEventListener("pointerdown", onStickDown);
