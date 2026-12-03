@@ -231,14 +231,15 @@ function drawPerson(x, y, h, o, phase) {
   }
 }
 
-function drawKnight(x, y, h, kneel, ready, time, walk, phase) {
+function drawKnight(x, y, h, kneel, ready, time, walk, phase, hurt) {
   drawRiggedKnight(ctx, x, y, h, {
     kneel,
     ready,
     walk: walk || 0,
     phase: phase == null ? time * 0.4 : phase,
     time,
-    facing: 1
+    facing: 1,
+    hurt: hurt || 0
   });
 }
 
@@ -548,24 +549,49 @@ function drawHall(t) {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
   lightShaft(w, h, t);
-  disk(w * 0.18, h * 0.66, 80, 18, "rgba(255,252,246,0.55)");
-  disk(w * 0.72, h * 0.7, 110, 22, "rgba(255,250,242,0.42)");
-  ctx.fillStyle = "#f4efe4";
-  ctx.fillRect(0, h * 0.74, w, h);
-  ctx.strokeStyle = "rgba(176, 148, 96, 0.35)";
-  ctx.lineWidth = 1;
-  for (let y = h * 0.78; y < h; y += 22) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(w, y + 8);
-    ctx.stroke();
+  const floorY = h * 0.7;
+  ctx.fillStyle = "#e4d2b0";
+  ctx.fillRect(0, floorY, w, h);
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 5; col++) {
+      const x = col * (w / 5) + (row % 2) * 10;
+      const y = floorY + row * 26;
+      ctx.fillStyle = (row + col) % 2 === 0 ? "#f6edd8" : "#d8c09a";
+      ctx.fillRect(x + 3, y + 3, w / 5 - 8, 20);
+    }
   }
-  for (const x of [0.14, 0.86]) {
-    ctx.fillStyle = "#fbf7ef";
-    ctx.fillRect(w * x - 16, h * 0.16, 32, h * 0.6);
-    ctx.fillStyle = "#e7d7b0";
-    ctx.fillRect(w * x - 26, h * 0.14, 52, 16);
-    ctx.fillRect(w * x - 26, h * 0.72, 52, 14);
+  for (const spot of [0.3, 0.7]) {
+    ctx.fillStyle = spot < 0.5 ? "#8a3a32" : "#2c5a46";
+    ctx.fillRect(w * spot - 30, h * 0.2, 60, h * 0.34);
+    ctx.strokeStyle = "#f6e7a8";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(w * spot - 22, h * 0.24, 44, h * 0.22);
+    disk(w * spot, h * 0.32, 9, 9, "#f6e7a8");
+  }
+  for (const x of [0.12, 0.88]) {
+    const cx = w * x;
+    ctx.fillStyle = "#f7f1e4";
+    ctx.fillRect(cx - 18, h * 0.1, 36, h * 0.62);
+    ctx.fillStyle = "rgba(176, 140, 88, 0.45)";
+    for (const dx of [-9, 0, 9]) ctx.fillRect(cx + dx, h * 0.14, 2, h * 0.54);
+    ctx.fillStyle = "#e7d3b0";
+    ctx.fillRect(cx - 30, h * 0.08, 60, 16);
+    ctx.fillRect(cx - 30, h * 0.7, 60, 14);
+    ctx.fillStyle = "#8d5a32";
+    ctx.fillRect(cx - 16, h * 0.68, 32, 16);
+    ctx.fillStyle = "#2f6a3e";
+    disk(cx, h * 0.64, 18, 12, "#2f6a3e");
+    disk(cx - 10, h * 0.66, 10, 8, "#3d7a48");
+  }
+  for (const x of [0.28, 0.72]) {
+    ctx.strokeStyle = "#c4a574";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(w * x, h * 0.06);
+    ctx.lineTo(w * x, h * 0.16);
+    ctx.stroke();
+    disk(w * x, h * 0.18, 16, 16, "rgba(255, 214, 120, 0.35)");
+    disk(w * x, h * 0.18, 7, 7, "#ffe08a");
   }
   let ready = 0;
   let kneel = 0;
@@ -580,7 +606,20 @@ function drawHall(t) {
   if (t >= 33.4 && t < 36.6) ready = span(t, 33.4, 35.2);
   else if (t >= 36.6 && t < 40.2) ready = 1 - span(t, 36.6, 37.6);
   else if (t >= 40.2) kneel = span(t, 40.2, 41.6);
-  drawKnight(kx, h * 0.92, h * 0.48, kneel, ready, t, walk, phase);
+  const hit = t >= 28.65 && t <= 29.4 ? Math.sin(((t - 28.65) / 0.75) * Math.PI) : 0;
+  if (t >= 28.45 && t <= 29.45) {
+    const u = Math.min(1, Math.max(0, (t - 28.45) / 0.55));
+    const bx = lerp(w * 0.22, kx + 28, u);
+    const by = lerp(h * 0.16, h * 0.52, u * u);
+    ctx.save();
+    ctx.translate(bx, by);
+    ctx.rotate(0.5 + u * 1.4);
+    ctx.fillStyle = "#6b4428";
+    ctx.fillRect(-5, -26, 10, 52);
+    disk(0, -28, 14, 9, "#2f6a3e");
+    ctx.restore();
+  }
+  drawKnight(kx, h * 0.92, h * 0.48, kneel, ready, t, walk, phase, hit);
 }
 function drawEat(t) {
   skyFill("#f6e2b8", "#d7ecff");
@@ -842,6 +881,7 @@ function finish() {
   setTimeout(() => { location.href = "../noah/"; }, 12000);
 }
 
+let stillFrames = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
@@ -853,6 +893,10 @@ function frame(now) {
   }
   paint();
   words();
+  if (holdStill) {
+    stillFrames += 1;
+    if (stillFrames > 6) return;
+  }
   requestAnimationFrame(frame);
 }
 
