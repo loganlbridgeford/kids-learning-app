@@ -296,12 +296,14 @@ export function createSideStage(THREE, opts) {
           }
         }
         if (layer.groundSkirt) {
-          const extra = layer.groundSkirt === true ? 0.35 : layer.groundSkirt;
-          const keep = extendGround(tex, extra);
-          mesh.userData.aspect = tex.image.width / tex.image.height;
-          mesh.userData.skirtKeep = keep;
-          if (mesh.userData.metres) mesh.userData.metres /= keep;
-          attachGroundSkirt(mesh, tex);
+          if (layer.groundSkirt !== "flat") {
+            const extra = layer.groundSkirt === true ? 0.35 : layer.groundSkirt;
+            const keep = extendGround(tex, extra);
+            mesh.userData.aspect = tex.image.width / tex.image.height;
+            mesh.userData.skirtKeep = keep;
+            if (mesh.userData.metres) mesh.userData.metres /= keep;
+          }
+          attachGroundSkirt(mesh, tex, layer.skirtColor);
         }
       });
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -423,7 +425,7 @@ export function createSideStage(THREE, opts) {
     return image.height / canvas.height;
   }
 
-  function attachGroundSkirt(host, texture) {
+  function attachGroundSkirt(host, texture, skirtColor) {
     const image = texture.image;
     if (!image || !image.width || host.userData.skirtMesh) return;
     const rows = Math.max(8, Math.round(image.height * 0.015));
@@ -450,9 +452,9 @@ export function createSideStage(THREE, opts) {
     canvas.width = 4;
     canvas.height = 4;
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = count
+    ctx.fillStyle = skirtColor || (count
       ? "rgb(" + Math.round(red / count) + "," + Math.round(green / count) + "," + Math.round(blue / count) + ")"
-      : "#8a6844";
+      : "#8a6844");
     ctx.fillRect(0, 0, 4, 4);
     const map = new THREE.CanvasTexture(canvas);
     map.colorSpace = THREE.SRGBColorSpace;

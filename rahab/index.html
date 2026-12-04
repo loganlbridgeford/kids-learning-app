@@ -365,8 +365,8 @@ house.userData.stage = true;
 house.rotation.y = Math.PI;
 scene.add(house);
 placeProp(THREE, cordHang, "/assets/game-art/rahab/scarlet_cord_6m_v2.webp", {
-  worldWidth: 0.097,
-  worldHeight: 4.849,
+  worldWidth: 0.5,
+  worldHeight: 1.85,
   anchor: [11.5, 4],
   size: [24, 1199]
 });
@@ -1043,7 +1043,6 @@ function updateFight(dt, now) {
   syncHud();
 }
 function resetRound() {
-  posedAt = performance.now();
   for (const wisp of wisps) scene.remove(wisp.mesh);
   for (const arrow of arrows) scene.remove(arrow.mesh);
   wisps.length = 0;
@@ -1560,7 +1559,6 @@ function publishView() {
   knight.rotation.y = yaw;
   shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
 }
-let posedAt = 0;
 const climber = spies[0];
 const lookout = spies[1];
 const levelArt = bindLevelArt(THREE, {
@@ -1580,19 +1578,16 @@ const stage = createSideStage(THREE, {
   hide: () => [bow, wall, windowHole, cord, house, hut, roof],
   lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
   back: () => {
-    const now = Math.max(0, (performance.now() - posedAt) / 1000);
-    const climbing = posedAt === 0 || now >= 3.2;
-    rahab.userData.attacking = true;
-    climber.userData.attacking = climbing;
-    lookout.userData.attacking = climbing;
-    const step = climbing ? 0 : Math.sin(now * 2.4) * 0.22;
+    rahab.userData.attacking = false;
+    climber.userData.attacking = false;
+    lookout.userData.attacking = false;
     return [
-      { group: rahab, x: 1.05, z: 1.7, y: 0.38 },
-      { group: climber, x: 0.95 + (climbing ? 0 : step), z: 1.05, y: climbing ? 0.02 : 0 },
-      { group: lookout, x: 1.45 + (climbing ? 0 : step), z: 0.35, y: 0 }
+      { group: rahab, x: 0.55, z: 2.4, y: 0.05 },
+      { group: climber, x: 0.48, z: 1.15, y: 0.15 },
+      { group: lookout, x: 0.62, z: 0.05, y: 0 }
     ];
   },
-  props: () => [{ group: cordHang, x: 0.95, z: 1.45, y: 0.92 }],
+  props: () => [{ group: cordHang, x: 0.5, z: 0.7, y: 1.35 }],
   painted: {
     aspect: 2280 / 1080,
     footFrac: 0.5,
@@ -1600,7 +1595,7 @@ const stage = createSideStage(THREE, {
     sand: "#2c2418",
     layers: [
       { url: "/assets/game-art/rahab/back.webp", parallax: 0.25, depth: 16 },
-      { url: "/assets/game-art/rahab/middle.webp", parallax: 0, depth: 8.6, metres: 6.6, focus: 0.34, cover: true, extend: { left: 0.22, right: 0.22 } },
+      { url: "/assets/game-art/rahab/middle.webp", parallax: 0, depth: 8.6, metres: 5.6, focus: 0.28, footFrac: 1.02, cover: true, extend: { left: 0.22, right: 0.22 }, groundSkirt: "flat", skirtColor: "#3c4632" },
       { url: "/assets/game-art/rahab/front.webp", parallax: 0.12, depth: 2.5, fit: "width", focus: 0.5, featherBottom: 0.2 }
     ]
   }
