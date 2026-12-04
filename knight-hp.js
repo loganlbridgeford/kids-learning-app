@@ -5,8 +5,10 @@ function ensureStyle() {
   styled = true;
   const style = document.createElement("style");
   style.textContent = [
+    "#hud { background: rgba(16, 12, 10, 0.74); border-radius: 0 0 16px 16px; padding-bottom: 12px; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22); }",
+    "#hud, #level-tag, .knight-top, .protect-top, .hp-top, #role, #score-line { color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75); }",
     ".knight-bar { margin-top: 8px; }",
-    ".knight-top { display: flex; justify-content: space-between; font: 700 14px system-ui, sans-serif; color: #f6efe2; }",
+    ".knight-top { display: flex; justify-content: space-between; font: 700 14px system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75); }",
     ".knight-track { margin-top: 4px; height: 12px; border-radius: 8px; overflow: hidden; background: #241e18; border: 2px solid #d5dde6; }",
     ".knight-fill { height: 100%; width: 100%; background: #7f97ad; }"
   ].join("");

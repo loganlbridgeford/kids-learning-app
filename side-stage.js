@@ -37,7 +37,7 @@ export function sideCastManifest() {
           hit: { row: 3, frames: 8, fps: 26.67, loop: false }
         }
       }),
-      shadow: actor("/assets/game-art/lot/shadow_loader.webp", 1.586, 0.172),
+      shadow: actor("/assets/game-art/lot/shadow_loader.webp", 1.08, 0.172),
       spearman: actor("/assets/game-art/lot/spearman_loader.webp", 1.501, 0.549),
       shieldman: actor("/assets/game-art/lot/shieldman_loader.webp", 1.502, 0.55),
       adam: actor("/assets/game-art/intro/adam_loader.webp", 1.5, 0.55),
@@ -102,20 +102,40 @@ function paintPlate(palette) {
   }
   ctx.globalAlpha = 1;
   if (spec.water) {
-    const left = ctx.createLinearGradient(0, 0, 220, 0);
-    left.addColorStop(0, "#0e4e78");
-    left.addColorStop(0.7, "#1f78aa");
-    left.addColorStop(1, "#d7f3fb");
-    ctx.fillStyle = left;
-    ctx.fillRect(0, 300, 210, 460);
-    const right = ctx.createLinearGradient(548, 0, 768, 0);
-    right.addColorStop(0, "#d7f3fb");
-    right.addColorStop(0.3, "#1f78aa");
-    right.addColorStop(1, "#0e4e78");
-    ctx.fillStyle = right;
-    ctx.fillRect(558, 300, 210, 460);
-    ctx.fillStyle = spec.sky[1];
-    ctx.fillRect(200, 280, 368, 340);
+    function wall(x, width, flip) {
+      const grad = ctx.createLinearGradient(x, 0, x + width, 0);
+      const deep = "#0c5c62";
+      const mid = "#16867c";
+      const foam = "#e7f7f2";
+      if (flip) {
+        grad.addColorStop(0, foam);
+        grad.addColorStop(0.08, mid);
+        grad.addColorStop(1, deep);
+      } else {
+        grad.addColorStop(0, deep);
+        grad.addColorStop(0.92, mid);
+        grad.addColorStop(1, foam);
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, 140, width, 620);
+      ctx.strokeStyle = "rgba(255,255,255,0.9)";
+      ctx.lineWidth = 4;
+      const edge = flip ? x + 10 : x + width - 14;
+      for (let i = 0; i < 9; i++) {
+        const y = 170 + i * 62;
+        ctx.beginPath();
+        ctx.moveTo(edge, y);
+        ctx.quadraticCurveTo(edge + (flip ? 16 : -16), y + 18, edge, y + 36);
+        ctx.stroke();
+      }
+    }
+    wall(0, 248, false);
+    wall(520, 248, true);
+    const gap = ctx.createLinearGradient(0, 140, 0, 520);
+    gap.addColorStop(0, "#7eb8d4");
+    gap.addColorStop(1, "#d7efe4");
+    ctx.fillStyle = gap;
+    ctx.fillRect(240, 140, 288, 380);
   }
   if (spec.river) {
     ctx.fillStyle = "#3e8eb0";
@@ -164,12 +184,14 @@ function paintPlate(palette) {
     ctx.lineTo(0, 620);
     ctx.fill();
   }
-  const horizon = ctx.createLinearGradient(0, 500, 0, 560);
-  horizon.addColorStop(0, "rgba(255,255,255,0)");
-  horizon.addColorStop(0.5, "rgba(255,244,220,0.35)");
-  horizon.addColorStop(1, "rgba(255,255,255,0)");
-  ctx.fillStyle = horizon;
-  ctx.fillRect(0, 500, 768, 70);
+  if (!spec.water) {
+    const horizon = ctx.createLinearGradient(0, 500, 0, 560);
+    horizon.addColorStop(0, "rgba(255,255,255,0)");
+    horizon.addColorStop(0.5, "rgba(255,244,220,0.35)");
+    horizon.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = horizon;
+    ctx.fillRect(0, 500, 768, 70);
+  }
   return canvas;
 }
 
@@ -285,14 +307,19 @@ export function createSideStage(THREE, opts) {
   }
 
   function laneOf(list) {
-    list.forEach((foe, index) => {
-      if (!foe) return;
+    const slots = [
+      { x: -1.35, z: -0.4 },
+      { x: 1.4, z: -0.55 },
+      { x: -0.45, z: -0.9 },
+      { x: 0.55, z: -1.05 }
+    ];
+    const queued = list.filter((foe) => foe && (foe.pos || foe.position));
+    const shown = queued.slice(0, 4);
+    shown.forEach((foe, index) => {
       const pos = foe.pos || foe.position;
-      if (!pos) return;
-      const side = index % 2 === 0 ? 1 : -1;
-      const rank = 1.05 + (index % 3) * 0.42;
-      pos.x = knightPos.x + side * rank;
-      pos.z = knightPos.z - 0.85 - (index % 3) * 0.28;
+      const slot = slots[index];
+      pos.x = knightPos.x + slot.x;
+      pos.z = knightPos.z + slot.z;
       if (pos.y > 0.4) pos.y = 0;
       if (!anchors.has(foe)) {
         const anchor = new THREE.Group();
@@ -310,7 +337,13 @@ export function createSideStage(THREE, opts) {
       if (foe.rim) foe.rim.visible = false;
       if (foe.visible !== undefined && foe.isMesh) foe.visible = false;
     });
-    const live = new Set(list.filter(Boolean));
+    queued.forEach((foe) => {
+      if (shown.includes(foe)) return;
+      if (foe.mesh) foe.mesh.visible = false;
+      if (foe.figure) foe.figure.visible = false;
+      if (foe.visible !== undefined && foe.isMesh) foe.visible = false;
+    });
+    const live = new Set(shown);
     for (const [foe, anchor] of anchors) {
       if (live.has(foe)) continue;
       scene.remove(anchor);
