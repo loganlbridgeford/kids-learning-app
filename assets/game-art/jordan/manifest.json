@@ -37,17 +37,17 @@
   "priesta": {
    "file": "priesta_loader.webp",
    "facing": "right",
-   "worldHeight": 1.496,
-   "pixelHeight": 121,
+   "worldHeight": 1.521,
+   "pixelHeight": 123,
    "cols": 8,
    "rows": 4,
    "cell": [
-    284,
-    370
+    290,
+    376
    ],
    "anchor_in_cell": [
-    142,
-    362
+    145,
+    368
    ],
    "clips": {
     "idle": {
