@@ -149,12 +149,6 @@ function paintPlate(palette) {
     ctx.fillStyle = "#8d7360";
     for (let i = 0; i < 14; i++) ctx.fillRect(28 + i * 52, 398, 32, 40);
   }
-  if (spec.city) {
-    ctx.fillStyle = "#8d7358";
-    ctx.fillRect(470, 250, 220, 300);
-    ctx.fillStyle = "#241c16";
-    ctx.fillRect(545, 310, 46, 58);
-  }
   if (spec.reeds) {
     ctx.strokeStyle = "#2f6a3a";
     ctx.lineWidth = 4;
@@ -395,8 +389,9 @@ export function createSideStage(THREE, opts) {
       person.group.position.set((index - (rooted.length - 1) / 2) * 0.92, 0, 0.1);
     });
     loose.forEach((person, index) => {
-      const x = (index - (loose.length - 1) / 2) * 0.92;
-      person.group.position.set(knightPos.x + x, 0, knightPos.z + 3.15);
+      const x = person.x == null ? (index - (loose.length - 1) / 2) * 0.92 : person.x;
+      const z = person.z == null ? 3.15 : person.z;
+      person.group.position.set(knightPos.x + x, 0, knightPos.z + z);
     });
   }
 

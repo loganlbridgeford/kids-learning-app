@@ -325,12 +325,51 @@ scene.add(cord);
 const cordHang = new THREE.Group();
 cordHang.position.set(0.2, 0, -5.32);
 scene.add(cordHang);
+const HOUSE_W = 2.55;
+const HOUSE_H = 3.75;
+const houseCanvas = document.createElement("canvas");
+houseCanvas.width = 280;
+houseCanvas.height = 440;
+const houseCtx = houseCanvas.getContext("2d");
+houseCtx.fillStyle = "#8d7358";
+houseCtx.fillRect(0, 0, 280, 440);
+const stoneTones = ["#c4a88a", "#a48b70", "#7d654c", "#b49678", "#6e5344"];
+for (let row = 0; row < 16; row++) {
+  const y = row * 28;
+  const shift = row % 2 ? 24 : 0;
+  for (let x = -36 + shift; x < 280; x += 54) {
+    const tone = Math.abs(row * 3 + Math.round(x / 18)) % stoneTones.length;
+    houseCtx.fillStyle = stoneTones[tone];
+    houseCtx.fillRect(x + 3, y + 3, 48, 22);
+  }
+}
+houseCtx.fillStyle = "#5c4636";
+houseCtx.fillRect(0, 400, 280, 40);
+const win = { x: 92, y: 22, w: 96, h: 84 };
+houseCtx.fillStyle = "#6e5344";
+houseCtx.fillRect(win.x - 8, win.y - 10, win.w + 16, 12);
+houseCtx.fillStyle = "#241c16";
+houseCtx.fillRect(win.x, win.y, win.w, win.h);
+houseCtx.fillStyle = "#140e0a";
+houseCtx.fillRect(win.x + 10, win.y + 8, win.w - 20, win.h - 16);
+houseCtx.fillStyle = "#d8c4a4";
+houseCtx.fillRect(win.x - 12, win.y + win.h, win.w + 24, 14);
+const sillY = ((houseCanvas.height - (win.y + win.h + 7)) / houseCanvas.height) * HOUSE_H;
+const houseTex = new THREE.CanvasTexture(houseCanvas);
+houseTex.colorSpace = THREE.SRGBColorSpace;
+const house = new THREE.Mesh(
+  new THREE.PlaneGeometry(HOUSE_W, HOUSE_H),
+  new THREE.MeshBasicMaterial({ map: houseTex, side: THREE.DoubleSide })
+);
+house.userData.stage = true;
+house.rotation.y = Math.PI;
+scene.add(house);
 placeProp(THREE, cordHang, "/assets/game-art/rahab/scarlet_cord_6m_v2.webp", {
   worldWidth: 0.097,
   worldHeight: 4.849,
   anchor: [11.5, 4],
   size: [24, 1199],
-  y: 1.62
+  y: sillY
 });
 const cordImg = new Image();
 cordImg.src = "/assets/game-art/rahab/scarlet_cord_6m_v2.webp";
@@ -1533,8 +1572,15 @@ const stage = createSideStage(THREE, {
   hint: document.getElementById("hint"),
   hide: () => [bow],
   lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
-  back: () => [{ group: rahab }, { group: spies[0] }, { group: spies[1] }],
-  props: () => [{ group: cordHang, x: 1.55, z: 3.4, y: 0 }]
+  back: () => [
+    { group: rahab, x: 0.72, z: 2.95 },
+    { group: spies[0], x: -0.95, z: 3.15 },
+    { group: spies[1], x: -1.85, z: 3.22 }
+  ],
+  props: () => [
+    { group: house, x: 1.2, z: 3.7, y: HOUSE_H / 2 },
+    { group: cordHang, x: 1.2, z: 3.42, y: 0 }
+  ]
 });
 let last = performance.now();
 function frame(now) {
