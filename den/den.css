@@ -191,18 +191,6 @@ h1 {
   font: 600 14px/1.25 system-ui, sans-serif;
   pointer-events: none;
 }
-#toast {
-  position: absolute;
-  top: 30%;
-  left: 0; right: 0;
-  z-index: 7;
-  text-align: center;
-  font: 800 44px Georgia, serif;
-  color: #f2d48a;
-  text-shadow: 0 3px 0 #1a1208;
-  pointer-events: none;
-  opacity: 0;
-}
 .sheet-card {
   position: absolute;
   left: 12px; right: 12px; bottom: 12px;

@@ -1,5 +1,5 @@
 import { createKnightVitals } from "../knight-hp.js";
-import { createSheetRig } from "./art.js";
+import { createSheetRig } from "./sheet.js";
 import { DANIEL, KNIGHT, LION } from "./config.js";
 import { keepOnFloor } from "./crowd.js";
 import { knightBar } from "./hud.js";
@@ -7,16 +7,16 @@ import { knightBar } from "./hud.js";
 const DANIEL_DEPTH = 0.3;
 const KNIGHT_START_DEPTH = 0.66;
 
-function makeLion(sheet, flip, shadow) {
+function makeLion(sheet, flip, shadow, scale, phase) {
   return {
-    type: "lion", x: 0, y: 0, vx: 0, vy: 0, r: LION.radius, mass: 2, flip, shadow,
-    rig: createSheetRig(sheet), goalX: 0, goalY: 0, rest: 0,
+    type: "lion", x: 0, y: 0, vx: 0, vy: 0, r: LION.radius, mass: 2, flip, shadow, scale, phase,
+    rig: createSheetRig(sheet, phase), goalX: 0, goalY: 0, rest: 0,
   };
 }
 
 export function createWorld(art) {
   const daniel = { type: "daniel", x: 0, y: 0, vx: 0, vy: 0, r: DANIEL.radius, mass: Infinity, hp: DANIEL.maxHp, flinch: 0, rise: 0 };
-  const lions = [makeLion(art.sheets.lion, false, 0.75), makeLion(art.sheets.lioness, true, 0.62)];
+  const lions = [makeLion(art.sheets.lion, false, 0.75, 1, 0), makeLion(art.sheets.lion, true, 0.62, 0.9, 2.1)];
   return {
     depth: 8,
     seed: 1,
@@ -26,7 +26,7 @@ export function createWorld(art) {
       type: "knight", x: 0, y: 0, vx: 0, vy: 0, r: KNIGHT.radius, mass: 2.5,
       aim: -Math.PI / 2, wantAim: -Math.PI / 2, flip: false, shield: false, rise: 1,
       reach: KNIGHT.reach, shieldArc: KNIGHT.shieldArc,
-      swingTime: 99, swingResolved: true, attackPulse: false, hitPulse: false,
+      swingTime: 99, swingResolved: true, attackPulse: false, hitPulse: false, kick: 0,
       rig: createSheetRig(art.sheets.knight),
     },
     daniel,
@@ -73,7 +73,7 @@ export function setDepth(world, depth) {
 export function resetWatch(world) {
   world.vitals.reset();
   const { knight, daniel, lions, depth } = world;
-  Object.assign(knight, { x: 0, y: depth * KNIGHT_START_DEPTH, vx: 0, vy: 0, aim: -Math.PI / 2, wantAim: -Math.PI / 2, shield: false, flip: false, swingTime: 99, swingResolved: true, attackPulse: false, hitPulse: false });
+  Object.assign(knight, { x: 0, y: depth * KNIGHT_START_DEPTH, vx: 0, vy: 0, aim: -Math.PI / 2, wantAim: -Math.PI / 2, shield: false, flip: false, swingTime: 99, swingResolved: true, attackPulse: false, hitPulse: false, kick: 0 });
   Object.assign(daniel, { hp: DANIEL.maxHp, flinch: 0, rise: 0, y: depth * DANIEL_DEPTH });
   lions[0].x = -1.6;
   lions[1].x = 1.7;

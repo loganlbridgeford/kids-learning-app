@@ -3,9 +3,10 @@ import { WATCH_SECONDS } from "./config.js";
 import { tone } from "./audio.js";
 import { keepOnFloor, separate } from "./crowd.js";
 import { clearFx, updateFx } from "./fx.js";
+import { clearWords, updateWords } from "./words.js";
 import { updateFoes } from "./foes.js";
-import { clearToast, showLesson, showScreen, syncHud, tickHud } from "./hud.js";
-import { stepRig } from "./art.js";
+import { showLesson, showScreen, syncHud } from "./hud.js";
+import { stepRig } from "./sheet.js";
 import { updateKnight, startStrike } from "./knight.js";
 import { updateLions } from "./lions.js";
 import { gatherBodies, resetWatch } from "./world.js";
@@ -56,7 +57,7 @@ export function createSession(world, input, layout) {
     session.left = WATCH_SECONDS;
     resetWatch(world);
     clearFx();
-    clearToast();
+    clearWords();
     input.reset();
     setLesson(session.taught ? "fight" : "move");
   }
@@ -82,7 +83,6 @@ export function createSession(world, input, layout) {
     world.wisps.length = 0;
     world.archer = null;
     world.arrow = null;
-    clearToast();
     tone(result);
     setScreen(result);
   }
@@ -132,7 +132,7 @@ export function createSession(world, input, layout) {
     updateLions(world, dt);
     settle(dt);
     updateFx(dt);
-    tickHud(dt);
+    updateWords(dt);
     world.vitals.tick(dt);
     daniel.flinch = Math.max(0, daniel.flinch - dt * 1.5);
     if (session.screen === "win") {

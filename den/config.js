@@ -10,12 +10,13 @@ export const WAVES = 3;
 export const KNIGHT = {
   radius: 0.34,
   maxSpeed: 1.55,
+  knockback: 1.7,
   accel: 11,
   brake: 16,
   turnRate: 14,
   reach: 1.75,
   strikeArc: 1.05,
-  strikeHitTime: 0.13,
+  strikeHitTime: 0.17,
   shieldArc: LEVEL_DEFAULTS.shieldArc,
   vitals: { knightMaxHp: LEVEL_DEFAULTS.knightMaxHp, knightInvulnSec: LEVEL_DEFAULTS.knightInvulnSec },
 };

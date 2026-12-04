@@ -13,14 +13,12 @@ const els = {
   win: byId("win"),
   lose: byId("lose"),
   coach: byId("coach"),
-  toast: byId("toast"),
   hp: byId("hp"),
   health: byId("health-fill"),
   timer: byId("timer"),
   score: byId("score"),
 };
 const shown = { hp: -1, left: -1, score: -1 };
-let toastLife = 0;
 
 export const knightBar = mountKnightBar(hud);
 
@@ -40,17 +38,6 @@ export function showLesson(name) {
   app.dataset.lesson = name === "fight" ? "" : name;
   els.coach.hidden = name === "fight";
   els.coach.textContent = COACH[name] || "";
-}
-
-export function toast(text) {
-  toastLife = 0.9;
-  els.toast.textContent = text;
-  els.toast.style.opacity = "1";
-}
-
-export function clearToast() {
-  toastLife = 0;
-  els.toast.style.opacity = "0";
 }
 
 function formatTime(whole) {
@@ -75,10 +62,6 @@ export function syncHud(daniel, left, score) {
     shown.score = score;
     els.score.textContent = String(score);
   }
-}
-
-export function tickHud(dt) {
-  if (toastLife > 0 && (toastLife -= dt) <= 0) els.toast.style.opacity = "0";
 }
 
 export function hudBottom(canvas) {

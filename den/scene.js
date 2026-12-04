@@ -1,16 +1,18 @@
 import { drawAirFx, drawGroundFx } from "./fx.js";
-import { drawArrow, drawDaniel, drawKnight, drawLion, drawSpirit } from "./figures.js";
+import { drawKnight, drawLion } from "./creatures.js";
+import { drawArrow, drawDaniel, drawShadow, drawSpirit } from "./figures.js";
+import { drawWords } from "./words.js";
 
 function drawActor(ctx, view, art, actor, now) {
   switch (actor.type) {
     case "knight":
-      drawKnight(ctx, view, actor);
+      drawKnight(ctx, view, actor, now);
       break;
     case "daniel":
       drawDaniel(ctx, view, art.parts, actor, now);
       break;
     case "lion":
-      drawLion(ctx, view, actor);
+      drawLion(ctx, view, actor, now);
       break;
     case "spirit":
     case "wisp":
@@ -53,12 +55,14 @@ function collect(world) {
   return list;
 }
 
-// Everything on the floor is drawn back to front by its feet, every frame.
+// Layers: stage, ground marks, every shadow, actors sorted back to front by their feet, air effects, floating words.
 export function drawWorld(ctx, view, stage, art, world, now) {
   ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
   stage.draw(ctx, view, now);
   drawGroundFx(ctx, view);
   const list = collect(world);
+  for (let i = 0; i < list.length; i++) drawShadow(ctx, view, list[i]);
   for (let i = 0; i < list.length; i++) drawActor(ctx, view, art, list[i], now);
   drawAirFx(ctx, view, art.parts);
+  drawWords(ctx, view);
 }

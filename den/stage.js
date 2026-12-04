@@ -2,6 +2,9 @@ import { FLOOR_HALF_WIDTH, WALL_RISE, project } from "./view.js";
 import { SPAWN_DOORS } from "./config.js";
 
 const LEAN = 1.26;
+const BLOCK_LENGTH = 0.95;
+const TILE = 0.85;
+const GAP = 0.025;
 const STONE = [60, 65, 78];
 const MORTAR = "#0d0f15";
 
@@ -33,17 +36,17 @@ function makeFace(b0, b1, view, centerX) {
   return { b0, b1, t0: lean(b0, rise(b0.s)), t1: lean(b1, rise(b1.s)) };
 }
 
-function drawBlocks(g, face, seed, blockLength, courses) {
+// Running-bond masonry: equal blocks, every other course shifted by half a block, all following the face's own edges.
+function drawBlocks(g, face, seed, faceLength, courses) {
   const corners = [{ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }];
+  const step = BLOCK_LENGTH / faceLength;
   for (let row = 0; row < courses; row++) {
     const lo = row / courses;
     const hi = (row + 1) / courses;
-    let at = -noise(seed, row) * blockLength;
-    for (let col = 0; at < 1; col++) {
-      const width = blockLength * (0.75 + noise(seed, row, col) * 0.6);
-      const a0 = Math.max(0, at);
-      const a1 = Math.min(1, at + width);
-      at += width;
+    const shift = row % 2 ? step / 2 : 0;
+    for (let col = -1; col * step + shift < 1; col++) {
+      const a0 = Math.max(0, col * step + shift);
+      const a1 = Math.min(1, (col + 1) * step + shift);
       if (a1 - a0 < 0.01) continue;
       facePoint(face, a0, lo, corners[0]);
       facePoint(face, a1, lo, corners[1]);
@@ -54,10 +57,10 @@ function drawBlocks(g, face, seed, blockLength, courses) {
       g.moveTo(corners[0].x, corners[0].y);
       for (let i = 1; i < 4; i++) g.lineTo(corners[i].x, corners[i].y);
       g.closePath();
-      g.fillStyle = tone(STONE, light, (noise(seed, row, col + 40) - 0.5) * 0.22);
+      g.fillStyle = tone(STONE, light, (noise(seed, row, col + 40) - 0.5) * 0.1);
       g.fill();
       g.strokeStyle = MORTAR;
-      g.lineWidth = 1.4;
+      g.lineWidth = 1.2;
       g.stroke();
       g.beginPath();
       g.moveTo(corners[3].x, corners[3].y);
@@ -69,91 +72,70 @@ function drawBlocks(g, face, seed, blockLength, courses) {
   }
 }
 
+// Square flagstones on an exact grid, so every joint is a straight perspective line.
 function drawFloor(g, view, depth) {
   const pt = { x: 0, y: 0, s: 1 };
-  const hw = FLOOR_HALF_WIDTH;
+  const cols = Math.round((2 * FLOOR_HALF_WIDTH) / TILE);
+  const size = (2 * FLOOR_HALF_WIDTH) / cols;
   const quad = [{ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }];
-  let row = 0;
-  for (let y0 = 0; y0 < depth; row++) {
-    const y1 = Math.min(depth, y0 + 0.85 + noise(row, 1) * 0.5);
-    let x = -hw - noise(row, 2) * 0.7;
-    for (let col = 0; x < hw; col++) {
-      const width = 0.75 + noise(row, col, 3) * 0.7;
-      const x0 = Math.max(-hw, x) + 0.03;
-      const x1 = Math.min(hw, x + width) - 0.03;
-      x += width;
-      if (x1 - x0 < 0.12) continue;
-      const ya = y0 + 0.03;
-      const yb = y1 - 0.03;
-      const spots = [[x0, ya], [x1, ya], [x1, yb], [x0, yb]];
+  const rows = Math.ceil(depth / size);
+  for (let row = 0; row < rows; row++) {
+    const y0 = row * size;
+    const y1 = Math.min(depth, y0 + size);
+    for (let col = 0; col < cols; col++) {
+      const x0 = -FLOOR_HALF_WIDTH + col * size;
+      const spots = [[x0 + GAP, y0 + GAP], [x0 + size - GAP, y0 + GAP], [x0 + size - GAP, y1 - GAP], [x0 + GAP, y1 - GAP]];
       for (let i = 0; i < 4; i++) {
         project(view, spots[i][0], spots[i][1], pt);
         quad[i].x = pt.x;
         quad[i].y = pt.y;
       }
       const light = 0.62 + 0.4 * ((y0 + y1) / 2 / depth);
+      const wash = (noise(row, col, 9) - 0.5) * 0.1;
+      const lit = tone(STONE, light, wash + 0.025);
+      const dim = tone(STONE, light, wash - 0.03);
+      const paint = g.createLinearGradient(quad[0].x, quad[0].y, quad[2].x, quad[2].y);
+      paint.addColorStop(0, lit);
+      paint.addColorStop(1, dim);
       g.beginPath();
       g.moveTo(quad[0].x, quad[0].y);
       for (let i = 1; i < 4; i++) g.lineTo(quad[i].x, quad[i].y);
       g.closePath();
-      g.fillStyle = tone(STONE, light, (noise(row, col, 9) - 0.5) * 0.2);
+      g.fillStyle = paint;
       g.fill();
-      g.lineWidth = 1.2;
-      g.strokeStyle = "rgba(190, 205, 235, 0.2)";
+      g.lineWidth = 1.1;
+      g.strokeStyle = "rgba(190, 205, 235, 0.16)";
       g.beginPath();
       g.moveTo(quad[3].x, quad[3].y);
       g.lineTo(quad[0].x, quad[0].y);
       g.lineTo(quad[1].x, quad[1].y);
       g.stroke();
-      g.strokeStyle = "rgba(0, 0, 0, 0.38)";
+      g.strokeStyle = "rgba(0, 0, 0, 0.3)";
       g.beginPath();
       g.moveTo(quad[1].x, quad[1].y);
       g.lineTo(quad[2].x, quad[2].y);
       g.lineTo(quad[3].x, quad[3].y);
       g.stroke();
-      for (let n = 0; n < 7; n++) {
-        const u = noise(row, col, 20 + n);
-        const v = noise(row, col, 30 + n);
+      if (noise(row, col, 50) < 0.3) {
+        const u = 0.25 + noise(row, col, 51) * 0.5;
+        const v = 0.25 + noise(row, col, 52) * 0.5;
         const sx = lerp(lerp(quad[0].x, quad[1].x, u), lerp(quad[3].x, quad[2].x, u), v);
         const sy = lerp(lerp(quad[0].y, quad[1].y, u), lerp(quad[3].y, quad[2].y, u), v);
-        g.fillStyle = n % 2 ? "rgba(0, 0, 0, 0.16)" : "rgba(200, 215, 240, 0.09)";
-        g.fillRect(sx, sy, 1.6, 1.2);
-      }
-      if (noise(row, col, 50) < 0.16) {
-        const sx = lerp(quad[0].x, quad[2].x, 0.5);
-        const sy = lerp(quad[0].y, quad[2].y, 0.5);
-        g.strokeStyle = "rgba(0, 0, 0, 0.45)";
-        g.lineWidth = 1;
-        g.beginPath();
-        g.moveTo(quad[0].x + 2, quad[0].y + 1);
-        g.lineTo(lerp(quad[0].x, sx, 0.8), lerp(quad[0].y, sy, 0.9));
-        g.lineTo(lerp(quad[0].x, sx, 1.1) + 3, lerp(quad[0].y, sy, 1.4));
-        g.stroke();
+        radialPool(g, sx, sy, view.ppm * size * 0.28, view.vy * size * 0.28, "rgba(8, 10, 16, 0.16)");
       }
     }
-    y0 = y1;
   }
 }
 
+// Soft straw heaps: overlapping translucent mounds, no hard strokes.
 function drawStraw(g, view, depth) {
-  const a = { x: 0, y: 0, s: 1 };
-  const b = { x: 0, y: 0, s: 1 };
-  const patches = [[-1.75, 0.38], [1.7, 0.42], [-1.0, 0.7], [1.15, 0.22], [0.2, 0.9], [-1.9, 0.92]];
-  g.lineCap = "round";
+  const at = { x: 0, y: 0, s: 1 };
+  const patches = [[-1.75, 0.38], [1.7, 0.45], [-1.0, 0.72], [1.2, 0.22], [0.25, 0.9], [-1.9, 0.93]];
   patches.forEach(([px, frac], n) => {
-    for (let i = 0; i < 16; i++) {
-      const x = px + (noise(n, i, 1) - 0.5) * 0.9;
-      const y = depth * frac + (noise(n, i, 2) - 0.5) * 0.7;
-      const ang = noise(n, i, 3) * Math.PI;
-      const len = 0.18 + noise(n, i, 4) * 0.2;
-      project(view, x, y, a);
-      project(view, x + Math.cos(ang) * len, y + Math.sin(ang) * len, b);
-      g.strokeStyle = noise(n, i, 5) > 0.5 ? "rgba(160, 134, 84, 0.62)" : "rgba(118, 98, 62, 0.62)";
-      g.lineWidth = 1.3;
-      g.beginPath();
-      g.moveTo(a.x, a.y);
-      g.lineTo(b.x, b.y);
-      g.stroke();
+    for (let i = 0; i < 4; i++) {
+      project(view, px + (noise(n, i, 1) - 0.5) * 0.5, depth * frac + (noise(n, i, 2) - 0.5) * 0.3, at);
+      const w = view.ppm * at.s * (0.26 + noise(n, i, 3) * 0.16);
+      radialPool(g, at.x, at.y, w, w * 0.4, i % 2 ? "rgba(176, 146, 88, 0.75)" : "rgba(128, 104, 64, 0.7)");
     }
   });
 }
@@ -305,9 +287,9 @@ export function createStage() {
     drawStraw(g, view, view.depth);
 
     const far = makeFace(floor.l0, floor.r0, view, view.cx);
-    drawBlocks(g, far, 1, 0.2, 6);
-    drawBlocks(g, makeFace(floor.l0, floor.l1, view, view.cx), 2, 0.12, 6);
-    drawBlocks(g, makeFace(floor.r0, floor.r1, view, view.cx), 3, 0.12, 6);
+    drawBlocks(g, far, 1, 2 * hw, 6);
+    drawBlocks(g, makeFace(floor.l0, floor.l1, view, view.cx), 2, view.depth, 6);
+    drawBlocks(g, makeFace(floor.r0, floor.r1, view, view.cx), 3, view.depth, 6);
     baseShadows(g, floor);
 
     const win = drawWindow(g, view, far);

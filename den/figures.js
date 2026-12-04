@@ -1,6 +1,5 @@
 import { DANIEL, SPIRIT } from "./config.js";
 import { project } from "./view.js";
-import { drawSheetFrame } from "./art.js";
 import { SWORD_HITS } from "../sword-hit.js";
 
 const TAU = Math.PI * 2;
@@ -19,12 +18,54 @@ const spiritGlow = (() => {
   return canvas;
 })();
 
-function groundShadow(ctx, view, x, y, radius, alpha) {
+const shadowSprite = (() => {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 64;
+  const g = canvas.getContext("2d");
+  const fade = g.createRadialGradient(32, 32, 2, 32, 32, 32);
+  fade.addColorStop(0, "rgba(4, 5, 9, 0.85)");
+  fade.addColorStop(0.55, "rgba(4, 5, 9, 0.45)");
+  fade.addColorStop(1, "rgba(4, 5, 9, 0)");
+  g.fillStyle = fade;
+  g.fillRect(0, 0, 64, 64);
+  return canvas;
+})();
+
+// Soft contact shadow: every character gets one, drawn before any figure so nothing is ever shaded over.
+export function drawShadow(ctx, view, actor) {
+  project(view, actor.x, actor.y, point);
+  let radius;
+  let alpha;
+  switch (actor.type) {
+    case "knight":
+      radius = 0.46;
+      alpha = 0.7;
+      break;
+    case "daniel":
+      radius = 0.62;
+      alpha = 0.75;
+      break;
+    case "lion":
+      radius = actor.shadow * actor.scale * 1.2;
+      alpha = 0.7;
+      break;
+    case "spirit":
+    case "wisp":
+    case "archer":
+      radius = SPIRIT.heights[actor.kind] * 0.3;
+      alpha = 0.55;
+      break;
+    case "arrow":
+      return;
+    default: {
+      const unknown = actor.type;
+      throw new Error("Unknown actor " + unknown);
+    }
+  }
+  const rx = radius * view.ppm * point.s;
+  const ry = radius * view.vy * point.s * 0.9;
   ctx.globalAlpha = alpha;
-  ctx.fillStyle = "#05060a";
-  ctx.beginPath();
-  ctx.ellipse(x, y, radius * view.ppm * point.s, radius * view.vy, 0, 0, TAU);
-  ctx.fill();
+  ctx.drawImage(shadowSprite, point.x - rx, point.y - ry, rx * 2, ry * 2);
   ctx.globalAlpha = 1;
 }
 
@@ -40,57 +81,27 @@ function drawBone(ctx, img, width, height, pivot, rotation, lift) {
   ctx.restore();
 }
 
-export function drawKnight(ctx, view, knight) {
-  project(view, knight.x, knight.y, point);
-  const rig = knight.rig;
-  const height = rig.sheet.worldHeight * view.ppm * point.s;
-  if (knight.shield) {
-    ctx.save();
-    ctx.translate(point.x, point.y);
-    ctx.scale(view.ppm * point.s, view.vy);
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.arc(0, 0, knight.reach, knight.aim - knight.shieldArc, knight.aim + knight.shieldArc);
-    ctx.closePath();
-    ctx.fillStyle = "rgba(122, 176, 236, 0.22)";
-    ctx.fill();
-    ctx.lineWidth = 0.04;
-    ctx.strokeStyle = "rgba(210, 232, 255, 0.75)";
-    ctx.stroke();
-    ctx.restore();
-  }
-  groundShadow(ctx, view, point.x, point.y, 0.42, 0.42);
-  rig.flip = knight.flip;
-  drawSheetFrame(ctx, rig, point.x, point.y, height, knight.rise);
-}
-
-export function drawLion(ctx, view, lion) {
-  project(view, lion.x, lion.y, point);
-  const height = lion.rig.sheet.worldHeight * view.ppm * point.s;
-  groundShadow(ctx, view, point.x, point.y, lion.shadow, 0.4);
-  lion.rig.flip = lion.flip;
-  drawSheetFrame(ctx, lion.rig, point.x, point.y, height, 1);
-}
-
 export function drawDaniel(ctx, view, parts, daniel, now) {
   project(view, daniel.x, daniel.y, point);
   const rise = daniel.rise;
-  const breath = Math.sin(now / 480) * (1 - rise);
-  const pray = Math.sin(now / 360);
+  const calm = 1 - rise;
+  const breath = Math.sin(now / 520) * calm;
+  const sway = Math.sin(now / 1500) * calm;
+  const pray = Math.sin(now / 410);
   const body = parts["daniel-body"];
   const height = (DANIEL.height + rise * 0.3) * view.ppm * point.s;
   const width = body.width * (height / body.height);
-  groundShadow(ctx, view, point.x, point.y, 0.5, 0.4);
   ctx.save();
-  ctx.translate(point.x, point.y - rise * 0.2 * view.vy + breath * 1.6);
+  ctx.translate(point.x, point.y - rise * 0.2 * view.vy + breath * 2.2);
+  ctx.rotate(sway * 0.03);
   if (daniel.flinch > 0) {
     ctx.translate(daniel.flinch * 5, daniel.flinch * 4);
     ctx.rotate(-0.14 * daniel.flinch);
   }
-  ctx.scale(1 + breath * 0.03, 1 + breath * 0.028 + rise * 0.08);
+  ctx.scale(1 + breath * 0.035, 1 + breath * 0.04 + rise * 0.08);
   drawBone(ctx, body, width, height, [0, 0], 0, 0);
-  drawBone(ctx, parts["daniel-head"], width, height, [209, 156], breath * 0.1, breath * -3 - daniel.flinch * 3);
-  drawBone(ctx, parts["daniel-hands"], width, height, [259, 145], pray * 0.2, pray * 3);
+  drawBone(ctx, parts["daniel-head"], width, height, [209, 156], breath * 0.06 + sway * 0.07, breath * -3.5 - daniel.flinch * 3);
+  drawBone(ctx, parts["daniel-hands"], width, height, [259, 145], pray * 0.16, pray * 3.5 + breath * 2);
   if (rise > 0.35) {
     const calm = parts["daniel-calm"];
     const calmHeight = height * 1.1;
@@ -115,7 +126,6 @@ export function drawSpirit(ctx, view, parts, spirit, now) {
   const lunge = Math.sin(Math.min(1, swing / 0.55) * Math.PI) * 0.3 * unit;
   const recoil = spirit.stagger > 0 ? Math.min(1, spirit.stagger * 2.2) : 0;
   const side = spirit.flip ? 1 : -1;
-  groundShadow(ctx, view, point.x, point.y, meters * 0.28, 0.34);
   ctx.save();
   ctx.translate(point.x + side * (lunge - recoil * 0.2 * unit), point.y - hover);
   ctx.rotate(Math.max(-0.2, Math.min(0.2, spirit.vx * 0.18)));

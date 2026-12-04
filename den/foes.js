@@ -84,7 +84,7 @@ function updateWisps(world, dt, mul) {
     wisp.y += wisp.vy * dt;
     if (Math.abs(wisp.vx) > 0.08) wisp.flip = wisp.vx > 0;
     if (dist > WISP.hurtDistance) continue;
-    hurtDaniel(world, WISP.damage, "Got through");
+    hurtDaniel(world, WISP.damage);
     burst(daniel.x, daniel.y);
     smoke(wisp, SPIRIT.heights.wisp);
     removeAt(world.wisps, i);
@@ -104,7 +104,7 @@ function swingHits(world, spirit) {
     spirit.blocked = true;
     return;
   }
-  woundKnight(world, SPIRIT.damage);
+  woundKnight(world, SPIRIT.damage, spirit.x, spirit.y);
 }
 
 function updateSpirit(world, spirit, dt) {
@@ -156,7 +156,7 @@ function updateArcher(world, dt) {
     arrow.x += arrow.dx * ARCHER.arrowSpeed * dt;
     arrow.y += arrow.dy * ARCHER.arrowSpeed * dt;
     if (shieldBlocks(world, arrow.x, arrow.y)) clang(arrow.x, arrow.y);
-    else if (Math.hypot(arrow.x - daniel.x, arrow.y - daniel.y) < ARCHER.hurtDistance) hurtDaniel(world, ARCHER.arrowDamage, "An arrow got through");
+    else if (Math.hypot(arrow.x - daniel.x, arrow.y - daniel.y) < ARCHER.hurtDistance) hurtDaniel(world, ARCHER.arrowDamage);
     else return;
     world.arrow = null;
     archer.cool = ARCHER.cooldown;

@@ -3,8 +3,9 @@ import { KNIGHT } from "./config.js";
 import { approachVelocity, steerAround } from "./crowd.js";
 import { resolveStrike } from "./combat.js";
 
-const STRIKE_LOCK = 0.32;
+const STRIKE_LOCK = 0.4;
 const STRIKE_SLOW = 0.55;
+const KICK_DECAY = 4.5;
 const ASSIST_RANGE = KNIGHT.reach + 0.6;
 const want = { x: 0, y: 0 };
 
@@ -40,6 +41,7 @@ export function startStrike(world) {
 export function updateKnight(world, input, dt) {
   const knight = world.knight;
   knight.swingTime += dt;
+  knight.kick = Math.max(0, knight.kick - dt * KICK_DECAY);
   knight.shield = input.shield;
   const pace = knight.swingTime < STRIKE_LOCK ? STRIKE_SLOW : 1;
   want.x = input.x * KNIGHT.maxSpeed * pace;

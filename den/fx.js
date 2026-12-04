@@ -4,6 +4,8 @@ const TAU = Math.PI * 2;
 const SPARK_LIFE = 0.4;
 const RING_LIFE = 0.35;
 const SWIPE_LIFE = 0.28;
+const SMOKE_LIFE = 0.55;
+const PUFFS = 7;
 const SMOKE_COLORS = ["rgba(232, 196, 255, 0.9)", "rgba(150, 78, 214, 0.85)", "rgba(72, 28, 120, 0.85)"];
 const point = { x: 0, y: 0, s: 1 };
 
@@ -52,7 +54,7 @@ export function swipe(x, y, aim, reach) {
 
 export function smoke(spirit, meters) {
   const item = take(smokes);
-  item.life = 0.72;
+  item.life = SMOKE_LIFE;
   item.x = spirit.x;
   item.y = spirit.y;
   item.art = spirit.art;
@@ -125,7 +127,7 @@ export function drawGroundFx(ctx, view) {
 function drawSmoke(ctx, view, parts) {
   for (const item of smokes) {
     if (item.life <= 0) continue;
-    const u = 1 - item.life / 0.72;
+    const u = 1 - item.life / SMOKE_LIFE;
     project(view, item.x, item.y, point);
     const unit = view.ppm * point.s;
     const img = parts["spirit-" + item.art];
@@ -136,11 +138,11 @@ function drawSmoke(ctx, view, parts) {
       const width = (img.width * height) / img.height * (1 + u * 0.2);
       ctx.drawImage(img, point.x - width / 2, point.y - u * 0.3 * unit - height, width, height);
     }
-    for (let n = 0; n < 12; n++) {
-      const angle = (n / 12) * TAU + u * 2.1;
-      const spread = (0.15 + u * (0.5 + (n % 5) * 0.25)) * unit;
-      const radius = (0.28 + (n % 4) * 0.12) * (0.55 + u * 0.7) * unit;
-      ctx.globalAlpha = Math.max(0, (1 - u) * 0.85);
+    for (let n = 0; n < PUFFS; n++) {
+      const angle = (n / PUFFS) * TAU + u * 2.1;
+      const spread = (0.12 + u * (0.3 + (n % 5) * 0.16)) * unit;
+      const radius = (0.16 + (n % 4) * 0.07) * (0.55 + u * 0.6) * unit;
+      ctx.globalAlpha = Math.max(0, (1 - u) * 0.65);
       ctx.fillStyle = SMOKE_COLORS[n % 3];
       ctx.beginPath();
       ctx.ellipse(point.x + Math.cos(angle) * spread, point.y - 0.55 * unit - Math.sin(angle) * spread * 0.7 - u * 0.25 * unit, radius, radius * 0.78, 0, 0, TAU);

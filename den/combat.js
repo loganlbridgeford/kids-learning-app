@@ -1,8 +1,8 @@
 import { angDiff, arcHitsBody } from "../sword-hit.js";
-import { KNIGHT, PRACTICE, SPIRIT } from "./config.js";
+import { DANIEL, KNIGHT, PRACTICE, SPIRIT } from "./config.js";
 import { burst, ring, smoke, swipe } from "./fx.js";
 import { tone } from "./audio.js";
-import { toast } from "./hud.js";
+import { floatText } from "./words.js";
 import { removeAt } from "./world.js";
 
 export function shieldBlocks(world, x, y) {
@@ -16,14 +16,15 @@ export function shieldBlocks(world, x, y) {
 export function clang(x, y) {
   burst(x, y);
   ring(x, y, true);
-  toast("Shield held");
+  floatText(x, y, "Held", 1.1);
   tone("shield");
 }
 
-export function hurtDaniel(world, damage, message) {
-  if (!PRACTICE) world.daniel.hp = Math.max(0, world.daniel.hp - damage);
-  world.daniel.flinch = 1;
-  toast(message);
+export function hurtDaniel(world, damage) {
+  const daniel = world.daniel;
+  if (!PRACTICE) daniel.hp = Math.max(0, daniel.hp - damage);
+  daniel.flinch = 1;
+  floatText(daniel.x, daniel.y, "Got through", DANIEL.height + 0.5);
 }
 
 // Knock a body back as a velocity so it slides away and settles instead of snapping.
@@ -35,13 +36,23 @@ export function shove(body, fromX, fromY, speed) {
   body.vy = (dy / length) * speed;
 }
 
-export function woundKnight(world, damage) {
+function knockBack(body, fromX, fromY, speed) {
+  const dx = body.x - fromX;
+  const dy = body.y - fromY;
+  const length = Math.hypot(dx, dy) || 1;
+  body.vx += (dx / length) * speed;
+  body.vy += (dy / length) * speed;
+}
+
+export function woundKnight(world, damage, fromX, fromY) {
   const { vitals, knight } = world;
   const before = vitals.hp;
   if (!PRACTICE) vitals.wound(damage);
   if (!PRACTICE && vitals.hp >= before) return;
   knight.hitPulse = true;
-  toast("Swing landed");
+  knight.kick = 1;
+  knockBack(knight, fromX, fromY, KNIGHT.knockback);
+  floatText(knight.x, knight.y, "Hit", 1.9);
   tone("hit");
   burst(knight.x, knight.y);
   ring(knight.x, knight.y, true);
@@ -76,7 +87,7 @@ export function resolveStrike(world) {
     ring(spirit.x, spirit.y, false);
     if (spirit.hits > 0) continue;
     killSpirit(world, spirit);
-    toast("Cut through");
+    floatText(spirit.x, spirit.y, "Cut through", SPIRIT.heights[spirit.kind] + 0.4);
     removeAt(world.spirits, i);
   }
 }

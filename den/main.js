@@ -1,5 +1,6 @@
 import { bindStrikePress } from "../knight-strike.js";
-import { loadArt, createSheetRig, stepRig } from "./art.js";
+import { loadArt } from "./art.js";
+import { createSheetRig, stepRig } from "./sheet.js";
 import { createInput } from "./input.js";
 import { createSession } from "./session.js";
 import { createStage } from "./stage.js";
@@ -27,11 +28,11 @@ function fitCanvas(target, canvasEl, top) {
 }
 
 function makeStoryWorld(art, view) {
-  const lion = (sheet, x, flip, shadow) => ({ type: "lion", x, y: view.depth * 0.62, flip, shadow, rig: createSheetRig(sheet) });
+  const lion = (x, flip, shadow, scale, phase) => ({ type: "lion", x, y: view.depth * 0.62, flip, shadow, scale, phase, rig: createSheetRig(art.sheets.lion, phase) });
   return {
     knight: null,
     daniel: { type: "daniel", x: 0, y: view.depth * 0.5, rise: 0, flinch: 0 },
-    lions: [lion(art.sheets.lion, -1.55, false, 0.75), lion(art.sheets.lioness, 1.6, true, 0.62)],
+    lions: [lion(-1.55, false, 0.75, 1, 0), lion(1.6, true, 0.62, 0.9, 2.1)],
     spirits: [], wisps: [], archer: null, arrow: null, drawList: [],
   };
 }
