@@ -37,13 +37,13 @@
   "father": {
    "file": "father_loader.webp",
    "facing": "right",
-   "worldHeight": 1.521,
+   "worldHeight": 1.517,
    "pixelHeight": 123,
    "cols": 8,
    "rows": 4,
    "cell": [
     318,
-    376
+    375
    ],
    "anchor_in_cell": [
     159,
@@ -125,7 +125,7 @@
   "child": {
    "file": "child_loader.webp",
    "facing": "right",
-   "worldHeight": 1.16,
+   "worldHeight": 1.027,
    "pixelHeight": 83,
    "cols": 8,
    "rows": 4,

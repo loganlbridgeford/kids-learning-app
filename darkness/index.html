@@ -1727,7 +1727,6 @@ const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "darkness", knight, sword: swordGrp, knightHp,
   manifest: fetch("/assets/game-art/darkness/manifest.json").then((res) => res.json()).then((extra) => {
     const cast = sideCastManifest();
-    extra.actors.child.worldHeight = 1.16;
     Object.assign(cast.actors, extra.actors);
     return cast;
   }),
