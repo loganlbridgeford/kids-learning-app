@@ -364,60 +364,32 @@ const house = new THREE.Mesh(
 house.userData.stage = true;
 house.rotation.y = Math.PI;
 scene.add(house);
-const cordImg = new Image();
-cordImg.onload = () => {
-  const height = 720;
-  const width = 40;
-  const braidW = 18;
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext("2d");
-  const strip = document.createElement("canvas");
-  strip.width = braidW;
-  strip.height = height;
-  const paint = strip.getContext("2d");
-  paint.drawImage(cordImg, 0, 0, cordImg.width, cordImg.height, 0, 0, braidW, height);
-  const pixels = paint.getImageData(0, 0, braidW, height);
-  const bytes = pixels.data;
-  for (let i = 0; i < bytes.length; i += 4) {
-    const alpha = bytes[i + 3];
-    if (alpha < 24) {
-      bytes[i + 3] = 0;
-      continue;
-    }
-    const yarn = Math.max(0.35, bytes[i] / 255);
-    bytes[i] = Math.round(132 + yarn * 48);
-    bytes[i + 1] = Math.round(36 + yarn * 18);
-    bytes[i + 2] = Math.round(40 + yarn * 12);
-    bytes[i + 3] = Math.min(255, Math.round(alpha * 0.92));
-  }
-  paint.putImageData(pixels, 0, 0);
-  const sag = 3;
-  const home = (width - braidW) / 2;
-  for (let y = 0; y < height; y += 2) {
-    const along = y / (height - 1);
-    const bow = Math.sin(along * Math.PI) * sag;
-    ctx.drawImage(strip, 0, y, braidW, 3, home + bow, y, braidW, 3);
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.magFilter = THREE.LinearFilter;
-  texture.minFilter = THREE.LinearFilter;
-  texture.generateMipmaps = false;
-  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: texture,
-    transparent: true,
-    depthWrite: false,
-    depthTest: false,
-    alphaTest: 0.06
-  }));
-  sprite.center.set(0.5, 1);
-  sprite.scale.set(1.05, 2.05, 1);
-  sprite.renderOrder = 1;
-  cordHang.add(sprite);
-};
-cordImg.src = "/assets/game-art/rahab/scarlet_cord_6m_v2.webp";
+function drawRope() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const sx = 150 * (w / 390);
+  const y0 = 395 * (h / 844);
+  const y1 = 560 * (h / 844);
+  const sag = 8 * (w / 390);
+  pen.save();
+  pen.strokeStyle = "#8e2a2a";
+  pen.lineWidth = 3.5 * (Math.min(w / 390, h / 844));
+  pen.lineCap = "round";
+  pen.beginPath();
+  pen.moveTo(sx, y0);
+  pen.quadraticCurveTo(sx + sag, (y0 + y1) / 2, sx + sag * 0.25, y1);
+  pen.stroke();
+  pen.restore();
+}
+function cropRahabToSill() {
+  const sprite = rahab.children.find((child) => child.isSprite);
+  if (!sprite || !sprite.material.map) return;
+  const map = sprite.material.map;
+  map.repeat.y = 0.5;
+  map.offset.y = 0.5;
+  sprite.center.y = 0;
+  sprite.scale.y = Math.abs(sprite.scale.y) * 0.5;
+}
 const woodMat = new THREE.MeshStandardMaterial({ color: 0x6b4428, roughness: 0.86 });
 const leafMat = new THREE.MeshStandardMaterial({ color: 0x2f4a32, roughness: 1 });
 const roofMat = new THREE.MeshStandardMaterial({ color: 0x6e3a32, roughness: 0.9 });
@@ -1169,6 +1141,7 @@ function drawFx() {
     }
     pen.stroke();
   }
+  if (screen === "fight" || screen === "lose") drawRope();
 }
 function steerFrom(clientX, clientY) {
   const r = stickEl.getBoundingClientRect();
@@ -1643,17 +1616,12 @@ const stage = createSideStage(THREE, {
     climber.userData.attacking = true;
     lookout.userData.attacking = true;
     return [
-      { group: rahab, x: 0.62, z: 1.5, y: 0.62 },
-      { group: climber, x: 0.72, z: 1.05, y: -1.35 },
-      { group: lookout, x: 1.35, z: 0.05, y: 0 }
+      { group: rahab, x: 0.55, z: 1.55, y: 0.78 },
+      { group: climber, x: 0.52, z: 1.2, y: -0.82 },
+      { group: lookout, x: 1.45, z: 0.12, y: -0.85 }
     ];
   },
-  props: () => [{
-    group: cordHang,
-    x: 0.55 + Math.sin(performance.now() / 1400) * 0.008,
-    z: 1.45,
-    y: 0.7
-  }],
+  props: () => [],
   painted: {
     aspect: 2280 / 1080,
     footFrac: 0.5,
@@ -1700,6 +1668,7 @@ function frame(now) {
     publishView();
     stage.present(dt);
     placeCamera();
+    cropRahabToSill();
     renderer.render(scene, camera);
     drawFx();
   }
