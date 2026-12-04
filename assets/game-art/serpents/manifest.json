@@ -125,13 +125,13 @@
   "campman": {
    "file": "campman_loader.webp",
    "facing": "right",
-   "worldHeight": 1.517,
-   "pixelHeight": 123,
+   "worldHeight": 1.513,
+   "pixelHeight": 122,
    "cols": 8,
    "rows": 4,
    "cell": [
     202,
-    375
+    374
    ],
    "anchor_in_cell": [
     101,
@@ -169,7 +169,7 @@
   "jargirl": {
    "file": "jargirl_loader.webp",
    "facing": "right",
-   "worldHeight": 1.16,
+   "worldHeight": 1.145,
    "pixelHeight": 93,
    "cols": 8,
    "rows": 4,

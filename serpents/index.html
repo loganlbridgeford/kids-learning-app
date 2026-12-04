@@ -1655,7 +1655,6 @@ const levelArt = bindLevelArt(THREE, {
     fetch("/assets/game-art/spirits/manifest.json").then((res) => res.json())
   ]).then(([extra, spirits]) => {
     const cast = sideCastManifest();
-    extra.actors.jargirl.worldHeight = 1.16;
     extra.actors.snake = Object.assign({}, spirits.actors.snake, { worldHeight: 0.78 });
     Object.assign(cast.actors, extra.actors);
     return cast;
