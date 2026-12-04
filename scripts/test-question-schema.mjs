@@ -128,6 +128,15 @@ const esvMismatches = [
   ["ahaziah's reign", '2 Kings 1:1 still has Ahaziah on the throne'],
   ['called didymus', 'John 11:16 in the ESV says called the Twin'],
   ['didymus', 'John 11:16 in the ESV says the Twin'],
+  ['it shall be the sign', 'Genesis 9:13 in the ESV says a sign'],
+  ['the good part', 'Luke 10:42 in the ESV says the good portion'],
+  ['in whom is no deceit', 'John 1:47 in the ESV says there is no deceit'],
+  ['dreamed of the stairway', 'Genesis 28:12 in the ESV says a ladder'],
+  ['italian regiment', 'Acts 10:1 in the ESV says the Italian Cohort'],
+  ['wayside', 'Luke 8:5 in the ESV says along the path'],
+  ['birds of the sky', 'Luke 8:5 in the ESV says the birds of the air'],
+  ['a fisher of men', 'Matthew 4:19 in the ESV says fishers of men'],
+  ['nurse dropped him', '2 Samuel 4:4 in the ESV says he fell as his nurse fled'],
 ];
 
 const refRules = [

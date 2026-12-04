@@ -42,7 +42,7 @@ UPGRADE = [
       "The right ear", ["The left ear", "Both ears", "Neither, he only drew the sword"],
       "Simon Peter struck the high priest's servant and cut off his right ear. The servant's name was Malchus.",
       "John 18:10", ["right"]),
-    q("hard", "characters", 3, "Mephibosheth's nurse dropped him when he was five. What happened to his feet?",
+    q("hard", "characters", 3, "Mephibosheth was five when his nurse fled with him and he fell. What happened to his feet?",
       "He became lame in both feet", ["He lost one foot", "He was blinded", "Nothing lasting"],
       "When news came that Saul and Jonathan were dead, Mephibosheth's nurse fled and he fell and became lame.",
       "2 Samuel 4:4", ["lame", "feet"]),
