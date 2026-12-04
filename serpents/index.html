@@ -1656,7 +1656,7 @@ const levelArt = bindLevelArt(THREE, {
   ]).then(([extra, spirits]) => {
     const cast = sideCastManifest();
     extra.actors.jargirl.worldHeight = 1.16;
-    extra.actors.snake = spirits.actors.snake;
+    extra.actors.snake = Object.assign({}, spirits.actors.snake, { worldHeight: 0.78 });
     Object.assign(cast.actors, extra.actors);
     return cast;
   }),
@@ -1674,6 +1674,14 @@ const stage = createSideStage(THREE, {
       if (foe) foe._sheet = "snake";
     });
     return list;
+  },
+  laneBox: {
+    slots: [
+      { x: -1.85, z: -0.35 },
+      { x: -0.7, z: -0.5 },
+      { x: 0.5, z: -0.3 },
+      { x: 1.7, z: -0.45 }
+    ]
   },
   back: () => {
     const now = Math.max(0, (performance.now() - posedAt) / 1000);
