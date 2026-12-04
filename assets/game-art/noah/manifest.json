@@ -137,10 +137,18 @@
     "lioness": {
       "file": "lioness_loader.webp",
       "facing": "right",
-      "worldHeight": 0.885,
-      "pixelHeight": 216,
+      "worldHeight": 0.93,
+      "pixelHeight": 75,
       "cols": 8,
       "rows": 4,
+      "cell": [
+        432,
+        230
+      ],
+      "anchor_in_cell": [
+        216,
+        221
+      ],
       "clips": {
         "idle": {
           "row": 0,
@@ -153,7 +161,7 @@
           "frames": 8,
           "fps": 16.0,
           "loop": true,
-          "stride": 0.236
+          "stride": 0.322
         },
         "attack": {
           "row": 2,
@@ -173,10 +181,18 @@
     "elephant": {
       "file": "elephant_loader.webp",
       "facing": "right",
-      "worldHeight": 2.437,
-      "pixelHeight": 214,
+      "worldHeight": 2.605,
+      "pixelHeight": 211,
       "cols": 8,
       "rows": 4,
+      "cell": [
+        1190,
+        644
+      ],
+      "anchor_in_cell": [
+        595,
+        635
+      ],
       "clips": {
         "idle": {
           "row": 0,
@@ -245,10 +261,18 @@
     "sheep": {
       "file": "sheep_loader.webp",
       "facing": "right",
-      "worldHeight": 0.735,
+      "worldHeight": 0.756,
       "pixelHeight": 61,
       "cols": 8,
       "rows": 4,
+      "cell": [
+        256,
+        187
+      ],
+      "anchor_in_cell": [
+        128,
+        179
+      ],
       "clips": {
         "idle": {
           "row": 0,
