@@ -462,6 +462,8 @@ for (let i = 0; i < 5; i++) egypt.add(egyptUnit(-4.6 + i * 2.15, banners[i]));
 for (let i = 0; i < egypt.children.length; i++) egypt.children[i].visible = false;
 egypt.position.set(0, 0, -3.95);
 scene.add(egypt);
+const chariotLane = new THREE.Group();
+scene.add(chariotLane);
 const chariotRig = new THREE.Group();
 chariotRig.userData.painted = true;
 egypt.add(chariotRig);
@@ -1829,7 +1831,28 @@ function updateBoss(dt) {
   const lead = fear.pos.x - knightPos.x;
   if (Math.abs(lead) > 5.6) fear.pos.x = knightPos.x + Math.sign(lead) * 5.6;
   fear.pos.z = knightPos.z;
-  fearMesh.position.set(fear.pos.x, 0, knightPos.z);
+  const bob = 0.16 + Math.sin(performance.now() / 460) * 0.045;
+  fearMesh.position.set(fear.pos.x, bob, knightPos.z);
+  if (!fear.blob) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 64;
+    canvas.height = 32;
+    const ctx = canvas.getContext("2d");
+    const grad = ctx.createRadialGradient(32, 16, 2, 32, 16, 16);
+    grad.addColorStop(0, "rgba(28,18,36,0.55)");
+    grad.addColorStop(1, "rgba(28,18,36,0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 64, 32);
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    const blob = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthWrite: false, depthTest: false }));
+    blob.scale.set(1.7, 0.46, 1);
+    blob.renderOrder = 1;
+    scene.add(blob);
+    fear.blob = blob;
+  }
+  fear.blob.position.set(fear.pos.x, 0.03, knightPos.z);
+  fear.blob.visible = fearMesh.visible;
   fearMesh.rotation.y = fear.facing;
   poseFear(name, fear.phase);
   if (blocking && elapsed >= blockUntil) endBlock();
@@ -2510,13 +2533,17 @@ const seaMother = members[1];
 const seaGirl = members[2];
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "redsea", knight, sword: swordGrp, knightHp,
-  manifest: fetch("/assets/game-art/redsea/manifest.json").then((res) => res.json()).then((extra) => {
+  manifest: Promise.all([
+    fetch("/assets/game-art/redsea/manifest.json").then((res) => res.json()),
+    fetch("/assets/game-art/spirits/manifest.json").then((res) => res.json())
+  ]).then(([extra, spirits]) => {
     const cast = sideCastManifest();
     extra.actors.girl.worldHeight = 1.16;
+    extra.actors.fear = spirits.actors.fear;
     Object.assign(cast.actors, extra.actors);
     return cast;
   }),
-  sprites: { knight, moses: mosesMan, father: seaFather, mother: seaMother, girl: seaGirl, chariot: fearMesh }
+  sprites: { knight, moses: mosesMan, father: seaFather, mother: seaMother, girl: seaGirl, chariot: chariotLane, fear: fearMesh }
 });
 fear.mesh = fearMesh;
 fear.arc = sweepMark;
@@ -2531,6 +2558,12 @@ const stage = createSideStage(THREE, {
     const list = wisps.slice();
     if (archerUp) list.push(archer);
     return list;
+  },
+  props: () => {
+    chariotLane.visible = !inBoss;
+    if (inBoss) return [];
+    chariotLane.userData.attacking = false;
+    return [{ group: chariotLane, x: -2.35, z: 0.4, y: 0 }];
   },
   back: () => {
     const now = Math.max(0, (performance.now() - posedAt) / 1000);
