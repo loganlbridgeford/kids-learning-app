@@ -877,7 +877,7 @@ function startWindup() {
   const point = targetPoint(name);
   windup = { left: LEVEL.archerWindupSec, target: name, aim: point, started: elapsed };
   windupLog.push({ start: elapsed, release: null, target: name });
-  aimLine.visible = true;
+  aimLine.visible = false;
   archerMat.emissive.setHex(0xff3344);
   archerMat.emissiveIntensity = 1.4;
 }
@@ -1042,7 +1042,7 @@ function moveParty(now) {
 function poseWall() {
   for (const piece of wallSegs) {
     const hot = !bossUp && slam.phase !== "wait" && Math.abs(angDiff(piece.angle, slam.angle)) <= SLAM_ARC;
-    piece.mat.emissive.setHex(hot ? 0xff3344 : 0x3a342e);
+    piece.mat.emissive.setHex(0x3a342e);
     piece.mat.emissiveIntensity = hot ? (slam.phase === "act" ? 0.9 : 0.28 + Math.abs(Math.sin(slam.left * 12)) * 0.35) : 0.04;
     piece.seg.position.set(Math.sin(piece.angle) * WALL_R, 0, Math.cos(piece.angle) * WALL_R);
   }
@@ -1055,7 +1055,7 @@ function showSlamMarks() {
     const ang = slam.angle + ray;
     const dist = WALL_R + 1.05 + step * 0.95;
     const mark = slamMarks[i];
-    mark.visible = true;
+    mark.visible = false;
     mark.position.set(Math.sin(ang) * dist, 0.07, Math.cos(ang) * dist);
     mark.rotation.y = ang;
     mark.material.opacity = slam.phase === "act" ? 0.82 : 0.32 + Math.abs(Math.sin(slam.left * 12)) * 0.34;
@@ -1182,7 +1182,7 @@ function showPrideMarks() {
   const name = PRIDE_PATTERNS[pride.pattern];
   for (let i = 0; i < slamMarks.length; i++) {
     const mark = slamMarks[i];
-    mark.visible = true;
+    mark.visible = false;
     const dist = 0.8 + i * 0.55;
     const spread = name === "sweep" ? (i - 3) * 0.42 : 0;
     const fx = Math.sin(pride.facing);
@@ -1900,7 +1900,6 @@ const levelArt = bindLevelArt(THREE, {
 const stage = createSideStage(THREE, {
   scene, camera, knight, knightPos, levelArt,
   palette: "jericho",
-  guards: true,
   hud: document.getElementById("hud"),
   hint: document.getElementById("hint"),
   hide: () => [bow],

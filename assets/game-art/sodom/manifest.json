@@ -1,7 +1,23 @@
 {
- "replace": false,
+ "replace": true,
  "level": "/sodom/",
- "backgrounds": {},
+ "backgrounds": {
+  "back": {
+   "file": "back.webp",
+   "parallax": 0.25,
+   "depth": 16
+  },
+  "middle": {
+   "file": "middle.webp",
+   "parallax": 1.0,
+   "depth": 8.6
+  },
+  "front": {
+   "file": "front.webp",
+   "parallax": 1.35,
+   "depth": 2.2
+  }
+ },
  "actors": {
   "lot": {
    "file": "lot_loader.webp",
@@ -179,5 +195,10 @@
     }
    }
   }
- }
+ },
+ "px_per_metre": 200,
+ "source_size": [
+  4560,
+  2160
+ ]
 }

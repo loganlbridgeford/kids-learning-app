@@ -723,7 +723,7 @@ function startWindup() {
   const point = targetPoint(name);
   windup = { left: LEVEL.archerWindupSec, target: name, aim: point, started: elapsed };
   windupLog.push({ start: elapsed, release: null, target: name });
-  aimLine.visible = true;
+  aimLine.visible = false;
   archerMat.emissive.setHex(0xff3344);
   archerMat.emissiveIntensity = 1.4;
 }

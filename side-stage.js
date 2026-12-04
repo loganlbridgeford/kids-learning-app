@@ -234,7 +234,6 @@ function playBand(hud, hint) {
 
 export function createSideStage(THREE, opts) {
   const { scene, camera, knightPos, levelArt, palette, knight } = opts;
-  const guards = opts.guards === true;
   scene.fog = null;
   const sky = (PALETTES[palette] || PALETTES.hagar).sky[0];
   scene.background = new THREE.Color(sky);
@@ -289,7 +288,10 @@ export function createSideStage(THREE, opts) {
       );
       mesh.userData.stage = true;
       mesh.userData.parallax = layer.parallax;
-      mesh.renderOrder = -8 + index;
+      mesh.userData.depth = layer.depth;
+      mesh.userData.fit = layer.fit || "";
+      mesh.userData.focus = layer.focus;
+      mesh.renderOrder = layer.depth != null && layer.depth < 4 ? 4 : -8 + index;
       scene.add(mesh);
       painted.push(mesh);
     });
@@ -297,7 +299,6 @@ export function createSideStage(THREE, opts) {
 
   let swept = false;
   const anchors = new Map();
-  let seq = 0;
 
   function hideBulk() {
     if (swept) return;
@@ -325,16 +326,18 @@ export function createSideStage(THREE, opts) {
 
   function sheetFor(foe) {
     if (foe._sheet) return foe._sheet;
-    const name = foe.kind === "spear" || foe.kind === "archer"
-      ? "spearman"
-      : foe.kind === "sword"
-        ? "shieldman"
-        : guards
-          ? (seq % 2 === 0 ? "spearman" : "shieldman")
-          : "shadow";
-    seq += 1;
-    foe._sheet = name;
-    return name;
+    foe._sheet = "shadow";
+    return "shadow";
+  }
+
+  function hideTelegraphs() {
+    scene.traverse((obj) => {
+      if (obj.userData.stage || !obj.material || !obj.material.color) return;
+      if (!obj.isMesh && !obj.isLine) return;
+      const color = obj.material.color;
+      const red = color.r > 0.7 && color.g < 0.4 && color.b < 0.45 && color.r > color.g + 0.25;
+      if (red) obj.visible = false;
+    });
   }
 
   function laneOf(list) {
@@ -456,22 +459,29 @@ export function createSideStage(THREE, opts) {
       if (plateOrigin == null) plateOrigin = knightPos.x;
       const slide = knightPos.x - plateOrigin;
       painted.forEach((mesh, index) => {
-        const dist = stand.back + 8.4 + (painted.length - 1 - index) * 0.55;
+        const gap = mesh.userData.depth == null ? 8.4 + (painted.length - 1 - index) * 0.55 : mesh.userData.depth;
+        const dist = Math.max(1.2, stand.back + gap);
         const viewH = 2 * dist * Math.tan(half);
         const viewW = viewH * (camera.aspect || 0.46);
-        const planeH = viewH * (1 - ndcY) / (2 * footFrac);
-        const planeW = planeH * aspect;
+        let planeH = viewH * (1 - ndcY) / (2 * footFrac);
+        let planeW = planeH * aspect;
+        if (mesh.userData.fit === "width") {
+          planeW = viewW * 0.92;
+          planeH = planeW / aspect;
+        }
+        const focus = mesh.userData.focus == null ? focusU : mesh.userData.focus;
         mesh.scale.set(planeW, planeH, 1);
         plateAnchor.copy(camera.position).addScaledVector(plateLook, dist);
         plateAnchor.addScaledVector(plateRight, ndcX * viewW * 0.5);
         plateAnchor.addScaledVector(plateUp, ndcY * viewH * 0.5);
         mesh.position.copy(plateAnchor);
-        mesh.position.addScaledVector(plateRight, (0.5 - focusU) * planeW);
+        mesh.position.addScaledVector(plateRight, (0.5 - focus) * planeW);
         mesh.position.addScaledVector(plateUp, -(0.5 - footFrac) * planeH);
         mesh.position.x -= slide * mesh.userData.parallax;
         mesh.quaternion.copy(camera.quaternion);
       });
     }
+    hideTelegraphs();
     if (opts.onPresent) opts.onPresent(dt || 0);
   }
 

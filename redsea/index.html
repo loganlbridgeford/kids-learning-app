@@ -1389,7 +1389,7 @@ function startWindup() {
   windup = { left: LEVEL.archerWindupSec, target: name, aim: point, started: elapsed };
   windupLog.push({ start: elapsed, release: null, target: name });
   aimLine.visible = false;
-  archerRim.visible = true;
+  archerRim.visible = false;
   archerMat.emissive.setHex(0x120818);
   archerMat.emissiveIntensity = 0.55;
 }
@@ -1594,10 +1594,6 @@ function hideFearMarks() {
 }
 function showFearMark() {
   hideFearMarks();
-  const name = FEAR_PATTERNS[fear.pattern];
-  if (name === "sweep") sweepMark.visible = true;
-  else if (name === "ring") ringMark.visible = true;
-  else lungeMark.visible = true;
 }
 function poseFear(name, phase) {
   let figX = 0;
@@ -2497,7 +2493,6 @@ fear.rim = ringMark;
 const stage = createSideStage(THREE, {
   scene, camera, knight, knightPos, levelArt,
   palette: "redsea",
-  guards: true,
   hud: document.getElementById("hud"),
   hint: document.getElementById("hint"),
   hide: () => [bow],
