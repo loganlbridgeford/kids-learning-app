@@ -381,10 +381,20 @@ const feet = new THREE.Mesh(
 feet.rotation.x = -Math.PI / 2;
 feet.position.y = 0.02;
 joseph.add(feet);
-joseph.scale.setScalar(1.3);
+joseph.scale.set(1, 1, 1);
 joseph.position.set(3.1, 0.16, 3.2);
 scene.add(joseph);
 const josephHome = joseph.position.clone();
+function storyPerson() {
+  const group = new THREE.Group();
+  scene.add(group);
+  return group;
+}
+const bro1 = storyPerson();
+const bro2 = storyPerson();
+const bro3 = storyPerson();
+const trader = storyPerson();
+const pitParty = [joseph, bro1, bro2, bro3, trader];
 
 const ground = new THREE.Mesh(
   new THREE.CircleGeometry(LEVEL.arenaRadius, 28),
@@ -602,6 +612,7 @@ function showLose() {
 function hurtTarget(name, amount) {
   if (screen !== "fight" || amount <= 0) return;
   hp = Math.max(0, hp - amount);
+  for (const person of pitParty) person.userData.hurting = 0.55;
   syncHud();
   if (hp <= 0) showLose();
 }
@@ -866,6 +877,9 @@ const melee = attachShadowMelee(THREE, scene, LEVEL, {
 pub.melee = melee;
 function updateFight(dt, now) {
   if (screen !== "fight") return;
+  for (const person of pitParty) {
+    if (person.userData.hurting > 0) person.userData.hurting = Math.max(0, person.userData.hurting - dt);
+  }
   elapsed += dt;
   progress = Math.min(100, (elapsed / duration) * 100);
   if (breathLeft > 0) {
@@ -919,6 +933,7 @@ function updateFight(dt, now) {
   syncHud();
 }
 function resetRound() {
+  posedAt = performance.now();
   for (const wisp of wisps) scene.remove(wisp.mesh);
   for (const arrow of arrows) scene.remove(arrow.mesh);
   wisps.length = 0;
@@ -1517,10 +1532,29 @@ function publishView() {
   knight.rotation.y = yaw;
   shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
 }
+let posedAt = 0;
+const poseHold = new WeakMap();
+function pace(now, index) {
+  const span = 0.7;
+  const t = (now * 0.55 + index * 0.32) % (span * 2);
+  return t < span ? t : span * 2 - t;
+}
+function holdSpot(group, x, acting) {
+  if (!acting) {
+    poseHold.delete(group);
+    return x;
+  }
+  if (!poseHold.has(group)) poseHold.set(group, x);
+  return poseHold.get(group);
+}
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "joseph", knight, sword: swordGrp, knightHp,
-  manifest: sideCastManifest(),
-  sprites: { knight, adam: joseph }
+  manifest: fetch("/assets/game-art/joseph/manifest.json").then((res) => res.json()).then((extra) => {
+    const cast = sideCastManifest();
+    Object.assign(cast.actors, extra.actors);
+    return cast;
+  }),
+  sprites: { knight, joseph, bro1, bro2, bro3, trader }
 });
 const stage = createSideStage(THREE, {
   scene, camera, knight, knightPos, levelArt,
@@ -1529,7 +1563,34 @@ const stage = createSideStage(THREE, {
   hint: document.getElementById("hint"),
   hide: () => [bow],
   lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
-  back: () => [{ group: joseph }]
+  back: () => {
+    const now = Math.max(0, (performance.now() - posedAt) / 1000);
+    const walking = posedAt > 0 && now < 4;
+    const late = duration > 0 && elapsed / duration > 0.82;
+    joseph.userData.attacking = !walking;
+    bro1.userData.attacking = !walking;
+    bro2.userData.attacking = !walking;
+    bro3.userData.attacking = !walking;
+    trader.userData.attacking = late;
+    return [
+      { group: joseph, x: holdSpot(joseph, -0.2 + (walking ? pace(now, 0) : 0), !walking), z: 3.02 },
+      { group: bro1, x: holdSpot(bro1, -0.95 + (walking ? pace(now, 1) : 0), !walking), z: 2.82 },
+      { group: bro2, x: holdSpot(bro2, -1.55 + (walking ? pace(now, 2) : 0), !walking), z: 3.18 },
+      { group: bro3, x: holdSpot(bro3, 0.55 + (walking ? pace(now, 3) : 0), !walking), z: 3.12 },
+      { group: trader, x: holdSpot(trader, 1.4 + (late ? 0 : pace(now, 4)), late), z: 3.32 }
+    ];
+  },
+  painted: {
+    aspect: 2280 / 1080,
+    footFrac: 0.9,
+    focusU: 0.6,
+    sand: "#e0b06a",
+    layers: [
+      { url: "/assets/game-art/joseph/back.webp", parallax: 0.25, depth: 16 },
+      { url: "/assets/game-art/joseph/middle.webp", parallax: 1, depth: 8.6 },
+      { url: "/assets/game-art/joseph/front.webp", parallax: 1.35, depth: 2.2, fit: "width", focus: 0.5 }
+    ]
+  }
 });
 let last = performance.now();
 function frame(now) {

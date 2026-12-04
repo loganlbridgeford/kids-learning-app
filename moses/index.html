@@ -347,10 +347,11 @@ basket.add(wrap);
 basket.position.set(0.4, 0.05, 2.6);
 scene.add(basket);
 placeProp(THREE, basket, "/assets/game-art/moses/papyrus_basket.webp", {
-  worldWidth: 0.9,
-  worldHeight: 0.66,
-  anchor: [69, 100],
+  worldWidth: 0.562,
+  worldHeight: 0.413,
+  anchor: [69.5, 101],
   size: [139, 102],
+  y: -0.165,
   hideMeshes: true
 });
 const basketHome = basket.position.clone();
@@ -596,6 +597,7 @@ function showLose() {
 function hurtTarget(name, amount) {
   if (screen !== "fight" || amount <= 0) return;
   hp = Math.max(0, hp - amount);
+  miriam.userData.hurting = 0.55;
   syncHud();
   if (hp <= 0) showLose();
 }
@@ -846,7 +848,7 @@ function moveArrows(dt) {
 function idleWorld(dt, now) {
   const t = now * 0.001;
   basketScare = Math.max(0, basketScare - dt * 1.6);
-  basket.position.y = basketHome.y + Math.sin(t * 1.4) * 0.025;
+  basket.position.y = basketHome.y + Math.sin(t * 1.3) * 0.045;
   basket.position.z = basketHome.z - basketScare * 0.06;
   reeds.forEach((clump, i) => { clump.rotation.z = Math.sin(t * 1.3 + i) * 0.06; });
   miriam.rotation.y = Math.sin(t * 0.6) * 0.08;
@@ -862,6 +864,7 @@ const melee = attachShadowMelee(THREE, scene, LEVEL, {
 pub.melee = melee;
 function updateFight(dt, now) {
   if (screen !== "fight") return;
+  if (miriam.userData.hurting > 0) miriam.userData.hurting = Math.max(0, miriam.userData.hurting - dt);
   elapsed += dt;
   progress = Math.min(100, (elapsed / duration) * 100);
   if (breathLeft > 0) {
@@ -915,6 +918,7 @@ function updateFight(dt, now) {
   syncHud();
 }
 function resetRound() {
+  posedAt = performance.now();
   for (const wisp of wisps) scene.remove(wisp.mesh);
   for (const arrow of arrows) scene.remove(arrow.mesh);
   wisps.length = 0;
@@ -1461,10 +1465,21 @@ function publishView() {
   knight.rotation.y = yaw;
   shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
 }
+let posedAt = 0;
+const poseHold = new WeakMap();
+function pace(now) {
+  const span = 0.55;
+  const t = (now * 0.5) % (span * 2);
+  return t < span ? t : span * 2 - t;
+}
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "moses", knight, sword: swordGrp, knightHp,
-  manifest: sideCastManifest(),
-  sprites: { knight, eve: miriam }
+  manifest: fetch("/assets/game-art/moses/manifest.json").then((res) => res.json()).then((extra) => {
+    const cast = sideCastManifest();
+    Object.assign(cast.actors, extra.actors);
+    return cast;
+  }),
+  sprites: { knight, miriam }
 });
 const stage = createSideStage(THREE, {
   scene, camera, knight, knightPos, levelArt,
@@ -1473,8 +1488,28 @@ const stage = createSideStage(THREE, {
   hint: document.getElementById("hint"),
   hide: () => [bow],
   lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
-  back: () => [{ group: miriam }],
-  props: () => [{ group: basket, x: -1.15, z: 3.55, keepY: true }]
+  back: () => {
+    const now = Math.max(0, (performance.now() - posedAt) / 1000);
+    const walking = posedAt > 0 && now < 4;
+    miriam.userData.attacking = !walking;
+    const x = 0.72 + (walking ? pace(now) : 0);
+    if (!walking) {
+      if (!poseHold.has(miriam)) poseHold.set(miriam, x);
+    } else poseHold.delete(miriam);
+    return [{ group: miriam, x: walking ? x : poseHold.get(miriam), z: 3.05 }];
+  },
+  props: () => [{ group: basket, x: -1.45, z: 3.65, keepY: true }],
+  painted: {
+    aspect: 2280 / 1080,
+    footFrac: 0.84,
+    focusU: 0.42,
+    sand: "#f0c090",
+    layers: [
+      { url: "/assets/game-art/moses/back.webp", parallax: 0.25, depth: 16 },
+      { url: "/assets/game-art/moses/middle.webp", parallax: 1, depth: 8.6 },
+      { url: "/assets/game-art/moses/front.webp", parallax: 1.35, depth: 2.2, fit: "width", focus: 0.5 }
+    ]
+  }
 });
 let last = performance.now();
 function frame(now) {
