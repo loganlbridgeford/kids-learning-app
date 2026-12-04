@@ -87,9 +87,11 @@ function makeTexture(THREE, image) {
   return texture;
 }
 
-function showFrame(texture, cols, rows, col, row) {
-  texture.repeat.set(1 / cols, 1 / rows);
-  texture.offset.set(col / cols, 1 - (row + 1) / rows);
+function showFrame(THREE, texture, cols, rows, col, row, flip) {
+  const sign = flip < 0 ? -1 : 1;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.repeat.set(sign / cols, 1 / rows);
+  texture.offset.set(sign < 0 ? (col + 1) / cols : col / cols, 1 - (row + 1) / rows);
 }
 
 function mountSprite(THREE, group, image, actor) {
@@ -98,7 +100,13 @@ function mountSprite(THREE, group, image, actor) {
   const cols = actor.cols || Math.max(...Object.values(clips).map((clip) => clip.frames));
   const rows = actor.rows || 4;
   const texture = makeTexture(THREE, image);
-  const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false, depthTest: true });
+  const material = new THREE.SpriteMaterial({
+    map: texture,
+    transparent: true,
+    depthWrite: true,
+    depthTest: true,
+    alphaTest: 0.08
+  });
   const sprite = new THREE.Sprite(material);
   sprite.renderOrder = 2;
   sprite.center.set(0.5, 0);
@@ -110,7 +118,7 @@ function mountSprite(THREE, group, image, actor) {
   const frameH = size.h / rows;
   const localW = localH * (frameW / frameH);
   sprite.scale.set(localW, localH, 1);
-  sprite.position.y = 0.02;
+  sprite.position.y = 0;
   hideMeshes(group);
   group.add(sprite);
   const player = createClipPlayer(clips);
@@ -119,20 +127,22 @@ function mountSprite(THREE, group, image, actor) {
     texture,
     cols,
     rows,
+    worldH,
     localH,
     localW,
+    parentScale,
+    frameAspect: frameW / frameH,
     player,
-    flip: false
+    flip: false,
+    faceSign: 1
   };
 }
 
 function mountLayers(THREE, scene, level, backgrounds) {
   const order = ["back", "middle", "front"];
+  const depthOf = { back: 44, middle: 34, front: 26 };
+  const parallaxOf = { back: 0.1, middle: 0.32, front: 0.62 };
   const layers = [];
-  const backSpec = backgrounds.back;
-  const frameW = backSpec && backSpec.width ? backSpec.width : 24;
-  const frameH = backSpec && backSpec.height ? backSpec.height : frameW / 2.111;
-  const frameDepth = backSpec && backSpec.depth ? backSpec.depth : 36;
   for (const name of order) {
     const spec = backgrounds[name];
     if (!spec || !spec.image) continue;
@@ -140,32 +150,38 @@ function mountLayers(THREE, scene, level, backgrounds) {
       map: makeTexture(THREE, spec.image),
       transparent: true,
       depthWrite: false,
-      depthTest: true,
+      depthTest: false,
       fog: false,
       alphaTest: name === "back" ? 0 : 0.04
     });
-    const depth = spec.depth == null ? frameDepth : spec.depth;
-    const fit = depth / frameDepth;
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(frameW * fit, frameH * fit), material);
+    const size = imageSize(spec.image);
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
     mesh.renderOrder = name === "back" ? -3 : name === "middle" ? -2 : -1;
     mesh.userData.name = name;
-    mesh.userData.parallax = spec.parallax == null ? (name === "back" ? 0.12 : name === "middle" ? 0.4 : 0.72) : spec.parallax;
-    mesh.userData.depth = depth;
-    mesh.userData.lift = spec.y || 0;
+    mesh.userData.aspect = size.w / Math.max(1, size.h);
+    mesh.userData.parallax = spec.parallax == null ? parallaxOf[name] : spec.parallax;
+    mesh.userData.depth = depthOf[name];
+    mesh.userData.focus = 0.38;
     scene.add(mesh);
     layers.push(mesh);
   }
   return layers;
 }
 
-function sampleMotion(THREE, group, memory, dt) {
+function sampleMotion(group, memory) {
   const pos = group.position;
   const prev = memory.pos;
   let distance = 0;
-  if (prev) distance = Math.hypot(pos.x - prev.x, pos.z - prev.z);
+  let dx = 0;
+  let dz = 0;
+  if (prev) {
+    dx = pos.x - prev.x;
+    dz = pos.z - prev.z;
+    distance = Math.hypot(dx, dz);
+  }
   memory.pos = { x: pos.x, z: pos.z };
-  if (!Number.isFinite(distance) || dt <= 0) distance = 0;
-  return distance;
+  if (!Number.isFinite(distance)) distance = 0;
+  return { distance, dx, dz };
 }
 
 export function bindLevelArt(THREE, opts) {
@@ -226,54 +242,123 @@ export function bindLevelArt(THREE, opts) {
     },
     tick(dt) {
       const camera = opts.camera;
+      const camRight = camera ? new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion) : null;
+      if (camRight) {
+        camRight.y = 0;
+        if (camRight.lengthSq() > 1e-6) camRight.normalize();
+      }
       if (camera && state.layers.length) {
         if (!state.origin) state.origin = camera.position.clone();
         const look = new THREE.Vector3();
         camera.getWorldDirection(look);
         const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
         const up = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
-        const dx = camera.position.x - state.origin.x;
-        const dz = camera.position.z - state.origin.z;
-        const slide = dx * right.x + dz * right.z;
+        const travelX = camera.position.x - state.origin.x;
+        const travelZ = camera.position.z - state.origin.z;
+        const slide = travelX * right.x + travelZ * right.z;
+        const vFov = (camera.fov || 68) * Math.PI / 180;
+        const play = camera.userData.play;
         for (const mesh of state.layers) {
-          mesh.position.copy(camera.position).addScaledVector(look, mesh.userData.depth);
-          mesh.position.addScaledVector(right, -slide * mesh.userData.parallax);
-          mesh.position.addScaledVector(up, mesh.userData.lift);
+          const dist = mesh.userData.depth;
+          const viewH = 2 * dist * Math.tan(vFov / 2);
+          const viewW = viewH * (camera.aspect || 1);
+          const ndcTop = play ? play.ndcTop : 1;
+          const ndcBottom = play ? play.ndcBottom : -1;
+          const bandH = Math.max(0.4, (ndcTop - ndcBottom) * 0.5 * viewH);
+          const aspect = mesh.userData.aspect || 2.11;
+          let planeH = bandH;
+          let planeW = planeH * aspect;
+          if (planeW < viewW) {
+            planeW = viewW;
+            planeH = planeW / aspect;
+          }
+          mesh.scale.set(planeW, planeH, 1);
+          const centerNdc = (ndcTop + ndcBottom) * 0.5;
+          const extra = Math.max(0, (planeW - viewW) * 0.5);
+          mesh.position.copy(camera.position).addScaledVector(look, dist);
+          mesh.position.addScaledVector(up, centerNdc * viewH * 0.5);
+          mesh.position.addScaledVector(right, -slide * mesh.userData.parallax - extra * mesh.userData.focus);
           mesh.quaternion.copy(camera.quaternion);
         }
       }
-      const attack = !!(opts.sword && Math.abs(opts.sword.rotation.z - state.swordRest) > 0.18);
-      const hit = !!(opts.knightHp && opts.knightHp.hurt > 0);
-      const camRight = camera ? new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion) : null;
-      if (camRight) {
-        camRight.y = 0;
-        if (camRight.lengthSq() > 1e-6) camRight.normalize();
-      }
+      const swordAttack = !!(opts.sword && Math.abs(opts.sword.rotation.z - state.swordRest) > 0.18);
+      const knightHit = !!(opts.knightHp && opts.knightHp.hurt > 0);
       for (const rig of rigs) {
         const driven = opts.drive ? opts.drive(rig.id, dt) : null;
-        const distance = driven && driven.distance != null
-          ? driven.distance
-          : sampleMotion(THREE, rig.group, watch(rig.group), dt);
+        const motion = sampleMotion(rig.group, watch(rig.group));
+        const distance = driven && driven.distance != null ? driven.distance : motion.distance;
         const isKnight = rig.id === "knight";
-        rig.player.tick({
-          dt,
-          distance,
-          attack: driven ? !!driven.attack : isKnight && attack,
-          hit: driven ? !!driven.hit : isKnight && hit
-        });
+        const attacking = driven
+          ? !!driven.attack
+          : !!(rig.group.userData.attacking || (isKnight && swordAttack));
+        const hurting = driven
+          ? !!driven.hit
+          : !!(rig.group.userData.hurting > 0 || (isKnight && knightHit));
+        rig.player.tick({ dt, distance, attack: attacking, hit: hurting });
         const pose = rig.player.pose();
-        showFrame(rig.texture, rig.cols, rig.rows, pose.frame, pose.row);
-        const breath = pose.name === "idle" ? 1 + Math.sin(performance.now() / 420) * 0.015 : 1;
-        let flip = 1;
-        if (camRight && camRight.lengthSq() > 0.5) {
+        let screenX = 0;
+        if (driven && driven.face != null) screenX = driven.face;
+        else if (camRight) screenX = motion.dx * camRight.x + motion.dz * camRight.z;
+        if (Math.abs(screenX) > 0.003) rig.faceSign = screenX > 0 ? 1 : -1;
+        else if (!rig.faced && camRight) {
           const yaw = rig.group.rotation.y || 0;
           const facing = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
           const dot = facing.dot(camRight);
-          const facesRight = rig.facing !== "left";
-          if (facesRight ? dot < -0.12 : dot > 0.12) flip = -1;
+          if (Math.abs(dot) > 0.2) rig.faceSign = dot > 0 ? 1 : -1;
+          rig.faced = true;
         }
-        rig.sprite.scale.set(rig.localW * flip, rig.localH * breath, 1);
+        const sheetRight = rig.facing !== "left";
+        const flip = (rig.faceSign > 0) === sheetRight ? 1 : -1;
+        showFrame(THREE, rig.texture, rig.cols, rig.rows, pose.frame, pose.row, flip);
+        const breath = pose.name === "idle" ? 1 + Math.sin(performance.now() / 380) * 0.1 : 1;
+        let worldH = rig.worldH * breath;
+        if (camera) {
+          const dist = Math.max(3.5, camera.position.distanceTo(rig.group.position));
+          const half = ((camera.fov || 68) * Math.PI / 180) / 2;
+          const viewH = 2 * dist * Math.tan(half);
+          const viewW = viewH * (camera.aspect || 1);
+          const worldW = worldH * rig.frameAspect;
+          const limit = Math.min(1, (viewH * 0.26) / worldH, (viewW * 0.32) / Math.max(0.01, worldW));
+          worldH *= limit;
+        }
+        const localH = worldH / (rig.parentScale || 1);
+        const localW = localH * rig.frameAspect;
+        rig.sprite.scale.set(localW, localH, 1);
         rig.pose = pose;
+        rig._worldH = worldH;
+        if (camera) {
+          const foot = rig.group.localToWorld(new THREE.Vector3(0, 0, 0));
+          rig._foot = foot.clone();
+          rig._ndc = foot.project(camera);
+        }
+      }
+      const knightRig = rigs.find((r) => r.id === "knight");
+      const knightNdc = knightRig && knightRig._ndc;
+      const pinFeet = !!(camera && camera.userData.play && knightNdc);
+      for (const rig of rigs) {
+        const flying = rig.id === "dove";
+        if (!pinFeet || !rig._ndc || flying || rig.id === "knight") {
+          rig.sprite.position.y = 0;
+        } else {
+          const ground = knightNdc.y + Math.min(0.04, Math.max(-0.015, (rig._ndc.y - knightNdc.y) * 0.15));
+          let lo = -6;
+          let hi = 6;
+          for (let i = 0; i < 8; i++) {
+            const mid = (lo + hi) / 2;
+            const planted = rig.group.localToWorld(new THREE.Vector3(0, mid, 0));
+            if (planted.project(camera).y > ground) hi = mid;
+            else lo = mid;
+          }
+          rig.sprite.position.y = (lo + hi) / 2;
+        }
+        if (pinFeet && rig._foot) {
+          const planted = rig.group.localToWorld(new THREE.Vector3(0, rig.sprite.position.y, 0));
+          const ndc = planted.project(camera);
+          const play = camera.userData.play;
+          const bot = play ? play.ndcBottom : -1;
+          const top = play ? play.ndcTop : 1;
+          rig.sprite.visible = !(ndc.z > 1 || ndc.y < bot + 0.03 || ndc.y > top - 0.02 || ndc.x < -1.05 || ndc.x > 1.05);
+        }
       }
     }
   };
