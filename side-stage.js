@@ -38,10 +38,10 @@ export function sideCastManifest() {
         }
       }),
       shadow: actor("/assets/game-art/lot/shadow_loader.webp", 1.08, 0.172),
-      spearman: actor("/assets/game-art/lot/spearman_loader.webp", 1.501, 0.549),
+      spearman: actor("/assets/game-art/lot/spearman_loader.webp", 1.476, 0.549),
       shieldman: actor("/assets/game-art/lot/shieldman_loader.webp", 1.502, 0.55),
       adam: actor("/assets/game-art/intro/adam_loader.webp", 1.5, 0.55),
-      eve: actor("/assets/game-art/intro/eve_loader.webp", 1.399, 0.76),
+      eve: actor("/assets/game-art/intro/eve_loader.webp", 1.395, 0.76),
       noah: actor("/assets/game-art/noah/noah_loader.webp", 1.468, 0.62),
       lot: actor("/assets/game-art/lot/lot_loader.webp", 1.488, 0.809),
       abram: actor("/assets/game-art/lot/abram_loader.webp", 1.48, 0.809),

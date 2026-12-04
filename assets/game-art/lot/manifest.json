@@ -13,7 +13,10 @@
       "lift": 0.06,
       "focus": 0.1,
       "bias": 0.16,
-      "hot": { "x": 0.623, "y": 0.67 },
+      "hot": {
+        "x": 0.623,
+        "y": 0.67
+      },
       "file": "middle.webp"
     },
     "front": {
@@ -64,10 +67,18 @@
     "spearman": {
       "file": "spearman_loader.webp",
       "facing": "right",
-      "worldHeight": 1.501,
-      "pixelHeight": 120,
+      "worldHeight": 1.476,
+      "pixelHeight": 119,
       "cols": 8,
       "rows": 4,
+      "cell": [
+        362,
+        365
+      ],
+      "anchor_in_cell": [
+        181,
+        358
+      ],
       "clips": {
         "idle": {
           "row": 0,
@@ -212,6 +223,14 @@
       "pixelHeight": 120,
       "cols": 8,
       "rows": 4,
+      "cell": [
+        230,
+        368
+      ],
+      "anchor_in_cell": [
+        115,
+        360
+      ],
       "clips": {
         "idle": {
           "row": 0,
@@ -244,10 +263,18 @@
     "abram": {
       "file": "abram_loader.webp",
       "facing": "right",
-      "worldHeight": 1.48,
-      "pixelHeight": 120,
+      "worldHeight": 1.476,
+      "pixelHeight": 119,
       "cols": 8,
       "rows": 4,
+      "cell": [
+        326,
+        365
+      ],
+      "anchor_in_cell": [
+        163,
+        358
+      ],
       "clips": {
         "idle": {
           "row": 0,
