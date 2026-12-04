@@ -1683,7 +1683,7 @@ function openBossIntro() {
   fear.pattern = 0;
   fear.resolved = false;
   fear.bonusPunish = false;
-  fear.pos.set(-1.65, 0, knightPos.z);
+  fear.pos.set(1.15, 0, knightPos.z);
   fearBar.set(100);
   fearBar.root.hidden = false;
   familiesBar.root.hidden = true;
@@ -1713,7 +1713,7 @@ function startBoss() {
   fear.pattern = 0;
   fear.resolved = false;
   fear.bonusPunish = false;
-  fear.pos.set(-1.65, 0, knightPos.z);
+  fear.pos.set(1.15, 0, knightPos.z);
   fearBar.set(100);
   fearBar.root.hidden = false;
   hideFearMarks();
@@ -1793,7 +1793,7 @@ function updateBoss(dt) {
   if (rearing) {
     fearMesh.position.set(fear.pos.x, 0, knightPos.z);
   } else if (fear.phase === "move") {
-    const tx = knightPos.x - 1.55;
+    const tx = knightPos.x + 1.05;
     stepToward(fear.pos, tx, knightPos.z, TROT_SPEED, dt);
     if (fear.timer <= 0) {
       fear.phase = "telegraph";
@@ -1830,6 +1830,7 @@ function updateBoss(dt) {
   }
   const lead = fear.pos.x - knightPos.x;
   if (Math.abs(lead) > 5.6) fear.pos.x = knightPos.x + Math.sign(lead) * 5.6;
+  if (fear.pos.x < knightPos.x - 0.1) fear.pos.x = knightPos.x - 0.1;
   fear.pos.z = knightPos.z;
   const bob = 0.05 + Math.sin(performance.now() / 460) * 0.03;
   fearMesh.position.set(fear.pos.x, bob, knightPos.z);
@@ -2555,6 +2556,7 @@ const stage = createSideStage(THREE, {
   hint: document.getElementById("hint"),
   hide: () => [bow, egypt, pillar, seaLeft, seaRight, dry],
   lane: () => {
+    if (inBoss || screen === "bossintro") return [];
     const list = wisps.slice();
     if (archerUp) list.push(archer);
     return list;
