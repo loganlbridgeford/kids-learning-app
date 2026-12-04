@@ -486,8 +486,8 @@ const roster = [
   ["lion", 2.4, -2.25, 0],
   ["elephant", 2.25, -1.7, 0],
   ["elephant", 2.6, -1.95, 0],
-  ["giraffe", -2.55, -2.05, 0],
-  ["giraffe", -3.05, -2.3, 0],
+  ["giraffe", 1.65, -0.4, 0],
+  ["giraffe", 2.35, -0.75, 0],
   ["bird", 0.15, -0.8, 3.4],
   ["bird", -0.55, -0.45, 3.65]
 ];
@@ -1041,12 +1041,15 @@ function idleWorld(dt, now) {
       const u = ((t / loop) + a.phase) % 1;
       const tri = u < 0.5 ? u * 2 : (1 - u) * 2;
       a.group.position.z = a.hz + tri * 0.55;
-      const clear = a.kind === "elephant" ? 2.05 : a.kind === "giraffe" ? 1.5 : a.kind === "lion" ? 1.3 : 0.95;
-      const side = a.hx >= 0 ? 1 : -1;
       let x = a.hx + a.awayX * a.scare * 0.2;
-      const knightLimit = knightPos.x + side * clear;
-      const noahLimit = noah.position.x + side * clear * 0.85;
-      x = side > 0 ? Math.max(x, knightLimit, noahLimit) : Math.min(x, knightLimit, noahLimit);
+      const inLane = a.group.position.z < knightPos.z + 1.8;
+      if (inLane) {
+        const clear = a.kind === "elephant" ? 2.05 : a.kind === "giraffe" ? 1.5 : a.kind === "lion" ? 1.3 : 0.95;
+        const side = a.hx >= 0 ? 1 : -1;
+        const knightLimit = knightPos.x + side * clear;
+        const noahLimit = noah.position.x + side * clear * 0.85;
+        x = side > 0 ? Math.max(x, knightLimit, noahLimit) : Math.min(x, knightLimit, noahLimit);
+      }
       a.group.position.x = x;
       a.group.position.y = 0;
     }

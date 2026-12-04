@@ -2,6 +2,42 @@
   "replace": false,
   "backgrounds": {},
   "actors": {
+    "knight": {
+      "file": "../knight/knight.webp",
+      "facing": "right",
+      "worldHeight": 1.528,
+      "pixelHeight": 126,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 10.0,
+          "loop": true,
+          "stride": 0.691
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 16.0,
+          "loop": false,
+          "windupFrames": 4
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 26.67,
+          "loop": false
+        }
+      }
+    },
     "lion": {
       "file": "../noah/lion_loader.webp",
       "facing": "right",

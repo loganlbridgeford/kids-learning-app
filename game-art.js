@@ -201,6 +201,21 @@ export function bindLevelArt(THREE, opts) {
     return motion.get(group);
   }
 
+  const actors = new Map();
+  const queued = [];
+
+  function mountOne(id, group) {
+    const actor = actors.get(id);
+    if (!actor || !group) return null;
+    const rig = mountSprite(THREE, group, actor.image, actor);
+    if (!rig) return null;
+    rig.id = id;
+    rig.group = group;
+    rig.facing = actor.facing === "left" ? "left" : "right";
+    rigs.push(rig);
+    return rig;
+  }
+
   const pending = opts.manifest
     ? Promise.resolve(opts.manifest)
     : loadLevelManifest(opts.level);
@@ -212,16 +227,11 @@ export function bindLevelArt(THREE, opts) {
       for (const [id, actor] of Object.entries(manifest.actors)) {
         const image = actor.image || await loadImage(sheetUrl(opts.level, actor.file));
         if (!image) continue;
-        for (const group of groupsOf(sprites[id])) {
-          const rig = mountSprite(THREE, group, image, actor);
-          if (!rig) continue;
-          rig.id = id;
-          rig.group = group;
-          rig.facing = actor.facing === "left" ? "left" : "right";
-          rigs.push(rig);
-        }
+        actors.set(id, Object.assign({}, actor, { image }));
+        for (const group of groupsOf(sprites[id])) mountOne(id, group);
       }
     }
+    for (const job of queued.splice(0)) mountOne(job.id, job.group);
     if (manifest.backgrounds && opts.scene) {
       const painted = {};
       for (const [name, spec] of Object.entries(manifest.backgrounds)) {
@@ -240,6 +250,14 @@ export function bindLevelArt(THREE, opts) {
   return {
     get ready() {
       return state.ready;
+    },
+    adopt(id, group) {
+      if (actors.has(id)) mountOne(id, group);
+      else queued.push({ id, group });
+    },
+    drop(group) {
+      const index = rigs.findIndex((rig) => rig.group === group);
+      if (index >= 0) rigs.splice(index, 1);
     },
     tick(dt) {
       const camera = opts.camera;

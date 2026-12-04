@@ -308,6 +308,7 @@ knight.add(belt.target);
 const wood = new THREE.MeshStandardMaterial({ color: 0x8d5a32, roughness: 0.88 });
 const woodDark = new THREE.MeshStandardMaterial({ color: 0x5a381f, roughness: 0.92 });
 const cloth = new THREE.MeshStandardMaterial({ color: 0x8a5a3a, roughness: 0.95, side: THREE.DoubleSide });
+const tents = [];
 function tent(x, z, rot) {
   const g = new THREE.Group();
   const cone = new THREE.Mesh(new THREE.ConeGeometry(1.15, 1.7, 6), cloth);
@@ -319,6 +320,7 @@ function tent(x, z, rot) {
   g.position.set(x, 0, z);
   g.rotation.y = rot;
   scene.add(g);
+  tents.push(g);
 }
 tent(-6.2, 4.4, 0.4);
 tent(6.5, 3.8, -0.5);
@@ -344,6 +346,9 @@ lhair.position.y = 1.14;
 lot.add(lhair);
 lot.position.set(0.4, 0, 1.7);
 const lotHome = lot.position.clone();
+const elder = new THREE.Group();
+elder.position.set(1.75, 0, -2.2);
+scene.add(elder);
 const allyMat = new THREE.MeshStandardMaterial({ color: 0x3a342c, roughness: 1, transparent: true, opacity: 0.42 });
 function ally(x, z) {
   const g = new THREE.Group();
@@ -667,7 +672,7 @@ function spawnWisp() {
   const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
   leftEye.position.set(-0.12, 0.08, 0.32);
   rightEye.position.set(0.12, 0.08, 0.32);
-  mesh.scale.setScalar(1.3);
+  mesh.scale.setScalar(0.22);
   mesh.add(leftEye); mesh.add(rightEye);
   mesh.position.copy(pos);
   scene.add(mesh);
@@ -898,7 +903,34 @@ function updateFight(dt, now) {
   }
   strikeBuffer.tick(dt);
   swordSwing.tick(dt);
+  syncPainted();
   syncHud();
+}
+const painted = [];
+function dress(id, owner) {
+  if (owner.anchor) return;
+  const anchor = new THREE.Group();
+  scene.add(anchor);
+  owner.anchor = anchor;
+  levelArt.adopt(id, anchor);
+  painted.push(owner);
+}
+function syncPainted() {
+  const live = new Set(melee.spirits.concat(wisps));
+  for (const spirit of melee.spirits) {
+    const id = spirit.kind === "spear" ? "spearman" : spirit.kind === "sword" ? "shieldman" : "shadow";
+    dress(id, spirit);
+    spirit.anchor.position.set(spirit.pos.x, 0, spirit.pos.z);
+    spirit.anchor.userData.attacking = spirit.windup > 0 || spirit.swing > 0;
+    spirit.anchor.userData.hurting = spirit.stagger > 0 && spirit.swing <= 0;
+    if (spirit.mesh && spirit.anchor.children.length) spirit.mesh.visible = false;
+  }
+  for (let i = painted.length - 1; i >= 0; i--) {
+    if (live.has(painted[i])) continue;
+    scene.remove(painted[i].anchor);
+    levelArt.drop(painted[i].anchor);
+    painted.splice(i, 1);
+  }
 }
 function resetRound() {
   for (const wisp of wisps) scene.remove(wisp.mesh);
@@ -937,6 +969,7 @@ function resetRound() {
   lot.position.copy(lotHome);
   placeArcher(1);
   melee.clear();
+  syncPainted();
   melee.spawn(1);
   knightHp.reset();
   screen = "fight";
@@ -946,19 +979,11 @@ function resetRound() {
   clearInputs();
   syncHud();
 }
-function placeCamera(dt) {
-  camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 1.55));
-  const back = LEVEL.cameraBack;
-  const height = LEVEL.cameraHeight;
-  const fx = Math.sin(camYaw);
-  const fz = Math.cos(camYaw);
-  const tx = knightPos.x - fx * back;
-  const tz = knightPos.z - fz * back;
-  const follow = 1 - Math.exp(-dt * 6);
-  camX += (tx - camX) * follow;
-  camZ += (tz - camZ) * follow;
-  camera.position.set(camX, height, camZ);
-  camera.lookAt(knightPos.x + fx * LEVEL.cameraLookAhead, 0.7, knightPos.z + fz * LEVEL.cameraLookAhead);
+function placeCamera() {
+  const back = 7.2;
+  const height = 5.4;
+  camera.position.set(knightPos.x, height, knightPos.z - back);
+  camera.lookAt(knightPos.x, 0.95, knightPos.z + 0.35);
 }
 function groundAxes() {
   camera.updateMatrixWorld();
@@ -1456,6 +1481,13 @@ function drawVictory(t) {
   }
 }
 
+function playBand() {
+  const hud = document.getElementById("hud");
+  const hint = document.getElementById("hint");
+  const top = hud ? hud.getBoundingClientRect().bottom : 0;
+  const bottom = hint ? hint.getBoundingClientRect().top : window.innerHeight;
+  return { top, bottom: Math.max(bottom, top + 80) };
+}
 function publishView() {
   knight.position.copy(knightPos);
   knight.rotation.y = yaw;
@@ -1464,13 +1496,13 @@ function publishView() {
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "lot", knight, sword: swordGrp, knightHp,
   people: [{ group: lot, builtHead: 1.18, head: 1.46 }],
-  sprites: { knight, lot }
+  sprites: { knight, lot, elder },
+  scenery: [ground, flame, ...tents]
 });
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  levelArt.tick(dt);
   if (screen === "open") {
     cineT += dt;
     drawOpen(cineT);
@@ -1498,7 +1530,17 @@ function frame(now) {
   }
   if (screen === "fight" || screen === "lose") {
     publishView();
-    placeCamera(dt);
+    placeCamera();
+    const band = playBand();
+    const viewH = window.innerHeight;
+    camera.userData.play = {
+      ndcTop: 1 - (2 * band.top) / viewH,
+      ndcBottom: 1 - (2 * band.bottom) / viewH
+    };
+    const clip = "inset(" + band.top + "px 0px " + (viewH - band.bottom) + "px 0px)";
+    view.style.clipPath = clip;
+    fx.style.clipPath = clip;
+    levelArt.tick(dt);
     renderer.render(scene, camera);
     drawFx();
   }
