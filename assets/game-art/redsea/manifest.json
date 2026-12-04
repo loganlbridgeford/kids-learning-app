@@ -81,13 +81,13 @@
   "father": {
    "file": "father_loader.webp",
    "facing": "right",
-   "worldHeight": 1.48,
-   "pixelHeight": 120,
+   "worldHeight": 1.476,
+   "pixelHeight": 119,
    "cols": 8,
    "rows": 4,
    "cell": [
     280,
-    366
+    365
    ],
    "anchor_in_cell": [
     140,
@@ -169,7 +169,7 @@
   "girl": {
    "file": "girl_loader.webp",
    "facing": "right",
-   "worldHeight": 1.16,
+   "worldHeight": 1.068,
    "pixelHeight": 86,
    "cols": 8,
    "rows": 4,
@@ -213,16 +213,16 @@
   "chariot": {
    "file": "chariot_loader.webp",
    "facing": "right",
-   "worldHeight": 2.184,
-   "pixelHeight": 177,
+   "worldHeight": 2.139,
+   "pixelHeight": 173,
    "cols": 8,
    "rows": 4,
    "cell": [
-    1184,
-    540
+    1172,
+    529
    ],
    "anchor_in_cell": [
-    592,
+    586,
     524
    ],
    "clips": {

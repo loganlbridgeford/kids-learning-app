@@ -2539,7 +2539,6 @@ const levelArt = bindLevelArt(THREE, {
     fetch("/assets/game-art/spirits/manifest.json").then((res) => res.json())
   ]).then(([extra, spirits]) => {
     const cast = sideCastManifest();
-    extra.actors.girl.worldHeight = 1.16;
     extra.actors.fear = spirits.actors.fear;
     Object.assign(cast.actors, extra.actors);
     return cast;
