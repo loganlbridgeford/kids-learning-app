@@ -1,0 +1,37 @@
+{
+ "_draft": "Clip Studio 05 Joseph background v2 (rim-crop fix), QC'd Dec 4 2026 (3:24 AM drop). DRAFT in _incoming/joseph-bg-v2; decode each *.webp.b64 beside the manifest before use. Do not confuse with _incoming/joseph (v1 actors + v1 BG). Background v2: the pit's near rim is fully in frame, and the sun sits on the ridge. Back remains a continuous painted sunset sky (no land). replace:true so paintReplace paints these layers onto /joseph/. Actors are unchanged and are not repeated here. Layer geometry copied from the noah-v3 draft: re-tune. Clip Studio parallax is 0.25 / 1.0 / 1.35. Parallax checked at 0, +/-80 and +/-266 px: no baked land, no seams. Three tiny mid holes at the hill/sky edge (94/14/9 px at source) remain negligible against the matching sunset back.",
+ "replace": true,
+ "level": "/joseph/",
+ "px_per_metre": 200,
+ "source_size": [
+  4560,
+  2160
+ ],
+ "backgrounds": {
+  "back": {
+   "file": "back.webp",
+   "parallax": 0.15,
+   "depth": 18,
+   "y": 6,
+   "width": 48,
+   "height": 22.7
+  },
+  "middle": {
+   "file": "middle.webp",
+   "parallax": 0.45,
+   "depth": 11,
+   "y": 3.2,
+   "width": 36,
+   "height": 17.05
+  },
+  "front": {
+   "file": "front.webp",
+   "parallax": 0.82,
+   "depth": 6,
+   "y": 1.4,
+   "width": 28,
+   "height": 13.26
+  }
+ },
+ "actors": {}
+}
