@@ -16,15 +16,19 @@
   #cine { z-index: 4; pointer-events: none; }
   #hud {
     position: fixed; top: 0; left: 0; right: 0; z-index: 5;
-    padding: max(10px, env(safe-area-inset-top)) 12px 0; pointer-events: none; color: #f6efe2;
+    padding: max(10px, env(safe-area-inset-top)) 12px 12px; pointer-events: none; color: #fff;
     font-family: system-ui, sans-serif;
+    background: rgba(16, 12, 10, 0.74);
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
   }
-  #level-tag { margin: 0 0 2px; font: 700 12px system-ui, sans-serif; letter-spacing: 0.06em; color: #e4d3b4;  text-shadow: 0 1px 2px #140e0a, 0 0 8px #140e0a; }
+  #level-tag { margin: 0 0 2px; font: 700 12px system-ui, sans-serif; letter-spacing: 0.06em; color: #fff;  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75); }
   #wave-label {
     position: fixed; left: 0; right: 0; top: 24%; z-index: 6; margin: 0;
     text-align: center; pointer-events: none; opacity: 0;
-    font: 800 32px Georgia, serif; color: #fff6e4;
-    text-shadow: 0 2px 16px #000;
+    font: 800 32px system-ui, sans-serif; color: #fff6e4;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
   }
   #stick, #shield, #sword {
     position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 6; touch-action: none;
@@ -73,8 +77,22 @@
   #ref { margin: 8px 0 0; font: 600 13px/1.3 Georgia, serif; letter-spacing: 0.04em; color: #f0e6d2; text-shadow: 0 1px 2px rgba(20, 10, 6, 0.9); }
   #ref:empty { display: none; }
   #say.god #line {
-    color: #fff8dc; font-weight: 600;
-    text-shadow: 0 0 8px #fff6d4, 0 0 18px #ffd56a, 0 0 36px #f0b030, 0 0 64px rgba(255,196,70,0.9);
+    color: #fff8dc; font-weight: 700;
+    -webkit-text-stroke: 1px #140e0a;
+    paint-order: stroke fill;
+    text-shadow:
+      -2px -2px 0 #140e0a, 0 -2px 0 #140e0a, 2px -2px 0 #140e0a,
+      -2px 0 0 #140e0a, 2px 0 0 #140e0a,
+      -2px 2px 0 #140e0a, 0 2px 0 #140e0a, 2px 2px 0 #140e0a,
+      0 0 8px rgba(255, 214, 120, 0.35);
+  }
+  #say.god #ref {
+    -webkit-text-stroke: 1px #140e0a;
+    paint-order: stroke fill;
+    text-shadow:
+      -1px -1px 0 #140e0a, 0 -1px 0 #140e0a, 1px -1px 0 #140e0a,
+      -1px 0 0 #140e0a, 1px 0 0 #140e0a,
+      -1px 1px 0 #140e0a, 0 1px 0 #140e0a, 1px 1px 0 #140e0a;
   }
   #say.god::before {
     content: ""; position: absolute; left: 50%; top: -70px; width: 280px; height: 220px;
@@ -141,6 +159,8 @@
 </div>
 <script type="module">
 import * as THREE from "three";
+import { bindLevelArt, placeProp } from "../game-art.js";
+import { createSideStage, sideCastManifest } from "../side-stage.js";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
@@ -177,8 +197,8 @@ const skipBtn = document.getElementById("skip");
 const beginBtn = document.getElementById("begin");
 
 const REACH = LEVEL.swordRange;
-const SHIELD_REACH = 2.6;
-const SHIELD_ARC = 1.25;
+const SHIELD_REACH = LEVEL.shieldReach;
+const SHIELD_ARC = LEVEL.shieldArc;
 const TILT = 55 * Math.PI / 180;
 const BELT_ANGLE = 0.78;
 
@@ -326,6 +346,15 @@ wrap.position.y = 0.3;
 basket.add(wrap);
 basket.position.set(0.4, 0.05, 2.6);
 scene.add(basket);
+placeProp(THREE, basket, "/assets/game-art/moses/papyrus_basket.webp", {
+  worldWidth: 0.562,
+  worldHeight: 0.413,
+  anchor: [69.5, 101],
+  size: [139, 102],
+  y: -0.165,
+  hideMeshes: true
+});
+basket.position.y = 0;
 const basketHome = basket.position.clone();
 function bankPerson(x, z, robeColor, s) {
   const g = new THREE.Group();
@@ -569,6 +598,7 @@ function showLose() {
 function hurtTarget(name, amount) {
   if (screen !== "fight" || amount <= 0) return;
   hp = Math.max(0, hp - amount);
+  miriam.userData.hurting = 0.55;
   syncHud();
   if (hp <= 0) showLose();
 }
@@ -681,7 +711,7 @@ function startWindup() {
   const point = targetPoint(name);
   windup = { left: LEVEL.archerWindupSec, target: name, aim: point, started: elapsed };
   windupLog.push({ start: elapsed, release: null, target: name });
-  aimLine.visible = true;
+  aimLine.visible = false;
   archerMat.emissive.setHex(0xff3344);
   archerMat.emissiveIntensity = 1.4;
 }
@@ -819,7 +849,7 @@ function moveArrows(dt) {
 function idleWorld(dt, now) {
   const t = now * 0.001;
   basketScare = Math.max(0, basketScare - dt * 1.6);
-  basket.position.y = basketHome.y + Math.sin(t * 1.4) * 0.025;
+  basket.position.y = basketHome.y + Math.sin(t * 1.3) * 0.045;
   basket.position.z = basketHome.z - basketScare * 0.06;
   reeds.forEach((clump, i) => { clump.rotation.z = Math.sin(t * 1.3 + i) * 0.06; });
   miriam.rotation.y = Math.sin(t * 0.6) * 0.08;
@@ -835,6 +865,7 @@ const melee = attachShadowMelee(THREE, scene, LEVEL, {
 pub.melee = melee;
 function updateFight(dt, now) {
   if (screen !== "fight") return;
+  if (miriam.userData.hurting > 0) miriam.userData.hurting = Math.max(0, miriam.userData.hurting - dt);
   elapsed += dt;
   progress = Math.min(100, (elapsed / duration) * 100);
   if (breathLeft > 0) {
@@ -888,6 +919,7 @@ function updateFight(dt, now) {
   syncHud();
 }
 function resetRound() {
+  posedAt = performance.now();
   for (const wisp of wisps) scene.remove(wisp.mesh);
   for (const arrow of arrows) scene.remove(arrow.mesh);
   wisps.length = 0;
@@ -933,19 +965,8 @@ function resetRound() {
   clearInputs();
   syncHud();
 }
-function placeCamera(dt) {
-  camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 1.55));
-  const back = LEVEL.cameraBack;
-  const height = LEVEL.cameraHeight;
-  const fx = Math.sin(camYaw);
-  const fz = Math.cos(camYaw);
-  const tx = knightPos.x - fx * back;
-  const tz = knightPos.z - fz * back;
-  const follow = 1 - Math.exp(-dt * 6);
-  camX += (tx - camX) * follow;
-  camZ += (tz - camZ) * follow;
-  camera.position.set(camX, height, camZ);
-  camera.lookAt(knightPos.x + fx * LEVEL.cameraLookAhead, 0.7, knightPos.z + fz * LEVEL.cameraLookAhead);
+function placeCamera() {
+  stage.placeCamera();
 }
 function groundAxes() {
   camera.updateMatrixWorld();
@@ -1445,10 +1466,73 @@ function publishView() {
   knight.rotation.y = yaw;
   shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
 }
+let posedAt = 0;
+const poseHold = new WeakMap();
+function pace(now) {
+  const span = 0.55;
+  const t = (now * 0.5) % (span * 2);
+  return t < span ? t : span * 2 - t;
+}
+const levelArt = bindLevelArt(THREE, {
+  scene, camera, level: "moses", knight, sword: swordGrp, knightHp,
+  manifest: fetch("/assets/game-art/moses/manifest.json").then((res) => res.json()).then((extra) => {
+    const cast = sideCastManifest();
+    Object.assign(cast.actors, extra.actors);
+    return cast;
+  }),
+  sprites: { knight, miriam }
+});
+const stage = createSideStage(THREE, {
+  scene, camera, knight, knightPos, levelArt,
+  palette: "moses",
+  hud: document.getElementById("hud"),
+  hint: document.getElementById("hint"),
+  hide: () => [bow],
+  lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
+  laneBox: {
+    minX: 0.15,
+    maxX: 2.2,
+    minZ: -0.2,
+    maxZ: 0.15,
+    slots: [
+      { x: 0.45, z: -0.05 },
+      { x: 1.25, z: -0.12 },
+      { x: 0.8, z: 0.08 },
+      { x: 1.7, z: 0.02 }
+    ]
+  },
+  back: () => {
+    const now = Math.max(0, (performance.now() - posedAt) / 1000);
+    const walking = posedAt > 0 && now < 4;
+    miriam.userData.attacking = !walking;
+    const x = 1.05 + (walking ? pace(now) : 0);
+    if (!walking) {
+      if (!poseHold.has(miriam)) poseHold.set(miriam, x);
+    } else poseHold.delete(miriam);
+    return [{ group: miriam, x: walking ? x : poseHold.get(miriam), z: -0.85 }];
+  },
+  props: () => {
+    const bob = Math.sin(performance.now() / 680) * 0.05;
+    return [{ group: basket, x: -2.55, z: 0.35, y: -0.62 + bob }];
+  },
+  painted: {
+    aspect: 2280 / 1080,
+    footFrac: 0.62,
+    focusU: 0.24,
+    sand: "#5c4a28",
+    layers: [
+      { url: "/assets/game-art/moses/back.webp", parallax: 0.25, depth: 16 },
+      { url: "/assets/game-art/moses/middle.webp", parallax: 0, depth: 8.6, metres: 9.4, focus: 0.1, cover: true, extend: { left: 0.55, right: 0.3 }, featherTop: { left: 0.34, fraction: 0.16 } },
+      { url: "/assets/game-art/moses/front.webp", parallax: 0, depth: 3.4, metres: 1.65, focus: 0.08, footFrac: 1.02 }
+    ]
+  }
+});
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  if (screen === "fight" || screen === "lose" || screen === "boss" || screen === "bossintro") stage.present(dt);
+  levelArt.tick(dt);
   if (screen === "open") {
     cineT += dt;
     drawOpen(cineT);
@@ -1476,7 +1560,8 @@ function frame(now) {
   }
   if (screen === "fight" || screen === "lose") {
     publishView();
-    placeCamera(dt);
+    stage.present(dt);
+    placeCamera();
     renderer.render(scene, camera);
     drawFx();
   }

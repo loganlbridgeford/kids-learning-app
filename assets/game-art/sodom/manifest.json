@@ -1,0 +1,204 @@
+{
+ "replace": true,
+ "level": "/sodom/",
+ "backgrounds": {
+  "back": {
+   "file": "back.webp",
+   "parallax": 0.25,
+   "depth": 16
+  },
+  "middle": {
+   "file": "middle.webp",
+   "parallax": 1.0,
+   "depth": 8.6
+  },
+  "front": {
+   "file": "front.webp",
+   "parallax": 1.35,
+   "depth": 2.2
+  }
+ },
+ "actors": {
+  "lot": {
+   "file": "lot_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.488,
+   "pixelHeight": 120,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    230,
+    368
+   ],
+   "anchor_in_cell": [
+    115,
+    360
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.809
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "wife": {
+   "file": "wife_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.371,
+   "pixelHeight": 111,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    202,
+    339
+   ],
+   "anchor_in_cell": [
+    101,
+    332
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.742
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "elder": {
+   "file": "elder_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.355,
+   "pixelHeight": 110,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    220,
+    335
+   ],
+   "anchor_in_cell": [
+    110,
+    328
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.742
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "younger": {
+   "file": "younger_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.314,
+   "pixelHeight": 106,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    188,
+    325
+   ],
+   "anchor_in_cell": [
+    94,
+    318
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.742
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ },
+ "px_per_metre": 200,
+ "source_size": [
+  4560,
+  2160
+ ]
+}

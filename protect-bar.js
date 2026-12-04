@@ -6,7 +6,7 @@ export function mountProtectBar(parent, options = {}) {
     const style = document.createElement("style");
     style.textContent = [
       ".protect-bar { margin-top: 8px; }",
-      ".protect-top { display: flex; justify-content: space-between; font: 700 14px system-ui, sans-serif; }",
+      ".protect-top { display: flex; justify-content: space-between; font: 700 14px system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75); }",
       ".protect-track { margin-top: 4px; height: 12px; border-radius: 8px; overflow: hidden; background: #241e18; border: 2px solid #e4d3b4; }",
       ".protect-fill { height: 100%; width: 0%; background: #c4893a; }"
     ].join("");

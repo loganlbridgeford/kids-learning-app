@@ -1,0 +1,119 @@
+{
+ "replace": true,
+ "level": "/hagar/",
+ "px_per_metre": 200,
+ "source_size": [
+  4560,
+  2160
+ ],
+ "ground_y_range_px": [
+  1500,
+  2160
+ ],
+ "foot_frac": 0.82,
+ "focus_u": 0.71,
+ "backgrounds": {
+  "back": {
+   "file": "back.webp",
+   "parallax": 0.25
+  },
+  "middle": {
+   "file": "middle.webp",
+   "parallax": 1.0
+  },
+  "front": {
+   "file": "front.webp",
+   "parallax": 1.35
+  }
+ },
+ "actors": {
+  "hagar": {
+   "file": "hagar_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.383,
+   "pixelHeight": 112,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    218,
+    342
+   ],
+   "anchor_in_cell": [
+    109,
+    335
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.742
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "ishmael": {
+   "file": "ishmael_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.234,
+   "pixelHeight": 100,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    254,
+    305
+   ],
+   "anchor_in_cell": [
+    127,
+    297
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.407
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ }
+}

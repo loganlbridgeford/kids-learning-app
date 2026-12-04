@@ -16,15 +16,19 @@
   #cine { z-index: 4; pointer-events: none; }
   #hud {
     position: fixed; top: 0; left: 0; right: 0; z-index: 5;
-    padding: max(10px, env(safe-area-inset-top)) 12px 0; pointer-events: none; color: #f6efe2;
+    padding: max(10px, env(safe-area-inset-top)) 12px 12px; pointer-events: none; color: #fff;
     font-family: system-ui, sans-serif;
+    background: rgba(16, 12, 10, 0.74);
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
   }
-  #level-tag { margin: 0 0 2px; font: 700 12px system-ui, sans-serif; letter-spacing: 0.06em; color: #e4d3b4; }
+  #level-tag { margin: 0 0 2px; font: 700 12px system-ui, sans-serif; letter-spacing: 0.06em; color: #fff;  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75); }
   #wave-label {
     position: fixed; left: 0; right: 0; top: 24%; z-index: 6; margin: 0;
     text-align: center; pointer-events: none; opacity: 0;
-    font: 800 32px Georgia, serif; color: #fff6e4;
-    text-shadow: 0 2px 16px #000;
+    font: 800 32px system-ui, sans-serif; color: #fff6e4;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
   }
   #stick, #shield, #sword {
     position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 6; touch-action: none;
@@ -62,8 +66,22 @@
   #ref { margin: 8px 0 0; font: 600 13px/1.3 Georgia, serif; letter-spacing: 0.04em; color: #f0e6d2; text-shadow: 0 2px 12px #000; }
   #ref:empty { display: none; }
   #say.god #line {
-    color: #fff8dc; font-weight: 600;
-    text-shadow: 0 0 8px #fff6d4, 0 0 18px #ffd56a, 0 0 36px #f0b030, 0 0 64px rgba(255,196,70,0.9);
+    color: #fff8dc; font-weight: 700;
+    -webkit-text-stroke: 1px #140e0a;
+    paint-order: stroke fill;
+    text-shadow:
+      -2px -2px 0 #140e0a, 0 -2px 0 #140e0a, 2px -2px 0 #140e0a,
+      -2px 0 0 #140e0a, 2px 0 0 #140e0a,
+      -2px 2px 0 #140e0a, 0 2px 0 #140e0a, 2px 2px 0 #140e0a,
+      0 0 8px rgba(255, 214, 120, 0.35);
+  }
+  #say.god #ref {
+    -webkit-text-stroke: 1px #140e0a;
+    paint-order: stroke fill;
+    text-shadow:
+      -1px -1px 0 #140e0a, 0 -1px 0 #140e0a, 1px -1px 0 #140e0a,
+      -1px 0 0 #140e0a, 1px 0 0 #140e0a,
+      -1px 1px 0 #140e0a, 0 1px 0 #140e0a, 1px 1px 0 #140e0a;
   }
   #say.god::before {
     content: ""; position: absolute; left: 50%; top: -70px; width: 280px; height: 220px;
@@ -130,6 +148,8 @@
 </div>
 <script type="module">
 import * as THREE from "three";
+import { bindLevelArt } from "../game-art.js";
+import { createSideStage, sideCastManifest } from "../side-stage.js";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
@@ -166,8 +186,8 @@ const skipBtn = document.getElementById("skip");
 const beginBtn = document.getElementById("begin");
 
 const REACH = LEVEL.swordRange;
-const SHIELD_REACH = 2.6;
-const SHIELD_ARC = 1.25;
+const SHIELD_REACH = LEVEL.shieldReach;
+const SHIELD_ARC = LEVEL.shieldArc;
 const TILT = 55 * Math.PI / 180;
 const BELT_ANGLE = 0.78;
 
@@ -306,6 +326,7 @@ door.position.set(0, 0, 2.36);
 scene.add(door);
 const doorHome = door.position.clone();
 const houseBox = { minX: -2.45, maxX: 2.45, minZ: 1.85, maxZ: 4.7 };
+const household = [];
 function familyMember(x, z, s, color) {
   const g = new THREE.Group();
   const mat = new THREE.MeshStandardMaterial({ color, roughness: 1 });
@@ -317,6 +338,7 @@ function familyMember(x, z, s, color) {
   g.add(head);
   g.position.set(x, 0, z);
   house.add(g);
+  household.push(g);
 }
 familyMember(-0.55, 0.7, 1.05, 0x6e4428);
 familyMember(0.2, 0.85, 0.95, 0xc4a574);
@@ -562,6 +584,7 @@ function showLose() {
 function hurtTarget(name, amount) {
   if (screen !== "fight" || amount <= 0) return;
   hp = Math.max(0, hp - amount);
+  for (const member of household) member.userData.hurting = 0.55;
   syncHud();
   if (hp <= 0) showLose();
 }
@@ -688,7 +711,7 @@ function startWindup() {
   const point = targetPoint();
   windup = { left: LEVEL.archerWindupSec, target: name, aim: point, started: elapsed };
   windupLog.push({ start: elapsed, release: null, target: name });
-  aimLine.visible = true;
+  aimLine.visible = false;
   archerMat.emissive.setHex(0xff3344);
   archerMat.emissiveIntensity = 1.4;
 }
@@ -845,6 +868,9 @@ const melee = attachShadowMelee(THREE, scene, LEVEL, {
 pub.melee = melee;
 function updateFight(dt, now) {
   if (screen !== "fight") return;
+  for (const member of household) {
+    if (member.userData.hurting > 0) member.userData.hurting -= dt;
+  }
   elapsed += dt;
   progress = Math.min(100, (elapsed / duration) * 100);
   if (breathLeft > 0) {
@@ -943,19 +969,8 @@ function resetRound() {
   clearInputs();
   syncHud();
 }
-function placeCamera(dt) {
-  camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 1.55));
-  const back = LEVEL.cameraBack;
-  const height = LEVEL.cameraHeight;
-  const fx = Math.sin(camYaw);
-  const fz = Math.cos(camYaw);
-  const tx = knightPos.x - fx * back;
-  const tz = knightPos.z - fz * back;
-  const follow = 1 - Math.exp(-dt * 6);
-  camX += (tx - camX) * follow;
-  camZ += (tz - camZ) * follow;
-  camera.position.set(camX, height, camZ);
-  camera.lookAt(knightPos.x + fx * LEVEL.cameraLookAhead, 0.7, knightPos.z + fz * LEVEL.cameraLookAhead);
+function placeCamera() {
+  stage.placeCamera();
 }
 function groundAxes() {
   camera.updateMatrixWorld();
@@ -1492,10 +1507,80 @@ function publishView() {
   knight.rotation.y = yaw;
   shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
 }
+const levelArt = bindLevelArt(THREE, {
+  scene, camera, level: "sodom", knight, sword: swordGrp, knightHp,
+  manifest: fetch("/assets/game-art/sodom/manifest.json").then((res) => res.json()).then((extra) => {
+    const cast = sideCastManifest();
+    Object.assign(cast.actors, extra.actors);
+    return cast;
+  }),
+  sprites: {
+    knight,
+    lot: household[0],
+    wife: household[1],
+    elder: household[2],
+    younger: household[3]
+  }
+});
+const poseHold = new WeakMap();
+function fleeSpot(group, index, acting, now) {
+  const span = 1.7;
+  const speed = 0.62;
+  const t = (now * speed + index * 0.45) % (span * 2);
+  const along = t < span ? t : span * 2 - t;
+  const x = -1.2 + along * 0.8 + (index - 1.5) * 0.58;
+  if (!acting) {
+    poseHold.delete(group);
+    return x;
+  }
+  if (!poseHold.has(group)) poseHold.set(group, x);
+  return poseHold.get(group);
+}
+const stage = createSideStage(THREE, {
+  scene, camera, knight, knightPos, levelArt,
+  palette: "sodom",
+  hud: document.getElementById("hud"),
+  hint: document.getElementById("hint"),
+  hide: () => [bow],
+  lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
+  back: () => {
+    const now = performance.now() / 1000;
+    const late = duration > 0 && elapsed / duration > 0.82;
+    const beckon = !late && (now % 6.4) > 4.7;
+    const shield = !late && ((now + 2.4) % 6.4) > 4.8;
+    const lot = household[0];
+    const wife = household[1];
+    const elder = household[2];
+    const younger = household[3];
+    lot.userData.attacking = false;
+    wife.userData.attacking = late;
+    elder.userData.attacking = beckon;
+    younger.userData.attacking = shield;
+    return [
+      { group: lot, x: fleeSpot(lot, 0, false, now), z: 0.12 },
+      { group: wife, x: fleeSpot(wife, 1, late, now), z: 0.16 },
+      { group: elder, x: fleeSpot(elder, 2, beckon, now), z: 0.08 },
+      { group: younger, x: fleeSpot(younger, 3, shield, now), z: 0.2 }
+    ];
+  },
+  painted: {
+    aspect: 2280 / 1080,
+    footFrac: 0.86,
+    focusU: 0.43,
+    sand: "#140c10",
+    layers: [
+      { url: "/assets/game-art/sodom/back.webp", parallax: 0.25, depth: 16 },
+      { url: "/assets/game-art/sodom/middle.webp", parallax: 1, depth: 8.6 },
+      { url: "/assets/game-art/sodom/front.webp", parallax: 1.35, depth: 2.2, fit: "width", focus: 0.5 }
+    ]
+  }
+});
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  if (screen === "fight" || screen === "lose" || screen === "boss" || screen === "bossintro") stage.present(dt);
+  levelArt.tick(dt);
   if (screen === "open") {
     cineT += dt;
     drawOpen(cineT);
@@ -1523,7 +1608,8 @@ function frame(now) {
   }
   if (screen === "fight" || screen === "lose") {
     publishView();
-    placeCamera(dt);
+    stage.present(dt);
+    placeCamera();
     renderer.render(scene, camera);
     drawFx();
   }

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Daniel in the Lions' Den</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23100e0c'/%3E%3C/svg%3E">
 <style>
   :root {
     color-scheme: dark;
@@ -166,10 +167,14 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     z-index: 7;
-    padding: 10px 12px 0;
+    padding: 10px 12px 12px;
     pointer-events: none;
-    color: #f6efe2;
+    color: #fff;
     font-family: system-ui, sans-serif;
+    background: rgba(16, 12, 10, 0.74);
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
   }
   .hud-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
   .hp { flex: 1; }
@@ -335,6 +340,8 @@ import { LEVEL_DEFAULTS as LEVEL } from "./level-defaults.js";
 import { mountKnightBar, createKnightVitals } from "./knight-hp.js";
 import { arcHitsBody, SWORD_HITS } from "./sword-hit.js";
 import { createStrikeBuffer, bindStrikePress } from "./knight-strike.js";
+import { drawKnightRig, drawSpiritRig, drawDanielRig, drawLionRig, drawDeaths, drawDust, noteDeath } from "./den-anim.js";
+import { createCanvasArt, mountControlDock } from "./game-art.js";
 
 const app = document.getElementById("app");
 const storyEl = document.getElementById("story");
@@ -363,6 +370,7 @@ const scoreEl = document.getElementById("score");
 
 const view = { w: 1, h: 1, cx: 0, cy: 0, ring: 100, band: 46, hurt: 36 };
 const DANIEL_GAP = 46;
+const proof = new URLSearchParams(location.search).get("proof") === "1";
 
 function loadArt(file) {
   const img = new Image();
@@ -370,6 +378,8 @@ function loadArt(file) {
   return img;
 }
 
+mountControlDock("#2c241c");
+const denArt = createCanvasArt("daniel");
 const art = {
   knightFront: loadArt("knight-front.png"),
   knightSide: loadArt("knight-side.png"),
@@ -380,6 +390,9 @@ const art = {
   danielCalm: loadArt("daniel-calm.png"),
   lionLeft: loadArt("lion-left.png"),
   lionRight: loadArt("lion-right.png"),
+  denFloor: loadArt("parts/den-floor.png"),
+  denWall: loadArt("parts/den-wall.png"),
+  flagstone: loadArt("parts/flagstone.jpg"),
 };
 
 function hudClear() {
@@ -389,15 +402,7 @@ function hudClear() {
 }
 
 function playShift() {
-  const rect = canvas.getBoundingClientRect();
-  const windowBottom = hudClear() + 40;
-  let highest = game.ky - 128;
-  if (game.archer) highest = Math.min(highest, game.archer.y - 92);
-  for (const s of game.spirits) highest = Math.min(highest, s.y - 92);
-  const want = windowBottom + 12 - highest;
-  const lowest = view.cy + 76;
-  const maxShift = Math.max(0, rect.height - 8 - lowest);
-  return Math.max(0, Math.min(want, maxShift));
+  return 0;
 }
 
 function paintSprite(g, img, x, y, height, flip) {
@@ -505,6 +510,25 @@ game.tune = {
 };
 window.game = game;
 
+function denLayout() {
+  const h = Math.max(1, view.h);
+  const hud = hudClear();
+  const lionY = Math.round(Math.max(hud + 148, h * 0.56));
+  const danielY = Math.round(lionY + Math.max(72, h * 0.12));
+  const laneTop = Math.round(danielY + Math.max(96, h * 0.14));
+  const laneBottom = Math.round(h - 16);
+  const windowY = Math.round(Math.max(28, hud + 16));
+  game.floorY = danielY + 16;
+  game.danielY = danielY;
+  game.lionY = lionY;
+  return { lionY, danielY, laneTop, laneBottom, windowY };
+}
+
+function laneY(y) {
+  const lay = denLayout();
+  return Math.max(lay.laneTop, Math.min(lay.laneBottom, y));
+}
+
 function unitPx() {
   const margin = 28;
   const half = Math.min(view.w * 0.5, view.cy, view.h - view.cy) - margin;
@@ -513,6 +537,7 @@ function unitPx() {
 
 function syncReach() {
   game.reach = LEVEL.swordRange * unitPx();
+  game.shieldReach = game.reach;
 }
 
 function angDiff(a, b) {
@@ -682,8 +707,9 @@ function startFight() {
   game.facing = -Math.PI / 2;
   game.moving = false;
   game.thrust = 0;
+  const lay = denLayout();
   game.kx = view.cx;
-  game.ky = view.cy - (DANIEL_GAP + 8);
+  game.ky = lay.laneBottom - 10;
   syncReach();
   game.blade = 36;
   game.slash = null;
@@ -722,21 +748,22 @@ function edgeDist(angle) {
 }
 
 function placeWisp(w) {
-  const off = Math.sin(w.base * 0.045 + w.phase) * 10;
+  const lay = denLayout();
   const hx = Math.cos(w.heading);
-  const hy = Math.sin(w.heading);
-  w.x = view.cx + hx * w.base - hy * off;
-  w.y = view.cy + hy * w.base + hx * off;
-  w.dist = Math.hypot(w.x - view.cx, w.y - view.cy);
-  w.angle = Math.atan2(w.y - view.cy, w.x - view.cx);
+  const span = w.span || edgeDist(w.heading);
+  const travel = 1 - Math.min(1, w.base / span);
+  w.x = view.cx + hx * w.base;
+  w.y = lay.laneTop + (lay.danielY - lay.laneTop) * travel;
+  w.dist = Math.hypot(w.x - view.cx, w.y - lay.danielY);
+  w.angle = Math.atan2(lay.danielY - w.y, view.cx - w.x);
 }
 
 function watchPace() {
   const u = Math.min(1, game.elapsed / game.duration);
   const mul = 1 + u * 0.7;
   const pace = {
-    every: 2.35 / mul,
-    shadow: 38 * mul,
+    every: (proof ? 6.5 : 2.35) / mul,
+    shadow: (proof ? 11 : 38) * mul,
     knight: 100 * mul,
     mul,
   };
@@ -759,6 +786,7 @@ function spawnWisp() {
     y: 0,
     dist,
     angle: heading,
+    span: dist,
   };
   placeWisp(w);
   game.wisps.push(w);
@@ -788,7 +816,13 @@ function spawnWave(wave) {
   for (let i = 0; i < count; i++) {
     const t = count === 1 ? 0.5 : i / (count - 1);
     const ang = center - arc / 2 + t * arc;
-    const at = placeOnRing(ang, dist);
+    const side = i % 2 === 0 ? -1 : 1;
+    const lay = denLayout();
+    const fromWindow = i % 2 === 1;
+    const laneSlot = lay.laneTop + ((i % 3) / 2) * (lay.laneBottom - lay.laneTop);
+    const at = fromWindow
+      ? { x: view.cx + side * view.w * 0.22, y: lay.windowY + 8 }
+      : { x: side < 0 ? 26 : view.w - 26, y: laneSlot };
     const weapon = weapons[(i + wave - 1) % weapons.length];
     game.spirits.push({
       id: game.nextId++,
@@ -796,6 +830,8 @@ function spawnWave(wave) {
       reach: weapon.reach,
       x: at.x,
       y: at.y,
+      laneY: laneSlot,
+      dropping: fromWindow,
       facing: Math.atan2(view.cy - at.y, view.cx - at.x),
       windup: 0,
       swing: 0,
@@ -808,16 +844,16 @@ function spawnWave(wave) {
       hits: weapon.kind === "sword" ? SWORD_HITS : 1,
     });
   }
-  const rim = placeOnRing(center, LEVEL.archerMinDistance * unitPx());
+  const lay = denLayout();
   game.archer = {
-    x: rim.x,
-    y: rim.y,
+    x: view.w - 30,
+    y: (lay.laneTop + lay.laneBottom) / 2,
     windup: LEVEL.archerWindupSec,
     cool: 0,
   };
   game.arrow = null;
   game.wave = wave;
-  game.archerDist = Math.hypot(rim.x - view.cx, rim.y - view.cy) / unitPx();
+  game.archerDist = Math.hypot(game.archer.x - view.cx, game.archer.y - view.cy) / unitPx();
 }
 
 function ensureWave() {
@@ -893,9 +929,15 @@ function moveSpirits(dt) {
     const busy = s.windup > 0 || s.swing > 0;
     if (!busy) s.facing = Math.atan2(dy, dx);
     const reach = spiritReach(s);
-    if (!busy && dist > reach * 0.92) {
-      s.x += (dx / dist) * speed * dt;
-      s.y += (dy / dist) * speed * dt;
+    if (s.dropping) {
+      const edge = s.x < view.cx ? view.w * 0.16 : view.w * 0.84;
+      s.y += (s.laneY - s.y) * Math.min(1, dt * 1.7);
+      s.x += (edge - s.x) * Math.min(1, dt * 0.8);
+      if (Math.abs(s.y - s.laneY) < 8) s.dropping = false;
+    } else if (!busy && dist > reach * 0.92) {
+      s.x += (dx / dist) * speed * (proof ? 0.35 : 1) * dt;
+      const want = laneY(game.ky + ((s.id % 3) - 1) * 10);
+      s.y += (want - s.y) * Math.min(1, dt * 4);
     } else if (!busy) {
       s.windup = LEVEL.meleeWindupSec;
       s.struck = false;
@@ -930,9 +972,10 @@ function moveArcher(dt) {
   const a = game.archer;
   if (!a) return;
   if (game.arrow) {
-    const step = 14 * unitPx() * dt;
+    const step = (proof ? 5 : 14) * unitPx() * dt;
+    const targetY = game.danielY || view.cy;
     const dx = view.cx - game.arrow.x;
-    const dy = view.cy - game.arrow.y;
+    const dy = targetY - game.arrow.y;
     const dist = Math.hypot(dx, dy) || 1;
     game.arrow.x += (dx / dist) * step;
     game.arrow.y += (dy / dist) * step;
@@ -943,12 +986,14 @@ function moveArcher(dt) {
       toast("Shield held");
       game.arrow = null;
       a.cool = 2.4;
-    } else if (Math.hypot(game.arrow.x - view.cx, game.arrow.y - view.cy) < view.hurt) {
-      game.hp = Math.max(0, game.hp - ARROW_HURT);
-      game.hurt = 1;
-      toast("An arrow got through");
+    } else if (Math.hypot(game.arrow.x - view.cx, game.arrow.y - (game.danielY || view.cy)) < view.hurt) {
+      if (!(proof && game.elapsed < 16)) {
+        game.hp = Math.max(0, game.hp - ARROW_HURT);
+        game.hurt = 1;
+        toast("An arrow got through");
+      }
       game.arrow = null;
-      a.cool = 2.4;
+      a.cool = proof ? 4.2 : 2.4;
     }
     return;
   }
@@ -1035,6 +1080,7 @@ function cutSegment(ax, ay, bx, by) {
       continue;
     }
     s.alive = false;
+    noteDeath(s);
     game.score += 100;
     toast("Cut through");
     syncHud();
@@ -1047,9 +1093,9 @@ function shieldBlocks(threat) {
   const dx = threat.x - game.kx;
   const dy = threat.y - game.ky;
   const dist = Math.hypot(dx, dy);
-  if (dist > SHIELD_REACH) return false;
+  if (dist > game.reach) return false;
   const aim = Math.atan2(dy, dx);
-  return Math.abs(angDiff(aim, game.facing)) <= SHIELD_ARC;
+  return Math.abs(angDiff(aim, game.facing)) <= 1.05;
 }
 
 function syncInputs() {
@@ -1124,12 +1170,19 @@ function strike() {
   if (game.screen !== "fight") return;
   if (game.lesson === "strike") advanceLesson();
   else if (game.lesson === "fight") tone("strike");
-  game.swingAnim = 0.32;
+  game.swingAnim = 0.7;
+  game.swingFacing = game.facing;
   strikeBtn.classList.add("on");
   const endX = game.kx + Math.cos(game.facing) * game.reach;
   const endY = game.ky + Math.sin(game.facing) * game.reach;
   cutSegment(game.kx, game.ky, endX, endY);
-  game.trails.push({ arc: true, x: game.kx, y: game.ky, facing: game.facing, life: 0.32 });
+  game.trails.push({
+    arc: true,
+    x: game.kx + Math.cos(game.facing) * 18,
+    y: game.ky - 30 + Math.sin(game.facing) * 8,
+    facing: game.facing,
+    life: 0.62,
+  });
 }
 const strikeBuffer = createStrikeBuffer(() => strike());
 function onStrikeDown(e) {
@@ -1201,16 +1254,17 @@ function onViewCancel(e) {
 
 function clampKnight() {
   const m = KNIGHT_MARGIN;
+  const lay = denLayout();
   game.kx = Math.max(m, Math.min(view.w - m, game.kx));
-  game.ky = Math.max(m, Math.min(view.h - m, game.ky));
+  game.ky = laneY(game.ky);
   const dx = game.kx - view.cx;
-  const dy = game.ky - view.cy;
+  const dy = game.ky - lay.danielY;
   const dist = Math.hypot(dx, dy);
   if (dist >= DANIEL_GAP) return;
   const nx = dist > 0.001 ? dx / dist : 0;
-  const ny = dist > 0.001 ? dy / dist : -1;
+  const ny = dist > 0.001 ? dy / dist : 1;
   game.kx = view.cx + nx * DANIEL_GAP;
-  game.ky = view.cy + ny * DANIEL_GAP;
+  game.ky = laneY(lay.danielY + ny * DANIEL_GAP);
 }
 
 function moveKnight(dt) {
@@ -1228,9 +1282,11 @@ function moveWisps(dt) {
     else w.base -= game.paceShadow * dt;
     placeWisp(w);
     if (w.dist < view.hurt) {
-      game.hp = Math.max(0, game.hp - 34);
-      game.hurt = 1;
-      toast("Got through");
+      if (!(proof && game.elapsed < 16)) {
+        game.hp = Math.max(0, game.hp - 34);
+        game.hurt = 1;
+        toast("Got through");
+      }
       burst(view.cx, view.cy, "#2a2038");
       continue;
     }
@@ -1344,6 +1400,11 @@ function update(dt, now) {
   decayFx(dt);
   knightHp.tick(dt);
   syncHud();
+  if (proof && game.elapsed < 16) {
+    if (game.hp < 46) game.hp = 46;
+    if (knightHp.hp < 40) knightHp.hp = 40;
+    game.knightDown = false;
+  }
   if (game.knightDown || knightHp.hp <= 0) {
     game.knightDown = false;
     endRound("lose");
@@ -1448,98 +1509,59 @@ function denRand(n) {
 function drawDen() {
   const w = view.w;
   const h = view.h;
+  if (denArt.paintBackground(ctx, w, h, game.kx)) return;
   const shift = playShift();
   const top = -shift - 4;
   ctx.fillStyle = "#16110e";
   ctx.fillRect(0, top, w, h - top + 12);
   const wall = 34;
-  function courses(x, side) {
-    let y = top;
-    let i = 0;
-    while (y < h) {
-      const bh = 32 + Math.floor(denRand(i * 19 + side * 7) * 26);
-      const tone = 62 + Math.floor(denRand(i * 11 + side) * 22);
-      ctx.fillStyle = "rgb(" + (tone + 8) + "," + (tone - 2) + "," + (tone - 14) + ")";
-      ctx.fillRect(x, y, wall, bh - 2);
-      const lip = side === 1 ? x + wall - 5 : x;
-      ctx.fillStyle = "rgba(255, 214, 176, 0.16)";
-      ctx.fillRect(lip, y, 5, bh - 2);
-      ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
-      ctx.fillRect(x, y + bh - 3, wall, 2);
-      if (denRand(i * 13 + side) > 0.55) {
-        ctx.fillStyle = "rgba(20, 12, 8, 0.35)";
-        ctx.fillRect(x + 6, y + 4, 1, bh - 10);
+  const stone = art.flagstone;
+  const tile = 460;
+  if (stone.complete && stone.naturalWidth) {
+    const yStart = Math.floor(top / tile) * tile;
+    for (let y = yStart; y < h + tile; y += tile) {
+      for (let x = Math.floor(-tile); x < w + tile; x += tile) {
+        ctx.drawImage(stone, x, y, tile, tile);
       }
-      y += bh;
-      i++;
     }
+  } else {
+    ctx.fillStyle = "#5a4a3a";
+    ctx.fillRect(0, top, w, h - top + 20);
   }
-  courses(0, 1);
-  courses(w - wall, 2);
-  ctx.fillStyle = "#5a4a3a";
-  ctx.fillRect(wall - 6, top, w - (wall - 6) * 2, h - top + 20);
-  let y = top + 2;
-  let row = 1;
-  while (y < h + 20) {
-    const rh = 44 + Math.floor(denRand(row * 29) * 38);
-    let x = wall - 2;
-    let col = 1;
-    const lead = Math.floor(denRand(row * 5) * 78);
-    const widths = [];
-    let remain = w - wall * 2 + 6;
-    if (lead > 18 && lead < remain - 40) {
-      widths.push(lead);
-      remain -= lead;
-    }
-    while (remain > 36) {
-      const rw = 64 + Math.floor(denRand(row * 97 + col * 17) * 96);
-      const ww = Math.min(rw, remain);
-      widths.push(ww);
-      remain -= ww;
-      col++;
-      if (remain <= 36) {
-        widths[widths.length - 1] += remain;
-        remain = 0;
-      }
-    }
-    for (let i = 0; i < widths.length; i++) {
-      const ww = widths[i];
-      const dist = Math.hypot(x + ww * 0.5 - view.cx, y + rh * 0.5 - (view.cy + 6));
-      const light = Math.max(0, 1 - dist / 230);
-      const n = denRand(row * 53 + i * 9 + 3);
-      const R = Math.min(214, 112 + n * 30 + light * 78);
-      const G = Math.min(170, 96 + n * 18 + light * 40);
-      const B = Math.min(124, 78 + n * 10 + light * 6);
-      const j = (k) => (denRand(row * 41 + i * 13 + k) - 0.5) * 7;
-      ctx.fillStyle = "rgb(" + (R | 0) + "," + (G | 0) + "," + (B | 0) + ")";
-      ctx.beginPath();
-      ctx.moveTo(x + 1.5 + j(1), y + 1.5 + j(2));
-      ctx.lineTo(x + ww - 1.5 + j(3), y + 1.5 + j(4));
-      ctx.lineTo(x + ww - 1.5 + j(5), y + rh - 1.5 + j(6));
-      ctx.lineTo(x + 1.5 + j(7), y + rh - 1.5 + j(8));
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = "rgba(60, 40, 24, " + (0.16 + (1 - light) * 0.12) + ")";
-      for (let s = 0; s < 5; s++) {
-        const gx = x + 6 + denRand(row * 200 + i * 23 + s) * Math.max(8, ww - 12);
-        const gy = y + 6 + denRand(row * 300 + i * 19 + s) * Math.max(8, rh - 12);
-        ctx.fillRect(gx, gy, 1.8, 1.2);
-      }
-      x += ww;
-    }
-    y += rh;
-    row++;
-  }
-  const vig = ctx.createRadialGradient(view.cx, view.cy + 10, 30, view.cx, view.cy + 30, Math.max(w, h) * 0.78);
+  const night = ctx.createLinearGradient(0, top, 0, h);
+  night.addColorStop(0, "rgba(6, 10, 22, 0.94)");
+  night.addColorStop(0.4, "rgba(6, 10, 22, 0.9)");
+  night.addColorStop(1, "rgba(8, 12, 24, 0.74)");
+  ctx.fillStyle = night;
+  ctx.fillRect(0, top, w, h - top + 20);
+  ctx.save();
+  ctx.globalCompositeOperation = "color";
+  ctx.fillStyle = "rgba(86, 108, 138, 0.8)";
+  ctx.fillRect(0, top, w, h - top + 20);
+  ctx.restore();
+  ctx.fillStyle = "rgba(18, 22, 32, 0.55)";
+  ctx.fillRect(0, top, wall, h - top + 20);
+  ctx.fillRect(w - wall, top, wall, h - top + 20);
+  ctx.fillStyle = "rgba(168, 186, 214, 0.08)";
+  ctx.fillRect(wall - 5, top, 5, h - top + 20);
+  ctx.fillRect(w - wall, top, 5, h - top + 20);
+  const vig = ctx.createRadialGradient(view.cx, view.cy + 20, 40, view.cx, view.cy + 10, Math.max(w, h) * 0.72);
   vig.addColorStop(0, "rgba(0,0,0,0)");
-  vig.addColorStop(0.42, "rgba(12,8,5,0.04)");
-  vig.addColorStop(1, "rgba(6,4,3,0.58)");
+  vig.addColorStop(0.45, "rgba(4, 6, 12, 0.28)");
+  vig.addColorStop(1, "rgba(2, 3, 8, 0.82)");
   ctx.fillStyle = vig;
   ctx.fillRect(0, top, w, h - top + 8);
-  const flick = 0.92 + Math.sin(performance.now() / 140) * 0.06;
-  const pool = ctx.createRadialGradient(view.cx, view.cy + 4, 8, view.cx, view.cy + 10, 210);
-  pool.addColorStop(0, "rgba(255, 196, 96, " + (0.46 * flick) + ")");
-  pool.addColorStop(0.45, "rgba(214, 140, 60, 0.16)");
+  const flick = 0.9 + Math.sin(performance.now() / 180) * 0.08;
+  const moon = ctx.createRadialGradient(view.cx, view.cy + 36, 8, view.cx, view.cy + 40, 150);
+  moon.addColorStop(0, "rgba(186, 206, 232, " + (0.22 * flick) + ")");
+  moon.addColorStop(0.45, "rgba(90, 110, 150, 0.08)");
+  moon.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = moon;
+  ctx.fillRect(0, top, w, h - top + 8);
+  const lay = denLayout();
+  const pool = ctx.createRadialGradient(view.cx, lay.danielY, 8, view.cx, lay.laneTop, Math.max(view.w, view.h) * 0.42);
+  pool.addColorStop(0, "rgba(255, 214, 160, " + (0.28 * flick) + ")");
+  pool.addColorStop(0.55, "rgba(180, 140, 80, 0.08)");
   pool.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = pool;
   ctx.fillRect(0, top, w, h - top + 8);
@@ -1548,32 +1570,32 @@ function drawDen() {
   const winH = 30;
   const winX = view.cx - winW / 2;
   const winY = hudBottom + 6 - shift;
-  ctx.fillStyle = "#5c4a38";
+  ctx.fillStyle = "#141c28";
   ctx.fillRect(winX - 10, winY - 8, winW + 20, winH + 16);
-  ctx.fillStyle = "#3a2e24";
+  ctx.fillStyle = "#1a2433";
   ctx.fillRect(winX - 4, winY - 3, winW + 8, winH + 8);
   const sky = ctx.createLinearGradient(0, winY, 0, winY + winH);
-  sky.addColorStop(0, "#07101f");
+  sky.addColorStop(0, "#050814");
   sky.addColorStop(1, "#1a3358");
   ctx.fillStyle = sky;
   ctx.fillRect(winX, winY, winW, winH);
-  ctx.fillStyle = "#f4e6c4";
+  ctx.fillStyle = "#d5e2f4";
   for (let i = 0; i < 7; i++) {
     ctx.globalAlpha = 0.45 + (i % 3) * 0.18;
     ctx.fillRect(winX + 10 + ((i * 29) % (winW - 16)), winY + 8 + ((i * 13) % (winH - 12)), i % 2 ? 1.8 : 1.2, i % 2 ? 1.8 : 1.2);
   }
   ctx.globalAlpha = 1;
-  ctx.fillStyle = "rgba(255, 220, 180, 0.35)";
+  ctx.fillStyle = "rgba(186, 206, 232, 0.28)";
   ctx.fillRect(winX - 8, winY + winH + 4, winW + 16, 3);
-  const shaft = ctx.createLinearGradient(view.cx, winY + winH, view.cx, view.cy + 20);
-  shaft.addColorStop(0, "rgba(255, 214, 150, " + (0.22 * flick) + ")");
-  shaft.addColorStop(1, "rgba(255, 186, 96, 0)");
+  const shaft = ctx.createLinearGradient(view.cx, winY + winH, view.cx, denLayout().danielY);
+  shaft.addColorStop(0, "rgba(186, 210, 240, " + (0.16 * flick) + ")");
+  shaft.addColorStop(1, "rgba(120, 150, 190, 0)");
   ctx.fillStyle = shaft;
   ctx.beginPath();
   ctx.moveTo(view.cx - 14, winY + winH);
   ctx.lineTo(view.cx + 14, winY + winH);
-  ctx.lineTo(view.cx + 48, view.cy + 10);
-  ctx.lineTo(view.cx - 48, view.cy + 10);
+  ctx.lineTo(view.cx + 70, denLayout().danielY);
+  ctx.lineTo(view.cx - 70, denLayout().danielY);
   ctx.closePath();
   ctx.fill();
 }
@@ -1653,7 +1675,8 @@ function drawKneeling(g, x, y, s) {
   g.restore();
 }
 
-function drawDaniel() {
+function drawDaniel(now) {
+  if (drawDanielRig(ctx, now || performance.now())) return;
   const calm = game.screen === "win";
   const img = calm ? art.danielCalm : art.danielPrayer;
   const bob = Math.sin(performance.now() / 520) * 1.3;
@@ -1667,8 +1690,12 @@ function drawDaniel() {
   }
 }
 
-function drawLion(x, y, side, now, g) {
+function drawLion(x, y, side, now, g, cellH) {
   const c = g || ctx;
+  const id = side === "right" ? "lioness" : "lion";
+  const px = cellH || (id === "lioness" ? 96 : 118);
+  if (denArt.paintActor(c, id, x, y, px, "den")) return;
+  if (drawLionRig(c, x, y, side, now)) return;
   const img = side === "right" ? art.lionRight : art.lionLeft;
   const breathe = Math.sin(now / 520) * 0.7;
   const tall = 116;
@@ -1692,6 +1719,8 @@ function drawLion(x, y, side, now, g) {
 }
 
 function drawGuard(now) {
+  if (denArt.paintActor(ctx, "knight", game.kx, game.ky, 128, "knight")) return;
+  if (drawKnightRig(ctx, now)) return;
   const bob = Math.sin(now / 280) * 1.6 + (game.moving ? Math.sin(now / 120) * 2.2 : 0);
   const pose = knightPose();
   const step = game.moving ? Math.sin(now / 120) : 0;
@@ -1808,7 +1837,7 @@ function drawGuardFallback(now) {
   let sang = Math.atan2(fy, fx);
   if (raised && game.swingAnim <= 0) sang = -1.05;
   if (game.swingAnim > 0) {
-    const u = 1 - game.swingAnim / 0.32;
+    const u = 1 - game.swingAnim / 0.7;
     sang = game.facing - 1.15 + u * 2.15;
     ctx.strokeStyle = "rgba(244, 226, 168, 0.95)";
     ctx.lineWidth = 3;
@@ -1852,6 +1881,7 @@ function drawGuardFallback(now) {
 }
 
 function drawWisp(w, now) {
+  if (drawSpiritRig(ctx, w, now, { scale: 0.42, dt: 0.016 })) return;
   const bob = Math.sin(now / 220 + w.phase) * 3;
   ctx.save();
   ctx.translate(w.x, w.y + bob);
@@ -1876,14 +1906,23 @@ function drawSlash() {
   if (game.slash) strokeSlash(game.slash.pts, 0.95);
   for (const trail of game.trails) {
     if (trail.arc) {
-      const a = Math.max(0, trail.life / 0.32);
+      const a = Math.max(0, trail.life / 0.62);
       ctx.save();
-      ctx.translate(trail.x + 4, trail.y - 3);
-      ctx.strokeStyle = "rgba(244, 226, 168, " + (0.9 * a) + ")";
-      ctx.lineWidth = 2.6;
+      ctx.translate(trail.x, trail.y);
+      ctx.rotate(trail.facing);
       ctx.lineCap = "round";
+      ctx.lineJoin = "round";
       ctx.beginPath();
-      ctx.arc(0, 0, 16, trail.facing - 1.15, trail.facing + 1.0);
+      ctx.moveTo(-10, 14);
+      ctx.quadraticCurveTo(28, -48, 64, 4);
+      ctx.strokeStyle = "rgba(255, 168, 48, " + (0.72 * a) + ")";
+      ctx.lineWidth = 22;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-6, 10);
+      ctx.quadraticCurveTo(24, -40, 58, 2);
+      ctx.strokeStyle = "rgba(255, 250, 230, " + a + ")";
+      ctx.lineWidth = 7;
       ctx.stroke();
       ctx.restore();
     } else strokeSlash(trail.pts, trail.life / 0.55 * 0.85);
@@ -2052,6 +2091,7 @@ function drawShadowBody(kind, hot) {
 }
 
 function drawSpirit(s, now) {
+  if (drawSpiritRig(ctx, s, now, { dt: 0.016, scale: 0.74 })) return;
   const bob = Math.sin(now / 280 + s.phase) * 1.8;
   const swing = s.swing > 0;
   ctx.save();
@@ -2080,6 +2120,8 @@ function drawSpirit(s, now) {
 }
 
 function drawArcher(a) {
+  if (!a.kind) a.kind = "archer";
+  if (drawSpiritRig(ctx, a, performance.now(), { dt: 0.016, scale: 0.74 })) return;
   const ang = Math.atan2(view.cy - a.y, view.cx - a.x);
   const winding = a.windup > 0;
   const breath = Math.sin(performance.now() / 400) * 0.8;
@@ -2176,11 +2218,11 @@ function drawFight(now) {
   ctx.save();
   ctx.translate(mag > 0 ? Math.sin(now * 0.08) * mag : 0, (mag > 0 ? Math.cos(now * 0.11) * mag : 0) + shift);
   drawDen();
-  const spread = Math.min(108, view.w * 0.27);
+  const lay = denLayout();
   const actors = [
-    { y: view.cy + 64, draw: () => drawLion(view.cx - spread, view.cy + 64, "left", now) },
-    { y: view.cy + 52, draw: () => drawLion(view.cx + spread, view.cy + 52, "right", now + 500) },
-    { y: view.cy + (game.screen === "win" ? 34 : 46), draw: () => drawDaniel() },
+    { y: lay.lionY, draw: () => drawLion(view.w * 0.14, lay.lionY, "left", now, null, 100) },
+    { y: lay.lionY + 10, draw: () => drawLion(view.w * 0.86, lay.lionY + 10, "right", now + 500, null, 90) },
+    { y: lay.danielY, draw: () => drawDaniel(now) },
   ];
   for (const w of game.wisps) actors.push({ y: w.y, draw: () => drawWisp(w, now) });
   if (game.archer) actors.push({ y: game.archer.y, draw: () => drawArcher(game.archer) });
@@ -2188,6 +2230,8 @@ function drawFight(now) {
   actors.push({ y: game.ky, draw: () => drawGuard(now) });
   actors.sort((a, b) => a.y - b.y);
   for (const actor of actors) actor.draw();
+  drawDeaths(ctx, now);
+  drawDust(ctx);
   drawArrow();
   drawClang();
   drawMotes();
@@ -2244,8 +2288,9 @@ function drawStoryArt() {
   g.lineTo(cx - 42, cy + 16);
   g.closePath();
   g.fill();
-  drawLion(cx - w * 0.28, cy + h * 0.18, "left", performance.now(), g);
-  drawLion(cx + w * 0.3, cy + h * 0.12, "right", performance.now() + 400, g);
+  const lionPx = Math.min(81, h * 0.34);
+  drawLion(cx - w * 0.28, cy + h * 0.22, "left", performance.now(), g, lionPx);
+  drawLion(cx + w * 0.3, cy + h * 0.2, "right", performance.now() + 400, g, Math.round(lionPx * 0.81));
   if (!paintSprite(g, art.danielPrayer, cx, cy + h * 0.28, Math.min(150, h * 0.7), false)) {
     drawKneeling(g, cx, cy + 4, 1.55);
   }
@@ -2265,9 +2310,23 @@ function draw(now) {
 }
 
 let last = performance.now();
+let denProwl = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  denProwl += dt * 0.32;
+  denArt.tick(dt, {
+    knight: {
+      key: "knight",
+      x: game.kx,
+      moving: game.moving,
+      attack: game.swingAnim > 0,
+      hit: game.hurt > 0,
+      flip: Math.cos(game.facing) < 0
+    },
+    lion: { key: "den", x: denProwl, flip: false },
+    lioness: { key: "den", x: denProwl * 0.92, flip: true }
+  });
   update(dt, now);
   draw(now);
   requestAnimationFrame(frame);

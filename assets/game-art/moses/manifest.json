@@ -1,0 +1,100 @@
+{
+ "replace": true,
+ "level": "/moses/",
+ "px_per_metre": 200,
+ "source_size": [
+  4560,
+  2160
+ ],
+ "backgrounds": {
+  "back": {
+   "file": "back.webp",
+   "parallax": 0.25,
+   "depth": 16
+  },
+  "middle": {
+   "file": "middle.webp",
+   "parallax": 1.0,
+   "depth": 8.6
+  },
+  "front": {
+   "file": "front.webp",
+   "parallax": 1.35,
+   "depth": 2.2
+  }
+ },
+ "actors": {
+  "miriam": {
+   "file": "miriam_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.153,
+   "pixelHeight": 93,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    224,
+    285
+   ],
+   "anchor_in_cell": [
+    112,
+    278
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.566
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ },
+ "props": {
+  "papyrus_basket": {
+   "file": "papyrus_basket.webp",
+   "anchor": "bottom centre (floats: waterline at ~60% of height)",
+   "anchor_px": [
+    69.5,
+    101
+   ],
+   "size_px": [
+    139,
+    102
+   ],
+   "bbox_px": [
+    1,
+    1,
+    137,
+    100
+   ],
+   "worldWidth": 0.562,
+   "worldHeight": 0.413,
+   "source_m": [
+    0.695,
+    0.51
+   ],
+   "px_per_metre": 200,
+   "pixelHeight": 33
+  }
+ }
+}
