@@ -1,0 +1,327 @@
+{
+ "_draft": "Clip Studio 13 Jericho, QC'd Dec 4 2026 (4:50 AM drop). DRAFT in _incoming/jericho; decode each *.webp.b64 beside the manifest before use. Actors: four shofar priests (shofa-shofd, blow the shofar as the attack row), Joshua, and the Wall Golem boss (3.2 m; row 2 is its slam attack). All rig v4. Background: sunset-sky-only back (no land); mid is the walled city of Jericho on its hill with cracked walls, plain, scrub and rocks, with the golem and priests removed; front is sandstone rock piles at both bottom corners. Prop: ark_covered_on_poles. replace:true so paintReplace paints these layers onto /jericho/. Layer geometry copied from the noah-v3 draft: re-tune. Clip Studio parallax is 0.25 / 1.0 / 1.35. worldHeight/pixelHeight use knight head top 361 px = 1.46 / 118 px. Walk stride = move_speed_px_per_frame x 8 x (1.46/361). Golem attack fps is 10.67 (not 12.8). Known nits accepted: the golem walk is a 3-key stomp (lift / slam / push-off) with the same leg leading every step, so it reads as a heavy lumbering march and not a normal gait; fine for a 3.2 m stone boss. Shofd walk frames 1, 3 and 8 have a ~1000-1200 px disconnected foot island under the hem (the foot sits correctly under the hem).",
+ "replace": true,
+ "level": "/jericho/",
+ "px_per_metre": 200,
+ "source_size": [
+  4560,
+  2160
+ ],
+ "backgrounds": {
+  "back": {
+   "parallax": 0.15,
+   "depth": 18,
+   "y": 6,
+   "width": 48,
+   "height": 22.7,
+   "file": "back.webp"
+  },
+  "middle": {
+   "parallax": 0.45,
+   "depth": 11,
+   "y": 3.2,
+   "width": 36,
+   "height": 17.05,
+   "file": "middle.webp"
+  },
+  "front": {
+   "parallax": 0.82,
+   "depth": 6,
+   "y": 1.4,
+   "width": 28,
+   "height": 13.26,
+   "file": "front.webp"
+  }
+ },
+ "actors": {
+  "golem": {
+   "file": "golem_loader.webp",
+   "facing": "right",
+   "worldHeight": 2.742,
+   "pixelHeight": 222,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    560,
+    678
+   ],
+   "anchor_in_cell": [
+    280,
+    670
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.248
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 10.67,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "joshua": {
+   "file": "joshua_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.577,
+   "pixelHeight": 127,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    324,
+    390
+   ],
+   "anchor_in_cell": [
+    162,
+    383
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.524
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "shofa": {
+   "file": "shofa_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.525,
+   "pixelHeight": 123,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    290,
+    377
+   ],
+   "anchor_in_cell": [
+    145,
+    369
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.566
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "shofb": {
+   "file": "shofb_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.525,
+   "pixelHeight": 123,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    286,
+    377
+   ],
+   "anchor_in_cell": [
+    143,
+    369
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.566
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "shofc": {
+   "file": "shofc_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.509,
+   "pixelHeight": 122,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    260,
+    373
+   ],
+   "anchor_in_cell": [
+    130,
+    364
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.566
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "shofd": {
+   "file": "shofd_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.513,
+   "pixelHeight": 122,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    294,
+    374
+   ],
+   "anchor_in_cell": [
+    147,
+    365
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.566
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ },
+ "props": {
+  "ark_covered_on_poles": {
+   "file": "ark_covered_on_poles.webp",
+   "anchor": "feet of the Ark (bottom centre)",
+   "anchor_px": [
+    370.0,
+    202
+   ],
+   "size_px": [
+    740,
+    206
+   ],
+   "bbox_px": [
+    0,
+    2,
+    740,
+    204
+   ],
+   "worldWidth": 2.993,
+   "worldHeight": 0.833,
+   "px_per_metre": 200,
+   "pixelHeight": 67,
+   "note": "same sprite as _incoming/jordan ark_covered_on_poles"
+  }
+ }
+}
