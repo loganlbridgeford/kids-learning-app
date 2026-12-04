@@ -1573,21 +1573,32 @@ const stage = createSideStage(THREE, {
     bro3.userData.attacking = !walking;
     trader.userData.attacking = late;
     return [
-      { group: joseph, x: holdSpot(joseph, -0.2 + (walking ? pace(now, 0) : 0), !walking), z: 3.02 },
-      { group: bro1, x: holdSpot(bro1, -0.95 + (walking ? pace(now, 1) : 0), !walking), z: 2.82 },
-      { group: bro2, x: holdSpot(bro2, -1.55 + (walking ? pace(now, 2) : 0), !walking), z: 3.18 },
-      { group: bro3, x: holdSpot(bro3, 0.55 + (walking ? pace(now, 3) : 0), !walking), z: 3.12 },
-      { group: trader, x: holdSpot(trader, 1.4 + (late ? 0 : pace(now, 4)), late), z: 3.32 }
+      { group: joseph, x: holdSpot(joseph, 0.2 + (walking ? pace(now, 0) : 0), !walking), z: 3.15 },
+      { group: bro1, x: holdSpot(bro1, -0.45 + (walking ? pace(now, 1) : 0), !walking), z: 2.95 },
+      { group: bro2, x: holdSpot(bro2, 0.9 + (walking ? pace(now, 2) : 0), !walking), z: 3.25 },
+      { group: bro3, x: holdSpot(bro3, -1.05 + (walking ? pace(now, 3) : 0), !walking), z: 3.3 },
+      { group: trader, x: holdSpot(trader, 1.5 + (late ? 0 : pace(now, 4)), late), z: 3.4 }
     ];
   },
   painted: {
     aspect: 2280 / 1080,
-    footFrac: 0.9,
-    focusU: 0.6,
-    sand: "#e0b06a",
+    footFrac: 0.8,
+    focusU: 0.52,
+    sand: "#c48a48",
+    apron: {
+      top: "#b07a40",
+      bottom: "#8a5a30",
+      tuft: "#6a7030",
+      pebble: "#7a4c28",
+      url: "/assets/game-art/joseph/middle.webp",
+      band: { u0: 0.05, v0: 0.5, u1: 0.32, v1: 0.62 },
+      drop: 1.45,
+      depth: 5.4,
+      raise: 0.34
+    },
     layers: [
       { url: "/assets/game-art/joseph/back.webp", parallax: 0.25, depth: 16 },
-      { url: "/assets/game-art/joseph/middle.webp", parallax: 1, depth: 8.6 },
+      { url: "/assets/game-art/joseph/middle.webp", parallax: 1, depth: 8.6, focus: 0.54, pan: -0.05 },
       { url: "/assets/game-art/joseph/front.webp", parallax: 1.35, depth: 2.2, fit: "width", focus: 0.5 }
     ]
   }

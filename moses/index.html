@@ -1492,21 +1492,32 @@ const stage = createSideStage(THREE, {
     const now = Math.max(0, (performance.now() - posedAt) / 1000);
     const walking = posedAt > 0 && now < 4;
     miriam.userData.attacking = !walking;
-    const x = 0.72 + (walking ? pace(now) : 0);
+    const x = 0.35 + (walking ? pace(now) : 0);
     if (!walking) {
       if (!poseHold.has(miriam)) poseHold.set(miriam, x);
     } else poseHold.delete(miriam);
-    return [{ group: miriam, x: walking ? x : poseHold.get(miriam), z: 3.05 }];
+    return [{ group: miriam, x: walking ? x : poseHold.get(miriam), z: 2.85 }];
   },
-  props: () => [{ group: basket, x: -1.45, z: 3.65, keepY: true }],
+  props: () => [{ group: basket, x: -0.85, z: 4.05, keepY: true }],
   painted: {
     aspect: 2280 / 1080,
-    footFrac: 0.84,
-    focusU: 0.42,
-    sand: "#f0c090",
+    footFrac: 0.82,
+    focusU: 0.2,
+    sand: "#5c4a28",
+    apron: {
+      top: "#5c4a28",
+      bottom: "#3a2c18",
+      tuft: "#3d6230",
+      pebble: "#4e3c24",
+      url: "/assets/game-art/moses/middle.webp",
+      band: { u0: 0.06, v0: 0.58, u1: 0.2, v1: 0.74 },
+      drop: 1.45,
+      depth: 5.4,
+      raise: 0.32
+    },
     layers: [
       { url: "/assets/game-art/moses/back.webp", parallax: 0.25, depth: 16 },
-      { url: "/assets/game-art/moses/middle.webp", parallax: 1, depth: 8.6 },
+      { url: "/assets/game-art/moses/middle.webp", parallax: 1, depth: 8.6, focus: 0.18, zoom: 0.88 },
       { url: "/assets/game-art/moses/front.webp", parallax: 1.35, depth: 2.2, fit: "width", focus: 0.5 }
     ]
   }
