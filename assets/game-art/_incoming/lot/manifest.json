@@ -1,0 +1,177 @@
+{
+ "_draft": "Clip Studio Lot drop 3 passing actors + night-camp background (3 layers). DRAFT in _incoming; decode each *.webp.b64 before use. Lot level binds slots knight and lot only. The lot slot actor (Lot himself) is HELD for a fix, so nothing here maps to a bound slot yet; spearman/shieldman/elder/shadow are available for the cloud agent to wire as extra actors. Background layer geometry is copied from the noah-v3 draft, so re-tune.",
+ "replace": false,
+ "backgrounds": {
+  "back": {
+   "file": "back.webp",
+   "parallax": 0.15,
+   "depth": 18,
+   "y": 6,
+   "width": 48,
+   "height": 22.7
+  },
+  "middle": {
+   "file": "middle.webp",
+   "parallax": 0.45,
+   "depth": 11,
+   "y": 3.2,
+   "width": 36,
+   "height": 17.05
+  },
+  "front": {
+   "file": "front.webp",
+   "parallax": 0.82,
+   "depth": 6,
+   "y": 1.4,
+   "width": 28,
+   "height": 13.26
+  }
+ },
+ "actors": {
+  "spearman": {
+   "file": "spearman_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.48,
+   "pixelHeight": 120,
+   "cols": 8,
+   "rows": 4,
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.549
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "shieldman": {
+   "file": "shieldman_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.452,
+   "pixelHeight": 117,
+   "cols": 8,
+   "rows": 4,
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.525
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "elder": {
+   "file": "elder_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.416,
+   "pixelHeight": 114,
+   "cols": 8,
+   "rows": 4,
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.468
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "shadow": {
+   "file": "shadow_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.63,
+   "pixelHeight": 132,
+   "cols": 8,
+   "rows": 4,
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.172
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   },
+   "_note": "sheet downscaled 50% for size; cells are half of Clip Studio's. worldHeight/pixelHeight are for the full-size cell."
+  }
+ }
+}
