@@ -296,7 +296,8 @@ export function createSideStage(THREE, opts) {
           }
         }
         if (layer.groundSkirt) {
-          const keep = extendGround(tex, 1.15);
+          const extra = layer.groundSkirt === true ? 0.35 : layer.groundSkirt;
+          const keep = extendGround(tex, extra);
           mesh.userData.aspect = tex.image.width / tex.image.height;
           mesh.userData.skirtKeep = keep;
           if (mesh.userData.metres) mesh.userData.metres /= keep;

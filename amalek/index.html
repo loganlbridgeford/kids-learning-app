@@ -1663,13 +1663,13 @@ const stage = createSideStage(THREE, {
   back: () => {
     const now = Math.max(0, (performance.now() - posedAt) / 1000);
     const walking = posedAt > 0 && now < 4;
-    moses.userData.attacking = !walking;
-    aaron.userData.attacking = !walking;
-    hur.userData.attacking = !walking;
+    moses.userData.attacking = true;
+    aaron.userData.attacking = true;
+    hur.userData.attacking = true;
     return [
-      { group: moses, x: holdSpot(moses, -1.75 + (walking ? -pace(now, 0) : 0), !walking), z: 2.05, y: -2.25 },
-      { group: aaron, x: holdSpot(aaron, -1.1 + (walking ? -pace(now, 1) : 0), !walking), z: 1.85, y: -2.45 },
-      { group: hur, x: holdSpot(hur, -2.35 + (walking ? -pace(now, 2) : 0), !walking), z: 1.9, y: -2.05 }
+      { group: moses, x: -1.7, z: 0.85, y: 1.35 },
+      { group: aaron, x: -1.05, z: 0.7, y: 1.05 },
+      { group: hur, x: -2.25, z: 0.75, y: 1.5 }
     ];
   },
   painted: {
@@ -1679,7 +1679,7 @@ const stage = createSideStage(THREE, {
     sand: "#9a4e22",
     layers: [
       { url: "/assets/game-art/amalek/back.webp", parallax: 0.25, depth: 16 },
-      { url: "/assets/game-art/amalek/middle.webp", parallax: 0, depth: 8.6, metres: 5.2, focus: 0.33, cover: true, extend: { left: 0.28, right: 0.22 } },
+      { url: "/assets/game-art/amalek/middle.webp", parallax: 0, depth: 8.6, metres: 7.6, focus: 0.36, footFrac: 0.93, cover: true, extend: { left: 0.28, right: 0.22 }, groundSkirt: 0.22 },
       { url: "/assets/game-art/amalek/front.webp", parallax: 0.15, depth: 2.5, fit: "width", focus: 0.5, featherBottom: 0.18 }
     ]
   }
