@@ -201,10 +201,18 @@
     "eve": {
       "file": "eve_loader.webp",
       "facing": "right",
-      "worldHeight": 1.399,
+      "worldHeight": 1.395,
       "pixelHeight": 113,
       "cols": 8,
       "rows": 4,
+      "cell": [
+        206,
+        345
+      ],
+      "anchor_in_cell": [
+        103,
+        338
+      ],
       "clips": {
         "idle": {
           "row": 0,
