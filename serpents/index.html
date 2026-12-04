@@ -1650,9 +1650,13 @@ const campman = people[1];
 const jargirl = people[2];
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "serpents", knight, sword: swordGrp, knightHp,
-  manifest: fetch("/assets/game-art/serpents/manifest.json").then((res) => res.json()).then((extra) => {
+  manifest: Promise.all([
+    fetch("/assets/game-art/serpents/manifest.json").then((res) => res.json()),
+    fetch("/assets/game-art/spirits/manifest.json").then((res) => res.json())
+  ]).then(([extra, spirits]) => {
     const cast = sideCastManifest();
     extra.actors.jargirl.worldHeight = 1.16;
+    extra.actors.snake = spirits.actors.snake;
     Object.assign(cast.actors, extra.actors);
     return cast;
   }),
@@ -1664,7 +1668,13 @@ const stage = createSideStage(THREE, {
   hud: document.getElementById("hud"),
   hint: document.getElementById("hint"),
   hide: () => [bow, pole],
-  lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
+  lane: () => {
+    const list = wisps.concat(melee.spirits, archerUp ? [archer] : []);
+    list.forEach((foe) => {
+      if (foe) foe._sheet = "snake";
+    });
+    return list;
+  },
   back: () => {
     const now = Math.max(0, (performance.now() - posedAt) / 1000);
     const walking = posedAt > 0 && now < 4;
