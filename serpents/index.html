@@ -27,8 +27,8 @@
   #wave-label {
     position: fixed; left: 0; right: 0; top: 24%; z-index: 6; margin: 0;
     text-align: center; pointer-events: none; opacity: 0;
-    font: 800 32px Georgia, serif; color: #fff6e4;
-    text-shadow: 0 2px 16px #000;
+    font: 800 32px system-ui, sans-serif; color: #fff6e4;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
   }
   #stick, #shield, #sword {
     position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 6; touch-action: none;
@@ -986,6 +986,7 @@ function updateFight(dt, now) {
   syncHud();
 }
 function resetRound() {
+  posedAt = performance.now();
   for (const wisp of wisps) scene.remove(wisp.mesh);
   for (const arrow of arrows) scene.remove(arrow.mesh);
   wisps.length = 0;
@@ -1629,20 +1630,67 @@ function publishView() {
   knight.rotation.y = yaw;
   shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
 }
+let posedAt = 0;
+const poseHold = new WeakMap();
+function pace(now, index) {
+  const span = 0.55;
+  const t = (now * 0.5 + index * 0.24) % (span * 2);
+  return t < span ? t : span * 2 - t;
+}
+function holdSpot(group, x, acting) {
+  if (!acting) {
+    poseHold.delete(group);
+    return x;
+  }
+  if (!poseHold.has(group)) poseHold.set(group, x);
+  return poseHold.get(group);
+}
+const elder = people[0];
+const campman = people[1];
+const jargirl = people[2];
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "serpents", knight, sword: swordGrp, knightHp,
-  manifest: sideCastManifest(),
-  sprites: { knight, noah: moses, adam: people[0], eve: people[1], lot: people[2] }
+  manifest: fetch("/assets/game-art/serpents/manifest.json").then((res) => res.json()).then((extra) => {
+    const cast = sideCastManifest();
+    extra.actors.jargirl.worldHeight = 1.16;
+    Object.assign(cast.actors, extra.actors);
+    return cast;
+  }),
+  sprites: { knight, moses, elder, campman, jargirl }
 });
 const stage = createSideStage(THREE, {
   scene, camera, knight, knightPos, levelArt,
   palette: "serpents",
   hud: document.getElementById("hud"),
   hint: document.getElementById("hint"),
-  hide: () => [bow],
+  hide: () => [bow, pole],
   lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
-  back: () => [{ group: moses }, { group: people[0] }, { group: people[1] }, { group: people[2] }],
-  props: () => [{ group: bronze, x: 0.15, z: 4.05 }]
+  back: () => {
+    const now = Math.max(0, (performance.now() - posedAt) / 1000);
+    const walking = posedAt > 0 && now < 4;
+    moses.userData.attacking = !walking;
+    elder.userData.attacking = !walking;
+    campman.userData.attacking = !walking;
+    jargirl.userData.attacking = !walking;
+    return [
+      { group: moses, x: holdSpot(moses, -1.05 + (walking ? -pace(now, 0) : 0), !walking), z: 0.85 },
+      { group: elder, x: holdSpot(elder, 0.35 + (walking ? pace(now, 1) : 0), !walking), z: 0.7 },
+      { group: campman, x: holdSpot(campman, 1.15 + (walking ? pace(now, 2) : 0), !walking), z: 0.8 },
+      { group: jargirl, x: holdSpot(jargirl, 1.85 + (walking ? pace(now, 3) : 0), !walking), z: 0.4 }
+    ];
+  },
+  props: () => [{ group: bronze, x: -0.05, z: -0.45, y: -0.95 }],
+  painted: {
+    aspect: 2280 / 1080,
+    footFrac: 0.55,
+    focusU: 0.5,
+    sand: "#c48448",
+    layers: [
+      { url: "/assets/game-art/serpents/back.webp", parallax: 0.25, depth: 16 },
+      { url: "/assets/game-art/serpents/middle.webp", parallax: 0, depth: 8.6, metres: 7.4, focus: 0.5, cover: true, extend: { left: 0.24, right: 0.24 } },
+      { url: "/assets/game-art/serpents/front.webp", parallax: 0.15, depth: 2.5, fit: "width", focus: 0.5, featherBottom: 0.18 }
+    ]
+  }
 });
 let last = performance.now();
 function frame(now) {

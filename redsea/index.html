@@ -27,8 +27,8 @@
   #wave-label {
     position: fixed; left: 0; right: 0; top: 24%; z-index: 6; margin: 0;
     text-align: center; pointer-events: none; opacity: 0;
-    font: 800 32px Georgia, serif; color: #fff6e4;
-    text-shadow: 0 2px 16px #000;
+    font: 800 32px system-ui, sans-serif; color: #fff6e4;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
   }
   #stick, #shield, #sword {
     position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 6; touch-action: none;
@@ -465,6 +465,7 @@ scene.add(egypt);
 const chariotRig = new THREE.Group();
 chariotRig.userData.painted = true;
 egypt.add(chariotRig);
+chariotRig.visible = false;
 const CHARIOT_SCALE = 1.25;
 let chariotWheel = null;
 placeProp(THREE, chariotRig, "/assets/game-art/redsea/chariot_side_team.webp", {
@@ -577,6 +578,9 @@ const pillarLight = new THREE.PointLight(0xffb45a, 18, 22, 1.6);
 pillarLight.position.set(0, 5.2, 0.85);
 pillar.add(pillarLight);
 pillar.position.set(0, 0, -0.08);
+for (const puff of pillarPuffs) puff.mesh.visible = false;
+fire.visible = false;
+pillar.visible = false;
 scene.add(pillar);
 
 const arena = new THREE.Group();
@@ -736,8 +740,20 @@ const fear = {
   lungeFrom: new THREE.Vector3(),
   lungeTo: new THREE.Vector3(),
   resolved: false,
-  bonusPunish: false
+  bonusPunish: false,
+  rear: 0
 };
+const TROT_SPEED = 0.676 / (8 / 10);
+const CHARGE_SPEED = 1.025 / (8 / 12);
+function stepToward(pos, tx, tz, speed, dt) {
+  const dx = tx - pos.x;
+  const dz = tz - pos.z;
+  const dist = Math.hypot(dx, dz);
+  if (dist < 0.02) return;
+  const step = Math.min(dist, speed * dt);
+  pos.x += (dx / dist) * step;
+  pos.z += (dz / dist) * step;
+}
 const FEAR_PATTERNS = ["sweep", "lunge", "ring"];
 const bossCard = document.getElementById("boss-card");
 let inBoss = false;
@@ -1142,6 +1158,7 @@ const SWING_DUR = 0.32;
 function spark(x, y, z) {
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 6), new THREE.MeshBasicMaterial({ color: 0xfff1c2 }));
   mesh.position.set(x, y, z);
+  mesh.visible = false;
   scene.add(mesh);
   sparks.push({ mesh, life: 0.35 });
 }
@@ -1650,6 +1667,8 @@ function openBossIntro() {
   wisps.length = 0;
   spirits.length = 0;
   arrows.length = 0;
+  for (const flare of sparks) scene.remove(flare.mesh);
+  sparks.length = 0;
   setWorldVisible(false);
   knightPos.set(0, 0, -2.4);
   yaw = 0;
@@ -1752,11 +1771,9 @@ function landOnFear() {
   }
   if (!arcHitsBody(knightPos.x, knightPos.z, yaw, fear.pos.x, fear.pos.z, REACH, 0.9, 1.05)) return;
   fear.hp -= 1;
+  fear.rear = 0.45;
   fearBar.set((fear.hp / fear.max) * 100);
   spark(fear.pos.x, 1.4, fear.pos.z);
-  const away = Math.atan2(fear.pos.x - knightPos.x, fear.pos.z - knightPos.z);
-  fear.pos.x += Math.sin(away) * 0.45;
-  fear.pos.z += Math.cos(away) * 0.45;
   pub.bossHits = fear.max - fear.hp;
   if (fear.hp <= 0) winBoss();
 }
@@ -1764,13 +1781,18 @@ function updateBoss(dt) {
   if (screen !== "boss") return;
   fear.timer -= dt;
   const name = FEAR_PATTERNS[fear.pattern];
+  const rearing = fear.rear > 0;
+  if (rearing) fear.rear = Math.max(0, fear.rear - dt);
+  fearMesh.userData.hurting = rearing;
+  fearMesh.userData.attacking = !rearing && fear.phase === "act";
   if (fear.phase !== "act") fear.facing = Math.atan2(knightPos.x - fear.pos.x, knightPos.z - fear.pos.z);
-  if (fear.phase === "move") {
-    const orbit = Math.atan2(fear.pos.x - knightPos.x, fear.pos.z - knightPos.z) + dt * 1.1;
+  if (rearing) {
+    fearMesh.position.set(fear.pos.x, 0, fear.pos.z);
+  } else if (fear.phase === "move") {
+    const orbit = Math.atan2(fear.pos.x - knightPos.x, fear.pos.z - knightPos.z) + dt * 0.45;
     const tx = knightPos.x + Math.sin(orbit) * 3.5;
     const tz = knightPos.z + Math.cos(orbit) * 3.5;
-    fear.pos.x += (tx - fear.pos.x) * Math.min(1, dt * 2.2);
-    fear.pos.z += (tz - fear.pos.z) * Math.min(1, dt * 2.2);
+    stepToward(fear.pos, tx, tz, TROT_SPEED, dt);
     if (fear.timer <= 0) {
       fear.phase = "telegraph";
       fear.timer = 0.9;
@@ -1784,7 +1806,7 @@ function updateBoss(dt) {
     sweepMark.material.opacity = 0.28 + Math.abs(Math.sin(fear.timer * 10)) * 0.35;
     if (fear.timer <= 0) {
       fear.phase = "act";
-      fear.timer = name === "lunge" ? 0.32 : 0.28;
+      fear.timer = 0.67;
       fear.lungeFrom.copy(fear.pos);
       fear.lungeTo.set(
         knightPos.x - Math.sin(fear.facing) * 0.8,
@@ -1794,10 +1816,7 @@ function updateBoss(dt) {
       pub.bossPhase = "act";
     }
   } else if (fear.phase === "act") {
-    if (name === "lunge") {
-      const u = 1 - Math.max(fear.timer, 0) / 0.32;
-      fear.pos.lerpVectors(fear.lungeFrom, fear.lungeTo, Math.min(1, u));
-    }
+    stepToward(fear.pos, fear.lungeTo.x, fear.lungeTo.z, CHARGE_SPEED, dt);
     if (fear.timer <= 0) {
       resolveFearHit();
       hideFearMarks();
@@ -1886,6 +1905,7 @@ function updateFight(dt, now) {
   syncHud();
 }
 function resetRound() {
+  posedAt = performance.now();
   inBoss = false;
   setWorldVisible(true);
   fearBar.root.hidden = true;
@@ -2476,16 +2496,33 @@ function publishView() {
   knight.rotation.y = yaw;
   shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
 }
+let posedAt = 0;
+const poseHold = new WeakMap();
+function pace(now, index) {
+  const span = 0.55;
+  const t = (now * 0.5 + index * 0.26) % (span * 2);
+  return t < span ? t : span * 2 - t;
+}
+function holdSpot(group, x, acting) {
+  if (!acting) {
+    poseHold.delete(group);
+    return x;
+  }
+  if (!poseHold.has(group)) poseHold.set(group, x);
+  return poseHold.get(group);
+}
+const seaFather = members[0];
+const seaMother = members[1];
+const seaGirl = members[2];
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "redsea", knight, sword: swordGrp, knightHp,
-  manifest: sideCastManifest(),
-  sprites: {
-    knight,
-    noah: members[0],
-    eve: members[1],
-    child: members[2],
-    adam: mosesMan
-  }
+  manifest: fetch("/assets/game-art/redsea/manifest.json").then((res) => res.json()).then((extra) => {
+    const cast = sideCastManifest();
+    extra.actors.girl.worldHeight = 1.16;
+    Object.assign(cast.actors, extra.actors);
+    return cast;
+  }),
+  sprites: { knight, moses: mosesMan, father: seaFather, mother: seaMother, girl: seaGirl, chariot: fearMesh }
 });
 fear.mesh = fearMesh;
 fear.arc = sweepMark;
@@ -2495,26 +2532,36 @@ const stage = createSideStage(THREE, {
   palette: "redsea",
   hud: document.getElementById("hud"),
   hint: document.getElementById("hint"),
-  hide: () => [bow],
+  hide: () => [bow, egypt, pillar, seaLeft, seaRight, dry],
   lane: () => {
     const list = wisps.slice();
     if (archerUp) list.push(archer);
-    if (screen === "boss" || screen === "bossintro" || screen === "bosslose") list.push(fear);
     return list;
   },
-  back: () => [
-    { group: members[0] },
-    { group: members[1] },
-    { group: members[2] },
-    { group: mosesMan }
-  ],
-  props: () => [
-    { group: egypt, x: -1.15, z: 4.35 },
-    { group: pillar, x: -0.2, z: 3.65 }
-  ],
-  onPresent: (dt) => {
-    familyRoot.position.x = knightPos.x + 1.15;
-    if (chariotWheel) chariotWheel.material.rotation -= dt * 1.2;
+  back: () => {
+    const now = Math.max(0, (performance.now() - posedAt) / 1000);
+    const walking = posedAt > 0 && now < 4;
+    mosesMan.userData.attacking = !walking;
+    seaFather.userData.attacking = !walking;
+    seaMother.userData.attacking = !walking;
+    seaGirl.userData.attacking = !walking;
+    return [
+      { group: mosesMan, x: holdSpot(mosesMan, 0.15 + (walking ? pace(now, 0) : 0), !walking), z: 0.22 },
+      { group: seaFather, x: holdSpot(seaFather, -0.85 + (walking ? pace(now, 1) : 0), !walking), z: 0.1 },
+      { group: seaMother, x: holdSpot(seaMother, 0.9 + (walking ? pace(now, 2) : 0), !walking), z: 0.06 },
+      { group: seaGirl, x: holdSpot(seaGirl, 0.4 + (walking ? pace(now, 3) : 0), !walking), z: -0.16 }
+    ];
+  },
+  painted: {
+    aspect: 2280 / 1080,
+    footFrac: 0.76,
+    focusU: 0.5,
+    sand: "#c48a4a",
+    layers: [
+      { url: "/assets/game-art/redsea/back.webp", parallax: 0.25, depth: 16 },
+      { url: "/assets/game-art/redsea/middle.webp", parallax: 0.35, depth: 8.6, focus: 0.5 },
+      { url: "/assets/game-art/redsea/front.webp", parallax: 0.8, depth: 2.6, fit: "width", focus: 0.5, featherBottom: 0.2 }
+    ]
   }
 });
 let last = performance.now();

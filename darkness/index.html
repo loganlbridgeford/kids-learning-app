@@ -27,8 +27,8 @@
   #wave-label {
     position: fixed; left: 0; right: 0; top: 24%; z-index: 6; margin: 0;
     text-align: center; pointer-events: none; opacity: 0;
-    font: 800 32px Georgia, serif; color: #fff6e4;
-    text-shadow: 0 2px 16px #000;
+    font: 800 32px system-ui, sans-serif; color: #fff6e4;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
   }
   #stick, #shield, #sword {
     position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 6; touch-action: none;
@@ -1213,6 +1213,7 @@ function updateFight(dt, now) {
   syncHud();
 }
 function resetRound() {
+  posedAt = performance.now();
   for (const wisp of wisps) scene.remove(wisp.mesh);
   for (const spirit of spirits) scene.remove(spirit.mesh);
   for (const flare of sparks) scene.remove(flare.mesh);
@@ -1704,10 +1705,33 @@ function publishView() {
   knight.rotation.y = yaw;
   shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
 }
+let posedAt = 0;
+const poseHold = new WeakMap();
+function pace(now, index) {
+  const span = 0.55;
+  const t = (now * 0.5 + index * 0.28) % (span * 2);
+  return t < span ? t : span * 2 - t;
+}
+function holdSpot(group, x, acting) {
+  if (!acting) {
+    poseHold.delete(group);
+    return x;
+  }
+  if (!poseHold.has(group)) poseHold.set(group, x);
+  return poseHold.get(group);
+}
+const father = members[0];
+const mother = members[1];
+const child = members[2];
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "darkness", knight, sword: swordGrp, knightHp,
-  manifest: sideCastManifest(),
-  sprites: { knight, noah: members[0], adam: members[1], child: members[2] }
+  manifest: fetch("/assets/game-art/darkness/manifest.json").then((res) => res.json()).then((extra) => {
+    const cast = sideCastManifest();
+    extra.actors.child.worldHeight = 1.16;
+    Object.assign(cast.actors, extra.actors);
+    return cast;
+  }),
+  sprites: { knight, father, mother, child }
 });
 const stage = createSideStage(THREE, {
   scene, camera, knight, knightPos, levelArt,
@@ -1716,7 +1740,29 @@ const stage = createSideStage(THREE, {
   hint: document.getElementById("hint"),
   hide: () => [bow],
   lane: () => wisps.concat(archerUp ? [archer] : []),
-  back: () => [{ group: members[0] }, { group: members[1] }, { group: members[2] }]
+  back: () => {
+    const now = Math.max(0, (performance.now() - posedAt) / 1000);
+    const walking = posedAt > 0 && now < 4;
+    father.userData.attacking = !walking;
+    mother.userData.attacking = !walking;
+    child.userData.attacking = !walking;
+    return [
+      { group: father, x: holdSpot(father, -0.72 + (walking ? pace(now, 0) : 0), !walking), z: 0.2 },
+      { group: mother, x: holdSpot(mother, 0.62 + (walking ? pace(now, 1) : 0), !walking), z: 0.08 },
+      { group: child, x: holdSpot(child, -0.05 + (walking ? pace(now, 2) : 0), !walking), z: -0.18 }
+    ];
+  },
+  painted: {
+    aspect: 2280 / 1080,
+    footFrac: 0.7,
+    focusU: 0.48,
+    sand: "#1a1614",
+    layers: [
+      { url: "/assets/game-art/darkness/back.webp", parallax: 0.25, depth: 16 },
+      { url: "/assets/game-art/darkness/middle.webp", parallax: 0.4, depth: 8.6, focus: 0.48 },
+      { url: "/assets/game-art/darkness/front.webp", parallax: 0.8, depth: 2.5, fit: "width", focus: 0.5, featherBottom: 0.16 }
+    ]
+  }
 });
 let last = performance.now();
 function frame(now) {

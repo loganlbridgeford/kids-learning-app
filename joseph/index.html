@@ -27,8 +27,8 @@
   #wave-label {
     position: fixed; left: 0; right: 0; top: 24%; z-index: 6; margin: 0;
     text-align: center; pointer-events: none; opacity: 0;
-    font: 800 32px Georgia, serif; color: #fff6e4;
-    text-shadow: 0 2px 16px #000;
+    font: 800 32px system-ui, sans-serif; color: #fff6e4;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
   }
   #stick, #shield, #sword {
     position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 6; touch-action: none;
@@ -1582,13 +1582,13 @@ const stage = createSideStage(THREE, {
   },
   painted: {
     aspect: 2280 / 1080,
-    footFrac: 0.8,
-    focusU: 0.52,
+    footFrac: 0.68,
+    focusU: 0.32,
     sand: "#c48a48",
     layers: [
       { url: "/assets/game-art/joseph/back.webp", parallax: 0.25, depth: 16 },
-      { url: "/assets/game-art/joseph/middle.webp", parallax: 1, depth: 8.6, focus: 0.54, pan: -0.05 },
-      { url: "/assets/game-art/joseph/front.webp", parallax: 1.35, depth: 2.2, fit: "width", focus: 0.5 }
+      { url: "/assets/game-art/joseph/middle.webp", parallax: 0.12, depth: 8.6, metres: 8.2, focus: 0.32 },
+      { url: "/assets/game-art/joseph/front.webp", parallax: 0.7, depth: 2.4, fit: "width", focus: 0.5, footFrac: 0.58, featherBottom: 0.3 }
     ]
   }
 });

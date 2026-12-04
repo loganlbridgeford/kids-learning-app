@@ -27,8 +27,8 @@
   #wave-label {
     position: fixed; left: 0; right: 0; top: 24%; z-index: 6; margin: 0;
     text-align: center; pointer-events: none; opacity: 0;
-    font: 800 32px Georgia, serif; color: #fff6e4;
-    text-shadow: 0 2px 16px #000;
+    font: 800 32px system-ui, sans-serif; color: #fff6e4;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
   }
   #stick, #shield, #sword {
     position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 6; touch-action: none;
@@ -392,9 +392,17 @@ placeProp(THREE, ark, "/assets/game-art/jordan/ark_covered_on_poles.webp", {
   worldHeight: 0.813,
   anchor: [369.5, 202],
   size: [740, 206],
-  y: 0.57,
   hideMeshes: true
 });
+const arkBox = new THREE.Group();
+scene.add(arkBox);
+placeProp(THREE, arkBox, "/assets/game-art/jordan/ark_covered_box.webp", {
+  worldWidth: 1.428,
+  worldHeight: 0.813,
+  anchor: [178, 202],
+  size: [357, 205]
+});
+arkBox.visible = false;
 const priests = [
   makePerson(0xe6dcc8, 0.55),
   makePerson(0xc4b49a, 0.7),
@@ -1490,10 +1498,22 @@ function publishView() {
   knight.rotation.y = yaw;
   shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
 }
+const young = [priests[0], priests[2]];
+const elder = [priests[1], priests[3]];
+function marchStep() {
+  if (elapsed >= duration * 0.45) return 0.35;
+  const span = 0.62;
+  const t = (elapsed * 0.42) % (span * 2);
+  return t < span ? t : span * 2 - t;
+}
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "jordan", knight, sword: swordGrp, knightHp,
-  manifest: sideCastManifest(),
-  sprites: { knight, elder: priests[0], adam: priests[1], noah: priests[2], lot: priests[3] }
+  manifest: fetch("/assets/game-art/jordan/manifest.json").then((res) => res.json()).then((extra) => {
+    const cast = sideCastManifest();
+    Object.assign(cast.actors, extra.actors);
+    return cast;
+  }),
+  sprites: { knight, priesta: young, priestb: elder }
 });
 const stage = createSideStage(THREE, {
   scene, camera, knight, knightPos, levelArt,
@@ -1502,8 +1522,38 @@ const stage = createSideStage(THREE, {
   hint: document.getElementById("hint"),
   hide: () => [bow],
   lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
-  back: () => priests.map((group) => ({ group })),
-  props: () => [{ group: ark, x: 0, z: 3.7, keepY: true }]
+  back: () => {
+    const stopped = elapsed >= duration * 0.45;
+    const step = marchStep();
+    young.forEach((priest) => { priest.userData.attacking = false; });
+    elder.forEach((priest) => { priest.userData.attacking = false; });
+    return [
+      { group: young[0], x: 1.05 + step, z: 1.45 },
+      { group: elder[0], x: 0.55 + step, z: 1.9 },
+      { group: young[1], x: -1.05 + step, z: 1.45 },
+      { group: elder[1], x: -0.55 + step, z: 1.9 }
+    ];
+  },
+  props: () => {
+    const stopped = elapsed >= duration * 0.45;
+    ark.visible = !stopped;
+    arkBox.visible = stopped;
+    const step = marchStep();
+    return stopped
+      ? [{ group: arkBox, x: step, z: 1.65, y: 0 }]
+      : [{ group: ark, x: step, z: 1.7, y: 1.08 }];
+  },
+  painted: {
+    aspect: 2280 / 1080,
+    footFrac: 0.8,
+    focusU: 0.4,
+    sand: "#c88840",
+    layers: [
+      { url: "/assets/game-art/jordan/back.webp", parallax: 0.25, depth: 16 },
+      { url: "/assets/game-art/jordan/middle.webp", parallax: 0, depth: 8.6, metres: 7.4, focus: 0.4, cover: true, extend: { left: 0.24, right: 0.24 } },
+      { url: "/assets/game-art/jordan/front.webp", parallax: 0.12, depth: 2.5, fit: "width", focus: 0.5, featherBottom: 0.2 }
+    ]
+  }
 });
 let last = performance.now();
 function frame(now) {

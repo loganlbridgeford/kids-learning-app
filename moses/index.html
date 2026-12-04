@@ -27,8 +27,8 @@
   #wave-label {
     position: fixed; left: 0; right: 0; top: 24%; z-index: 6; margin: 0;
     text-align: center; pointer-events: none; opacity: 0;
-    font: 800 32px Georgia, serif; color: #fff6e4;
-    text-shadow: 0 2px 16px #000;
+    font: 800 32px system-ui, sans-serif; color: #fff6e4;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
   }
   #stick, #shield, #sword {
     position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 6; touch-action: none;
@@ -354,7 +354,7 @@ placeProp(THREE, basket, "/assets/game-art/moses/papyrus_basket.webp", {
   y: -0.165,
   hideMeshes: true
 });
-basket.position.y = -0.28;
+basket.position.y = 0;
 const basketHome = basket.position.clone();
 function bankPerson(x, z, robeColor, s) {
   const g = new THREE.Group();
@@ -1499,16 +1499,16 @@ const stage = createSideStage(THREE, {
     } else poseHold.delete(miriam);
     return [{ group: miriam, x: walking ? x : poseHold.get(miriam), z: -0.85 }];
   },
-  props: () => [{ group: basket, x: -1.35, z: -0.18, keepY: true }],
+  props: () => [{ group: basket, x: -1.9, z: 0.42, keepY: true }],
   painted: {
     aspect: 2280 / 1080,
-    footFrac: 0.9,
+    footFrac: 0.62,
     focusU: 0.24,
     sand: "#5c4a28",
     layers: [
       { url: "/assets/game-art/moses/back.webp", parallax: 0.25, depth: 16 },
-      { url: "/assets/game-art/moses/middle.webp", parallax: 1, depth: 8.6, metres: 9.4, focus: 0.16, feather: 0.1 },
-      { url: "/assets/game-art/moses/front.webp", parallax: 1.35, depth: 3.2, metres: 3.8, focus: 0.2 }
+      { url: "/assets/game-art/moses/middle.webp", parallax: 0, depth: 8.6, metres: 9.4, focus: 0.16, cover: true, extend: { left: 0.55, right: 0.3 } },
+      { url: "/assets/game-art/moses/front.webp", parallax: 0, depth: 3.4, metres: 1.65, focus: 0.9, footFrac: 0.96 }
     ]
   }
 });

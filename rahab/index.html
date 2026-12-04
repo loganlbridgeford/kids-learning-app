@@ -27,8 +27,8 @@
   #wave-label {
     position: fixed; left: 0; right: 0; top: 24%; z-index: 6; margin: 0;
     text-align: center; pointer-events: none; opacity: 0;
-    font: 800 32px Georgia, serif; color: #fff6e4;
-    text-shadow: 0 2px 16px #000;
+    font: 800 32px system-ui, sans-serif; color: #fff6e4;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
   }
   #stick, #shield, #sword {
     position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 6; touch-action: none;
@@ -368,8 +368,7 @@ placeProp(THREE, cordHang, "/assets/game-art/rahab/scarlet_cord_6m_v2.webp", {
   worldWidth: 0.097,
   worldHeight: 4.849,
   anchor: [11.5, 4],
-  size: [24, 1199],
-  y: sillY
+  size: [24, 1199]
 });
 const cordImg = new Image();
 cordImg.src = "/assets/game-art/rahab/scarlet_cord_6m_v2.webp";
@@ -1044,6 +1043,7 @@ function updateFight(dt, now) {
   syncHud();
 }
 function resetRound() {
+  posedAt = performance.now();
   for (const wisp of wisps) scene.remove(wisp.mesh);
   for (const arrow of arrows) scene.remove(arrow.mesh);
   wisps.length = 0;
@@ -1560,27 +1560,50 @@ function publishView() {
   knight.rotation.y = yaw;
   shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
 }
+let posedAt = 0;
+const climber = spies[0];
+const lookout = spies[1];
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "rahab", knight, sword: swordGrp, knightHp,
-  manifest: sideCastManifest(),
-  sprites: { knight, eve: rahab, adam: spies[0], lot: spies[1] }
+  manifest: fetch("/assets/game-art/rahab/manifest.json").then((res) => res.json()).then((extra) => {
+    const cast = sideCastManifest();
+    Object.assign(cast.actors, extra.actors);
+    return cast;
+  }),
+  sprites: { knight, rahab, spya: climber, spyb: lookout }
 });
 const stage = createSideStage(THREE, {
   scene, camera, knight, knightPos, levelArt,
   palette: "rahab",
   hud: document.getElementById("hud"),
   hint: document.getElementById("hint"),
-  hide: () => [bow],
+  hide: () => [bow, wall, windowHole, cord, house, hut, roof],
   lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
-  back: () => [
-    { group: rahab, x: 0.72, z: 2.95 },
-    { group: spies[0], x: -0.95, z: 3.15 },
-    { group: spies[1], x: -1.85, z: 3.22 }
-  ],
-  props: () => [
-    { group: house, x: 1.2, z: 3.7, y: HOUSE_H / 2 },
-    { group: cordHang, x: 1.2, z: 3.42, y: 0 }
-  ]
+  back: () => {
+    const now = Math.max(0, (performance.now() - posedAt) / 1000);
+    const climbing = posedAt === 0 || now >= 3.2;
+    rahab.userData.attacking = true;
+    climber.userData.attacking = climbing;
+    lookout.userData.attacking = climbing;
+    const step = climbing ? 0 : Math.sin(now * 2.4) * 0.22;
+    return [
+      { group: rahab, x: 1.05, z: 1.7, y: 0.38 },
+      { group: climber, x: 0.95 + (climbing ? 0 : step), z: 1.05, y: climbing ? 0.02 : 0 },
+      { group: lookout, x: 1.45 + (climbing ? 0 : step), z: 0.35, y: 0 }
+    ];
+  },
+  props: () => [{ group: cordHang, x: 0.95, z: 1.45, y: 0.92 }],
+  painted: {
+    aspect: 2280 / 1080,
+    footFrac: 0.5,
+    focusU: 0.34,
+    sand: "#2c2418",
+    layers: [
+      { url: "/assets/game-art/rahab/back.webp", parallax: 0.25, depth: 16 },
+      { url: "/assets/game-art/rahab/middle.webp", parallax: 0, depth: 8.6, metres: 6.6, focus: 0.34, cover: true, extend: { left: 0.22, right: 0.22 } },
+      { url: "/assets/game-art/rahab/front.webp", parallax: 0.12, depth: 2.5, fit: "width", focus: 0.5, featherBottom: 0.2 }
+    ]
+  }
 });
 let last = performance.now();
 function frame(now) {

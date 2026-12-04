@@ -275,19 +275,28 @@ export function createSideStage(THREE, opts) {
     scene.background = new THREE.Color(opts.painted.sand || "#ce8436");
     const loader = new THREE.TextureLoader();
     opts.painted.layers.forEach((layer, index) => {
-      const tex = loader.load(layer.url, () => {
-        if (layer.feather) featherEdge(tex, layer.feather);
-      });
-      tex.colorSpace = THREE.SRGBColorSpace;
       const mesh = new THREE.Mesh(
         new THREE.PlaneGeometry(1, 1),
         new THREE.MeshBasicMaterial({
-          map: tex,
           transparent: true,
           depthWrite: false,
           side: THREE.DoubleSide
         })
       );
+      const tex = loader.load(layer.url, () => {
+        if (layer.feather) featherEdge(tex, layer.feather);
+        if (layer.featherBottom) featherBottom(tex, layer.featherBottom);
+        if (layer.extend) {
+          const info = extendSides(tex, layer.extend);
+          if (info) {
+            mesh.userData.aspect = info.aspect;
+            mesh.userData.padLeft = info.padLeft;
+            mesh.userData.artSpan = info.artSpan;
+          }
+        }
+      });
+      tex.colorSpace = THREE.SRGBColorSpace;
+      mesh.material.map = tex;
       mesh.userData.stage = true;
       mesh.userData.parallax = layer.parallax;
       mesh.userData.depth = layer.depth;
@@ -298,6 +307,8 @@ export function createSideStage(THREE, opts) {
       mesh.userData.zoom = layer.zoom || 1;
       mesh.userData.span = layer.span || 1.08;
       mesh.userData.metres = layer.metres || 0;
+      mesh.userData.foot = layer.footFrac || 0;
+      mesh.userData.cover = !!layer.cover;
       mesh.renderOrder = layer.depth != null && layer.depth < 4 ? 4 : -8 + index;
       scene.add(mesh);
       painted.push(mesh);
@@ -323,6 +334,72 @@ export function createSideStage(THREE, opts) {
     canvas.dataset.feathered = "1";
     texture.image = canvas;
     texture.needsUpdate = true;
+  }
+
+  function featherBottom(texture, fraction) {
+    const image = texture.image;
+    if (!image || !image.height) return;
+    if (image.dataset && image.dataset.bottomed) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(image, 0, 0);
+    const fade = Math.max(8, Math.round(image.height * fraction));
+    const grad = ctx.createLinearGradient(0, image.height - fade, 0, image.height);
+    grad.addColorStop(0, "rgba(0,0,0,0)");
+    grad.addColorStop(1, "rgba(0,0,0,1)");
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, image.height - fade, image.width, fade);
+    canvas.dataset.bottomed = "1";
+    texture.image = canvas;
+    texture.needsUpdate = true;
+  }
+
+  function extendSides(texture, pad) {
+    const image = texture.image;
+    if (!image || !image.width) return null;
+    if (image.dataset && image.dataset.extended) return null;
+    const left = Math.round(image.width * (pad.left || 0));
+    const right = Math.round(image.width * (pad.right || 0));
+    if (left + right < 2) return null;
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width + left + right;
+    canvas.height = image.height;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(image, left, 0);
+    const strip = Math.min(180, Math.floor(image.width * 0.08));
+    const paintPad = (span, destStart, fromRight) => {
+      let filled = 0;
+      let flip = true;
+      while (filled < span) {
+        const w = Math.min(strip, span - filled);
+        const srcX = fromRight ? image.width - w : 0;
+        const destX = fromRight ? destStart + filled : destStart - filled - w;
+        ctx.save();
+        if (flip) {
+          ctx.translate(destX + w, 0);
+          ctx.scale(-1, 1);
+          ctx.drawImage(image, srcX, 0, w, image.height, 0, 0, w, image.height);
+        } else {
+          ctx.drawImage(image, srcX, 0, w, image.height, destX, 0, w, image.height);
+        }
+        ctx.restore();
+        filled += w;
+        flip = !flip;
+      }
+    };
+    if (left > 0) paintPad(left, left, false);
+    if (right > 0) paintPad(right, left + image.width, true);
+    canvas.dataset.extended = "1";
+    texture.image = canvas;
+    texture.needsUpdate = true;
+    return {
+      aspect: canvas.width / canvas.height,
+      padLeft: left / canvas.width,
+      artSpan: image.width / canvas.width
+    };
   }
 
   const dockColor = (opts.painted && opts.painted.sand) || (PALETTES[palette] || PALETTES.hagar).ground[0];
@@ -433,12 +510,12 @@ export function createSideStage(THREE, opts) {
     rooted.forEach((person, index) => {
       const x = person.x == null ? (index - (rooted.length - 1) / 2) * 0.92 : person.x;
       const z = person.z == null ? 0.1 : person.z;
-      person.group.position.set(x, 0, z);
+      person.group.position.set(x, person.y || 0, z);
     });
     loose.forEach((person, index) => {
       const x = person.x == null ? (index - (loose.length - 1) / 2) * 0.92 : person.x;
       const z = person.z == null ? 3.15 : person.z;
-      person.group.position.set(knightPos.x + x, 0, knightPos.z + z);
+      person.group.position.set(knightPos.x + x, person.y || 0, knightPos.z + z);
     });
   }
 
@@ -480,7 +557,6 @@ export function createSideStage(THREE, opts) {
       plateNdc.set(knightPos.x, 0, knightPos.z).project(camera);
       const ndcX = Math.min(0.4, Math.max(-0.4, plateNdc.x));
       const ndcY = Math.min(0.15, Math.max(-0.82, plateNdc.y));
-      const aspect = opts.painted.aspect;
       const footFrac = opts.painted.footFrac;
       const focusU = opts.painted.focusU;
       const half = ((camera.fov || 68) * Math.PI / 180) / 2;
@@ -494,7 +570,9 @@ export function createSideStage(THREE, opts) {
         const dist = Math.max(1.2, stand.back + gap);
         const viewH = 2 * dist * Math.tan(half);
         const viewW = viewH * (camera.aspect || 0.46);
-        let planeH = viewH * (1 - ndcY) / (2 * footFrac);
+        const aspect = mesh.userData.aspect || opts.painted.aspect;
+        const foot = mesh.userData.foot || footFrac;
+        let planeH = viewH * (1 - ndcY) / (2 * foot);
         let planeW = planeH * aspect;
         if (mesh.userData.metres) {
           planeH = mesh.userData.metres;
@@ -508,7 +586,10 @@ export function createSideStage(THREE, opts) {
         }
         planeW *= mesh.userData.zoom;
         planeH *= mesh.userData.zoom;
-        const focus = mesh.userData.focus == null ? focusU : mesh.userData.focus;
+        const focusRaw = mesh.userData.focus == null ? focusU : mesh.userData.focus;
+        const focus = mesh.userData.artSpan
+          ? mesh.userData.padLeft + focusRaw * mesh.userData.artSpan
+          : focusRaw;
         mesh.scale.set(planeW, planeH, 1);
         plateAnchor.copy(camera.position).addScaledVector(plateLook, dist);
         plateAnchor.addScaledVector(plateRight, ndcX * viewW * 0.5);
@@ -516,9 +597,27 @@ export function createSideStage(THREE, opts) {
         mesh.position.copy(plateAnchor);
         mesh.position.addScaledVector(plateRight, (0.5 - focus) * planeW);
         mesh.position.addScaledVector(plateRight, mesh.userData.pan * planeW);
-        mesh.position.addScaledVector(plateUp, -(0.5 - footFrac) * planeH);
+        mesh.position.addScaledVector(plateUp, -(0.5 - foot) * planeH);
         mesh.position.addScaledVector(plateUp, mesh.userData.lift * planeH);
         mesh.position.x -= slide * mesh.userData.parallax;
+        if (mesh.userData.cover) {
+          const halfView = viewW * 0.5 + 0.45;
+          const along = mesh.position.clone().sub(plateAnchor).dot(plateRight);
+          const leftEdge = along - planeW * 0.5;
+          const rightEdge = along + planeW * 0.5;
+          let nudge = 0;
+          if (leftEdge > -halfView) nudge -= leftEdge + halfView;
+          if (rightEdge + nudge < halfView) nudge += halfView - (rightEdge + nudge);
+          const coveredLeft = leftEdge + nudge <= -halfView;
+          const coveredRight = rightEdge + nudge >= halfView;
+          if (!coveredLeft || !coveredRight) {
+            const grow = (halfView * 2 + 0.6) / planeW;
+            planeW *= grow;
+            planeH *= grow;
+            mesh.scale.set(planeW, planeH, 1);
+          }
+          mesh.position.addScaledVector(plateRight, nudge);
+        }
         mesh.quaternion.copy(camera.quaternion);
       });
     }

@@ -1,0 +1,242 @@
+{
+ "_draft": "Clip Studio 10 Serpents v4, QC'd Dec 4 2026 (3:44 AM drop). Wired.",
+ "replace": true,
+ "level": "/serpents/",
+ "px_per_metre": 200,
+ "source_size": [
+  4560,
+  2160
+ ],
+ "backgrounds": {
+  "back": {
+   "file": "back.webp",
+   "parallax": 0.15,
+   "depth": 18,
+   "y": 6,
+   "width": 48,
+   "height": 22.7
+  },
+  "middle": {
+   "file": "middle.webp",
+   "parallax": 0.45,
+   "depth": 11,
+   "y": 3.2,
+   "width": 36,
+   "height": 17.05
+  },
+  "front": {
+   "file": "front.webp",
+   "parallax": 0.82,
+   "depth": 6,
+   "y": 1.4,
+   "width": 28,
+   "height": 13.26
+  }
+ },
+ "actors": {
+  "moses": {
+   "file": "moses_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.476,
+   "pixelHeight": 119,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    236,
+    365
+   ],
+   "anchor_in_cell": [
+    118,
+    358
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.674
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "elder": {
+   "file": "elder_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.371,
+   "pixelHeight": 111,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    178,
+    339
+   ],
+   "anchor_in_cell": [
+    89,
+    331
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.539
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "campman": {
+   "file": "campman_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.517,
+   "pixelHeight": 123,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    202,
+    375
+   ],
+   "anchor_in_cell": [
+    101,
+    367
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.506
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "jargirl": {
+   "file": "jargirl_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.16,
+   "pixelHeight": 93,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    164,
+    283
+   ],
+   "anchor_in_cell": [
+    82,
+    276
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.566
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ },
+ "props": {
+  "bronze_serpent_on_pole_v2": {
+   "file": "bronze_serpent_on_pole_v2.webp",
+   "anchor": "ground line under the cairn (bottom centre)",
+   "anchor_px": [
+    56.5,
+    562
+   ],
+   "size_px": [
+    114,
+    563
+   ],
+   "bbox_px": [
+    0,
+    0,
+    113,
+    562
+   ],
+   "worldWidth": 0.461,
+   "worldHeight": 2.277,
+   "source_m": [
+    0.57,
+    2.815
+   ],
+   "px_per_metre": 200,
+   "pixelHeight": 184
+  }
+ }
+}
