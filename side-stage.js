@@ -660,7 +660,7 @@ export function createSideStage(THREE, opts) {
   }
 
   function laneOf(list) {
-    const slots = [
+    const slots = (opts.laneBox && opts.laneBox.slots) || [
       { x: -1.35, z: -0.4 },
       { x: 1.4, z: -0.55 },
       { x: -0.45, z: -0.9 },
@@ -671,8 +671,17 @@ export function createSideStage(THREE, opts) {
     shown.forEach((foe, index) => {
       const pos = foe.pos || foe.position;
       const slot = slots[index];
-      pos.x = knightPos.x + slot.x + (opts.laneShift || 0);
-      pos.z = knightPos.z + slot.z;
+      let x = knightPos.x + slot.x + (opts.laneShift || 0);
+      let z = knightPos.z + slot.z;
+      const box = opts.laneBox;
+      if (box) {
+        if (box.minX != null) x = Math.max(knightPos.x + box.minX, x);
+        if (box.maxX != null) x = Math.min(knightPos.x + box.maxX, x);
+        if (box.minZ != null) z = Math.max(knightPos.z + box.minZ, z);
+        if (box.maxZ != null) z = Math.min(knightPos.z + box.maxZ, z);
+      }
+      pos.x = x;
+      pos.z = z;
       if (pos.y > 0.4) pos.y = 0;
       if (!anchors.has(foe)) {
         const anchor = new THREE.Group();
