@@ -1,0 +1,170 @@
+{
+ "_draft": "Clip Studio 09 Amalek v4, QC'd Dec 4 2026 (3:44 AM drop). DRAFT in _incoming/amalek; decode each *.webp.b64 beside the manifest before use. Actors: moses (raises the staff high in both hands as the attack row; walk uses the same planted-staff fix as redsea-moses-v2), aaron (holds Moses's arms up), hur (reaches up). All rig v4. Background: sunset sky-only back (no land); mid is the hill with the armies removed and the stone seat repainted as a plain round boulder; front is desert boulder clusters at both bottom corners. replace:true so paintReplace paints these layers onto /amalek/. Layer geometry copied from the noah-v3 draft: re-tune. Clip Studio parallax is 0.25 / 1.0 / 1.35. worldHeight/pixelHeight use knight head top 361 px = 1.46 / 118 px. Walk stride = move_speed_px_per_frame x 8 x (1.46/361). Known nits accepted: the plate is cropped ~13% at the bottom (mid is opaque to y=2159; the hill path continues under the usual ground band, front rocks are complete). Hur's mirrored stand key does not show in the game rows. The hold-up arms stay as painted. Two leftover #FF0000 pixels on the front boulders (nit).",
+ "replace": true,
+ "level": "/amalek/",
+ "px_per_metre": 200,
+ "source_size": [
+  4560,
+  2160
+ ],
+ "backgrounds": {
+  "back": {
+   "file": "back.webp",
+   "parallax": 0.15,
+   "depth": 18,
+   "y": 6,
+   "width": 48,
+   "height": 22.7
+  },
+  "middle": {
+   "file": "middle.webp",
+   "parallax": 0.45,
+   "depth": 11,
+   "y": 3.2,
+   "width": 36,
+   "height": 17.05
+  },
+  "front": {
+   "file": "front.webp",
+   "parallax": 0.82,
+   "depth": 6,
+   "y": 1.4,
+   "width": 28,
+   "height": 13.26
+  }
+ },
+ "actors": {
+  "moses": {
+   "file": "moses_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.496,
+   "pixelHeight": 121,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    224,
+    370
+   ],
+   "anchor_in_cell": [
+    112,
+    363
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.674
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "aaron": {
+   "file": "aaron_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.504,
+   "pixelHeight": 122,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    268,
+    372
+   ],
+   "anchor_in_cell": [
+    134,
+    364
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.674
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "hur": {
+   "file": "hur_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.488,
+   "pixelHeight": 120,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    300,
+    368
+   ],
+   "anchor_in_cell": [
+    150,
+    360
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.674
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ }
+}
