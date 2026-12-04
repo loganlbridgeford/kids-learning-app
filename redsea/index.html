@@ -1681,13 +1681,13 @@ function openBossIntro() {
   fear.pattern = 0;
   fear.resolved = false;
   fear.bonusPunish = false;
-  fear.pos.set(0, 0, 3.2);
+  fear.pos.set(-4.6, 0, knightPos.z);
   fearBar.set(100);
   fearBar.root.hidden = false;
   familiesBar.root.hidden = true;
   homeBar.root.hidden = true;
   hideFearMarks();
-  fearMesh.position.set(fear.pos.x, 0, fear.pos.z);
+  fearMesh.position.set(fear.pos.x, 0, knightPos.z);
   fearMesh.rotation.y = Math.PI;
   poseFear("sweep", "move");
   inBoss = true;
@@ -1711,7 +1711,7 @@ function startBoss() {
   fear.pattern = 0;
   fear.resolved = false;
   fear.bonusPunish = false;
-  fear.pos.set(0, 0, 3.2);
+  fear.pos.set(-4.6, 0, knightPos.z);
   fearBar.set(100);
   fearBar.root.hidden = false;
   hideFearMarks();
@@ -1786,13 +1786,13 @@ function updateBoss(dt) {
   fearMesh.userData.hurting = rearing;
   fearMesh.userData.attacking = !rearing && fear.phase === "act";
   if (fear.phase !== "act") fear.facing = Math.atan2(knightPos.x - fear.pos.x, knightPos.z - fear.pos.z);
+  fear.pos.z = knightPos.z;
+  fear.pos.y = 0;
   if (rearing) {
-    fearMesh.position.set(fear.pos.x, 0, fear.pos.z);
+    fearMesh.position.set(fear.pos.x, 0, knightPos.z);
   } else if (fear.phase === "move") {
-    const orbit = Math.atan2(fear.pos.x - knightPos.x, fear.pos.z - knightPos.z) + dt * 0.45;
-    const tx = knightPos.x + Math.sin(orbit) * 3.5;
-    const tz = knightPos.z + Math.cos(orbit) * 3.5;
-    stepToward(fear.pos, tx, tz, TROT_SPEED, dt);
+    const tx = knightPos.x - 1.55;
+    stepToward(fear.pos, tx, knightPos.z, TROT_SPEED, dt);
     if (fear.timer <= 0) {
       fear.phase = "telegraph";
       fear.timer = 0.9;
@@ -1808,11 +1808,7 @@ function updateBoss(dt) {
       fear.phase = "act";
       fear.timer = 0.67;
       fear.lungeFrom.copy(fear.pos);
-      fear.lungeTo.set(
-        knightPos.x - Math.sin(fear.facing) * 0.8,
-        0,
-        knightPos.z - Math.cos(fear.facing) * 0.8
-      );
+      fear.lungeTo.set(knightPos.x, 0, knightPos.z);
       pub.bossPhase = "act";
     }
   } else if (fear.phase === "act") {
@@ -1830,12 +1826,10 @@ function updateBoss(dt) {
     fear.timer = 0.7;
     pub.bossPhase = "move";
   }
-  const span = Math.hypot(fear.pos.x, fear.pos.z);
-  if (span > 5.6) {
-    fear.pos.x *= 5.6 / span;
-    fear.pos.z *= 5.6 / span;
-  }
-  fearMesh.position.set(fear.pos.x, 0, fear.pos.z);
+  const lead = fear.pos.x - knightPos.x;
+  if (Math.abs(lead) > 5.6) fear.pos.x = knightPos.x + Math.sign(lead) * 5.6;
+  fear.pos.z = knightPos.z;
+  fearMesh.position.set(fear.pos.x, 0, knightPos.z);
   fearMesh.rotation.y = fear.facing;
   poseFear(name, fear.phase);
   if (blocking && elapsed >= blockUntil) endBlock();
@@ -2559,8 +2553,7 @@ const stage = createSideStage(THREE, {
     sand: "#c48a4a",
     layers: [
       { url: "/assets/game-art/redsea/back.webp", parallax: 0.25, depth: 16 },
-      { url: "/assets/game-art/redsea/middle.webp", parallax: 0.35, depth: 8.6, focus: 0.5 },
-      { url: "/assets/game-art/redsea/front.webp", parallax: 0.8, depth: 2.6, fit: "width", focus: 0.5, featherBottom: 0.2 }
+      { url: "/assets/game-art/redsea/middle.webp", parallax: 0.35, depth: 8.6, focus: 0.5 }
     ]
   }
 });
