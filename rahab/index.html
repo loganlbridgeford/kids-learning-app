@@ -1630,21 +1630,29 @@ const stage = createSideStage(THREE, {
   hint: document.getElementById("hint"),
   hide: () => [bow, wall, windowHole, cord, house, hut, roof],
   lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
+  laneBox: {
+    slots: [
+      { x: -1.55, z: -0.35 },
+      { x: -0.75, z: -0.55 },
+      { x: -1.95, z: -0.7 },
+      { x: -0.25, z: -0.9 }
+    ]
+  },
   back: () => {
     rahab.userData.attacking = true;
     climber.userData.attacking = true;
     lookout.userData.attacking = true;
     return [
-      { group: rahab, x: 0.58, z: 1.35, y: 0.42 },
-      { group: climber, x: 0.58, z: 1.05, y: -0.05 },
-      { group: lookout, x: 0.5, z: 0.0, y: 0 }
+      { group: rahab, x: 0.62, z: 1.5, y: 0.62 },
+      { group: climber, x: 0.72, z: 1.05, y: -1.35 },
+      { group: lookout, x: 1.35, z: 0.05, y: 0 }
     ];
   },
   props: () => [{
     group: cordHang,
-    x: 0.4 + Math.sin(performance.now() / 1400) * 0.01,
-    z: 1.4,
-    y: 1.05
+    x: 0.55 + Math.sin(performance.now() / 1400) * 0.008,
+    z: 1.45,
+    y: 0.7
   }],
   painted: {
     aspect: 2280 / 1080,
