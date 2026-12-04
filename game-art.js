@@ -162,6 +162,7 @@ function mountLayers(THREE, scene, level, backgrounds) {
     mesh.userData.parallax = spec.parallax == null ? parallaxOf[name] : spec.parallax;
     mesh.userData.depth = depthOf[name];
     mesh.userData.focus = 0.38;
+    mesh.userData.lift = spec.lift || 0;
     scene.add(mesh);
     layers.push(mesh);
   }
@@ -276,7 +277,7 @@ export function bindLevelArt(THREE, opts) {
           const centerNdc = (ndcTop + ndcBottom) * 0.5;
           const extra = Math.max(0, (planeW - viewW) * 0.5);
           mesh.position.copy(camera.position).addScaledVector(look, dist);
-          mesh.position.addScaledVector(up, centerNdc * viewH * 0.5);
+          mesh.position.addScaledVector(up, centerNdc * viewH * 0.5 + (mesh.userData.lift || 0) * viewH);
           mesh.position.addScaledVector(right, -slide * mesh.userData.parallax - extra * mesh.userData.focus);
           mesh.quaternion.copy(camera.quaternion);
         }
@@ -310,7 +311,8 @@ export function bindLevelArt(THREE, opts) {
         const sheetRight = rig.facing !== "left";
         const flip = (rig.faceSign > 0) === sheetRight ? 1 : -1;
         showFrame(THREE, rig.texture, rig.cols, rig.rows, pose.frame, pose.row, flip);
-        const breath = pose.name === "idle" ? 1 + Math.sin(performance.now() / 380) * 0.1 : 1;
+        const breathes = rig.id === "knight" || rig.id === "noah";
+        const breath = pose.name === "idle" && breathes ? 1 + Math.sin(performance.now() / 380) * 0.1 : 1;
         let worldH = rig.worldH * breath;
         if (camera) {
           const dist = Math.max(3.5, camera.position.distanceTo(rig.group.position));
@@ -318,46 +320,19 @@ export function bindLevelArt(THREE, opts) {
           const viewH = 2 * dist * Math.tan(half);
           const viewW = viewH * (camera.aspect || 1);
           const worldW = worldH * rig.frameAspect;
-          const limit = Math.min(1, (viewH * 0.26) / worldH, (viewW * 0.32) / Math.max(0.01, worldW));
+          const limit = Math.min(1, (viewH * 0.72) / worldH, (viewW * 0.9) / Math.max(0.01, worldW));
           worldH *= limit;
         }
         const localH = worldH / (rig.parentScale || 1);
         const localW = localH * rig.frameAspect;
         rig.sprite.scale.set(localW, localH, 1);
+        rig.sprite.position.y = 0;
         rig.pose = pose;
-        rig._worldH = worldH;
-        if (camera) {
+        if (camera && camera.userData.play) {
           const foot = rig.group.localToWorld(new THREE.Vector3(0, 0, 0));
-          rig._foot = foot.clone();
-          rig._ndc = foot.project(camera);
-        }
-      }
-      const knightRig = rigs.find((r) => r.id === "knight");
-      const knightNdc = knightRig && knightRig._ndc;
-      const pinFeet = !!(camera && camera.userData.play && knightNdc);
-      for (const rig of rigs) {
-        const flying = rig.id === "dove";
-        if (!pinFeet || !rig._ndc || flying || rig.id === "knight") {
-          rig.sprite.position.y = 0;
-        } else {
-          const ground = knightNdc.y + Math.min(0.04, Math.max(-0.015, (rig._ndc.y - knightNdc.y) * 0.15));
-          let lo = -6;
-          let hi = 6;
-          for (let i = 0; i < 8; i++) {
-            const mid = (lo + hi) / 2;
-            const planted = rig.group.localToWorld(new THREE.Vector3(0, mid, 0));
-            if (planted.project(camera).y > ground) hi = mid;
-            else lo = mid;
-          }
-          rig.sprite.position.y = (lo + hi) / 2;
-        }
-        if (pinFeet && rig._foot) {
-          const planted = rig.group.localToWorld(new THREE.Vector3(0, rig.sprite.position.y, 0));
-          const ndc = planted.project(camera);
+          const ndc = foot.project(camera);
           const play = camera.userData.play;
-          const bot = play ? play.ndcBottom : -1;
-          const top = play ? play.ndcTop : 1;
-          rig.sprite.visible = !(ndc.z > 1 || ndc.y < bot + 0.03 || ndc.y > top - 0.02 || ndc.x < -1.05 || ndc.x > 1.05);
+          rig.sprite.visible = !(ndc.z > 1 || ndc.y < play.ndcBottom + 0.02 || ndc.x < -1.08 || ndc.x > 1.08);
         }
       }
     }

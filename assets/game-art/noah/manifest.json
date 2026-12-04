@@ -4,6 +4,7 @@
     "back": {
       "file": "back.webp",
       "parallax": 0.12,
+      "lift": 0.11,
       "depth": 36,
       "y": 0,
       "width": 26,
@@ -12,12 +13,14 @@
     "middle": {
       "file": "middle.webp",
       "parallax": 0.38,
+      "lift": 0.11,
       "depth": 28,
       "y": 0
     },
     "front": {
       "file": "front.webp",
       "parallax": 0.7,
+      "lift": 0.11,
       "depth": 23,
       "y": 0
     }
@@ -26,7 +29,7 @@
     "knight": {
       "file": "../knight/knight.webp",
       "facing": "right",
-      "worldHeight": 1.553,
+      "worldHeight": 1.528,
       "pixelHeight": 126,
       "cols": 8,
       "rows": 4,
@@ -62,7 +65,7 @@
     "noah": {
       "file": "noah_loader.webp",
       "facing": "right",
-      "worldHeight": 1.492,
+      "worldHeight": 1.468,
       "pixelHeight": 121,
       "cols": 8,
       "rows": 4,
@@ -98,7 +101,7 @@
     "lion": {
       "file": "lion_loader.webp",
       "facing": "right",
-      "worldHeight": 1.136,
+      "worldHeight": 1.097,
       "pixelHeight": 92,
       "cols": 8,
       "rows": 4,
@@ -134,7 +137,7 @@
     "lioness": {
       "file": "lioness_loader.webp",
       "facing": "right",
-      "worldHeight": 0.93,
+      "worldHeight": 0.945,
       "pixelHeight": 75,
       "cols": 8,
       "rows": 4,
@@ -170,7 +173,7 @@
     "elephant": {
       "file": "elephant_loader.webp",
       "facing": "right",
-      "worldHeight": 2.645,
+      "worldHeight": 2.437,
       "pixelHeight": 214,
       "cols": 8,
       "rows": 4,
@@ -206,7 +209,7 @@
     "giraffe": {
       "file": "giraffe_loader.webp",
       "facing": "right",
-      "worldHeight": 4.0,
+      "worldHeight": 3.644,
       "pixelHeight": 323,
       "cols": 8,
       "rows": 4,
@@ -242,7 +245,7 @@
     "sheep": {
       "file": "sheep_loader.webp",
       "facing": "right",
-      "worldHeight": 0.756,
+      "worldHeight": 0.735,
       "pixelHeight": 61,
       "cols": 8,
       "rows": 4,
