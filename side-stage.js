@@ -1,0 +1,386 @@
+import { closeStand } from "./game-art.js";
+
+const CLIP = {
+  idle: { row: 0, frames: 8, fps: 8, loop: true },
+  walk: { row: 1, frames: 8, fps: 10, loop: true, stride: 0.62 },
+  attack: { row: 2, frames: 8, fps: 14, loop: false, windupFrames: 2 },
+  hit: { row: 3, frames: 8, fps: 22, loop: false }
+};
+
+function actor(file, worldHeight, stride) {
+  const clips = {
+    idle: Object.assign({}, CLIP.idle),
+    walk: Object.assign({}, CLIP.walk, { stride: stride || CLIP.walk.stride }),
+    attack: Object.assign({}, CLIP.attack),
+    hit: Object.assign({}, CLIP.hit)
+  };
+  return {
+    file,
+    facing: "right",
+    worldHeight,
+    pixelHeight: 120,
+    cols: 8,
+    rows: 4,
+    clips
+  };
+}
+
+export function sideCastManifest() {
+  return {
+    replace: false,
+    actors: {
+      knight: Object.assign(actor("/assets/game-art/knight/knight.webp", 1.528, 0.691), {
+        clips: {
+          idle: { row: 0, frames: 8, fps: 8, loop: true },
+          walk: { row: 1, frames: 8, fps: 10, loop: true, stride: 0.691 },
+          attack: { row: 2, frames: 8, fps: 16, loop: false, windupFrames: 4 },
+          hit: { row: 3, frames: 8, fps: 26.67, loop: false }
+        }
+      }),
+      shadow: actor("/assets/game-art/lot/shadow_loader.webp", 1.586, 0.172),
+      spearman: actor("/assets/game-art/lot/spearman_loader.webp", 1.501, 0.549),
+      shieldman: actor("/assets/game-art/lot/shieldman_loader.webp", 1.502, 0.55),
+      adam: actor("/assets/game-art/intro/adam_loader.webp", 1.5, 0.55),
+      eve: actor("/assets/game-art/intro/eve_loader.webp", 1.399, 0.76),
+      noah: actor("/assets/game-art/noah/noah_loader.webp", 1.468, 0.62),
+      lot: actor("/assets/game-art/lot/lot_loader.webp", 1.488, 0.809),
+      abram: actor("/assets/game-art/lot/abram_loader.webp", 1.48, 0.809),
+      elder: actor("/assets/game-art/lot/elder_loader.webp", 1.499, 0.6),
+      child: actor("/assets/game-art/intro/abel_loader.webp", 1.18, 0.45)
+    }
+  };
+}
+
+const PALETTES = {
+  redsea: { sky: ["#8ec8e6", "#d7f0ea"], ground: ["#c4a36a", "#8d6a3e"], water: true },
+  jordan: { sky: ["#b7d0dc", "#e7f0e4"], ground: ["#d2b98a", "#a68458"], river: true },
+  jericho: { sky: ["#e4c99a", "#f3e2c0"], ground: ["#c6a36e", "#8d6b42"], wall: true },
+  rahab: { sky: ["#c49a74", "#6e5344"], ground: ["#a68462", "#6e5340"], city: true },
+  moses: { sky: ["#c5dde4", "#e7f2ea"], ground: ["#7aaa6a", "#c4b48a"], reeds: true },
+  sodom: { sky: ["#241820", "#6a4030"], ground: ["#3a322c", "#2a221c"], fire: true },
+  hagar: { sky: ["#f0d2a4", "#e7c48a"], ground: ["#e0b56a", "#c4924a"], dunes: true },
+  joseph: { sky: ["#f2d7a8", "#e8c48a"], ground: ["#d2a86a", "#a67c48"], pit: true },
+  darkness: { sky: ["#0c1018", "#1a2433"], ground: ["#1a1814", "#12100e"], night: true },
+  amalek: { sky: ["#e6c898", "#f0ddb8"], ground: ["#c9a36a", "#8d6840"], dunes: true },
+  serpents: { sky: ["#e7c49a", "#f3e0c0"], ground: ["#c9a36e", "#8a6844"], dunes: true }
+};
+
+function paintPlate(palette) {
+  const spec = PALETTES[palette] || PALETTES.hagar;
+  const canvas = document.createElement("canvas");
+  canvas.width = 768;
+  canvas.height = 1024;
+  const ctx = canvas.getContext("2d");
+  const sky = ctx.createLinearGradient(0, 0, 0, 560);
+  sky.addColorStop(0, spec.sky[0]);
+  sky.addColorStop(1, spec.sky[1]);
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, 768, 560);
+  if (spec.night) {
+    ctx.fillStyle = "#f4efe2";
+    for (let i = 0; i < 40; i++) {
+      const x = (i * 97) % 740 + 10;
+      const y = (i * 53) % 420 + 16;
+      ctx.globalAlpha = 0.35 + (i % 5) * 0.1;
+      ctx.fillRect(x, y, i % 4 === 0 ? 2 : 1, i % 4 === 0 ? 2 : 1);
+    }
+    ctx.globalAlpha = 1;
+  }
+  if (spec.fire) {
+    const glow = ctx.createRadialGradient(560, 500, 10, 560, 520, 180);
+    glow.addColorStop(0, "rgba(255, 160, 60, 0.85)");
+    glow.addColorStop(1, "rgba(255, 120, 40, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(300, 340, 468, 240);
+  }
+  ctx.fillStyle = spec.ground[0];
+  ctx.fillRect(0, 520, 768, 504);
+  for (let i = 0; i < 18; i++) {
+    ctx.fillStyle = i % 2 ? spec.ground[1] : spec.ground[0];
+    ctx.globalAlpha = 0.35;
+    ctx.fillRect(0, 540 + i * 26, 768, 10 + (i % 3) * 4);
+  }
+  ctx.globalAlpha = 1;
+  if (spec.water) {
+    const left = ctx.createLinearGradient(0, 0, 220, 0);
+    left.addColorStop(0, "#0e4e78");
+    left.addColorStop(0.7, "#1f78aa");
+    left.addColorStop(1, "#d7f3fb");
+    ctx.fillStyle = left;
+    ctx.fillRect(0, 300, 210, 460);
+    const right = ctx.createLinearGradient(548, 0, 768, 0);
+    right.addColorStop(0, "#d7f3fb");
+    right.addColorStop(0.3, "#1f78aa");
+    right.addColorStop(1, "#0e4e78");
+    ctx.fillStyle = right;
+    ctx.fillRect(558, 300, 210, 460);
+    ctx.fillStyle = spec.sky[1];
+    ctx.fillRect(200, 280, 368, 340);
+  }
+  if (spec.river) {
+    ctx.fillStyle = "#3e8eb0";
+    ctx.fillRect(0, 470, 768, 90);
+    ctx.fillStyle = "#d5eef6";
+    ctx.fillRect(0, 500, 768, 8);
+  }
+  if (spec.wall) {
+    ctx.fillStyle = "#6e5a48";
+    ctx.fillRect(20, 430, 728, 180);
+    ctx.fillStyle = "#8d7360";
+    for (let i = 0; i < 14; i++) ctx.fillRect(28 + i * 52, 398, 32, 40);
+  }
+  if (spec.city) {
+    ctx.fillStyle = "#8d7358";
+    ctx.fillRect(470, 250, 220, 300);
+    ctx.fillStyle = "#241c16";
+    ctx.fillRect(545, 310, 46, 58);
+    ctx.strokeStyle = "#9a2430";
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(568, 368);
+    ctx.lineTo(568, 560);
+    ctx.stroke();
+  }
+  if (spec.reeds) {
+    ctx.strokeStyle = "#2f6a3a";
+    ctx.lineWidth = 4;
+    for (let i = 0; i < 16; i++) {
+      const x = 40 + i * 46;
+      ctx.beginPath();
+      ctx.moveTo(x, 620);
+      ctx.quadraticCurveTo(x + 10, 500, x - 6, 440);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#2f86a8";
+    ctx.fillRect(0, 560, 768, 70);
+  }
+  if (spec.dunes) {
+    ctx.fillStyle = spec.ground[1];
+    ctx.beginPath();
+    ctx.moveTo(0, 560);
+    ctx.quadraticCurveTo(180, 470, 380, 540);
+    ctx.quadraticCurveTo(560, 600, 768, 500);
+    ctx.lineTo(768, 620);
+    ctx.lineTo(0, 620);
+    ctx.fill();
+  }
+  const horizon = ctx.createLinearGradient(0, 500, 0, 560);
+  horizon.addColorStop(0, "rgba(255,255,255,0)");
+  horizon.addColorStop(0.5, "rgba(255,244,220,0.35)");
+  horizon.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = horizon;
+  ctx.fillRect(0, 500, 768, 70);
+  return canvas;
+}
+
+function paintGround(palette) {
+  const spec = PALETTES[palette] || PALETTES.hagar;
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 256;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = spec.ground[0];
+  ctx.fillRect(0, 0, 512, 256);
+  for (let i = 0; i < 28; i++) {
+    ctx.fillStyle = i % 2 ? spec.ground[1] : spec.ground[0];
+    ctx.globalAlpha = 0.45;
+    ctx.fillRect((i * 37) % 480, (i * 19) % 240, 80 + (i % 5) * 12, 6);
+  }
+  ctx.globalAlpha = 0.2;
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, 512, 18);
+  ctx.globalAlpha = 1;
+  if (spec.pit) {
+    ctx.fillStyle = "#3a2a1c";
+    ctx.beginPath();
+    ctx.ellipse(256, 210, 36, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#1c120c";
+    ctx.beginPath();
+    ctx.ellipse(256, 210, 18, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  return canvas;
+}
+
+function playBand(hud, hint) {
+  const top = hud ? Math.ceil(hud.getBoundingClientRect().bottom) + 2 : 96;
+  const hintTop = hint ? hint.getBoundingClientRect().top : window.innerHeight * 0.72;
+  const bottom = Math.floor(hintTop) - 4;
+  const height = Math.max(120, bottom - top);
+  return { top, bottom: top + height, height };
+}
+
+export function createSideStage(THREE, opts) {
+  const { scene, camera, knightPos, levelArt, palette, knight } = opts;
+  const guards = opts.guards === true;
+  scene.fog = null;
+  const sky = (PALETTES[palette] || PALETTES.hagar).sky[0];
+  scene.background = new THREE.Color(sky);
+
+  const plate = new THREE.CanvasTexture(paintPlate(palette));
+  plate.colorSpace = THREE.SRGBColorSpace;
+  const backdrop = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1),
+    new THREE.MeshBasicMaterial({ map: plate, depthWrite: false, side: THREE.DoubleSide })
+  );
+  backdrop.userData.stage = true;
+  backdrop.renderOrder = -2;
+  scene.add(backdrop);
+
+  const groundMap = new THREE.CanvasTexture(paintGround(palette));
+  groundMap.colorSpace = THREE.SRGBColorSpace;
+  groundMap.wrapS = THREE.RepeatWrapping;
+  groundMap.wrapT = THREE.RepeatWrapping;
+  groundMap.repeat.set(palette === "joseph" ? 1 : 4, palette === "joseph" ? 1 : 3);
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(28, 14),
+    new THREE.MeshBasicMaterial({ map: groundMap })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.userData.stage = true;
+  ground.renderOrder = -1;
+  scene.add(ground);
+
+  let swept = false;
+  const anchors = new Map();
+  let seq = 0;
+
+  function hideBulk() {
+    if (swept) return;
+    swept = true;
+    scene.traverse((obj) => {
+      if (!obj.isMesh || obj.userData.stage) return;
+      if (!obj.geometry) return;
+      if (!obj.geometry.boundingSphere) obj.geometry.computeBoundingSphere();
+      const radius = obj.geometry.boundingSphere.radius * Math.max(obj.scale.x, obj.scale.y, obj.scale.z);
+      const flat = Math.abs(Math.abs(obj.rotation.x) - Math.PI / 2) < 0.35;
+      if (flat && radius > 2.5) obj.visible = false;
+      else if (obj.parent === scene && radius > 2.4) obj.visible = false;
+    });
+  }
+
+  function hideRings() {
+    scene.traverse((obj) => {
+      if (!obj.isMesh || obj.userData.stage || !obj.material || !obj.material.color) return;
+      const color = obj.material.color;
+      const arrow = color.r > 0.85 && color.g > 0.7 && color.b > 0.5 && color.g < 0.92;
+      if (arrow) return;
+      obj.visible = false;
+    });
+  }
+
+  function sheetFor(foe) {
+    if (foe._sheet) return foe._sheet;
+    const name = foe.kind === "spear" || foe.kind === "archer"
+      ? "spearman"
+      : foe.kind === "sword"
+        ? "shieldman"
+        : guards
+          ? (seq % 2 === 0 ? "spearman" : "shieldman")
+          : "shadow";
+    seq += 1;
+    foe._sheet = name;
+    return name;
+  }
+
+  function laneOf(list) {
+    list.forEach((foe, index) => {
+      if (!foe) return;
+      const pos = foe.pos || foe.position;
+      if (!pos) return;
+      const side = index % 2 === 0 ? 1 : -1;
+      const rank = 1.05 + (index % 3) * 0.42;
+      pos.x = knightPos.x + side * rank;
+      pos.z = knightPos.z - 0.85 - (index % 3) * 0.28;
+      if (pos.y > 0.4) pos.y = 0;
+      if (!anchors.has(foe)) {
+        const anchor = new THREE.Group();
+        scene.add(anchor);
+        anchors.set(foe, anchor);
+        levelArt.adopt(sheetFor(foe), anchor);
+      }
+      const anchor = anchors.get(foe);
+      anchor.position.set(pos.x, 0, pos.z);
+      anchor.userData.attacking = !!(foe.windup > 0 || foe.swing > 0 || foe._attack);
+      anchor.userData.hurting = !!(foe.stagger > 0 || foe.alive === false);
+      if (foe.mesh) foe.mesh.visible = false;
+      if (foe.figure) foe.figure.visible = false;
+      if (foe.arc) foe.arc.visible = false;
+      if (foe.rim) foe.rim.visible = false;
+      if (foe.visible !== undefined && foe.isMesh) foe.visible = false;
+    });
+    const live = new Set(list.filter(Boolean));
+    for (const [foe, anchor] of anchors) {
+      if (live.has(foe)) continue;
+      scene.remove(anchor);
+      levelArt.drop(anchor);
+      anchors.delete(foe);
+    }
+  }
+
+  function layoutBack(back) {
+    const rooted = [];
+    const loose = [];
+    for (const person of back) {
+      if (!person || !person.group) continue;
+      if (person.group.parent && person.group.parent !== scene) rooted.push(person);
+      else loose.push(person);
+    }
+    const parents = new Set(rooted.map((person) => person.group.parent));
+    parents.forEach((parent) => {
+      parent.position.set(knightPos.x, 0, knightPos.z + 3.15);
+      if (parent.scale.x > 1.2) parent.scale.set(1, 1, 1);
+    });
+    rooted.forEach((person, index) => {
+      person.group.position.set((index - (rooted.length - 1) / 2) * 0.92, 0, 0.1);
+    });
+    loose.forEach((person, index) => {
+      const x = (index - (loose.length - 1) / 2) * 0.92;
+      person.group.position.set(knightPos.x + x, 0, knightPos.z + 3.15);
+    });
+  }
+
+  function present(dt) {
+    knightPos.y = 0;
+    if (knight) knight.position.y = 0;
+    hideBulk();
+    hideRings();
+    if (opts.hide) {
+      for (const obj of opts.hide()) {
+        if (obj) obj.visible = false;
+      }
+    }
+    const lane = opts.lane ? opts.lane() : [];
+    laneOf(lane);
+    layoutBack(opts.back ? opts.back() : []);
+    const props = opts.props ? opts.props() : [];
+    props.forEach((prop) => {
+      if (!prop || !prop.group) return;
+      const y = prop.keepY ? prop.group.position.y : (prop.y || 0);
+      if (prop.group.parent && prop.group.parent !== scene && prop.reparent) scene.attach(prop.group);
+      prop.group.position.x = knightPos.x + (prop.x || 0);
+      prop.group.position.z = knightPos.z + (prop.z == null ? 4.05 : prop.z);
+      if (!prop.keepY) prop.group.position.y = y;
+    });
+    const stand = closeStand(camera, playBand(opts.hud, opts.hint).height, window.innerHeight);
+    const dist = stand.back + 5.4;
+    const half = ((camera.fov || 68) * Math.PI / 180) / 2;
+    const viewH = 2 * dist * Math.tan(half);
+    const viewW = viewH * (camera.aspect || 0.46);
+    backdrop.scale.set(viewW * 1.2, viewH * 1.15, 1);
+    backdrop.position.set(knightPos.x, viewH * 0.22, knightPos.z + 5.2);
+    backdrop.lookAt(camera.position.x, backdrop.position.y, camera.position.z - 1);
+    ground.position.set(knightPos.x, 0, knightPos.z + 1.1);
+    if (opts.onPresent) opts.onPresent(dt || 0);
+  }
+
+  function placeCamera() {
+    const band = playBand(opts.hud, opts.hint);
+    const stand = closeStand(camera, band.height, window.innerHeight);
+    camera.position.set(knightPos.x, stand.height, knightPos.z - stand.back);
+    camera.lookAt(knightPos.x, 0.95, knightPos.z + 0.35);
+  }
+
+  return { present, placeCamera };
+}

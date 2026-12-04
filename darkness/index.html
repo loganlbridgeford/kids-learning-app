@@ -156,6 +156,7 @@
 <script type="module">
 import * as THREE from "three";
 import { bindLevelArt } from "../game-art.js";
+import { createSideStage, sideCastManifest } from "../side-stage.js";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
@@ -335,7 +336,7 @@ members[0].position.set(-0.62, 0, 0.15);
 members[1].position.set(0.66, 0, 0.05);
 members[2].position.set(0.04, 0, -0.48);
 for (const member of members) familyRoot.add(member);
-familyRoot.scale.set(1.45, 1.45, 1.45);
+familyRoot.scale.set(1, 1, 1);
 familyRoot.position.set(0, 0, PATH_START);
 scene.add(familyRoot);
 const familyLamp = new THREE.PointLight(0xffd2a0, 18, 28, 1.2);
@@ -1256,19 +1257,8 @@ function resetRound() {
   clearInputs();
   syncHud();
 }
-function placeCamera(dt) {
-  camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 1.55));
-  const back = LEVEL.cameraBack;
-  const height = LEVEL.cameraHeight;
-  const fx = Math.sin(camYaw);
-  const fz = Math.cos(camYaw);
-  const tx = knightPos.x - fx * back;
-  const tz = knightPos.z - fz * back;
-  const follow = 1 - Math.exp(-dt * 6);
-  camX += (tx - camX) * follow;
-  camZ += (tz - camZ) * follow;
-  camera.position.set(camX, height, camZ);
-  camera.lookAt(knightPos.x + fx * LEVEL.cameraLookAhead, 0.7, knightPos.z + fz * LEVEL.cameraLookAhead);
+function placeCamera() {
+  stage.placeCamera();
 }
 function groundAxes() {
   camera.updateMatrixWorld();
@@ -1712,13 +1702,23 @@ function publishView() {
 }
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "darkness", knight, sword: swordGrp, knightHp,
-  families: [familyRoot],
-  sprites: { knight }
+  manifest: sideCastManifest(),
+  sprites: { knight, noah: members[0], adam: members[1], child: members[2] }
+});
+const stage = createSideStage(THREE, {
+  scene, camera, knight, knightPos, levelArt,
+  palette: "darkness",
+  hud: document.getElementById("hud"),
+  hint: document.getElementById("hint"),
+  hide: () => [bow],
+  lane: () => wisps.concat(archerUp ? [archer] : []),
+  back: () => [{ group: members[0] }, { group: members[1] }, { group: members[2] }]
 });
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  if (screen === "fight" || screen === "lose" || screen === "boss" || screen === "bossintro") stage.present(dt);
   levelArt.tick(dt);
   if (screen === "open") {
     cineT += dt;
@@ -1747,7 +1747,8 @@ function frame(now) {
   }
   if (screen === "fight" || screen === "lose") {
     publishView();
-    placeCamera(dt);
+    stage.present(dt);
+    placeCamera();
     renderer.render(scene, camera);
     drawFx();
   }

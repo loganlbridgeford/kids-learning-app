@@ -147,6 +147,7 @@
 <script type="module">
 import * as THREE from "three";
 import { bindLevelArt, placeProp } from "../game-art.js";
+import { createSideStage, sideCastManifest } from "../side-stage.js";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
@@ -354,8 +355,8 @@ const bronze = new THREE.Group();
 bronze.position.set(0, 0, 2.35);
 scene.add(bronze);
 placeProp(THREE, bronze, "/assets/game-art/serpents/bronze_serpent_on_pole.webp", {
-  worldWidth: 0.186,
-  worldHeight: 1.306,
+  worldWidth: 0.32,
+  worldHeight: 2.05,
   anchor: [24.5, 323],
   size: [51, 334]
 });
@@ -1029,19 +1030,8 @@ function resetRound() {
   clearInputs();
   syncHud();
 }
-function placeCamera(dt) {
-  camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 1.55));
-  const back = LEVEL.cameraBack;
-  const height = LEVEL.cameraHeight;
-  const fx = Math.sin(camYaw);
-  const fz = Math.cos(camYaw);
-  const tx = knightPos.x - fx * back;
-  const tz = knightPos.z - fz * back;
-  const follow = 1 - Math.exp(-dt * 6);
-  camX += (tx - camX) * follow;
-  camZ += (tz - camZ) * follow;
-  camera.position.set(camX, height + knightPos.y, camZ);
-  camera.lookAt(knightPos.x + fx * LEVEL.cameraLookAhead, 0.7 + knightPos.y, knightPos.z + fz * LEVEL.cameraLookAhead);
+function placeCamera() {
+  stage.placeCamera();
 }
 function groundAxes() {
   camera.updateMatrixWorld();
@@ -1637,12 +1627,24 @@ function publishView() {
 }
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "serpents", knight, sword: swordGrp, knightHp,
-  sprites: { knight, moses }
+  manifest: sideCastManifest(),
+  sprites: { knight, noah: moses, adam: people[0], eve: people[1], lot: people[2] }
+});
+const stage = createSideStage(THREE, {
+  scene, camera, knight, knightPos, levelArt,
+  palette: "serpents",
+  hud: document.getElementById("hud"),
+  hint: document.getElementById("hint"),
+  hide: () => [bow],
+  lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
+  back: () => [{ group: moses }, { group: people[0] }, { group: people[1] }, { group: people[2] }],
+  props: () => [{ group: bronze, x: 0.15, z: 4.05 }]
 });
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  if (screen === "fight" || screen === "lose" || screen === "boss" || screen === "bossintro") stage.present(dt);
   levelArt.tick(dt);
   if (screen === "open") {
     cineT += dt;
@@ -1670,7 +1672,8 @@ function frame(now) {
   }
   if (screen === "fight" || screen === "lose") {
     publishView();
-    placeCamera(dt);
+    stage.present(dt);
+    placeCamera();
     renderer.render(scene, camera);
     drawFx();
   }

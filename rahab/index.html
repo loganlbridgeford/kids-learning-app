@@ -147,6 +147,7 @@
 <script type="module">
 import * as THREE from "three";
 import { bindLevelArt, placeProp } from "../game-art.js";
+import { createSideStage, sideCastManifest } from "../side-stage.js";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
@@ -1048,19 +1049,8 @@ function resetRound() {
   clearInputs();
   syncHud();
 }
-function placeCamera(dt) {
-  camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 1.55));
-  const back = LEVEL.cameraBack;
-  const height = LEVEL.cameraHeight;
-  const fx = Math.sin(camYaw);
-  const fz = Math.cos(camYaw);
-  const tx = knightPos.x - fx * back;
-  const tz = knightPos.z - fz * back;
-  const follow = 1 - Math.exp(-dt * 6);
-  camX += (tx - camX) * follow;
-  camZ += (tz - camZ) * follow;
-  camera.position.set(camX, height + knightPos.y, camZ);
-  camera.lookAt(knightPos.x + fx * LEVEL.cameraLookAhead, 0.7 + knightPos.y, knightPos.z + fz * LEVEL.cameraLookAhead);
+function placeCamera() {
+  stage.placeCamera();
 }
 function groundAxes() {
   camera.updateMatrixWorld();
@@ -1529,13 +1519,25 @@ function publishView() {
 }
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "rahab", knight, sword: swordGrp, knightHp,
-  sprites: { knight, rahab }
+  manifest: sideCastManifest(),
+  sprites: { knight, eve: rahab, adam: spies[0], lot: spies[1] }
+});
+const stage = createSideStage(THREE, {
+  scene, camera, knight, knightPos, levelArt,
+  palette: "rahab",
+  hud: document.getElementById("hud"),
+  hint: document.getElementById("hint"),
+  hide: () => [bow],
+  lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
+  back: () => [{ group: rahab }, { group: spies[0] }, { group: spies[1] }],
+  props: () => [{ group: cordHang, x: 1.55, z: 3.4, y: 0 }]
 });
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  if (cordSprite) cordSprite.userData.fitScreen(camera, 4);
+  if (cordSprite) cordSprite.userData.fitScreen(camera, 8);
+  if (screen === "fight" || screen === "lose" || screen === "boss" || screen === "bossintro") stage.present(dt);
   levelArt.tick(dt);
   if (screen === "open") {
     cineT += dt;
@@ -1563,7 +1565,8 @@ function frame(now) {
   }
   if (screen === "fight" || screen === "lose") {
     publishView();
-    placeCamera(dt);
+    stage.present(dt);
+    placeCamera();
     renderer.render(scene, camera);
     drawFx();
   }
