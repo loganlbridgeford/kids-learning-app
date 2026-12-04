@@ -584,6 +584,7 @@ function showLose() {
 function hurtTarget(name, amount) {
   if (screen !== "fight" || amount <= 0) return;
   hp = Math.max(0, hp - amount);
+  for (const member of household) member.userData.hurting = 0.55;
   syncHud();
   if (hp <= 0) showLose();
 }
@@ -867,6 +868,9 @@ const melee = attachShadowMelee(THREE, scene, LEVEL, {
 pub.melee = melee;
 function updateFight(dt, now) {
   if (screen !== "fight") return;
+  for (const member of household) {
+    if (member.userData.hurting > 0) member.userData.hurting -= dt;
+  }
   elapsed += dt;
   progress = Math.min(100, (elapsed / duration) * 100);
   if (breathLeft > 0) {
@@ -1505,14 +1509,33 @@ function publishView() {
 }
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "sodom", knight, sword: swordGrp, knightHp,
-  manifest: sideCastManifest(),
+  manifest: fetch("/assets/game-art/sodom/manifest.json").then((res) => res.json()).then((extra) => {
+    const cast = sideCastManifest();
+    Object.assign(cast.actors, extra.actors);
+    return cast;
+  }),
   sprites: {
     knight,
     lot: household[0],
-    eve: household[1],
-    child: [household[2], household[3]]
+    wife: household[1],
+    elder: household[2],
+    younger: household[3]
   }
 });
+const poseHold = new WeakMap();
+function fleeSpot(group, index, acting, now) {
+  const span = 1.7;
+  const speed = 0.62;
+  const t = (now * speed + index * 0.45) % (span * 2);
+  const along = t < span ? t : span * 2 - t;
+  const x = -1.2 + along * 0.8 + (index - 1.5) * 0.58;
+  if (!acting) {
+    poseHold.delete(group);
+    return x;
+  }
+  if (!poseHold.has(group)) poseHold.set(group, x);
+  return poseHold.get(group);
+}
 const stage = createSideStage(THREE, {
   scene, camera, knight, knightPos, levelArt,
   palette: "sodom",
@@ -1520,7 +1543,26 @@ const stage = createSideStage(THREE, {
   hint: document.getElementById("hint"),
   hide: () => [bow],
   lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
-  back: () => household.map((group) => ({ group }))
+  back: () => {
+    const now = performance.now() / 1000;
+    const late = duration > 0 && elapsed / duration > 0.82;
+    const beckon = !late && (now % 6.4) > 4.7;
+    const shield = !late && ((now + 2.4) % 6.4) > 4.8;
+    const lot = household[0];
+    const wife = household[1];
+    const elder = household[2];
+    const younger = household[3];
+    lot.userData.attacking = false;
+    wife.userData.attacking = late;
+    elder.userData.attacking = beckon;
+    younger.userData.attacking = shield;
+    return [
+      { group: lot, x: fleeSpot(lot, 0, false, now), z: 0.12 },
+      { group: wife, x: fleeSpot(wife, 1, late, now), z: 0.16 },
+      { group: elder, x: fleeSpot(elder, 2, beckon, now), z: 0.08 },
+      { group: younger, x: fleeSpot(younger, 3, shield, now), z: 0.2 }
+    ];
+  }
 });
 let last = performance.now();
 function frame(now) {

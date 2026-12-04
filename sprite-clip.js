@@ -24,6 +24,7 @@ export function createClipPlayer(clips) {
   let frame = 0;
   let acc = 0;
   let stride = 0;
+  let held = false;
 
   function play(next) {
     const clipName = knownClip(next);
@@ -31,6 +32,7 @@ export function createClipPlayer(clips) {
     name = clipName;
     frame = 0;
     acc = 0;
+    held = false;
   }
 
   function finish(distance) {
@@ -48,9 +50,10 @@ export function createClipPlayer(clips) {
       if (name === "attack" || name === "hit") {
         acc += dt;
         const windupFrames = name === "attack" ? (clip.windupFrames || 0) : 0;
-        if (windupFrames > 0 && frame < 1) {
+        if (windupFrames > 0 && !held && frame < 1) {
           if (acc < 0.12) return;
           acc -= 0.12;
+          held = true;
         }
         const spf = 1 / (clip.fps || 12);
         while (acc >= spf) {

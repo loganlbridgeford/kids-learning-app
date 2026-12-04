@@ -352,15 +352,6 @@ function wanderer(x, z, s, robe) {
   return g;
 }
 const hagar = wanderer(0.35, 1.15, 1, 0xc4a574);
-placeProp(THREE, hagar, "/assets/game-art/hagar/water_skin.webp", {
-  worldWidth: 0.38,
-  worldHeight: 0.56,
-  anchor: [15.5, 0],
-  size: [32, 47],
-  x: 0.28,
-  y: 0.78,
-  z: 0.08
-});
 const ishmael = wanderer(-0.55, 1.95, 0.68, 0x8d6a48);
 const hagarHome = hagar.position.clone();
 const boyHome = ishmael.position.clone();
@@ -603,8 +594,13 @@ function showLose() {
 }
 function hurtTarget(name, amount) {
   if (screen !== "fight" || amount <= 0) return;
-  if (name === "ishmael") boyHp = Math.max(0, boyHp - amount);
-  else hp = Math.max(0, hp - amount);
+  if (name === "ishmael") {
+    boyHp = Math.max(0, boyHp - amount);
+    ishmael.userData.hurting = 0.55;
+  } else {
+    hp = Math.max(0, hp - amount);
+    hagar.userData.hurting = 0.55;
+  }
   syncHud();
   if (hp <= 0 || boyHp <= 0) showLose();
 }
@@ -887,6 +883,8 @@ const melee = attachShadowMelee(THREE, scene, LEVEL, {
 pub.melee = melee;
 function updateFight(dt, now) {
   if (screen !== "fight") return;
+  if (hagar.userData.hurting > 0) hagar.userData.hurting -= dt;
+  if (ishmael.userData.hurting > 0) ishmael.userData.hurting -= dt;
   elapsed += dt;
   progress = Math.min(100, (elapsed / duration) * 100);
   if (breathLeft > 0) {
@@ -974,6 +972,7 @@ function resetRound() {
   pub.win = null;
   pub.slashes = 0;
   knightPos.set(0, 0, -3.3);
+  posedAt = performance.now();
   hagar.position.copy(hagarHome);
   ishmael.position.copy(boyHome);
   placeArcher(1);
@@ -1518,10 +1517,15 @@ function publishView() {
   knight.rotation.y = yaw;
   shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
 }
+let posedAt = 0;
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "hagar", knight, sword: swordGrp, knightHp,
-  manifest: sideCastManifest(),
-  sprites: { knight, eve: hagar, child: ishmael }
+  manifest: fetch("/assets/game-art/hagar/manifest.json").then((res) => res.json()).then((extra) => {
+    const cast = sideCastManifest();
+    Object.assign(cast.actors, extra.actors);
+    return cast;
+  }),
+  sprites: { knight, hagar, ishmael }
 });
 const stage = createSideStage(THREE, {
   scene, camera, knight, knightPos, levelArt,
@@ -1530,7 +1534,25 @@ const stage = createSideStage(THREE, {
   hint: document.getElementById("hint"),
   hide: () => [bow],
   lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
-  back: () => [{ group: hagar }, { group: ishmael }],
+  back: () => {
+    const now = Math.max(0, (performance.now() - posedAt) / 1000);
+    const walking = posedAt > 0 && now < 4;
+    const span = 1.15;
+    const t = (now * 0.72) % (span * 2);
+    const along = t < span ? t : span * 2 - t;
+    hagar.userData.attacking = !walking;
+    ishmael.userData.attacking = !walking;
+    if (walking) {
+      return [
+        { group: hagar, x: -0.15 + along, z: 3.05 },
+        { group: ishmael, x: -0.8 + along, z: 3.14 }
+      ];
+    }
+    return [
+      { group: hagar, x: 0.22, z: 3.05 },
+      { group: ishmael, x: -0.52, z: 3.14 }
+    ];
+  },
   painted: {
     aspect: 2280 / 1080,
     footFrac: 0.82,

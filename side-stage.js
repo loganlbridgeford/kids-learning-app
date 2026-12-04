@@ -86,13 +86,6 @@ function paintPlate(palette) {
     }
     ctx.globalAlpha = 1;
   }
-  if (spec.fire) {
-    const glow = ctx.createRadialGradient(560, 500, 10, 560, 520, 180);
-    glow.addColorStop(0, "rgba(255, 160, 60, 0.85)");
-    glow.addColorStop(1, "rgba(255, 120, 40, 0)");
-    ctx.fillStyle = glow;
-    ctx.fillRect(300, 340, 468, 240);
-  }
   ctx.fillStyle = spec.ground[0];
   ctx.fillRect(0, 520, 768, 504);
   for (let i = 0; i < 18; i++) {
@@ -101,6 +94,24 @@ function paintPlate(palette) {
     ctx.fillRect(0, 540 + i * 26, 768, 10 + (i % 3) * 4);
   }
   ctx.globalAlpha = 1;
+  if (spec.fire) {
+    const glow = ctx.createRadialGradient(590, 500, 8, 560, 520, 210);
+    glow.addColorStop(0, "rgba(255, 168, 48, 0.95)");
+    glow.addColorStop(0.35, "rgba(190, 64, 16, 0.55)");
+    glow.addColorStop(1, "rgba(40, 12, 8, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(340, 320, 428, 320);
+    ctx.fillStyle = "#4a3024";
+    ctx.fillRect(548, 534, 78, 18);
+    ctx.fillStyle = "#ffb04a";
+    ctx.beginPath();
+    ctx.ellipse(587, 530, 22, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ff7a28";
+    ctx.beginPath();
+    ctx.ellipse(587, 522, 10, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
   if (spec.water) {
     function wall(x, width, flip) {
       const grad = ctx.createLinearGradient(x, 0, x + width, 0);
@@ -386,7 +397,9 @@ export function createSideStage(THREE, opts) {
       if (parent.scale.x > 1.2) parent.scale.set(1, 1, 1);
     });
     rooted.forEach((person, index) => {
-      person.group.position.set((index - (rooted.length - 1) / 2) * 0.92, 0, 0.1);
+      const x = person.x == null ? (index - (rooted.length - 1) / 2) * 0.92 : person.x;
+      const z = person.z == null ? 0.1 : person.z;
+      person.group.position.set(x, 0, z);
     });
     loose.forEach((person, index) => {
       const x = person.x == null ? (index - (loose.length - 1) / 2) * 0.92 : person.x;
