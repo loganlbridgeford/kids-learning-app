@@ -1,0 +1,184 @@
+{
+ "_draft": "Clip Studio 03 Sodom v4 cast, QC'd Dec 4 2026 (2:01 AM drop). DRAFT in _incoming/sodom; decode each *.webp.b64 beside the manifest before use. Actors: lot (hurry/freed arms-up as the attack row), wife (look-back), elder (beckon), younger (shield face). All face right. Lot is the shared v4 Lot from 02, not the later v4b (walk 2 still has the rear-sandal gap). The Sodom background is NOT in this drop: the back plate has the mid roofline baked in as a maroon holdout and fails parallax (see QC). worldHeight/pixelHeight use knight head top 361 px = 1.46 / 118 px. Walk stride = move_speed_px_per_frame x 8 x (1.46/361).",
+ "replace": false,
+ "level": "/sodom/",
+ "backgrounds": {},
+ "actors": {
+  "lot": {
+   "file": "lot_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.488,
+   "pixelHeight": 120,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    230,
+    368
+   ],
+   "anchor_in_cell": [
+    115,
+    360
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.809
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "wife": {
+   "file": "wife_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.375,
+   "pixelHeight": 111,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    198,
+    340
+   ],
+   "anchor_in_cell": [
+    99,
+    332
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.742
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "elder": {
+   "file": "elder_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.359,
+   "pixelHeight": 110,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    220,
+    336
+   ],
+   "anchor_in_cell": [
+    110,
+    328
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.742
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "younger": {
+   "file": "younger_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.314,
+   "pixelHeight": 106,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    192,
+    325
+   ],
+   "anchor_in_cell": [
+    96,
+    318
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.742
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ }
+}
