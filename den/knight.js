@@ -5,7 +5,7 @@ import { resolveStrike } from "./combat.js";
 
 const STRIKE_LOCK = 0.4;
 const STRIKE_SLOW = 0.55;
-const KICK_DECAY = 4.5;
+const KICK_DECAY = 3.2;
 const ASSIST_RANGE = KNIGHT.reach + 0.6;
 const want = { x: 0, y: 0 };
 
