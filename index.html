@@ -1627,9 +1627,11 @@ function drawDaniel(now) {
   }
 }
 
-function drawLion(x, y, side, now, g) {
+function drawLion(x, y, side, now, g, cellH) {
   const c = g || ctx;
-  if (denArt.paintActor(c, "lion", x, y, 150, side)) return;
+  const id = side === "right" ? "lioness" : "lion";
+  const px = cellH || (id === "lioness" ? 66 : 81);
+  if (denArt.paintActor(c, id, x, y, px, "den")) return;
   if (drawLionRig(c, x, y, side, now)) return;
   const img = side === "right" ? art.lionRight : art.lionLeft;
   const breathe = Math.sin(now / 520) * 0.7;
@@ -2223,8 +2225,9 @@ function drawStoryArt() {
   g.lineTo(cx - 42, cy + 16);
   g.closePath();
   g.fill();
-  drawLion(cx - w * 0.28, cy + h * 0.18, "left", performance.now(), g);
-  drawLion(cx + w * 0.3, cy + h * 0.12, "right", performance.now() + 400, g);
+  const lionPx = Math.min(81, h * 0.34);
+  drawLion(cx - w * 0.28, cy + h * 0.22, "left", performance.now(), g, lionPx);
+  drawLion(cx + w * 0.3, cy + h * 0.2, "right", performance.now() + 400, g, Math.round(lionPx * 0.81));
   if (!paintSprite(g, art.danielPrayer, cx, cy + h * 0.28, Math.min(150, h * 0.7), false)) {
     drawKneeling(g, cx, cy + 4, 1.55);
   }
@@ -2244,9 +2247,11 @@ function draw(now) {
 }
 
 let last = performance.now();
+let denProwl = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  denProwl += dt * 0.32;
   denArt.tick(dt, {
     knight: {
       key: "knight",
@@ -2256,10 +2261,8 @@ function frame(now) {
       hit: game.hurt > 0,
       flip: Math.cos(game.facing) < 0
     },
-    lion: [
-      { key: "left", moving: false },
-      { key: "right", moving: false }
-    ]
+    lion: { key: "den", x: denProwl, flip: false },
+    lioness: { key: "den", x: denProwl * 0.92, flip: true }
   });
   update(dt, now);
   draw(now);

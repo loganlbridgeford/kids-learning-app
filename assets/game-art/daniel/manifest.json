@@ -1,0 +1,78 @@
+{
+  "replace": false,
+  "backgrounds": {},
+  "actors": {
+    "lion": {
+      "file": "../noah/lion_loader.webp",
+      "facing": "right",
+      "worldHeight": 1.1,
+      "pixelHeight": 266,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 16.0,
+          "loop": true,
+          "stride": 0.295
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": false,
+          "windupFrames": 3
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 8,
+          "loop": false
+        }
+      }
+    },
+    "lioness": {
+      "file": "../noah/lioness_loader.webp",
+      "facing": "right",
+      "worldHeight": 0.885,
+      "pixelHeight": 216,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 16.0,
+          "loop": true,
+          "stride": 0.236
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": false,
+          "windupFrames": 3
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 8,
+          "loop": false
+        }
+      }
+    }
+  }
+}

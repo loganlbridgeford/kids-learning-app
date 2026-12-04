@@ -101,8 +101,8 @@
     "lion": {
       "file": "lion_loader.webp",
       "facing": "right",
-      "worldHeight": 1.097,
-      "pixelHeight": 92,
+      "worldHeight": 1.1,
+      "pixelHeight": 266,
       "cols": 8,
       "rows": 4,
       "clips": {
@@ -117,7 +117,7 @@
           "frames": 8,
           "fps": 16.0,
           "loop": true,
-          "stride": 0.273
+          "stride": 0.295
         },
         "attack": {
           "row": 2,
@@ -137,8 +137,8 @@
     "lioness": {
       "file": "lioness_loader.webp",
       "facing": "right",
-      "worldHeight": 0.945,
-      "pixelHeight": 75,
+      "worldHeight": 0.885,
+      "pixelHeight": 216,
       "cols": 8,
       "rows": 4,
       "clips": {
@@ -153,7 +153,7 @@
           "frames": 8,
           "fps": 16.0,
           "loop": true,
-          "stride": 0.321
+          "stride": 0.236
         },
         "attack": {
           "row": 2,
