@@ -294,6 +294,7 @@ export function createSideStage(THREE, opts) {
             mesh.userData.artSpan = info.artSpan;
           }
         }
+        if (layer.groundSkirt) attachGroundSkirt(mesh, tex);
       });
       tex.colorSpace = THREE.SRGBColorSpace;
       mesh.material.map = tex;
@@ -355,6 +356,31 @@ export function createSideStage(THREE, opts) {
     canvas.dataset.bottomed = "1";
     texture.image = canvas;
     texture.needsUpdate = true;
+  }
+
+  function attachGroundSkirt(host, texture) {
+    const image = texture.image;
+    if (!image || !image.width || host.userData.skirtMesh) return;
+    const rows = Math.max(12, Math.round(image.height * 0.02));
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = rows;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(image, 0, image.height - rows, image.width, rows, 0, 0, canvas.width, rows);
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.magFilter = THREE.LinearFilter;
+    map.minFilter = THREE.LinearFilter;
+    map.generateMipmaps = false;
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(1, 1),
+      new THREE.MeshBasicMaterial({ map, depthWrite: false, side: THREE.DoubleSide })
+    );
+    mesh.userData.stage = true;
+    mesh.renderOrder = (host.renderOrder || 0) - 1;
+    mesh.visible = false;
+    scene.add(mesh);
+    host.userData.skirtMesh = mesh;
   }
 
   function extendSides(texture, pad) {
@@ -619,6 +645,24 @@ export function createSideStage(THREE, opts) {
           mesh.position.addScaledVector(plateRight, nudge);
         }
         mesh.quaternion.copy(camera.quaternion);
+        const skirt = mesh.userData.skirtMesh;
+        if (skirt) {
+          const hostH = mesh.scale.y;
+          const hostW = mesh.scale.x;
+          const hostBottom = mesh.position.clone().addScaledVector(plateUp, -hostH * 0.5);
+          const viewBottom = camera.position.clone()
+            .addScaledVector(plateLook, dist)
+            .addScaledVector(plateUp, -viewH * 0.54);
+          const gap = hostBottom.clone().sub(viewBottom).dot(plateUp);
+          if (gap > 0.02) {
+            const overlap = Math.min(0.16, hostH * 0.025);
+            const length = gap + overlap;
+            skirt.visible = true;
+            skirt.scale.set(hostW * 1.04, length, 1);
+            skirt.position.copy(hostBottom).addScaledVector(plateUp, -(length * 0.5 - overlap));
+            skirt.quaternion.copy(camera.quaternion);
+          } else skirt.visible = false;
+        }
       });
     }
     hideTelegraphs();
