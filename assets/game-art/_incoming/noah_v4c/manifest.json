@@ -1,0 +1,140 @@
+{
+  "_draft": "Clip Studio 01 Noah v4c ground-clamp (elephant, lioness, sheep walks rebuilt), QC'd Dec 4 2026 (6:03 AM Noah re-export). DRAFT in _incoming/noah_v4c; decode each *.webp.b64 beside the manifest before use. Sidecar: this folder contains ONLY the changed actor loaders listed in actors (walk rows re-exported so swing feet no longer dip below the ground line and get cropped flat at the cell bottom). Backgrounds, props, and any actors not listed (noah, lion, giraffe, dove, knight) are unchanged and are NOT included. QC: 0 of 148 frames touch an edge; loaders verify PASS; planted feet sit on the ground line and swing feet clear it; gait and look match the shipped versions. The elephant's 10 px head step between walk frames 8 and 1 is the approved nod. Elephant cell [1190, 654]\u2192[1190, 644], worldHeight 2.645\u21922.605, pixelHeight 214\u2192211; lioness and sheep cells unchanged (lioness walk stride 0.321\u21920.322 from scale speed 9.93\u21929.94).",
+  "replace": true,
+  "level": "/noah/",
+  "px_per_metre": 200,
+  "actors": {
+    "elephant": {
+      "file": "elephant_loader.webp",
+      "facing": "right",
+      "worldHeight": 2.605,
+      "pixelHeight": 211,
+      "cols": 8,
+      "rows": 4,
+      "cell": [
+        1190,
+        644
+      ],
+      "anchor_in_cell": [
+        595,
+        635
+      ],
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 11.0,
+          "loop": true,
+          "stride": 0.706
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": false,
+          "windupFrames": 3
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 8,
+          "loop": false
+        }
+      }
+    },
+    "lioness": {
+      "file": "lioness_loader.webp",
+      "facing": "right",
+      "worldHeight": 0.93,
+      "pixelHeight": 75,
+      "cols": 8,
+      "rows": 4,
+      "cell": [
+        432,
+        230
+      ],
+      "anchor_in_cell": [
+        216,
+        221
+      ],
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 16.0,
+          "loop": true,
+          "stride": 0.322
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": false,
+          "windupFrames": 3
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 8,
+          "loop": false
+        }
+      }
+    },
+    "sheep": {
+      "file": "sheep_loader.webp",
+      "facing": "right",
+      "worldHeight": 0.756,
+      "pixelHeight": 61,
+      "cols": 8,
+      "rows": 4,
+      "cell": [
+        256,
+        187
+      ],
+      "anchor_in_cell": [
+        128,
+        179
+      ],
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 16.0,
+          "loop": true,
+          "stride": 0.248
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": false,
+          "windupFrames": 3
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 8,
+          "loop": false
+        }
+      }
+    }
+  }
+}
