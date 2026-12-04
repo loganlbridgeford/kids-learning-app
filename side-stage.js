@@ -285,6 +285,7 @@ export function createSideStage(THREE, opts) {
       );
       const tex = loader.load(layer.url, () => {
         if (layer.feather) featherEdge(tex, layer.feather);
+        if (layer.featherTop) featherTop(tex, layer.featherTop);
         if (layer.featherBottom) featherBottom(tex, layer.featherBottom);
         if (layer.extend) {
           const info = extendSides(tex, layer.extend);
@@ -339,6 +340,32 @@ export function createSideStage(THREE, opts) {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, fade, image.height);
     canvas.dataset.feathered = "1";
+    texture.image = canvas;
+    texture.needsUpdate = true;
+  }
+
+  function featherTop(texture, spec) {
+    const image = texture.image;
+    if (!image || !image.width) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(image, 0, 0);
+    const reach = Math.round(image.width * (spec.left == null ? 1 : spec.left));
+    const fade = Math.max(12, Math.round(image.height * (spec.fraction || 0.1)));
+    const img = ctx.getImageData(0, 0, reach, fade);
+    for (let x = 0; x < reach; x++) {
+      const wave = fade * (0.28 + 0.72 * (0.5 + 0.5 * Math.sin(x * 0.041) * Math.cos(x * 0.017)));
+      const edge = reach - x < 36 ? (reach - x) / 36 : 1;
+      for (let y = 0; y < fade; y++) {
+        const along = y / wave;
+        const keep = along >= 1 ? 1 : along * along;
+        const i = (y * reach + x) * 4 + 3;
+        img.data[i] = Math.round(img.data[i] * (1 - edge + edge * keep));
+      }
+    }
+    ctx.putImageData(img, 0, 0);
     texture.image = canvas;
     texture.needsUpdate = true;
   }
@@ -545,7 +572,7 @@ export function createSideStage(THREE, opts) {
     shown.forEach((foe, index) => {
       const pos = foe.pos || foe.position;
       const slot = slots[index];
-      pos.x = knightPos.x + slot.x;
+      pos.x = knightPos.x + slot.x + (opts.laneShift || 0);
       pos.z = knightPos.z + slot.z;
       if (pos.y > 0.4) pos.y = 0;
       if (!anchors.has(foe)) {
