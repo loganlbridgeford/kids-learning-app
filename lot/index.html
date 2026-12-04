@@ -148,7 +148,7 @@
 </div>
 <script type="module">
 import * as THREE from "three";
-import { bindLevelArt, closeStand, standPixels } from "../game-art.js";
+import { bindLevelArt, closeStand, mountControlDock, standPixels } from "../game-art.js";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
@@ -1538,6 +1538,7 @@ function publishView() {
   knight.rotation.y = yaw;
   shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
 }
+mountControlDock("#c4a06a");
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "lot", knight, sword: swordGrp, knightHp,
   people: [{ group: lot, builtHead: 1.18, head: 1.46 }],

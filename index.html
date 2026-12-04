@@ -340,7 +340,7 @@ import { mountKnightBar, createKnightVitals } from "./knight-hp.js";
 import { arcHitsBody, SWORD_HITS } from "./sword-hit.js";
 import { createStrikeBuffer, bindStrikePress } from "./knight-strike.js";
 import { drawKnightRig, drawSpiritRig, drawDanielRig, drawLionRig, drawDeaths, drawDust, noteDeath } from "./den-anim.js";
-import { createCanvasArt } from "./game-art.js";
+import { createCanvasArt, mountControlDock } from "./game-art.js";
 
 const app = document.getElementById("app");
 const storyEl = document.getElementById("story");
@@ -377,6 +377,7 @@ function loadArt(file) {
   return img;
 }
 
+mountControlDock("#2c241c");
 const denArt = createCanvasArt("daniel");
 const art = {
   knightFront: loadArt("knight-front.png"),

@@ -106,6 +106,7 @@
 </div>
 <script type="module">
 import * as THREE from "three";
+import { mountControlDock } from "../game-art.js";
 
 const view = document.getElementById("view");
 const fx = document.getElementById("fx");
@@ -147,6 +148,7 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.setClearColor(0x0c0908, 1);
+mountControlDock("#1a1410");
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0x0c0908, 14, 32);

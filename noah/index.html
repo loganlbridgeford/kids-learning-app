@@ -140,7 +140,7 @@
 </div>
 <script type="module">
 import * as THREE from "three";
-import { bindLevelArt, closeStand, standPixels } from "../game-art.js";
+import { bindLevelArt, closeStand, mountControlDock, standPixels } from "../game-art.js";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
@@ -1891,6 +1891,7 @@ function publishView() {
 }
 const cats = animals.filter((a) => a.kind === "lion");
 const animalGroups = (kind) => animals.filter((a) => a.kind === kind).map((a) => a.group);
+mountControlDock("#3a2c22");
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "noah", knight, sword: swordGrp, knightHp,
   scenery: [ark, ground],

@@ -7,6 +7,55 @@ export function levelArtUrl(level) {
   return "/assets/game-art/" + level + "/manifest.json";
 }
 
+function dockTone(hex, factor) {
+  const n = parseInt(String(hex).replace("#", ""), 16);
+  const scale = (channel) => Math.max(0, Math.min(255, Math.round(channel * factor)));
+  const red = scale((n >> 16) & 255);
+  const green = scale((n >> 8) & 255);
+  const blue = scale(n & 255);
+  return "#" + [red, green, blue].map((channel) => channel.toString(16).padStart(2, "0")).join("");
+}
+
+export function mountControlDock(top) {
+  const bottom = dockTone(top, 0.78);
+  let dock = document.getElementById("dock");
+  if (!dock) {
+    dock = document.createElement("div");
+    dock.id = "dock";
+    dock.setAttribute("aria-hidden", "true");
+    document.body.appendChild(dock);
+  }
+  dock.style.position = "fixed";
+  dock.style.left = "0";
+  dock.style.right = "0";
+  dock.style.bottom = "0";
+  dock.style.zIndex = "4";
+  dock.style.pointerEvents = "none";
+  dock.style.background = "linear-gradient(to bottom, " + top + ", " + bottom + ")";
+  dock.style.borderTop = "0";
+  const place = () => {
+    const controls = document.getElementById("controls");
+    const hint = document.getElementById("hint");
+    const controlsBox = controls ? controls.getBoundingClientRect() : null;
+    const anchor = controlsBox && controlsBox.height > 1 ? controls : hint;
+    const box = anchor ? anchor.getBoundingClientRect() : null;
+    const hidden = !box || box.height < 1 || box.top < 8;
+    const lift = anchor === controls ? 0 : 10;
+    dock.style.top = hidden ? "100%" : Math.round(box.top) - lift + "px";
+  };
+  place();
+  if (!dock.dataset.bound) {
+    dock.dataset.bound = "1";
+    window.addEventListener("resize", place);
+    const tick = () => {
+      place();
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  return dock;
+}
+
 export function closeStand(camera, bandHeight, canvasHeight) {
   const targetPx = Math.max(108, bandHeight * 0.24);
   const half = ((camera.fov || 68) * Math.PI / 180) / 2;

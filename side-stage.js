@@ -1,4 +1,4 @@
-import { closeStand } from "./game-art.js";
+import { closeStand, mountControlDock } from "./game-art.js";
 
 const CLIP = {
   idle: { row: 0, frames: 8, fps: 8, loop: true },
@@ -224,32 +224,6 @@ function paintGround(palette) {
   return canvas;
 }
 
-function fillApron(image, band) {
-  const canvas = document.createElement("canvas");
-  canvas.width = 512;
-  canvas.height = 512;
-  const ctx = canvas.getContext("2d");
-  const sw = image.width;
-  const sh = image.height;
-  const sx = Math.floor(band.u0 * sw);
-  const sy = Math.floor(band.v0 * sh);
-  const sW = Math.max(8, Math.floor((band.u1 - band.u0) * sw));
-  const sH = Math.max(8, Math.floor((band.v1 - band.v0) * sh));
-  const tileW = 170;
-  const tileH = Math.max(72, Math.round(tileW * (sH / sW)));
-  for (let y = 0; y < 512; y += tileH) {
-    for (let x = 0; x < 512; x += tileW) {
-      ctx.drawImage(image, sx, sy, sW, sH, x, y, tileW + 1, tileH + 1);
-    }
-  }
-  const shade = ctx.createLinearGradient(0, 0, 0, 512);
-  shade.addColorStop(0, "rgba(0,0,0,0)");
-  shade.addColorStop(1, "rgba(30,16,0,0.18)");
-  ctx.fillStyle = shade;
-  ctx.fillRect(0, 0, 512, 512);
-  return canvas;
-}
-
 function playBand(hud, hint) {
   const top = hud ? Math.ceil(hud.getBoundingClientRect().bottom) + 2 : 96;
   const hintTop = hint ? hint.getBoundingClientRect().top : window.innerHeight * 0.72;
@@ -297,11 +271,13 @@ export function createSideStage(THREE, opts) {
   const plateAnchor = new THREE.Vector3();
   if (opts.painted) {
     backdrop.visible = false;
-    ground.visible = !!opts.painted.apron;
+    ground.visible = false;
     scene.background = new THREE.Color(opts.painted.sand || "#ce8436");
     const loader = new THREE.TextureLoader();
     opts.painted.layers.forEach((layer, index) => {
-      const tex = loader.load(layer.url);
+      const tex = loader.load(layer.url, () => {
+        if (layer.feather) featherEdge(tex, layer.feather);
+      });
       tex.colorSpace = THREE.SRGBColorSpace;
       const mesh = new THREE.Mesh(
         new THREE.PlaneGeometry(1, 1),
@@ -321,32 +297,36 @@ export function createSideStage(THREE, opts) {
       mesh.userData.lift = layer.lift || 0;
       mesh.userData.zoom = layer.zoom || 1;
       mesh.userData.span = layer.span || 1.08;
+      mesh.userData.metres = layer.metres || 0;
       mesh.renderOrder = layer.depth != null && layer.depth < 4 ? 4 : -8 + index;
       scene.add(mesh);
       painted.push(mesh);
     });
   }
 
-  if (opts.painted && opts.painted.apron) {
-    ground.scale.set(2.2, 0.38, 1);
-    ground.renderOrder = 1;
-    ground.material.color.set(opts.painted.apron.bottom || "#8a5a30");
-    const band = opts.painted.apron.band;
-    if (band && opts.painted.apron.url) {
-      const loader = new THREE.TextureLoader();
-      loader.load(opts.painted.apron.url, (tex) => {
-        const baked = fillApron(tex.image, band);
-        const map = new THREE.CanvasTexture(baked);
-        map.colorSpace = THREE.SRGBColorSpace;
-        map.wrapS = THREE.RepeatWrapping;
-        map.wrapT = THREE.RepeatWrapping;
-        map.repeat.set(3, 2);
-        ground.material.map = map;
-        ground.material.color.set(0xffffff);
-        ground.material.needsUpdate = true;
-      });
-    }
+  function featherEdge(texture, fraction) {
+    const image = texture.image;
+    if (!image || !image.width) return;
+    if (image.dataset && image.dataset.feathered) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(image, 0, 0);
+    const fade = Math.max(8, Math.round(image.width * fraction));
+    const grad = ctx.createLinearGradient(0, 0, fade, 0);
+    grad.addColorStop(0, "rgba(0,0,0,1)");
+    grad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, fade, image.height);
+    canvas.dataset.feathered = "1";
+    texture.image = canvas;
+    texture.needsUpdate = true;
   }
+
+  const dockColor = (opts.painted && opts.painted.sand) || (PALETTES[palette] || PALETTES.hagar).ground[0];
+  mountControlDock(dockColor);
 
   let swept = false;
   const anchors = new Map();
@@ -492,7 +472,7 @@ export function createSideStage(THREE, opts) {
     backdrop.scale.set(viewW * 1.2, viewH * 1.15, 1);
     backdrop.position.set(knightPos.x, viewH * 0.22, knightPos.z + 5.2);
     backdrop.lookAt(camera.position.x, backdrop.position.y, camera.position.z - 1);
-    ground.position.set(knightPos.x, 0, knightPos.z + (opts.painted && opts.painted.apron ? -3.5 : 1.1));
+    ground.position.set(knightPos.x, 0, knightPos.z + 1.1);
     if (painted.length) {
       camera.position.set(knightPos.x, stand.height, knightPos.z - stand.back);
       camera.lookAt(knightPos.x, 0.95, knightPos.z + 0.35);
@@ -516,7 +496,10 @@ export function createSideStage(THREE, opts) {
         const viewW = viewH * (camera.aspect || 0.46);
         let planeH = viewH * (1 - ndcY) / (2 * footFrac);
         let planeW = planeH * aspect;
-        if (mesh.userData.fit === "width") {
+        if (mesh.userData.metres) {
+          planeH = mesh.userData.metres;
+          planeW = planeH * aspect;
+        } else if (mesh.userData.fit === "width") {
           planeW = viewW * 0.92;
           planeH = planeW / aspect;
         } else if (mesh.userData.fit === "frame") {

@@ -1133,7 +1133,8 @@ skip.addEventListener("click", (e) => {
 requestAnimationFrame(frame);
 </script>
 <script type="module">
-import { createCanvasArt } from "../game-art.js";
+import { createCanvasArt, mountControlDock } from "../game-art.js";
+mountControlDock("#5e7a42");
 window.bibleArt = createCanvasArt("intro");
 </script>
 </body>
