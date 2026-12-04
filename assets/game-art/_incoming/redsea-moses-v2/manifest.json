@@ -1,0 +1,52 @@
+{
+ "_draft": "Clip Studio 08 Red Sea Moses staff-fix v2, QC'd Dec 4 2026 (3:44 AM drop). DRAFT in _incoming/redsea-moses-v2; decode each *.webp.b64 beside the manifest before use. Do not confuse with _incoming/redsea (v1 full pack). This folder contains only the Moses loader: the walk-row staff now stays attached to his hand, is drawn behind the robe, and reaches the ground between his feet on every walk and idle frame. Idle, staff, and hit rows are unchanged. Cell [282, 367] and anchor [141, 360] are unchanged from v1, so worldHeight 1.484 / pixelHeight 120 / walk stride 0.674 match the already-pushed redsea Moses. replace:true so paintReplace can swap only the Moses loader on /redsea/. Do not replace the background, father, mother, girl, or chariot from this folder (they are not included). Layer geometry is not repeated here.",
+ "replace": true,
+ "level": "/redsea/",
+ "px_per_metre": 200,
+ "actors": {
+  "moses": {
+   "file": "moses_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.484,
+   "pixelHeight": 120,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    282,
+    367
+   ],
+   "anchor_in_cell": [
+    141,
+    360
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.674
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ }
+}
