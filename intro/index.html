@@ -244,7 +244,7 @@ function star4(x, y, r) {
 }
 
 let edenPlate = false;
-const EDEN_FOOT = 0.86;
+const EDEN_FOOT = 0.9;
 function castActor(id, x, y, h, key) {
   if (!window.bibleArt || !window.bibleArt.ready) return false;
   const foot = edenPlate ? H * EDEN_FOOT : y;
@@ -831,11 +831,11 @@ function drawExile(t) {
     ctx.fillStyle = "#c4a574";
     ctx.fillRect(0, H * 0.7, W, H);
   }
-  ctx.fillStyle = "#8d6a48";
-  const postTop = edenPlate ? H * 0.66 : H * 0.42;
-  const postH = edenPlate ? H * 0.2 : H * 0.32;
-  ctx.fillRect(W * 0.26, postTop, 22, postH);
-  ctx.fillRect(W * 0.42, postTop, 22, postH);
+  if (!edenPlate) {
+    ctx.fillStyle = "#8d6a48";
+    ctx.fillRect(W * 0.26, H * 0.42, 22, H * 0.32);
+    ctx.fillRect(W * 0.42, H * 0.42, 22, H * 0.32);
+  }
   const walk = (t - 44.2) * 36;
   castActor("cherub", W * 0.2, H * 0.9, H * 0.4, "cherub");
   if (!castActor("adam", W * 0.5 + walk, H * 0.9, H * 0.3, "adam")) {

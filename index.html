@@ -365,6 +365,7 @@ const scoreEl = document.getElementById("score");
 
 const view = { w: 1, h: 1, cx: 0, cy: 0, ring: 100, band: 46, hurt: 36 };
 const DANIEL_GAP = 46;
+const proof = new URLSearchParams(location.search).get("proof") === "1";
 
 function loadArt(file) {
   const img = new Image();
@@ -510,6 +511,10 @@ game.tune = {
   waveRotateDeg: LEVEL.waveRotateDeg,
 };
 window.game = game;
+
+function floorY() {
+  return view.cy + 78;
+}
 
 function unitPx() {
   const margin = 28;
@@ -689,8 +694,8 @@ function startFight() {
   game.facing = -Math.PI / 2;
   game.moving = false;
   game.thrust = 0;
-  game.kx = view.cx;
-  game.ky = view.cy - (DANIEL_GAP + 8);
+  game.kx = view.cx - 36;
+  game.ky = floorY();
   syncReach();
   game.blade = 36;
   game.slash = null;
@@ -729,11 +734,9 @@ function edgeDist(angle) {
 }
 
 function placeWisp(w) {
-  const off = Math.sin(w.base * 0.045 + w.phase) * 10;
   const hx = Math.cos(w.heading);
-  const hy = Math.sin(w.heading);
-  w.x = view.cx + hx * w.base - hy * off;
-  w.y = view.cy + hy * w.base + hx * off;
+  w.x = view.cx + hx * w.base;
+  w.y = floorY() + Math.sin(w.heading) * 14;
   w.dist = Math.hypot(w.x - view.cx, w.y - view.cy);
   w.angle = Math.atan2(w.y - view.cy, w.x - view.cx);
 }
@@ -742,8 +745,8 @@ function watchPace() {
   const u = Math.min(1, game.elapsed / game.duration);
   const mul = 1 + u * 0.7;
   const pace = {
-    every: 2.35 / mul,
-    shadow: 38 * mul,
+    every: (proof ? 6.5 : 2.35) / mul,
+    shadow: (proof ? 11 : 38) * mul,
     knight: 100 * mul,
     mul,
   };
@@ -795,7 +798,8 @@ function spawnWave(wave) {
   for (let i = 0; i < count; i++) {
     const t = count === 1 ? 0.5 : i / (count - 1);
     const ang = center - arc / 2 + t * arc;
-    const at = placeOnRing(ang, dist);
+    const side = i % 2 === 0 ? -1 : 1;
+    const at = { x: view.cx + side * (view.w * 0.42), y: floorY() + (i - 1) * 16 };
     const weapon = weapons[(i + wave - 1) % weapons.length];
     game.spirits.push({
       id: game.nextId++,
@@ -815,16 +819,15 @@ function spawnWave(wave) {
       hits: weapon.kind === "sword" ? SWORD_HITS : 1,
     });
   }
-  const rim = placeOnRing(center, LEVEL.archerMinDistance * unitPx());
   game.archer = {
-    x: rim.x,
-    y: rim.y,
+    x: view.w - 36,
+    y: floorY() - 10,
     windup: LEVEL.archerWindupSec,
     cool: 0,
   };
   game.arrow = null;
   game.wave = wave;
-  game.archerDist = Math.hypot(rim.x - view.cx, rim.y - view.cy) / unitPx();
+  game.archerDist = Math.hypot(game.archer.x - view.cx, game.archer.y - view.cy) / unitPx();
 }
 
 function ensureWave() {
@@ -901,8 +904,8 @@ function moveSpirits(dt) {
     if (!busy) s.facing = Math.atan2(dy, dx);
     const reach = spiritReach(s);
     if (!busy && dist > reach * 0.92) {
-      s.x += (dx / dist) * speed * dt;
-      s.y += (dy / dist) * speed * dt;
+      s.x += (dx / dist) * speed * (proof ? 0.35 : 1) * dt;
+      s.y += ((floorY() + ((s.id % 3) - 1) * 14) - s.y) * Math.min(1, dt * 4);
     } else if (!busy) {
       s.windup = LEVEL.meleeWindupSec;
       s.struck = false;
@@ -951,11 +954,13 @@ function moveArcher(dt) {
       game.arrow = null;
       a.cool = 2.4;
     } else if (Math.hypot(game.arrow.x - view.cx, game.arrow.y - view.cy) < view.hurt) {
-      game.hp = Math.max(0, game.hp - ARROW_HURT);
-      game.hurt = 1;
-      toast("An arrow got through");
+      if (!(proof && game.elapsed < 11)) {
+        game.hp = Math.max(0, game.hp - ARROW_HURT);
+        game.hurt = 1;
+        toast("An arrow got through");
+      }
       game.arrow = null;
-      a.cool = 2.4;
+      a.cool = proof ? 4.2 : 2.4;
     }
     return;
   }
@@ -1232,8 +1237,9 @@ function moveKnight(dt) {
   if (!game.moving || game.thrust <= 0) return;
   const speed = game.paceKnight * game.thrust;
   game.kx += Math.cos(game.facing) * speed * dt;
-  game.ky += Math.sin(game.facing) * speed * dt;
+  game.ky = floorY();
   clampKnight();
+  game.ky = floorY();
 }
 
 function moveWisps(dt) {
@@ -1243,9 +1249,11 @@ function moveWisps(dt) {
     else w.base -= game.paceShadow * dt;
     placeWisp(w);
     if (w.dist < view.hurt) {
-      game.hp = Math.max(0, game.hp - 34);
-      game.hurt = 1;
-      toast("Got through");
+      if (!(proof && game.elapsed < 11)) {
+        game.hp = Math.max(0, game.hp - 34);
+        game.hurt = 1;
+        toast("Got through");
+      }
       burst(view.cx, view.cy, "#2a2038");
       continue;
     }
@@ -1359,6 +1367,11 @@ function update(dt, now) {
   decayFx(dt);
   knightHp.tick(dt);
   syncHud();
+  if (proof && game.elapsed < 11) {
+    if (game.hp < 46) game.hp = 46;
+    if (knightHp.hp < 40) knightHp.hp = 40;
+    game.knightDown = false;
+  }
   if (game.knightDown || knightHp.hp <= 0) {
     game.knightDown = false;
     endRound("lose");
@@ -1642,7 +1655,7 @@ function drawDaniel(now) {
 function drawLion(x, y, side, now, g, cellH) {
   const c = g || ctx;
   const id = side === "right" ? "lioness" : "lion";
-  const px = cellH || (id === "lioness" ? 66 : 81);
+  const px = cellH || (id === "lioness" ? 96 : 118);
   if (denArt.paintActor(c, id, x, y, px, "den")) return;
   if (drawLionRig(c, x, y, side, now)) return;
   const img = side === "right" ? art.lionRight : art.lionLeft;
@@ -1668,7 +1681,7 @@ function drawLion(x, y, side, now, g, cellH) {
 }
 
 function drawGuard(now) {
-  if (denArt.paintActor(ctx, "knight", game.kx, game.ky, 118, "knight")) return;
+  if (denArt.paintActor(ctx, "knight", game.kx, game.ky, 150, "knight")) return;
   if (drawKnightRig(ctx, now)) return;
   const bob = Math.sin(now / 280) * 1.6 + (game.moving ? Math.sin(now / 120) * 2.2 : 0);
   const pose = knightPose();
@@ -2040,7 +2053,7 @@ function drawShadowBody(kind, hot) {
 }
 
 function drawSpirit(s, now) {
-  if (drawSpiritRig(ctx, s, now, { dt: 0.016 })) return;
+  if (drawSpiritRig(ctx, s, now, { dt: 0.016, scale: 0.82 })) return;
   const bob = Math.sin(now / 280 + s.phase) * 1.8;
   const swing = s.swing > 0;
   ctx.save();
@@ -2070,7 +2083,7 @@ function drawSpirit(s, now) {
 
 function drawArcher(a) {
   if (!a.kind) a.kind = "archer";
-  if (drawSpiritRig(ctx, a, performance.now(), { dt: 0.016 })) return;
+  if (drawSpiritRig(ctx, a, performance.now(), { dt: 0.016, scale: 0.82 })) return;
   const ang = Math.atan2(view.cy - a.y, view.cx - a.x);
   const winding = a.windup > 0;
   const breath = Math.sin(performance.now() / 400) * 0.8;
@@ -2169,9 +2182,9 @@ function drawFight(now) {
   drawDen();
   const spread = Math.min(108, view.w * 0.27);
   const actors = [
-    { y: view.cy + 64, draw: () => drawLion(view.cx - spread, view.cy + 64, "left", now) },
-    { y: view.cy + 52, draw: () => drawLion(view.cx + spread, view.cy + 52, "right", now + 500) },
-    { y: view.cy + (game.screen === "win" ? 34 : 46), draw: () => drawDaniel(now) },
+    { y: floorY(), draw: () => drawLion(view.cx - spread, floorY(), "left", now) },
+    { y: floorY() - 6, draw: () => drawLion(view.cx + spread, floorY() - 6, "right", now + 500) },
+    { y: floorY() - 18, draw: () => drawDaniel(now) },
   ];
   for (const w of game.wisps) actors.push({ y: w.y, draw: () => drawWisp(w, now) });
   if (game.archer) actors.push({ y: game.archer.y, draw: () => drawArcher(game.archer) });

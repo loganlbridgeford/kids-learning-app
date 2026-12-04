@@ -136,7 +136,7 @@
 </div>
 <script type="module">
 import * as THREE from "three";
-import { bindLevelArt } from "../game-art.js";
+import { bindLevelArt, closeStand, standPixels } from "../game-art.js";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
@@ -1203,8 +1203,10 @@ function resetRound() {
   syncHud();
 }
 function placeCamera(dt) {
-  const back = 7.2;
-  const height = 5.4;
+  const band = playBand();
+  const stand = closeStand(camera, band.height, window.innerHeight);
+  const back = stand.back;
+  const height = stand.height;
   const tx = knightPos.x;
   const tz = knightPos.z - back;
   const follow = 1 - Math.exp(-dt * 7);
@@ -1212,6 +1214,7 @@ function placeCamera(dt) {
   camZ += (tz - camZ) * follow;
   camera.position.set(camX, height, camZ);
   camera.lookAt(knightPos.x, 0.95, knightPos.z + 0.35);
+  window.__cam = { back, height, band: band.height, x: camera.position.x, y: camera.position.y, z: camera.position.z };
 }
 function groundAxes() {
   camera.updateMatrixWorld();
@@ -1979,6 +1982,30 @@ function frame(now) {
     fx.style.clipPath = clip;
     levelArt.tick(dt);
     renderer.render(scene, camera);
+    window.__stand = {
+      knight: standPixels(THREE, camera, knight, 1.464),
+      noah: standPixels(THREE, camera, noah, 1.42)
+    };
+    if (proof) {
+      const mid = knight.localToWorld(new THREE.Vector3(0, 0.73, 0));
+      mid.project(camera);
+      window.__stand.knight.x = Math.round((mid.x * 0.5 + 0.5) * window.innerWidth);
+      if (window.__logWalk) {
+        const log = window.__walkLog || (window.__walkLog = []);
+        const pose = window.__poses && window.__poses.knight;
+        if (pose && log.length < 240) {
+          log.push({
+            t: performance.now(),
+            frame: pose.frame,
+            row: pose.row,
+            name: pose.name,
+            x: window.__stand.knight.x,
+            head: window.__stand.knight.headY,
+            foot: window.__stand.knight.footY
+          });
+        }
+      }
+    }
     drawFx();
   }
   publish();

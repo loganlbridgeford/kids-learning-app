@@ -144,7 +144,7 @@
 </div>
 <script type="module">
 import * as THREE from "three";
-import { bindLevelArt } from "../game-art.js";
+import { bindLevelArt, closeStand, standPixels } from "../game-art.js";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
@@ -238,7 +238,7 @@ const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0x10141c, LEVEL.fogNear, LEVEL.fogFar);
 const camera = new THREE.PerspectiveCamera(68, 1, 0.1, LEVEL.cameraFar);
 
-const knightPos = new THREE.Vector3(0, 0, -3.3);
+const knightPos = new THREE.Vector3(0.85, 0, -3.55);
 const knight = new THREE.Group();
 scene.add(knight);
 const armor = new THREE.MeshStandardMaterial({ color: 0xc5ced6, roughness: 0.4, metalness: 0.62, emissive: 0x6d7882, emissiveIntensity: 0.42 });
@@ -344,13 +344,13 @@ lot.add(lhead);
 const lhair = new THREE.Mesh(new THREE.SphereGeometry(0.12, 6, 5), new THREE.MeshStandardMaterial({ color: 0x2a2118, roughness: 0.8 }));
 lhair.position.y = 1.14;
 lot.add(lhair);
-lot.position.set(-1.55, 0, -2.45);
+lot.position.set(-1.7, 0, -3.45);
 const lotHome = lot.position.clone();
 const elder = new THREE.Group();
 elder.position.set(1.9, 0, -1.7);
 scene.add(elder);
 const abram = new THREE.Group();
-abram.position.set(1.15, 0, -2.75);
+abram.position.set(2.15, 0, -3.4);
 scene.add(abram);
 const allyMat = new THREE.MeshStandardMaterial({ color: 0x3a342c, roughness: 1, transparent: true, opacity: 0.42 });
 function ally(x, z) {
@@ -921,6 +921,9 @@ function syncPainted() {
     dress(id, spirit);
     spirit.pos.z = Math.min(knightPos.z + 0.55, Math.max(knightPos.z - 0.15, spirit.pos.z));
     spirit.anchor.position.set(spirit.pos.x, 0, spirit.pos.z);
+    shoveOffFire(spirit.anchor.position);
+    spirit.pos.x = spirit.anchor.position.x;
+    spirit.pos.z = spirit.anchor.position.z;
     spirit.anchor.userData.attacking = spirit.windup > 0 || spirit.swing > 0;
     spirit.anchor.userData.hurting = spirit.stagger > 0;
     if (spirit.mesh) spirit.mesh.visible = false;
@@ -930,6 +933,9 @@ function syncPainted() {
   if (archerUp) {
     dress("spearman", archer);
     archer.anchor.position.set(archer.position.x, 0, archer.position.z);
+    shoveOffFire(archer.anchor.position);
+    archer.position.x = archer.anchor.position.x;
+    archer.position.z = archer.anchor.position.z;
     archer.anchor.userData.attacking = !!windup;
     archer.anchor.userData.hurting = false;
     archer.visible = false;
@@ -975,7 +981,7 @@ function resetRound() {
   nextId = 1;
   pub.win = null;
   pub.slashes = 0;
-  knightPos.set(0, 0, -3.3);
+  knightPos.set(0.85, 0, -3.55);
   lot.position.copy(lotHome);
   placeArcher(1);
   melee.clear();
@@ -990,10 +996,35 @@ function resetRound() {
   syncHud();
 }
 function placeCamera() {
-  const back = 7.2;
-  const height = 5.4;
-  camera.position.set(knightPos.x, height, knightPos.z - back);
+  const band = playBand();
+  const stand = closeStand(camera, band.bottom - band.top, window.innerHeight);
+  camera.position.set(knightPos.x, stand.height, knightPos.z - stand.back);
   camera.lookAt(knightPos.x, 0.95, knightPos.z + 0.35);
+  window.__cam = {
+    back: stand.back,
+    height: stand.height,
+    band: band.bottom - band.top,
+    x: camera.position.x,
+    y: camera.position.y,
+    z: camera.position.z
+  };
+  const fire = window.__campfire;
+  if (!fire || Math.hypot(fire.x - knightPos.x, fire.z - knightPos.z) > 6) return;
+  shoveOffFire(knightPos);
+  shoveOffFire(lot.position);
+  shoveOffFire(abram.position);
+}
+function shoveOffFire(pos) {
+  const fire = window.__campfire;
+  if (!fire) return;
+  const dx = pos.x - fire.x;
+  const dz = pos.z - fire.z;
+  const dist = Math.hypot(dx, dz);
+  const radius = 1.05;
+  if (dist >= radius) return;
+  const scale = radius / (dist || 1);
+  pos.x = fire.x + (dist > 0.001 ? dx * scale : radius);
+  pos.z = fire.z + (dist > 0.001 ? dz * scale : 0);
 }
 function groundAxes() {
   camera.updateMatrixWorld();
@@ -1552,6 +1583,12 @@ function frame(now) {
     fx.style.clipPath = clip;
     levelArt.tick(dt);
     renderer.render(scene, camera);
+    window.__stand = {
+      knight: standPixels(THREE, camera, knight, 1.464),
+      lot: standPixels(THREE, camera, lot, 1.43),
+      abram: standPixels(THREE, camera, abram, 1.42),
+      fire: window.__campfire || null
+    };
     drawFx();
   }
   publish();

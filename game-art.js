@@ -7,6 +7,30 @@ export function levelArtUrl(level) {
   return "/assets/game-art/" + level + "/manifest.json";
 }
 
+export function closeStand(camera, bandHeight, canvasHeight) {
+  const targetPx = Math.max(108, bandHeight * 0.24);
+  const half = ((camera.fov || 68) * Math.PI / 180) / 2;
+  const dist = 1.46 * canvasHeight / (targetPx * 2 * Math.tan(half));
+  return {
+    back: Math.max(2.8, dist * 0.79),
+    height: Math.max(1.8, dist * 0.51),
+    targetPx
+  };
+}
+
+export function standPixels(THREE, camera, group, worldH) {
+  const foot = group.localToWorld(new THREE.Vector3(0, 0, 0));
+  const head = foot.clone();
+  head.y += worldH;
+  const toY = (point) => {
+    const p = point.clone().project(camera);
+    return (-p.y * 0.5 + 0.5) * window.innerHeight;
+  };
+  const headY = toY(head);
+  const footY = toY(foot);
+  return { headY: Math.round(headY), footY: Math.round(footY), px: Math.round(Math.abs(footY - headY)) };
+}
+
 export function loadLevelManifest(level) {
   if (cache.has(level)) return cache.get(level);
   const pending = fetch(levelArtUrl(level)).then((res) => {
@@ -43,6 +67,36 @@ function defaultClips(actor) {
   const clips = actor.clips;
   if (!clips || !clips.idle || !clips.walk || !clips.attack || !clips.hit) return null;
   return clips;
+}
+
+function featherEdge(image) {
+  const canvas = document.createElement("canvas");
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const g = canvas.getContext("2d");
+  g.drawImage(image, 0, 0);
+  const frame = g.getImageData(0, 0, canvas.width, canvas.height);
+  const d = frame.data;
+  const w = canvas.width;
+  const h = canvas.height;
+  const top = new Int16Array(w);
+  top.fill(h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (d[(y * w + x) * 4 + 3] > 16 && y < top[x]) top[x] = y;
+    }
+  }
+  const fade = Math.max(48, Math.round(h * 0.18));
+  for (let x = 0; x < w; x++) {
+    const edge = top[x];
+    if (edge >= h) continue;
+    for (let y = edge; y < Math.min(h, edge + fade); y++) {
+      const i = (y * w + x) * 4 + 3;
+      d[i] = Math.round(d[i] * ((y - edge) / fade));
+    }
+  }
+  g.putImageData(frame, 0, 0);
+  return canvas;
 }
 
 function imageSize(image) {
@@ -161,7 +215,9 @@ function mountLayers(THREE, scene, level, backgrounds) {
     mesh.userData.aspect = size.w / Math.max(1, size.h);
     mesh.userData.parallax = spec.parallax == null ? parallaxOf[name] : spec.parallax;
     mesh.userData.depth = depthOf[name];
-    mesh.userData.focus = 0.38;
+    mesh.userData.focus = spec.focus == null ? 0.38 : spec.focus;
+    mesh.userData.bias = spec.bias || 0;
+    mesh.userData.hot = spec.hot || null;
     mesh.userData.lift = spec.lift || 0;
     scene.add(mesh);
     layers.push(mesh);
@@ -296,7 +352,18 @@ export function bindLevelArt(THREE, opts) {
           const extra = Math.max(0, (planeW - viewW) * 0.5);
           mesh.position.copy(camera.position).addScaledVector(look, dist);
           mesh.position.addScaledVector(up, centerNdc * viewH * 0.5 + (mesh.userData.lift || 0) * viewH);
-          mesh.position.addScaledVector(right, -slide * mesh.userData.parallax - extra * mesh.userData.focus);
+          mesh.position.addScaledVector(right, -slide * mesh.userData.parallax - extra * mesh.userData.focus + (mesh.userData.bias || 0) * viewW);
+          if (mesh.userData.hot) {
+            const hx = (mesh.userData.hot.x - 0.5) * planeW;
+            const hy = (0.5 - mesh.userData.hot.y) * planeH;
+            const fire = mesh.position.clone().addScaledVector(right, hx).addScaledVector(up, hy);
+            const dir = fire.clone().sub(camera.position);
+            const hit = dir.y !== 0 ? -camera.position.y / dir.y : 0;
+            window.__campfire = {
+              x: camera.position.x + dir.x * hit,
+              z: camera.position.z + dir.z * hit
+            };
+          }
           mesh.quaternion.copy(camera.quaternion);
         }
       }
@@ -332,6 +399,7 @@ export function bindLevelArt(THREE, opts) {
         const breathes = rig.id === "knight" || rig.id === "noah";
         const breath = pose.name === "idle" && breathes ? 1 + Math.sin(performance.now() / 380) * 0.1 : 1;
         let worldH = rig.worldH * breath;
+        let pxPerWorld = 70;
         if (camera) {
           const dist = Math.max(3.5, camera.position.distanceTo(rig.group.position));
           const half = ((camera.fov || 68) * Math.PI / 180) / 2;
@@ -340,12 +408,29 @@ export function bindLevelArt(THREE, opts) {
           const worldW = worldH * rig.frameAspect;
           const limit = Math.min(1, (viewH * 0.72) / worldH, (viewW * 0.9) / Math.max(0.01, worldW));
           worldH *= limit;
+          pxPerWorld = window.innerHeight / Math.max(0.01, viewH);
         }
         const localH = worldH / (rig.parentScale || 1);
         const localW = localH * rig.frameAspect;
         rig.sprite.scale.set(localW, localH, 1);
-        const recoil = pose.name === "hit" ? (1 - pose.frame / Math.max(1, pose.frames - 1)) * 0.28 : 0;
-        rig.sprite.position.set(recoil ? -rig.faceSign * recoil : 0, 0, 0);
+        const px = (n) => n / pxPerWorld;
+        let shift = 0;
+        if (pose.name === "hit") {
+          const fade = 1 - pose.frame / Math.max(1, pose.frames - 1);
+          shift = -rig.faceSign * px(8) * fade;
+        } else if (pose.name === "attack" && pose.follow) {
+          const u = pose.frame / Math.max(1, pose.frames - 1);
+          shift = rig.faceSign * px(10) * Math.sin(u * Math.PI);
+        }
+        rig.sprite.position.set(shift, 0, 0);
+        if (new URLSearchParams(location.search).get("proof") === "1") {
+          const book = window.__poses || (window.__poses = {});
+          book[rig.id] = { frame: pose.frame, row: pose.row, name: pose.name };
+          if (rig.id !== "knight" && rig.id !== "noah" && rig.id !== "lot" && rig.id !== "abram") {
+            const foes = window.__foes || (window.__foes = {});
+            foes[rig.group.uuid] = { id: rig.id, frame: pose.frame, row: pose.row, name: pose.name };
+          }
+        }
         const tint = rig.sprite.material.color;
         if (pose.name === "hit") tint.setRGB(1, pose.frame % 2 === 0 ? 0.45 : 0.85, pose.frame % 2 === 0 ? 0.45 : 0.85);
         else if (tint.r !== 1 || tint.g !== 1 || tint.b !== 1) tint.setRGB(1, 1, 1);
@@ -385,7 +470,12 @@ export function createCanvasArt(level) {
         if (!spec) continue;
         const image = await loadImage(sheetUrl(level, spec.file));
         if (!image) continue;
-        bg[name] = { image, parallax: spec.parallax == null ? 0.4 : spec.parallax, lift: spec.lift || 0 };
+        bg[name] = {
+          image: name === "front" ? featherEdge(image) : image,
+          parallax: spec.parallax == null ? 0.4 : spec.parallax,
+          lift: spec.lift || 0,
+          drop: name === "front" ? 0.045 : 0
+        };
       }
     }
     ready = images.size > 0 || Object.keys(bg).length > 0;
@@ -432,10 +522,10 @@ export function createCanvasArt(level) {
         const drawW = size.w * (drawH / size.h);
         const shift = -(scroll || 0) * layer.parallax;
         const start = ((shift % drawW) + drawW) % drawW - drawW;
-        const drop = (layer.lift || 0) * h;
+        const drop = ((layer.lift || 0) + (layer.drop || 0)) * h;
         for (let x = start; x < w; x += drawW) {
           ctx.drawImage(img, x, drop, drawW, drawH);
-          if (drop > 0) ctx.drawImage(img, x, drop - drawH, drawW, drawH);
+          if (drop > 0 && !layer.drop) ctx.drawImage(img, x, drop - drawH, drawW, drawH);
         }
       }
       return true;

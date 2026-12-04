@@ -311,7 +311,7 @@ export function drawSpiritRig(ctx, actor, now, opts) {
     glow.addColorStop(1, "rgba(186, 120, 255, 0)");
     ctx.fillStyle = glow;
     ctx.beginPath();
-    ctx.arc(0, -drawH * 0.45, drawW * 0.72, 0, Math.PI * 2);
+    ctx.arc(0, -drawH * 0.62, drawH * 0.28, 0, Math.PI * 2);
     ctx.fill();
   }
   if (recoil > 0.2) ctx.filter = "brightness(" + (1.4 + recoil * 3.2) + ")";
@@ -386,7 +386,8 @@ export function drawDanielRig(ctx, now) {
   const flinch = !won && g.hurt > 0 ? Math.min(1, g.hurt) : 0;
   const drawH = 78 + rise * 22;
   ctx.save();
-  ctx.translate(g.viewCx, g.viewCy + 46 - rise * 18 + breath * 2.2);
+  const foot = (g.floorY || g.viewCy + 78) - 16;
+  ctx.translate(g.viewCx, foot - rise * 18 + breath * 2.2);
   ctx.fillStyle = "rgba(40, 22, 8, 0.32)";
   ctx.beginPath();
   ctx.ellipse(0, -2, 26, 7, 0, 0, Math.PI * 2);

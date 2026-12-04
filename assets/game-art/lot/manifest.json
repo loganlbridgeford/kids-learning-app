@@ -4,16 +4,23 @@
     "back": {
       "parallax": 0.12,
       "lift": 0.06,
+      "focus": 0.1,
+      "bias": 0.16,
       "file": "back.webp"
     },
     "middle": {
       "parallax": 0.38,
       "lift": 0.06,
+      "focus": 0.1,
+      "bias": 0.16,
+      "hot": { "x": 0.623, "y": 0.67 },
       "file": "middle.webp"
     },
     "front": {
       "parallax": 0.7,
       "lift": 0.06,
+      "focus": 0.1,
+      "bias": 0.16,
       "file": "front.webp"
     }
   },
