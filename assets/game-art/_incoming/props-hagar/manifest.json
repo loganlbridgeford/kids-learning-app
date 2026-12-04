@@ -1,0 +1,33 @@
+{
+ "_draft": "Clip Studio props for hagar, QC'd Dec 4 2026. DRAFT in _incoming/props-hagar; decode each *.webp.b64 beside the manifest before use. Source scale is 200 px = 1 m. worldWidth/worldHeight use the game scale (knight head top 361 px = 1.46). Hagar's leather water skin. Anchor is the neck top for hip carry, not the ground.",
+ "level": "hagar",
+ "px_per_metre": 200,
+ "props": {
+  "water_skin": {
+   "file": "water_skin.webp",
+   "anchor": "strap/neck top (carried, not a ground plant)",
+   "anchor_px": [
+    15.5,
+    0
+   ],
+   "size_px": [
+    32,
+    47
+   ],
+   "bbox_px": [
+    1,
+    0,
+    30,
+    45
+   ],
+   "worldWidth": 0.121,
+   "worldHeight": 0.186,
+   "source_m": [
+    0.15,
+    0.23
+   ],
+   "px_per_metre": 200,
+   "pixelHeight": 15
+  }
+ }
+}
