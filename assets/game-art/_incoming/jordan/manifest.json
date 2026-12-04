@@ -1,0 +1,180 @@
+{
+ "_draft": "Clip Studio 12 Jordan v4, QC'd Dec 4 2026 (3:59 AM drop). DRAFT in _incoming/jordan; decode each *.webp.b64 beside the manifest before use. Actors: priesta (young priest, open-palm blessing as the attack row), priestb (elder priest, same blessing; walk/idle hands are raised at the chest as if steadying a pole). All rig v4. Props: ark_covered_on_poles (the carry prop \u2014 gold poles run through at shoulder height, Josh 3; not a cart) and ark_covered_box (set down, no poles). Both are pixel-identical to the already-pushed props-jordan pack; included so the level is self-contained. Background: sunrise sky-only back (no land); mid is the dry cracked riverbed, the standing water wall and Jericho, with priests, ark, travellers and sheep removed (pink key spill cleaned); front is riverbank rocks and reeds at both bottom corners. replace:true so paintReplace paints these layers onto /jordan/. Layer geometry copied from the noah-v3 draft: re-tune. Clip Studio parallax is 0.25 / 1.0 / 1.35. worldHeight/pixelHeight use knight head top 361 px = 1.46 / 118 px. Walk stride = move_speed_px_per_frame x 8 x (1.46/361). Small mid islands along the wave crest are foam/spray droplets, not leftover people or props.",
+ "replace": true,
+ "level": "/jordan/",
+ "px_per_metre": 200,
+ "source_size": [
+  4560,
+  2160
+ ],
+ "backgrounds": {
+  "back": {
+   "file": "back.webp",
+   "parallax": 0.15,
+   "depth": 18,
+   "y": 6,
+   "width": 48,
+   "height": 22.7
+  },
+  "middle": {
+   "file": "middle.webp",
+   "parallax": 0.45,
+   "depth": 11,
+   "y": 3.2,
+   "width": 36,
+   "height": 17.05
+  },
+  "front": {
+   "file": "front.webp",
+   "parallax": 0.82,
+   "depth": 6,
+   "y": 1.4,
+   "width": 28,
+   "height": 13.26
+  }
+ },
+ "actors": {
+  "priesta": {
+   "file": "priesta_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.496,
+   "pixelHeight": 121,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    284,
+    370
+   ],
+   "anchor_in_cell": [
+    142,
+    362
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.566
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "priestb": {
+   "file": "priestb_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.464,
+   "pixelHeight": 118,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    272,
+    362
+   ],
+   "anchor_in_cell": [
+    136,
+    354
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.539
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ },
+ "props": {
+  "ark_covered_on_poles": {
+   "file": "ark_covered_on_poles.webp",
+   "anchor": "feet of the Ark (bottom centre)",
+   "anchor_px": [
+    369.5,
+    202
+   ],
+   "size_px": [
+    740,
+    206
+   ],
+   "bbox_px": [
+    1,
+    2,
+    738,
+    202
+   ],
+   "worldWidth": 2.985,
+   "worldHeight": 0.813,
+   "source_m": [
+    3.69,
+    1.005
+   ],
+   "px_per_metre": 200,
+   "pixelHeight": 66
+  },
+  "ark_covered_box": {
+   "file": "ark_covered_box.webp",
+   "anchor": "feet of the Ark (bottom centre)",
+   "anchor_px": [
+    178.0,
+    202
+   ],
+   "size_px": [
+    357,
+    205
+   ],
+   "bbox_px": [
+    2,
+    2,
+    354,
+    202
+   ],
+   "worldWidth": 1.428,
+   "worldHeight": 0.813,
+   "source_m": [
+    1.765,
+    1.005
+   ],
+   "px_per_metre": 200,
+   "pixelHeight": 66
+  }
+ }
+}
