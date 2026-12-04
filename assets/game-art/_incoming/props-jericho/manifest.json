@@ -1,0 +1,33 @@
+{
+ "_draft": "Clip Studio props for 13-jericho, QC'd Dec 4 2026. DRAFT in _incoming/props-jericho; decode each *.webp.b64 beside the manifest before use. Source scale is 200 px = 1 m. worldWidth/worldHeight use the game scale (knight head top 361 px = 1.46). Covered Ark with carrying poles. Pixel-identical to the Jordan poles sprite.",
+ "level": "13-jericho",
+ "px_per_metre": 200,
+ "props": {
+  "ark_covered_on_poles": {
+   "file": "ark_covered_on_poles.webp",
+   "anchor": "feet of the Ark (bottom centre)",
+   "anchor_px": [
+    369.5,
+    202
+   ],
+   "size_px": [
+    740,
+    206
+   ],
+   "bbox_px": [
+    1,
+    2,
+    738,
+    202
+   ],
+   "worldWidth": 2.985,
+   "worldHeight": 0.813,
+   "source_m": [
+    3.69,
+    1.005
+   ],
+   "px_per_metre": 200,
+   "pixelHeight": 66
+  }
+ }
+}
