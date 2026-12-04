@@ -1,0 +1,52 @@
+{
+ "_draft": "Clip Studio 08 Red Sea v4c chariot, QC'd Dec 4 2026 (4:50 AM drop). DRAFT in _incoming/redsea_v4c; decode each *.webp.b64 beside the manifest before use. This folder contains ONLY the chariot loader (idle/trot/charge/hit rows; only the trot and charge rows changed vs v4: wheels spin, horses step, driver steady). Cell [1184,540] / anchor [592,524] unchanged, so worldHeight 2.184 / pixelHeight 177 are unchanged. Do not replace the background, Moses, father, mother or girl from this folder (not included). replace:true so paintReplace can swap only the chariot on /redsea/. Charge row has stride (no windup), trot fps 10, charge fps 12 loop false.",
+ "replace": true,
+ "level": "/redsea/",
+ "px_per_metre": 200,
+ "actors": {
+  "chariot": {
+   "file": "chariot_loader.webp",
+   "facing": "right",
+   "worldHeight": 2.184,
+   "pixelHeight": 177,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    1184,
+    540
+   ],
+   "anchor_in_cell": [
+    592,
+    524
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 10.0,
+     "loop": true,
+     "stride": 0.676
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.0,
+     "loop": false,
+     "stride": 1.025
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ }
+}
