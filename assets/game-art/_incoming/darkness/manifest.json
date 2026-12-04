@@ -1,0 +1,170 @@
+{
+ "_draft": "Clip Studio 07 Darkness v4, QC'd Dec 4 2026 (3:24 AM drop). DRAFT in _incoming/darkness; decode each *.webp.b64 beside the manifest before use. Actors: father (raises an oil lamp as the attack row), mother (gathers/shields), child (points). All rig v4. Background: back is the distant town, palms and night sky continued below by a painted dark mist plate (no silhouettes); mid is the lamp-lit path pool with a purple mist rim; front is two dark boulder clusters at the bottom corners. replace:true so paintReplace paints these layers onto /darkness/. Layer geometry copied from the noah-v3 draft: re-tune. Clip Studio parallax is 0.25 / 1.0 / 1.35. worldHeight/pixelHeight use knight head top 361 px = 1.46 / 118 px. Walk stride = move_speed_px_per_frame x 8 x (1.46/361). Known nits accepted: 16 leftover #FF0000 pixels on the inner edges of the front boulder clusters (left cluster around x1070-1133 y1991-2156, right around x3565-3586 y2107-2148). They are 1-2 px each and sit at the very bottom of the plate.",
+ "replace": true,
+ "level": "/darkness/",
+ "px_per_metre": 200,
+ "source_size": [
+  4560,
+  2160
+ ],
+ "backgrounds": {
+  "back": {
+   "file": "back.webp",
+   "parallax": 0.15,
+   "depth": 18,
+   "y": 6,
+   "width": 48,
+   "height": 22.7
+  },
+  "middle": {
+   "file": "middle.webp",
+   "parallax": 0.45,
+   "depth": 11,
+   "y": 3.2,
+   "width": 36,
+   "height": 17.05
+  },
+  "front": {
+   "file": "front.webp",
+   "parallax": 0.82,
+   "depth": 6,
+   "y": 1.4,
+   "width": 28,
+   "height": 13.26
+  }
+ },
+ "actors": {
+  "father": {
+   "file": "father_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.521,
+   "pixelHeight": 123,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    318,
+    376
+   ],
+   "anchor_in_cell": [
+    159,
+    368
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.742
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "mother": {
+   "file": "mother_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.371,
+   "pixelHeight": 111,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    200,
+    339
+   ],
+   "anchor_in_cell": [
+    100,
+    332
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.742
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "child": {
+   "file": "child_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.027,
+   "pixelHeight": 83,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    180,
+    254
+   ],
+   "anchor_in_cell": [
+    90,
+    247
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.335
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ }
+}
