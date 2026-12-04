@@ -1332,12 +1332,9 @@ function updatePride(dt) {
     pride.facing = Math.atan2(knightPos.x - pride.pos.x, knightPos.z - pride.pos.z);
   }
   if (pride.phase === "move") {
-    const orbit = Math.atan2(pride.pos.x - knightPos.x, pride.pos.z - knightPos.z) + dt * 0.7;
-    const tx = knightPos.x + Math.sin(orbit) * 3.6;
-    const tz = knightPos.z + Math.cos(orbit) * 3.6;
-    pride.pos.x += (tx - pride.pos.x) * Math.min(1, dt * 1.6);
-    pride.pos.z += (tz - pride.pos.z) * Math.min(1, dt * 1.6);
-    keepPrideRing();
+    const step = Math.sin(performance.now() / 480) * 0.32;
+    pride.pos.x = knightPos.x - 1.15 + step;
+    pride.pos.z = knightPos.z;
     if (pride.timer <= 0) {
       pride.phase = "telegraph";
       pride.timer = 1.05;
@@ -1987,7 +1984,7 @@ const stage = createSideStage(THREE, {
       x: 0.7 + ((march * 0.28 + index * 0.62) % 2.1),
       z: -0.4 + Math.sin(march * 0.8 + index) * 0.08,
       y: 0
-    })).concat([{ group: joshua, x: -1.85, z: 0.2, y: 0 }]);
+    })).concat([{ group: joshua, x: 1.9, z: -0.85, y: 0 }]);
   },
   props: () => [{ group: ark, x: 1.55, z: 0.55, y: 0 }],
   painted: {
