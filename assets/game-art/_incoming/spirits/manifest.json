@@ -1,0 +1,272 @@
+{
+ "_draft": "Clip Studio shared spirits, QC'd Dec 4 2026 (4:50 AM drop). DRAFT in _incoming/spirits; decode each *.webp.b64 beside the manifest before use. NOT in this folder: the fiery serpent wisp (snake) is withheld because its rear_strike frames 2, 3 and 6 are headless (neck cut flat at the top of the cell). No background: these actors drop into any level. Actors: fear (Spirit of Fear boss, 3.0 m, claw attack), wisp (dart), archer (shoot), sword (slash), spear (thrust), club (smash). All hover actors: they float ~2-14 px above the ground line by design. Soft smoky edges are un-matted; QC'd on dark night, Red Sea sand and Amalek sunset/desert with no dark or white halo. Fear and the others carry many tiny detached smoke/ember specks (not one connected body as the README says); they read as smoke and are accepted. wisp has a faint pale smoke patch behind the head on idle/walk/dart/hit frames (accepted nit). worldHeight/pixelHeight use knight head top 361 px = 1.46 / 118 px. Walk stride = move_speed_px_per_frame x 8 x (1.46/361). Sword attack fps 10.67.",
+ "replace": false,
+ "level": "shared",
+ "px_per_metre": 200,
+ "actors": {
+  "fear": {
+   "file": "fear_loader.webp",
+   "facing": "right",
+   "worldHeight": 2.528,
+   "pixelHeight": 204,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    638,
+    625
+   ],
+   "anchor_in_cell": [
+    319,
+    618
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.271
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "wisp": {
+   "file": "wisp_loader.webp",
+   "facing": "right",
+   "worldHeight": 0.728,
+   "pixelHeight": 59,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    240,
+    180
+   ],
+   "anchor_in_cell": [
+    120,
+    173
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.103
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "archer": {
+   "file": "archer_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.63,
+   "pixelHeight": 132,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    450,
+    403
+   ],
+   "anchor_in_cell": [
+    225,
+    396
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.181
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "sword": {
+   "file": "sword_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.626,
+   "pixelHeight": 131,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    416,
+    402
+   ],
+   "anchor_in_cell": [
+    208,
+    394
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.166
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 10.67,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "spear": {
+   "file": "spear_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.788,
+   "pixelHeight": 144,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    432,
+    442
+   ],
+   "anchor_in_cell": [
+    216,
+    435
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.18
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "club": {
+   "file": "club_loader.webp",
+   "facing": "right",
+   "worldHeight": 2.148,
+   "pixelHeight": 174,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    474,
+    531
+   ],
+   "anchor_in_cell": [
+    237,
+    523
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.665
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ }
+}
