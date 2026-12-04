@@ -396,15 +396,7 @@ function hudClear() {
 }
 
 function playShift() {
-  const rect = canvas.getBoundingClientRect();
-  const windowBottom = hudClear() + 40;
-  let highest = game.ky - 128;
-  if (game.archer) highest = Math.min(highest, game.archer.y - 92);
-  for (const s of game.spirits) highest = Math.min(highest, s.y - 92);
-  const want = windowBottom + 12 - highest;
-  const lowest = view.cy + 76;
-  const maxShift = Math.max(0, rect.height - 8 - lowest);
-  return Math.max(0, Math.min(want, maxShift));
+  return 0;
 }
 
 function paintSprite(g, img, x, y, height, flip) {
@@ -512,8 +504,23 @@ game.tune = {
 };
 window.game = game;
 
-function floorY() {
-  return view.cy + 78;
+function denLayout() {
+  const h = Math.max(1, view.h);
+  const hud = hudClear();
+  const lionY = Math.round(Math.max(hud + 148, h * 0.56));
+  const danielY = Math.round(lionY + Math.max(72, h * 0.12));
+  const laneTop = Math.round(danielY + Math.max(96, h * 0.14));
+  const laneBottom = Math.round(h - 16);
+  const windowY = Math.round(Math.max(28, hud + 16));
+  game.floorY = danielY + 16;
+  game.danielY = danielY;
+  game.lionY = lionY;
+  return { lionY, danielY, laneTop, laneBottom, windowY };
+}
+
+function laneY(y) {
+  const lay = denLayout();
+  return Math.max(lay.laneTop, Math.min(lay.laneBottom, y));
 }
 
 function unitPx() {
@@ -694,8 +701,9 @@ function startFight() {
   game.facing = -Math.PI / 2;
   game.moving = false;
   game.thrust = 0;
-  game.kx = view.cx - 36;
-  game.ky = floorY();
+  const lay = denLayout();
+  game.kx = view.cx;
+  game.ky = lay.laneBottom - 10;
   syncReach();
   game.blade = 36;
   game.slash = null;
@@ -734,11 +742,14 @@ function edgeDist(angle) {
 }
 
 function placeWisp(w) {
+  const lay = denLayout();
   const hx = Math.cos(w.heading);
+  const span = w.span || edgeDist(w.heading);
+  const travel = 1 - Math.min(1, w.base / span);
   w.x = view.cx + hx * w.base;
-  w.y = floorY() + Math.sin(w.heading) * 14;
-  w.dist = Math.hypot(w.x - view.cx, w.y - view.cy);
-  w.angle = Math.atan2(w.y - view.cy, w.x - view.cx);
+  w.y = lay.laneTop + (lay.danielY - lay.laneTop) * travel;
+  w.dist = Math.hypot(w.x - view.cx, w.y - lay.danielY);
+  w.angle = Math.atan2(lay.danielY - w.y, view.cx - w.x);
 }
 
 function watchPace() {
@@ -769,6 +780,7 @@ function spawnWisp() {
     y: 0,
     dist,
     angle: heading,
+    span: dist,
   };
   placeWisp(w);
   game.wisps.push(w);
@@ -799,7 +811,12 @@ function spawnWave(wave) {
     const t = count === 1 ? 0.5 : i / (count - 1);
     const ang = center - arc / 2 + t * arc;
     const side = i % 2 === 0 ? -1 : 1;
-    const at = { x: view.cx + side * (view.w * 0.42), y: floorY() + (i - 1) * 16 };
+    const lay = denLayout();
+    const fromWindow = i % 2 === 1;
+    const laneSlot = lay.laneTop + ((i % 3) / 2) * (lay.laneBottom - lay.laneTop);
+    const at = fromWindow
+      ? { x: view.cx + side * view.w * 0.22, y: lay.windowY + 8 }
+      : { x: side < 0 ? 26 : view.w - 26, y: laneSlot };
     const weapon = weapons[(i + wave - 1) % weapons.length];
     game.spirits.push({
       id: game.nextId++,
@@ -807,6 +824,8 @@ function spawnWave(wave) {
       reach: weapon.reach,
       x: at.x,
       y: at.y,
+      laneY: laneSlot,
+      dropping: fromWindow,
       facing: Math.atan2(view.cy - at.y, view.cx - at.x),
       windup: 0,
       swing: 0,
@@ -819,9 +838,10 @@ function spawnWave(wave) {
       hits: weapon.kind === "sword" ? SWORD_HITS : 1,
     });
   }
+  const lay = denLayout();
   game.archer = {
-    x: view.w - 36,
-    y: floorY() - 10,
+    x: view.w - 30,
+    y: (lay.laneTop + lay.laneBottom) / 2,
     windup: LEVEL.archerWindupSec,
     cool: 0,
   };
@@ -903,9 +923,15 @@ function moveSpirits(dt) {
     const busy = s.windup > 0 || s.swing > 0;
     if (!busy) s.facing = Math.atan2(dy, dx);
     const reach = spiritReach(s);
-    if (!busy && dist > reach * 0.92) {
+    if (s.dropping) {
+      const edge = s.x < view.cx ? view.w * 0.16 : view.w * 0.84;
+      s.y += (s.laneY - s.y) * Math.min(1, dt * 1.7);
+      s.x += (edge - s.x) * Math.min(1, dt * 0.8);
+      if (Math.abs(s.y - s.laneY) < 8) s.dropping = false;
+    } else if (!busy && dist > reach * 0.92) {
       s.x += (dx / dist) * speed * (proof ? 0.35 : 1) * dt;
-      s.y += ((floorY() + ((s.id % 3) - 1) * 14) - s.y) * Math.min(1, dt * 4);
+      const want = laneY(game.ky + ((s.id % 3) - 1) * 10);
+      s.y += (want - s.y) * Math.min(1, dt * 4);
     } else if (!busy) {
       s.windup = LEVEL.meleeWindupSec;
       s.struck = false;
@@ -940,9 +966,10 @@ function moveArcher(dt) {
   const a = game.archer;
   if (!a) return;
   if (game.arrow) {
-    const step = 14 * unitPx() * dt;
+    const step = (proof ? 5 : 14) * unitPx() * dt;
+    const targetY = game.danielY || view.cy;
     const dx = view.cx - game.arrow.x;
-    const dy = view.cy - game.arrow.y;
+    const dy = targetY - game.arrow.y;
     const dist = Math.hypot(dx, dy) || 1;
     game.arrow.x += (dx / dist) * step;
     game.arrow.y += (dy / dist) * step;
@@ -953,8 +980,8 @@ function moveArcher(dt) {
       toast("Shield held");
       game.arrow = null;
       a.cool = 2.4;
-    } else if (Math.hypot(game.arrow.x - view.cx, game.arrow.y - view.cy) < view.hurt) {
-      if (!(proof && game.elapsed < 11)) {
+    } else if (Math.hypot(game.arrow.x - view.cx, game.arrow.y - (game.danielY || view.cy)) < view.hurt) {
+      if (!(proof && game.elapsed < 16)) {
         game.hp = Math.max(0, game.hp - ARROW_HURT);
         game.hurt = 1;
         toast("An arrow got through");
@@ -1221,25 +1248,25 @@ function onViewCancel(e) {
 
 function clampKnight() {
   const m = KNIGHT_MARGIN;
+  const lay = denLayout();
   game.kx = Math.max(m, Math.min(view.w - m, game.kx));
-  game.ky = Math.max(m, Math.min(view.h - m, game.ky));
+  game.ky = laneY(game.ky);
   const dx = game.kx - view.cx;
-  const dy = game.ky - view.cy;
+  const dy = game.ky - lay.danielY;
   const dist = Math.hypot(dx, dy);
   if (dist >= DANIEL_GAP) return;
   const nx = dist > 0.001 ? dx / dist : 0;
-  const ny = dist > 0.001 ? dy / dist : -1;
+  const ny = dist > 0.001 ? dy / dist : 1;
   game.kx = view.cx + nx * DANIEL_GAP;
-  game.ky = view.cy + ny * DANIEL_GAP;
+  game.ky = laneY(lay.danielY + ny * DANIEL_GAP);
 }
 
 function moveKnight(dt) {
   if (!game.moving || game.thrust <= 0) return;
   const speed = game.paceKnight * game.thrust;
   game.kx += Math.cos(game.facing) * speed * dt;
-  game.ky = floorY();
+  game.ky += Math.sin(game.facing) * speed * dt;
   clampKnight();
-  game.ky = floorY();
 }
 
 function moveWisps(dt) {
@@ -1249,7 +1276,7 @@ function moveWisps(dt) {
     else w.base -= game.paceShadow * dt;
     placeWisp(w);
     if (w.dist < view.hurt) {
-      if (!(proof && game.elapsed < 11)) {
+      if (!(proof && game.elapsed < 16)) {
         game.hp = Math.max(0, game.hp - 34);
         game.hurt = 1;
         toast("Got through");
@@ -1367,7 +1394,7 @@ function update(dt, now) {
   decayFx(dt);
   knightHp.tick(dt);
   syncHud();
-  if (proof && game.elapsed < 11) {
+  if (proof && game.elapsed < 16) {
     if (game.hp < 46) game.hp = 46;
     if (knightHp.hp < 40) knightHp.hp = 40;
     game.knightDown = false;
@@ -1495,7 +1522,11 @@ function drawDen() {
     ctx.fillStyle = "#5a4a3a";
     ctx.fillRect(0, top, w, h - top + 20);
   }
-  ctx.fillStyle = "rgba(6, 10, 22, 0.9)";
+  const night = ctx.createLinearGradient(0, top, 0, h);
+  night.addColorStop(0, "rgba(6, 10, 22, 0.94)");
+  night.addColorStop(0.4, "rgba(6, 10, 22, 0.9)");
+  night.addColorStop(1, "rgba(8, 12, 24, 0.74)");
+  ctx.fillStyle = night;
   ctx.fillRect(0, top, w, h - top + 20);
   ctx.save();
   ctx.globalCompositeOperation = "color";
@@ -1521,7 +1552,8 @@ function drawDen() {
   moon.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = moon;
   ctx.fillRect(0, top, w, h - top + 8);
-  const pool = ctx.createRadialGradient(view.cx, view.cy + 48, 6, view.cx, view.cy + 52, 78);
+  const lay = denLayout();
+  const pool = ctx.createRadialGradient(view.cx, lay.danielY, 8, view.cx, lay.laneTop, Math.max(view.w, view.h) * 0.42);
   pool.addColorStop(0, "rgba(255, 214, 160, " + (0.28 * flick) + ")");
   pool.addColorStop(0.55, "rgba(180, 140, 80, 0.08)");
   pool.addColorStop(1, "rgba(0,0,0,0)");
@@ -1549,15 +1581,15 @@ function drawDen() {
   ctx.globalAlpha = 1;
   ctx.fillStyle = "rgba(186, 206, 232, 0.28)";
   ctx.fillRect(winX - 8, winY + winH + 4, winW + 16, 3);
-  const shaft = ctx.createLinearGradient(view.cx, winY + winH, view.cx, view.cy + 20);
+  const shaft = ctx.createLinearGradient(view.cx, winY + winH, view.cx, denLayout().danielY);
   shaft.addColorStop(0, "rgba(186, 210, 240, " + (0.16 * flick) + ")");
   shaft.addColorStop(1, "rgba(120, 150, 190, 0)");
   ctx.fillStyle = shaft;
   ctx.beginPath();
   ctx.moveTo(view.cx - 14, winY + winH);
   ctx.lineTo(view.cx + 14, winY + winH);
-  ctx.lineTo(view.cx + 48, view.cy + 10);
-  ctx.lineTo(view.cx - 48, view.cy + 10);
+  ctx.lineTo(view.cx + 70, denLayout().danielY);
+  ctx.lineTo(view.cx - 70, denLayout().danielY);
   ctx.closePath();
   ctx.fill();
 }
@@ -1681,7 +1713,7 @@ function drawLion(x, y, side, now, g, cellH) {
 }
 
 function drawGuard(now) {
-  if (denArt.paintActor(ctx, "knight", game.kx, game.ky, 150, "knight")) return;
+  if (denArt.paintActor(ctx, "knight", game.kx, game.ky, 128, "knight")) return;
   if (drawKnightRig(ctx, now)) return;
   const bob = Math.sin(now / 280) * 1.6 + (game.moving ? Math.sin(now / 120) * 2.2 : 0);
   const pose = knightPose();
@@ -2053,7 +2085,7 @@ function drawShadowBody(kind, hot) {
 }
 
 function drawSpirit(s, now) {
-  if (drawSpiritRig(ctx, s, now, { dt: 0.016, scale: 0.82 })) return;
+  if (drawSpiritRig(ctx, s, now, { dt: 0.016, scale: 0.74 })) return;
   const bob = Math.sin(now / 280 + s.phase) * 1.8;
   const swing = s.swing > 0;
   ctx.save();
@@ -2083,7 +2115,7 @@ function drawSpirit(s, now) {
 
 function drawArcher(a) {
   if (!a.kind) a.kind = "archer";
-  if (drawSpiritRig(ctx, a, performance.now(), { dt: 0.016, scale: 0.82 })) return;
+  if (drawSpiritRig(ctx, a, performance.now(), { dt: 0.016, scale: 0.74 })) return;
   const ang = Math.atan2(view.cy - a.y, view.cx - a.x);
   const winding = a.windup > 0;
   const breath = Math.sin(performance.now() / 400) * 0.8;
@@ -2180,11 +2212,11 @@ function drawFight(now) {
   ctx.save();
   ctx.translate(mag > 0 ? Math.sin(now * 0.08) * mag : 0, (mag > 0 ? Math.cos(now * 0.11) * mag : 0) + shift);
   drawDen();
-  const spread = Math.min(108, view.w * 0.27);
+  const lay = denLayout();
   const actors = [
-    { y: floorY(), draw: () => drawLion(view.cx - spread, floorY(), "left", now) },
-    { y: floorY() - 6, draw: () => drawLion(view.cx + spread, floorY() - 6, "right", now + 500) },
-    { y: floorY() - 18, draw: () => drawDaniel(now) },
+    { y: lay.lionY, draw: () => drawLion(view.w * 0.14, lay.lionY, "left", now, null, 100) },
+    { y: lay.lionY + 10, draw: () => drawLion(view.w * 0.86, lay.lionY + 10, "right", now + 500, null, 90) },
+    { y: lay.danielY, draw: () => drawDaniel(now) },
   ];
   for (const w of game.wisps) actors.push({ y: w.y, draw: () => drawWisp(w, now) });
   if (game.archer) actors.push({ y: game.archer.y, draw: () => drawArcher(game.archer) });
