@@ -303,7 +303,8 @@ export function createSideStage(THREE, opts) {
             mesh.userData.skirtKeep = keep;
             if (mesh.userData.metres) mesh.userData.metres /= keep;
           }
-          attachGroundSkirt(mesh, tex, layer.skirtColor);
+          attachGroundSkirt(mesh, tex, layer.skirtColor, layer.groundPaint);
+          if (layer.groundPaint === "torch") mesh.userData.skirtOverlap = 0.95;
         }
       });
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -425,7 +426,102 @@ export function createSideStage(THREE, opts) {
     return image.height / canvas.height;
   }
 
-  function attachGroundSkirt(host, texture, skirtColor) {
+  function paintTorchGround(source) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 512;
+    const ctx = canvas.getContext("2d");
+    let base = [42, 36, 22];
+    if (source && source.width) {
+      const sample = document.createElement("canvas");
+      sample.width = 8;
+      sample.height = 8;
+      const read = sample.getContext("2d", { willReadFrequently: true });
+      read.drawImage(source, 0, source.height - 24, source.width, 24, 0, 0, 8, 8);
+      const data = read.getImageData(0, 0, 8, 8).data;
+      let red = 0;
+      let green = 0;
+      let blue = 0;
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] < 200) continue;
+        red += data[i];
+        green += data[i + 1];
+        blue += data[i + 2];
+        count += 1;
+      }
+      if (count) base = [red / count, green / count, blue / count];
+    }
+    const wash = ctx.createLinearGradient(0, 0, 1024, 0);
+    wash.addColorStop(0, "rgb(" + Math.round(base[0] + 38) + "," + Math.round(base[1] + 18) + "," + Math.round(base[2] + 4) + ")");
+    wash.addColorStop(0.42, "rgb(" + Math.round(base[0] + 8) + "," + Math.round(base[1] + 6) + "," + Math.round(base[2]) + ")");
+    wash.addColorStop(1, "rgb(" + Math.round(base[0] * 0.72) + "," + Math.round(base[1] * 0.8) + "," + Math.round(base[2] * 0.7) + ")");
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, 1024, 512);
+    for (let i = 0; i < 520; i++) {
+      const x = (i * 97) % 1024;
+      const y = (i * 53) % 512;
+      const warm = x < 460;
+      ctx.fillStyle = warm
+        ? "rgba(" + (78 + (i % 24)) + "," + (52 + (i % 16)) + ",22,0.35)"
+        : "rgba(" + (28 + (i % 14)) + "," + (36 + (i % 12)) + ",18,0.4)";
+      ctx.beginPath();
+      ctx.ellipse(x, y, 16 + (i % 36), 7 + (i % 12), (i % 6) * 0.25, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.lineWidth = 1.6;
+    for (let i = 0; i < 860; i++) {
+      const x = (i * 41) % 1024;
+      const y = 28 + (i * 17) % 470;
+      ctx.strokeStyle = x < 420 ? (i % 3 ? "#6a5834" : "#3f4a2c") : (i % 2 ? "#314028" : "#24301c");
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(x + (i % 5) - 2, y - 8, x + (i % 7) - 3, y - 14);
+      ctx.stroke();
+    }
+    for (let i = 0; i < 54; i++) {
+      const x = (i * 73 + 20) % 1024;
+      const y = 48 + (i * 61) % 430;
+      ctx.fillStyle = i % 2 ? "#5a4a38" : "#2a241c";
+      ctx.beginPath();
+      ctx.ellipse(x, y, 6 + (i % 9), 3 + (i % 4), 0.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    const img = ctx.getImageData(0, 0, 1024, 512);
+    const edgeAt = (x) => 28 + 18 * Math.sin(x * 0.028) + 11 * Math.sin(x * 0.081) + 7 * Math.sin(x * 0.19);
+    for (let x = 0; x < 1024; x++) {
+      const wave = edgeAt(x);
+      for (let y = 0; y < 140; y++) {
+        const keep = y < wave - 8 ? 0 : y < wave + 10 ? (y - (wave - 8)) / 18 : 1;
+        const i = (y * 1024 + x) * 4 + 3;
+        img.data[i] = Math.round(img.data[i] * Math.max(0, Math.min(1, keep)));
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    for (let i = 0; i < 42; i++) {
+      const x = (i * 24 + 8) % 1024;
+      const wave = edgeAt(x);
+      ctx.strokeStyle = x < 420 ? "#8a7044" : "#4a5a34";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x, wave + 8);
+      ctx.quadraticCurveTo(x - 5, wave - 10, x + 3, wave - 24);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x + 6, wave + 4);
+      ctx.quadraticCurveTo(x + 10, wave - 8, x + 4, wave - 16);
+      ctx.stroke();
+      if (i % 4 === 0) {
+        ctx.fillStyle = x < 420 ? "#6a5840" : "#3a342c";
+        ctx.beginPath();
+        ctx.ellipse(x + 10, wave - 2, 9, 5, 0.35, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    return canvas;
+  }
+
+  function attachGroundSkirt(host, texture, skirtColor, paint) {
     const image = texture.image;
     if (!image || !image.width || host.userData.skirtMesh) return;
     const rows = Math.max(8, Math.round(image.height * 0.015));
@@ -456,7 +552,7 @@ export function createSideStage(THREE, opts) {
       ? "rgb(" + Math.round(red / count) + "," + Math.round(green / count) + "," + Math.round(blue / count) + ")"
       : "#8a6844");
     ctx.fillRect(0, 0, 4, 4);
-    const map = new THREE.CanvasTexture(canvas);
+    const map = new THREE.CanvasTexture(paint === "torch" ? paintTorchGround(image) : canvas);
     map.colorSpace = THREE.SRGBColorSpace;
     map.magFilter = THREE.LinearFilter;
     map.minFilter = THREE.LinearFilter;
@@ -466,7 +562,7 @@ export function createSideStage(THREE, opts) {
       new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide })
     );
     mesh.userData.stage = true;
-    mesh.renderOrder = (host.renderOrder || 0) - 0.5;
+    mesh.renderOrder = paint === "torch" ? (host.renderOrder || 0) + 0.5 : (host.renderOrder || 0) - 0.5;
     mesh.visible = false;
     scene.add(mesh);
     host.userData.skirtMesh = mesh;
@@ -744,7 +840,7 @@ export function createSideStage(THREE, opts) {
             .addScaledVector(plateUp, -viewH * 0.54);
           const gap = hostBottom.clone().sub(viewBottom).dot(plateUp);
           if (gap > 0.02) {
-            const overlap = Math.min(0.16, hostH * 0.025);
+            const overlap = mesh.userData.skirtOverlap || Math.min(0.16, hostH * 0.025);
             const length = gap + overlap;
             skirt.visible = true;
             skirt.scale.set(hostW * 1.04, length, 1);

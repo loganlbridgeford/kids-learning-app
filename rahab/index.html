@@ -365,10 +365,11 @@ house.userData.stage = true;
 house.rotation.y = Math.PI;
 scene.add(house);
 placeProp(THREE, cordHang, "/assets/game-art/rahab/scarlet_cord_6m_v2.webp", {
-  worldWidth: 0.5,
-  worldHeight: 1.85,
-  anchor: [11.5, 4],
-  size: [24, 1199]
+  worldWidth: 0.55,
+  worldHeight: 2.7,
+  anchor: [12, 6],
+  size: [24, 1199],
+  order: 6
 });
 const cordImg = new Image();
 cordImg.src = "/assets/game-art/rahab/scarlet_cord_6m_v2.webp";
@@ -1565,6 +1566,13 @@ const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "rahab", knight, sword: swordGrp, knightHp,
   manifest: fetch("/assets/game-art/rahab/manifest.json").then((res) => res.json()).then((extra) => {
     const cast = sideCastManifest();
+    for (const id of ["rahab", "spya", "spyb"]) {
+      const attack = extra.actors[id] && extra.actors[id].clips && extra.actors[id].clips.attack;
+      if (attack) {
+        attack.loop = true;
+        attack.holdFrame = 3;
+      }
+    }
     Object.assign(cast.actors, extra.actors);
     return cast;
   }),
@@ -1578,24 +1586,24 @@ const stage = createSideStage(THREE, {
   hide: () => [bow, wall, windowHole, cord, house, hut, roof],
   lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
   back: () => {
-    rahab.userData.attacking = false;
-    climber.userData.attacking = false;
-    lookout.userData.attacking = false;
+    rahab.userData.attacking = true;
+    climber.userData.attacking = true;
+    lookout.userData.attacking = true;
     return [
-      { group: rahab, x: 0.55, z: 2.4, y: 0.05 },
-      { group: climber, x: 0.48, z: 1.15, y: 0.15 },
-      { group: lookout, x: 0.62, z: 0.05, y: 0 }
+      { group: rahab, x: 0.98, z: 2.05, y: 0.38 },
+      { group: climber, x: 0.55, z: 1.05, y: 0.12 },
+      { group: lookout, x: 1.05, z: -0.15, y: 0 }
     ];
   },
-  props: () => [{ group: cordHang, x: 0.5, z: 0.7, y: 1.35 }],
+  props: () => [{ group: cordHang, x: 0.22, z: 0.9, y: 1.48 }],
   painted: {
     aspect: 2280 / 1080,
     footFrac: 0.5,
     focusU: 0.34,
-    sand: "#2c2418",
+    sand: "#32281c",
     layers: [
       { url: "/assets/game-art/rahab/back.webp", parallax: 0.25, depth: 16 },
-      { url: "/assets/game-art/rahab/middle.webp", parallax: 0, depth: 8.6, metres: 5.6, focus: 0.28, footFrac: 1.02, cover: true, extend: { left: 0.22, right: 0.22 }, groundSkirt: "flat", skirtColor: "#3c4632" },
+      { url: "/assets/game-art/rahab/middle.webp", parallax: 0, depth: 8.6, metres: 5.6, focus: 0.28, footFrac: 1.02, cover: true, extend: { left: 0.22, right: 0.22 }, groundSkirt: "flat", groundPaint: "torch", skirtColor: "#32281c" },
       { url: "/assets/game-art/rahab/front.webp", parallax: 0.12, depth: 2.5, fit: "width", focus: 0.5, featherBottom: 0.2 }
     ]
   }

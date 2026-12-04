@@ -47,6 +47,10 @@ export function createClipPlayer(clips) {
       else if (attack && name !== "attack" && name !== "hit") play("attack");
 
       const clip = clips[name];
+      if ((name === "attack" || name === "hit") && clip.holdFrame != null) {
+        frame = clip.holdFrame;
+        return;
+      }
       if (name === "attack" || name === "hit") {
         acc += dt;
         const windupFrames = name === "attack" ? (clip.windupFrames || 0) : 0;
@@ -60,6 +64,10 @@ export function createClipPlayer(clips) {
           acc -= spf;
           frame += 1;
           if (frame >= clip.frames) {
+            if (clip.loop) {
+              frame = 0;
+              return;
+            }
             frame = clip.frames - 1;
             finish(distance);
             return;
