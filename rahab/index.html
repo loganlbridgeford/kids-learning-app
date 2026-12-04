@@ -325,16 +325,15 @@ scene.add(cord);
 const cordHang = new THREE.Group();
 cordHang.position.set(0.2, 0, -5.32);
 scene.add(cordHang);
-let cordSprite = null;
-placeProp(THREE, cordHang, "/assets/game-art/rahab/scarlet_cord_6m.webp", {
-  worldWidth: 0.016,
-  worldHeight: 4.841,
-  anchor: [2.5, 0],
-  size: [6, 1200],
+placeProp(THREE, cordHang, "/assets/game-art/rahab/scarlet_cord_6m_v2.webp", {
+  worldWidth: 0.097,
+  worldHeight: 4.849,
+  anchor: [11.5, 4],
+  size: [24, 1199],
   y: 1.62
-}).then((sprite) => { cordSprite = sprite; });
+});
 const cordImg = new Image();
-cordImg.src = "/assets/game-art/rahab/scarlet_cord_6m.webp";
+cordImg.src = "/assets/game-art/rahab/scarlet_cord_6m_v2.webp";
 const woodMat = new THREE.MeshStandardMaterial({ color: 0x6b4428, roughness: 0.86 });
 const leafMat = new THREE.MeshStandardMaterial({ color: 0x2f4a32, roughness: 1 });
 const roofMat = new THREE.MeshStandardMaterial({ color: 0x6e3a32, roughness: 0.9 });
@@ -1449,7 +1448,8 @@ function drawWall(x, ground, h) {
   c2.fillRect(x - 18 * u, ground - 112 * u, 36 * u, 44 * u);
   const top = ground - 68 * u;
   const drop = Math.max(8, top - (ground - 2));
-  const width = Math.max(4, 6 * u);
+  const aspect = cordImg.naturalWidth && cordImg.naturalHeight ? cordImg.naturalWidth / cordImg.naturalHeight : 24 / 1199;
+  const width = Math.max(8, drop * aspect);
   if (cordImg.complete && cordImg.naturalWidth) {
     c2.drawImage(cordImg, x - width / 2, top, width, drop);
   } else {
@@ -1540,7 +1540,6 @@ let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  if (cordSprite) cordSprite.userData.fitScreen(camera, 8);
   if (screen === "fight" || screen === "lose" || screen === "boss" || screen === "bossintro") stage.present(dt);
   levelArt.tick(dt);
   if (screen === "open") {

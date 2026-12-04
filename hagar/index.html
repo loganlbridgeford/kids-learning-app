@@ -1530,7 +1530,18 @@ const stage = createSideStage(THREE, {
   hint: document.getElementById("hint"),
   hide: () => [bow],
   lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
-  back: () => [{ group: hagar }, { group: ishmael }]
+  back: () => [{ group: hagar }, { group: ishmael }],
+  painted: {
+    aspect: 2280 / 1080,
+    footFrac: 0.82,
+    focusU: 0.71,
+    sand: "#ce8436",
+    layers: [
+      { url: "/assets/game-art/hagar/back.webp", parallax: 0.25 },
+      { url: "/assets/game-art/hagar/middle.webp", parallax: 1 },
+      { url: "/assets/game-art/hagar/front.webp", parallax: 1.35 }
+    ]
+  }
 });
 let last = performance.now();
 function frame(now) {

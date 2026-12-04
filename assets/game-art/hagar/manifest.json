@@ -1,0 +1,23 @@
+{
+  "replace": true,
+  "level": "/hagar/",
+  "px_per_metre": 200,
+  "source_size": [4560, 2160],
+  "ground_y_range_px": [1500, 2160],
+  "foot_frac": 0.82,
+  "focus_u": 0.71,
+  "backgrounds": {
+    "back": {
+      "file": "back.webp",
+      "parallax": 0.25
+    },
+    "middle": {
+      "file": "middle.webp",
+      "parallax": 1.0
+    },
+    "front": {
+      "file": "front.webp",
+      "parallax": 1.35
+    }
+  }
+}

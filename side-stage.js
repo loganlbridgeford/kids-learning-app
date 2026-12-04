@@ -154,12 +154,6 @@ function paintPlate(palette) {
     ctx.fillRect(470, 250, 220, 300);
     ctx.fillStyle = "#241c16";
     ctx.fillRect(545, 310, 46, 58);
-    ctx.strokeStyle = "#9a2430";
-    ctx.lineWidth = 8;
-    ctx.beginPath();
-    ctx.moveTo(568, 368);
-    ctx.lineTo(568, 560);
-    ctx.stroke();
   }
   if (spec.reeds) {
     ctx.strokeStyle = "#2f6a3a";
@@ -263,6 +257,38 @@ export function createSideStage(THREE, opts) {
   ground.userData.stage = true;
   ground.renderOrder = -1;
   scene.add(ground);
+
+  const painted = [];
+  let plateOrigin = null;
+  const plateNdc = new THREE.Vector3();
+  const plateLook = new THREE.Vector3();
+  const plateRight = new THREE.Vector3();
+  const plateUp = new THREE.Vector3();
+  const plateAnchor = new THREE.Vector3();
+  if (opts.painted) {
+    backdrop.visible = false;
+    ground.visible = false;
+    scene.background = new THREE.Color(opts.painted.sand || "#ce8436");
+    const loader = new THREE.TextureLoader();
+    opts.painted.layers.forEach((layer, index) => {
+      const tex = loader.load(layer.url);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(1, 1),
+        new THREE.MeshBasicMaterial({
+          map: tex,
+          transparent: true,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        })
+      );
+      mesh.userData.stage = true;
+      mesh.userData.parallax = layer.parallax;
+      mesh.renderOrder = -8 + index;
+      scene.add(mesh);
+      painted.push(mesh);
+    });
+  }
 
   let swept = false;
   const anchors = new Map();
@@ -405,6 +431,39 @@ export function createSideStage(THREE, opts) {
     backdrop.position.set(knightPos.x, viewH * 0.22, knightPos.z + 5.2);
     backdrop.lookAt(camera.position.x, backdrop.position.y, camera.position.z - 1);
     ground.position.set(knightPos.x, 0, knightPos.z + 1.1);
+    if (painted.length) {
+      camera.position.set(knightPos.x, stand.height, knightPos.z - stand.back);
+      camera.lookAt(knightPos.x, 0.95, knightPos.z + 0.35);
+      camera.updateMatrixWorld(true);
+      plateNdc.set(knightPos.x, 0, knightPos.z).project(camera);
+      const ndcX = Math.min(0.4, Math.max(-0.4, plateNdc.x));
+      const ndcY = Math.min(0.15, Math.max(-0.82, plateNdc.y));
+      const aspect = opts.painted.aspect;
+      const footFrac = opts.painted.footFrac;
+      const focusU = opts.painted.focusU;
+      const half = ((camera.fov || 68) * Math.PI / 180) / 2;
+      camera.getWorldDirection(plateLook);
+      plateRight.set(1, 0, 0).applyQuaternion(camera.quaternion);
+      plateUp.set(0, 1, 0).applyQuaternion(camera.quaternion);
+      if (plateOrigin == null) plateOrigin = knightPos.x;
+      const slide = knightPos.x - plateOrigin;
+      painted.forEach((mesh, index) => {
+        const dist = stand.back + 8.4 + (painted.length - 1 - index) * 0.55;
+        const viewH = 2 * dist * Math.tan(half);
+        const viewW = viewH * (camera.aspect || 0.46);
+        const planeH = viewH * (1 - ndcY) / (2 * footFrac);
+        const planeW = planeH * aspect;
+        mesh.scale.set(planeW, planeH, 1);
+        plateAnchor.copy(camera.position).addScaledVector(plateLook, dist);
+        plateAnchor.addScaledVector(plateRight, ndcX * viewW * 0.5);
+        plateAnchor.addScaledVector(plateUp, ndcY * viewH * 0.5);
+        mesh.position.copy(plateAnchor);
+        mesh.position.addScaledVector(plateRight, (0.5 - focusU) * planeW);
+        mesh.position.addScaledVector(plateUp, -(0.5 - footFrac) * planeH);
+        mesh.position.x -= slide * mesh.userData.parallax;
+        mesh.quaternion.copy(camera.quaternion);
+      });
+    }
     if (opts.onPresent) opts.onPresent(dt || 0);
   }
 
