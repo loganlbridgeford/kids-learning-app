@@ -66,16 +66,16 @@
   "wife": {
    "file": "wife_loader.webp",
    "facing": "right",
-   "worldHeight": 1.375,
+   "worldHeight": 1.371,
    "pixelHeight": 111,
    "cols": 8,
    "rows": 4,
    "cell": [
-    198,
-    340
+    202,
+    339
    ],
    "anchor_in_cell": [
-    99,
+    101,
     332
    ],
    "clips": {
@@ -110,13 +110,13 @@
   "elder": {
    "file": "elder_loader.webp",
    "facing": "right",
-   "worldHeight": 1.359,
+   "worldHeight": 1.355,
    "pixelHeight": 110,
    "cols": 8,
    "rows": 4,
    "cell": [
     220,
-    336
+    335
    ],
    "anchor_in_cell": [
     110,
@@ -159,11 +159,11 @@
    "cols": 8,
    "rows": 4,
    "cell": [
-    192,
+    188,
     325
    ],
    "anchor_in_cell": [
-    96,
+    94,
     318
    ],
    "clips": {
