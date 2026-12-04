@@ -15,10 +15,10 @@ Open `http://127.0.0.1:47321/`.
 1. Read the story.
 2. Press **Continue**.
 3. On the call, press **Continue**. The servant stands, then the watch starts.
-4. Hold the stick to move the servant through the den. He stays off Daniel. Swipe a shadow near him to clear it. Hold **Shield** to stop a shadow in front of him. The shield does not remove it.
+4. Drag the stick (or use the arrow keys or WASD) to walk the servant anywhere on the den floor. The view is angled from above, so he can walk up, down, left and right and around Daniel and the lions. Tap **Strike** (or press `J`) to clear a shadow. Hold **Shield** (or `K`) to stop a shadow in front of him. The shield does not remove it.
 5. Keep Daniel's bar above empty until the timer hits `0:00`.
 
-The round lasts 75 seconds. Add `?t=` and a number of seconds to shorten it. `http://127.0.0.1:47321/?t=10` runs a 10 second watch. A missing or invalid `t` stays at 75 seconds.
+The round lasts 75 seconds. Add `?t=` and a number of seconds to shorten it. `http://127.0.0.1:47321/?t=10` runs a 10 second watch. A missing or invalid `t` stays at 75 seconds. Add `practice=1` and foes deal no damage. Add `skip=1` to jump straight to the watch.
 
 ## What the shell keeps fixed
 
