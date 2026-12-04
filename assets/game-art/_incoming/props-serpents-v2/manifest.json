@@ -1,0 +1,33 @@
+{
+ "_draft": "Clip Studio serpents props v2, QC'd Dec 4 2026. DRAFT in _incoming/props-serpents-v2; decode each *.webp.b64 beside the manifest before use. Bronze serpent on a 2.81 m pole planted in a rubble cairn, with a contact shadow. The v1 3 px tip speck is gone; the serpent head is restored. Source scale 200 px = 1 m. worldWidth/worldHeight use knight head top 361 px = 1.46.",
+ "level": "10-serpents",
+ "px_per_metre": 200,
+ "props": {
+  "bronze_serpent_on_pole_v2": {
+   "file": "bronze_serpent_on_pole_v2.webp",
+   "anchor": "ground line under the cairn (bottom centre)",
+   "anchor_px": [
+    56.5,
+    562
+   ],
+   "size_px": [
+    114,
+    563
+   ],
+   "bbox_px": [
+    0,
+    0,
+    113,
+    562
+   ],
+   "worldWidth": 0.461,
+   "worldHeight": 2.277,
+   "source_m": [
+    0.57,
+    2.815
+   ],
+   "px_per_metre": 200,
+   "pixelHeight": 184
+  }
+ }
+}
