@@ -294,7 +294,13 @@ export function createSideStage(THREE, opts) {
             mesh.userData.artSpan = info.artSpan;
           }
         }
-        if (layer.groundSkirt) attachGroundSkirt(mesh, tex);
+        if (layer.groundSkirt) {
+          const keep = extendGround(tex, 1.15);
+          mesh.userData.aspect = tex.image.width / tex.image.height;
+          mesh.userData.skirtKeep = keep;
+          if (mesh.userData.metres) mesh.userData.metres /= keep;
+          attachGroundSkirt(mesh, tex);
+        }
       });
       tex.colorSpace = THREE.SRGBColorSpace;
       mesh.material.map = tex;
@@ -358,15 +364,68 @@ export function createSideStage(THREE, opts) {
     texture.needsUpdate = true;
   }
 
+  function extendGround(texture, extra) {
+    const image = texture.image;
+    if (!image || !image.height || extra <= 0) return 1;
+    const add = Math.round(image.height * extra);
+    const band = Math.max(32, Math.round(image.height * 0.18));
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height + add;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(image, 0, 0);
+    let y = image.height;
+    let flip = false;
+    while (y < canvas.height) {
+      const slice = Math.min(band, canvas.height - y);
+      ctx.save();
+      if (flip) {
+        ctx.translate(0, y + slice);
+        ctx.scale(1, -1);
+        ctx.drawImage(image, 0, image.height - band, image.width, slice, 0, 0, image.width, slice);
+      } else {
+        ctx.drawImage(image, 0, image.height - band, image.width, slice, 0, y, image.width, slice);
+      }
+      ctx.restore();
+      y += slice;
+      flip = !flip;
+    }
+    texture.image = canvas;
+    texture.needsUpdate = true;
+    return image.height / canvas.height;
+  }
+
   function attachGroundSkirt(host, texture) {
     const image = texture.image;
     if (!image || !image.width || host.userData.skirtMesh) return;
-    const rows = Math.max(12, Math.round(image.height * 0.02));
+    const rows = Math.max(8, Math.round(image.height * 0.015));
+    const sample = document.createElement("canvas");
+    sample.width = Math.min(64, image.width);
+    sample.height = rows;
+    const read = sample.getContext("2d", { willReadFrequently: true });
+    const srcX = Math.round(image.width * 0.25);
+    const srcW = Math.round(image.width * 0.5);
+    read.drawImage(image, srcX, image.height - rows, srcW, rows, 0, 0, sample.width, sample.height);
+    const data = read.getImageData(0, 0, sample.width, sample.height).data;
+    let red = 0;
+    let green = 0;
+    let blue = 0;
+    let count = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 200) continue;
+      red += data[i];
+      green += data[i + 1];
+      blue += data[i + 2];
+      count += 1;
+    }
     const canvas = document.createElement("canvas");
-    canvas.width = image.width;
-    canvas.height = rows;
+    canvas.width = 4;
+    canvas.height = 4;
     const ctx = canvas.getContext("2d");
-    ctx.drawImage(image, 0, image.height - rows, image.width, rows, 0, 0, canvas.width, rows);
+    ctx.fillStyle = count
+      ? "rgb(" + Math.round(red / count) + "," + Math.round(green / count) + "," + Math.round(blue / count) + ")"
+      : "#8a6844";
+    ctx.fillRect(0, 0, 4, 4);
     const map = new THREE.CanvasTexture(canvas);
     map.colorSpace = THREE.SRGBColorSpace;
     map.magFilter = THREE.LinearFilter;
@@ -374,10 +433,10 @@ export function createSideStage(THREE, opts) {
     map.generateMipmaps = false;
     const mesh = new THREE.Mesh(
       new THREE.PlaneGeometry(1, 1),
-      new THREE.MeshBasicMaterial({ map, depthWrite: false, side: THREE.DoubleSide })
+      new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide })
     );
     mesh.userData.stage = true;
-    mesh.renderOrder = (host.renderOrder || 0) - 1;
+    mesh.renderOrder = (host.renderOrder || 0) - 0.5;
     mesh.visible = false;
     scene.add(mesh);
     host.userData.skirtMesh = mesh;
@@ -597,7 +656,7 @@ export function createSideStage(THREE, opts) {
         const viewH = 2 * dist * Math.tan(half);
         const viewW = viewH * (camera.aspect || 0.46);
         const aspect = mesh.userData.aspect || opts.painted.aspect;
-        const foot = mesh.userData.foot || footFrac;
+        const foot = (mesh.userData.foot || footFrac) * (mesh.userData.skirtKeep || 1);
         let planeH = viewH * (1 - ndcY) / (2 * foot);
         let planeW = planeH * aspect;
         if (mesh.userData.metres) {
