@@ -1817,6 +1817,7 @@ function publishView() {
 }
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "noah", knight, sword: swordGrp, knightHp,
+  scenery: [ark, ground],
   lions: animals.filter((a) => a.kind === "lion").map((a) => ({ group: a.group, length: 1.237 })),
   sprites: { knight, noah, lion: animals.filter((a) => a.kind === "lion").map((a) => a.group) }
 });

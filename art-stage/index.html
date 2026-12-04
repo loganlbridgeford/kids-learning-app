@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sprite stage</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #141820; color: #f6efe2; font: 600 16px system-ui, sans-serif; }
+  html, body { margin: 0; height: 100%; background: #141820; color: #f6efe2; font: 600 15px/1.4 system-ui, sans-serif; }
   #view { width: 100%; height: 100%; display: block; }
   #readout {
-    position: fixed; left: 12px; top: 12px; z-index: 2;
+    position: fixed; left: 12px; top: 12px; z-index: 2; white-space: pre-line;
     background: rgba(12, 10, 8, 0.82); padding: 12px 14px; border-radius: 12px;
-    line-height: 1.45;
   }
 </style>
 <script type="importmap">
@@ -19,141 +18,68 @@
 </head>
 <body>
 <canvas id="view"></canvas>
-<div id="readout"></div>
+<div id="readout">Loading painted sheets…</div>
 <script type="module">
 import * as THREE from "three";
 import { bindLevelArt } from "../game-art.js";
-import { ADULT_HEAD, KID_HEAD, LION_LENGTH } from "../cast-scale.js";
 
 const readout = document.getElementById("readout");
 const view = document.getElementById("view");
 const renderer = new THREE.WebGLRenderer({ canvas: view, antialias: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-renderer.setClearColor(0x1a2430, 1);
+renderer.setClearColor(0x10161c, 1);
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 80);
-camera.position.set(0, 1.7, 3.4);
-camera.lookAt(0, 0.8, 0);
-
-function sheet() {
-  const cols = 8;
-  const rows = 4;
-  const fw = 64;
-  const fh = 96;
-  const canvas = document.createElement("canvas");
-  canvas.width = cols * fw;
-  canvas.height = rows * fh;
-  const ctx = canvas.getContext("2d");
-  function figure(col, row, pose) {
-    const x = col * fw + fw / 2;
-    const y = row * fh + fh - 6;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.fillStyle = "#c5ced6";
-    ctx.fillRect(-10, -58, 20, 28);
-    ctx.fillStyle = "#efd0b0";
-    ctx.beginPath();
-    ctx.arc(0, -66, 8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "#1c3f8c";
-    ctx.lineWidth = 5;
-    ctx.lineCap = "round";
-    const step = pose.step || 0;
-    ctx.beginPath();
-    ctx.moveTo(-5, -30);
-    ctx.lineTo(-5 - step, -2);
-    ctx.moveTo(5, -30);
-    ctx.lineTo(5 + step, -2);
-    ctx.stroke();
-    ctx.strokeStyle = "#f0d078";
-    ctx.beginPath();
-    ctx.moveTo(8, -50);
-    ctx.lineTo(8 + (pose.arm || 10), -50 + (pose.armY || -16));
-    ctx.stroke();
-    if (pose.lean) ctx.translate(pose.lean, 4);
-    ctx.restore();
-  }
-  for (let col = 0; col < 4; col++) figure(col, 0, { step: 0, arm: 8, armY: -8 + (col % 2) * 4 });
-  for (let col = 0; col < 8; col++) {
-    const step = Math.sin((col / 8) * Math.PI * 2) * 14;
-    figure(col, 1, { step, arm: 6, armY: -10 });
-  }
-  const attack = [
-    { arm: -6, armY: -28 },
-    { arm: -14, armY: -34 },
-    { arm: 22, armY: -6 },
-    { arm: 28, armY: 8 },
-    { arm: 16, armY: -4 },
-    { arm: 8, armY: -12 }
-  ];
-  attack.forEach((pose, col) => figure(col, 2, pose));
-  for (let col = 0; col < 3; col++) figure(col, 3, { step: 2, arm: 4, armY: -6, lean: -8 - col * 4 });
-  return canvas;
-}
-
-function band(label, color) {
-  const canvas = document.createElement("canvas");
-  canvas.width = 512;
-  canvas.height = 192;
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = color;
-  ctx.fillRect(0, 0, 512, 192);
-  ctx.fillStyle = "#fff8ee";
-  ctx.font = "700 42px system-ui, sans-serif";
-  ctx.fillText(label, 24, 110);
-  return canvas;
-}
+const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 80);
+camera.position.set(0, 2.4, 6.2);
+camera.lookAt(0, 1.1, 0);
 
 const knight = new THREE.Group();
-const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshStandardMaterial({ color: 0xefd0b0 }));
-head.position.y = 1.42;
-knight.add(head);
+knight.position.x = -0.85;
 scene.add(knight);
-const sword = new THREE.Group();
-sword.rotation.z = 0.55;
-knight.add(sword);
-const family = new THREE.Group();
-family.scale.setScalar(1.45);
-scene.add(family);
-const kid = new THREE.Group();
-scene.add(kid);
-const lion = new THREE.Group();
-scene.add(lion);
+const noah = new THREE.Group();
+noah.position.x = 0.9;
+scene.add(noah);
+scene.add(new THREE.AmbientLight(0xffffff, 1.1));
 
-const clips = {
-  idle: { row: 0, frames: 4, fps: 6 },
-  walk: { row: 1, frames: 8, stride: 0.9 },
-  attack: { row: 2, frames: 6, fps: 12, windupFrames: 2 },
-  hit: { row: 3, frames: 3, fps: 12 }
-};
-const painted = sheet();
-const manifest = {
-  backgrounds: {
-    back: { image: band("BACK", "#3d6ea5"), parallax: 0.15, depth: 16, y: 4.2, width: 14, height: 4 },
-    middle: { image: band("MIDDLE", "#6e8a4a"), parallax: 0.45, depth: 12, y: 2.4, width: 10, height: 2.6 },
-    front: { image: band("FRONT", "#8d5a32"), parallax: 0.82, depth: 9.2, y: 0.35, width: 8, height: 0.7 }
-  },
-  actors: {
-    knight: { image: painted, worldHeight: 1.46, cols: 8, rows: 4, clips }
+const KNIGHT_HEAD = 1.512 * (1 - 13 / 375);
+const NOAH_HEAD = 1.452 * (1 - 9 / 360);
+let phase = "idle";
+
+function drive() {
+  const t = performance.now() / 1000;
+  const beat = t % 14;
+  let name = "idle";
+  let distance = 0;
+  let attack = false;
+  let hit = false;
+  if (beat < 3) name = "idle";
+  else if (beat < 7) {
+    name = "walk";
+    distance = 0.08;
+  } else if (beat < 10.2) {
+    name = "attack";
+    attack = true;
+  } else if (beat < 12.2) {
+    name = "hit";
+    hit = true;
   }
-};
-let hurt = 0;
-const knightHp = { get hurt() { return hurt; } };
-const levelArt = bindLevelArt(THREE, {
-  scene, camera, level: "preview", knight, sword, knightHp, manifest,
-  families: [family],
-  lions: [{ group: lion, length: 1.237 }],
-  people: [{ group: kid, builtHead: 1.21 * 1.45, head: KID_HEAD }],
-  sprites: { knight }
-});
+  phase = name;
+  const dir = Math.sin(t * 0.7) >= 0 ? 1 : -1;
+  knight.position.x = -0.85 + Math.sin(t * 0.7) * 0.55;
+  noah.position.x = 0.9 + Math.sin(t * 0.7 + 1) * 0.35;
+  knight.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+  noah.rotation.y = knight.rotation.y;
+  return { distance: name === "walk" ? distance : 0, attack, hit };
+}
 
-const ground = new THREE.Mesh(
-  new THREE.CircleGeometry(6, 24),
-  new THREE.MeshStandardMaterial({ color: 0x2a241c })
-);
-ground.rotation.x = -Math.PI / 2;
-scene.add(ground);
-scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+const levelArt = bindLevelArt(THREE, {
+  scene,
+  camera,
+  level: "noah",
+  knight,
+  sprites: { knight, noah },
+  drive: () => drive()
+});
 
 function resize() {
   const w = window.innerWidth;
@@ -166,29 +92,16 @@ resize();
 window.addEventListener("resize", resize);
 
 let last = performance.now();
-let walk = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  walk += dt;
-  knight.position.x = Math.sin(walk * 0.7) * 1.4;
-  knight.position.z = 0;
-  const swing = (walk % 4) > 3.2;
-  sword.rotation.z = swing ? 0.55 - 1.2 : 0.55;
-  hurt = (walk % 7) > 6.4 ? 0.2 : 0;
-  camera.position.x = knight.position.x * 0.35;
-  camera.lookAt(knight.position.x, 0.8, 0);
   levelArt.tick(dt);
   renderer.render(scene, camera);
-  const sprite = knight.children.find((child) => child.isSprite);
   readout.textContent = [
-    "knight head " + (knight.userData.headTop || 0).toFixed(2),
-    "adult head " + ADULT_HEAD.toFixed(2),
-    "family adult " + (family.userData.headTop || 0).toFixed(2),
-    "kid head " + (kid.userData.headTop || 0).toFixed(2),
-    "lion length " + (lion.userData.length || 0).toFixed(2) + " (man " + ADULT_HEAD.toFixed(2) + ")",
-    "lion longer than a man: " + (lion.userData.length > ADULT_HEAD ? "yes" : "no"),
-    "sprite " + (sprite ? "stepping" : "waiting")
+    "phase " + phase,
+    "knight head " + KNIGHT_HEAD.toFixed(2),
+    "noah head " + NOAH_HEAD.toFixed(2),
+    levelArt.ready ? "sheets on" : "sheets loading"
   ].join("\n");
   requestAnimationFrame(frame);
 }
