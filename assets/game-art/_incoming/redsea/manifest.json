@@ -1,0 +1,258 @@
+{
+ "_draft": "Clip Studio 08 Red Sea v4, QC'd Dec 4 2026 (3:24 AM drop). DRAFT in _incoming/redsea; decode each *.webp.b64 beside the manifest before use. Actors: moses (stretches the staff out as the attack row), father (points the way), mother (beckons, jar on her shoulder), girl (offers bread). Boss: war chariot piece rig \u2014 rows idle, trot (walk), charge (attack), hit (rear). All people are rig v4. Background: sky-only sunset back with the pillar of fire (no land or water); mid is the walls of water, dry seabed path and far ridge (sky keyed, including the sky through the right wave's curl); front is wet seabed rock clusters at both bottom corners. replace:true so paintReplace paints these layers onto /redsea/. Layer geometry copied from the noah-v3 draft: re-tune. Clip Studio parallax is 0.25 / 1.0 / 1.35. worldHeight/pixelHeight use knight head top 361 px = 1.46 / 118 px. Walk stride = move_speed_px_per_frame x 8 x (1.46/361). Known nits accepted: the plate is cropped ~13% at the bottom (mid is opaque to y=2159; the path continues under the usual ground band, front rocks are complete). Girl walk frame 1 has a 713 px disconnected front-foot island under the hem. The horses' hind-leg silhouette has a thin jagged edge on 2-3 frames; minor at game scale. Moses's mirrored side key does not show in the game rows. Turnaround-only issues (white wheel, mother's missing jar) are not in this pack.",
+ "replace": true,
+ "level": "/redsea/",
+ "px_per_metre": 200,
+ "source_size": [
+  4560,
+  2160
+ ],
+ "backgrounds": {
+  "back": {
+   "file": "back.webp",
+   "parallax": 0.15,
+   "depth": 18,
+   "y": 6,
+   "width": 48,
+   "height": 22.7
+  },
+  "middle": {
+   "file": "middle.webp",
+   "parallax": 0.45,
+   "depth": 11,
+   "y": 3.2,
+   "width": 36,
+   "height": 17.05
+  },
+  "front": {
+   "file": "front.webp",
+   "parallax": 0.82,
+   "depth": 6,
+   "y": 1.4,
+   "width": 28,
+   "height": 13.26
+  }
+ },
+ "actors": {
+  "moses": {
+   "file": "moses_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.484,
+   "pixelHeight": 120,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    282,
+    367
+   ],
+   "anchor_in_cell": [
+    141,
+    360
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.674
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "father": {
+   "file": "father_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.48,
+   "pixelHeight": 120,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    280,
+    366
+   ],
+   "anchor_in_cell": [
+    140,
+    358
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.504
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "mother": {
+   "file": "mother_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.371,
+   "pixelHeight": 111,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    202,
+    339
+   ],
+   "anchor_in_cell": [
+    101,
+    332
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.742
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "girl": {
+   "file": "girl_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.068,
+   "pixelHeight": 86,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    204,
+    264
+   ],
+   "anchor_in_cell": [
+    102,
+    257
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.566
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "chariot": {
+   "file": "chariot_loader.webp",
+   "facing": "right",
+   "worldHeight": 2.184,
+   "pixelHeight": 177,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    1184,
+    540
+   ],
+   "anchor_in_cell": [
+    592,
+    524
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 10.0,
+     "loop": true,
+     "stride": 0.676
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.0,
+     "loop": false,
+     "stride": 1.025
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ }
+}
