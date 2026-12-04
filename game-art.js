@@ -200,6 +200,7 @@ export function bindLevelArt(THREE, opts) {
           if (!rig) continue;
           rig.id = id;
           rig.group = group;
+          rig.facing = actor.facing === "left" ? "left" : "right";
           rigs.push(rig);
         }
       }
@@ -267,7 +268,9 @@ export function bindLevelArt(THREE, opts) {
         if (camRight && camRight.lengthSq() > 0.5) {
           const yaw = rig.group.rotation.y || 0;
           const facing = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
-          if (facing.dot(camRight) > 0.12) flip = -1;
+          const dot = facing.dot(camRight);
+          const facesRight = rig.facing !== "left";
+          if (facesRight ? dot < -0.12 : dot > 0.12) flip = -1;
         }
         rig.sprite.scale.set(rig.localW * flip, rig.localH * breath, 1);
         rig.pose = pose;
