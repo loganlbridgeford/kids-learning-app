@@ -15,7 +15,8 @@
       "parallax": 0.38,
       "lift": 0.11,
       "depth": 28,
-      "y": 0
+      "y": 0,
+      "groundSkirt": true
     },
     "front": {
       "file": "front.webp",

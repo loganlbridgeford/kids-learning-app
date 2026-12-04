@@ -190,6 +190,32 @@ function makeTexture(THREE, image) {
   return texture;
 }
 
+function continueGround(image) {
+  const size = imageSize(image);
+  const band = Math.max(48, Math.round(size.h * 0.16));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(8, size.w);
+  canvas.height = band * 4;
+  const ctx = canvas.getContext("2d");
+  let y = 0;
+  let flip = true;
+  while (y < canvas.height) {
+    const slice = Math.min(band, canvas.height - y);
+    ctx.save();
+    if (flip) {
+      ctx.translate(0, y + slice);
+      ctx.scale(1, -1);
+      ctx.drawImage(image, 0, size.h - band, size.w, slice, 0, 0, size.w, slice);
+    } else {
+      ctx.drawImage(image, 0, size.h - band, size.w, slice, 0, y, size.w, slice);
+    }
+    ctx.restore();
+    y += slice;
+    flip = !flip;
+  }
+  return canvas;
+}
+
 function showFrame(THREE, texture, cols, rows, col, row) {
   const sheet = texture.userData.sheet || texture.image;
   if (!sheet || !sheet.width || cols < 1 || rows < 1) return;
@@ -337,6 +363,20 @@ function mountLayers(THREE, scene, level, backgrounds) {
     mesh.userData.bias = spec.bias || 0;
     mesh.userData.hot = spec.hot || null;
     mesh.userData.lift = spec.lift || 0;
+    if (spec.groundSkirt && spec.image) {
+      const painted = continueGround(spec.image);
+      const map = makeTexture(THREE, painted);
+      const skirt = new THREE.Mesh(
+        new THREE.PlaneGeometry(1, 1),
+        new THREE.MeshBasicMaterial({ map, depthWrite: false, depthTest: false, fog: false })
+      );
+      skirt.renderOrder = mesh.renderOrder - 0.4;
+      skirt.visible = false;
+      skirt.frustumCulled = false;
+      skirt.userData.texH = painted.height;
+      scene.add(skirt);
+      mesh.userData.skirt = skirt;
+    }
     scene.add(mesh);
     layers.push(mesh);
   }
@@ -483,6 +523,27 @@ export function bindLevelArt(THREE, opts) {
             };
           }
           mesh.quaternion.copy(camera.quaternion);
+          const skirt = mesh.userData.skirt;
+          if (skirt) {
+            const hostBottom = mesh.position.clone().addScaledVector(up, -planeH * 0.5);
+            const bandBottom = camera.position.clone()
+              .addScaledVector(look, dist)
+              .addScaledVector(up, ndcBottom * viewH * 0.5);
+            const past = viewH * (6 / Math.max(1, window.innerHeight));
+            const gap = hostBottom.clone().sub(bandBottom).dot(up) + past;
+            if (gap > 0.01) {
+              const overlap = viewH * (8 / Math.max(1, window.innerHeight));
+              const length = gap + overlap;
+              const screenPx = length / viewH * window.innerHeight;
+              const frac = Math.min(1, screenPx / Math.max(1, skirt.userData.texH));
+              skirt.material.map.repeat.y = frac;
+              skirt.material.map.offset.y = 1 - frac;
+              skirt.visible = true;
+              skirt.scale.set(Math.max(planeW, viewW) * 1.5, length, 1);
+              skirt.position.copy(hostBottom).addScaledVector(up, -(length * 0.5 - overlap));
+              skirt.quaternion.copy(camera.quaternion);
+            } else skirt.visible = false;
+          }
         }
       }
       const swordAttack = !!(opts.sword && Math.abs(opts.sword.rotation.z - state.swordRest) > 0.18);
