@@ -27,13 +27,13 @@
   "joseph": {
    "file": "joseph_loader.webp",
    "facing": "right",
-   "worldHeight": 1.32,
-   "pixelHeight": 118,
+   "worldHeight": 1.452,
+   "pixelHeight": 117,
    "cols": 8,
    "rows": 4,
    "cell": [
     238,
-    360
+    359
    ],
    "anchor_in_cell": [
     119,
@@ -71,13 +71,13 @@
   "bro1": {
    "file": "bro1_loader.webp",
    "facing": "right",
-   "worldHeight": 1.521,
+   "worldHeight": 1.517,
    "pixelHeight": 123,
    "cols": 8,
    "rows": 4,
    "cell": [
     300,
-    376
+    375
    ],
    "anchor_in_cell": [
     150,
@@ -203,13 +203,13 @@
   "trader": {
    "file": "trader_loader.webp",
    "facing": "right",
-   "worldHeight": 1.509,
+   "worldHeight": 1.504,
    "pixelHeight": 122,
    "cols": 8,
    "rows": 4,
    "cell": [
     292,
-    373
+    372
    ],
    "anchor_in_cell": [
     146,
