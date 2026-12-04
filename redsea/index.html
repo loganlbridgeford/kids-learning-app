@@ -1683,7 +1683,7 @@ function openBossIntro() {
   fear.pattern = 0;
   fear.resolved = false;
   fear.bonusPunish = false;
-  fear.pos.set(-4.6, 0, knightPos.z);
+  fear.pos.set(-1.65, 0, knightPos.z);
   fearBar.set(100);
   fearBar.root.hidden = false;
   familiesBar.root.hidden = true;
@@ -1713,7 +1713,7 @@ function startBoss() {
   fear.pattern = 0;
   fear.resolved = false;
   fear.bonusPunish = false;
-  fear.pos.set(-4.6, 0, knightPos.z);
+  fear.pos.set(-1.65, 0, knightPos.z);
   fearBar.set(100);
   fearBar.root.hidden = false;
   hideFearMarks();
@@ -1831,7 +1831,7 @@ function updateBoss(dt) {
   const lead = fear.pos.x - knightPos.x;
   if (Math.abs(lead) > 5.6) fear.pos.x = knightPos.x + Math.sign(lead) * 5.6;
   fear.pos.z = knightPos.z;
-  const bob = 0.16 + Math.sin(performance.now() / 460) * 0.045;
+  const bob = 0.05 + Math.sin(performance.now() / 460) * 0.03;
   fearMesh.position.set(fear.pos.x, bob, knightPos.z);
   if (!fear.blob) {
     const canvas = document.createElement("canvas");
@@ -1846,7 +1846,7 @@ function updateBoss(dt) {
     const map = new THREE.CanvasTexture(canvas);
     map.colorSpace = THREE.SRGBColorSpace;
     const blob = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthWrite: false, depthTest: false }));
-    blob.scale.set(1.7, 0.46, 1);
+    blob.scale.set(2.3, 0.42, 1);
     blob.renderOrder = 1;
     scene.add(blob);
     fear.blob = blob;
