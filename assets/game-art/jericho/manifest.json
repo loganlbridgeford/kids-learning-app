@@ -37,7 +37,7 @@
   "golem": {
    "file": "golem_loader.webp",
    "facing": "right",
-   "worldHeight": 2.742,
+   "worldHeight": 3.2,
    "pixelHeight": 222,
    "cols": 8,
    "rows": 4,
@@ -111,7 +111,7 @@
      "row": 2,
      "frames": 8,
      "fps": 12.8,
-     "loop": false,
+     "loop": true,
      "windupFrames": 2
     },
     "hit": {
@@ -155,7 +155,7 @@
      "row": 2,
      "frames": 8,
      "fps": 12.8,
-     "loop": false,
+     "loop": true,
      "windupFrames": 2
     },
     "hit": {
@@ -199,7 +199,7 @@
      "row": 2,
      "frames": 8,
      "fps": 12.8,
-     "loop": false,
+     "loop": true,
      "windupFrames": 2
     },
     "hit": {
@@ -243,7 +243,7 @@
      "row": 2,
      "frames": 8,
      "fps": 12.8,
-     "loop": false,
+     "loop": true,
      "windupFrames": 2
     },
     "hit": {
@@ -287,7 +287,7 @@
      "row": 2,
      "frames": 8,
      "fps": 12.8,
-     "loop": false,
+     "loop": true,
      "windupFrames": 2
     },
     "hit": {

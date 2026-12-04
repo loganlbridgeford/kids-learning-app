@@ -392,7 +392,7 @@ const prideBlade = new THREE.Mesh(
 );
 prideBlade.position.set(0.58, 1.25, 0.15);
 prideMesh.add(prideBlade);
-prideMesh.scale.setScalar(1.35);
+prideMesh.scale.setScalar(1);
 prideMesh.visible = false;
 scene.add(prideMesh);
 const pride = {
@@ -406,7 +406,8 @@ const pride = {
   lungeFrom: new THREE.Vector3(),
   lungeTo: new THREE.Vector3(),
   resolved: false,
-  bonus: false
+  bonus: false,
+  hurt: 0
 };
 const PRIDE_PATTERNS = ["sweep", "lunge", "guard"];
 
@@ -473,11 +474,11 @@ poleB.position.set(0, 1.02, -0.16);
 ark.add(poleB);
 scene.add(ark);
 placeProp(THREE, ark, "/assets/game-art/jericho/ark_covered_on_poles.webp", {
-  worldWidth: 2.985,
-  worldHeight: 0.813,
-  anchor: [369.5, 202],
+  worldWidth: 2.993,
+  worldHeight: 0.833,
+  anchor: [370, 202],
   size: [740, 206],
-  y: 0.57,
+  y: 0,
   hideMeshes: true
 });
 const priests = [
@@ -489,6 +490,53 @@ const priests = [
 priests.forEach((priest) => {
   scene.add(priest);
 });
+const joshua = new THREE.Group();
+scene.add(joshua);
+const dustPuffs = [];
+function dustTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 64;
+  canvas.height = 64;
+  const ctx = canvas.getContext("2d");
+  const grad = ctx.createRadialGradient(32, 32, 4, 32, 32, 30);
+  grad.addColorStop(0, "rgba(210,168,110,0.75)");
+  grad.addColorStop(1, "rgba(210,168,110,0)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 64, 64);
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  return map;
+}
+const dustMap = dustTexture();
+function burstDust(x, z) {
+  for (let i = 0; i < 8; i++) {
+    const puff = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: dustMap,
+      transparent: true,
+      depthWrite: false,
+      opacity: 0.85
+    }));
+    puff.position.set(x + (i - 3.5) * 0.22, 0.12, z + ((i % 3) - 1) * 0.18);
+    puff.scale.set(0.4, 0.24, 1);
+    puff.userData.life = 0.6;
+    puff.renderOrder = 3;
+    scene.add(puff);
+    dustPuffs.push(puff);
+  }
+}
+function tickDust(dt) {
+  for (let i = dustPuffs.length - 1; i >= 0; i--) {
+    const puff = dustPuffs[i];
+    puff.userData.life -= dt;
+    puff.position.y += dt * 0.4;
+    puff.scale.multiplyScalar(1 + dt * 1.8);
+    puff.material.opacity = Math.max(0, puff.userData.life / 0.6);
+    if (puff.userData.life <= 0) {
+      scene.remove(puff);
+      dustPuffs.splice(i, 1);
+    }
+  }
+}
 
 const ground = new THREE.Mesh(
   new THREE.CircleGeometry(ARENA_R + 6, 40),
@@ -700,6 +748,7 @@ function swordSlash() {
   }
   if (bossUp && pride.phase === "punish" && pride.hp > 0 && inFront(pride.pos, REACH, 1.05)) {
     pride.hp -= 1;
+    pride.hurt = 0.45;
     pub.prideHits = pride.max - pride.hp;
     prideCloth.emissiveIntensity = 1.4;
     if (pride.hp <= 0) startVictory();
@@ -1253,6 +1302,7 @@ function startVictory() {
   prideMesh.visible = false;
   prideBar.root.hidden = true;
 }
+pub.startPride = () => startPride();
 function startPride() {
   if (bossUp) return;
   bossUp = true;
@@ -1266,7 +1316,7 @@ function startPride() {
   pride.resolved = false;
   pride.bonus = false;
   const side = Math.atan2(knightPos.x, knightPos.z) + 1.15;
-  pride.pos.set(knightPos.x + Math.sin(side) * 3.8, 0, knightPos.z + Math.cos(side) * 3.8);
+  pride.pos.set(knightPos.x - 1.25, 0, knightPos.z);
   keepPrideRing();
   prideMesh.visible = true;
   prideMesh.position.set(pride.pos.x, 0, pride.pos.z);
@@ -1300,7 +1350,8 @@ function updatePride(dt) {
     showPrideMarks();
     if (pride.timer <= 0) {
       pride.phase = "act";
-      pride.timer = name === "lunge" ? 0.34 : 0.26;
+      pride.dusted = false;
+      pride.timer = name === "lunge" ? 0.34 : 0.8;
       pride.lungeFrom.copy(pride.pos);
       pride.lungeTo.set(
         knightPos.x - Math.sin(pride.facing) * 0.9,
@@ -1311,6 +1362,10 @@ function updatePride(dt) {
     }
   } else if (pride.phase === "act") {
     showPrideMarks();
+    if (!pride.dusted && pride.timer < 0.48) {
+      pride.dusted = true;
+      burstDust(pride.pos.x, pride.pos.z);
+    }
     if (name === "lunge") {
       const u = 1 - Math.max(pride.timer, 0) / 0.34;
       pride.pos.lerpVectors(pride.lungeFrom, pride.lungeTo, Math.min(1, u));
@@ -1333,14 +1388,21 @@ function updatePride(dt) {
     pride.timer = 0.85;
     pub.bossPhase = "move";
   }
+  if (pride.hurt > 0) pride.hurt = Math.max(0, pride.hurt - dt);
+  pride.pos.z = knightPos.z;
+  if (pride.pos.x > knightPos.x - 0.85) pride.pos.x = knightPos.x - 0.85;
+  if (pride.pos.x < knightPos.x - 1.45) pride.pos.x = knightPos.x - 1.45;
+  prideMesh.userData.attacking = pride.phase === "act";
+  prideMesh.userData.hurting = pride.hurt > 0;
   prideCloth.emissiveIntensity = pride.phase === "punish" ? 0.95 : 0.45;
-  prideMesh.position.set(pride.pos.x, 0, pride.pos.z);
+  prideMesh.position.set(pride.pos.x, 0, knightPos.z);
   prideMesh.rotation.y = pride.facing;
   pub.pridePhase = pride.phase;
   pub.pridePattern = PRIDE_PATTERNS[pride.pattern];
 }
 function updateFight(dt, now) {
   if (screen !== "fight") return;
+  tickDust(dt);
   arrowKeys.sync();
   elapsed += dt;
   progress = Math.min(99, (elapsed / marchTotal()) * 100);
@@ -1894,18 +1956,51 @@ function publishView() {
 }
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "jericho", knight, sword: swordGrp, knightHp,
-  manifest: sideCastManifest(),
-  sprites: { knight, elder: priests[0], adam: priests[1], noah: priests[2], abram: priests[3] }
+  manifest: fetch("/assets/game-art/jericho/manifest.json").then((res) => res.json()).then((extra) => {
+    const cast = sideCastManifest();
+    Object.assign(cast.actors, extra.actors);
+    return cast;
+  }),
+  sprites: {
+    knight,
+    shofa: priests[0],
+    shofb: priests[1],
+    shofc: priests[2],
+    shofd: priests[3],
+    joshua,
+    golem: prideMesh
+  }
 });
 const stage = createSideStage(THREE, {
   scene, camera, knight, knightPos, levelArt,
   palette: "jericho",
   hud: document.getElementById("hud"),
   hint: document.getElementById("hint"),
-  hide: () => [bow],
+  hide: () => [bow, ground, marchPath],
   lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
-  back: () => priests.map((group) => ({ group })),
-  props: () => [{ group: ark, x: 0, z: 3.7, keepY: true }]
+  back: () => {
+    const march = performance.now() / 1000;
+    priests.forEach((group) => { group.userData.attacking = true; });
+    joshua.userData.attacking = true;
+    return priests.map((group, index) => ({
+      group,
+      x: 0.7 + ((march * 0.28 + index * 0.62) % 2.1),
+      z: -0.4 + Math.sin(march * 0.8 + index) * 0.08,
+      y: 0
+    })).concat([{ group: joshua, x: -1.85, z: 0.2, y: 0 }]);
+  },
+  props: () => [{ group: ark, x: 1.55, z: 0.55, y: 0 }],
+  painted: {
+    aspect: 2280 / 1080,
+    footFrac: 0.82,
+    focusU: 0.48,
+    sand: "#c47a3a",
+    layers: [
+      { url: "/assets/game-art/jericho/back.webp", parallax: 0.2, depth: 16 },
+      { url: "/assets/game-art/jericho/middle.webp", parallax: 0.06, depth: 8.6, metres: 8.4, focus: 0.46, footFrac: 0.8, cover: true, groundSkirt: 0.4 },
+      { url: "/assets/game-art/jericho/front.webp", parallax: 0.18, depth: 3.2, metres: 2.2, focus: 0.5, footFrac: 1.02 }
+    ]
+  }
 });
 let last = performance.now();
 function frame(now) {
