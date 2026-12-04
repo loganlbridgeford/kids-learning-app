@@ -1,0 +1,110 @@
+{
+ "_draft": "Clip Studio 06 Nile (baby Moses /moses/ route) v4, QC'd Dec 4 2026 (2:37 AM drop). DRAFT in _incoming/nile; decode each *.webp.b64 beside the manifest before use. Actor: miriam (calls out, hand to mouth, as the attack row; hit is a startled flinch), rig v4. Prop: papyrus_basket (lid open, baby asleep, waterline ~60% of height, anchor bottom centre). Background v2: sky-only dawn back plate, solid lotus mid (reeds/river/bank/distant city/egrets, sky keyed, alpha forced solid away from the sky), lotus front (big pink lotus bottom-left). replace:true so paintReplace paints these layers onto /moses/. Layer geometry copied from the noah-v3 draft: re-tune. Clip Studio parallax is 0.25 / 1.0 / 1.35. worldHeight/pixelHeight use knight head top 361 px = 1.46 / 118 px. Walk stride = move_speed_px_per_frame x 8 x (1.46/361). Known nits accepted: the plate is cropped ~5% at the top and bottom (papyrus umbels are slightly cut at the top). Small sky gaps in the right palm crowns and some papyrus tips show the color-matched dawn back, not a different plate. Miriam walk frame 6 has a 438 px disconnected front-foot island under the hem (same class as the earlier Lot/elder sandal-hem gaps).",
+ "replace": true,
+ "level": "/moses/",
+ "px_per_metre": 200,
+ "source_size": [
+  4560,
+  2160
+ ],
+ "backgrounds": {
+  "back": {
+   "file": "back.webp",
+   "parallax": 0.15,
+   "depth": 18,
+   "y": 6,
+   "width": 48,
+   "height": 22.7
+  },
+  "middle": {
+   "file": "middle.webp",
+   "parallax": 0.45,
+   "depth": 11,
+   "y": 3.2,
+   "width": 36,
+   "height": 17.05
+  },
+  "front": {
+   "file": "front.webp",
+   "parallax": 0.82,
+   "depth": 6,
+   "y": 1.4,
+   "width": 28,
+   "height": 13.26
+  }
+ },
+ "actors": {
+  "miriam": {
+   "file": "miriam_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.157,
+   "pixelHeight": 93,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    224,
+    286
+   ],
+   "anchor_in_cell": [
+    112,
+    278
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.566
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ },
+ "props": {
+  "papyrus_basket": {
+   "file": "papyrus_basket.webp",
+   "anchor": "bottom centre (floats: waterline at ~60% of height)",
+   "anchor_px": [
+    69.5,
+    101
+   ],
+   "size_px": [
+    139,
+    102
+   ],
+   "bbox_px": [
+    1,
+    1,
+    137,
+    100
+   ],
+   "worldWidth": 0.562,
+   "worldHeight": 0.413,
+   "source_m": [
+    0.695,
+    0.51
+   ],
+   "px_per_metre": 200,
+   "pixelHeight": 33
+  }
+ }
+}
