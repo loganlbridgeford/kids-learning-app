@@ -1646,9 +1646,12 @@ function holdSpot(group, x, acting) {
 }
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "amalek", knight, sword: swordGrp, knightHp,
-  manifest: fetch("/assets/game-art/amalek/manifest.json").then((res) => res.json()).then((extra) => {
+  manifest: Promise.all([
+    fetch("/assets/game-art/amalek/manifest.json").then((res) => res.json()),
+    fetch("/assets/game-art/spirits/manifest.json").then((res) => res.json())
+  ]).then(([extra, spirits]) => {
     const cast = sideCastManifest();
-    Object.assign(cast.actors, extra.actors);
+    Object.assign(cast.actors, extra.actors, spirits.actors);
     return cast;
   }),
   sprites: { knight, moses, aaron, hur }
@@ -1659,7 +1662,14 @@ const stage = createSideStage(THREE, {
   hud: document.getElementById("hud"),
   hint: document.getElementById("hint"),
   hide: () => [bow],
-  lane: () => wisps.concat(melee.spirits, archerUp ? [archer] : []),
+  lane: () => {
+    const army = ["wisp", "sword", "spear", "club", "archer"];
+    const list = wisps.concat(melee.spirits, archerUp ? [archer] : []);
+    list.forEach((foe, index) => {
+      if (foe && !foe._sheet) foe._sheet = army[index % army.length];
+    });
+    return list;
+  },
   back: () => {
     const now = Math.max(0, (performance.now() - posedAt) / 1000);
     const walking = posedAt > 0 && now < 4;

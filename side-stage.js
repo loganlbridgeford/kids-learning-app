@@ -659,6 +659,35 @@ export function createSideStage(THREE, opts) {
     });
   }
 
+  const glideHeight = { wisp: 0.15, archer: 0.11, sword: 0.09, spear: 0.1 };
+  let shadowMap = null;
+  function softShadow() {
+    if (!shadowMap) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 64;
+      canvas.height = 32;
+      const ctx = canvas.getContext("2d");
+      const grad = ctx.createRadialGradient(32, 16, 2, 32, 16, 16);
+      grad.addColorStop(0, "rgba(24,16,28,0.5)");
+      grad.addColorStop(1, "rgba(24,16,28,0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 64, 32);
+      shadowMap = new THREE.CanvasTexture(canvas);
+      shadowMap.colorSpace = THREE.SRGBColorSpace;
+    }
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: shadowMap,
+      transparent: true,
+      depthWrite: false,
+      depthTest: false
+    }));
+    sprite.center.set(0.5, 0.5);
+    sprite.scale.set(0.95, 0.32, 1);
+    sprite.renderOrder = 1;
+    sprite.userData.stage = true;
+    return sprite;
+  }
+
   function laneOf(list) {
     const slots = (opts.laneBox && opts.laneBox.slots) || [
       { x: -1.35, z: -0.4 },
@@ -690,7 +719,18 @@ export function createSideStage(THREE, opts) {
         levelArt.adopt(sheetFor(foe), anchor);
       }
       const anchor = anchors.get(foe);
-      anchor.position.set(pos.x, 0, pos.z);
+      const glide = glideHeight[sheetFor(foe)];
+      const lift = glide ? glide + Math.sin(performance.now() / 520 + index * 1.4) * 0.04 : 0;
+      anchor.position.set(pos.x, lift, pos.z);
+      if (glide) {
+        if (!anchor.userData.blob) {
+          const blob = softShadow();
+          scene.add(blob);
+          anchor.userData.blob = blob;
+        }
+        anchor.userData.blob.position.set(pos.x, 0.03, pos.z);
+        anchor.userData.blob.visible = true;
+      } else if (anchor.userData.blob) anchor.userData.blob.visible = false;
       anchor.userData.attacking = !!(foe.windup > 0 || foe.swing > 0 || foe._attack);
       anchor.userData.hurting = !!(foe.stagger > 0 || foe.alive === false);
       if (foe.mesh) foe.mesh.visible = false;
@@ -708,6 +748,7 @@ export function createSideStage(THREE, opts) {
     const live = new Set(shown);
     for (const [foe, anchor] of anchors) {
       if (live.has(foe)) continue;
+      if (anchor.userData.blob) scene.remove(anchor.userData.blob);
       scene.remove(anchor);
       levelArt.drop(anchor);
       anchors.delete(foe);
