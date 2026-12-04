@@ -1,0 +1,52 @@
+{
+ "_draft": "Clip Studio 12 Jordan v4b priesta, QC'd Dec 4 2026 (4:50 AM drop). DRAFT in _incoming/jordan_v4b; decode each *.webp.b64 beside the manifest before use. This folder contains ONLY the priesta loader: every row redrawn with the hands up at chest/shoulder height as if gripping the ark poles (idle raised fists, walk/hit clasped hands, bless open palm). The loader cell grew from [284,370]/[142,362] to [290,376]/[145,368], so worldHeight is now 1.521 / pixelHeight 123 (was 1.496 / 121); use the values in this manifest, not the old _incoming/jordan ones. Walk stride 0.566 unchanged. priestb, props and background are NOT in this folder (see _incoming/jordan). Known nit: idle uses raised fists while walk/hit use clasped hands. replace:true so paintReplace can swap only priesta on /jordan/.",
+ "replace": true,
+ "level": "/jordan/",
+ "px_per_metre": 200,
+ "actors": {
+  "priesta": {
+   "file": "priesta_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.521,
+   "pixelHeight": 123,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    290,
+    376
+   ],
+   "anchor_in_cell": [
+    145,
+    368
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.566
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ }
+}
