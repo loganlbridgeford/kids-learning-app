@@ -79,6 +79,9 @@ export function createKnightVitals(bar, level) {
     },
     get hp() {
       return hp;
+    },
+    get hurt() {
+      return flash;
     }
   };
 }

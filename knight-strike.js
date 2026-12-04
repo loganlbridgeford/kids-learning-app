@@ -1,3 +1,5 @@
+import "./lock-view.js";
+
 const COOLDOWN = 0.2;
 
 export function createStrikeBuffer(onSwing) {

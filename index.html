@@ -335,6 +335,8 @@ import { LEVEL_DEFAULTS as LEVEL } from "./level-defaults.js";
 import { mountKnightBar, createKnightVitals } from "./knight-hp.js";
 import { arcHitsBody, SWORD_HITS } from "./sword-hit.js";
 import { createStrikeBuffer, bindStrikePress } from "./knight-strike.js";
+import { drawKnightRig, drawSpiritRig, drawDanielRig, drawLionRig, drawDeaths, drawDust, noteDeath } from "./den-anim.js";
+import { createCanvasArt } from "./game-art.js";
 
 const app = document.getElementById("app");
 const storyEl = document.getElementById("story");
@@ -370,6 +372,7 @@ function loadArt(file) {
   return img;
 }
 
+const denArt = createCanvasArt("daniel");
 const art = {
   knightFront: loadArt("knight-front.png"),
   knightSide: loadArt("knight-side.png"),
@@ -380,6 +383,9 @@ const art = {
   danielCalm: loadArt("daniel-calm.png"),
   lionLeft: loadArt("lion-left.png"),
   lionRight: loadArt("lion-right.png"),
+  denFloor: loadArt("parts/den-floor.png"),
+  denWall: loadArt("parts/den-wall.png"),
+  flagstone: loadArt("parts/flagstone.jpg"),
 };
 
 function hudClear() {
@@ -513,6 +519,7 @@ function unitPx() {
 
 function syncReach() {
   game.reach = LEVEL.swordRange * unitPx();
+  game.shieldReach = game.reach;
 }
 
 function angDiff(a, b) {
@@ -1035,6 +1042,7 @@ function cutSegment(ax, ay, bx, by) {
       continue;
     }
     s.alive = false;
+    noteDeath(s);
     game.score += 100;
     toast("Cut through");
     syncHud();
@@ -1047,9 +1055,9 @@ function shieldBlocks(threat) {
   const dx = threat.x - game.kx;
   const dy = threat.y - game.ky;
   const dist = Math.hypot(dx, dy);
-  if (dist > SHIELD_REACH) return false;
+  if (dist > game.reach) return false;
   const aim = Math.atan2(dy, dx);
-  return Math.abs(angDiff(aim, game.facing)) <= SHIELD_ARC;
+  return Math.abs(angDiff(aim, game.facing)) <= 1.05;
 }
 
 function syncInputs() {
@@ -1124,12 +1132,19 @@ function strike() {
   if (game.screen !== "fight") return;
   if (game.lesson === "strike") advanceLesson();
   else if (game.lesson === "fight") tone("strike");
-  game.swingAnim = 0.32;
+  game.swingAnim = 0.7;
+  game.swingFacing = game.facing;
   strikeBtn.classList.add("on");
   const endX = game.kx + Math.cos(game.facing) * game.reach;
   const endY = game.ky + Math.sin(game.facing) * game.reach;
   cutSegment(game.kx, game.ky, endX, endY);
-  game.trails.push({ arc: true, x: game.kx, y: game.ky, facing: game.facing, life: 0.32 });
+  game.trails.push({
+    arc: true,
+    x: game.kx + Math.cos(game.facing) * 18,
+    y: game.ky - 30 + Math.sin(game.facing) * 8,
+    facing: game.facing,
+    life: 0.62,
+  });
 }
 const strikeBuffer = createStrikeBuffer(() => strike());
 function onStrikeDown(e) {
@@ -1448,88 +1463,31 @@ function denRand(n) {
 function drawDen() {
   const w = view.w;
   const h = view.h;
+  if (denArt.paintBackground(ctx, w, h, game.kx)) return;
   const shift = playShift();
   const top = -shift - 4;
   ctx.fillStyle = "#16110e";
   ctx.fillRect(0, top, w, h - top + 12);
   const wall = 34;
-  function courses(x, side) {
-    let y = top;
-    let i = 0;
-    while (y < h) {
-      const bh = 32 + Math.floor(denRand(i * 19 + side * 7) * 26);
-      const tone = 62 + Math.floor(denRand(i * 11 + side) * 22);
-      ctx.fillStyle = "rgb(" + (tone + 8) + "," + (tone - 2) + "," + (tone - 14) + ")";
-      ctx.fillRect(x, y, wall, bh - 2);
-      const lip = side === 1 ? x + wall - 5 : x;
-      ctx.fillStyle = "rgba(255, 214, 176, 0.16)";
-      ctx.fillRect(lip, y, 5, bh - 2);
-      ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
-      ctx.fillRect(x, y + bh - 3, wall, 2);
-      if (denRand(i * 13 + side) > 0.55) {
-        ctx.fillStyle = "rgba(20, 12, 8, 0.35)";
-        ctx.fillRect(x + 6, y + 4, 1, bh - 10);
+  const stone = art.flagstone;
+  const tile = 460;
+  if (stone.complete && stone.naturalWidth) {
+    const yStart = Math.floor(top / tile) * tile;
+    for (let y = yStart; y < h + tile; y += tile) {
+      for (let x = Math.floor(-tile); x < w + tile; x += tile) {
+        ctx.drawImage(stone, x, y, tile, tile);
       }
-      y += bh;
-      i++;
     }
+  } else {
+    ctx.fillStyle = "#5a4a3a";
+    ctx.fillRect(0, top, w, h - top + 20);
   }
-  courses(0, 1);
-  courses(w - wall, 2);
-  ctx.fillStyle = "#5a4a3a";
-  ctx.fillRect(wall - 6, top, w - (wall - 6) * 2, h - top + 20);
-  let y = top + 2;
-  let row = 1;
-  while (y < h + 20) {
-    const rh = 44 + Math.floor(denRand(row * 29) * 38);
-    let x = wall - 2;
-    let col = 1;
-    const lead = Math.floor(denRand(row * 5) * 78);
-    const widths = [];
-    let remain = w - wall * 2 + 6;
-    if (lead > 18 && lead < remain - 40) {
-      widths.push(lead);
-      remain -= lead;
-    }
-    while (remain > 36) {
-      const rw = 64 + Math.floor(denRand(row * 97 + col * 17) * 96);
-      const ww = Math.min(rw, remain);
-      widths.push(ww);
-      remain -= ww;
-      col++;
-      if (remain <= 36) {
-        widths[widths.length - 1] += remain;
-        remain = 0;
-      }
-    }
-    for (let i = 0; i < widths.length; i++) {
-      const ww = widths[i];
-      const dist = Math.hypot(x + ww * 0.5 - view.cx, y + rh * 0.5 - (view.cy + 6));
-      const light = Math.max(0, 1 - dist / 230);
-      const n = denRand(row * 53 + i * 9 + 3);
-      const R = Math.min(214, 112 + n * 30 + light * 78);
-      const G = Math.min(170, 96 + n * 18 + light * 40);
-      const B = Math.min(124, 78 + n * 10 + light * 6);
-      const j = (k) => (denRand(row * 41 + i * 13 + k) - 0.5) * 7;
-      ctx.fillStyle = "rgb(" + (R | 0) + "," + (G | 0) + "," + (B | 0) + ")";
-      ctx.beginPath();
-      ctx.moveTo(x + 1.5 + j(1), y + 1.5 + j(2));
-      ctx.lineTo(x + ww - 1.5 + j(3), y + 1.5 + j(4));
-      ctx.lineTo(x + ww - 1.5 + j(5), y + rh - 1.5 + j(6));
-      ctx.lineTo(x + 1.5 + j(7), y + rh - 1.5 + j(8));
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = "rgba(60, 40, 24, " + (0.16 + (1 - light) * 0.12) + ")";
-      for (let s = 0; s < 5; s++) {
-        const gx = x + 6 + denRand(row * 200 + i * 23 + s) * Math.max(8, ww - 12);
-        const gy = y + 6 + denRand(row * 300 + i * 19 + s) * Math.max(8, rh - 12);
-        ctx.fillRect(gx, gy, 1.8, 1.2);
-      }
-      x += ww;
-    }
-    y += rh;
-    row++;
-  }
+  ctx.fillStyle = "rgba(18, 12, 8, 0.42)";
+  ctx.fillRect(0, top, wall, h - top + 20);
+  ctx.fillRect(w - wall, top, wall, h - top + 20);
+  ctx.fillStyle = "rgba(255, 214, 176, 0.14)";
+  ctx.fillRect(wall - 5, top, 5, h - top + 20);
+  ctx.fillRect(w - wall, top, 5, h - top + 20);
   const vig = ctx.createRadialGradient(view.cx, view.cy + 10, 30, view.cx, view.cy + 30, Math.max(w, h) * 0.78);
   vig.addColorStop(0, "rgba(0,0,0,0)");
   vig.addColorStop(0.42, "rgba(12,8,5,0.04)");
@@ -1537,9 +1495,10 @@ function drawDen() {
   ctx.fillStyle = vig;
   ctx.fillRect(0, top, w, h - top + 8);
   const flick = 0.92 + Math.sin(performance.now() / 140) * 0.06;
-  const pool = ctx.createRadialGradient(view.cx, view.cy + 4, 8, view.cx, view.cy + 10, 210);
-  pool.addColorStop(0, "rgba(255, 196, 96, " + (0.46 * flick) + ")");
-  pool.addColorStop(0.45, "rgba(214, 140, 60, 0.16)");
+  const pool = ctx.createRadialGradient(view.cx, view.cy + 28, 12, view.cx, view.cy + 36, 230);
+  pool.addColorStop(0, "rgba(255, 214, 130, " + (0.62 * flick) + ")");
+  pool.addColorStop(0.32, "rgba(255, 176, 78, 0.28)");
+  pool.addColorStop(0.68, "rgba(180, 110, 48, 0.08)");
   pool.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = pool;
   ctx.fillRect(0, top, w, h - top + 8);
@@ -1653,7 +1612,8 @@ function drawKneeling(g, x, y, s) {
   g.restore();
 }
 
-function drawDaniel() {
+function drawDaniel(now) {
+  if (drawDanielRig(ctx, now || performance.now())) return;
   const calm = game.screen === "win";
   const img = calm ? art.danielCalm : art.danielPrayer;
   const bob = Math.sin(performance.now() / 520) * 1.3;
@@ -1669,6 +1629,8 @@ function drawDaniel() {
 
 function drawLion(x, y, side, now, g) {
   const c = g || ctx;
+  if (denArt.paintActor(c, "lion", x, y, 150, side)) return;
+  if (drawLionRig(c, x, y, side, now)) return;
   const img = side === "right" ? art.lionRight : art.lionLeft;
   const breathe = Math.sin(now / 520) * 0.7;
   const tall = 116;
@@ -1692,6 +1654,8 @@ function drawLion(x, y, side, now, g) {
 }
 
 function drawGuard(now) {
+  if (denArt.paintActor(ctx, "knight", game.kx, game.ky, 118, "knight")) return;
+  if (drawKnightRig(ctx, now)) return;
   const bob = Math.sin(now / 280) * 1.6 + (game.moving ? Math.sin(now / 120) * 2.2 : 0);
   const pose = knightPose();
   const step = game.moving ? Math.sin(now / 120) : 0;
@@ -1808,7 +1772,7 @@ function drawGuardFallback(now) {
   let sang = Math.atan2(fy, fx);
   if (raised && game.swingAnim <= 0) sang = -1.05;
   if (game.swingAnim > 0) {
-    const u = 1 - game.swingAnim / 0.32;
+    const u = 1 - game.swingAnim / 0.7;
     sang = game.facing - 1.15 + u * 2.15;
     ctx.strokeStyle = "rgba(244, 226, 168, 0.95)";
     ctx.lineWidth = 3;
@@ -1852,6 +1816,7 @@ function drawGuardFallback(now) {
 }
 
 function drawWisp(w, now) {
+  if (drawSpiritRig(ctx, w, now, { scale: 0.42, dt: 0.016 })) return;
   const bob = Math.sin(now / 220 + w.phase) * 3;
   ctx.save();
   ctx.translate(w.x, w.y + bob);
@@ -1876,14 +1841,23 @@ function drawSlash() {
   if (game.slash) strokeSlash(game.slash.pts, 0.95);
   for (const trail of game.trails) {
     if (trail.arc) {
-      const a = Math.max(0, trail.life / 0.32);
+      const a = Math.max(0, trail.life / 0.62);
       ctx.save();
-      ctx.translate(trail.x + 4, trail.y - 3);
-      ctx.strokeStyle = "rgba(244, 226, 168, " + (0.9 * a) + ")";
-      ctx.lineWidth = 2.6;
+      ctx.translate(trail.x, trail.y);
+      ctx.rotate(trail.facing);
       ctx.lineCap = "round";
+      ctx.lineJoin = "round";
       ctx.beginPath();
-      ctx.arc(0, 0, 16, trail.facing - 1.15, trail.facing + 1.0);
+      ctx.moveTo(-10, 14);
+      ctx.quadraticCurveTo(28, -48, 64, 4);
+      ctx.strokeStyle = "rgba(255, 168, 48, " + (0.72 * a) + ")";
+      ctx.lineWidth = 22;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-6, 10);
+      ctx.quadraticCurveTo(24, -40, 58, 2);
+      ctx.strokeStyle = "rgba(255, 250, 230, " + a + ")";
+      ctx.lineWidth = 7;
       ctx.stroke();
       ctx.restore();
     } else strokeSlash(trail.pts, trail.life / 0.55 * 0.85);
@@ -2052,6 +2026,7 @@ function drawShadowBody(kind, hot) {
 }
 
 function drawSpirit(s, now) {
+  if (drawSpiritRig(ctx, s, now, { dt: 0.016 })) return;
   const bob = Math.sin(now / 280 + s.phase) * 1.8;
   const swing = s.swing > 0;
   ctx.save();
@@ -2080,6 +2055,8 @@ function drawSpirit(s, now) {
 }
 
 function drawArcher(a) {
+  if (!a.kind) a.kind = "archer";
+  if (drawSpiritRig(ctx, a, performance.now(), { dt: 0.016 })) return;
   const ang = Math.atan2(view.cy - a.y, view.cx - a.x);
   const winding = a.windup > 0;
   const breath = Math.sin(performance.now() / 400) * 0.8;
@@ -2180,7 +2157,7 @@ function drawFight(now) {
   const actors = [
     { y: view.cy + 64, draw: () => drawLion(view.cx - spread, view.cy + 64, "left", now) },
     { y: view.cy + 52, draw: () => drawLion(view.cx + spread, view.cy + 52, "right", now + 500) },
-    { y: view.cy + (game.screen === "win" ? 34 : 46), draw: () => drawDaniel() },
+    { y: view.cy + (game.screen === "win" ? 34 : 46), draw: () => drawDaniel(now) },
   ];
   for (const w of game.wisps) actors.push({ y: w.y, draw: () => drawWisp(w, now) });
   if (game.archer) actors.push({ y: game.archer.y, draw: () => drawArcher(game.archer) });
@@ -2188,6 +2165,8 @@ function drawFight(now) {
   actors.push({ y: game.ky, draw: () => drawGuard(now) });
   actors.sort((a, b) => a.y - b.y);
   for (const actor of actors) actor.draw();
+  drawDeaths(ctx, now);
+  drawDust(ctx);
   drawArrow();
   drawClang();
   drawMotes();
@@ -2268,6 +2247,20 @@ let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  denArt.tick(dt, {
+    knight: {
+      key: "knight",
+      x: game.kx,
+      moving: game.moving,
+      attack: game.swingAnim > 0,
+      hit: game.hurt > 0,
+      flip: Math.cos(game.facing) < 0
+    },
+    lion: [
+      { key: "left", moving: false },
+      { key: "right", moving: false }
+    ]
+  });
   update(dt, now);
   draw(now);
   requestAnimationFrame(frame);

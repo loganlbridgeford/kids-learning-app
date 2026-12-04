@@ -51,13 +51,22 @@
   }
   #ref:empty { display: none; }
   #say.god #line {
-    color: #fff8dc;
-    font-weight: 600;
+    color: #fff8dc; font-weight: 700;
+    -webkit-text-stroke: 1px #140e0a;
+    paint-order: stroke fill;
     text-shadow:
-      0 0 8px #fff6d4,
-      0 0 18px #ffd56a,
-      0 0 36px #f0b030,
-      0 0 64px rgba(255, 196, 70, 0.9);
+      -2px -2px 0 #140e0a, 0 -2px 0 #140e0a, 2px -2px 0 #140e0a,
+      -2px 0 0 #140e0a, 2px 0 0 #140e0a,
+      -2px 2px 0 #140e0a, 0 2px 0 #140e0a, 2px 2px 0 #140e0a,
+      0 0 8px rgba(255, 214, 120, 0.35);
+  }
+  #say.god #ref {
+    -webkit-text-stroke: 1px #140e0a;
+    paint-order: stroke fill;
+    text-shadow:
+      -1px -1px 0 #140e0a, 0 -1px 0 #140e0a, 1px -1px 0 #140e0a,
+      -1px 0 0 #140e0a, 1px 0 0 #140e0a,
+      -1px 1px 0 #140e0a, 0 1px 0 #140e0a, 1px 1px 0 #140e0a;
   }
   #say.god::before {
     content: "";
@@ -974,6 +983,7 @@ function fit() {
 
 function paint() {
   fit();
+  if (window.bibleArt && window.bibleArt.paintReplace(ctx, W, H, t * 40)) return;
   const list = scenes.filter((s) => t >= s.t0 && t < s.t1);
   if (!list.length) {
     ctx.fillStyle = "#000";
@@ -1030,6 +1040,7 @@ function finish() {
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  if (window.bibleArt) window.bibleArt.tick(dt, {});
   if (!ended) {
     t += dt;
     if (t >= END) finish();
@@ -1049,6 +1060,10 @@ skip.addEventListener("click", (e) => {
 });
 
 requestAnimationFrame(frame);
+</script>
+<script type="module">
+import { createCanvasArt } from "../game-art.js";
+window.bibleArt = createCanvasArt("intro");
 </script>
 </body>
 </html>
