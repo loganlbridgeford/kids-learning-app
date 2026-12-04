@@ -58,8 +58,15 @@ assert.equal(walker.pose().name, "idle");
 
 const fighter = createClipPlayer(clips);
 fighter.tick({ dt: 0.01, distance: 0, attack: true, hit: false });
+assert.equal(fighter.pose().name, "attack");
+assert.equal(fighter.pose().frame, 0);
 assert.equal(fighter.pose().windup, true);
-fighter.tick({ dt: 2 / 12, distance: 0, attack: false, hit: false });
+fighter.tick({ dt: 0.1, distance: 0, attack: false, hit: false });
+assert.equal(fighter.pose().frame, 0, "wind-up holds for about 120 ms");
+fighter.tick({ dt: 0.12, distance: 0, attack: false, hit: false });
+assert.ok(fighter.pose().frame >= 1);
+fighter.tick({ dt: 1 / 12, distance: 0, attack: false, hit: false });
+fighter.tick({ dt: 1 / 12, distance: 0, attack: false, hit: false });
 assert.equal(fighter.pose().name, "attack");
 assert.equal(fighter.pose().follow, true);
 for (let i = 0; i < 8; i++) fighter.tick({ dt: 0.2, distance: 0, attack: false, hit: false });

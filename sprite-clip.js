@@ -47,6 +47,11 @@ export function createClipPlayer(clips) {
       const clip = clips[name];
       if (name === "attack" || name === "hit") {
         acc += dt;
+        const windupFrames = name === "attack" ? (clip.windupFrames || 0) : 0;
+        if (windupFrames > 0 && frame < 1) {
+          if (acc < 0.12) return;
+          acc -= 0.12;
+        }
         const spf = 1 / (clip.fps || 12);
         while (acc >= spf) {
           acc -= spf;

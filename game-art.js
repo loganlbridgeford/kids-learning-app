@@ -344,7 +344,11 @@ export function bindLevelArt(THREE, opts) {
         const localH = worldH / (rig.parentScale || 1);
         const localW = localH * rig.frameAspect;
         rig.sprite.scale.set(localW, localH, 1);
-        rig.sprite.position.y = 0;
+        const recoil = pose.name === "hit" ? (1 - pose.frame / Math.max(1, pose.frames - 1)) * 0.28 : 0;
+        rig.sprite.position.set(recoil ? -rig.faceSign * recoil : 0, 0, 0);
+        const tint = rig.sprite.material.color;
+        if (pose.name === "hit") tint.setRGB(1, pose.frame % 2 === 0 ? 0.45 : 0.85, pose.frame % 2 === 0 ? 0.45 : 0.85);
+        else if (tint.r !== 1 || tint.g !== 1 || tint.b !== 1) tint.setRGB(1, 1, 1);
         rig.pose = pose;
         if (camera && camera.userData.play) {
           const foot = rig.group.localToWorld(new THREE.Vector3(0, 0, 0));
@@ -381,7 +385,7 @@ export function createCanvasArt(level) {
         if (!spec) continue;
         const image = await loadImage(sheetUrl(level, spec.file));
         if (!image) continue;
-        bg[name] = { image, parallax: spec.parallax == null ? 0.4 : spec.parallax };
+        bg[name] = { image, parallax: spec.parallax == null ? 0.4 : spec.parallax, lift: spec.lift || 0 };
       }
     }
     ready = images.size > 0 || Object.keys(bg).length > 0;
@@ -428,8 +432,10 @@ export function createCanvasArt(level) {
         const drawW = size.w * (drawH / size.h);
         const shift = -(scroll || 0) * layer.parallax;
         const start = ((shift % drawW) + drawW) % drawW - drawW;
+        const drop = (layer.lift || 0) * h;
         for (let x = start; x < w; x += drawW) {
-          ctx.drawImage(img, x, 0, drawW, drawH);
+          ctx.drawImage(img, x, drop, drawW, drawH);
+          if (drop > 0) ctx.drawImage(img, x, drop - drawH, drawW, drawH);
         }
       }
       return true;

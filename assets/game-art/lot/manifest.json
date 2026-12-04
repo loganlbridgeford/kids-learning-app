@@ -165,7 +165,7 @@
     "shadow": {
       "file": "shadow_loader.webp",
       "facing": "right",
-      "worldHeight": 1.651,
+      "worldHeight": 1.586,
       "pixelHeight": 132,
       "cols": 8,
       "rows": 4,
@@ -189,6 +189,78 @@
           "fps": 12.8,
           "loop": false,
           "windupFrames": 3
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 21.33,
+          "loop": false
+        }
+      }
+    },
+    "lot": {
+      "file": "lot_loader.webp",
+      "facing": "right",
+      "worldHeight": 1.462,
+      "pixelHeight": 120,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true,
+          "stride": 0.809
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12.8,
+          "loop": false,
+          "windupFrames": 2
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 21.33,
+          "loop": false
+        }
+      }
+    },
+    "abram": {
+      "file": "abram_loader.webp",
+      "facing": "right",
+      "worldHeight": 1.452,
+      "pixelHeight": 120,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true,
+          "stride": 0.809
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12.8,
+          "loop": false,
+          "windupFrames": 2
         },
         "hit": {
           "row": 3,

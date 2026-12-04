@@ -344,11 +344,14 @@ lot.add(lhead);
 const lhair = new THREE.Mesh(new THREE.SphereGeometry(0.12, 6, 5), new THREE.MeshStandardMaterial({ color: 0x2a2118, roughness: 0.8 }));
 lhair.position.y = 1.14;
 lot.add(lhair);
-lot.position.set(0.4, 0, 1.7);
+lot.position.set(-1.55, 0, -2.45);
 const lotHome = lot.position.clone();
 const elder = new THREE.Group();
-elder.position.set(1.75, 0, -2.2);
+elder.position.set(1.9, 0, -1.7);
 scene.add(elder);
+const abram = new THREE.Group();
+abram.position.set(1.15, 0, -2.75);
+scene.add(abram);
 const allyMat = new THREE.MeshStandardMaterial({ color: 0x3a342c, roughness: 1, transparent: true, opacity: 0.42 });
 function ally(x, z) {
   const g = new THREE.Group();
@@ -597,16 +600,10 @@ function targetPoint() {
 }
 function placeArcher(w) {
   const angle = waveDirection(w);
-  let dist = LEVEL.archerMinDistance;
-  let x = lot.position.x;
-  let z = lot.position.z;
-  for (let i = 0; i < 8; i++) {
-    x = lot.position.x + Math.sin(angle) * dist;
-    z = lot.position.z + Math.cos(angle) * dist;
-    if (Math.hypot(x - lot.position.x, z - lot.position.z) >= LEVEL.archerMinDistance - 0.05) break;
-    dist += 1;
-  }
-  archer.position.set(x, 1.15, z);
+  const side = Math.sin(angle) >= 0 ? 1 : -1;
+  const x = knightPos.x + side * 1.35;
+  const z = knightPos.z + 0.4;
+  archer.position.set(x, 0, z);
   attackOrigin.set(x - Math.sin(angle) * 0.55, 1.2, z - Math.cos(angle) * 0.55);
   bow.position.set(attackOrigin.x, 1.2, attackOrigin.z);
   archerUp = true;
@@ -842,8 +839,9 @@ function idleWorld(dt, now) {
   lot.position.z = lotHome.z - lotScare * 0.18;
   flame.scale.y = 0.85 + Math.sin(t * 11) * 0.2;
 }
-const melee = attachShadowMelee(THREE, scene, LEVEL, {
-  origin: () => ({ x: lot.position.x, z: lot.position.z }),
+const fightLevel = Object.assign({}, LEVEL, { meleeSpawnRadius: 0.7 });
+const melee = attachShadowMelee(THREE, scene, fightLevel, {
+  origin: () => ({ x: knightPos.x, z: knightPos.z + 0.35 }),
   knight: () => ({ x: knightPos.x, z: knightPos.z, yaw }),
   blocks: (pos) => shieldBlocks(pos),
   onLanded: () => {
@@ -917,13 +915,25 @@ function dress(id, owner) {
 }
 function syncPainted() {
   const live = new Set(melee.spirits.concat(wisps));
+  if (archerUp) live.add(archer);
   for (const spirit of melee.spirits) {
     const id = spirit.kind === "spear" ? "spearman" : spirit.kind === "sword" ? "shieldman" : "shadow";
     dress(id, spirit);
+    spirit.pos.z = Math.min(knightPos.z + 0.55, Math.max(knightPos.z - 0.15, spirit.pos.z));
     spirit.anchor.position.set(spirit.pos.x, 0, spirit.pos.z);
     spirit.anchor.userData.attacking = spirit.windup > 0 || spirit.swing > 0;
-    spirit.anchor.userData.hurting = spirit.stagger > 0 && spirit.swing <= 0;
-    if (spirit.mesh && spirit.anchor.children.length) spirit.mesh.visible = false;
+    spirit.anchor.userData.hurting = spirit.stagger > 0;
+    if (spirit.mesh) spirit.mesh.visible = false;
+    if (spirit.arc) spirit.arc.visible = false;
+    if (spirit.rim) spirit.rim.visible = false;
+  }
+  if (archerUp) {
+    dress("spearman", archer);
+    archer.anchor.position.set(archer.position.x, 0, archer.position.z);
+    archer.anchor.userData.attacking = !!windup;
+    archer.anchor.userData.hurting = false;
+    archer.visible = false;
+    bow.visible = false;
   }
   for (let i = painted.length - 1; i >= 0; i--) {
     if (live.has(painted[i])) continue;
@@ -1496,7 +1506,7 @@ function publishView() {
 const levelArt = bindLevelArt(THREE, {
   scene, camera, level: "lot", knight, sword: swordGrp, knightHp,
   people: [{ group: lot, builtHead: 1.18, head: 1.46 }],
-  sprites: { knight, lot, elder },
+  sprites: { knight, lot, elder, abram },
   scenery: [ground, flame, ...tents]
 });
 let last = performance.now();

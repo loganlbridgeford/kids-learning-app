@@ -243,9 +243,12 @@ function star4(x, y, r) {
   ctx.closePath();
 }
 
+let edenPlate = false;
+const EDEN_FOOT = 0.86;
 function castActor(id, x, y, h, key) {
   if (!window.bibleArt || !window.bibleArt.ready) return false;
-  return window.bibleArt.paintActor(ctx, id, x, y, Math.max(48, h * 0.9), key || id);
+  const foot = edenPlate ? H * EDEN_FOOT : y;
+  return window.bibleArt.paintActor(ctx, id, x, foot, Math.max(48, h * 0.9), key || id);
 }
 
 function drawPerson(x, y, h, o, phase) {
@@ -533,6 +536,7 @@ function lightShaft(w, h, t) {
 }
 
 function garden(w, h, t, ground) {
+  if (edenPlate) return;
   hill(w, ground, 30, "#7ea85a", 4, t);
   hill(w, ground + 18, 16, "#5e8a46", 8, t);
   tree(w * 0.16, ground + 10, 0.7, "#2f6a3e");
@@ -695,7 +699,9 @@ function drawCreation(t) {
     if (!castActor("adam", w * 0.36, ground, ph, "adam")) {
       drawPerson(w * 0.36, ground, ph, { robe: "#d7c4a2", hair: "#6b4428" }, t * 2);
     }
-    drawPerson(w * 0.54, ground, ph * 0.94, { robe: "#7f9a78", hair: "#3a241c", long: true }, t * 2 + 0.7);
+    if (!castActor("eve", w * 0.54, ground, ph * 0.94, "eve")) {
+      drawPerson(w * 0.54, ground, ph * 0.94, { robe: "#7f9a78", hair: "#3a241c", long: true }, t * 2 + 0.7);
+    }
   }
   ctx.restore();
 }
@@ -707,17 +713,22 @@ function drawSerpent(t) {
   garden(w, h, t, ground);
   const tx = w * 0.7;
   const scale = 1.45;
-  tree(tx, ground, scale, "#2f6a3e");
-  const crown = ground - 108 * scale;
-  orb(tx - 6, crown - 4, 11);
-  orb(tx + 26, crown + 10, 9);
-  orb(tx - 28, crown + 18, 8);
+  if (!edenPlate) {
+    tree(tx, ground, scale, "#2f6a3e");
+    const crown = ground - 108 * scale;
+    orb(tx - 6, crown - 4, 11);
+    orb(tx + 26, crown + 10, 9);
+    orb(tx - 28, crown + 18, 8);
+  }
   const walk = span(t, 29.6, 31.5);
   const adamX = lerp(w * 0.02, w * 0.22, walk);
   if (!castActor("adam", adamX, ground, h * 0.32, "adam")) {
     drawPerson(adamX, ground, h * 0.32, { robe: "#d7c4a2", hair: "#6b4428" }, t * 6);
   }
-  drawPerson(lerp(w * 0.14, w * 0.38, walk), ground, h * 0.3, { robe: "#7f9a78", hair: "#3a241c", long: true }, t * 6 + 0.6);
+  const eveX = lerp(w * 0.14, w * 0.38, walk);
+  if (!castActor("eve", eveX, ground, h * 0.3, "eve")) {
+    drawPerson(eveX, ground, h * 0.3, { robe: "#7f9a78", hair: "#3a241c", long: true }, t * 6 + 0.6);
+  }
   const slide = span(t, 30.3, 33.0);
   if (castActor("serpent", tx + 8, ground, h * 0.1, "serpent")) {
     return;
@@ -751,6 +762,7 @@ function drawSerpent(t) {
   ctx.stroke();
 }
 function skyFill(top, bottom) {
+  if (edenPlate) return;
   const g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, top);
   g.addColorStop(1, bottom);
@@ -797,34 +809,45 @@ function drawEat(t) {
   skyFill("#f6e2b8", "#d7ecff");
   const ground = H * 0.88;
   garden(W, H, t, ground);
-  tree(W * 0.72, ground, 1.15, "#2f6a3e");
-  const crown = ground - 108 * 1.15;
-  orb(W * 0.72 - 8, crown - 2, 10);
-  orb(W * 0.72 + 24, crown + 12, 8);
+  if (!edenPlate) {
+    tree(W * 0.72, ground, 1.15, "#2f6a3e");
+    const crown = ground - 108 * 1.15;
+    orb(W * 0.72 - 8, crown - 2, 10);
+    orb(W * 0.72 + 24, crown + 12, 8);
+  }
   const lift = span(t, 43.2, 44.0);
   if (!castActor("adam", W * 0.36, ground, H * 0.36, "adam")) {
     drawPerson(W * 0.36, ground, H * 0.36, { robe: "#d7c4a2", hair: "#6b4428", fruit: true, lift: lift }, 0);
   }
-  drawPerson(W * 0.54, ground, H * 0.34, { robe: "#7f9a78", hair: "#3a241c", long: true }, 0);
+  if (!castActor("eve", W * 0.54, ground, H * 0.34, "eve")) {
+    drawPerson(W * 0.54, ground, H * 0.34, { robe: "#7f9a78", hair: "#3a241c", long: true }, 0);
+  }
 }
 function drawExile(t) {
   skyFill("#e7d3b0", "#c4b49a");
-  ctx.fillStyle = "#6b8f62";
-  ctx.fillRect(0, H * 0.48, W * 0.42, H);
-  ctx.fillStyle = "#c4a574";
-  ctx.fillRect(0, H * 0.7, W, H);
+  if (!edenPlate) {
+    ctx.fillStyle = "#6b8f62";
+    ctx.fillRect(0, H * 0.48, W * 0.42, H);
+    ctx.fillStyle = "#c4a574";
+    ctx.fillRect(0, H * 0.7, W, H);
+  }
   ctx.fillStyle = "#8d6a48";
-  ctx.fillRect(W * 0.26, H * 0.42, 22, H * 0.32);
-  ctx.fillRect(W * 0.42, H * 0.42, 22, H * 0.32);
+  const postTop = edenPlate ? H * 0.66 : H * 0.42;
+  const postH = edenPlate ? H * 0.2 : H * 0.32;
+  ctx.fillRect(W * 0.26, postTop, 22, postH);
+  ctx.fillRect(W * 0.42, postTop, 22, postH);
   const walk = (t - 44.2) * 36;
   castActor("cherub", W * 0.2, H * 0.9, H * 0.4, "cherub");
   if (!castActor("adam", W * 0.5 + walk, H * 0.9, H * 0.3, "adam")) {
     drawPerson(W * 0.5 + walk, H * 0.9, H * 0.3, { robe: "#d7c4a2", hair: "#6b4428" }, t * 6);
   }
-  drawPerson(W * 0.64 + walk, H * 0.9, H * 0.28, { robe: "#7f9a78", hair: "#3a241c", long: true }, t * 6 + 0.5);
+  if (!castActor("eve", W * 0.64 + walk, H * 0.9, H * 0.28, "eve")) {
+    drawPerson(W * 0.64 + walk, H * 0.9, H * 0.28, { robe: "#7f9a78", hair: "#3a241c", long: true }, t * 6 + 0.5);
+  }
 }
 function drawToil(t) {
   skyFill("#d9c7a2", "#e6d3b4");
+  if (!edenPlate) {
   ctx.fillStyle = "#a8845a";
   ctx.fillRect(0, H * 0.6, W, H);
   ctx.strokeStyle = "#8d6a42";
@@ -835,10 +858,13 @@ function drawToil(t) {
     ctx.lineTo(W, H * 0.62 + i * 16);
     ctx.stroke();
   }
+  }
   if (!castActor("adam", W * 0.38, H * 0.9, H * 0.32, "adam")) {
     drawPerson(W * 0.38, H * 0.9, H * 0.32, { robe: "#c4a574", hair: "#6b4428" }, t * 3);
   }
-  drawPerson(W * 0.62, H * 0.9, H * 0.3, { robe: "#8d7a58", hair: "#3a241c", long: true }, t * 3 + 1);
+  if (!castActor("eve", W * 0.62, H * 0.9, H * 0.3, "eve")) {
+    drawPerson(W * 0.62, H * 0.9, H * 0.3, { robe: "#8d7a58", hair: "#3a241c", long: true }, t * 3 + 1);
+  }
   const swing = Math.sin(t * 3) * 0.4;
   ctx.save();
   ctx.translate(W * 0.3, H * 0.7);
@@ -854,8 +880,10 @@ function drawToil(t) {
 function drawCrowd(t) {
   const k = span(t, 50, 53.2);
   skyFill(mix("#f3ddb4", "#3a342e", k), mix("#d7ecff", "#5c564e", k));
-  ctx.fillStyle = mix("#c4b08a", "#3a342e", k);
-  ctx.fillRect(0, H * 0.74, W, H);
+  if (!edenPlate) {
+    ctx.fillStyle = mix("#c4b08a", "#3a342e", k);
+    ctx.fillRect(0, H * 0.74, W, H);
+  }
   for (let i = 0; i < 6; i++) {
     const spread = (t - 50) * (8 + i * 3);
     const dir = i < 3 ? -1 : 1;
@@ -868,16 +896,19 @@ function drawCrowd(t) {
 }
 function drawGifts(t) {
   skyFill("#e7d3a8", "#f4ead4");
-  ctx.fillStyle = "#c4b08a";
-  ctx.fillRect(0, H * 0.74, W, H);
+  if (!edenPlate) {
+    ctx.fillStyle = "#c4b08a";
+    ctx.fillRect(0, H * 0.74, W, H);
+  }
+  const altar = edenPlate ? H * 0.76 : H * 0.62;
   ctx.fillStyle = "#9a8870";
-  ctx.fillRect(W * 0.16, H * 0.62, 34, H * 0.12);
-  ctx.fillRect(W * 0.7, H * 0.62, 34, H * 0.12);
+  ctx.fillRect(W * 0.16, altar, 34, H * 0.1);
+  ctx.fillRect(W * 0.7, altar, 34, H * 0.1);
   ctx.fillStyle = "#e2b54e";
-  ctx.fillRect(W * 0.2, H * 0.58, 22, 10);
+  ctx.fillRect(W * 0.2, altar - H * 0.04, 22, 10);
   const bob = Math.sin(t * 2) * 2;
-  disk(W * 0.78, H * 0.56 + bob, 12, 8, "#f4f1ea");
-  disk(W * 0.82, H * 0.52 + bob, 5, 4, "#f4f1ea");
+  disk(W * 0.78, altar - H * 0.04 + bob, 12, 8, "#f4f1ea");
+  disk(W * 0.82, altar - H * 0.08 + bob, 5, 4, "#f4f1ea");
   if (!castActor("cain", W * 0.28, H * 0.9, H * 0.34, "cain")) {
     drawPerson(W * 0.28, H * 0.9, H * 0.34, { robe: "#c4a574", hair: "#3a241c" }, 0);
   }
@@ -887,8 +918,10 @@ function drawGifts(t) {
 }
 function drawAlone(t) {
   skyFill("#141820", "#3a4454");
-  ctx.fillStyle = "#2a2724";
-  ctx.fillRect(0, H * 0.7, W, H);
+  if (!edenPlate) {
+    ctx.fillStyle = "#2a2724";
+    ctx.fillRect(0, H * 0.7, W, H);
+  }
   const x = lerp(W * 0.7, W * 0.32, span(t, 56.2, 58.8));
   if (!castActor("cain", x, H * 0.88, H * 0.34, "cain")) {
     drawPerson(x, H * 0.88, H * 0.34, { robe: "#6a5a48", hair: "#2a2118" }, t * 6);
@@ -1011,7 +1044,7 @@ function fit() {
 
 function paint() {
   fit();
-  if (window.bibleArt && window.bibleArt.paintReplace(ctx, W, H, t * 40)) return;
+  edenPlate = !!(window.bibleArt && window.bibleArt.paintBackground(ctx, W, H, t * 6));
   const list = scenes.filter((s) => t >= s.t0 && t < s.t1);
   if (!list.length) {
     ctx.fillStyle = "#000";
@@ -1072,6 +1105,7 @@ function frame(now) {
     const walking = (t >= 20.5 && t < 22.4) || (t >= 29.6 && t < 31.6) || (t >= 44.2 && t < 47.2);
     window.bibleArt.tick(dt, {
       adam: { key: "adam", x: walking || (t >= 47.2 && t < 50) ? t * 0.45 : 0, attack: t >= 47.2 && t < 50 },
+      eve: { key: "eve", x: walking ? t * 0.45 : 0 },
       cain: { key: "cain", x: t >= 56.2 && t < 59 ? t * 0.45 : 0, flip: t >= 56.2 && t < 59 },
       abel: { key: "abel", x: 0 },
       cherub: { key: "cherub", x: 0, attack: t >= 44.2 && t < 47.2 },

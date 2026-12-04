@@ -200,6 +200,8 @@ const VIC_END = KNEEL_AT + 3.5;
 
 const params = new URLSearchParams(location.search);
 const skipOpen = params.get("skip") === "1";
+const proof = params.get("proof") === "1";
+let proofStruck = false;
 
 function readDuration() {
   if (params.get("short") === "1" && (params.get("t") == null || params.get("t") === "")) return 10;
@@ -833,12 +835,22 @@ function spawnAngle(slot, count) {
   const placed = endpointSlot(slot, count);
   return center - arc / 2 + placed * (arc / (count - 1));
 }
+function laneSpawn(angle) {
+  return {
+    x: knightPos.x + Math.sin(angle) * 1.15,
+    z: knightPos.z + 0.2 + Math.cos(angle) * 0.15
+  };
+}
+function plantLane(pos) {
+  pos.z = Math.min(knightPos.z + 0.45, Math.max(knightPos.z - 0.2, pos.z));
+  pos.y = 0;
+}
 function spawnWisp() {
   if (wisps.filter((w) => w.alive).length >= (duration <= 12 ? 4 : 5)) return;
   const angle = spawnAngle(spawned, waveBudget());
-  const radius = ringRadius();
-  const x = noah.position.x + Math.sin(angle) * radius;
-  const z = noah.position.z + Math.cos(angle) * radius;
+  const spot = laneSpawn(angle);
+  const x = spot.x;
+  const z = spot.z;
   const pos = new THREE.Vector3(x, 0.75, z);
   const mat = new THREE.MeshStandardMaterial({ color: 0x140e16, emissive: 0x050308, roughness: 1, transparent: true, opacity: 0.16, depthWrite: false });
   const mesh = new THREE.Mesh(wispGeo, mat);
@@ -945,7 +957,7 @@ function moveKnight(dt) {
   clampKnight();
 }
 function moveWisps(dt) {
-  const speed = duration <= 12 ? 1.25 : 1.35 + wave * 0.12;
+  const speed = (duration <= 12 ? 1.25 : 1.35 + wave * 0.12) * (proof ? 0.35 : 1);
   for (const wisp of wisps) {
     if (!wisp.alive) continue;
     const near = nearestGuard(wisp.pos);
@@ -1061,11 +1073,22 @@ function idleWorld(dt, now) {
     }
   }
 }
-const melee = attachShadowMelee(THREE, scene, LEVEL, {
-  origin: () => ({ x: noah.position.x, z: noah.position.z }),
+const fightLevel = Object.assign({}, LEVEL, {
+  meleeSpawnRadius: 0.55,
+  meleeMoveSpeed: proof ? LEVEL.meleeMoveSpeed * 0.35 : LEVEL.meleeMoveSpeed
+});
+const melee = attachShadowMelee(THREE, scene, fightLevel, {
+  origin: () => laneSpawn(0),
   knight: () => ({ x: knightPos.x, z: knightPos.z, yaw }),
   blocks: (pos) => shieldBlocks(pos),
   onLanded: () => {
+    if (proof) {
+      if (!proofStruck) {
+        proofStruck = true;
+        knightHp.wound(LEVEL.meleeSwingDamage);
+      }
+      return;
+    }
     if (knightHp.wound(LEVEL.meleeSwingDamage)) showLose();
   }
 });
@@ -1124,6 +1147,7 @@ function updateFight(dt, now) {
   swordSwing.tick(dt);
   knight.userData.attacking = swings.length > 0;
   knight.userData.hurting = knightHp.hurt;
+  syncPainted();
   syncHud();
 }
 function resetRound() {
@@ -1199,6 +1223,11 @@ function groundAxes() {
 }
 function drawFx() {
   pen.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  const band = playBand();
+  pen.save();
+  pen.beginPath();
+  pen.rect(0, band.top, window.innerWidth, Math.max(0, band.bottom - band.top));
+  pen.clip();
   pen.lineWidth = 8;
   pen.lineCap = "round";
   pen.lineJoin = "round";
@@ -1219,6 +1248,7 @@ function drawFx() {
     }
     pen.stroke();
   }
+  pen.restore();
 }
 function steerFrom(clientX, clientY) {
   const r = stickEl.getBoundingClientRect();
@@ -1866,9 +1896,47 @@ const levelArt = bindLevelArt(THREE, {
     elephant: animalGroups("elephant"),
     giraffe: animalGroups("giraffe"),
     sheep: animalGroups("sheep"),
-    dove: animalGroups("bird")
+    dove: animalGroups("bird"),
+    shadow: []
   }
 });
+const painted = [];
+function dress(owner) {
+  if (owner.anchor) return;
+  const anchor = new THREE.Group();
+  scene.add(anchor);
+  owner.anchor = anchor;
+  levelArt.adopt("shadow", anchor);
+  painted.push(owner);
+}
+function syncPainted() {
+  const live = new Set(melee.spirits.concat(wisps));
+  for (const spirit of melee.spirits) {
+    dress(spirit);
+    plantLane(spirit.pos);
+    spirit.anchor.position.set(spirit.pos.x, 0, spirit.pos.z);
+    spirit.anchor.userData.attacking = spirit.windup > 0 || spirit.swing > 0;
+    spirit.anchor.userData.hurting = spirit.stagger > 0;
+    if (spirit.mesh) spirit.mesh.visible = false;
+    if (spirit.arc) spirit.arc.visible = false;
+    if (spirit.rim) spirit.rim.visible = false;
+  }
+  for (const wisp of wisps) {
+    dress(wisp);
+    plantLane(wisp.pos);
+    wisp.anchor.position.set(wisp.pos.x, 0, wisp.pos.z);
+    wisp.anchor.userData.attacking = false;
+    wisp.anchor.userData.hurting = !wisp.alive;
+    if (wisp.mesh) wisp.mesh.visible = false;
+  }
+  for (let i = painted.length - 1; i >= 0; i--) {
+    if (live.has(painted[i])) continue;
+    scene.remove(painted[i].anchor);
+    levelArt.drop(painted[i].anchor);
+    painted.splice(i, 1);
+  }
+}
+if (proof) window.__takeHit = () => { knightHp.wound(12); };
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);

@@ -79,7 +79,7 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
     const knight = hooks.knight();
     const origin = spec.origin || hooks.origin();
     const angle = spec.angle;
-    const radius = spec.radius || 6.2;
+    const radius = spec.radius || level.meleeSpawnRadius || 6.2;
     const x = origin.x + Math.sin(angle) * radius;
     const z = origin.z + Math.cos(angle) * radius;
     const mat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 0.45 });

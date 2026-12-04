@@ -1,6 +1,22 @@
 {
-  "replace": false,
-  "backgrounds": {},
+  "replace": true,
+  "backgrounds": {
+    "back": {
+      "file": "back.webp",
+      "parallax": 0.12,
+      "lift": 0
+    },
+    "middle": {
+      "file": "middle.webp",
+      "parallax": 0.38,
+      "lift": 0
+    },
+    "front": {
+      "file": "front.webp",
+      "parallax": 0.7,
+      "lift": 0
+    }
+  },
   "actors": {
     "adam": {
       "file": "adam_loader.webp",
@@ -166,6 +182,42 @@
           "fps": 10.0,
           "loop": true,
           "stride": 0.364
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12.8,
+          "loop": false,
+          "windupFrames": 2
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 21.33,
+          "loop": false
+        }
+      }
+    },
+    "eve": {
+      "file": "eve_loader.webp",
+      "facing": "right",
+      "worldHeight": 1.437,
+      "pixelHeight": 113,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true,
+          "stride": 0.76
         },
         "attack": {
           "row": 2,
