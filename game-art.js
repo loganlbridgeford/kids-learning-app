@@ -148,6 +148,40 @@ function showFrame(THREE, texture, cols, rows, col, row, flip) {
   texture.offset.set(sign < 0 ? (col + 1) / cols : col / cols, 1 - (row + 1) / rows);
 }
 
+export function placeProp(THREE, group, url, spec) {
+  return loadImage(url).then((image) => {
+    if (!image) return null;
+    const texture = makeTexture(THREE, image);
+    const material = new THREE.SpriteMaterial({
+      map: texture,
+      transparent: true,
+      depthWrite: false,
+      depthTest: true,
+      alphaTest: 0.04
+    });
+    const sprite = new THREE.Sprite(material);
+    const sizeW = spec.size[0];
+    const sizeH = spec.size[1];
+    sprite.center.set(spec.anchor[0] / sizeW, 1 - spec.anchor[1] / sizeH);
+    const parent = Math.abs(group.scale.y) || 1;
+    sprite.scale.set(spec.worldWidth / parent, spec.worldHeight / parent, 1);
+    sprite.position.set(spec.x || 0, spec.y || 0, spec.z || 0);
+    sprite.renderOrder = spec.order == null ? 4 : spec.order;
+    sprite.userData.painted = true;
+    sprite.userData.fitScreen = (camera, minPx) => {
+      const world = new THREE.Vector3();
+      sprite.getWorldPosition(world);
+      const dist = Math.max(0.8, camera.position.distanceTo(world));
+      const px = window.innerHeight / (2 * Math.tan((camera.fov * Math.PI / 180) / 2) * dist);
+      const need = minPx / Math.max(px, 1);
+      sprite.scale.x = Math.max(spec.worldWidth, need) / (Math.abs(group.scale.y) || 1);
+    };
+    if (spec.hideMeshes) hideMeshes(group);
+    group.add(sprite);
+    return sprite;
+  });
+}
+
 function mountSprite(THREE, group, image, actor) {
   const clips = defaultClips(actor);
   if (!clips) return null;

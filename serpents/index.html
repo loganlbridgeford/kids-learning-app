@@ -146,7 +146,7 @@
 </div>
 <script type="module">
 import * as THREE from "three";
-import { bindLevelArt } from "../game-art.js";
+import { bindLevelArt, placeProp } from "../game-art.js";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
@@ -349,6 +349,16 @@ const sign = new THREE.Group();
 sign.position.y = 0.95;
 pole.add(sign);
 addSerpent(sign, bronzeMat, null, 0.62, 0.14, 0.04);
+pole.visible = false;
+const bronze = new THREE.Group();
+bronze.position.set(0, 0, 2.35);
+scene.add(bronze);
+placeProp(THREE, bronze, "/assets/game-art/serpents/bronze_serpent_on_pole.webp", {
+  worldWidth: 0.186,
+  worldHeight: 1.306,
+  anchor: [24.5, 323],
+  size: [51, 334]
+});
 
 function limb(group, mat, x0, y0, z0, x1, y1, z1) {
   const dx = x1 - x0;

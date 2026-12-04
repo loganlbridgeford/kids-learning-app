@@ -155,7 +155,7 @@
 </div>
 <script type="module">
 import * as THREE from "three";
-import { bindLevelArt } from "../game-art.js";
+import { bindLevelArt, placeProp } from "../game-art.js";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
@@ -341,6 +341,13 @@ wrap.position.y = 0.3;
 basket.add(wrap);
 basket.position.set(0.4, 0.05, 2.6);
 scene.add(basket);
+placeProp(THREE, basket, "/assets/game-art/moses/papyrus_basket.webp", {
+  worldWidth: 0.554,
+  worldHeight: 0.404,
+  anchor: [69, 100],
+  size: [139, 102],
+  hideMeshes: true
+});
 const basketHome = basket.position.clone();
 function bankPerson(x, z, robeColor, s) {
   const g = new THREE.Group();

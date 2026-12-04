@@ -155,7 +155,7 @@
 </div>
 <script type="module">
 import * as THREE from "three";
-import { bindLevelArt } from "../game-art.js";
+import { bindLevelArt, placeProp } from "../game-art.js";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
@@ -347,6 +347,15 @@ function wanderer(x, z, s, robe) {
   return g;
 }
 const hagar = wanderer(0.35, 1.15, 1, 0xc4a574);
+placeProp(THREE, hagar, "/assets/game-art/hagar/water_skin.webp", {
+  worldWidth: 0.121,
+  worldHeight: 0.186,
+  anchor: [15.5, 0],
+  size: [32, 47],
+  x: 0.2,
+  y: 0.42,
+  z: 0.06
+});
 const ishmael = wanderer(-0.55, 1.95, 0.68, 0x8d6a48);
 const hagarHome = hagar.position.clone();
 const boyHome = ishmael.position.clone();
@@ -1374,7 +1383,15 @@ function drawBush(x, ground) {
   c2.ellipse(x - 18, ground - 16, 28, 14, 0, 0, Math.PI * 2);
   c2.fill();
 }
+const skinImg = new Image();
+skinImg.src = "/assets/game-art/hagar/water_skin.webp";
 function drawSkin(x, y, s) {
+  if (skinImg.complete && skinImg.naturalWidth) {
+    const w = 26 * s;
+    const h = 40 * s;
+    c2.drawImage(skinImg, x - w / 2, y - h, w, h);
+    return;
+  }
   c2.fillStyle = "#8d4a32";
   c2.beginPath();
   c2.moveTo(x, y - 14 * s);

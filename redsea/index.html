@@ -170,7 +170,7 @@
 </div>
 <script type="module">
 import * as THREE from "three";
-import { bindLevelArt } from "../game-art.js";
+import { bindLevelArt, placeProp } from "../game-art.js";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
@@ -454,8 +454,30 @@ const egyptDust = [];
 const egypt = new THREE.Group();
 const banners = [0x9a3a32, 0xc4a06a, 0x8d4a32, 0x9a3a32, 0xc4a06a];
 for (let i = 0; i < 5; i++) egypt.add(egyptUnit(-4.6 + i * 2.15, banners[i]));
+for (let i = 0; i < egypt.children.length; i++) egypt.children[i].visible = false;
 egypt.position.set(0, 0, -3.95);
 scene.add(egypt);
+const chariotRig = new THREE.Group();
+chariotRig.userData.painted = true;
+egypt.add(chariotRig);
+const CHARIOT_SCALE = 1.25;
+let chariotWheel = null;
+placeProp(THREE, chariotRig, "/assets/game-art/redsea/chariot_side_team.webp", {
+  worldWidth: 2.77 * CHARIOT_SCALE,
+  worldHeight: 1.428 * CHARIOT_SCALE,
+  anchor: [346, 356],
+  size: [693, 361]
+});
+placeProp(THREE, chariotRig, "/assets/game-art/redsea/chariot_wheel_6spoke.webp", {
+  worldWidth: 0.728 * CHARIOT_SCALE,
+  worldHeight: 0.736 * CHARIOT_SCALE,
+  anchor: [94.5, 94.5],
+  size: [190, 190],
+  x: (346 - 90) / 200 * CHARIOT_SCALE,
+  y: (356 - 258) / 200 * CHARIOT_SCALE,
+  z: 0.03,
+  order: 5
+}).then((sprite) => { chariotWheel = sprite; });
 const seaMat = new THREE.MeshStandardMaterial({ color: 0x2f86c4, roughness: 0.28, metalness: 0.05, emissive: 0x14557a, emissiveIntensity: 0.7 });
 const seaLeft = new THREE.Mesh(new THREE.BoxGeometry(16, 5.2, 6), seaMat);
 const seaRight = new THREE.Mesh(new THREE.BoxGeometry(16, 5.2, 6), seaMat);
@@ -1546,6 +1568,15 @@ function idleWorld(dt, now) {
   knightPos.x = Math.max(-half + 0.55, Math.min(half - 0.55, knightPos.x));
   const home = familyCenter();
   archer.lookAt(home.x, 1.15, home.z);
+  if (chariotWheel) {
+    const z = familyRoot.position.z;
+    const prev = chariotWheel.userData.lastZ;
+    chariotWheel.userData.lastZ = z;
+    if (prev != null) {
+      const radius = (0.736 * 1.25) / 2;
+      chariotWheel.material.rotation -= (z - prev) / radius;
+    }
+  }
 }
 function setWorldVisible(on) {
   egypt.visible = on;
@@ -2045,7 +2076,11 @@ function fitChariots() {
   const t = Math.min(1, Math.max(0, (844 - window.innerHeight) / (844 - 667)));
   egypt.position.z = -3.95 + t * 0.72;
   const s = 1.12 - t * 0.16;
-  for (let i = 0; i < egypt.children.length; i++) egypt.children[i].scale.setScalar(s);
+  for (let i = 0; i < egypt.children.length; i++) {
+    const child = egypt.children[i];
+    if (child.userData.painted) continue;
+    child.scale.setScalar(s);
+  }
   for (let i = 0; i < egyptDust.length; i++) {
     egyptDust[i].position.set(0, 0.28 + t * 0.08, -0.18 + t * 0.1);
     egyptDust[i].scale.setScalar(1 - t * 0.28);

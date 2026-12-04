@@ -146,7 +146,7 @@
 </div>
 <script type="module">
 import * as THREE from "three";
-import { bindLevelArt } from "../game-art.js";
+import { bindLevelArt, placeProp } from "../game-art.js";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
@@ -315,7 +315,21 @@ windowHole.position.set(0.2, 1.95, -5.6);
 scene.add(windowHole);
 const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 2.05, 6), cordMat);
 cord.position.set(0.2, 0.95, -5.32);
+cord.visible = false;
 scene.add(cord);
+const cordHang = new THREE.Group();
+cordHang.position.set(0.2, 0, -5.32);
+scene.add(cordHang);
+let cordSprite = null;
+placeProp(THREE, cordHang, "/assets/game-art/rahab/scarlet_cord_6m.webp", {
+  worldWidth: 0.016,
+  worldHeight: 4.841,
+  anchor: [2.5, 0],
+  size: [6, 1200],
+  y: 1.62
+}).then((sprite) => { cordSprite = sprite; });
+const cordImg = new Image();
+cordImg.src = "/assets/game-art/rahab/scarlet_cord_6m.webp";
 const woodMat = new THREE.MeshStandardMaterial({ color: 0x6b4428, roughness: 0.86 });
 const leafMat = new THREE.MeshStandardMaterial({ color: 0x2f4a32, roughness: 1 });
 const roofMat = new THREE.MeshStandardMaterial({ color: 0x6e3a32, roughness: 0.9 });
@@ -1439,13 +1453,20 @@ function drawWall(x, ground, h) {
   c2.fillRect(x - 78 * u, ground - 156 * u, 156 * u, 156 * u);
   c2.fillStyle = "#241c16";
   c2.fillRect(x - 18 * u, ground - 112 * u, 36 * u, 44 * u);
-  c2.strokeStyle = "#9a2430";
-  c2.lineWidth = Math.max(3, 5 * u);
-  c2.lineCap = "round";
-  c2.beginPath();
-  c2.moveTo(x + 2 * u, ground - 68 * u);
-  c2.lineTo(x + 6 * u, ground - 2);
-  c2.stroke();
+  const top = ground - 68 * u;
+  const drop = Math.max(8, top - (ground - 2));
+  const width = Math.max(4, 6 * u);
+  if (cordImg.complete && cordImg.naturalWidth) {
+    c2.drawImage(cordImg, x - width / 2, top, width, drop);
+  } else {
+    c2.strokeStyle = "#9a2430";
+    c2.lineWidth = Math.max(3, 5 * u);
+    c2.lineCap = "round";
+    c2.beginPath();
+    c2.moveTo(x, top);
+    c2.lineTo(x, ground - 2);
+    c2.stroke();
+  }
 }
 function drawOpen(t) {
   const w = window.innerWidth;
@@ -1514,6 +1535,7 @@ let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  if (cordSprite) cordSprite.userData.fitScreen(camera, 4);
   levelArt.tick(dt);
   if (screen === "open") {
     cineT += dt;

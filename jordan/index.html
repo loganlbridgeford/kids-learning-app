@@ -146,7 +146,7 @@
 </div>
 <script type="module">
 import * as THREE from "three";
-import { bindLevelArt } from "../game-art.js";
+import { bindLevelArt, placeProp } from "../game-art.js";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
@@ -382,6 +382,14 @@ poleB.rotation.z = Math.PI / 2;
 poleB.position.set(0, 1.02, -0.16);
 ark.add(poleB);
 scene.add(ark);
+placeProp(THREE, ark, "/assets/game-art/jordan/ark_covered_on_poles.webp", {
+  worldWidth: 2.985,
+  worldHeight: 0.813,
+  anchor: [369.5, 202],
+  size: [740, 206],
+  y: 0.57,
+  hideMeshes: true
+});
 const priests = [
   makePerson(0xe6dcc8, 0.55),
   makePerson(0xc4b49a, 0.7),
