@@ -367,7 +367,7 @@ scene.add(house);
 function drawRope() {
   const w = window.innerWidth;
   const h = window.innerHeight;
-  const sx = 150 * (w / 390);
+  const sx = 130 * (w / 390);
   const y0 = 395 * (h / 844);
   const y1 = 560 * (h / 844);
   const sag = 8 * (w / 390);
@@ -1093,7 +1093,7 @@ function resetRound() {
   nextId = 1;
   pub.win = null;
   pub.slashes = 0;
-  knightPos.set(-1.6, hillHeight(-1.6, -2.8), -2.8);
+  knightPos.set(-1.87, hillHeight(-1.87, -2.8), -2.8);
   moveParty(0);
   rahab.rotation.z = 0;
   placeArcher(1);
@@ -1616,9 +1616,9 @@ const stage = createSideStage(THREE, {
     climber.userData.attacking = true;
     lookout.userData.attacking = true;
     return [
-      { group: rahab, x: 0.55, z: 1.55, y: 0.78 },
-      { group: climber, x: 0.52, z: 1.2, y: -0.82 },
-      { group: lookout, x: 1.45, z: 0.12, y: -0.85 }
+      { group: rahab, x: 0.82, z: 1.55, y: 0.78 },
+      { group: climber, x: 0.79, z: 1.2, y: -0.82 },
+      { group: lookout, x: 1.72, z: 0.12, y: -0.85 }
     ];
   },
   props: () => [],
@@ -1629,7 +1629,7 @@ const stage = createSideStage(THREE, {
     sand: "#32281c",
     layers: [
       { url: "/assets/game-art/rahab/back.webp", parallax: 0.25, depth: 16 },
-      { url: "/assets/game-art/rahab/middle.webp", parallax: 0, depth: 8.6, metres: 5.6, focus: 0.28, footFrac: 1.02, cover: true, extend: { left: 0.22, right: 0.22 }, groundSkirt: "flat", groundPaint: "torch", skirtColor: "#32281c" },
+      { url: "/assets/game-art/rahab/middle.webp", parallax: 0, depth: 8.6, metres: 5.6, focus: 0.31, footFrac: 1.02, cover: true, extend: { left: 0.22, right: 0.22 }, groundSkirt: "flat", groundPaint: "torch", skirtColor: "#32281c" },
       { url: "/assets/game-art/rahab/front.webp", parallax: 0.12, depth: 2.5, fit: "width", focus: 0.5, featherBottom: 0.2 }
     ]
   }
