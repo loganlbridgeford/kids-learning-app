@@ -1,0 +1,96 @@
+{
+ "_draft": "Clip Studio 12 Jordan v4c ground-clamp (priesta, priestb walks), QC'd Dec 4 2026 (5:45 AM ground-clamp drop). DRAFT in _incoming/jordan_v4c; decode each *.webp.b64 beside the manifest before use. Sidecar: this folder contains ONLY the changed actor loaders listed in actors (walk rows re-exported so swing feet no longer dip below the ground line and get cropped flat at the cell bottom). Backgrounds, props, and any actors not listed are unchanged and are NOT included. QC: no walk (or other) frame touches a cell edge; planted feet sit on the ground line; swing feet clear it; heads are fully in frame. priesta cell is now [290,375]/[145,368] (worldHeight 1.517 / pixelHeight 123; was 1.521 from v4b [290,376]). priestb cell [272,361]/[136,354] (worldHeight 1.460 / pixelHeight 118; was 1.464 / [272,362]). Some loader cells shrank 1 px in height (padding). replace:true so paintReplace can swap these loaders onto /jordan/.",
+ "replace": true,
+ "level": "/jordan/",
+ "px_per_metre": 200,
+ "actors": {
+  "priesta": {
+   "file": "priesta_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.517,
+   "pixelHeight": 123,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    290,
+    375
+   ],
+   "anchor_in_cell": [
+    145,
+    368
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.566
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "priestb": {
+   "file": "priestb_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.46,
+   "pixelHeight": 118,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    272,
+    361
+   ],
+   "anchor_in_cell": [
+    136,
+    354
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.539
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ }
+}
