@@ -190,11 +190,45 @@ function makeTexture(THREE, image) {
   return texture;
 }
 
-function showFrame(THREE, texture, cols, rows, col, row, flip) {
-  const sign = flip < 0 ? -1 : 1;
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.repeat.set(sign / cols, 1 / rows);
-  texture.offset.set(sign < 0 ? (col + 1) / cols : col / cols, 1 - (row + 1) / rows);
+function showFrame(THREE, texture, cols, rows, col, row) {
+  const sheet = texture.userData.sheet || texture.image;
+  if (!sheet || !sheet.width || cols < 1 || rows < 1) return;
+  if (!texture.userData.sheet) texture.userData.sheet = sheet;
+  const frameW = sheet.width / cols;
+  const frameH = sheet.height / rows;
+  const safeCol = Math.max(0, Math.min(cols - 1, col | 0));
+  const safeRow = Math.max(0, Math.min(rows - 1, row | 0));
+  const key = safeCol + ":" + safeRow;
+  if (texture.userData.frameKey === key) return;
+  let canvas = texture.userData.frameCanvas;
+  const width = Math.max(1, Math.round(frameW));
+  const height = Math.max(1, Math.round(frameH));
+  if (!canvas) {
+    canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    texture.userData.frameCanvas = canvas;
+  }
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(
+    sheet,
+    Math.round(safeCol * frameW),
+    Math.round(safeRow * frameH),
+    Math.round(frameW),
+    Math.round(frameH),
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+  texture.image = canvas;
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.repeat.set(1, 1);
+  texture.offset.set(0, 0);
+  texture.needsUpdate = true;
+  texture.userData.frameKey = key;
 }
 
 export function placeProp(THREE, group, url, spec) {
@@ -258,6 +292,7 @@ function mountSprite(THREE, group, image, actor) {
   sprite.position.y = 0;
   hideMeshes(group);
   group.add(sprite);
+  showFrame(THREE, texture, cols, rows, 0, clips.idle.row || 0);
   const player = createClipPlayer(clips);
   return {
     sprite,
@@ -478,7 +513,7 @@ export function bindLevelArt(THREE, opts) {
         }
         const sheetRight = rig.facing !== "left";
         const flip = (rig.faceSign > 0) === sheetRight ? 1 : -1;
-        showFrame(THREE, rig.texture, rig.cols, rig.rows, pose.frame, pose.row, flip);
+        showFrame(THREE, rig.texture, rig.cols, rig.rows, pose.frame, pose.row);
         const breathes = rig.id === "knight" || rig.id === "noah";
         const breath = pose.name === "idle" && breathes ? 1 + Math.sin(performance.now() / 380) * 0.1 : 1;
         let worldH = rig.worldH * breath;
@@ -495,7 +530,7 @@ export function bindLevelArt(THREE, opts) {
         }
         const localH = worldH / (rig.parentScale || 1);
         const localW = localH * rig.frameAspect;
-        rig.sprite.scale.set(localW, localH, 1);
+        rig.sprite.scale.set(localW * flip, localH, 1);
         const px = (n) => n / pxPerWorld;
         let shift = 0;
         if (pose.name === "hit") {
