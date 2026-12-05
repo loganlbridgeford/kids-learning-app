@@ -1,15 +1,18 @@
+import { angDiff } from "../sword-hit.js";
 import { LION } from "./config.js";
-import { approachVelocity, steerAround } from "./crowd.js";
+import { FAR_LIMIT, approachVelocity, steerAround } from "./crowd.js";
 import { random } from "./world.js";
 
 const want = { x: 0, y: 0 };
 
 function chooseGoal(world, lion) {
   const { daniel, depth } = world;
-  for (let tries = 0; tries < 6; tries++) {
+  const minY = Math.max(FAR_LIMIT + lion.halfLen + lion.r + 0.15, depth * 0.18);
+  const maxY = depth * 0.62;
+  for (let tries = 0; tries < 8; tries++) {
     const x = (random(world) * 2 - 1) * LION.wanderRadius;
-    const y = depth * (0.16 + random(world) * 0.42);
-    if (Math.hypot(x - daniel.x, y - daniel.y) > daniel.r + 1) {
+    const y = minY + random(world) * (maxY - minY);
+    if (Math.hypot(x - daniel.x, y - daniel.y) > daniel.r + lion.halfLen + lion.r + 0.45) {
       lion.goalX = x;
       lion.goalY = y;
       return;
@@ -26,7 +29,7 @@ export function updateLions(world, dt) {
     want.x = 0;
     want.y = 0;
     if (lion.rest > 0) lion.rest -= dt;
-    else if (dist < 0.15) {
+    else if (dist < 0.2) {
       lion.rest = 1.5 + random(world) * 3;
       chooseGoal(world, lion);
     } else {
@@ -38,6 +41,11 @@ export function updateLions(world, dt) {
     approachVelocity(lion, want.x, want.y, 1.1, 1.8, dt);
     lion.x += lion.vx * dt;
     lion.y += lion.vy * dt;
+    const speed = Math.hypot(lion.vx, lion.vy);
+    if (speed > 0.04) {
+      const targetYaw = Math.atan2(lion.vx, lion.vy);
+      lion.yaw += angDiff(targetYaw, lion.yaw) * (1 - Math.exp(-4.5 * dt));
+    }
     if (Math.abs(lion.vx) > 0.04) lion.flip = lion.vx < 0;
   }
 }

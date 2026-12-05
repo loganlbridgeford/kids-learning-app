@@ -1,3 +1,4 @@
+const STICK_AIM = 6;
 const STICK_DEAD = 16;
 const STICK_FULL = 36;
 const KEY_VECTORS = {
@@ -8,7 +9,7 @@ const KEY_VECTORS = {
 };
 
 export function createInput({ stick, knob, strikeButton, shieldButton, live, pressStrike }) {
-  const input = { x: 0, y: 0, active: false, shield: false };
+  const input = { x: 0, y: 0, active: false, aiming: false, aimX: 0, aimY: 0, shield: false };
   const stickPointers = new Map();
   const shieldPointers = new Set();
   const keys = new Set();
@@ -23,6 +24,9 @@ export function createInput({ stick, knob, strikeButton, shieldButton, live, pre
     }
     const length = Math.hypot(x, y);
     input.active = length > 0;
+    input.aiming = false;
+    input.aimX = 0;
+    input.aimY = 0;
     input.x = length ? x / length : 0;
     input.y = length ? y / length : 0;
   }
@@ -35,6 +39,9 @@ export function createInput({ stick, knob, strikeButton, shieldButton, live, pre
     const shown = length > STICK_FULL ? STICK_FULL / length : 1;
     knob.style.transform = "translate(" + dx * shown + "px, " + dy * shown + "px)";
     const power = Math.max(0, Math.min(1, (length - STICK_DEAD) / (STICK_FULL - STICK_DEAD)));
+    input.aiming = length >= STICK_AIM;
+    input.aimX = input.aiming ? dx / length : 0;
+    input.aimY = input.aiming ? dy / length : 0;
     input.active = power > 0;
     input.x = power ? (dx / length) * power : 0;
     input.y = power ? (dy / length) * power : 0;

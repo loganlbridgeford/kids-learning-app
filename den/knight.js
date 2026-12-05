@@ -52,6 +52,7 @@ export function updateKnight(world, input, dt) {
   knight.y += knight.vy * dt;
 
   if (input.active) knight.wantAim = Math.atan2(input.y, input.x);
+  else if (input.aiming) knight.wantAim = Math.atan2(input.aimY, input.aimX);
   else if (knight.shield) {
     const foe = nearestThreat(world, ASSIST_RANGE + 1);
     if (foe) turnToward(knight, foe);

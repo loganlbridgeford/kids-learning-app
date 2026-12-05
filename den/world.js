@@ -8,7 +8,8 @@ const KNIGHT_START_DEPTH = 0.66;
 
 function makeLion(flip, shadow, scale, phase) {
   return {
-    type: "lion", x: 0, y: 0, vx: 0, vy: 0, r: LION.radius, mass: 2, flip, shadow, scale, phase,
+    type: "lion", x: 0, y: 0, vx: 0, vy: 0, r: LION.radius * scale, halfLen: LION.halfLen * scale,
+    yaw: flip ? -0.55 : 0.55, mass: 2, flip, shadow, scale, phase,
     goalX: 0, goalY: 0, rest: 0,
   };
 }
@@ -72,10 +73,12 @@ export function resetWatch(world) {
   const { knight, daniel, lions, depth } = world;
   Object.assign(knight, { x: 0, y: depth * KNIGHT_START_DEPTH, vx: 0, vy: 0, aim: -Math.PI / 2, wantAim: -Math.PI / 2, shield: false, flip: false, swingTime: 99, swingResolved: true, attackPulse: false, hitPulse: false, kick: 0 });
   Object.assign(daniel, { hp: DANIEL.maxHp, flinch: 0, rise: 0, y: depth * DANIEL_DEPTH });
-  lions[0].x = -1.6;
-  lions[1].x = 1.7;
-  lions[0].y = depth * (DANIEL_DEPTH + 0.06);
-  lions[1].y = depth * (DANIEL_DEPTH + 0.1);
+  lions[0].x = -1.45;
+  lions[1].x = 1.45;
+  lions[0].y = depth * (DANIEL_DEPTH + 0.08);
+  lions[1].y = depth * (DANIEL_DEPTH + 0.12);
+  lions[0].yaw = 0.55;
+  lions[1].yaw = -0.55;
   for (const lion of lions) Object.assign(lion, { vx: 0, vy: 0, rest: 1, goalX: lion.x, goalY: lion.y });
   Object.assign(world, { seed: 1, wave: 0, score: 0, spirits: [], wisps: [], archer: null, arrow: null, spawnIn: 0.45 });
 }

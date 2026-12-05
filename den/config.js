@@ -23,7 +23,7 @@ export const KNIGHT = {
 
 export const DANIEL = { radius: 0.5, height: 1.2, maxHp: 100 };
 
-export const LION = { radius: 0.5, speed: 0.42, wanderRadius: 2.2 };
+export const LION = { radius: 0.36, halfLen: 0.5, speed: 0.42, wanderRadius: 1.9 };
 
 export const SPIRIT = {
   radius: 0.34,
