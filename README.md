@@ -20,6 +20,10 @@ Open `http://127.0.0.1:47321/`.
 
 The round lasts 75 seconds. Add `?t=` and a number of seconds to shorten it. `http://127.0.0.1:47321/?t=10` runs a 10 second watch. A missing or invalid `t` stays at 75 seconds. Add `practice=1` and foes deal no damage. Add `skip=1` to jump straight to the watch.
 
+## Real-3D test room
+
+Add `?room=3d` to play the same game in a real 3D room (three.js, rigged characters, soft shadows). The rules, controls, lessons, HUD and screens are the same modules the 2D room uses; `den3d/` only draws. The 3D code and its models load only when `room=3d` is present. Models and licenses are listed in `assets/den3d/LICENSES.md`, and `scripts/den3d/build.mjs` rebuilds the compressed models and the three.js bundle from the source packs.
+
 ## What the shell keeps fixed
 
 The story page follows Daniel 6. King Darius, the high officials, and the satraps are the people in that chapter. The servant is not an angel, not God, and not the one who saves Daniel. Shadows are the only things he can strike. The win card quotes Daniel 6:22-23.
