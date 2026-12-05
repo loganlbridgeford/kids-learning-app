@@ -152,6 +152,7 @@ export function createLion(scale = CHAR_SCALE) {
 
   // ONE continuous seamless sculpted lion body (rump -> waist -> ribcage -> shoulders)
   const torsoMesh = addPart(body, buildTorsoGeo(), coatMat);
+  torsoMesh.userData.noMerge = true;
 
   // Chest & pelvis joint anchors (for subtle spine sway and leg attachment)
   const chest = new Group();

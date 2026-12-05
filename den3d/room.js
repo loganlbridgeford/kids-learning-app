@@ -4,6 +4,7 @@ import {
   PlaneGeometry, PointLight, Points, PointsMaterial, Scene, SphereGeometry, SpotLight, TorusGeometry,
 } from "./vendor/three.min.js";
 import { paintIshtarFrieze, paintNightWindow, paintWallBrick } from "./paint.js";
+import { optimizeDraws } from "./rig-utils.js";
 import { createFloorTextures } from "./textures.js";
 
 export const ROOM_DEPTH = 8.1;
@@ -316,6 +317,7 @@ export function createRoom(daniel) {
     new PointsMaterial({ size: 0.09, map: moteTexture(), transparent: true, opacity: 0.65, depthWrite: false, blending: AdditiveBlending }),
   );
   scene.add(motes);
+  optimizeDraws(scene);
 
   return {
     scene,
