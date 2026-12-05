@@ -28,14 +28,14 @@ const pack = (size, quality) => [
 // Characters keep only the clips and hand props the room plays. Bone translation tracks other than the hips are dropped.
 const CHARACTERS = [
   { src: kaykit("Knight.glb"), out: "knight.glb",
-    clips: ["Idle", "Walking_A", "1H_Melee_Attack_Slice_Horizontal", "Hit_A", "Blocking", "Sit_Floor_Idle", "Sit_Floor_StandUp", "Cheer"],
+    clips: ["Idle", "Walking_A", "Running_A", "1H_Melee_Attack_Slice_Horizontal", "Hit_A", "Blocking", "Sit_Floor_Idle", "Sit_Floor_StandUp", "Cheer"],
     drop: ["1H_Sword_Offhand", "Badge_Shield", "Rectangle_Shield", "Spike_Shield", "2H_Sword"] },
   { src: kaykit("Mage.glb"), out: "daniel.glb",
     clips: ["Idle", "Hit_A", "Sit_Floor_Idle", "Sit_Floor_StandUp", "Cheer"],
     drop: ["Spellbook", "Spellbook_open", "1H_Wand", "2H_Staff", "Mage_Hat"] },
   { src: kaykit("Rogue_Hooded.glb"), out: "shade.glb",
     clips: ["Idle", "Walking_A", "1H_Melee_Attack_Chop", "Hit_A", "1H_Ranged_Aiming", "1H_Ranged_Shoot"],
-    drop: ["Knife_Offhand", "1H_Crossbow", "2H_Crossbow", "Knife", "Throwable"] },
+    drop: ["Knife_Offhand", "2H_Crossbow", "Throwable"] },
 ];
 
 for (const job of CHARACTERS) {

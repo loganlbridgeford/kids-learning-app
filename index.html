@@ -63,7 +63,7 @@
     </div>
     <p id="coach" hidden>Drag the stick to move.</p>
     <div id="controls" class="away">
-      <p id="hint">Tap Strike or press J. Hold Shield or K. Step beside a sword.</p>
+      <p id="hint">Tap Strike to cut a shadow. Hold Shield to block.</p>
       <div id="pad">
         <div id="stick" aria-label="Steer the servant">
           <div id="stick-knob"></div>
@@ -74,6 +74,9 @@
     </div>
   </div>
 </main>
-<script type="module" src="den/main.js"></script>
+<script type="module">
+  const room = new URLSearchParams(location.search).get("room") === "3d";
+  import(room ? "./den3d/main.js" : "./den/main.js");
+</script>
 </body>
 </html>
