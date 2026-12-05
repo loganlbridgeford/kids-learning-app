@@ -1,7 +1,7 @@
 import { CanvasTexture, SRGBColorSpace } from "./vendor/three.min.js";
 
 const PX_PER_METRE = 128;
-const SLAB_COLORS = [[150, 126, 96], [140, 118, 92], [158, 136, 104], [132, 112, 90], [146, 124, 100]];
+const SLAB_COLORS = [[126, 98, 70], [116, 90, 65], [134, 106, 76], [108, 84, 60], [122, 95, 68]];
 
 // Small seeded generator so the floor looks the same on every load.
 function seeded(seed) {

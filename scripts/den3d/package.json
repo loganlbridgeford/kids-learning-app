@@ -2,15 +2,10 @@
   "name": "den3d-build",
   "private": true,
   "type": "module",
-  "description": "Rebuilds assets/den3d and den3d/vendor from the free CC0 source packs. Not needed to run the game.",
+  "description": "Rebuilds den3d/vendor/three.min.js from three.js. Not needed to run the game.",
   "scripts": { "build": "node build.mjs" },
   "dependencies": {
-    "@gltf-transform/core": "4.5.1",
-    "@gltf-transform/extensions": "4.5.1",
-    "@gltf-transform/functions": "4.5.1",
     "esbuild": "0.28.2",
-    "meshoptimizer": "1.3.0",
-    "sharp": "0.35.6",
     "three": "0.187.0"
   }
 }

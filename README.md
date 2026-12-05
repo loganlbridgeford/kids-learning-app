@@ -22,7 +22,7 @@ The round lasts 75 seconds. Add `?t=` and a number of seconds to shorten it. `ht
 
 ## Real-3D test room
 
-Add `?room=3d` to play the same game in a real 3D room (three.js, rigged characters, soft shadows). The rules, controls, lessons, HUD and screens are the same modules the 2D room uses; `den3d/` only draws. The 3D code and its models load only when `room=3d` is present. Models and licenses are listed in `assets/den3d/LICENSES.md`, and `scripts/den3d/build.mjs` rebuilds the compressed models and the three.js bundle from the source packs.
+Add `?room=3d` to play the same game in a real 3D room (three.js, custom rigged characters matching the approved concept art, Babylonian den lighting and soft shadows). The rules, controls, lessons, HUD and screens are the same modules the 2D room uses; `den3d/` only draws. The 3D code loads only when `room=3d` is present. Licensing is listed in `assets/den3d/LICENSES.md`, and `scripts/den3d/build.mjs` rebuilds the tree-shaken three.js bundle.
 
 ## What the shell keeps fixed
 
