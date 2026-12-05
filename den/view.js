@@ -1,8 +1,9 @@
+import { FLOOR_HALF_WIDTH } from "./config.js";
+
 const FAR_SCALE = 0.8;
 const SQUASH = 0.64;
 const SIDE_WALL = 0.5;
 
-export const FLOOR_HALF_WIDTH = 2.5;
 export const WALL_RISE = 1.7;
 
 export function createView() {

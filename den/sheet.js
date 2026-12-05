@@ -83,6 +83,19 @@ export function stepRig(rig, x, y, dt, attack, hit) {
   rig.player.tick(args);
 }
 
+export function attachRigs(world, art) {
+  world.knight.rig = createSheetRig(art.sheets.knight);
+  for (const lion of world.lions) lion.rig = createSheetRig(art.sheets.lion, lion.phase);
+}
+
+export const sheetActors = {
+  step(world, dt) {
+    const { knight } = world;
+    stepRig(knight.rig, knight.x, knight.y, dt, knight.attackPulse, knight.hitPulse);
+    for (const lion of world.lions) stepRig(lion.rig, lion.x, lion.y, dt, false, false);
+  },
+};
+
 // Body parts cut from one painted frame and moved separately: legs stay planted on the ground,
 // the torso and head pitch and breathe over them, and the tail swings from its root.
 export function drawSheet(ctx, rig, px, py, height, motion) {

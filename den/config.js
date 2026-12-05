@@ -48,3 +48,4 @@ export const WISP = { radius: 0.3, speed: 0.6, damage: 34, hurtDistance: 0.55, s
 export const ARCHER = { windup: LEVEL_DEFAULTS.archerWindupSec, arrowSpeed: 3.1, arrowDamage: 8, cooldown: 2.4, hurtDistance: 0.5 };
 
 export const SPAWN_DOORS = [-1.55, 1.55];
+export const FLOOR_HALF_WIDTH = 2.5;

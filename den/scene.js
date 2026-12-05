@@ -1,7 +1,6 @@
-import { drawAirFx, drawGroundFx } from "./fx.js";
+import { drawAirFx, drawGroundFx, drawWords } from "./fx-draw.js";
 import { drawKnight, drawLion } from "./creatures.js";
 import { drawArrow, drawDaniel, drawShadow, drawSpirit } from "./figures.js";
-import { drawWords } from "./words.js";
 
 function drawActor(ctx, view, art, actor, now) {
   switch (actor.type) {
@@ -42,8 +41,9 @@ function sortByDepth(list) {
   }
 }
 
+const list = [];
+
 function collect(world) {
-  const list = world.drawList;
   list.length = 0;
   if (world.knight) list.push(world.knight);
   list.push(world.daniel, world.lions[0], world.lions[1]);

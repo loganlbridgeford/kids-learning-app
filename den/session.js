@@ -6,7 +6,6 @@ import { clearFx, updateFx } from "./fx.js";
 import { clearWords, updateWords } from "./words.js";
 import { updateFoes } from "./foes.js";
 import { showLesson, showScreen, syncHud } from "./hud.js";
-import { stepRig } from "./sheet.js";
 import { updateKnight, startStrike } from "./knight.js";
 import { updateLions } from "./lions.js";
 import { gatherBodies, resetWatch } from "./world.js";
@@ -18,7 +17,7 @@ const LESSON_STEP = 0.28;
 const LESSON_SHIELD = 0.32;
 const LESSON_SPEED = 0.5;
 
-export function createSession(world, input, layout) {
+export function createSession(world, input, layout, actors) {
   const session = {
     screen: "story", lesson: "fight", taught: false,
     elapsed: 0, left: WATCH_SECONDS, riseTime: -1, finale: 0, lessonTime: 0,
@@ -111,11 +110,9 @@ export function createSession(world, input, layout) {
     const bodies = gatherBodies(world);
     separate(bodies, dt);
     for (const body of bodies) if (body.type !== "daniel") keepOnFloor(body, world.depth);
-    const { knight } = world;
-    stepRig(knight.rig, knight.x, knight.y, dt, knight.attackPulse, knight.hitPulse);
-    knight.attackPulse = false;
-    knight.hitPulse = false;
-    for (const lion of world.lions) stepRig(lion.rig, lion.x, lion.y, dt, false, false);
+    actors.step(world, dt);
+    world.knight.attackPulse = false;
+    world.knight.hitPulse = false;
   }
 
   function update(dt) {

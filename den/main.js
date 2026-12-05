@@ -1,8 +1,6 @@
-import { bindStrikePress } from "../knight-strike.js";
 import { loadArt } from "./art.js";
-import { createSheetRig, stepRig } from "./sheet.js";
-import { createInput } from "./input.js";
-import { createSession } from "./session.js";
+import { createSheetRig, attachRigs, sheetActors, stepRig } from "./sheet.js";
+import { startShell } from "./shell.js";
 import { createStage } from "./stage.js";
 import { createView, fitView } from "./view.js";
 import { hudBottom } from "./hud.js";
@@ -33,15 +31,14 @@ function makeStoryWorld(art, view) {
     knight: null,
     daniel: { type: "daniel", x: 0, y: view.depth * 0.5, rise: 0, flinch: 0 },
     lions: [lion(-1.55, false, 0.75, 1, 0), lion(1.6, true, 0.62, 0.9, 2.1)],
-    spirits: [], wisps: [], archer: null, arrow: null, drawList: [],
+    spirits: [], wisps: [], archer: null, arrow: null,
   };
 }
 
 async function boot() {
   const art = await loadArt();
-  const world = createWorld(art);
-  const startButton = byId("continue-story");
-  let session = null;
+  const world = createWorld();
+  attachRigs(world, art);
 
   const layout = (screen) => {
     if (screen === "story") {
@@ -49,47 +46,18 @@ async function boot() {
     } else if (fitCanvas(play, canvas, hudBottom(canvas))) setDepth(world, play.view.depth);
   };
 
-  const input = createInput({
-    stick: byId("stick"), knob: byId("stick-knob"), strikeButton: byId("strike"), shieldButton: byId("shield"),
-    live: () => session.session.screen === "fight",
-    pressStrike: () => session.strikeBuffer.press(),
+  startShell({
+    world,
+    actors: sheetActors,
+    layout,
+    frame(screen, dt, now) {
+      if (screen === "story") {
+        for (const lion of story.world.lions) stepRig(lion.rig, lion.x, lion.y, dt, false, false);
+        drawWorld(storyCtx, story.view, story.stage, art, story.world, now);
+      } else drawWorld(ctx, play.view, play.stage, art, world, now);
+    },
   });
-  session = createSession(world, input, layout);
-  bindStrikePress(byId("strike"), session.strikeBuffer, () => session.session.screen === "fight");
-
-  startButton.addEventListener("click", () => session.setScreen("call"));
-  byId("continue-call").addEventListener("click", session.beginRise);
-  byId("call-ui").addEventListener("click", session.beginRise);
-  byId("retry").addEventListener("click", () => session.setScreen("fight"));
-  byId("replay-win").addEventListener("click", session.replay);
-  byId("replay-lose").addEventListener("click", session.replay);
-  window.addEventListener("resize", () => layout(session.session.screen));
-  document.addEventListener("touchmove", (e) => {
-    if (session.session.screen === "fight") e.preventDefault();
-  }, { passive: false });
-
-  const params = new URLSearchParams(location.search);
-  if (params.get("skip") === "1") {
-    session.session.taught = true;
-    session.setScreen("fight");
-  } else session.setScreen("story");
-  startButton.disabled = false;
-  window.den = { world, view: play.view, session: session.session };
-
-  let last = performance.now();
-  function frame(now) {
-    const dt = Math.max(0, Math.min((now - last) / 1000, 1 / 20));
-    last = now;
-    if (session.session.screen === "story") {
-      for (const lion of story.world.lions) stepRig(lion.rig, lion.x, lion.y, dt, false, false);
-      drawWorld(storyCtx, story.view, story.stage, art, story.world, now);
-    } else {
-      session.update(dt);
-      drawWorld(ctx, play.view, play.stage, art, world, now);
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
+  window.den.view = play.view;
 }
 
 boot();

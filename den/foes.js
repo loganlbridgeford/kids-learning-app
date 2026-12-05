@@ -1,9 +1,8 @@
 import { SWORD_HITS, angDiff } from "../sword-hit.js";
-import { ARCHER, SPAWN_DOORS, SPIRIT, WAVES, WISP } from "./config.js";
+import { ARCHER, FLOOR_HALF_WIDTH, SPAWN_DOORS, SPIRIT, WAVES, WISP } from "./config.js";
 import { FAR_LIMIT, approachVelocity, steerAround } from "./crowd.js";
 import { burst, smoke } from "./fx.js";
 import { clang, hurtDaniel, shieldBlocks, shove, woundKnight } from "./combat.js";
-import { FLOOR_HALF_WIDTH } from "./view.js";
 import { random, removeAt } from "./world.js";
 
 const SWING_CONE = 0.7;

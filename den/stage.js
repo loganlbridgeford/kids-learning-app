@@ -1,5 +1,5 @@
-import { FLOOR_HALF_WIDTH, WALL_RISE, project } from "./view.js";
-import { SPAWN_DOORS } from "./config.js";
+import { FLOOR_HALF_WIDTH, SPAWN_DOORS } from "./config.js";
+import { WALL_RISE, project } from "./view.js";
 
 const LEAN = 1.26;
 const BLOCK_LENGTH = 0.95;

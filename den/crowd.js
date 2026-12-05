@@ -1,4 +1,4 @@
-import { FLOOR_HALF_WIDTH } from "./view.js";
+import { FLOOR_HALF_WIDTH } from "./config.js";
 
 const SLIP_MARGIN = 0.2;
 const SLIP_RAMP = 0.16;
