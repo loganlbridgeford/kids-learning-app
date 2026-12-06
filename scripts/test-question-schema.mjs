@@ -16,6 +16,24 @@ function numericChoice(label) {
   return String(Number(text));
 }
 
+function clockMinutes(label) {
+  const text = String(label).trim().toLowerCase().replace(/[’]/g, "'");
+  let match = text.match(/^(\d{1,2}):(\d{2})$/);
+  if (match) {
+    const hour = Number(match[1]);
+    const minute = Number(match[2]);
+    if (hour <= 12 && minute < 60) return hour * 60 + minute;
+    return null;
+  }
+  match = text.match(/^(\d{1,2}) o'clock$/);
+  if (match) return Number(match[1]) * 60;
+  match = text.match(/^half past (\d{1,2})$/);
+  if (match) return Number(match[1]) * 60 + 30;
+  match = text.match(/^quarter past (\d{1,2})$/);
+  if (match) return Number(match[1]) * 60 + 15;
+  return null;
+}
+
 function walk(dir) {
   const files = [];
   for (const name of readdirSync(dir)) {
@@ -277,6 +295,19 @@ for (const rel of [...school, ...bible].sort()) {
       if (rel.endsWith(`${path.sep}history.json`)) {
         for (const option of question.options) {
           assert(!['A shoe', 'A hat', 'A cup'].includes(option), `${rel} ${id} offers ${JSON.stringify(option)}`);
+        }
+      }
+      if (rel.endsWith(`${path.sep}math.json`)) {
+        const seenTimes = new Map();
+        for (const option of question.options) {
+          const minutes = clockMinutes(option);
+          if (minutes === null) continue;
+          const prior = seenTimes.get(minutes);
+          assert(
+            !prior,
+            `${rel} ${id} choices ${JSON.stringify(prior)} and ${JSON.stringify(option)} name the same time`,
+          );
+          seenTimes.set(minutes, option);
         }
       }
       if (rel.endsWith(`${path.sep}english.json`) && id === 'prek-eng-001') {
