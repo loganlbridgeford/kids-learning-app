@@ -93,6 +93,10 @@ export function separate(bodies, dt) {
   }
 }
 
+const CORNER_HAY_X = FLOOR_HALF_WIDTH - 0.14;
+const CORNER_HAY_Y = FAR_LIMIT - 0.06;
+const CORNER_HAY_R = 0.62;
+
 export function keepOnFloor(body, depth) {
   const hl = body.halfLen || 0;
   const ex = hl ? Math.abs(Math.sin(body.yaw || 0)) * hl + body.r : body.r;
@@ -113,6 +117,26 @@ export function keepOnFloor(body, depth) {
   } else if (body.y < far) {
     body.y = far;
     if (body.vy < 0) body.vy = 0;
+  }
+
+  // Smoothly slide movers around the far-corner hay piles and boulders so boots/capes never clip into them.
+  const minDist = CORNER_HAY_R + body.r;
+  for (const side of [-1, 1]) {
+    const cx = side * CORNER_HAY_X;
+    const dx = body.x - cx;
+    const dy = body.y - CORNER_HAY_Y;
+    const d2 = dx * dx + dy * dy;
+    if (d2 >= minDist * minDist) continue;
+    const d = Math.sqrt(d2) || 1e-4;
+    const nx = dx / d;
+    const ny = dy / d;
+    body.x = cx + nx * minDist;
+    body.y = CORNER_HAY_Y + ny * minDist;
+    const into = body.vx * nx + body.vy * ny;
+    if (into < 0) {
+      body.vx -= into * nx;
+      body.vy -= into * ny;
+    }
   }
 }
 

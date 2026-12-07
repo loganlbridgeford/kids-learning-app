@@ -82,23 +82,35 @@ export function createFloorTextures(width, depth, seed = 7) {
     y += rowH;
   }
 
-  for (let i = 0; i < 26; i++) {
+  const areaScale = Math.max(1, (width * depth) / 50);
+  for (let i = 0; i < Math.round(26 * areaScale); i++) {
     const cx = rand() * w;
     const cy = rand() * h;
-    const r = (0.25 + rand() * 0.5) * PX_PER_METRE;
+    const r = (0.25 + rand() * 0.55) * PX_PER_METRE;
     const stain = g.createRadialGradient(cx, cy, 0, cx, cy, r);
-    stain.addColorStop(0, "rgba(30, 20, 10, 0.2)");
+    stain.addColorStop(0, "rgba(30, 20, 10, 0.21)");
     stain.addColorStop(1, "rgba(30, 20, 10, 0)");
     g.fillStyle = stain;
     g.fillRect(cx - r, cy - r, r * 2, r * 2);
   }
-  for (let i = 0; i < 9000; i++) {
+  // Subtle sandy pit dust & worn stone patches across the larger floor so no section reads bare
+  for (let i = 0; i < Math.round(14 * areaScale); i++) {
+    const cx = (0.12 + rand() * 0.76) * w;
+    const cy = (0.10 + rand() * 0.80) * h;
+    const r = (0.35 + rand() * 0.65) * PX_PER_METRE;
+    const dust = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+    dust.addColorStop(0, "rgba(182, 146, 98, 0.11)");
+    dust.addColorStop(1, "rgba(182, 146, 98, 0)");
+    g.fillStyle = dust;
+    g.fillRect(cx - r, cy - r, r * 2, r * 2);
+  }
+  for (let i = 0; i < Math.round(9000 * areaScale); i++) {
     const light = rand() > 0.5;
     g.fillStyle = light ? "rgba(255, 240, 210, 0.12)" : "rgba(20, 12, 6, 0.2)";
     g.fillRect(rand() * w, rand() * h, 1 + rand() * 2, 1 + rand() * 1.4);
   }
   g.lineCap = "round";
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < Math.round(14 * areaScale); i++) {
     let px = rand() * w;
     let py = rand() * h;
     let angle = rand() * Math.PI * 2;

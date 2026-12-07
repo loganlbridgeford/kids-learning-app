@@ -11,7 +11,7 @@ import { createShadePool } from "./shade-model.js";
 
 const PITCH = (45 * Math.PI) / 180;
 const FOV = 39;
-const HALF_VIEW = 2.55;
+const HALF_VIEW = 3.12;
 const FOLLOW_RATE = 3.6;
 const LOOK_HEIGHT = 0.52;
 
@@ -63,14 +63,16 @@ export async function createDenView(world, canvas, wordLayer) {
     renderer.setSize(box.width, box.height, false);
     camera.aspect = box.width / box.height;
     const fitWidth = HALF_VIEW / (Math.tan(MathUtils.degToRad(FOV / 2)) * camera.aspect);
-    distance = MathUtils.clamp(fitWidth, 8.5, 16.5);
-    camera.setViewOffset(box.width, box.height, 0, -hud * 0.72, box.width, box.height);
+    const minDist = camera.aspect > 1.1 ? 12.6 : 11.6;
+    distance = MathUtils.clamp(fitWidth, minDist, 19.2);
+    const shiftY = Math.min(hud * 0.72, box.height * 0.24);
+    camera.setViewOffset(box.width, box.height, 0, -shiftY, box.width, box.height);
   }
 
   function follow(dt) {
     const { knight: hero } = world;
-    const goalX = MathUtils.clamp(hero.x * 0.52, -0.65, 0.65);
-    const goalZ = MathUtils.clamp(hero.y, 3.1, ROOM_DEPTH - 2.3);
+    const goalX = MathUtils.clamp(hero.x * 0.62, -1.25, 1.25);
+    const goalZ = MathUtils.clamp(hero.y, 4.0, ROOM_DEPTH - 2.9);
     const ease = 1 - Math.exp(-FOLLOW_RATE * dt);
     focus.x += (goalX - focus.x) * ease;
     focus.z += (goalZ - focus.z) * ease;

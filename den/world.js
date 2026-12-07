@@ -73,8 +73,8 @@ export function resetWatch(world) {
   const { knight, daniel, lions, depth } = world;
   Object.assign(knight, { x: 0, y: depth * KNIGHT_START_DEPTH, vx: 0, vy: 0, aim: -Math.PI / 2, wantAim: -Math.PI / 2, shield: false, flip: false, swingTime: 99, swingResolved: true, attackPulse: false, hitPulse: false, kick: 0 });
   Object.assign(daniel, { hp: DANIEL.maxHp, flinch: 0, rise: 0, y: depth * DANIEL_DEPTH });
-  lions[0].x = -1.45;
-  lions[1].x = 1.45;
+  lions[0].x = -1.95;
+  lions[1].x = 1.95;
   lions[0].y = depth * (DANIEL_DEPTH + 0.08);
   lions[1].y = depth * (DANIEL_DEPTH + 0.12);
   lions[0].yaw = 0.55;

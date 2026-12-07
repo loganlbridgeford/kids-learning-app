@@ -7,8 +7,8 @@ const want = { x: 0, y: 0 };
 
 function chooseGoal(world, lion) {
   const { daniel, depth } = world;
-  const minY = Math.max(FAR_LIMIT + lion.halfLen + lion.r + 0.15, depth * 0.18);
-  const maxY = depth * 0.62;
+  const minY = Math.max(FAR_LIMIT + lion.halfLen + lion.r + 0.15, depth * 0.16);
+  const maxY = depth * 0.72;
   for (let tries = 0; tries < 8; tries++) {
     const x = (random(world) * 2 - 1) * LION.wanderRadius;
     const y = minY + random(world) * (maxY - minY);

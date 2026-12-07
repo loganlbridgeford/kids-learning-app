@@ -23,7 +23,7 @@ export const KNIGHT = {
 
 export const DANIEL = { radius: 0.5, height: 1.2, maxHp: 100 };
 
-export const LION = { radius: 0.36, halfLen: 0.5, speed: 0.42, wanderRadius: 1.9 };
+export const LION = { radius: 0.36, halfLen: 0.5, speed: 0.42, wanderRadius: 2.55 };
 
 export const SPIRIT = {
   radius: 0.34,
@@ -47,5 +47,5 @@ export const WISP = { radius: 0.3, speed: 0.6, damage: 34, hurtDistance: 0.55, s
 
 export const ARCHER = { windup: LEVEL_DEFAULTS.archerWindupSec, arrowSpeed: 3.1, arrowDamage: 8, cooldown: 2.4, hurtDistance: 0.5 };
 
-export const SPAWN_DOORS = [-1.55, 1.55];
-export const FLOOR_HALF_WIDTH = 2.5;
+export const SPAWN_DOORS = [-2.15, 2.15];
+export const FLOOR_HALF_WIDTH = 3.4;
