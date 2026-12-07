@@ -26,7 +26,6 @@ export async function createDenView(world, canvas, wordLayer) {
   const room = createRoom(world.daniel);
   const { scene } = room;
   const camera = new PerspectiveCamera(FOV, 1, 0.4, 50);
-  const effects = createEffects(scene, camera, canvas, wordLayer);
 
   const [knightAsset, danielAsset, lionAsset, lionessAsset] = await Promise.all([
     loadModel("./assets/den3d/models/knight_v5g.glb"),
@@ -44,6 +43,7 @@ export async function createDenView(world, canvas, wordLayer) {
   ));
   const shades = createShadePool(CHAR_SCALE);
   scene.add(knight.group, daniel.group, ...lions.map((lion) => lion.group));
+  const effects = createEffects(scene, camera, canvas, wordLayer, knight);
 
   const focus = { x: world.knight.x, z: world.knight.y };
   const active = new Map();
@@ -51,6 +51,7 @@ export async function createDenView(world, canvas, wordLayer) {
   let size = "";
   let distance = 12;
   let hadArrow = false;
+  let hitStop = 0;
 
   function resize() {
     const box = canvas.getBoundingClientRect();
@@ -104,10 +105,14 @@ export async function createDenView(world, canvas, wordLayer) {
 
   const actors = {
     step(w, dt) {
-      knight.update(w.knight, w.daniel, dt);
-      daniel.update(w.daniel, dt);
-      lions.forEach((lion, i) => lion.update(w.lions[i], dt));
-      stepShades(dt);
+      const hs = effects.consumeHitStop();
+      if (hs > 0) hitStop = Math.max(hitStop, hs);
+      const animDt = hitStop > 0 ? 0 : dt;
+      if (hitStop > 0) hitStop = Math.max(0, hitStop - dt);
+      knight.update(w.knight, w.daniel, animDt);
+      daniel.update(w.daniel, animDt);
+      lions.forEach((lion, i) => lion.update(w.lions[i], animDt));
+      stepShades(animDt);
     },
   };
 
@@ -119,7 +124,7 @@ export async function createDenView(world, canvas, wordLayer) {
       resize();
       follow(dt);
       room.update(now);
-      effects.update(world, now);
+      effects.update(world, dt, now, hitStop > 0);
       renderer.render(scene, camera);
     },
     renderer,

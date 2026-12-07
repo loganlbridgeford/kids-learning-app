@@ -117,25 +117,21 @@ export function createFloorTextures(width, depth, seed = 7) {
     b.strokeStyle = "rgba(0, 0, 0, 0.7)";
     b.stroke();
   }
-  const straw = ["#c9a14a", "#b58a3a", "#dbb85c", "#9d7430"];
-  for (let patch = 0; patch < 7; patch++) {
-    const cx = rand() * w;
-    const cy = rand() * h;
-    for (let i = 0; i < 46; i++) {
-      const a = rand() * Math.PI;
-      const len = (0.1 + rand() * 0.16) * PX_PER_METRE;
-      const ox = cx + (rand() - 0.5) * 0.55 * PX_PER_METRE;
-      const oy = cy + (rand() - 0.5) * 0.4 * PX_PER_METRE;
-      g.beginPath();
-      g.moveTo(ox, oy);
-      g.lineTo(ox + Math.cos(a) * len, oy + Math.sin(a) * len);
-      g.lineWidth = 1.6;
-      g.strokeStyle = straw[i % straw.length];
-      g.globalAlpha = 0.85;
-      g.stroke();
-    }
-    g.globalAlpha = 1;
-  }
+
+  // Damp pit perimeter grime darkening around wall bases so the floor reads as the bottom of a sunken pit
+  const edgeX = g.createLinearGradient(0, 0, w, 0);
+  edgeX.addColorStop(0, "rgba(18, 12, 8, 0.42)");
+  edgeX.addColorStop(0.14, "rgba(18, 12, 8, 0)");
+  edgeX.addColorStop(0.86, "rgba(18, 12, 8, 0)");
+  edgeX.addColorStop(1, "rgba(18, 12, 8, 0.42)");
+  g.fillStyle = edgeX;
+  g.fillRect(0, 0, w, h);
+
+  const edgeTop = g.createLinearGradient(0, 0, 0, h * 0.22);
+  edgeTop.addColorStop(0, "rgba(16, 11, 8, 0.45)");
+  edgeTop.addColorStop(1, "rgba(16, 11, 8, 0)");
+  g.fillStyle = edgeTop;
+  g.fillRect(0, 0, w, h * 0.22);
 
   const map = new CanvasTexture(color);
   map.colorSpace = SRGBColorSpace;

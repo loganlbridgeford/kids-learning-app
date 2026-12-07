@@ -1,4 +1,4 @@
-import { Group, MathUtils } from "./vendor/three.min.js";
+import { Group, MathUtils, Vector3 } from "./vendor/three.min.js";
 import { createClipPlayer, instantiateModel, pulseMaterials } from "./model-loader.js";
 import { CHAR_SCALE, dampAngle } from "./rig-utils.js";
 
@@ -19,14 +19,64 @@ export function createGlbKnight(asset, scale = CHAR_SCALE, materialOpts = DEFAUL
   const player = createClipPlayer(root, asset.animations);
   player.play("idle", { fade: 0, loop: true });
 
+  // Locate sword skinned mesh & exact blade-base / blade-tip vertex indices once for zero-allocation trail tracking.
+  let swordMesh = null;
+  let handBone = null;
+  root.traverse((n) => {
+    if (n.isSkinnedMesh && /sword/i.test(n.name)) swordMesh = n;
+    if (n.isBone && n.name === "Hand.R") handBone = n;
+  });
+  let tipIdx = 0;
+  let baseIdx = 0;
+  if (swordMesh && swordMesh.geometry?.attributes?.position) {
+    root.updateMatrixWorld(true);
+    const origin = new Vector3();
+    if (handBone) handBone.getWorldPosition(origin);
+    swordMesh.worldToLocal(origin);
+    const pos = swordMesh.geometry.attributes.position;
+    const v = new Vector3();
+    let maxD = -1;
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      const d = v.distanceToSquared(origin);
+      if (d > maxD) { maxD = d; tipIdx = i; }
+    }
+    const targetD = Math.sqrt(Math.max(maxD, 1e-6)) * 0.34;
+    let bestBaseErr = Infinity;
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      const err = Math.abs(v.distanceTo(origin) - targetD);
+      if (err < bestBaseErr) { bestBaseErr = err; baseIdx = i; }
+    }
+  }
+
   let yaw = Math.PI;
   let idleTime = 0;
   let running = false;
   let actionLock = null; // "attack" | "hit" | null
+  let attackAction = null;
   let blockAction = null;
 
   return {
     group,
+    getSwordWorld(baseOut, tipOut) {
+      if (!swordMesh) return false;
+      group.updateMatrixWorld(true);
+      const pos = swordMesh.geometry.attributes.position;
+      baseOut.fromBufferAttribute(pos, baseIdx);
+      swordMesh.applyBoneTransform(baseIdx, baseOut);
+      baseOut.applyMatrix4(swordMesh.matrixWorld);
+      tipOut.fromBufferAttribute(pos, tipIdx);
+      swordMesh.applyBoneTransform(tipIdx, tipOut);
+      tipOut.applyMatrix4(swordMesh.matrixWorld);
+      return true;
+    },
+    attackState() {
+      return {
+        active: actionLock === "attack" && Boolean(attackAction),
+        clipTime: attackAction ? attackAction.time : 0,
+      };
+    },
     update(knight, daniel, dt) {
       idleTime += dt;
       const speed = Math.hypot(knight.vx, knight.vy);
@@ -37,6 +87,7 @@ export function createGlbKnight(asset, scale = CHAR_SCALE, materialOpts = DEFAUL
       // Call screen kneel / rise
       if (knight.rise < 0.999) {
         actionLock = null;
+        attackAction = null;
         blockAction = null;
         if (knight.rise <= 0.56) {
           const holdTime = 1.25 + Math.sin(idleTime * 2.1) * 0.34;
@@ -53,16 +104,25 @@ export function createGlbKnight(asset, scale = CHAR_SCALE, materialOpts = DEFAUL
       if (knight.attackPulse) {
         actionLock = "attack";
         blockAction = null;
-        player.play("attack", { fade: 0.12, loop: false, timeScale: 1.95, restart: true });
+        attackAction = player.play("attack", { fade: 0.10, loop: false, timeScale: 1.55, restart: true });
       } else if (knight.hitPulse && actionLock !== "attack") {
         actionLock = "hit";
+        attackAction = null;
         blockAction = null;
         player.play("hit", { fade: 0.10, loop: false, timeScale: 1.25, restart: true });
       }
 
-      // Release one-shot lock once finished (or allow snappy move-out after follow-through peak)
-      if (actionLock === "attack") {
-        if (player.isDone() || (knight.swingTime > 0.46 && speed > 0.35)) actionLock = null;
+      // Snappy 3-beat attack pacing (same locked attack clip): clear anticipation -> fast slash -> clean follow-through
+      if (actionLock === "attack" && attackAction) {
+        const at = attackAction.time;
+        if (at < 0.25) attackAction.timeScale = 1.55;
+        else if (at < 0.58) attackAction.timeScale = 2.65;
+        else attackAction.timeScale = 1.75;
+
+        if (player.isDone() || (knight.swingTime > 0.48 && speed > 0.35)) {
+          actionLock = null;
+          attackAction = null;
+        }
       } else if (actionLock === "hit") {
         if (player.isDone()) actionLock = null;
       }
