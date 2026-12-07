@@ -1,5 +1,5 @@
 import {
-  BufferAttribute, BufferGeometry, Color, MathUtils, Matrix3, Mesh, MeshStandardMaterial, SphereGeometry, Vector3,
+  BufferAttribute, BufferGeometry, MathUtils, Matrix3, Mesh, MeshStandardMaterial, Vector3,
 } from "./vendor/three.min.js";
 
 export const TAU = Math.PI * 2;
@@ -25,28 +25,6 @@ export function addPart(parent, geometry, material, pos, rot, scale) {
   }
   parent.add(mesh);
   return mesh;
-}
-
-// Create a sculpted organic ellipsoid by deforming sphere vertices smoothly.
-export function sculptSphere(rx, ry, rz, segW, segH, deform) {
-  const geo = new SphereGeometry(1, segW, segH);
-  const pos = geo.attributes.position;
-  for (let i = 0; i < pos.count; i++) {
-    let x = pos.getX(i) * rx;
-    let y = pos.getY(i) * ry;
-    let z = pos.getZ(i) * rz;
-    if (deform) {
-      const p = deform(x, y, z, pos.getX(i), pos.getY(i), pos.getZ(i));
-      if (p) {
-        x = p[0];
-        y = p[1];
-        z = p[2];
-      }
-    }
-    pos.setXYZ(i, x, y, z);
-  }
-  geo.computeVertexNormals();
-  return geo;
 }
 
 const vPos = new Vector3();
@@ -148,20 +126,5 @@ export function enableShadows(root) {
       node.castShadow = true;
       node.receiveShadow = true;
     }
-    if (node.material && node.material.emissive && !node.userData.baseEmissive) {
-      node.userData.baseEmissive = node.material.emissive.clone();
-    }
-  });
-}
-
-const tmpColor = new Color();
-
-export function pulseEmissive(root, amount, r, g, b) {
-  root.traverse((node) => {
-    if (!node.isMesh || !node.material || !node.material.emissive) return;
-    const base = node.userData.baseEmissive;
-    if (!base) return;
-    tmpColor.setRGB(base.r + r * amount, base.g + g * amount, base.b + b * amount);
-    node.material.emissive.copy(tmpColor);
   });
 }

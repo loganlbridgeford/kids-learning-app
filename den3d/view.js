@@ -2,10 +2,9 @@ import {
   ACESFilmicToneMapping, MathUtils, PCFShadowMap, PerspectiveCamera, WebGLRenderer,
 } from "./vendor/three.min.js";
 import { hudBottom } from "../den/hud.js";
-import { createDaniel } from "./daniel-model.js";
+import { createGlbDaniel, createGlbKnight, createGlbLion } from "./characters-glb.js";
 import { createEffects } from "./effects.js";
-import { createKnight } from "./knight-model.js";
-import { createLion } from "./lion-model.js";
+import { loadModel } from "./model-loader.js";
 import { CHAR_SCALE } from "./rig-utils.js";
 import { ROOM_DEPTH, createRoom } from "./room.js";
 import { createShadePool } from "./shade-model.js";
@@ -29,9 +28,20 @@ export async function createDenView(world, canvas, wordLayer) {
   const camera = new PerspectiveCamera(FOV, 1, 0.4, 50);
   const effects = createEffects(scene, camera, canvas, wordLayer);
 
-  const knight = createKnight(CHAR_SCALE);
-  const daniel = createDaniel(CHAR_SCALE);
-  const lions = world.lions.map((lion) => createLion(CHAR_SCALE * lion.scale));
+  const [knightAsset, danielAsset, lionAsset, lionessAsset] = await Promise.all([
+    loadModel("./assets/den3d/models/knight_v5g.glb"),
+    loadModel("./assets/den3d/models/daniel_v5g.glb"),
+    loadModel("./assets/den3d/models/lion_v4.glb"),
+    loadModel("./assets/den3d/models/lioness_v4.glb"),
+  ]);
+
+  const knight = createGlbKnight(knightAsset, CHAR_SCALE);
+  const daniel = createGlbDaniel(danielAsset, CHAR_SCALE);
+  const lions = world.lions.map((lion, i) => (
+    i === 0
+      ? createGlbLion(lionAsset, CHAR_SCALE, 0.73, lion.phase)
+      : createGlbLion(lionessAsset, CHAR_SCALE, 0.75, lion.phase)
+  ));
   const shades = createShadePool(CHAR_SCALE);
   scene.add(knight.group, daniel.group, ...lions.map((lion) => lion.group));
 
