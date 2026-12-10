@@ -292,6 +292,10 @@ const access = createAccess({
     }
     openParentGate({ kind: 'paywall' });
   },
+  onChange() {
+    paintAccessBanner('access-banner-home');
+    paintAccessBanner('access-banner-subjects');
+  },
 });
 
 // ---------- INITIALIZATION ----------

@@ -40,6 +40,7 @@ export function createAccess(env) {
 
   env.bridge.listen((snapshot) => {
     applySnapshot(snapshot);
+    if (env.onChange) env.onChange();
   });
 
   function applySnapshot(snapshot) {

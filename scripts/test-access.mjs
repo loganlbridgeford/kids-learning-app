@@ -575,17 +575,20 @@ assert(tamper.bannerModel() !== null, 'an edited paid flag locks after a clear n
 assert(storedAccess(tamperStorage).entitled === false && storedAccess(tamperStorage).paidAt === null, 'a clear no stores not paid');
 assert((await tamper.restore()).kind === 'unchanged', 'an empty restore stays locked');
 
-let refundClock = clock;
 const refundStorage = memoryStorage();
 const refundBridge = scriptedBridge(() => clearYes);
 const refundWalls = [];
+const refundBanners = [];
 const refund = createAccess({
   storage: refundStorage,
   today: () => today,
-  now: () => refundClock,
+  now: () => clock,
   bridge: refundBridge,
   onPaywall() {
     refundWalls.push('paywall');
+  },
+  onChange() {
+    refundBanners.push(refund.bannerModel() !== null);
   },
 });
 assert((await refund.purchase()).kind === 'open', 'a purchase unlocks instantly');
@@ -593,6 +596,7 @@ for (let index = 0; index < 25; index += 1) refund.presentQuestion(quizPresentat
 assert(refundWalls.length === 0, 'a paid device has no daily limit');
 refundBridge.emit(clearNo);
 assert(refund.bannerModel() !== null, 'a refund from Transaction.updates locks without a relaunch');
+assert(JSON.stringify(refundBanners) === JSON.stringify([true]), 'a refund repaints the banner');
 for (let index = 0; index < 21; index += 1) refund.presentQuestion(quizPresentation('grade2', `quiz:r2:${index}`), () => {});
 assert(JSON.stringify(refundWalls) === JSON.stringify(['paywall']), 'a refunded device is back to the free daily limit');
 
