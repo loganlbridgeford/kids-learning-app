@@ -1,6 +1,7 @@
 export const FREE_QUESTIONS_PER_DAY = 20;
 export const GRANDFATHER_MAX_BUILD = 6;
 export const FREE_TIER_VERSION = '5.2.0';
+export const PAID_GRACE_MS = 7 * 24 * 60 * 60 * 1000;
 
 export const TOMORROW_MESSAGE = `Come back tomorrow for ${FREE_QUESTIONS_PER_DAY} more free questions.`;
 
@@ -62,7 +63,14 @@ export function isPreFreeTierBlob(raw) {
   return versionOlderThan(version, FREE_TIER_VERSION);
 }
 
-export function projectAccess(cache, snapshot) {
+export function paidWithinGrace(paidAt, now) {
+  return Number.isFinite(paidAt) && paidAt <= now && now - paidAt < PAID_GRACE_MS;
+}
+
+export function projectAccess(cache, snapshot, now) {
+  let paidAt = null;
+  if (snapshot.entitled === true) paidAt = now;
+  else if (snapshot.entitlementUncertain === true && paidWithinGrace(cache.paidAt, now)) paidAt = cache.paidAt;
   const reported = snapshot.verifiedOriginalAppVersion;
   const version = typeof reported === 'string' ? reported : cache.originalAppVersion;
   const grandfathered = cache.grandfathered === true
@@ -70,7 +78,8 @@ export function projectAccess(cache, snapshot) {
     || grandfatherUnlocks(typeof reported === 'string' ? reported : null)
     || (snapshot.originalVersionUncertain === true && cache.priorInstall === true);
   return {
-    entitled: cache.entitled === true || snapshot.entitled === true,
+    entitled: paidAt !== null,
+    paidAt,
     grandfathered,
     originalAppVersion: version == null ? null : version,
     priorInstall: cache.priorInstall === true,

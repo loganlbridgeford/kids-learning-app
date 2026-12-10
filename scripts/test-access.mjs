@@ -11,6 +11,7 @@ import {
   grandfatherUnlocks,
   isOpen,
   isPreFreeTierBlob,
+  PAID_GRACE_MS,
   projectAccess,
   quizPresentation,
 } from '../js/access-rules.js';
@@ -48,11 +49,70 @@ const bibleFamily = familyPresentation('bible', 'family:n:0:1');
 assert(bibleFamily.lane === 'unlimited', 'parents vs kids is unlimited');
 assert(bibleFamily.chargeKey === 'family:n:0:1', 'parents vs kids keeps its charge key');
 
-const kept = projectAccess(
-  { entitled: true, grandfathered: false, originalAppVersion: '6', priorInstall: false },
-  { entitled: false, verifiedOriginalAppVersion: null, displayPrice: null, originalVersionUncertain: false },
+const clock = Date.UTC(2026, 11, 10, 12);
+const clearNo = {
+  entitled: false,
+  verifiedOriginalAppVersion: '9',
+  displayPrice: '$4.99',
+  originalVersionUncertain: false,
+  entitlementUncertain: false,
+};
+const clearYes = { ...clearNo, entitled: true };
+const unreachable = {
+  entitled: false,
+  verifiedOriginalAppVersion: null,
+  displayPrice: null,
+  originalVersionUncertain: true,
+  entitlementUncertain: true,
+};
+const paidCache = { entitled: true, paidAt: clock - 60_000, grandfathered: false, originalAppVersion: '9', priorInstall: false };
+const freshCache = { entitled: false, paidAt: null, grandfathered: false, originalAppVersion: null, priorInstall: false };
+
+const refunded = projectAccess(paidCache, clearNo, clock);
+assert(isOpen(refunded) === false, 'a cached paid flag and a clear no locks');
+assert(refunded.entitled === false && refunded.paidAt === null, 'a clear no clears the cached paid flag');
+
+const graceStart = projectAccess(paidCache, unreachable, clock);
+assert(isOpen(graceStart) === true, 'a paid user stays open when Apple is unreachable');
+assert(graceStart.paidAt === paidCache.paidAt, 'an unreachable answer does not extend the grace window');
+assert(isOpen(projectAccess(paidCache, unreachable, paidCache.paidAt + PAID_GRACE_MS - 1)) === true, 'open on the last grace millisecond');
+const graceOver = projectAccess(paidCache, unreachable, paidCache.paidAt + PAID_GRACE_MS);
+assert(isOpen(graceOver) === false && graceOver.paidAt === null, 'locked once the grace window ends');
+const chained = [1, 2, 3, 4, 5, 6, 7, 8].reduce(
+  (cache, day) => projectAccess(cache, unreachable, paidCache.paidAt + day * 24 * 60 * 60 * 1000),
+  paidCache,
 );
-assert(kept.entitled === true, 'a paid entitlement stays');
+assert(isOpen(chained) === false, 'daily unreachable answers cannot stretch the grace window');
+assert(isOpen(projectAccess(freshCache, unreachable, clock)) === false, 'an unreachable answer never opens an unpaid install');
+
+const bought = projectAccess(freshCache, clearYes, clock);
+assert(isOpen(bought) === true && bought.paidAt === clock, 'entitled true unlocks and stamps the answer time');
+assert(isOpen(projectAccess(graceOver, clearYes, clock)) === true, 'entitled true unlocks after the grace window');
+
+for (const cache of [
+  { ...freshCache, grandfathered: true },
+  { ...freshCache, originalAppVersion: '6' },
+  { ...paidCache, grandfathered: true },
+]) {
+  for (const snapshot of [clearNo, clearYes, unreachable, { ...clearNo, verifiedOriginalAppVersion: '1.0' }]) {
+    for (const at of [clock, clock + 10 * PAID_GRACE_MS]) {
+      assert(isOpen(projectAccess(cache, snapshot, at)) === true, 'grandfathered stays open in every case');
+    }
+  }
+}
+
+const tampered = { ...freshCache, entitled: true, paidAt: clock };
+assert(isOpen(projectAccess(tampered, clearNo, clock)) === false, 'a tampered paid flag and a clear no locks');
+const future = { ...freshCache, entitled: true, paidAt: clock + PAID_GRACE_MS };
+assert(isOpen(projectAccess(future, unreachable, clock)) === false, 'a future paid stamp earns no grace');
+
+const kept = projectAccess(
+  { entitled: true, paidAt: clock, grandfathered: false, originalAppVersion: '6', priorInstall: false },
+  { entitled: false, verifiedOriginalAppVersion: null, displayPrice: null, originalVersionUncertain: false },
+  clock,
+);
+assert(kept.entitled === false, 'a clear no clears the paid flag');
+assert(isOpen(kept) === true, 'build 6 stays open after a clear no');
 assert(kept.grandfathered === true, 'build 6 is stored as grandfathered');
 assert(kept.originalAppVersion === '6', 'null version keeps the cached string');
 const laterBuild = projectAccess(
@@ -310,6 +370,7 @@ const holdStorage = memoryStorage({
 const held = createAccess({
   storage: holdStorage,
   today: () => today,
+  now: () => clock,
   bridge: {
     async snapshot() {
       return { entitled: false, verifiedOriginalAppVersion: null, displayPrice: null };
@@ -348,6 +409,7 @@ assert(JSON.stringify(heldPaints) === JSON.stringify(['held:extra']), 'open runs
 assert(
   JSON.stringify(JSON.parse(holdStorage.getItem('learningQuest_access_v1'))) === JSON.stringify({
     entitled: true,
+    paidAt: clock,
     grandfathered: false,
     originalAppVersion: null,
     priorInstall: false,
@@ -475,6 +537,99 @@ const priorAgain = createAccess({
 await priorAgain.refresh();
 assert(priorAgain.bannerModel() === null, 'a stored grant stays open after a build 7 receipt');
 
+function scriptedBridge(answer) {
+  const listeners = [];
+  const run = async () => {
+    const next = answer();
+    if (next instanceof Error) throw next;
+    return next;
+  };
+  return {
+    async snapshot() {
+      return run();
+    },
+    async purchase() {
+      return { status: 'purchased', snapshot: await run() };
+    },
+    async restore() {
+      return { status: 'purchased', snapshot: await run() };
+    },
+    listen(onSnapshot) {
+      listeners.push(onSnapshot);
+      return { remove() {} };
+    },
+    emit(snapshot) {
+      listeners.forEach((onSnapshot) => onSnapshot(snapshot));
+    },
+  };
+}
+
+function storedAccess(storage) {
+  return JSON.parse(storage.getItem('learningQuest_access_v1'));
+}
+
+const tamperStorage = memoryStorage({ learningQuest_access_v1: JSON.stringify({ entitled: true, paidAt: clock }) });
+const tamper = createAccess({ storage: tamperStorage, today: () => today, now: () => clock, bridge: scriptedBridge(() => clearNo), onPaywall() {} });
+await tamper.refresh();
+assert(tamper.bannerModel() !== null, 'an edited paid flag locks after a clear no');
+assert(storedAccess(tamperStorage).entitled === false && storedAccess(tamperStorage).paidAt === null, 'a clear no stores not paid');
+assert((await tamper.restore()).kind === 'unchanged', 'an empty restore stays locked');
+
+const refundStorage = memoryStorage();
+const refundBridge = scriptedBridge(() => clearYes);
+const refundWalls = [];
+const refundBanners = [];
+const refund = createAccess({
+  storage: refundStorage,
+  today: () => today,
+  now: () => clock,
+  bridge: refundBridge,
+  onPaywall() {
+    refundWalls.push('paywall');
+  },
+  onChange() {
+    refundBanners.push(refund.bannerModel() !== null);
+  },
+});
+assert((await refund.purchase()).kind === 'open', 'a purchase unlocks instantly');
+for (let index = 0; index < 25; index += 1) refund.presentQuestion(quizPresentation('grade2', `quiz:r:${index}`), () => {});
+assert(refundWalls.length === 0, 'a paid device has no daily limit');
+refundBridge.emit(clearNo);
+assert(refund.bannerModel() !== null, 'a refund from Transaction.updates locks without a relaunch');
+assert(JSON.stringify(refundBanners) === JSON.stringify([true]), 'a refund repaints the banner');
+for (let index = 0; index < 21; index += 1) refund.presentQuestion(quizPresentation('grade2', `quiz:r2:${index}`), () => {});
+assert(JSON.stringify(refundWalls) === JSON.stringify(['paywall']), 'a refunded device is back to the free daily limit');
+
+const offlinePaidStorage = memoryStorage({
+  learningQuest_access_v1: JSON.stringify({ entitled: true, paidAt: clock - 60_000 }),
+});
+let offlineClock = clock;
+const offlinePaid = createAccess({
+  storage: offlinePaidStorage,
+  today: () => today,
+  now: () => offlineClock,
+  bridge: scriptedBridge(() => new Error('offline')),
+  onPaywall() {},
+});
+await offlinePaid.refresh();
+assert(offlinePaid.bannerModel() === null, 'a paid device stays open offline');
+assert((await offlinePaid.restore()).kind === 'open', 'a failed restore keeps a paid device open in the grace window');
+offlineClock = clock + PAID_GRACE_MS;
+await offlinePaid.refresh();
+assert(offlinePaid.bannerModel() !== null, 'a paid device locks after the grace window with no clear answer');
+
+const legacyStorage = memoryStorage({ learningQuest_access_v1: JSON.stringify({ entitled: true }) });
+const legacy = createAccess({
+  storage: legacyStorage,
+  today: () => today,
+  now: () => clock,
+  bridge: scriptedBridge(() => new Error('offline')),
+  onPaywall() {},
+});
+assert(legacy.bannerModel() === null, 'an upgraded paid install opens before its first answer');
+await legacy.refresh();
+assert(legacy.bannerModel() === null && storedAccess(legacyStorage).paidAt === clock, 'an upgraded paid install starts its grace window');
+
 const browser = bridgeForWindow({ location: { search: '?unlockPrice=9.99' } });
 const browserSnap = await browser.snapshot();
 assert(browserSnap.entitled === false, 'browser bridge is locked');
@@ -524,6 +679,9 @@ assert(storekitText.split(productId).length - 1 === 1, 'storekit product id appe
 assert(swiftText.includes('GRANDFATHER_MAX_BUILD') === false, 'swift does not name the grandfather build');
 assert(swiftText.includes('originalVersionUncertain') === true, 'swift reports an unreadable receipt');
 assert(swiftText.includes('#available(iOS 16') === false, 'swift always reads AppTransaction');
+assert(swiftText.includes('"entitlementUncertain"') === true, 'swift reports an uncertain entitlement');
+assert(swiftText.includes('revocationDate == nil') === true, 'swift drops revoked purchases');
+assert(swiftText.includes('Transaction.updates') === true, 'swift listens for refunds');
 assert(storekitText.includes('Unlock All') === true, 'storekit display name is Unlock All');
 assert(storekitText.includes('4.99') === true, 'storekit reference price is 4.99');
 const projectText = fs.readFileSync(path.join(root, 'ios/App/App.xcodeproj/project.pbxproj'), 'utf8');

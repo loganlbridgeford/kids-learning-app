@@ -7,6 +7,7 @@ import {
   grandfatherUnlocks,
   isOpen,
   isPreFreeTierBlob,
+  paidWithinGrace,
   projectAccess,
   quizChargeKey,
   quizPresentation,
@@ -33,24 +34,27 @@ export function bridgeForWindow(windowObject) {
 
 export function createAccess(env) {
   const storage = env.storage;
-  let cache = readAccess(storage);
+  const now = env.now || Date.now;
+  let cache = readAccess(storage, now());
   let pending = null;
 
   env.bridge.listen((snapshot) => {
     applySnapshot(snapshot);
+    if (env.onChange) env.onChange();
   });
 
   function applySnapshot(snapshot) {
-    remember(projectAccess(cache, snapshot));
+    remember(projectAccess(cache, snapshot, now()));
   }
 
   function keepPaidOnUncertainty() {
-    remember(projectAccess(cache, {
+    applySnapshot({
       entitled: false,
       verifiedOriginalAppVersion: null,
       displayPrice: null,
       originalVersionUncertain: true,
-    }));
+      entitlementUncertain: true,
+    });
   }
 
   function remember(next) {
@@ -209,6 +213,7 @@ function emptySnapshot() {
     verifiedOriginalAppVersion: null,
     displayPrice: null,
     originalVersionUncertain: false,
+    entitlementUncertain: false,
   };
 }
 
@@ -228,18 +233,19 @@ function parseSnapshot(raw) {
   if (version != null && typeof version !== 'string') throw new Error('bad snapshot');
   const price = source.displayPrice;
   if (price != null && typeof price !== 'string') throw new Error('bad snapshot');
-  if (source.originalVersionUncertain != null && typeof source.originalVersionUncertain !== 'boolean') {
-    throw new Error('bad snapshot');
+  for (const flag of ['originalVersionUncertain', 'entitlementUncertain']) {
+    if (source[flag] != null && typeof source[flag] !== 'boolean') throw new Error('bad snapshot');
   }
   return {
     entitled: source.entitled,
     verifiedOriginalAppVersion: version == null ? null : version,
     displayPrice: price == null || price === '' ? null : price,
     originalVersionUncertain: source.originalVersionUncertain === true,
+    entitlementUncertain: source.entitlementUncertain === true,
   };
 }
 
-function readAccess(storage) {
+function readAccess(storage, now) {
   let parsed = null;
   try {
     const raw = storage.getItem(ACCESS_KEY);
@@ -249,15 +255,19 @@ function readAccess(storage) {
   }
   if (!parsed || typeof parsed !== 'object') parsed = {};
   const originalAppVersion = typeof parsed.originalAppVersion === 'string' ? parsed.originalAppVersion : null;
+  const storedPaidAt = Number.isFinite(parsed.paidAt) ? parsed.paidAt : null;
+  const legacyPaidAt = parsed.entitled === true && storedPaidAt === null ? now : storedPaidAt;
+  const paidAt = paidWithinGrace(legacyPaidAt, now) ? legacyPaidAt : null;
   const access = {
-    entitled: parsed.entitled === true,
+    entitled: paidAt !== null,
+    paidAt,
     grandfathered: parsed.grandfathered === true || grandfatherUnlocks(originalAppVersion),
     originalAppVersion,
     priorInstall: parsed.priorInstall === true || isPreFreeTierBlob(storage.getItem(PROFILE_KEY)),
   };
   const storedGrandfathered = parsed.grandfathered === true;
   const storedPrior = parsed.priorInstall === true;
-  if (access.grandfathered !== storedGrandfathered || access.priorInstall !== storedPrior) {
+  if (access.paidAt !== storedPaidAt || access.grandfathered !== storedGrandfathered || access.priorInstall !== storedPrior) {
     writeAccess(storage, access);
   }
   return access;
@@ -282,6 +292,7 @@ function readQuota(storage) {
 function writeAccess(storage, access) {
   storage.setItem(ACCESS_KEY, JSON.stringify({
     entitled: access.entitled === true,
+    paidAt: access.paidAt,
     grandfathered: access.grandfathered === true,
     originalAppVersion: access.originalAppVersion == null ? null : access.originalAppVersion,
     priorInstall: access.priorInstall === true,

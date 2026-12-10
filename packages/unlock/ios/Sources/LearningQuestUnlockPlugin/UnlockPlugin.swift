@@ -39,7 +39,7 @@ public class UnlockPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func purchase(_ call: CAPPluginCall) {
         Task { @MainActor in
             do {
-                if await self.hasEntitlement() {
+                if await self.entitlement().entitled {
                     call.resolve(await self.answer(status: "purchased"))
                     return
                 }
@@ -92,26 +92,29 @@ public class UnlockPlugin: CAPPlugin, CAPBridgedPlugin {
         let products = (try? await Product.products(for: [productId])) ?? []
         let price: Any = products.first?.displayPrice ?? NSNull()
         let version = await originalVersionResult()
+        let owned = await entitlement()
         return [
-            "entitled": await hasEntitlement(),
+            "entitled": owned.entitled,
+            "entitlementUncertain": !owned.entitled && (owned.uncertain || version.uncertain),
             "displayPrice": price,
             "verifiedOriginalAppVersion": version.value ?? NSNull(),
             "originalVersionUncertain": version.uncertain,
         ]
     }
 
-    private func hasEntitlement() async -> Bool {
+    private func entitlement() async -> (entitled: Bool, uncertain: Bool) {
+        var uncertain = false
         for await result in Transaction.currentEntitlements {
             switch result {
             case .verified(let transaction):
                 if transaction.productID == productId && transaction.revocationDate == nil {
-                    return true
+                    return (true, false)
                 }
-            case .unverified:
-                continue
+            case .unverified(let transaction, _):
+                if transaction.productID == productId { uncertain = true }
             }
         }
-        return false
+        return (false, uncertain)
     }
 
     private func originalVersionResult() async -> (value: String?, uncertain: Bool) {
