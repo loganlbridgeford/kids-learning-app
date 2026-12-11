@@ -8,6 +8,7 @@ import { loadModel } from "./model-loader.js";
 import { CHAR_SCALE } from "./rig-utils.js";
 import { ROOM_DEPTH, createRoom } from "./room.js";
 import { createShadePool } from "./shade-model.js";
+import { SHADOW_WISP_URL, createShadowWisps, isShadowWisp } from "./shadow-wisp.js";
 
 const PITCH = (45 * Math.PI) / 180;
 const FOV = 39;
@@ -27,11 +28,12 @@ export async function createDenView(world, canvas, wordLayer) {
   const { scene } = room;
   const camera = new PerspectiveCamera(FOV, 1, 0.4, 50);
 
-  const [knightAsset, danielAsset, lionAsset, lionessAsset] = await Promise.all([
+  const [knightAsset, danielAsset, lionAsset, lionessAsset, wispAsset] = await Promise.all([
     loadModel("./assets/den3d/models/knight_v5g.glb"),
     loadModel("./assets/den3d/models/daniel_v5g.glb"),
     loadModel("./assets/den3d/models/lion_v4.glb"),
     loadModel("./assets/den3d/models/lioness_v4.glb"),
+    loadModel(SHADOW_WISP_URL),
   ]);
 
   const knight = createGlbKnight(knightAsset, CHAR_SCALE);
@@ -44,6 +46,8 @@ export async function createDenView(world, canvas, wordLayer) {
   const shades = createShadePool(CHAR_SCALE);
   scene.add(knight.group, daniel.group, ...lions.map((lion) => lion.group));
   const effects = createEffects(scene, camera, canvas, wordLayer, knight);
+  const wisps = createShadowWisps(wispAsset, scene, CHAR_SCALE);
+  wisps.prewarm(renderer, camera);
 
   const focus = { x: world.knight.x, z: world.knight.y };
   const active = new Map();
@@ -93,7 +97,7 @@ export async function createDenView(world, canvas, wordLayer) {
       actor.seen = frame;
       shades.update(actor, foe, aim, fired, dt);
     };
-    for (const spirit of world.spirits) show(spirit, spirit.aim, false);
+    for (const spirit of world.spirits) if (!isShadowWisp(spirit)) show(spirit, spirit.aim, false);
     const fired = Boolean(world.arrow) && !hadArrow;
     hadArrow = Boolean(world.arrow);
     const { archer, daniel: target } = world;
@@ -115,6 +119,7 @@ export async function createDenView(world, canvas, wordLayer) {
       daniel.update(w.daniel, animDt);
       lions.forEach((lion, i) => lion.update(w.lions[i], animDt));
       stepShades(animDt);
+      wisps.update(w.spirits, animDt);
     },
   };
 

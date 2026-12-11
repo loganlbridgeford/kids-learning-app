@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, CapsuleGeometry, ConeGeometry, CylinderGeometry, Group, LatheGeometry, MathUtils, SphereGeometry,
+  CapsuleGeometry, ConeGeometry, CylinderGeometry, Group, LatheGeometry, MathUtils, SphereGeometry,
   TorusGeometry, Vector2,
 } from "./vendor/three.min.js";
 import { CHAR_SCALE, TAU, addPart, dampAngle, enableShadows, makeMat } from "./rig-utils.js";
@@ -7,11 +7,7 @@ import { CHAR_SCALE, TAU, addPart, dampAngle, enableShadows, makeMat } from "./r
 const YAW_RATE = 10;
 
 function attachWeapon(hand, kind, weaponMat, glowMat) {
-  if (kind === "sword") {
-    addPart(hand, new CylinderGeometry(0.02, 0.02, 0.16, 6), weaponMat, [0, 0, 0.04], [Math.PI / 2, 0, 0]);
-    addPart(hand, new BoxGeometry(0.18, 0.03, 0.03), glowMat, [0, 0, 0.12]);
-    addPart(hand, new ConeGeometry(0.045, 0.72, 4), glowMat, [0, 0, 0.48], [Math.PI / 2, 0, 0]);
-  } else if (kind === "spear") {
+  if (kind === "spear") {
     addPart(hand, new CylinderGeometry(0.024, 0.024, 1.45, 6), weaponMat, [0, 0, 0.35], [Math.PI / 2, 0, 0]);
     addPart(hand, new ConeGeometry(0.065, 0.28, 5), glowMat, [0, 0, 1.15], [Math.PI / 2, 0, 0]);
   } else if (kind === "club") {
