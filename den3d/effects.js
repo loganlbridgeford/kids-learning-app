@@ -15,6 +15,7 @@ const SPARK = new Color(0xf2d48a);
 const IMPACT_COL = new Color(0xfff4c2);
 const PUFF_COLORS = [new Color(0x5a3a78), new Color(0x35205a), new Color(0x201040)];
 const world = new Vector3();
+const LABEL_MARGIN = 6;
 
 const TRAIL_SAMPLES = 18;
 const TRAIL_MAX_AGE = 0.21;
@@ -265,6 +266,7 @@ export function createEffects(scene, camera, host, wordLayer, knightActor = null
   arrow.visible = false;
   scene.add(arrow);
 
+  const hud = wordLayer.querySelector("#hud");
   const labels = words.map(() => {
     const label = document.createElement("span");
     label.className = "den-word";
@@ -540,17 +542,20 @@ export function createEffects(scene, camera, host, wordLayer, knightActor = null
       }
 
       const box = host.getBoundingClientRect();
+      const top = hud ? Math.max(0, hud.getBoundingClientRect().bottom - box.top) : 0;
       words.forEach((word, i) => {
         const label = labels[i];
         label.hidden = word.life <= 0;
         if (label.hidden) return;
         const u = 1 - word.life / WORD_LIFE;
+        label.textContent = word.text;
         world.set(word.x, word.rise, word.y).project(camera);
-        const x = (world.x * 0.5 + 0.5) * box.width;
-        const y = (-world.y * 0.5 + 0.5) * box.height - u * 22;
+        const halfW = label.offsetWidth / 2 + LABEL_MARGIN;
+        const halfH = label.offsetHeight / 2 + LABEL_MARGIN;
+        const x = MathUtils.clamp((world.x * 0.5 + 0.5) * box.width, halfW, box.width - halfW);
+        const y = MathUtils.clamp((-world.y * 0.5 + 0.5) * box.height - u * 22, top + halfH, box.height - halfH);
         label.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`;
         label.style.opacity = String(Math.min(1, (1 - u) * 2.4));
-        label.textContent = word.text;
       });
     },
   };

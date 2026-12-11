@@ -97,10 +97,12 @@ export function drawWords(ctx, view) {
     if (word.life <= 0) continue;
     const u = 1 - word.life / WORD_LIFE;
     project(view, word.x, word.y, point);
-    const y = point.y - word.rise * view.ppm * point.s - u * 22;
+    const half = ctx.measureText(word.text).width / 2 + 6;
+    const x = Math.min(Math.max(point.x, half), view.w - half);
+    const y = Math.min(Math.max(point.y - word.rise * view.ppm * point.s - u * 22, view.top + 18), view.h - 6);
     ctx.globalAlpha = Math.min(1, (1 - u) * 2.4);
-    ctx.strokeText(word.text, point.x, y);
-    ctx.fillText(word.text, point.x, y);
+    ctx.strokeText(word.text, x, y);
+    ctx.fillText(word.text, x, y);
   }
   ctx.globalAlpha = 1;
 }

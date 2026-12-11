@@ -7,7 +7,7 @@ const SIDE_WALL = 0.5;
 export const WALL_RISE = 1.7;
 
 export function createView() {
-  return { w: 1, h: 1, dpr: 1, cx: 0, ppm: 60, vy: 38, farY: 0, nearY: 1, depth: 8 };
+  return { w: 1, h: 1, dpr: 1, cx: 0, ppm: 60, vy: 38, farY: 0, nearY: 1, depth: 8, top: 0 };
 }
 
 export function fitView(view, canvas, hudBottom) {
@@ -18,6 +18,7 @@ export function fitView(view, canvas, hudBottom) {
   canvas.width = Math.round(view.w * view.dpr);
   canvas.height = Math.round(view.h * view.dpr);
   view.cx = view.w / 2;
+  view.top = hudBottom;
   view.ppm = view.w / (2 * (FLOOR_HALF_WIDTH + SIDE_WALL));
   view.farY = Math.round(hudBottom + Math.max(44, Math.min(78, view.h * 0.1)));
   view.nearY = view.h - 2;
