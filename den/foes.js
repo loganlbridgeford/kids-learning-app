@@ -12,7 +12,7 @@ function makeSpirit(world, type, kind, art, x, y) {
   return {
     type, kind, art, x, y, vx: 0, vy: 0, r: SPIRIT.radius, mass: 1, flip: false,
     phase: random(world) * 6, windup: 0, swing: 0, stagger: 0, hits: 1,
-    aim: 0, struck: false, blocked: false, reach: 0,
+    aim: 0, struck: false, blocked: false, reach: 0, aggro: Infinity, guard: 0, parries: 0, parriedAt: 0, flinch: 0.22,
   };
 }
 
@@ -50,9 +50,9 @@ function spawnWave(world, wave) {
   for (const spirit of world.spirits) smoke(spirit, SPIRIT.heights[spirit.kind]);
   world.spirits.length = 0;
   for (let i = 0; i < SPIRIT.perWave; i++) {
-    const weapon = SPIRIT.weapons[(i + wave - 1) % SPIRIT.weapons.length];
+    const weapon = world.roster[(i + wave - 1) % world.roster.length];
     const spirit = makeSpirit(world, "spirit", weapon.kind, weapon.kind, SPAWN_DOORS[i % 2], FAR_LIMIT + 0.2);
-    spirit.reach = weapon.reach;
+    Object.assign(spirit, weapon);
     spirit.hits = weapon.kind === "sword" ? SWORD_HITS : 1;
     world.spirits.push(spirit);
   }
@@ -117,13 +117,13 @@ function updateSpirit(world, spirit, dt) {
   if (spirit.stagger > 0) spirit.stagger -= dt;
   else if (!busy) {
     spirit.aim = Math.atan2(dy, dx);
-    if (dist > spirit.reach * 0.92) {
+    if (dist <= spirit.reach * 0.92) {
+      spirit.windup = SPIRIT.windup;
+      spirit.struck = false;
+    } else if (dist <= spirit.aggro) {
       want.x = (dx / dist) * SPIRIT.speed;
       want.y = (dy / dist) * SPIRIT.speed;
       steerAround(spirit, want, world.bodies, knight);
-    } else {
-      spirit.windup = SPIRIT.windup;
-      spirit.struck = false;
     }
   }
   approachVelocity(spirit, want.x, want.y, 6, 9, dt);

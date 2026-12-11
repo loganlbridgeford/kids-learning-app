@@ -3,7 +3,7 @@ import { DANIEL, KNIGHT, PRACTICE, SPIRIT } from "./config.js";
 import { burst, ring, smoke, swipe } from "./fx.js";
 import { tone } from "./audio.js";
 import { floatText } from "./words.js";
-import { removeAt } from "./world.js";
+import { random, removeAt } from "./world.js";
 
 export function shieldBlocks(world, x, y) {
   const knight = world.knight;
@@ -78,9 +78,21 @@ export function resolveStrike(world) {
   for (let i = world.spirits.length - 1; i >= 0; i--) {
     const spirit = world.spirits[i];
     if (!arcHitsBody(knight.x, knight.y, yaw, spirit.x, spirit.y, knight.reach, spirit.r, KNIGHT.strikeArc)) continue;
+    const ready = spirit.stagger <= 0 && spirit.windup <= 0 && spirit.swing <= 0 && spirit.parriedAt !== spirit.hits;
+    if (spirit.guard > 0 && ready && random(world) < spirit.guard) {
+      spirit.parries += 1;
+      spirit.parriedAt = spirit.hits;
+      spirit.stagger = SPIRIT.parrySec;
+      shove(spirit, knight.x, knight.y, 0.9);
+      burst(spirit.x, spirit.y);
+      ring(spirit.x, spirit.y, true);
+      floatText(spirit.x, spirit.y, "Blocked", SPIRIT.heights.wisp + 0.4);
+      tone("shield");
+      continue;
+    }
     spirit.hits -= 1;
     shove(spirit, knight.x, knight.y, 2.4);
-    spirit.stagger = 0.22;
+    spirit.stagger = spirit.flinch;
     spirit.windup = 0;
     spirit.swing = 0;
     burst(spirit.x, spirit.y);

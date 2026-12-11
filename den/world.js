@@ -1,5 +1,5 @@
 import { createKnightVitals } from "../knight-hp.js";
-import { DANIEL, KNIGHT, LION } from "./config.js";
+import { DANIEL, KNIGHT, LION, SPIRIT } from "./config.js";
 import { keepOnFloor } from "./crowd.js";
 import { knightBar } from "./hud.js";
 
@@ -31,6 +31,7 @@ export function createWorld() {
     daniel,
     lions,
     bystanders: [daniel, ...lions],
+    roster: SPIRIT.weapons,
     spirits: [],
     wisps: [],
     archer: null,

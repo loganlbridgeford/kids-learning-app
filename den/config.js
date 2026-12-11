@@ -41,7 +41,12 @@ export const SPIRIT = {
   ],
   perWave: LEVEL_DEFAULTS.meleePerWave,
   heights: { sword: 1.3, spear: 1.4, club: 1.25, archer: 1.35, wisp: 0.7 },
+  parrySec: 0.5,
 };
+
+// The 3D room's sword spirit is the shadow wisp: it hovers until the knight comes near, sometimes parries a strike,
+// and reels long enough for its hit clip to land before it closes in again.
+export const SHADOW_WISP_ROSTER = SPIRIT.weapons.map((w) => (w.kind === "sword" ? { ...w, aggro: 4.4, guard: 0.3, flinch: 0.5 } : w));
 
 export const WISP = { radius: 0.3, speed: 0.6, damage: 34, hurtDistance: 0.55, shoved: 1.6, maxAlive: 4 };
 
