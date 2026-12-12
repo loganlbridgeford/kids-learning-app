@@ -5,7 +5,7 @@ import { createClipPlayer, instantiateModel, pulseMaterials } from "./model-load
 import { dampAngle } from "./rig-utils.js";
 import { SHADOW_SIZE } from "./shadow-wisp.js";
 
-export const SHADOW_ARCHER_URL = "./assets/den3d/models/shadow_archer_v2.glb";
+export const SHADOW_ARCHER_URL = "./assets/den3d/models/shadow_archer_v2b.glb";
 export const SHADOW_ARROW_URL = "./assets/den3d/models/shadow_archer_arrow_v2.glb";
 
 // Authored root speeds of the in-place move and back_off clips, so feet match the logic's ground speed.
@@ -37,10 +37,12 @@ export function createShadowArchers(asset, arrowAsset, scene, scale) {
     return { root, materials, baseEmissives, nock: root.getObjectByName("Arrow"), player: createClipPlayer(root, asset.animations) };
   }
 
-  // Pivot each flying arrow about its middle so a deflected shaft tumbles end over end.
+  // Pivot each flying arrow about its middle so a deflected shaft tumbles end over end; the half turn about the
+  // shaft matches the nocked arrow's roll, which lookAt's upright framing would otherwise flip.
   function buildArrow() {
     const { root } = instantiateModel(arrowAsset, { scale: size, materialOpts: DEFAULT_MAT_OPTS });
     root.position.z = -rig.arrowLength / 2;
+    root.rotation.z = Math.PI;
     const holder = new Group();
     holder.add(root);
     holder.visible = false;
