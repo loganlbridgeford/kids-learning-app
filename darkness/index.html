@@ -23,12 +23,9 @@
   #wave-label {
     position: fixed; left: 0; right: 0; top: 24%; z-index: 6; margin: 0;
     text-align: center; pointer-events: none; opacity: 0;
-    font: 800 32px Georgia, serif; color: #fff6e4;
-    text-shadow: 0 2px 16px #000;
+    font: 800 32px Georgia, serif; color: #fff6e4; text-shadow: 0 2px 16px #000;
   }
-  #stick, #shield, #sword {
-    position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 6; touch-action: none;
-  }
+  #stick, #shield, #sword { position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 6; touch-action: none; }
   #stick {
     left: 16px; width: 120px; height: 120px; border-radius: 50%;
     background: rgba(244, 234, 210, 0.16); border: 3px solid #e4d3b4;
@@ -37,10 +34,7 @@
     position: absolute; left: 50%; top: 50%; width: 52px; height: 52px;
     margin: -26px 0 0 -26px; border-radius: 50%; background: #e4d3b4; pointer-events: none;
   }
-  #shield, #sword {
-    width: 92px; height: 92px; border-radius: 50%; color: #fff8ee;
-    font: 800 15px system-ui, sans-serif;
-  }
+  #shield, #sword { width: 92px; height: 92px; border-radius: 50%; color: #fff8ee; font: 800 15px system-ui, sans-serif; }
   #shield { right: 16px; border: 3px solid #c5d4de; background: #3e5c74; }
   #sword { right: 116px; border: 3px solid #e4d3b4; background: #8d4a32; }
   #shield.up { background: #6e8ea6; box-shadow: inset 0 0 0 4px #f2d48a; }
@@ -58,18 +52,11 @@
   #say.big { top: 10%; }
   #say.big #line { font-size: 26px; line-height: 1.3; }
   #say:not(.god)::after {
-    content: "";
-    position: absolute;
-    left: -14px; right: -14px; top: -10px; bottom: -10px;
-    border-radius: 18px;
-    background: rgba(8, 6, 4, 0.82);
-    box-shadow: 0 10px 28px rgba(42, 26, 16, 0.16);
-    z-index: -1;
+    content: ""; position: absolute; left: -14px; right: -14px; top: -10px; bottom: -10px;
+    border-radius: 18px; background: rgba(8, 6, 4, 0.82);
+    box-shadow: 0 10px 28px rgba(42, 26, 16, 0.16); z-index: -1;
   }
-  #line {
-    margin: 0; font: 600 22px/1.35 Georgia, "Times New Roman", serif; color: #fffaf2;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-  }
+  #line { margin: 0; font: 600 22px/1.35 Georgia, "Times New Roman", serif; color: #fffaf2; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); }
   #ref { margin: 8px 0 0; font: 700 14px/1.3 Georgia, serif; letter-spacing: 0.04em; color: #ffe7b8; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9); }
   #ref:empty { display: none; }
   #say.god #line {
@@ -77,10 +64,8 @@
     text-shadow: 0 0 8px #fff6d4, 0 0 18px #ffd56a, 0 0 36px #f0b030, 0 0 64px rgba(255,196,70,0.9);
   }
   #say.god::before {
-    content: ""; position: absolute; left: 50%; top: -70px; width: 280px; height: 220px;
-    transform: translateX(-50%);
-    background: radial-gradient(ellipse at 50% 0%, rgba(255,236,190,0.62), rgba(255,206,110,0.16) 42%, transparent 70%);
-    z-index: -1;
+    content: ""; position: absolute; left: 50%; top: -70px; width: 280px; height: 220px; transform: translateX(-50%);
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,236,190,0.62), rgba(255,206,110,0.16) 42%, transparent 70%); z-index: -1;
   }
   #skip {
     position: fixed; top: max(10px, env(safe-area-inset-top)); right: 12px; z-index: 8;
@@ -152,38 +137,24 @@ import { arcHitsBody, SWORD_HITS } from "../sword-hit.js";
 import { loadGltf, createActor, PACK } from "../pack.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["families"] });
+const $ = (id) => document.getElementById(id);
+const view = $("view"), fx = $("fx"), pen = fx.getContext("2d"), cine = $("cine"), c2 = cine.getContext("2d");
+const look = $("look"), stickEl = $("stick"), knob = $("knob"), shieldBtn = $("shield"), swordBtn = $("sword");
+const endEl = $("end"), endTitle = $("end-title"), endCopy = $("end-copy"), retryBtn = $("retry");
+const waveLabel = $("wave-label"), hud = $("hud"), say = $("say"), lineEl = $("line"), refEl = $("ref");
+const skipBtn = $("skip"), beginBtn = $("begin");
 
-const view = document.getElementById("view");
-const fx = document.getElementById("fx");
-const pen = fx.getContext("2d");
-const cine = document.getElementById("cine");
-const c2 = cine.getContext("2d");
-const look = document.getElementById("look");
-const stickEl = document.getElementById("stick");
-const knob = document.getElementById("knob");
-const shieldBtn = document.getElementById("shield");
-const swordBtn = document.getElementById("sword");
-const endEl = document.getElementById("end");
-const endTitle = document.getElementById("end-title");
-const endCopy = document.getElementById("end-copy");
-const retryBtn = document.getElementById("retry");
-const waveLabel = document.getElementById("wave-label");
-const hud = document.getElementById("hud");
 const knightBar = mountKnightBar(hud);
 const knightHp = createKnightVitals(knightBar, LEVEL);
 const familiesBar = mountProtectBar(hud, { label: "Families", value: 100, color: "#c4a574" });
 const homeBar = mountProtectBar(hud, { label: "Home", value: 0, color: "#e7b15a" });
-const say = document.getElementById("say");
-const lineEl = document.getElementById("line");
-const refEl = document.getElementById("ref");
-const skipBtn = document.getElementById("skip");
-const beginBtn = document.getElementById("begin");
 
 const REACH = LEVEL.swordRange;
 const SHIELD_REACH = 2.6;
 const SHIELD_ARC = 1.25;
-const TILT = 55 * Math.PI / 180;
 const BELT_ANGLE = 0.78;
+const PATH_START = -1.4;
+const HOME_Z = 9.6;
 
 const openCues = [
   { at: 0.35, dur: 8.0, text: "Then the LORD said to Moses, \"Stretch out your hand toward heaven, that there may be darkness over the land of Egypt, a darkness to be felt.\"", ref: "Exodus 10:21", god: true },
@@ -194,51 +165,84 @@ const openCues = [
 const vicCues = [
   { at: 0.4, dur: 6.8, text: "but all the people of Israel had light where they lived.", ref: "Exodus 10:23" }
 ];
-const KNEEL_AT = vicCues[vicCues.length - 1].at + vicCues[vicCues.length - 1].dur;
+const KNEEL_AT = vicCues[0].at + vicCues[0].dur;
 const VIC_END = KNEEL_AT + 3.5;
 const CALL_AT = openCues[openCues.length - 1].at;
 const AUTO_AFTER = 12;
 
 const params = new URLSearchParams(location.search);
 const skipOpen = params.get("skip") === "1";
-
-function readDuration() {
-  if (params.get("short") === "1" && (params.get("t") == null || params.get("t") === "")) return 10;
-  const raw = params.get("t");
-  if (raw == null || raw === "") return 46;
-  const n = Number(raw);
-  if (!Number.isFinite(n) || n <= 0) return 46;
-  return Math.min(n, 600);
-}
-const duration = readDuration();
+const duration = (() => {
+  if (params.get("short") === "1" && !params.get("t")) return 10;
+  const n = Number(params.get("t"));
+  return Number.isFinite(n) && n > 0 ? Math.min(n, 600) : 46;
+})();
 const breathDur = duration <= 12 ? 0.55 : 2;
 const waveLen = (duration - breathDur * 2) / 3;
 
-const renderer = new THREE.WebGLRenderer({
-  canvas: view, antialias: false, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true
-});
+const renderer = new THREE.WebGLRenderer({ canvas: view, antialias: false, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.setClearColor(0x07060a, 1);
+renderer.setClearColor(0x06050b, 1);
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x07060a, 12, 40);
+scene.fog = new THREE.Fog(0x06050b, 12, 38);
 const camera = new THREE.PerspectiveCamera(68, 1, 0.1, LEVEL.cameraFar);
+camera.layers.enable(1);
 
-const PATH_START = -1.4;
-const HOME_Z = 9.6;
 const knightPos = new THREE.Vector3(1.7, 0, -3.2);
 const knight = new THREE.Group();
 scene.add(knight);
 const knightRig = mountKnightRig(THREE, knight);
 const swordGrp = knightRig.swordGrp;
-const skin = new THREE.MeshStandardMaterial({ color: 0xefd0b0, roughness: 0.7 });
-camera.layers.enable(1);
+const familySkin = new THREE.MeshStandardMaterial({ color: 0xefd0b0, roughness: 0.7 });
 const swordSwing = createSwordSwing(swordGrp);
-const strikeBuffer = createStrikeBuffer(() => {
-  swordSwing.start();
-  swordSlash();
-});
+const strikeBuffer = createStrikeBuffer(() => { swordSwing.start(); swordSlash(); });
 
+function canvasTex(canvas, rx = 1, ry = 1) {
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(rx, ry);
+  return tex;
+}
+function radialTex(stops) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d");
+  const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+  for (const [o, col] of stops) gr.addColorStop(o, col);
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const shadowTex = radialTex([[0, "rgba(0,0,0,0.62)"], [0.6, "rgba(0,0,0,0.28)"], [1, "rgba(0,0,0,0)"]]);
+const glowTex = radialTex([[0, "rgba(255,212,128,0.52)"], [0.5, "rgba(255,168,72,0.18)"], [1, "rgba(255,140,40,0)"]]);
+const darkMistTex = radialTex([[0, "rgba(18,8,28,0.78)"], [0.55, "rgba(8,5,16,0.42)"], [1, "rgba(6,4,12,0)"]]);
+
+function addShadowDisc(parent, r, y = 0.03) {
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(r * 2, r * 2),
+    new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
+  );
+  m.rotation.x = -Math.PI / 2;
+  m.position.y = y;
+  m.userData.keep = true;
+  parent.add(m);
+  return m;
+}
+function addGlowDisc(parent, r, y = 0.035, opacity = 0.85) {
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(r * 2, r * 2),
+    new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending })
+  );
+  m.rotation.x = -Math.PI / 2;
+  m.position.y = y;
+  m.userData.keep = true;
+  parent.add(m);
+  return m;
+}
 
 function familyMember(robeColor, s) {
   const g = new THREE.Group();
@@ -247,194 +251,259 @@ function familyMember(robeColor, s) {
     new THREE.MeshStandardMaterial({ color: robeColor, roughness: 1, emissive: robeColor, emissiveIntensity: 0.2 })
   );
   robe.position.y = 0.46 * s;
-  g.add(robe);
-  const phead = new THREE.Mesh(new THREE.SphereGeometry(0.13 * s, 8, 6), skin);
+  const phead = new THREE.Mesh(new THREE.SphereGeometry(0.13 * s, 8, 6), familySkin);
   phead.position.y = 1.08 * s;
-  g.add(phead);
-  const phair = new THREE.Mesh(
-    new THREE.SphereGeometry(0.14 * s, 6, 5),
-    new THREE.MeshStandardMaterial({ color: 0x2a2118, roughness: 1 })
-  );
+  const phair = new THREE.Mesh(new THREE.SphereGeometry(0.14 * s, 6, 5), new THREE.MeshStandardMaterial({ color: 0x2a2118, roughness: 1 }));
   phair.scale.set(1, 0.55, 1);
   phair.position.y = 1.16 * s;
-  g.add(phair);
+  g.add(robe, phead, phair);
+  addShadowDisc(g, 0.42 * s, 0.03);
   return g;
 }
 const familyRoot = new THREE.Group();
-const members = [
-  familyMember(0x6e4428, 1),
-  familyMember(0x8a5a3a, 0.94),
-  familyMember(0xe7d3b0, 0.78)
-];
+const members = [familyMember(0x6e4428, 1), familyMember(0x8a5a3a, 0.94), familyMember(0xe7d3b0, 0.78)];
 members[0].position.set(-0.62, 0, 0.15);
 members[1].position.set(0.66, 0, 0.05);
 members[2].position.set(0.04, 0, -0.48);
-for (const member of members) familyRoot.add(member);
-familyRoot.scale.set(1, 1, 1);
+members.forEach((m) => familyRoot.add(m));
 familyRoot.position.set(0, 0, PATH_START);
 scene.add(familyRoot);
-const familyLamp = new THREE.PointLight(0xffd2a0, 18, 28, 1.2);
-familyLamp.position.set(0, 1.5, 0.2);
-familyRoot.add(familyLamp);
 
-function canvasTex(canvas) {
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  return tex;
-}
-function brickMat(lit) {
-  const canvas = document.createElement("canvas");
-  canvas.width = 128;
-  canvas.height = 64;
-  const g = canvas.getContext("2d");
-  g.fillStyle = lit ? "#8a6244" : "#241c16";
-  g.fillRect(0, 0, 128, 64);
-  g.strokeStyle = lit ? "#4a3020" : "#100c0a";
-  g.lineWidth = 2;
-  for (let row = 0; row < 4; row++) {
-    const y = row * 16;
-    g.beginPath();
-    g.moveTo(0, y);
-    g.lineTo(128, y);
-    g.stroke();
-    const off = row % 2 ? 0 : 32;
-    for (let x = off; x < 128; x += 64) {
-      g.beginPath();
-      g.moveTo(x, y);
-      g.lineTo(x, y + 16);
-      g.stroke();
-    }
+const familyLamp = new THREE.PointLight(0xffcb84, 18, 24, 1.3);
+familyLamp.position.set(0.08, 1.35, 0.35);
+familyRoot.add(familyLamp);
+const lanternGroup = new THREE.Group();
+lanternGroup.position.set(0.18, 0.92, 0.34);
+const lanternCore = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffe8a4 }));
+const lanternCage = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.08, 0.22, 6, 1, true), new THREE.MeshStandardMaterial({ color: 0x8a5e2c, metalness: 0.5, roughness: 0.4, wireframe: true }));
+lanternGroup.add(lanternCore, lanternCage);
+lanternGroup.userData.keep = true;
+familyRoot.add(lanternGroup);
+const familyGlow = addGlowDisc(familyRoot, 2.7, 0.03, 0.65);
+
+function earthMat() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const g = c.getContext("2d");
+  g.fillStyle = "#181310";
+  g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 900; i++) {
+    const x = (i * 73 + (i % 7) * 19) % 256, y = (i * 137 + (i % 5) * 23) % 256;
+    g.fillStyle = i % 5 === 0 ? "rgba(86,68,48,0.22)" : i % 2 ? "rgba(38,30,24,0.45)" : "rgba(10,8,10,0.45)";
+    g.fillRect(x, y, 2 + (i % 4), 2 + ((i + 1) % 3));
   }
-  return new THREE.MeshStandardMaterial({ map: canvasTex(canvas), roughness: 0.94, color: 0xffffff });
+  return new THREE.MeshStandardMaterial({ map: canvasTex(c, 8, 8), roughness: 0.98 });
 }
-const mudLit = brickMat(true);
-const mudDark = brickMat(false);
-function house(x, z, lit) {
+function laneMat() {
+  const c = document.createElement("canvas");
+  c.width = 128; c.height = 256;
+  const g = c.getContext("2d");
+  const gr = g.createLinearGradient(0, 0, 128, 0);
+  gr.addColorStop(0, "rgba(58,46,34,0)");
+  gr.addColorStop(0.18, "rgba(82,64,46,0.92)");
+  gr.addColorStop(0.5, "rgba(104,82,58,0.98)");
+  gr.addColorStop(0.82, "rgba(82,64,46,0.92)");
+  gr.addColorStop(1, "rgba(58,46,34,0)");
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 128, 256);
+  for (let i = 0; i < 36; i++) {
+    const sx = 24 + ((i * 37) % 80), sy = (i * 43) % 256;
+    g.fillStyle = i % 2 ? "rgba(136,110,78,0.38)" : "rgba(48,36,24,0.35)";
+    g.beginPath();
+    g.ellipse(sx, sy, 8 + (i % 7), 5 + (i % 4), (i % 3) * 0.4, 0, Math.PI * 2);
+    g.fill();
+  }
+  return new THREE.MeshStandardMaterial({ map: canvasTex(c, 1, 5), roughness: 0.95, transparent: true });
+}
+const groundGeo = new THREE.PlaneGeometry(60, 60, 32, 32);
+groundGeo.rotateX(-Math.PI / 2);
+const gPos = groundGeo.attributes.position;
+for (let i = 0; i < gPos.count; i++) {
+  const x = gPos.getX(i), z = gPos.getZ(i);
+  const edge = Math.min(1, Math.max(0, (Math.abs(x) - 3.8) / 6.5));
+  const h = edge * edge * (0.32 + Math.sin(x * 0.45 + z * 0.35) * 0.24 + Math.cos(z * 0.52) * 0.14);
+  gPos.setY(i, h - 0.02);
+}
+groundGeo.computeVertexNormals();
+const ground = new THREE.Mesh(groundGeo, earthMat());
+scene.add(ground);
+
+const pathGeo = new THREE.PlaneGeometry(4.8, 34, 8, 36);
+pathGeo.rotateX(-Math.PI / 2);
+const pPos = pathGeo.attributes.position;
+for (let i = 0; i < pPos.count; i++) {
+  const z = pPos.getZ(i);
+  pPos.setX(i, pPos.getX(i) + Math.sin((z + 2) * 0.22) * 0.32);
+}
+pathGeo.computeVertexNormals();
+const path = new THREE.Mesh(pathGeo, laneMat());
+path.position.set(0, 0.015, 2.0);
+scene.add(path);
+
+const courtyard = new THREE.Mesh(
+  new THREE.CircleGeometry(4.4, 24),
+  new THREE.MeshStandardMaterial({ color: 0x5c4732, roughness: 0.92 })
+);
+courtyard.rotation.x = -Math.PI / 2;
+courtyard.position.set(-0.2, 0.012, 11.4);
+scene.add(courtyard);
+addGlowDisc(scene, 5.2, 0.02, 0.48).position.set(-0.2, 0.02, 11.4);
+
+function brickMat(lit) {
+  const c = document.createElement("canvas");
+  c.width = 128; c.height = 64;
+  const g = c.getContext("2d");
+  g.fillStyle = lit ? "#9a6d48" : "#1d1614";
+  g.fillRect(0, 0, 128, 64);
+  for (let row = 0; row < 4; row++) {
+    const y = row * 16, off = row % 2 ? 0 : 32;
+    for (let x = off - 32; x < 128; x += 64) {
+      g.fillStyle = lit ? ((row + x) % 3 ? "#8e6240" : "#a87952") : "#161110";
+      g.fillRect(x + 2, y + 2, 60, 12);
+    }
+    g.strokeStyle = lit ? "#4e3320" : "#0b0809";
+    g.lineWidth = 2;
+    g.beginPath(); g.moveTo(0, y); g.lineTo(128, y); g.stroke();
+  }
+  return new THREE.MeshStandardMaterial({ map: canvasTex(c, 2, 1), roughness: 0.94 });
+}
+const mudLit = brickMat(true), mudDark = brickMat(false);
+const beamMat = new THREE.MeshStandardMaterial({ color: 0x4a2c18, roughness: 0.92 });
+const shutterMat = new THREE.MeshStandardMaterial({ color: 0x3b2214, roughness: 0.9 });
+
+function house(x, z, lit, yaw = 0) {
   const g = new THREE.Group();
-  const wall = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.7, 2.1), lit ? mudLit : mudDark);
-  wall.position.y = 0.85;
+  const wallMat = lit ? mudLit : mudDark;
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(2.7, 1.85, 2.2), wallMat);
+  wall.position.y = 0.92;
   g.add(wall);
-  const roof = new THREE.Mesh(
-    new THREE.BoxGeometry(2.95, 0.22, 2.45),
-    new THREE.MeshStandardMaterial({ color: lit ? 0x6a3a28 : 0x120e0c, roughness: 1 })
-  );
-  roof.position.y = 1.78;
-  g.add(roof);
-  const lip = new THREE.Mesh(
-    new THREE.BoxGeometry(3.05, 0.08, 2.55),
-    new THREE.MeshStandardMaterial({ color: lit ? 0xc4a06a : 0x1a1410, roughness: 0.8 })
-  );
-  lip.position.y = 1.92;
-  g.add(lip);
-  const glow = new THREE.MeshBasicMaterial({ color: lit ? 0xffc56a : 0x1a140e });
-  const paneA = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.46), glow);
-  paneA.position.set(-0.5, 1.0, 1.06);
-  const paneB = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.42), glow);
-  paneB.position.set(0.48, 1.05, 1.06);
-  g.add(paneA, paneB);
-  const door = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.42, 0.78),
-    new THREE.MeshBasicMaterial({ color: lit ? 0xffe0a0 : 0x100c0a })
-  );
-  door.position.set(0, 0.4, 1.06);
-  g.add(door);
+  const parapet = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.24, 2.4), wallMat);
+  parapet.position.y = 1.92;
+  g.add(parapet);
+  for (const sx of [-1.22, 1.22]) for (const sz of [-0.98, 0.98]) {
+    const merlon = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.26, 0.32), wallMat);
+    merlon.position.set(sx, 2.12, sz);
+    g.add(merlon);
+  }
+  for (let i = -2; i <= 2; i++) {
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.55, 5), beamMat);
+    beam.rotation.x = Math.PI / 2;
+    beam.position.set(i * 0.5, 1.78, 0);
+    g.add(beam);
+  }
+  const winGlow = new THREE.MeshBasicMaterial({ color: lit ? 0xffcf74 : 0x110c0e });
+  for (const wx of [-0.68, 0.68]) {
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.56, 0.08), shutterMat);
+    frame.position.set(wx, 1.12, -1.1);
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.44), winGlow);
+    pane.rotation.y = Math.PI;
+    pane.position.set(wx, 1.12, -1.145);
+    g.add(frame, pane);
+  }
+  const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.98, 0.1), shutterMat);
+  doorFrame.position.set(0, 0.49, -1.09);
+  const door = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.84), new THREE.MeshBasicMaterial({ color: lit ? 0xffe2a4 : 0x0b080a }));
+  door.rotation.y = Math.PI;
+  door.position.set(0, 0.43, -1.145);
+  g.add(doorFrame, door);
+  addShadowDisc(g, 2.15, 0.02);
   let light = null;
   if (lit) {
-    light = new THREE.PointLight(0xffb45a, 9, 12, 2);
-    light.position.set(0, 1.2, 1.5);
+    light = new THREE.PointLight(0xffb456, 13, 16, 1.6);
+    light.position.set(0, 1.45, -1.65);
     g.add(light);
+    addGlowDisc(g, 2.6, 0.03, 0.72).position.set(0, 0.03, -1.75);
   }
   g.position.set(x, 0, z);
+  g.rotation.y = yaw;
   scene.add(g);
   return light;
 }
-const homeLights = [house(-3.5, 11.6, true), house(2.8, 12.4, true)];
-[[-8.2, 1.5], [7.8, 3.4], [-7.2, 7.6], [8.4, -1.5], [-5.5, -5.5], [6.2, 8.8]].forEach(([x, z]) => house(x, z, false));
-function palm(x, z, h) {
+const homeLights = [house(-3.3, 12.2, true, 0.24), house(2.9, 12.6, true, -0.22)];
+[[-7.8, 1.4, -1.35], [7.8, 3.2, 1.4], [-7.2, 7.6, -1.15], [8.1, -1.8, 1.5], [-6.2, -5.6, -1.2], [6.6, 8.8, 1.18]].forEach(([x, z, r]) => house(x, z, false, r));
+
+const palms = [];
+const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c3c24, roughness: 0.95 });
+const frondMat = new THREE.MeshStandardMaterial({ color: 0x2a6638, roughness: 0.72, side: THREE.DoubleSide });
+function palm(x, z, h, lean) {
   const g = new THREE.Group();
-  const trunk = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.07, 0.13, h, 6),
-    new THREE.MeshStandardMaterial({ color: 0x5a3a24, roughness: 1 })
-  );
-  trunk.position.y = h * 0.48;
-  trunk.rotation.z = 0.12;
-  g.add(trunk);
-  const leaf = new THREE.MeshStandardMaterial({ color: 0x2d6a3c, roughness: 0.75, side: THREE.DoubleSide });
-  for (let i = 0; i < 7; i++) {
-    const pivot = new THREE.Group();
-    pivot.rotation.y = (i / 7) * Math.PI * 2;
-    const frond = new THREE.Mesh(new THREE.ConeGeometry(0.16, 1.25, 5), leaf);
-    frond.geometry.translate(0, 0.62, 0);
-    frond.rotation.z = Math.PI / 2 + 0.45;
-    frond.position.y = h * 0.9;
-    pivot.add(frond);
-    g.add(pivot);
+  let py = 0, px = 0;
+  for (let s = 0; s < 4; s++) {
+    const sh = h / 4, r0 = 0.14 - s * 0.02, r1 = 0.12 - s * 0.02;
+    const seg = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, sh + 0.05, 6), trunkMat);
+    const tilt = lean * (0.1 + s * 0.06);
+    seg.position.set(px + Math.sin(tilt) * sh * 0.5, py + sh * 0.5, 0);
+    seg.rotation.z = -tilt;
+    g.add(seg);
+    px += Math.sin(tilt) * sh;
+    py += sh * 0.96;
   }
+  const crown = new THREE.Group();
+  crown.position.set(px, py, 0);
+  const fronds = [];
+  for (let i = 0; i < 8; i++) {
+    const pivot = new THREE.Group();
+    pivot.rotation.y = (i / 8) * Math.PI * 2 + lean;
+    const f1 = new THREE.Mesh(new THREE.ConeGeometry(0.16, 1.05, 4), frondMat);
+    f1.scale.set(1, 1, 0.28);
+    f1.geometry.translate(0, 0.52, 0);
+    f1.rotation.z = -1.18;
+    const f2 = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.75, 4), frondMat);
+    f2.scale.set(1, 1, 0.25);
+    f2.geometry.translate(0, 0.36, 0);
+    f2.position.set(0.95, 0.38, 0);
+    f2.rotation.z = -2.05;
+    pivot.add(f1, f2);
+    crown.add(pivot);
+    fronds.push(pivot);
+  }
+  g.add(crown);
+  addShadowDisc(g, 0.95, 0.025);
   g.position.set(x, 0, z);
   scene.add(g);
+  palms.push({ fronds, phase: x * 0.7 + z * 0.4 });
 }
-[[-6.4, -1.2, 2.4], [6.8, 1.2, 2.8], [-9, 6.2, 2.2], [9.2, 7.4, 2.6], [-2.8, 8.4, 2.1], [4.2, -2.2, 2.5]].forEach(([x, z, h]) => palm(x, z, h));
+[[-5.6, -1.2, 2.6, 0.6], [6.0, 1.4, 2.9, -0.5], [-7.8, 6.2, 2.4, 0.5], [7.8, 7.2, 2.7, -0.6], [-4.6, 9.6, 2.5, 0.4], [4.6, 9.8, 2.6, -0.4], [4.4, -2.6, 2.6, -0.5]].forEach(([x, z, h, l]) => palm(x, z, h, l));
 
-function earthMat() {
-  const canvas = document.createElement("canvas");
-  canvas.width = 256;
-  canvas.height = 256;
-  const g = canvas.getContext("2d");
-  g.fillStyle = "#14110e";
-  g.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 500; i++) {
-    g.fillStyle = i % 3 ? "#1c1814" : "#0c0b09";
-    g.fillRect((i * 47) % 256, (i * 91) % 256, 5, 3);
-  }
-  g.fillStyle = "#3a3228";
-  g.fillRect(112, 0, 34, 256);
-  const tex = canvasTex(canvas);
-  tex.repeat.set(5, 5);
-  return new THREE.MeshStandardMaterial({ map: tex, roughness: 1 });
+const darkClouds = [];
+for (let i = 0; i < 14; i++) {
+  const side = i % 2 ? 1 : -1;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: darkMistTex, transparent: true, opacity: 0.78, depthWrite: false }));
+  const bx = side * (4.6 + (i % 3) * 1.4), bz = -5 + Math.floor(i / 2) * 2.5;
+  sp.position.set(bx, 1.35 + (i % 3) * 0.35, bz);
+  sp.scale.set(4.6, 2.8, 1);
+  scene.add(sp);
+  darkClouds.push({ sp, bx, bz, phase: i * 0.9 });
 }
-const ground = new THREE.Mesh(new THREE.CircleGeometry(LEVEL.arenaRadius, 28), earthMat());
-ground.rotation.x = -Math.PI / 2;
-ground.position.y = -0.02;
-scene.add(ground);
-const path = new THREE.Mesh(
-  new THREE.PlaneGeometry(3.4, 16),
-  new THREE.MeshStandardMaterial({ color: 0x3a3228, roughness: 1 })
-);
-path.rotation.x = -Math.PI / 2;
-path.position.set(0, 0.01, 4.2);
-scene.add(path);
+
 const pool = new THREE.PointLight(0xffe0b0, 16, 30, 1.2);
 pool.position.set(0, 1.7, 0.2);
 knight.add(pool);
-scene.add(new THREE.HemisphereLight(0x2a241c, 0x0a080c, 0.38));
-scene.add(new THREE.AmbientLight(0x2a241c, 0.32));
+scene.add(new THREE.HemisphereLight(0x322830, 0x0a080c, 0.42));
+scene.add(new THREE.AmbientLight(0x28201c, 0.32));
+
 const motes = [];
-for (let i = 0; i < 16; i++) {
-  const mote = new THREE.Mesh(
-    new THREE.SphereGeometry(0.028, 4, 3),
-    new THREE.MeshBasicMaterial({ color: 0xffe6b0, transparent: true, opacity: 0.5 })
-  );
+for (let i = 0; i < 18; i++) {
+  const mote = new THREE.Mesh(new THREE.SphereGeometry(0.028, 4, 3), new THREE.MeshBasicMaterial({ color: 0xffe6b0, transparent: true, opacity: 0.55 }));
   mote.userData.phase = i * 0.7;
   mote.userData.keep = true;
-  knight.add(mote);
+  (i < 10 ? knight : familyRoot).add(mote);
   motes.push(mote);
 }
 
 const archerMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 0.55 });
 const archer = new THREE.Mesh(new THREE.SphereGeometry(0.48, 8, 6), archerMat);
 archer.scale.set(0.85, 1.45, 0.85);
-const archerRim = new THREE.Mesh(
-  new THREE.TorusGeometry(0.62, 0.045, 6, 20),
-  new THREE.MeshBasicMaterial({ color: 0xff4455, transparent: true, opacity: 0.9 })
-);
+const archerRim = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.05, 6, 20), new THREE.MeshBasicMaterial({ color: 0xff4455, transparent: true, opacity: 0.9 }));
 archerRim.rotation.x = Math.PI / 2;
+archerRim.position.y = -1.1;
 archerRim.visible = false;
 archerRim.userData.keep = true;
 archer.add(archerRim);
+addShadowDisc(archer, 0.55, -1.12);
 archer.visible = false;
 scene.add(archer);
+
 const attackOrigin = new THREE.Vector3();
 const bow = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.045, 4, 10, Math.PI), new THREE.MeshBasicMaterial({ color: 0xd7c4a4 }));
 bow.rotation.z = Math.PI / 2;
@@ -446,90 +515,36 @@ aimGeo.setAttribute("position", new THREE.BufferAttribute(aimPositions, 3));
 const aimLine = new THREE.Line(aimGeo, new THREE.LineBasicMaterial({ color: 0xff2233 }));
 aimLine.visible = false;
 aimLine.frustumCulled = false;
-let arrowsFired = 0;
-let arrowsLanded = 0;
-let arrowsDeflected = 0;
-let archerUp = true;
-let windup = null;
-const windupLog = [];
-const archerLog = [];
-const arrowLog = [];
 
 const wispGeo = new THREE.SphereGeometry(0.48, 8, 6);
-const eyeGeo = new THREE.SphereGeometry(0.05, 6, 5);
-const archerEyes = new THREE.MeshBasicMaterial({ color: 0xe2b15a });
-const archerLeft = new THREE.Mesh(eyeGeo, archerEyes);
-const archerRight = new THREE.Mesh(eyeGeo, archerEyes);
-archerLeft.position.set(-0.16, 0.18, 0.46);
-archerRight.position.set(0.16, 0.18, 0.46);
-archer.add(archerLeft);
-archer.add(archerRight);
-const arrowGeo = new THREE.CylinderGeometry(0.06, 0.06, 1.05, 5);
-const arrowMat = new THREE.MeshBasicMaterial({ color: 0xf0d7a4 });
+const arrowGeo = new THREE.CylinderGeometry(0.055, 0.055, 1.05, 5);
+const arrowMat = new THREE.MeshBasicMaterial({ color: 0xffe09c });
+const sparkGeo = new THREE.SphereGeometry(0.065, 5, 4);
+const dustGeo = new THREE.SphereGeometry(0.08, 5, 4);
 const up = new THREE.Vector3(0, 1, 0);
 const proj = new THREE.Vector3();
 
-const pub = {
-  ready: false, screen: "open", hp: 100, progress: 0, wave: 1, wavesCleared: 0,
-  enemies: [], win: null, slashes: 0
-};
+const pub = { ready: false, screen: "open", hp: 100, progress: 0, wave: 1, wavesCleared: 0, enemies: [], win: null, slashes: 0 };
 window.game = pub;
-let seed = 1;
-let elapsed = 0;
-let hp = 100;
-let progress = 0;
-let yaw = 0;
-let camYaw = 0;
-let velX = 0;
-let velZ = 0;
-let camX = 0;
-let camZ = -11;
-let screen = "open";
-let cineT = 0;
-let wave = 1;
-let waveElapsed = 0;
-let breathLeft = 0;
-let spawned = 0;
-const spawnMarks = [];
-let blocking = false;
-let blockUntil = 0;
-let labelUntil = 0;
-let wavesCleared = 0;
-let shotIn = 2.2;
-let familyScare = 0;
-let nextId = 1;
-const wisps = [];
-const spirits = [];
-const packs = {};
+
+let seed = 1, elapsed = 0, hp = 100, progress = 0, yaw = 0, camYaw = 0, velX = 0, velZ = 0, camX = 0, camZ = -11;
+let screen = "open", cineT = 0, wave = 1, waveElapsed = 0, breathLeft = 0, spawned = 0;
+let blocking = false, blockUntil = 0, labelUntil = 0, wavesCleared = 0, shotIn = 2.2, familyScare = 0, nextId = 1;
+let arrowsFired = 0, arrowsLanded = 0, arrowsDeflected = 0, archerUp = true, windup = null, dustTimer = 0;
+const spawnMarks = [], windupLog = [], archerLog = [], arrowLog = [];
+const wisps = [], spirits = [], arrows = [], swings = [], particles = [], packs = {};
 pub.foes = spirits;
-const arrows = [];
-const swings = [];
 const stick = { id: null, ang: 0, thrust: 0 };
 const shieldIds = new Set();
 const lookPtr = { id: null, pts: [] };
 
-function rand() {
-  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-  return seed / 4294967296;
-}
-function angDiff(a, b) {
-  return Math.atan2(Math.sin(a - b), Math.cos(a - b));
-}
-function smoothstep(edge0, edge1, x) {
-  const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
-  return t * t * (3 - 2 * t);
-}
-function span(t, a, b) {
-  return smoothstep(a, b, t);
-}
-function lerp(a, b, t) { return a + (b - a) * t; }
-function waveBudget() {
-  const base = [2, 3, 4][wave - 1] || 4;
-  return duration <= 12 ? base : base + 3;
-}
-function holdPointer(el, e) {
-  if (e.isTrusted) el.setPointerCapture(e.pointerId);
-}
+const angDiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+const smoothstep = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+const span = (t, a, b) => smoothstep(a, b, t);
+const lerp = (a, b, t) => a + (b - a) * t;
+const waveBudget = () => (duration <= 12 ? [2, 3, 4] : [5, 6, 7])[wave - 1] || 7;
+const holdPointer = (el, e) => { if (e.isTrusted) el.setPointerCapture(e.pointerId); };
+
 function syncHud() {
   familiesBar.set(hp);
   homeBar.set(progress);
@@ -537,70 +552,67 @@ function syncHud() {
   waveLabel.style.opacity = elapsed < labelUntil ? "1" : "0";
 }
 function clearInputs() {
-  stick.id = null;
-  stick.thrust = 0;
-  shieldIds.clear();
-  blocking = false;
-  blockUntil = 0;
-  lookPtr.id = null;
-  lookPtr.pts = [];
+  stick.id = null; stick.thrust = 0; shieldIds.clear(); blocking = false; blockUntil = 0;
+  lookPtr.id = null; lookPtr.pts = [];
   knob.style.transform = "translate(0px, 0px)";
-  shieldBtn.classList.remove("up");
-  swordBtn.classList.remove("on");
-}
-function forwardOf(out) {
-  out.set(Math.sin(yaw), 0, Math.cos(yaw));
-  return out;
+  shieldBtn.classList.remove("up"); swordBtn.classList.remove("on");
 }
 function inFront(pos, reach, arc) {
-  const dx = pos.x - knightPos.x;
-  const dz = pos.z - knightPos.z;
-  if (Math.hypot(dx, dz) > reach) return false;
-  return Math.abs(angDiff(Math.atan2(dx, dz), yaw)) <= arc;
+  const dx = pos.x - knightPos.x, dz = pos.z - knightPos.z;
+  return Math.hypot(dx, dz) <= reach && Math.abs(angDiff(Math.atan2(dx, dz), yaw)) <= arc;
 }
-function blockActive() {
-  return blocking && elapsed < blockUntil;
-}
+const blockActive = () => blocking && elapsed < blockUntil;
 function beginBlock() {
   if (screen !== "fight") return;
   blockUntil = elapsed + armorTier().blockWindowSec;
   blocking = true;
   shieldBtn.classList.add("up");
 }
-function endBlock() {
-  blocking = false;
-  shieldIds.clear();
-  shieldBtn.classList.remove("up");
-}
-function shieldBlocks(pos) {
-  return blockActive() && inFront(pos, SHIELD_REACH, SHIELD_ARC);
-}
+function endBlock() { blocking = false; shieldIds.clear(); shieldBtn.classList.remove("up"); }
+const shieldBlocks = (pos) => blockActive() && inFront(pos, SHIELD_REACH, SHIELD_ARC);
+
 function project(pos) {
   proj.set(pos.x, pos.y, pos.z).project(camera);
-  return {
-    sx: (proj.x * 0.5 + 0.5) * window.innerWidth,
-    sy: (-proj.y * 0.5 + 0.5) * window.innerHeight,
-    behind: proj.z > 1
-  };
+  return { sx: (proj.x * 0.5 + 0.5) * window.innerWidth, sy: (-proj.y * 0.5 + 0.5) * window.innerHeight, behind: proj.z > 1 };
 }
+function spawnBurst(x, y, z, color, count = 7, speed = 3.2, isDust = false) {
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2 + Math.random() * 0.6;
+    const sp = speed * (0.45 + Math.random() * 0.7);
+    const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: isDust ? 0.5 : 0.95 });
+    const mesh = new THREE.Mesh(isDust ? dustGeo : sparkGeo, mat);
+    mesh.position.set(x, y, z);
+    scene.add(mesh);
+    particles.push({
+      mesh, mat, isDust,
+      vx: Math.cos(a) * sp,
+      vy: isDust ? 0.7 + Math.random() * 0.8 : 2.2 + Math.random() * 2.4,
+      vz: Math.sin(a) * sp,
+      life: isDust ? 0.45 : 0.38,
+      maxLife: isDust ? 0.45 : 0.38
+    });
+  }
+}
+function spark(x, y, z) { spawnBurst(x, y, z, 0xffe094, 7, 3.4, false); }
+function dustPuff(x, z, n = 2) { spawnBurst(x, 0.08, z, 0x6b5842, n, 1.0, true); }
+
 function fellInFront() {
   for (const wisp of wisps) {
-    if (!wisp.alive) continue;
-    if (!inFront(wisp.pos, REACH, 1.05)) continue;
+    if (!wisp.alive || !inFront(wisp.pos, REACH, 1.05)) continue;
     wisp.alive = false;
+    spark(wisp.pos.x, 0.9, wisp.pos.z);
   }
   for (const spirit of spirits) {
-    if (!spirit.alive) continue;
-    if (!arcHitsBody(knightPos.x, knightPos.z, yaw, spirit.pos.x, spirit.pos.z, REACH, 0.62, 1.05)) continue;
+    if (!spirit.alive || !arcHitsBody(knightPos.x, knightPos.z, yaw, spirit.pos.x, spirit.pos.z, REACH, 0.62, 1.05)) continue;
     if (spirit.hits == null) spirit.hits = spirit.kind === "sword" ? SWORD_HITS : 1;
     spirit.hits -= 1;
     spark((spirit.pos.x + knightPos.x) / 2, 1.15, (spirit.pos.z + knightPos.z) / 2);
+    dustPuff(spirit.pos.x, spirit.pos.z, 3);
     const away = Math.atan2(spirit.pos.x - knightPos.x, spirit.pos.z - knightPos.z);
-    spirit.pos.x += Math.sin(away) * 0.32;
-    spirit.pos.z += Math.cos(away) * 0.32;
-    spirit.stagger = 0.22;
-    spirit.windup = 0;
-    spirit.swing = 0;
+    spirit.vx = Math.sin(away) * 5.8;
+    spirit.vz = Math.cos(away) * 5.8;
+    spirit.stagger = 0.28;
+    spirit.windup = 0; spirit.swing = 0;
     if (spirit.pips) spirit.pips.children.forEach((pip, i) => { pip.visible = i < spirit.hits; });
     if (spirit.hits <= 0) spirit.alive = false;
   }
@@ -612,27 +624,22 @@ function swordSlash() {
   fellInFront();
   if (archerUp && inFront(archer.position, REACH, 1.05)) {
     archerUp = false;
+    spark(archer.position.x, 1.1, archer.position.z);
     clearWindup();
   }
 }
 function litAmount(pos) {
-  const dx = pos.x - knightPos.x;
-  const dz = pos.z - knightPos.z;
-  const ahead = dx * Math.sin(yaw) + dz * Math.cos(yaw);
-  if (ahead <= 0.05) return 0;
+  const dx = pos.x - knightPos.x, dz = pos.z - knightPos.z;
+  if (dx * Math.sin(yaw) + dz * Math.cos(yaw) <= 0.05) return 0;
   const aim = Math.abs(angDiff(Math.atan2(dx, dz), yaw));
-  const beam = smoothstep(BELT_ANGLE + 0.22, BELT_ANGLE * 0.28, aim);
-  const fall = smoothstep(9.5, 2.2, Math.hypot(dx, dz));
-  return beam * fall;
+  return smoothstep(BELT_ANGLE + 0.22, BELT_ANGLE * 0.28, aim) * smoothstep(9.5, 2.2, Math.hypot(dx, dz));
 }
 function clampKnight() {
   const box = LEVEL.bounds;
   knightPos.x = Math.max(box.minX, Math.min(box.maxX, knightPos.x));
   knightPos.z = Math.max(box.minZ, Math.min(box.maxZ, knightPos.z));
 }
-function familyCenter() {
-  return { x: familyRoot.position.x, z: familyRoot.position.z };
-}
+const familyCenter = () => ({ x: familyRoot.position.x, z: familyRoot.position.z });
 function protectedPoints() {
   familyRoot.updateMatrixWorld();
   return members.map((member) => {
@@ -642,16 +649,12 @@ function protectedPoints() {
   });
 }
 function nearestGuard(pos) {
-  let best = null;
-  let bestD = 1e9;
+  let best = null, bestD = 1e9;
   for (const g of protectedPoints()) {
     const d = Math.hypot(pos.x - g.x, pos.z - g.z) - g.r;
     if (d < bestD) { bestD = d; best = g; }
   }
   return { guard: best, gap: bestD };
-}
-function startle() {
-  familyScare = 1;
 }
 function showLose() {
   if (screen === "lose" || screen === "victory" || screen === "done") return;
@@ -669,31 +672,17 @@ function hurtTarget(name, amount) {
   syncHud();
   if (hp <= 0) showLose();
 }
-function hurt(amount) {
-  hurtTarget("families", amount);
-}
-function waveDirection(w) {
-  const start = LEVEL.waveStartDeg * Math.PI / 180;
-  return start + (w - 1) * LEVEL.waveRotateDeg * Math.PI / 180;
-}
-function targetPoint(name) {
-  const c = familyCenter();
-  return { name: name || "families", x: c.x, z: c.z, y: 0.9, r: 1.15 };
-}
+const hurt = (amount) => hurtTarget("families", amount);
+const waveDirection = (w) => (LEVEL.waveStartDeg + (w - 1) * LEVEL.waveRotateDeg) * Math.PI / 180;
+const targetPoint = (name) => { const c = familyCenter(); return { name: name || "families", x: c.x, z: c.z, y: 0.9, r: 1.15 }; };
+
 function placeArcher(w) {
-  const angle = waveDirection(w);
-  const origin = familyCenter();
-  let dist = LEVEL.archerMinDistance;
-  let x = origin.x;
-  let z = origin.z;
+  const angle = waveDirection(w), origin = familyCenter();
+  let dist = LEVEL.archerMinDistance, x = origin.x, z = origin.z;
   for (let i = 0; i < 10; i++) {
     x = origin.x + Math.sin(angle) * dist;
     z = origin.z + Math.cos(angle) * dist;
-    let clear = true;
-    for (const point of protectedPoints()) {
-      if (Math.hypot(x - point.x, z - point.z) < LEVEL.archerMinDistance - 0.05) clear = false;
-    }
-    if (clear) break;
+    if (protectedPoints().every((p) => Math.hypot(x - p.x, z - p.z) >= LEVEL.archerMinDistance - 0.05)) break;
     dist += 1.2;
   }
   archer.visible = true;
@@ -703,74 +692,37 @@ function placeArcher(w) {
   archer.lookAt(origin.x, 1.15, origin.z);
   archerUp = true;
   clearWindup();
-  archerLog.push({
-    wave: w,
-    x,
-    z,
-    angle: angle * 180 / Math.PI,
-    distFamilies: Math.min(...protectedPoints().map((point) => Math.hypot(x - point.x, z - point.z)))
-  });
+  archerLog.push({ wave: w, x, z, angle: angle * 180 / Math.PI, distFamilies: Math.min(...protectedPoints().map((p) => Math.hypot(x - p.x, z - p.z))) });
 }
 function clearWindup() {
-  windup = null;
-  aimLine.visible = false;
-  archerRim.visible = false;
-  archerMat.emissive.setHex(0x120818);
-  archerMat.emissiveIntensity = 0.55;
+  windup = null; aimLine.visible = false; archerRim.visible = false;
+  archerMat.emissive.setHex(0x120818); archerMat.emissiveIntensity = 0.55;
 }
 function ringRadius() {
-  const box = LEVEL.bounds;
-  const c = familyCenter();
-  const clear = Math.min(
-    c.x - box.minX,
-    box.maxX - c.x,
-    c.z - box.minZ,
-    box.maxZ - c.z
-  ) - 1.4;
-  if (duration <= 12) return Math.min(8.8, clear);
-  return clear;
-}
-function endpointSlot(slot, count) {
-  const order = [];
-  let lo = 0;
-  let hi = count - 1;
-  while (lo <= hi) {
-    order.push(lo);
-    if (hi !== lo) order.push(hi);
-    lo += 1;
-    hi -= 1;
-  }
-  return order[Math.min(slot, order.length - 1)];
+  const box = LEVEL.bounds, c = familyCenter();
+  const clear = Math.min(c.x - box.minX, box.maxX - c.x, c.z - box.minZ, box.maxZ - c.z) - 1.4;
+  return duration <= 12 ? Math.min(8.8, clear) : clear;
 }
 function spawnAngle(slot, count) {
-  const center = waveDirection(wave);
-  const arc = LEVEL.waveArcDeg * Math.PI / 180;
+  const center = waveDirection(wave), arc = LEVEL.waveArcDeg * Math.PI / 180;
   if (count <= 1) return center;
-  const placed = endpointSlot(slot, count);
-  return center - arc / 2 + placed * (arc / (count - 1));
+  const order = [];
+  for (let lo = 0, hi = count - 1; lo <= hi; lo++, hi--) { order.push(lo); if (hi !== lo) order.push(hi); }
+  return center - arc / 2 + order[Math.min(slot, order.length - 1)] * (arc / (count - 1));
 }
 function hushBody(mesh) {
   if (!mesh || mesh.userData.keep) return;
   if (mesh.isMesh && mesh.material && !Array.isArray(mesh.material)) {
-    mesh.material.transparent = true;
-    mesh.material.opacity = 0;
-    mesh.material.colorWrite = false;
-    mesh.material.depthWrite = false;
+    mesh.material.transparent = true; mesh.material.opacity = 0;
+    mesh.material.colorWrite = false; mesh.material.depthWrite = false;
     mesh.material.needsUpdate = true;
   }
   for (const child of mesh.children) hushBody(child);
 }
-function wearGroup(group, gltf, scale, y) {
+function wearGroup(group, gltf, scale) {
   if (!gltf || group.userData.actor) return null;
-  group.traverse((obj) => {
-    if (obj.userData.keep || !obj.isMesh || !obj.material || Array.isArray(obj.material)) return;
-    obj.material.transparent = true;
-    obj.material.opacity = 0;
-    obj.material.colorWrite = false;
-    obj.material.depthWrite = false;
-    obj.material.needsUpdate = true;
-  });
-  const actor = createActor(THREE, gltf, { scale, y: y || 0 });
+  hushBody(group);
+  const actor = createActor(THREE, gltf, { scale, y: 0 });
   group.add(actor.model);
   group.userData.actor = actor;
   return actor;
@@ -783,28 +735,15 @@ function wear(mesh, gltf, scale, drop) {
   actor.model.traverse((obj) => {
     if (!obj.isMesh || !obj.material || Array.isArray(obj.material)) return;
     obj.material = obj.material.clone();
-    if (obj.material.emissive) {
-      obj.material.emissive = new THREE.Color(0x3a2060);
-      obj.material.emissiveIntensity = 0.45;
-    }
+    if (obj.material.emissive) { obj.material.emissive = new THREE.Color(0x4a247a); obj.material.emissiveIntensity = 0.52; }
   });
   mesh.add(actor.model);
   mesh.userData.actor = actor;
   return actor;
 }
-function act(actor, clip, dt) {
-  if (!actor) return;
-  actor.play(clip, 0.12);
-  actor.tick(dt);
-}
+function act(actor, clip, dt) { if (!actor) return; actor.play(clip, 0.12); actor.tick(dt); }
 function fadeActor(actor, u) {
   if (!actor) return;
-  if (!actor.faded) {
-    actor.faded = true;
-    actor.model.traverse((obj) => {
-      if (obj.isMesh && obj.material && !Array.isArray(obj.material)) obj.material = obj.material.clone();
-    });
-  }
   actor.model.traverse((obj) => {
     if (!obj.isMesh || !obj.material || Array.isArray(obj.material)) return;
     obj.material.transparent = true;
@@ -815,135 +754,57 @@ function reap(list, dt) {
   for (let i = list.length - 1; i >= 0; i--) {
     const foe = list[i];
     if (foe.alive) continue;
-    foe.dissolve = (foe.dissolve == null ? 0.6 : foe.dissolve) - dt;
+    foe.dissolve = (foe.dissolve == null ? 0.65 : foe.dissolve) - dt;
+    const u = Math.max(0, foe.dissolve / 0.65);
     const actor = foe.mesh.userData.actor;
     act(actor, "Death_A", dt);
-    fadeActor(actor, Math.max(0, foe.dissolve / 0.6));
-    foe.mesh.position.y = (foe.pos.y || 0) * Math.max(0, foe.dissolve / 0.6);
+    fadeActor(actor, u);
+    foe.mesh.position.y = (foe.pos.y || 0) * (0.25 + 0.75 * u);
+    if (foe.arc) foe.arc.visible = false;
+    if (foe.rim) foe.rim.visible = false;
     if (foe.dissolve > 0) continue;
     scene.remove(foe.mesh);
     list.splice(i, 1);
   }
 }
 function pushOut(pos, other, min) {
-  const dx = pos.x - other.x;
-  const dz = pos.z - other.z;
-  const d = Math.hypot(dx, dz);
+  const dx = pos.x - other.x, dz = pos.z - other.z, d = Math.hypot(dx, dz);
   if (d >= min || d < 0.0001) return;
   const n = (min - d) / d;
-  pos.x += dx * n;
-  pos.z += dz * n;
+  pos.x += dx * n; pos.z += dz * n;
 }
+
 function spawnWisp() {
   if (wisps.filter((w) => w.alive).length >= (duration <= 12 ? 4 : 5)) return;
-  const angle = spawnAngle(spawned, waveBudget());
-  const radius = ringRadius();
-  const origin = familyCenter();
-  const x = origin.x + Math.sin(angle) * radius;
-  const z = origin.z + Math.cos(angle) * radius;
+  const angle = spawnAngle(spawned, waveBudget()), radius = ringRadius(), origin = familyCenter();
+  const x = origin.x + Math.sin(angle) * radius, z = origin.z + Math.cos(angle) * radius;
   const pos = new THREE.Vector3(x, 0.75, z);
   const mat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 0.55 });
   const mesh = new THREE.Mesh(wispGeo, mat);
-  const eyeMat = new THREE.MeshBasicMaterial({ color: 0x4a2c12 });
-  const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
-  const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
-  leftEye.position.set(-0.16, 0.18, 0.46);
-  rightEye.position.set(0.16, 0.18, 0.46);
   mesh.scale.set(0.82, 1.4, 0.82);
-  mesh.add(leftEye); mesh.add(rightEye);
+  addShadowDisc(mesh, 0.36, -0.72);
   mesh.position.copy(pos);
   scene.add(mesh);
-  if (packs.skeleton) wear(mesh, packs.skeleton, 0.46, pos.y);
+  if (packs.skeleton) wear(mesh, packs.skeleton, 0.48, pos.y);
   const id = nextId++;
-  wisps.push({ id, alive: true, pos, mesh, mat, eyeMat, lit: 0, angle });
-  spawnMarks.push({
-    id,
-    kind: "wisp",
-    wave,
-    angle: angle * 180 / Math.PI,
-    center: waveDirection(wave) * 180 / Math.PI,
-    arc: LEVEL.waveArcDeg,
-    x,
-    z
-  });
+  wisps.push({ id, alive: true, pos, mesh, mat, lit: 0, angle });
+  spawnMarks.push({ id, kind: "wisp", wave, angle: angle * 180 / Math.PI, center: waveDirection(wave) * 180 / Math.PI, arc: LEVEL.waveArcDeg, x, z });
   spawned += 1;
 }
-const sparks = [];
-const SWING_ARC = 0.7;
-const SWING_DUR = 0.32;
-function spark(x, y, z) {
-  const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.12, 6, 5), new THREE.MeshBasicMaterial({ color: 0xf2d48a }));
-  mesh.position.set(x, y, z);
-  scene.add(mesh);
-  sparks.push({ mesh, life: 0.35 });
-}
-function weaponMesh(kind) {
-  const g = new THREE.Group();
-  if (kind === "spear") {
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.2, 5), new THREE.MeshBasicMaterial({ color: 0xcbb89a }));
-    shaft.rotation.x = Math.PI / 2;
-    shaft.position.z = 0.62;
-    g.add(shaft);
-    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.34, 6), new THREE.MeshBasicMaterial({ color: 0xf7f1e4 }));
-    tip.rotation.x = Math.PI / 2;
-    tip.position.z = 1.32;
-    g.add(tip);
-  } else if (kind === "club") {
-    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.46, 5), new THREE.MeshBasicMaterial({ color: 0x5c3a24 }));
-    handle.rotation.x = Math.PI / 2;
-    handle.position.z = 0.28;
-    g.add(handle);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 7, 6), new THREE.MeshBasicMaterial({ color: 0x7a4e32 }));
-    head.scale.set(0.85, 0.85, 1.25);
-    head.position.z = 0.66;
-    g.add(head);
-  } else {
-    const grip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.18), new THREE.MeshBasicMaterial({ color: 0x6b442c }));
-    grip.position.z = 0.12;
-    g.add(grip);
-    const cross = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.07, 0.07), new THREE.MeshBasicMaterial({ color: 0xd7b56a }));
-    cross.position.z = 0.24;
-    g.add(cross);
-    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.04, 0.78), new THREE.MeshBasicMaterial({ color: 0xf7f1e4 }));
-    blade.position.z = 0.66;
-    g.add(blade);
-  }
-  g.position.set(0.34, 0.12, 0.2);
-  return g;
-}
-function parrySpirit(spirit) {
-  if (spirit.guarded > 0) return;
-  spirit.guarded = 0.25;
-  const away = Math.atan2(spirit.pos.x - knightPos.x, spirit.pos.z - knightPos.z);
-  spirit.pos.x += Math.sin(away) * 1.15;
-  spirit.pos.z += Math.cos(away) * 1.15;
-  spirit.windup = 0;
-  spirit.swing = 0;
-  spirit.stagger = 0.7;
-      spirit.arc.visible = false;
-      spirit.rim.visible = false;
-      spirit.mat.emissive.setHex(0x120818);
-      spirit.mat.emissiveIntensity = 0.45;
-      spark((spirit.pos.x + knightPos.x) / 2, 1.1, (spirit.pos.z + knightPos.z) / 2);
-}
+
+const SWING_ARC = 0.7, SWING_DUR = 0.32;
 function trySpiritHit(spirit) {
-  const dx = knightPos.x - spirit.pos.x;
-  const dz = knightPos.z - spirit.pos.z;
-  const dist = Math.hypot(dx, dz);
-  const aim = Math.atan2(dx, dz);
+  const dx = knightPos.x - spirit.pos.x, dz = knightPos.z - spirit.pos.z;
+  const dist = Math.hypot(dx, dz), aim = Math.atan2(dx, dz);
   if (dist > spirit.reach || Math.abs(angDiff(spirit.facing, aim)) > SWING_ARC) return;
   if (shieldBlocks(spirit.pos)) {
     spark(knightPos.x, 1.15, knightPos.z);
+    dustPuff(spirit.pos.x, spirit.pos.z, 4);
     const away = Math.atan2(spirit.pos.x - knightPos.x, spirit.pos.z - knightPos.z);
-    spirit.pos.x += Math.sin(away) * LEVEL.spiritPushback;
-    spirit.pos.z += Math.cos(away) * LEVEL.spiritPushback;
-    spirit.windup = 0;
-    spirit.swing = 0;
-    spirit.blocked = true;
-    spirit.arc.visible = false;
-    spirit.rim.visible = false;
-    spirit.mat.emissive.setHex(0x120818);
-    spirit.mat.emissiveIntensity = 0.45;
+    spirit.vx = Math.sin(away) * (LEVEL.spiritPushback * 6.5);
+    spirit.vz = Math.cos(away) * (LEVEL.spiritPushback * 6.5);
+    spirit.windup = 0; spirit.swing = 0; spirit.blocked = true;
+    spirit.arc.visible = false; spirit.rim.visible = false;
     return;
   }
   const before = knightHp.hp;
@@ -951,49 +812,31 @@ function trySpiritHit(spirit) {
   if (knightHp.hp < before) spark(knightPos.x, 1.05, knightPos.z);
 }
 function spawnSpirits() {
-  const count = Math.max(0, LEVEL.meleePerWave);
-  const weapons = LEVEL.meleeWeapons;
-  const origin = familyCenter();
+  const count = Math.max(0, LEVEL.meleePerWave), weapons = LEVEL.meleeWeapons, origin = familyCenter();
   for (let i = 0; i < count; i++) {
     const weapon = weapons[(i + wave - 1) % weapons.length];
-    const angle = spawnAngle(i, count);
-    const radius = 6.2;
-    const x = origin.x + Math.sin(angle) * radius;
-    const z = origin.z + Math.cos(angle) * radius;
+    const angle = spawnAngle(i, count), x = origin.x + Math.sin(angle) * 6.2, z = origin.z + Math.cos(angle) * 6.2;
     const mat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 0.45 });
     const mesh = new THREE.Mesh(wispGeo, mat);
     mesh.scale.set(0.86, 1.42, 0.86);
-    const eyeMat = new THREE.MeshBasicMaterial({ color: 0xe2b15a });
-    const left = new THREE.Mesh(eyeGeo, eyeMat);
-    const right = new THREE.Mesh(eyeGeo, eyeMat);
-    left.position.set(-0.16, 0.18, 0.46);
-    right.position.set(0.16, 0.18, 0.46);
-    mesh.add(left);
-    mesh.add(right);
-    const held = weaponMesh(weapon.kind);
-    mesh.add(held);
-    const arc = new THREE.Mesh(
-      new THREE.TorusGeometry(Math.max(1.2, weapon.reach), 0.08, 4, 20, 1.8),
-      new THREE.MeshBasicMaterial({ color: 0xff4455 })
-    );
+    addShadowDisc(mesh, 0.48, -0.75);
+    const arc = new THREE.Mesh(new THREE.TorusGeometry(Math.max(1.2, weapon.reach), 0.08, 4, 20, 1.8), new THREE.MeshBasicMaterial({ color: 0xff4455, transparent: true, opacity: 0.85 }));
     arc.rotation.x = Math.PI / 2;
-    arc.position.set(0, 0.02, 0.2);
-    arc.visible = false;
-    arc.userData.keep = true;
+    arc.position.set(0, -0.73, 0.2);
+    arc.visible = false; arc.userData.keep = true;
     mesh.add(arc);
     const rimMat = new THREE.MeshBasicMaterial({ color: 0xff4455, transparent: true, opacity: 0.85 });
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.045, 6, 20), rimMat);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.048, 6, 20), rimMat);
     rim.rotation.x = Math.PI / 2;
-    rim.position.y = 0.02;
-    rim.visible = false;
-    rim.userData.keep = true;
+    rim.position.y = -0.73;
+    rim.visible = false; rim.userData.keep = true;
     mesh.add(rim);
     const maxHits = weapon.kind === "sword" ? SWORD_HITS : 1;
     const pips = new THREE.Group();
     if (weapon.kind === "sword") {
       for (let n = 0; n < maxHits; n++) {
         const pip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), new THREE.MeshBasicMaterial({ color: 0xf2d48a }));
-        pip.position.set((n - (maxHits - 1) / 2) * 0.14, 1.2, 0.1);
+        pip.position.set((n - (maxHits - 1) / 2) * 0.14, 1.15, 0.1);
         pips.add(pip);
       }
       pips.userData.keep = true;
@@ -1004,151 +847,88 @@ function spawnSpirits() {
     const facing = Math.atan2(knightPos.x - x, knightPos.z - z);
     mesh.rotation.y = facing;
     scene.add(mesh);
-    if (packs.skeleton) wear(mesh, packs.skeleton, 0.62, pos.y);
-    spirits.push({
-      id: nextId++,
-      kind: weapon.kind,
-      reach: weapon.reach,
-      alive: true,
-      pos,
-      mesh,
-      mat,
-      held,
-      arc,
-      rim,
-      rimMat,
-      facing,
-      windup: 0,
-      swing: 0,
-      stagger: 0,
-      guarded: 0,
-      struck: false,
-      hits: maxHits,
-      pips
-    });
+    if (packs.skeleton) wear(mesh, packs.skeleton, 0.64, pos.y);
+    spirits.push({ id: nextId++, kind: weapon.kind, reach: weapon.reach, alive: true, pos, vx: 0, vz: 0, mesh, mat, arc, rim, rimMat, facing, windup: 0, swing: 0, stagger: 0, struck: false, hits: maxHits, pips });
   }
 }
 function moveSpirits(dt) {
-  const speed = LEVEL.meleeMoveSpeed;
-  for (const spirit of spirits) {
-    if (!spirit.alive) continue;
-    if (spirit.guarded > 0) spirit.guarded = Math.max(0, spirit.guarded - dt);
-    if (spirit.stagger > 0) {
-      spirit.stagger -= dt;
-      spirit.mesh.position.copy(spirit.pos);
-      spirit.mesh.rotation.y = spirit.facing;
-      act(spirit.mesh.userData.actor, "Hit_A", dt);
+  const speed = LEVEL.meleeMoveSpeed, drag = Math.exp(-dt * 8.5);
+  for (const s of spirits) {
+    if (!s.alive) continue;
+    s.pos.x += s.vx * dt; s.pos.z += s.vz * dt;
+    s.vx *= drag; s.vz *= drag;
+    if (s.stagger > 0) {
+      s.stagger -= dt;
+      s.mesh.position.copy(s.pos); s.mesh.rotation.y = s.facing;
+      act(s.mesh.userData.actor, "Hit_A", dt);
       continue;
     }
-    const dx = knightPos.x - spirit.pos.x;
-    const dz = knightPos.z - spirit.pos.z;
-    const dist = Math.hypot(dx, dz) || 1;
-    const busy = spirit.windup > 0 || spirit.swing > 0;
-    if (!busy) spirit.facing = Math.atan2(dx, dz);
-    spirit.mesh.rotation.y = spirit.facing;
-    const walking = !busy && dist > spirit.reach * 0.92;
-    let clip = "Idle_Combat";
-    if (spirit.stagger > 0) clip = "Hit_A";
-    else if (spirit.swing > 0) clip = "1H_Melee_Attack_Slice_Horizontal";
-    else if (walking) clip = "Walking_A";
-    act(spirit.mesh.userData.actor, clip, dt);
-    if (!busy && dist > spirit.reach * 0.92) {
-      spirit.pos.x += (dx / dist) * speed * dt;
-      spirit.pos.z += (dz / dist) * speed * dt;
-    } else if (!busy) {
-      spirit.windup = LEVEL.meleeWindupSec;
-      spirit.struck = false;
+    const dx = knightPos.x - s.pos.x, dz = knightPos.z - s.pos.z, dist = Math.hypot(dx, dz) || 1;
+    const busy = s.windup > 0 || s.swing > 0;
+    if (!busy) s.facing = Math.atan2(dx, dz);
+    s.mesh.rotation.y = s.facing;
+    const walking = !busy && dist > s.reach * 0.92;
+    const clip = s.swing > 0 ? "1H_Melee_Attack_Slice_Horizontal" : s.windup > 0 ? "Taunt" : walking ? "Walking_D_Skeletons" : "Idle_Combat";
+    act(s.mesh.userData.actor, clip, dt);
+    if (walking) { s.pos.x += (dx / dist) * speed * dt; s.pos.z += (dz / dist) * speed * dt; }
+    else if (!busy) { s.windup = LEVEL.meleeWindupSec; s.struck = false; }
+    if (s.windup > 0) {
+      const u = 1 - Math.max(s.windup, 0) / LEVEL.meleeWindupSec;
+      s.windup -= dt;
+      s.arc.visible = true; s.rim.visible = true;
+      s.rimMat.opacity = 0.4 + 0.55 * u;
+      if (s.windup <= 0) { s.windup = 0; s.swing = SWING_DUR; s.struck = false; }
     }
-    if (spirit.windup > 0) {
-      const u = 1 - Math.max(spirit.windup, 0) / LEVEL.meleeWindupSec;
-      spirit.windup -= dt;
-      spirit.held.rotation.y = 0.45 + (-1.2 - 0.45) * u;
-      spirit.arc.visible = true;
-      spirit.rim.visible = true;
-      spirit.rimMat.opacity = 0.4 + 0.5 * u;
-      spirit.mat.emissive.setHex(0x120818);
-      spirit.mat.emissiveIntensity = 0.45;
-      if (spirit.windup <= 0) {
-        spirit.windup = 0;
-        spirit.swing = SWING_DUR;
-        spirit.struck = false;
-      }
-    }
-    if (spirit.swing > 0) {
-      const prev = spirit.swing;
-      spirit.swing -= dt;
-      const u = 1 - Math.max(spirit.swing, 0) / SWING_DUR;
-      spirit.held.rotation.y = -1.2 + 2.35 * u;
-      spirit.arc.visible = true;
+    if (s.swing > 0) {
+      const prev = s.swing;
+      s.swing -= dt;
+      s.arc.visible = true;
       const mid = SWING_DUR * 0.45;
-      if (!spirit.struck && prev > mid && spirit.swing <= mid) {
-        spirit.struck = true;
-        trySpiritHit(spirit);
+      if (!s.struck && prev > mid && s.swing <= mid) { s.struck = true; trySpiritHit(s); }
+      if (s.swing <= 0) {
+        s.swing = 0;
+        s.stagger = s.blocked ? LEVEL.spiritStaggerSec : 0.55;
+        s.blocked = false;
+        s.arc.visible = false; s.rim.visible = false;
       }
-      if (spirit.swing <= 0) {
-        spirit.swing = 0;
-        spirit.stagger = spirit.blocked ? LEVEL.spiritStaggerSec : 0.55;
-        spirit.blocked = false;
-        spirit.arc.visible = false;
-        spirit.rim.visible = false;
-        spirit.mat.emissive.setHex(0x120818);
-        spirit.mat.emissiveIntensity = 0.45;
-        spirit.held.rotation.y = 0.35;
-      }
-    } else if (spirit.windup <= 0) {
-      spirit.arc.visible = false;
-      spirit.rim.visible = false;
-      spirit.held.rotation.y = 0.35;
-      spirit.mat.emissive.setHex(0x120818);
-      spirit.mat.emissiveIntensity = 0.45;
-    }
-    spirit.mesh.position.copy(spirit.pos);
+    } else if (s.windup <= 0) { s.arc.visible = false; s.rim.visible = false; }
+    s.mesh.position.copy(s.pos);
   }
   reap(spirits, dt);
-  for (let i = sparks.length - 1; i >= 0; i--) {
-    sparks[i].life -= dt;
-    const grow = 1 + (0.35 - sparks[i].life) * 4;
-    sparks[i].mesh.scale.setScalar(grow);
-    if (sparks[i].life <= 0) {
-      scene.remove(sparks[i].mesh);
-      sparks.splice(i, 1);
-    }
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.life -= dt;
+    p.vy -= (p.isDust ? 1.5 : 10.5) * dt;
+    p.mesh.position.x += p.vx * dt;
+    p.mesh.position.y = Math.max(0.04, p.mesh.position.y + p.vy * dt);
+    p.mesh.position.z += p.vz * dt;
+    if (p.mesh.position.y <= 0.05 && p.vy < 0) { p.vy *= -0.35; p.vx *= 0.7; p.vz *= 0.7; }
+    const u = Math.max(0, p.life / p.maxLife);
+    p.mat.opacity = u * (p.isDust ? 0.5 : 0.95);
+    p.mesh.scale.setScalar(p.isDust ? 1 + (1 - u) * 1.4 : 0.4 + u * 0.8);
+    if (p.life <= 0) { scene.remove(p.mesh); p.mat.dispose(); particles.splice(i, 1); }
   }
 }
+
 function startWindup() {
   if (!archerUp || windup || screen !== "fight") return;
-  const names = LEVEL.arrowTargets;
-  const name = names[arrowsFired % names.length];
-  const point = targetPoint(name);
-  windup = { left: LEVEL.archerWindupSec, target: name, aim: point, started: elapsed };
+  const name = LEVEL.arrowTargets[arrowsFired % LEVEL.arrowTargets.length];
+  windup = { left: LEVEL.archerWindupSec, target: name, aim: targetPoint(name), started: elapsed };
   windupLog.push({ start: elapsed, release: null, target: name });
-  aimLine.visible = false;
-  archerRim.visible = true;
-  archerMat.emissive.setHex(0x120818);
-  archerMat.emissiveIntensity = 0.55;
+  aimLine.visible = false; archerRim.visible = true;
 }
 function tickWindup(dt) {
   if (!windup) return;
   windup.left -= dt;
-  const from = archer.position;
-  const to = windup.aim;
-  aimPositions[0] = from.x;
-  aimPositions[1] = 1.25;
-  aimPositions[2] = from.z;
-  aimPositions[3] = to.x;
-  aimPositions[4] = to.y;
-  aimPositions[5] = to.z;
+  const from = archer.position, to = windup.aim;
+  aimPositions[0] = from.x; aimPositions[1] = 1.25; aimPositions[2] = from.z;
+  aimPositions[3] = to.x; aimPositions[4] = to.y; aimPositions[5] = to.z;
   aimGeo.attributes.position.needsUpdate = true;
-  if (windup.left > 0) return;
-  releaseArrow();
+  if (windup.left <= 0) releaseArrow();
 }
 function releaseArrow() {
   const shot = windup;
-  windup = null;
-  aimLine.visible = false;
-  archerRim.visible = false;
-  archerMat.emissive.setHex(0x120818);
-  archerMat.emissiveIntensity = 0.55;
+  windup = null; aimLine.visible = false; archerRim.visible = false;
   if (!shot || !archerUp || screen !== "fight") return;
   const entry = windupLog[windupLog.length - 1];
   if (entry && entry.release == null) entry.release = elapsed;
@@ -1163,438 +943,243 @@ function releaseArrow() {
   arrowsFired += 1;
   shotIn = duration <= 12 ? 4.8 : 6.5;
 }
+
 function moveKnight(dt) {
   const speed = 3.08;
-  let tx = 0;
-  let tz = 0;
+  let tx = 0, tz = 0;
   if (stick.thrust > 0) {
-    const screenRight = Math.cos(stick.ang);
-    const screenUp = -Math.sin(stick.ang);
-    const axes = groundAxes();
-    const mx = axes.fx * screenUp + axes.rx * screenRight;
-    const mz = axes.fz * screenUp + axes.rz * screenRight;
-    const along = Math.abs(screenUp);
-    const lateral = Math.abs(screenRight);
-    const speedScale = (along + lateral * 0.75) / (along + lateral || 1);
-    tx = mx * speed * stick.thrust * speedScale;
-    tz = mz * speed * stick.thrust * speedScale;
-    const face = Math.atan2(mx, mz);
-    yaw += angDiff(face, yaw) * (1 - Math.exp(-dt * 5.6));
+    const sr = Math.cos(stick.ang), su = -Math.sin(stick.ang), axes = groundAxes();
+    const mx = axes.fx * su + axes.rx * sr, mz = axes.fz * su + axes.rz * sr;
+    const scale = (Math.abs(su) + Math.abs(sr) * 0.75) / (Math.abs(su) + Math.abs(sr) || 1);
+    tx = mx * speed * stick.thrust * scale;
+    tz = mz * speed * stick.thrust * scale;
+    yaw += angDiff(Math.atan2(mx, mz), yaw) * (1 - Math.exp(-dt * 5.6));
   }
-  const rate = stick.thrust > 0 ? 17.8 : 21;
-  const blend = 1 - Math.exp(-dt * rate);
-  velX += (tx - velX) * blend;
-  velZ += (tz - velZ) * blend;
-  if (stick.thrust <= 0 && velX * velX + velZ * velZ < 0.0004) {
-    velX = 0;
-    velZ = 0;
+  const blend = 1 - Math.exp(-dt * (stick.thrust > 0 ? 17.8 : 21));
+  velX += (tx - velX) * blend; velZ += (tz - velZ) * blend;
+  if (stick.thrust <= 0 && velX * velX + velZ * velZ < 0.0004) { velX = 0; velZ = 0; }
+  knightPos.x += velX * dt; knightPos.z += velZ * dt;
+  if (velX * velX + velZ * velZ > 1.8) {
+    dustTimer -= dt;
+    if (dustTimer <= 0) { dustPuff(knightPos.x, knightPos.z, 1); dustTimer = 0.24; }
   }
-  knightPos.x += velX * dt;
-  knightPos.z += velZ * dt;
-  for (const spirit of spirits) if (spirit.alive) pushOut(knightPos, spirit.pos, 0.95);
-  for (const wisp of wisps) if (wisp.alive) pushOut(knightPos, wisp.pos, 0.82);
-  for (const member of members) {
-    const p = new THREE.Vector3();
-    member.getWorldPosition(p);
-    pushOut(knightPos, p, 0.72);
-  }
+  for (const s of spirits) if (s.alive) pushOut(knightPos, s.pos, 0.95);
+  for (const w of wisps) if (w.alive) pushOut(knightPos, w.pos, 0.82);
+  for (const m of members) { const p = new THREE.Vector3(); m.getWorldPosition(p); pushOut(knightPos, p, 0.72); }
   clampKnight();
 }
 function moveWisps(dt) {
   const speed = duration <= 12 ? 1.25 : 1.35 + wave * 0.12;
-  for (const wisp of wisps) {
-    if (!wisp.alive) continue;
-    const near = nearestGuard(wisp.pos);
-    const tx = near.guard.x - wisp.pos.x;
-    const tz = near.guard.z - wisp.pos.z;
-    const dist = Math.hypot(tx, tz) || 1;
-    if (shieldBlocks(wisp.pos)) {
-      const ax = wisp.pos.x - knightPos.x;
-      const az = wisp.pos.z - knightPos.z;
-      const ad = Math.hypot(ax, az) || 1;
-      wisp.pos.x += (ax / ad) * 3.2 * dt;
-      wisp.pos.z += (az / ad) * 3.2 * dt;
+  for (const w of wisps) {
+    if (!w.alive) continue;
+    const near = nearestGuard(w.pos);
+    const tx = near.guard.x - w.pos.x, tz = near.guard.z - w.pos.z, dist = Math.hypot(tx, tz) || 1;
+    if (shieldBlocks(w.pos)) {
+      const ax = w.pos.x - knightPos.x, az = w.pos.z - knightPos.z, ad = Math.hypot(ax, az) || 1;
+      w.pos.x += (ax / ad) * 3.2 * dt; w.pos.z += (az / ad) * 3.2 * dt;
     } else {
-      wisp.pos.x += (tx / dist) * speed * dt;
-      wisp.pos.z += (tz / dist) * speed * dt;
-      if (near.gap < 0.15) {
-        wisp.alive = false;
-        startle(wisp.pos);
-        hurt(8);
-      }
+      w.pos.x += (tx / dist) * speed * dt; w.pos.z += (tz / dist) * speed * dt;
+      if (near.gap < 0.15) { w.alive = false; familyScare = 1; hurt(8); }
     }
-    wisp.mesh.position.copy(wisp.pos);
-    wisp.mesh.lookAt(knightPos.x, wisp.pos.y, knightPos.z);
-    act(wisp.mesh.userData.actor, "Walking_A", dt);
-    const lit = litAmount(wisp.pos);
-    wisp.lit = lit;
-    wisp.mat.emissiveIntensity = 0.4 + 0.35 * lit;
-    const glow = 0.25 + 0.75 * lit;
-    wisp.eyeMat.color.setRGB(glow, 0.45 * glow, 0.12 * glow);
+    w.mesh.position.copy(w.pos);
+    w.mesh.lookAt(knightPos.x, w.pos.y, knightPos.z);
+    act(w.mesh.userData.actor, "Walking_D_Skeletons", dt);
+    w.lit = litAmount(w.pos);
   }
   reap(wisps, dt);
 }
 function moveArrows(dt) {
   for (let i = arrows.length - 1; i >= 0; i--) {
-    const arrow = arrows[i];
-    arrow.pos.addScaledVector(arrow.vel, dt);
-    arrow.mesh.position.copy(arrow.pos);
-    arrow.mesh.quaternion.setFromUnitVectors(up, arrow.vel.clone().normalize());
-    const blocked = shieldBlocks(arrow.pos);
-    const aim = targetPoint(arrow.target || "families");
-    const hit = Math.hypot(arrow.pos.x - aim.x, arrow.pos.z - aim.z) < aim.r;
-    const far = arrow.pos.length() > LEVEL.arenaRadius + 4;
+    const a = arrows[i];
+    a.pos.addScaledVector(a.vel, dt);
+    a.mesh.position.copy(a.pos);
+    a.mesh.quaternion.setFromUnitVectors(up, a.vel.clone().normalize());
+    const blocked = shieldBlocks(a.pos), aim = targetPoint(a.target || "families");
+    const hit = Math.hypot(a.pos.x - aim.x, a.pos.z - aim.z) < aim.r;
+    const far = a.pos.length() > LEVEL.arenaRadius + 4;
     if (blocked || hit || far) {
       const damage = blocked ? Math.max(0, 4 - armorTier().blockStrength) : (hit ? 4 : 0);
-      if (blocked && damage === 0) arrowsDeflected += 1;
-      if (damage > 0) {
-        arrowsLanded += 1;
-        startle(arrow.pos);
-        hurtTarget(aim.name, damage);
-      }
-      arrowLog.push({
-        target: aim.name,
-        blocked: blocked && damage === 0,
-        damage,
-        families: Math.max(0, Math.round(hp))
-      });
-      scene.remove(arrow.mesh);
+      if (blocked && damage === 0) { arrowsDeflected += 1; spark(a.pos.x, a.pos.y, a.pos.z); }
+      if (damage > 0) { arrowsLanded += 1; familyScare = 1; hurtTarget(aim.name, damage); }
+      arrowLog.push({ target: aim.name, blocked: blocked && damage === 0, damage, families: Math.max(0, Math.round(hp)) });
+      scene.remove(a.mesh);
       arrows.splice(i, 1);
     }
+  }
+}
+
+function stepEnvironment(dt, t) {
+  for (const palm of palms) {
+    palm.fronds.forEach((f, i) => { f.rotation.x = Math.sin(t * 1.35 + palm.phase + i * 0.7) * 0.055; });
+  }
+  for (const c of darkClouds) {
+    const lit = litAmount(c.sp.position);
+    c.sp.position.x = c.bx + Math.sin(t * 0.45 + c.phase) * 0.45 + Math.sign(c.bx) * lit * 1.4;
+    c.sp.position.z = c.bz + Math.cos(t * 0.38 + c.phase) * 0.35;
+    c.sp.material.opacity = 0.78 * (1 - lit * 0.55);
+  }
+  familyLamp.intensity = 17 + Math.sin(t * 6.5) * 1.4 + Math.sin(t * 11.2) * 0.7;
+  lanternGroup.position.y = 0.92 + Math.sin(t * 3.8) * 0.03;
+  familyGlow.material.opacity = 0.58 + Math.sin(t * 6.5) * 0.06;
+  homeLights.forEach((l, i) => { l.intensity = 12.5 + Math.sin(t * 3.6 + i * 1.9) * 1.1; });
+  for (const m of motes) {
+    const p = m.userData.phase;
+    m.position.set(Math.sin(t * 0.75 + p) * 0.55, 0.55 + ((t * 0.25 + p) % 1.4), 0.3 + Math.cos(t * 0.6 + p) * 0.55);
   }
 }
 function idleWorld(dt, now) {
   const t = now * 0.001;
   familyScare = Math.max(0, familyScare - dt * 1.6);
-  const along = Math.min(1, progress / 100);
-  familyRoot.position.z = PATH_START + (HOME_Z - PATH_START) * along - familyScare * 0.18;
-  familyRoot.position.x = Math.sin(t * 1.4) * 0.05;
-  members.forEach((member, i) => {
-    member.rotation.y = Math.sin(t * 0.8 + i) * 0.08;
-    if (member.userData.actor) {
-      member.position.y = 0;
-      act(member.userData.actor, "Walking_A", dt);
-    } else {
-      member.position.y = Math.abs(Math.sin(t * 2.6 + i)) * 0.035;
-    }
+  familyRoot.position.z = PATH_START + (HOME_Z - PATH_START) * Math.min(1, progress / 100) - familyScare * 0.18;
+  familyRoot.position.x = Math.sin(familyRoot.position.z * 0.24) * 0.28;
+  members.forEach((m, i) => {
+    m.rotation.y = Math.sin(t * 0.8 + i) * 0.08;
+    if (m.userData.actor) { m.position.y = 0; act(m.userData.actor, "Walking_A", dt); }
+    else m.position.y = Math.abs(Math.sin(t * 2.6 + i)) * 0.035;
   });
-  const archerActor = archer.userData.actor;
-  if (archerActor) act(archerActor, !archerUp ? "Death_A" : windup ? "Spellcast_Shoot" : "Idle", dt);
-  homeLights.forEach((light, i) => {
-    light.intensity = 7.2 + Math.sin(t * 2.1 + i) * 0.45;
-  });
+  act(archer.userData.actor, !archerUp ? "Death_A" : windup ? "Spellcast_Shoot" : "Idle", dt);
   const home = familyCenter();
   archer.lookAt(home.x, 1.15, home.z);
+  stepEnvironment(dt, t);
 }
+
 function updateFight(dt, now) {
   if (screen !== "fight") return;
   elapsed += dt;
   progress = Math.min(100, (elapsed / duration) * 100);
-  if (breathLeft > 0) {
-    breathLeft -= dt;
-  } else {
+  if (breathLeft > 0) breathLeft -= dt;
+  else {
     waveElapsed += dt;
     const budget = waveBudget();
-    const interval = waveLen / (budget + 0.15);
-    if (spawned < budget && waveElapsed >= spawned * interval) spawnWisp();
+    if (spawned < budget && waveElapsed >= spawned * (waveLen / (budget + 0.15))) spawnWisp();
     if (windup) tickWindup(dt);
-    else {
-      shotIn -= dt;
-      if (shotIn <= 0) startWindup();
-    }
+    else if ((shotIn -= dt) <= 0) startWindup();
     if (waveElapsed >= waveLen) {
       if (wave >= 3) {
-        progress = 100;
-        wavesCleared = 3;
+        progress = 100; wavesCleared = 3;
+        [wisps, spirits, arrows].forEach((list) => { list.forEach((o) => scene.remove(o.mesh)); list.length = 0; });
+        clearWindup(); archer.visible = false;
         pub.win = { hp: Math.max(0, Math.round(hp)), wavesCleared: 3, progress: 100 };
-        screen = "victory";
-        skipBtn.hidden = true;
-        cineT = 0;
-        document.body.className = "cine";
-        clearInputs();
-        endEl.hidden = true;
+        screen = "victory"; skipBtn.hidden = true; cineT = 0;
+        document.body.className = "cine"; clearInputs(); endEl.hidden = true;
         return;
       }
-      wavesCleared = wave;
-      wave += 1;
-      placeArcher(wave);
-      spawnSpirits();
-      breathLeft = breathDur;
-      waveElapsed = 0;
-      spawned = 0;
+      wavesCleared = wave; wave += 1;
+      placeArcher(wave); spawnSpirits();
+      breathLeft = breathDur; waveElapsed = 0; spawned = 0;
       labelUntil = elapsed + breathDur + 0.6;
     }
   }
   if (blocking && elapsed >= blockUntil) endBlock();
-  moveKnight(dt);
-  moveWisps(dt);
-  moveSpirits(dt);
-  moveArrows(dt);
-  idleWorld(dt, now);
+  moveKnight(dt); moveWisps(dt); moveSpirits(dt); moveArrows(dt); idleWorld(dt, now);
   knightHp.tick(dt);
-  for (let i = swings.length - 1; i >= 0; i--) {
-    swings[i].life -= dt;
-    if (swings[i].life <= 0) swings.splice(i, 1);
-  }
+  for (let i = swings.length - 1; i >= 0; i--) if ((swings[i].life -= dt) <= 0) swings.splice(i, 1);
   strikeBuffer.tick(dt);
   swordSwing.tick(dt);
   syncHud();
 }
+
 function resetRound() {
-  for (const wisp of wisps) scene.remove(wisp.mesh);
-  for (const spirit of spirits) scene.remove(spirit.mesh);
-  for (const flare of sparks) scene.remove(flare.mesh);
-  for (const arrow of arrows) scene.remove(arrow.mesh);
-  wisps.length = 0;
-  spirits.length = 0;
-  sparks.length = 0;
-  arrows.length = 0;
-  swings.length = 0;
-  seed = 7;
-  elapsed = 0;
-  hp = 100;
-  progress = 0;
-  yaw = 0;
-  camYaw = 0;
-  velX = 0;
-  velZ = 0;
-  wave = 1;
-  waveElapsed = 0;
-  breathLeft = 0;
-  spawned = 0;
-  wavesCleared = 0;
-  shotIn = 2.4;
-  arrowsFired = 0;
-  arrowsLanded = 0;
-  archerUp = true;
-  spawnMarks.length = 0;
-  windupLog.length = 0;
-  archerLog.length = 0;
-  arrowLog.length = 0;
-  clearWindup();
-  labelUntil = 1.4;
-  familyScare = 0;
-  nextId = 1;
-  pub.win = null;
-  pub.slashes = 0;
+  [wisps, spirits, particles, arrows].forEach((list) => { list.forEach((o) => scene.remove(o.mesh)); list.length = 0; });
+  swings.length = 0; spawnMarks.length = 0; windupLog.length = 0; archerLog.length = 0; arrowLog.length = 0;
+  seed = 7; elapsed = 0; hp = 100; progress = 0; yaw = 0; camYaw = 0; velX = 0; velZ = 0;
+  wave = 1; waveElapsed = 0; breathLeft = 0; spawned = 0; wavesCleared = 0; shotIn = 2.4;
+  arrowsFired = 0; arrowsLanded = 0; arrowsDeflected = 0; archerUp = true;
+  clearWindup(); labelUntil = 1.4; familyScare = 0; nextId = 1;
+  pub.win = null; pub.slashes = 0;
   knightPos.set(1.7, 0, -3.2);
   familyRoot.position.set(0, 0, PATH_START);
-  placeArcher(1);
-  spawnSpirits();
-  knightHp.reset();
-  scene.fog.near = 12;
-  scene.fog.far = 40;
-  screen = "fight";
-  document.body.className = "fight";
-  endEl.hidden = true;
-  retryBtn.hidden = false;
-  clearInputs();
-  syncHud();
+  placeArcher(1); spawnSpirits(); knightHp.reset();
+  scene.fog.near = 12; scene.fog.far = 38;
+  screen = "fight"; document.body.className = "fight";
+  endEl.hidden = true; retryBtn.hidden = false;
+  clearInputs(); syncHud();
 }
+
 function placeCamera(dt) {
   camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 1.55));
-  const back = LEVEL.cameraBack;
-  const height = LEVEL.cameraHeight;
-  const fx = Math.sin(camYaw);
-  const fz = Math.cos(camYaw);
-  const tx = knightPos.x - fx * back;
-  const tz = knightPos.z - fz * back;
+  const fx = Math.sin(camYaw), fz = Math.cos(camYaw);
   const follow = 1 - Math.exp(-dt * 6);
-  camX += (tx - camX) * follow;
-  camZ += (tz - camZ) * follow;
-  camera.position.set(camX, height, camZ);
+  camX += (knightPos.x - fx * LEVEL.cameraBack - camX) * follow;
+  camZ += (knightPos.z - fz * LEVEL.cameraBack - camZ) * follow;
+  camera.position.set(camX, LEVEL.cameraHeight, camZ);
   camera.lookAt(knightPos.x + fx * LEVEL.cameraLookAhead, 0.7, knightPos.z + fz * LEVEL.cameraLookAhead);
 }
 function groundAxes() {
   camera.updateMatrixWorld();
   const e = camera.matrixWorld.elements;
-  let rx = e[0], rz = e[2], fx = -e[8], fz = -e[10];
-  const rl = Math.hypot(rx, rz) || 1;
-  const fl = Math.hypot(fx, fz) || 1;
+  const rx = e[0], rz = e[2], fx = -e[8], fz = -e[10];
+  const rl = Math.hypot(rx, rz) || 1, fl = Math.hypot(fx, fz) || 1;
   return { rx: rx / rl, rz: rz / rl, fx: fx / fl, fz: fz / fl };
 }
 function drawFx() {
   pen.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  pen.lineWidth = 8;
-  pen.lineCap = "round";
-  pen.lineJoin = "round";
-  for (const swing of swings) {
-    pen.strokeStyle = "rgba(244, 236, 214, " + (swing.life / 0.36) + ")";
+  pen.lineWidth = 8; pen.lineCap = "round"; pen.lineJoin = "round";
+  for (const s of swings) {
+    pen.strokeStyle = "rgba(255, 240, 206, " + (s.life / 0.36) + ")";
     pen.beginPath();
     let started = false;
     for (let i = 0; i <= 16; i++) {
       const ang = -0.95 + (1.9 * i) / 16;
-      const p = project({
-        x: swing.x + Math.sin(swing.yaw + ang) * 1.55,
-        y: 1.05,
-        z: swing.z + Math.cos(swing.yaw + ang) * 1.55
-      });
+      const p = project({ x: s.x + Math.sin(s.yaw + ang) * 1.55, y: 1.05, z: s.z + Math.cos(s.yaw + ang) * 1.55 });
       if (p.behind) { started = false; continue; }
-      if (!started) { pen.moveTo(p.sx, p.sy); started = true; }
-      else pen.lineTo(p.sx, p.sy);
+      if (!started) { pen.moveTo(p.sx, p.sy); started = true; } else pen.lineTo(p.sx, p.sy);
     }
     pen.stroke();
   }
 }
-function steerFrom(clientX, clientY) {
-  const r = stickEl.getBoundingClientRect();
-  const dx = clientX - (r.left + r.width / 2);
-  const dy = clientY - (r.top + r.height / 2);
-  const dist = Math.hypot(dx, dy);
-  const max = 36;
-  const dead = 8;
-  const scale = dist > max ? max / dist : 1;
-  knob.style.transform = "translate(" + (dx * scale) + "px, " + (dy * scale) + "px)";
-  if (dist <= dead) { stick.thrust = 0; return; }
-  stick.ang = Math.atan2(dy, dx);
-  const along = Math.min(1, (dist - dead) / (max - dead));
-  stick.thrust = Math.pow(along, 1.35);
-}
-function onStickDown(e) {
-  if (screen !== "fight") return;
-  e.preventDefault();
-  holdPointer(stickEl, e);
-  stick.id = e.pointerId;
-  steerFrom(e.clientX, e.clientY);
-}
-function onStickMove(e) {
-  if (e.pointerId !== stick.id) return;
-  e.preventDefault();
-  steerFrom(e.clientX, e.clientY);
-}
-function onStickUp(e) {
-  if (e.pointerId !== stick.id) return;
-  stick.id = null;
-  stick.thrust = 0;
-  knob.style.transform = "translate(0px, 0px)";
-}
-function onSwordDown(e) {
-  if (screen !== "fight") return;
-  e.preventDefault();
-  holdPointer(swordBtn, e);
-  swordBtn.classList.add("on");
-  strikeBuffer.press();
-}
-function onSwordUp() { swordBtn.classList.remove("on"); }
-function onShieldDown(e) {
-  if (screen !== "fight") return;
-  e.preventDefault();
-  holdPointer(shieldBtn, e);
-  shieldIds.add(e.pointerId);
-  beginBlock();
-}
-function onShieldUp(e) {
-  if (!shieldIds.has(e.pointerId)) return;
-  shieldIds.delete(e.pointerId);
-  shieldBtn.classList.toggle("up", shieldIds.size > 0);
-}
-function onLookDown(e) {
-  if (screen !== "fight" || lookPtr.id !== null) return;
-  e.preventDefault();
-  holdPointer(look, e);
-  lookPtr.id = e.pointerId;
-  lookPtr.pts = [{ x: e.clientX, y: e.clientY }];
-}
-function onLookMove(e) {
-  if (e.pointerId !== lookPtr.id) return;
-  e.preventDefault();
-  const prev = lookPtr.pts[lookPtr.pts.length - 1];
-  if ((e.clientX - prev.x) ** 2 + (e.clientY - prev.y) ** 2 > 36) lookPtr.pts.push({ x: e.clientX, y: e.clientY });
-}
-function onLookUp(e) {
-  if (e.pointerId !== lookPtr.id) return;
-  const prev = lookPtr.pts[lookPtr.pts.length - 1];
-  if ((e.clientX - prev.x) ** 2 + (e.clientY - prev.y) ** 2 > 16) lookPtr.pts.push({ x: e.clientX, y: e.clientY });
-  const a = lookPtr.pts[0];
-  const b = lookPtr.pts[lookPtr.pts.length - 1];
-  if (lookPtr.pts.length >= 2 && Math.hypot(b.x - a.x, b.y - a.y) > 24) strikeBuffer.press();
-  lookPtr.id = null;
-  lookPtr.pts = [];
-}
 
+function steerFrom(cx, cy) {
+  const r = stickEl.getBoundingClientRect();
+  const dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2), dist = Math.hypot(dx, dy);
+  const scale = dist > 36 ? 36 / dist : 1;
+  knob.style.transform = `translate(${dx * scale}px, ${dy * scale}px)`;
+  if (dist <= 8) { stick.thrust = 0; return; }
+  stick.ang = Math.atan2(dy, dx);
+  stick.thrust = Math.pow(Math.min(1, (dist - 8) / 28), 1.35);
+}
 function resize() {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  renderer.setPixelRatio(dpr);
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-  fx.width = Math.round(w * dpr);
-  fx.height = Math.round(h * dpr);
-  pen.setTransform(dpr, 0, 0, dpr, 0, 0);
-  cine.width = Math.round(w * dpr);
-  cine.height = Math.round(h * dpr);
-  c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const w = window.innerWidth, h = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  fx.width = Math.round(w * dpr); fx.height = Math.round(h * dpr); pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cine.width = Math.round(w * dpr); cine.height = Math.round(h * dpr); c2.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 function publish() {
-  pub.ready = true;
-  pub.screen = screen;
-  pub.hp = Math.max(0, Math.round(hp));
+  pub.ready = true; pub.screen = screen; pub.hp = Math.max(0, Math.round(hp));
   pub.progress = Math.max(0, Math.min(100, Math.round(progress)));
-  pub.wave = wave;
-  pub.wavesCleared = wavesCleared;
+  pub.wave = wave; pub.wavesCleared = wavesCleared;
   pub.enemies = wisps.filter((w) => w.alive).map((w) => ({ id: w.id, x: w.pos.x, y: w.pos.y, z: w.pos.z, lit: w.lit }));
-  pub.spirits = spirits.filter((s) => s.alive).map((s) => ({
-    id: s.id, kind: s.kind, x: s.pos.x, z: s.pos.z, windup: s.windup, swing: s.swing, facing: s.facing
-  }));
+  pub.spirits = spirits.filter((s) => s.alive).map((s) => ({ id: s.id, kind: s.kind, x: s.pos.x, z: s.pos.z, windup: s.windup, swing: s.swing, facing: s.facing }));
   pub.arrows = arrows.map((a) => ({ id: a.id, x: a.pos.x, z: a.pos.z, target: a.target }));
-  pub.x = knightPos.x;
-  pub.z = knightPos.z;
-  pub.yaw = yaw;
-  const nx = familyRoot.position.x;
-  const nz = familyRoot.position.z;
-  const box = LEVEL.bounds;
+  pub.x = knightPos.x; pub.z = knightPos.z; pub.yaw = yaw;
+  const nx = familyRoot.position.x, nz = familyRoot.position.z, box = LEVEL.bounds;
   pub.level = {
-    arenaRadius: ground.geometry.parameters.radius,
-    archerMinDistance: LEVEL.archerMinDistance,
-    minX: box.minX,
-    maxX: box.maxX,
-    minZ: box.minZ,
-    maxZ: box.maxZ,
-    familiesX: nx,
-    familiesZ: nz,
-    archerX: archer.position.x,
-    archerZ: archer.position.z,
-    attackX: attackOrigin.x,
-    attackZ: attackOrigin.z,
+    arenaRadius: LEVEL.arenaRadius, archerMinDistance: LEVEL.archerMinDistance,
+    minX: box.minX, maxX: box.maxX, minZ: box.minZ, maxZ: box.maxZ,
+    familiesX: nx, familiesZ: nz, archerX: archer.position.x, archerZ: archer.position.z,
+    attackX: attackOrigin.x, attackZ: attackOrigin.z,
     spawnDistance: Math.hypot(archer.position.x - nx, archer.position.z - nz),
     attackDistance: Math.hypot(attackOrigin.x - nx, attackOrigin.z - nz),
-    arrowsFired,
-    arrowsLanded,
-    arrowsDeflected,
-    archerUp,
+    arrowsFired, arrowsLanded, arrowsDeflected, archerUp,
     cameraBack: Math.hypot(camera.position.x - knightPos.x, camera.position.z - knightPos.z),
-    cameraHeight: camera.position.y,
-    swordRange: LEVEL.swordRange,
-    waveArcDeg: LEVEL.waveArcDeg,
-    waveRotateDeg: LEVEL.waveRotateDeg,
-    archerWindupSec: LEVEL.archerWindupSec,
-    arrowTargets: LEVEL.arrowTargets.slice(),
-    blockWindowSec: armorTier().blockWindowSec,
-    blockStrength: armorTier().blockStrength
+    cameraHeight: camera.position.y, swordRange: LEVEL.swordRange,
+    waveArcDeg: LEVEL.waveArcDeg, waveRotateDeg: LEVEL.waveRotateDeg,
+    archerWindupSec: LEVEL.archerWindupSec, arrowTargets: LEVEL.arrowTargets.slice(),
+    blockWindowSec: armorTier().blockWindowSec, blockStrength: armorTier().blockStrength
   };
-  pub.spawns = spawnMarks.map((mark) => ({
-    id: mark.id, kind: mark.kind, wave: mark.wave, angle: mark.angle, center: mark.center, arc: mark.arc, x: mark.x, z: mark.z
-  }));
-  pub.archerLog = archerLog.map((row) => Object.assign({}, row));
-  pub.windupLog = windupLog.map((row) => Object.assign({}, row));
-  pub.arrowLog = arrowLog.map((row) => Object.assign({}, row));
+  pub.spawns = spawnMarks.map((m) => Object.assign({}, m));
+  pub.archerLog = archerLog.map((r) => Object.assign({}, r));
+  pub.windupLog = windupLog.map((r) => Object.assign({}, r));
+  pub.arrowLog = arrowLog.map((r) => Object.assign({}, r));
   pub.windup = windup ? { target: windup.target, left: windup.left, started: windup.started, aim: aimLine.visible, glow: archerMat.emissive.getHex() } : null;
   pub.blocking = blockActive();
 }
 pub.seek = (x, z) => {
-  const dx = x - knightPos.x;
-  const dz = z - knightPos.z;
-  const dist = Math.hypot(dx, dz);
-  if (dist < 1.7) {
-    stick.thrust = 0;
-    return dist;
-  }
+  const dx = x - knightPos.x, dz = z - knightPos.z, dist = Math.hypot(dx, dz);
+  if (dist < 1.7) { stick.thrust = 0; return dist; }
   const axes = groundAxes();
-  const screenUp = dx * axes.fx + dz * axes.fz;
-  const screenRight = dx * axes.rx + dz * axes.rz;
-  stick.ang = Math.atan2(-screenUp, screenRight);
+  stick.ang = Math.atan2(-(dx * axes.fx + dz * axes.fz), dx * axes.rx + dz * axes.rz);
   stick.thrust = 1;
   return dist;
 };
@@ -1602,12 +1187,9 @@ pub.slash = swordSlash;
 pub.face = (x, z) => { yaw = Math.atan2(x - knightPos.x, z - knightPos.z); };
 pub.chase = (x, z) => {
   if (screen !== "fight") return;
-  const dx = x - knightPos.x;
-  const dz = z - knightPos.z;
-  const d = Math.hypot(dx, dz) || 1;
+  const dx = x - knightPos.x, dz = z - knightPos.z, d = Math.hypot(dx, dz) || 1;
   const step = Math.min(0.45, Math.max(0, d - 1.6));
-  knightPos.x += dx / d * step;
-  knightPos.z += dz / d * step;
+  knightPos.x += dx / d * step; knightPos.z += dz / d * step;
   clampKnight();
 };
 pub.overwhelm = () => hurt(100);
@@ -1615,192 +1197,153 @@ pub.block = beginBlock;
 pub.releaseBlock = endBlock;
 
 function words(cues, t) {
-  if (screen === "done" || screen === "fight" || screen === "lose") {
-    say.style.opacity = "0";
-    return;
-  }
-  let cue = null;
-  for (const c of cues) if (t >= c.at && t < c.at + c.dur) cue = c;
-  if (!cue) {
-    say.style.opacity = "0";
-    lineEl.textContent = "";
-    refEl.textContent = "";
-    say.classList.remove("god");
-    say.classList.remove("big");
-    return;
-  }
+  if (screen === "done" || screen === "fight" || screen === "lose") { say.style.opacity = "0"; return; }
+  const cue = cues.find((c) => t >= c.at && t < c.at + c.dur);
+  if (!cue) { say.style.opacity = "0"; lineEl.textContent = ""; refEl.textContent = ""; say.classList.remove("god", "big"); return; }
   const local = t - cue.at;
-  const fade = Math.min(1, local / 0.35, (cue.dur - local) / 0.4);
-  lineEl.textContent = cue.text;
-  refEl.textContent = cue.ref;
-  say.style.opacity = String(Math.max(0, fade));
-  say.classList.toggle("god", !!cue.god);
-  say.classList.toggle("big", !!cue.big);
+  lineEl.textContent = cue.text; refEl.textContent = cue.ref;
+  say.style.opacity = String(Math.max(0, Math.min(1, local / 0.35, (cue.dur - local) / 0.4)));
+  say.classList.toggle("god", !!cue.god); say.classList.toggle("big", !!cue.big);
 }
+function aim(px, py, pz, lx, ly, lz) { camera.position.set(px, py, pz); camera.lookAt(lx, ly, lz); }
 
-function aim(px, py, pz, lx, ly, lz) {
-  camera.position.set(px, py, pz);
-  camera.lookAt(lx, ly, lz);
-}
-function drawOpen(t) {
+function drawOpen(t, dt) {
   c2.clearRect(0, 0, window.innerWidth, window.innerHeight);
   archer.visible = false;
   const fall = span(t, openCues[1].at - 0.3, openCues[1].at + 1.6);
   scene.fog.near = lerp(22, 11, fall);
-  scene.fog.far = lerp(58, 34, fall);
+  scene.fog.far = lerp(56, 34, fall);
   const glow = span(t, openCues[2].at, openCues[2].at + 1.5);
-  homeLights.forEach((light) => { light.intensity = lerp(1.4, 11, glow); });
+  stepEnvironment(dt, t);
+  homeLights.forEach((l) => { l.intensity = lerp(3.5, 14, glow); });
   const step = span(t, openCues[2].at, openCues[3].at);
-  familyRoot.position.z = lerp(PATH_START, 1.8, step);
-  members.forEach((member) => act(member.userData.actor, step > 0.05 && step < 0.98 ? "Walking_A" : "Idle", 0.016));
-  knightRig.update(0.016, { moving: false, blocking: false, hp: knightHp.hp, downed: false });
-  knight.position.copy(knightPos);
-  knight.rotation.y = 0.4;
-  if (t < openCues[1].at) aim(3.2, 4.8, 10.5, 0, 1.3, 3);
-  else if (t < openCues[2].at) aim(6.2, 2.6, 5.5, 0, 1.1, 0.5);
-  else if (t < openCues[3].at) aim(-2.6, 1.8, 0.1, 0.2, 1.15, 1.6);
-  else aim(3.4, 2.3, -0.8, 1.7, 1.15, -3.2);
+  familyRoot.position.set(0, 0, lerp(PATH_START, 1.8, step));
+  members.forEach((m) => act(m.userData.actor, step > 0.05 && step < 0.98 ? "Walking_A" : "Idle", dt));
+  knight.position.set(1.5, 0, -2.6);
+  knight.rotation.y = 0.35;
+  knightRig.update(dt, { moving: false, blocking: t >= openCues[3].at, hp: knightHp.hp, downed: false });
+  if (t < openCues[1].at) aim(0.5, 3.8, 5.2, -0.1, 1.35, 12.2);
+  else if (t < openCues[2].at) aim(6.0, 2.8, 5.2, 0, 1.1, 0.5);
+  else if (t < openCues[3].at) aim(-2.6, 2.0, -0.2, 0.1, 1.1, 1.6);
+  else aim(3.5, 2.3, -0.3, 1.5, 1.05, -2.6);
   renderer.render(scene, camera);
 }
-function drawVictory(t) {
+function drawVictory(t, dt) {
   c2.clearRect(0, 0, window.innerWidth, window.innerHeight);
   archer.visible = false;
-  const step = span(t, 0.3, 5.2);
-  familyRoot.position.z = lerp(HOME_Z - 2.2, HOME_Z + 0.2, step);
-  members.forEach((member) => act(member.userData.actor, "Walking_A", 0.016));
-  const kneel = t >= KNEEL_AT ? span(t, KNEEL_AT, KNEEL_AT + 1.1) : 0;
-  knightRig.update(0.016, { moving: false, blocking: false, hp: knightHp.hp, downed: kneel > 0.15 });
-  knight.position.copy(knightPos);
-  homeLights.forEach((light) => { light.intensity = 12; });
-  aim(2.4, 2.5, familyRoot.position.z - 3.4, 0.2, 1.2, familyRoot.position.z + 0.4);
+  scene.fog.near = 16; scene.fog.far = 48;
+  stepEnvironment(dt, t + 10);
+  homeLights.forEach((l) => { l.intensity = 15; });
+  const step = span(t, 0.3, 5.4);
+  const fz = lerp(HOME_Z - 2.4, HOME_Z + 0.8, step);
+  familyRoot.position.set(0, 0, fz);
+  const arrived = step >= 0.98;
+  members.forEach((m) => act(m.userData.actor, arrived ? "Cheer" : "Walking_A", dt));
+  knight.position.set(1.55, 0, lerp(HOME_Z - 3.6, HOME_Z - 0.3, step));
+  knight.rotation.y = lerp(0.15, -0.35, span(t, 5.2, 6.4));
+  knightRig.update(dt, { moving: step > 0.04 && !arrived, blocking: arrived && t >= KNEEL_AT, hp: knightHp.hp, downed: false });
+  aim(2.8, 2.5, fz - 4.0, 0.3, 1.15, fz + 0.8);
   renderer.render(scene, camera);
 }
-
 function publishView(dt) {
   knight.position.copy(knightPos);
   knight.rotation.y = yaw;
-  const mt = performance.now() * 0.001;
-  for (const mote of motes) {
-    const p = mote.userData.phase;
-    mote.position.set(Math.sin(mt * 0.7 + p) * 0.35, 0.7 + (p % 3) * 0.28, 0.5 + ((mt * 0.35 + p) % 3.4));
-  }
-  knightRig.update(dt || 0.016, {
-    moving: velX * velX + velZ * velZ > 0.05,
-    blocking: blockActive(),
-    hp: knightHp.hp,
-    downed: screen === "lose"
-  });
+  knightRig.update(dt || 0.016, { moving: velX * velX + velZ * velZ > 0.05, blocking: blockActive(), hp: knightHp.hp, downed: screen === "lose" });
 }
+
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   if (screen === "open") {
     cineT += dt;
-    drawOpen(cineT);
+    drawOpen(cineT, dt);
     words(openCues, cineT);
     if (cineT >= CALL_AT) beginBtn.hidden = false;
     if (cineT >= CALL_AT + AUTO_AFTER) beginFight();
   } else if (screen === "victory") {
     cineT += dt;
-    drawVictory(cineT);
+    drawVictory(cineT, dt);
     words(vicCues, cineT);
     if (cineT >= VIC_END) {
-      screen = "done";
-      document.body.className = "done";
+      screen = "done"; document.body.className = "done";
       endTitle.textContent = "Level complete";
       endCopy.textContent = "Israel had light where they lived.";
-      retryBtn.hidden = true;
-      endEl.hidden = false;
-      say.style.opacity = "0";
+      retryBtn.hidden = true; endEl.hidden = false; say.style.opacity = "0";
     }
   } else if (screen === "done") {
-    drawVictory(VIC_END - 0.2);
+    drawVictory(VIC_END - 0.2, dt);
     say.style.opacity = "0";
-  } else {
-    updateFight(dt, now);
-  }
+  } else updateFight(dt, now);
   if (screen === "fight" || screen === "lose") {
-    publishView(dt);
-    placeCamera(dt);
-    renderer.render(scene, camera);
-    drawFx();
+    publishView(dt); placeCamera(dt); renderer.render(scene, camera); drawFx();
   }
   publish();
   requestAnimationFrame(frame);
 }
 
-stickEl.addEventListener("pointerdown", onStickDown);
-stickEl.addEventListener("pointermove", onStickMove);
-stickEl.addEventListener("pointerup", onStickUp);
-stickEl.addEventListener("pointercancel", onStickUp);
+stickEl.addEventListener("pointerdown", (e) => { if (screen !== "fight") return; e.preventDefault(); holdPointer(stickEl, e); stick.id = e.pointerId; steerFrom(e.clientX, e.clientY); });
+stickEl.addEventListener("pointermove", (e) => { if (e.pointerId !== stick.id) return; e.preventDefault(); steerFrom(e.clientX, e.clientY); });
+const stickUp = (e) => { if (e.pointerId !== stick.id) return; stick.id = null; stick.thrust = 0; knob.style.transform = "translate(0px, 0px)"; };
+stickEl.addEventListener("pointerup", stickUp); stickEl.addEventListener("pointercancel", stickUp);
 bindStrikePress(swordBtn, strikeBuffer, () => screen === "fight");
-swordBtn.addEventListener("pointerdown", onSwordDown);
-swordBtn.addEventListener("pointerup", onSwordUp);
-swordBtn.addEventListener("pointercancel", onSwordUp);
+swordBtn.addEventListener("pointerdown", (e) => { if (screen !== "fight") return; e.preventDefault(); holdPointer(swordBtn, e); swordBtn.classList.add("on"); strikeBuffer.press(); });
+const swordUp = () => swordBtn.classList.remove("on");
+swordBtn.addEventListener("pointerup", swordUp); swordBtn.addEventListener("pointercancel", swordUp);
+shieldBtn.addEventListener("pointerdown", (e) => { if (screen !== "fight") return; e.preventDefault(); holdPointer(shieldBtn, e); shieldIds.add(e.pointerId); beginBlock(); });
+const shieldUp = (e) => { if (!shieldIds.has(e.pointerId)) return; shieldIds.delete(e.pointerId); shieldBtn.classList.toggle("up", shieldIds.size > 0); };
+shieldBtn.addEventListener("pointerup", shieldUp); shieldBtn.addEventListener("pointercancel", shieldUp);
+look.addEventListener("pointerdown", (e) => { if (screen !== "fight" || lookPtr.id !== null) return; e.preventDefault(); holdPointer(look, e); lookPtr.id = e.pointerId; lookPtr.pts = [{ x: e.clientX, y: e.clientY }]; });
+look.addEventListener("pointermove", (e) => { if (e.pointerId !== lookPtr.id) return; e.preventDefault(); const p = lookPtr.pts[lookPtr.pts.length - 1]; if ((e.clientX - p.x) ** 2 + (e.clientY - p.y) ** 2 > 36) lookPtr.pts.push({ x: e.clientX, y: e.clientY }); });
+const lookUp = (e) => {
+  if (e.pointerId !== lookPtr.id) return;
+  const a = lookPtr.pts[0], b = lookPtr.pts[lookPtr.pts.length - 1];
+  if (lookPtr.pts.length >= 2 && Math.hypot(b.x - a.x, b.y - a.y) > 24) strikeBuffer.press();
+  lookPtr.id = null; lookPtr.pts = [];
+};
+look.addEventListener("pointerup", lookUp); look.addEventListener("pointercancel", lookUp);
 window.addEventListener("keydown", (e) => {
   if (screen !== "fight" || e.repeat) return;
-  if (e.key === "j" || e.key === "J") {
-    e.preventDefault();
-    swordBtn.classList.add("on");
-    strikeBuffer.press();
-  } else if (e.key === "k" || e.key === "K") {
-    e.preventDefault();
-    beginBlock();
-  }
+  if (e.key === "j" || e.key === "J") { e.preventDefault(); swordBtn.classList.add("on"); strikeBuffer.press(); }
+  else if (e.key === "k" || e.key === "K") { e.preventDefault(); beginBlock(); }
 });
 window.addEventListener("keyup", (e) => {
   if (e.key === "j" || e.key === "J") swordBtn.classList.remove("on");
   if (e.key === "k" || e.key === "K") endBlock();
 });
-shieldBtn.addEventListener("pointerdown", onShieldDown);
-shieldBtn.addEventListener("pointerup", onShieldUp);
-shieldBtn.addEventListener("pointercancel", onShieldUp);
-look.addEventListener("pointerdown", onLookDown);
-look.addEventListener("pointermove", onLookMove);
-look.addEventListener("pointerup", onLookUp);
-look.addEventListener("pointercancel", onLookUp);
 retryBtn.addEventListener("click", resetRound);
-function beginFight() {
-  if (screen !== "open") return;
-  beginBtn.hidden = true;
-  resetRound();
-}
-skipBtn.addEventListener("click", (e) => {
-  e.preventDefault();
-  beginFight();
-});
-beginBtn.addEventListener("click", (e) => {
-  e.preventDefault();
-  beginFight();
-});
+function beginFight() { if (screen !== "open") return; beginBtn.hidden = true; resetRound(); }
+skipBtn.addEventListener("click", (e) => { e.preventDefault(); beginFight(); });
+beginBtn.addEventListener("click", (e) => { e.preventDefault(); beginFight(); });
 window.addEventListener("resize", resize);
 resize();
+
 async function dressNight() {
-  const keys = ["barbarian", "rogue", "hood", "skeleton", "skeleton-mage", "rockA", "rockC"];
+  const keys = ["barbarian", "rogue", "hood", "skeleton", "skeleton-mage", "rockA", "rockC", "barrel", "torch"];
   const gltf = {};
-  await Promise.all(keys.map(async (key) => { gltf[key] = await loadGltf(PACK[key]); }));
-  [[members[0], "barbarian", 0.56], [members[1], "rogue", 0.52], [members[2], "hood", 0.4]].forEach(([member, key, scale]) => {
-    member.scale.set(1, 1, 1);
-    wearGroup(member, gltf[key], scale, 0);
-  });
-  wear(archer, gltf["skeleton-mage"], 0.66, 1.15);
+  await Promise.all(keys.map(async (k) => { gltf[k] = await loadGltf(PACK[k]); }));
+  [[members[0], "barbarian", 0.56], [members[1], "rogue", 0.52], [members[2], "hood", 0.4]].forEach(([m, k, s]) => { m.scale.set(1, 1, 1); wearGroup(m, gltf[k], s); });
+  wear(archer, gltf["skeleton-mage"], 0.68, 1.15);
   packs.skeleton = gltf.skeleton;
-  for (const spirit of spirits) wear(spirit.mesh, gltf.skeleton, 0.62, spirit.pos.y);
-  for (const wisp of wisps) wear(wisp.mesh, gltf.skeleton, 0.46, wisp.pos.y);
-  [[-5.2, 3.2, "rockA", 3.1], [4.8, 6.4, "rockC", 2.5], [-4.4, 9.5, "rockA", 2.2], [5.5, -4, "rockC", 2.7]].forEach(([x, z, key, scale]) => {
-    const rock = gltf[key].scene.clone(true);
-    rock.position.set(x, 0, z);
-    rock.scale.setScalar(scale);
-    scene.add(rock);
+  for (const s of spirits) wear(s.mesh, gltf.skeleton, 0.64, s.pos.y);
+  for (const w of wisps) wear(w.mesh, gltf.skeleton, 0.48, w.pos.y);
+  [[-4.9, 3.2, "rockA", 3.2], [4.7, 6.2, "rockC", 2.6], [-4.2, 9.2, "rockA", 2.4], [5.2, -3.8, "rockC", 2.8]].forEach(([x, z, k, sc]) => {
+    const r = gltf[k].scene.clone(true); r.position.set(x, 0, z); r.scale.setScalar(sc); scene.add(r);
+  });
+  [[-1.85, 11.2, 0.34], [1.6, 11.5, 0.32], [-4.5, 10.6, 0.3]].forEach(([x, z, sc]) => {
+    const b = gltf.barrel.scene.clone(true); b.position.set(x, 0, z); b.scale.setScalar(sc); scene.add(b);
+  });
+  [[-2.2, 10.8], [1.9, 11.1]].forEach(([x, z]) => {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 1.1, 6), beamMat);
+    post.position.set(x, 0.55, z);
+    const t = gltf.torch.scene.clone(true);
+    t.position.set(x, 1.15, z); t.scale.setScalar(0.8);
+    scene.add(post, t);
   });
 }
 dressNight();
 if (skipOpen) resetRound();
-else {
-  document.body.className = "cine";
-  screen = "open";
-}
+else { document.body.className = "cine"; screen = "open"; }
 requestAnimationFrame(frame);
 </script>
 </body>
