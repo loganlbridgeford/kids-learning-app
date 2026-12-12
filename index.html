@@ -112,6 +112,7 @@
     display: block;
     touch-action: none;
   }
+  #den { pointer-events: none; }
   #controls {
     position: relative;
     z-index: 7;
@@ -336,7 +337,7 @@
     </div>
     <p id="coach" hidden>Press the arrow keys to move.</p>
     <div id="controls" hidden>
-      <p id="hint">Arrow keys move. S strikes. D blocks.</p>
+      <p id="hint">Stick or arrows move. Strike or swipe. Hold Shield.</p>
       <div id="pad">
         <div id="stick" aria-label="Steer the servant">
           <div id="stick-knob"></div>
@@ -1258,6 +1259,10 @@ function onViewMove(e) {
 function onViewUp(e) {
   if (game.screen === "call") beginRise();
   if (!game.slash || game.slash.id !== e.pointerId) return;
+  const pts = game.slash.pts;
+  const a = pts[0];
+  const b = pts[pts.length - 1];
+  if (pts.length >= 2 && Math.hypot(b.x - a.x, b.y - a.y) > 28) strike();
   endSlash();
 }
 
