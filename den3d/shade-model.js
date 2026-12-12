@@ -1,6 +1,6 @@
 import {
   CapsuleGeometry, ConeGeometry, CylinderGeometry, Group, LatheGeometry, MathUtils, SphereGeometry,
-  TorusGeometry, Vector2,
+  Vector2,
 } from "./vendor/three.min.js";
 import { CHAR_SCALE, TAU, addPart, dampAngle, enableShadows, makeMat } from "./rig-utils.js";
 
@@ -13,8 +13,6 @@ function attachWeapon(hand, kind, weaponMat, glowMat) {
   } else if (kind === "club") {
     addPart(hand, new CylinderGeometry(0.035, 0.065, 0.75, 7), weaponMat, [0, 0, 0.25], [Math.PI / 2, 0, 0]);
     addPart(hand, new SphereGeometry(0.12, 8, 6), glowMat, [0, 0, 0.62]);
-  } else if (kind === "archer") {
-    addPart(hand, new TorusGeometry(0.34, 0.024, 6, 16, Math.PI * 1.1), glowMat, [0, 0, 0.12], [0, Math.PI / 2, -Math.PI * 0.55]);
   }
 }
 
@@ -78,7 +76,7 @@ export function createShadePool(scale = CHAR_SCALE) {
       actor.group.visible = false;
       free.push(actor);
     },
-    update(actor, foe, aimAt, fired, dt) {
+    update(actor, foe, aimAt, dt) {
       actor.yaw = dampAngle(actor.yaw, Math.PI / 2 - aimAt, YAW_RATE, dt);
       actor.group.visible = true;
       actor.group.position.set(foe.x, 0, foe.y);
@@ -89,11 +87,7 @@ export function createShadePool(scale = CHAR_SCALE) {
       actor.body.position.y = 0.06 + Math.sin(actor.phase) * 0.04;
       actor.body.rotation.x = MathUtils.clamp(speed * 0.22, 0, 0.25);
 
-      if (actor.kind === "archer") {
-        actor.armR.rotation.set(-1.35, 0.15, 0);
-        actor.armL.rotation.set(-1.3, -0.4, 0);
-        if (fired) actor.body.rotation.x = -0.25;
-      } else if (foe.stagger > 0) {
+      if (foe.stagger > 0) {
         actor.body.rotation.x = -0.35;
         actor.armR.rotation.set(-0.6, 0, -0.5);
         actor.armL.rotation.set(-0.6, 0, 0.5);

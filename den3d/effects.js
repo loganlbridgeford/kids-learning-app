@@ -1,5 +1,5 @@
 import {
-  AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, CircleGeometry, Color, CylinderGeometry,
+  AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, CircleGeometry, Color,
   DoubleSide, Group, MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry, PointLight, Points, PointsMaterial,
   RingGeometry, Vector3,
 } from "./vendor/three.min.js";
@@ -260,10 +260,6 @@ export function createEffects(scene, camera, host, wordLayer, knightActor = null
   let prevSwingResolved = true;
   let prevScore = 0;
 
-  const arrow = new Mesh(new CylinderGeometry(0.02, 0.02, 0.5, 5).rotateX(Math.PI / 2), new MeshBasicMaterial({ color: 0xf0d9a0 }));
-  arrow.visible = false;
-  scene.add(arrow);
-
   const hud = wordLayer.querySelector("#hud");
   const labels = words.map(() => {
     const label = document.createElement("span");
@@ -521,12 +517,6 @@ export function createEffects(scene, camera, host, wordLayer, knightActor = null
       shield.visible = knight.shield;
       shield.position.set(knight.x, 0.04, knight.y);
       shield.rotation.y = -knight.aim;
-
-      arrow.visible = Boolean(w.arrow);
-      if (w.arrow) {
-        arrow.position.set(w.arrow.x, 0.6, w.arrow.y);
-        arrow.rotation.y = Math.atan2(w.arrow.dx, w.arrow.dy);
-      }
 
       const box = host.getBoundingClientRect();
       const top = hud ? Math.max(0, hud.getBoundingClientRect().bottom - box.top) : 0;

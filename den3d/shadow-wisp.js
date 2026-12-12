@@ -19,7 +19,7 @@ const SPAWN_FADE = 0.6;
 const SHADOW_OPACITY = 0.6;
 // At this size the blade tip at contact reaches the knight's collision edge and the widest smoke stays inside
 // SPIRIT.radius, so the game's reach and hit body match the art.
-const SIZE = 1.2;
+export const SHADOW_SIZE = 1.2;
 
 // The turn clips spin Root 90 degrees; strip that track and replay its eased curve onto the actor's yaw instead,
 // so a turn of any size keeps the clip's anticipation and settle without double-rotating the mesh.
@@ -44,7 +44,7 @@ export function createShadowWisps(asset, scene, scale) {
   let tick = 0;
 
   function build() {
-    const { root, materials, baseEmissives } = instantiateModel(asset, { scale: scale * SIZE, cloneMaterials: true, materialOpts: DEFAULT_MAT_OPTS });
+    const { root, materials, baseEmissives } = instantiateModel(asset, { scale: scale * SHADOW_SIZE, cloneMaterials: true, materialOpts: DEFAULT_MAT_OPTS });
     const mats = new Set();
     root.traverse((node) => {
       if (!node.isMesh) return;
@@ -55,7 +55,7 @@ export function createShadowWisps(asset, scene, scale) {
       }
     });
     const shadow = new Mesh(shadowGeo, new MeshBasicMaterial({ map: shadowMap, transparent: true, depthWrite: false }));
-    shadow.position.y = 0.01 / (scale * SIZE);
+    shadow.position.y = 0.01 / (scale * SHADOW_SIZE);
     shadow.renderOrder = -1;
     root.add(shadow);
     scene.add(root);

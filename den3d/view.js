@@ -8,6 +8,7 @@ import { loadModel } from "./model-loader.js";
 import { CHAR_SCALE } from "./rig-utils.js";
 import { ROOM_DEPTH, createRoom } from "./room.js";
 import { createShadePool } from "./shade-model.js";
+import { SHADOW_ARCHER_URL, SHADOW_ARROW_URL, createShadowArchers } from "./shadow-archer.js";
 import { SHADOW_WISP_URL, createShadowWisps, isShadowWisp } from "./shadow-wisp.js";
 
 const PITCH = (45 * Math.PI) / 180;
@@ -28,12 +29,14 @@ export async function createDenView(world, canvas, wordLayer) {
   const { scene } = room;
   const camera = new PerspectiveCamera(FOV, 1, 0.4, 50);
 
-  const [knightAsset, danielAsset, lionAsset, lionessAsset, wispAsset] = await Promise.all([
+  const [knightAsset, danielAsset, lionAsset, lionessAsset, wispAsset, archerAsset, arrowAsset] = await Promise.all([
     loadModel("./assets/den3d/models/knight_v5g.glb"),
     loadModel("./assets/den3d/models/daniel_v5g.glb"),
     loadModel("./assets/den3d/models/lion_v4.glb"),
     loadModel("./assets/den3d/models/lioness_v4.glb"),
     loadModel(SHADOW_WISP_URL),
+    loadModel(SHADOW_ARCHER_URL),
+    loadModel(SHADOW_ARROW_URL),
   ]);
 
   const knight = createGlbKnight(knightAsset, CHAR_SCALE);
@@ -48,13 +51,15 @@ export async function createDenView(world, canvas, wordLayer) {
   const effects = createEffects(scene, camera, canvas, wordLayer, knight);
   const wisps = createShadowWisps(wispAsset, scene, CHAR_SCALE);
   wisps.prewarm(renderer, camera);
+  const archers = createShadowArchers(archerAsset, arrowAsset, scene, CHAR_SCALE);
+  archers.prewarm(renderer, camera);
+  world.archerRig = archers.rig;
 
   const focus = { x: world.knight.x, z: world.knight.y };
   const active = new Map();
   let frame = 0;
   let size = "";
   let distance = 12;
-  let hadArrow = false;
   let hitStop = 0;
 
   function resize() {
@@ -86,7 +91,7 @@ export async function createDenView(world, canvas, wordLayer) {
 
   function stepShades(dt) {
     frame++;
-    const show = (foe, aim, fired) => {
+    const show = (foe) => {
       let actor = active.get(foe);
       if (!actor) {
         actor = shades.take(foe.kind);
@@ -95,13 +100,9 @@ export async function createDenView(world, canvas, wordLayer) {
         active.set(foe, actor);
       }
       actor.seen = frame;
-      shades.update(actor, foe, aim, fired, dt);
+      shades.update(actor, foe, foe.aim, dt);
     };
-    for (const spirit of world.spirits) if (!isShadowWisp(spirit)) show(spirit, spirit.aim, false);
-    const fired = Boolean(world.arrow) && !hadArrow;
-    hadArrow = Boolean(world.arrow);
-    const { archer, daniel: target } = world;
-    if (archer) show(archer, Math.atan2(target.y - archer.y, target.x - archer.x), fired);
+    for (const spirit of world.spirits) if (!isShadowWisp(spirit)) show(spirit);
     for (const [foe, actor] of active) {
       if (actor.seen === frame) continue;
       active.delete(foe);
@@ -120,6 +121,7 @@ export async function createDenView(world, canvas, wordLayer) {
       lions.forEach((lion, i) => lion.update(w.lions[i], animDt));
       stepShades(animDt);
       wisps.update([w.spirits, w.wisps], animDt);
+      archers.update(w.archers, w.arrows, animDt);
     },
   };
 
