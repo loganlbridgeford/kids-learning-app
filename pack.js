@@ -48,8 +48,13 @@ export function createActor(THREE, gltf, options = {}) {
       const once = /Attack|Hit_|Death|gesture|eat|Spellcast/.test(name);
       next.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, once ? 1 : Infinity);
       next.clampWhenFinished = once;
-      next.reset().fadeIn(fade).play();
-      if (prev) prev.fadeOut(fade);
+      if (prev && fade > 0) {
+        next.reset().fadeIn(fade).play();
+        prev.fadeOut(fade);
+      } else {
+        if (prev) prev.stop();
+        next.reset().setEffectiveWeight(1).play();
+      }
       current = name;
       return true;
     },

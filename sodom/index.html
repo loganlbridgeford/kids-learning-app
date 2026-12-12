@@ -31,24 +31,38 @@
   }
   #stick {
     left: 16px; width: 120px; height: 120px; border-radius: 50%;
-    background: rgba(244, 234, 210, 0.16); border: 3px solid #e4d3b4;
+    background: rgba(244, 234, 210, 0.18); border: 3px solid rgba(236, 216, 176, 0.9);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 2px 8px rgba(255, 240, 200, 0.16);
   }
   #knob {
     position: absolute; left: 50%; top: 50%; width: 52px; height: 52px;
-    margin: -26px 0 0 -26px; border-radius: 50%; background: #e4d3b4; pointer-events: none;
+    margin: -26px 0 0 -26px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff4dc, #d9c298);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45); pointer-events: none;
   }
   #shield, #sword {
     width: 92px; height: 92px; border-radius: 50%; color: #fff8ee;
     font: 800 15px system-ui, sans-serif;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48), inset 0 2px 4px rgba(255, 255, 255, 0.25);
+    transition: transform 0.08s ease, background 0.1s ease;
   }
-  #shield { right: 16px; border: 3px solid #c5d4de; background: #3e5c74; }
-  #sword { right: 116px; border: 3px solid #e4d3b4; background: #8d4a32; }
-  #shield.up { background: #6e8ea6; box-shadow: inset 0 0 0 4px #f2d48a; }
-  #sword.on { background: #c4893a; }
+  #shield { right: 16px; border: 3px solid #d4e4ef; background: linear-gradient(180deg, #4b6e8a, #2d465a); }
+  #sword { right: 116px; border: 3px solid #f0dfc0; background: linear-gradient(180deg, #a85b3c, #6e3520); }
+  #shield.up { background: linear-gradient(180deg, #7da2bd, #4a6b84); box-shadow: inset 0 0 0 4px #f2d48a, 0 0 18px rgba(242, 212, 138, 0.55); transform: scale(0.95); }
+  #sword.on { background: linear-gradient(180deg, #dfa048, #a26822); transform: scale(0.94); }
   #hint {
     position: fixed; left: 16px; right: 16px; bottom: 158px; z-index: 6;
-    margin: 0; text-align: center; color: #f6efe2; pointer-events: none;
+    margin: 0; text-align: center; color: #f8f0df; pointer-events: none;
     font: 600 13px/1.25 system-ui, sans-serif;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.7);
+  }
+  @media (max-height: 700px) {
+    #stick, #shield, #sword { bottom: 16px; }
+    #stick { width: 104px; height: 104px; }
+    #knob { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+    #shield, #sword { width: 82px; height: 82px; font-size: 14px; }
+    #sword { right: 106px; }
+    #hint { bottom: 126px; font-size: 12px; }
   }
   #say {
     position: fixed; left: 50%; top: 18%; transform: translate(-50%, 0);
@@ -139,8 +153,8 @@ import { attachShadowMelee } from "../shadow-melee.js";
 import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
 import { mountKnightRig } from "../knight-rig.js";
 import { createActor } from "../pack.js";
-import { sandMaterial } from "../cast.js";
-import { loadPack, graft, place, drive, makeSpiritDress, glow, hideMeshes, pushCircle, pushBox, sinkDead, aimRig, mixKeys, moveRig } from "../stage.js";
+import { stoneMaterial, woodMaterial } from "../cast.js";
+import { loadPack, graft, place, drive, makeSpiritDress, makeWispRig, stepWispRig, createFx, addSkyDome, makeGroundTex, sculptTerrain, makeCampfire, stepCampfire, makeStoneHouse, resolveBodies, pushBox, pushCircle, sinkDead, aimRig, mixKeys, moveRig } from "../stage.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["door"] });
 
@@ -237,9 +251,9 @@ const strikeBuffer = createStrikeBuffer(() => {
 });
 
 
-const stone = new THREE.MeshStandardMaterial({ color: 0x6a5a4a, roughness: 1 });
-const stoneDark = new THREE.MeshStandardMaterial({ color: 0x3e342c, roughness: 1 });
-const wood = new THREE.MeshStandardMaterial({ color: 0x6b3a22, roughness: 0.85 });
+const stone = stoneMaterial(THREE, 0x9c856c);
+const stoneDark = stoneMaterial(THREE, 0x6c5947);
+const wood = woodMaterial(THREE, 0x6f3f22, 1.5);
 const house = new THREE.Group();
 house.position.set(0, 0, 3.2);
 scene.add(house);
@@ -249,18 +263,35 @@ function hbox(w, h, d, x, y, z, mat) {
   house.add(m);
   return m;
 }
-hbox(4.8, 2.35, 2.7, 0, 1.18, 0.55, stone);
-hbox(5.2, 0.28, 3.15, 0, 2.46, 0.5, stoneDark);
-hbox(0.9, 0.7, 0.08, 1.35, 1.45, -0.82, new THREE.MeshBasicMaterial({ color: 0xffb45a }));
-const doorMat = new THREE.MeshStandardMaterial({ color: 0x6b3a22, roughness: 0.75, emissive: 0x3a1c10, emissiveIntensity: 0.35 });
-const doorMesh = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.75, 0.14), doorMat);
-doorMesh.position.set(0, 0.9, -0.84);
+hbox(4.8, 2.55, 2.8, 0, 1.28, 0.55, stone);
+hbox(5.15, 0.28, 3.15, 0, 2.62, 0.55, stoneDark);
+for (let i = -2; i <= 2; i++) hbox(0.55, 0.34, 0.26, i * 1.05, 2.9, -0.88, stoneDark);
+hbox(1.8, 0.16, 0.9, 0, 2.18, -1.12, wood);
+hbox(0.16, 2.1, 0.16, -0.82, 1.05, -1.45, wood);
+hbox(0.16, 2.1, 0.16, 0.82, 1.05, -1.45, wood);
+hbox(1.75, 0.16, 0.58, 0, 0.08, -1.06, stoneDark);
+const winMat = new THREE.MeshBasicMaterial({ color: 0xffd07a });
+for (const wx of [-1.48, 1.48]) {
+  hbox(0.96, 0.8, 0.14, wx, 1.55, -0.85, wood);
+  hbox(0.76, 0.62, 0.12, wx, 1.55, -0.89, winMat);
+  hbox(0.07, 0.64, 0.08, wx, 1.55, -0.92, wood);
+  hbox(0.78, 0.07, 0.08, wx, 1.55, -0.92, wood);
+}
+const porchLight = new THREE.PointLight(0xffb866, 13, 14, 1.7);
+porchLight.position.set(0, 2.05, -1.35);
+house.add(porchLight);
+const lanternBulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffe4a0 }));
+lanternBulb.position.set(0, 1.98, -1.25);
+house.add(lanternBulb);
+const doorMat = new THREE.MeshStandardMaterial({ color: 0x7b4626, roughness: 0.72, emissive: 0x4e2510, emissiveIntensity: 0.45 });
+const doorMesh = new THREE.Mesh(new THREE.BoxGeometry(1.16, 1.85, 0.16), doorMat);
+doorMesh.position.set(0, 0.94, -0.85);
 house.add(doorMesh);
 const door = new THREE.Group();
-door.position.set(0, 0, 2.36);
+door.position.set(0, 0, 2.25);
 scene.add(door);
 const doorHome = door.position.clone();
-const houseBox = { minX: -2.45, maxX: 2.45, minZ: 1.85, maxZ: 4.7 };
+const houseBox = { minX: -2.5, maxX: 2.5, minZ: 1.75, maxZ: 4.75 };
 const family = [];
 const familyHome = [];
 function familyMember(x, z, s, color) {
@@ -291,36 +322,41 @@ familyMember(-0.55, 0.7, 1.05, 0x6e4428);
 familyMember(0.2, 0.85, 0.95, 0xc4a574);
 familyMember(0.75, 0.5, 0.7, 0x8d6a48);
 familyMember(-0.15, 0.35, 0.66, 0xd8c4a0);
-const flames = [];
-function cityFire(x, z) {
-  const light = new THREE.PointLight(0xff7a32, 5.5, 7, 2);
-  light.position.set(x, 0.55, z);
-  scene.add(light);
-  const flame = new THREE.Mesh(new THREE.ConeGeometry(0.36, 1.05, 6), new THREE.MeshBasicMaterial({ color: 0xffb45a }));
-  flame.position.set(x, 0.62, z);
-  scene.add(flame);
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 0.18, 6), wood);
-  base.position.set(x, 0.09, z);
-  scene.add(base);
-  flames.push(flame);
+const campfires = [];
+const fxSys = createFx(THREE, scene);
+const skyDome = addSkyDome(THREE, scene, { top: "#0b0e1e", mid: "#281b28", horizon: "#522b1e", moonColor: 0xffe9c2 });
+for (const [fx, fz] of [[-7.2, 1.8], [7.4, -1.4], [5.8, 6.2], [-6.2, -6.4]]) {
+  const cf = makeCampfire(THREE, fx, fz);
+  scene.add(cf);
+  campfires.push(cf);
+  solid(fx, fz, 0.65);
 }
-cityFire(-7.4, 2.2);
-cityFire(7.6, -1.4);
-cityFire(5.8, 6.2);
-cityFire(-6.2, -6.4);
+const meteors = [];
+const meteorGeo = new THREE.SphereGeometry(0.24, 8, 6);
+const meteorMat = new THREE.MeshBasicMaterial({ color: 0xff9b32 });
 
-const ash = sandMaterial(THREE, true);
-ash.color.setHex(0x9a7d62);
-const ground = new THREE.Mesh(
-  new THREE.CircleGeometry(LEVEL.arenaRadius, 40),
-  ash
-);
-ground.rotation.x = -Math.PI / 2;
+const ground = sculptTerrain(THREE, 56, makeGroundTex(THREE, "#5d4e40", "#685747", "#524438", true), 0.75);
 scene.add(ground);
-scene.add(new THREE.HemisphereLight(0x6a7388, 0x12140c, 0.38));
-scene.add(new THREE.AmbientLight(0x1a2030, 0.18));
-const moon = new THREE.DirectionalLight(0xb7c4de, 0.28);
-moon.position.set(-6, 10, -4);
+scene.fog = new THREE.Fog(0x16121b, 20, 52);
+for (const [hx, hz, hw, hh, hd, col, yaw] of [
+  [-9.8, 6.8, 4.4, 3.8, 3.8, 0x7a654f, 0.35],
+  [9.8, 6.2, 4.6, 4.2, 3.8, 0x725d49, -0.4],
+  [-12.6, 0.2, 4.0, 3.6, 4.4, 0x6e5946, 0.15],
+  [12.6, -1.6, 4.2, 3.8, 4.4, 0x76614c, -0.2],
+  [-10.4, -9.6, 4.6, 4.4, 3.8, 0x685442, 0.55],
+  [10.2, -9.8, 4.6, 4.0, 3.8, 0x735e4a, -0.5]
+]) {
+  const sh = makeStoneHouse(THREE, hw, hh, hd, { color: col, trim: 0x4c3c2e });
+  sh.position.set(hx, 0, hz);
+  sh.rotation.y = yaw;
+  scene.add(sh);
+  solid(hx, hz, Math.max(hw, hd) * 0.45);
+}
+const hemi = new THREE.HemisphereLight(0x98a8cc, 0x3b2a1e, 0.85);
+scene.add(hemi);
+scene.add(new THREE.AmbientLight(0x2a2434, 0.38));
+const moon = new THREE.DirectionalLight(0xd4ddf2, 0.72);
+moon.position.set(-8, 14, -6);
 scene.add(moon);
 
 const archerMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 1 });
@@ -474,11 +510,13 @@ function swordSlash() {
   if (screen !== "fight") return;
   knight.userData.swingingUntil = performance.now() + 480;
   swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36 });
+  fxSys.burst(knightPos.x + Math.sin(yaw) * 1.15, 1.05, knightPos.z + Math.cos(yaw) * 1.15, 0xffe49e, 6, 3.2, -5.5);
   pub.slashes += 1;
   fellInFront();
   melee.cut(inFront);
   if (archerUp && inFront(archer.position, REACH, 1.05)) {
     archerUp = false;
+    fxSys.burst(archer.position.x, 1.1, archer.position.z, 0xd888ff, 12, 3.6, -4.5);
     clearWindup();
   }
 }
@@ -500,12 +538,10 @@ function clampKnight() {
   for (const body of solids) pushCircle(knightPos, body.x, body.z, body.r);
 }
 function shoveSpirits() {
-  for (const spirit of melee.spirits) {
-    if (!spirit.alive) continue;
-    pushBox(spirit.pos, houseBox, 0.2);
-    for (const body of solids) pushCircle(spirit.pos, body.x, body.z, body.r);
-    spirit.mesh.position.copy(spirit.pos);
-  }
+  resolveBodies(knightPos, melee.spirits, solids, [houseBox]);
+  const box = LEVEL.bounds;
+  knightPos.x = Math.max(box.minX, Math.min(box.maxX, knightPos.x));
+  knightPos.z = Math.max(box.minZ, Math.min(box.maxZ, knightPos.z));
 }
 function protectedPoints() {
   return [{ x: door.position.x, z: door.position.z, r: 0.85, kind: "door" }];
@@ -625,19 +661,12 @@ function spawnWisp() {
     x += vx / vd * 0.8;
     z += vz / vd * 0.8;
   }
-  const pos = new THREE.Vector3(x, 0.75, z);
-  const mat = new THREE.MeshStandardMaterial({ color: 0x140e16, emissive: 0x050308, roughness: 1, transparent: true, opacity: 0.16, depthWrite: false });
-  const mesh = new THREE.Mesh(wispGeo, mat);
-  const coreMat = new THREE.MeshStandardMaterial({ color: 0x5c3478, emissive: 0x2a1248, roughness: 0.6, transparent: true, opacity: 0, depthWrite: false });
-  const core = new THREE.Mesh(coreGeo, coreMat);
-  mesh.add(core);
-  const eyeMat = new THREE.MeshBasicMaterial({ color: 0x4a2c12, transparent: true, opacity: 0.35, depthWrite: false });
-  const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
-  const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
-  leftEye.position.set(-0.12, 0.08, 0.32);
-  rightEye.position.set(0.12, 0.08, 0.32);
-  mesh.scale.setScalar(1.3);
-  mesh.add(leftEye); mesh.add(rightEye);
+  const pos = new THREE.Vector3(x, 0.78, z);
+  const mat = new THREE.MeshStandardMaterial({ color: 0x1a1024, emissive: 0x0b0514, roughness: 0.85, transparent: true, opacity: 0.55, side: THREE.DoubleSide });
+  const coreMat = new THREE.MeshStandardMaterial({ color: 0x7b3aa8, emissive: 0x4b1a74, roughness: 0.45, transparent: true, opacity: 0.55 });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: 0xff7a28, transparent: true, opacity: 0.88 });
+  const mesh = makeWispRig(THREE, mat, coreMat, eyeMat);
+  mesh.scale.setScalar(1.05);
   mesh.position.copy(pos);
   scene.add(mesh);
   const id = nextId++;
@@ -754,18 +783,19 @@ function moveWisps(dt) {
       }
     }
     wisp.mesh.position.copy(wisp.pos);
+    stepWispRig(wisp.mesh, elapsed, wisp.id, near.guard.x, near.guard.z);
     const lit = litAmount(wisp.pos);
     wisp.lit = lit;
-    wisp.mat.opacity = 0.14 + 0.86 * lit;
-    wisp.mat.color.setRGB(0.07 + 0.42 * lit, 0.04 + 0.1 * lit, 0.08 + 0.36 * lit);
-    wisp.mat.emissive.setRGB(0.015 + 0.42 * lit, 0.008 + 0.08 * lit, 0.02 + 0.48 * lit);
-    wisp.coreMat.opacity = lit;
-    wisp.coreMat.emissive.setRGB(0.35 * lit, 0.1 * lit, 0.5 * lit);
-    const glow = 0.18 + 0.82 * lit;
+    wisp.mat.opacity = 0.45 + 0.55 * lit;
+    wisp.mat.color.setRGB(0.11 + 0.42 * lit, 0.06 + 0.1 * lit, 0.16 + 0.36 * lit);
+    wisp.mat.emissive.setRGB(0.05 + 0.46 * lit, 0.02 + 0.08 * lit, 0.09 + 0.5 * lit);
+    wisp.coreMat.opacity = 0.4 + 0.6 * lit;
+    wisp.coreMat.emissive.setRGB(0.2 + 0.45 * lit, 0.06 + 0.12 * lit, 0.3 + 0.5 * lit);
+    const glow = 0.45 + 0.55 * lit;
     wisp.eyeMat.color.setRGB(glow, 0.45 * glow, 0.12 * glow);
-    wisp.eyeMat.opacity = 0.28 + 0.72 * lit;
+    wisp.eyeMat.opacity = 0.65 + 0.35 * lit;
   }
-  sinkDead(wisps, dt, scene);
+  sinkDead(wisps, dt, scene, fxSys);
 }
 function moveArrows(dt) {
   for (let i = arrows.length - 1; i >= 0; i--) {
@@ -779,7 +809,10 @@ function moveArrows(dt) {
     const far = arrow.pos.length() > LEVEL.arenaRadius + 4;
     if (blocked || hit || far) {
       const damage = blocked ? Math.max(0, 4 - armorTier().blockStrength) : (hit ? 4 : 0);
-      if (blocked && damage === 0) arrowsDeflected += 1;
+      if (blocked && damage === 0) {
+        arrowsDeflected += 1;
+        fxSys.burst(arrow.pos.x, arrow.pos.y, arrow.pos.z, 0x99d8ff, 8, 3.0, -5);
+      }
       if (damage > 0) {
         arrowsLanded += 1;
         startle(arrow.pos);
@@ -799,9 +832,13 @@ function moveArrows(dt) {
 function idleWorld(dt, now) {
   const t = now * 0.001;
   doorScare = Math.max(0, doorScare - dt * 1.6);
-  doorMesh.position.z = -0.84 + Math.sin(t * 18) * doorScare * 0.04;
-  doorMat.emissiveIntensity = 0.25 + (1 - hp / 100) * 0.8;
-  for (const flame of flames) flame.scale.y = 0.8 + Math.abs(Math.sin(t * 9 + flame.position.x)) * 0.45;
+  doorMesh.position.z = -0.85 + Math.sin(t * 18) * doorScare * 0.04;
+  doorMat.emissiveIntensity = 0.38 + (1 - hp / 100) * 0.85;
+  for (const cf of campfires) stepCampfire(cf, t, fxSys);
+  fxSys.tick(dt);
+  if (velX * velX + velZ * velZ > 0.35 && Math.random() < 0.22) {
+    fxSys.burst(knightPos.x, 0.08, knightPos.z, 0xb89d7c, 1, 0.65, -2.5);
+  }
   family.forEach((person, i) => {
     drive(person.userData.actor, i === 0 && doorScare > 0.2 ? "Hit_A" : "Idle", dt, 0.14);
   });
@@ -809,6 +846,7 @@ function idleWorld(dt, now) {
   if (raider) {
     archer.visible = false;
     bow.visible = false;
+    raider.model.visible = archerUp;
     raider.model.position.set(archer.position.x, 0, archer.position.z);
     raider.model.rotation.y = Math.atan2(door.position.x - archer.position.x, door.position.z - archer.position.z);
     drive(raider, windup ? "1H_Ranged_Aiming" : "Idle", dt, 0.12);
@@ -847,6 +885,14 @@ function updateFight(dt, now) {
         progress = 100;
         wavesCleared = 3;
         pub.win = { hp: Math.max(0, Math.round(hp)), wavesCleared: 3, progress: 100 };
+        for (const wisp of wisps) scene.remove(wisp.mesh);
+        for (const arrow of arrows) scene.remove(arrow.mesh);
+        wisps.length = 0;
+        arrows.length = 0;
+        swings.length = 0;
+        melee.clear();
+        clearWindup();
+        pen.clearRect(0, 0, fx.width, fx.height);
         screen = "victory";
         skipBtn.hidden = true;
         cineT = 0;
@@ -1184,53 +1230,54 @@ function publishView(dt) {
 }
 let last = performance.now();
 const storyCam = [
-  [0, 0.2, 4.4, -2.8, 0, 1.3, 2.2],
-  [8, -2.6, 3.8, -0.6, -0.2, 1.2, 2.4],
-  [16, 2.2, 5.1, -4.6, 0.2, 1.5, 2.6],
-  [26, 0.3, 3.1, -6.2, 0, 1.2, 0.8],
-  [36, 0, 2.8, -6.4, 0, 1.25, -1.2]
+  [0, 3.2, 3.5, -3.4, 0, 1.35, 1.1],
+  [8, -3.2, 3.5, -2.4, -0.2, 1.3, 2.0],
+  [16, 2.6, 4.8, -5.0, 0.2, 1.5, 2.2],
+  [25, 0.4, 3.0, -6.6, 0, 1.2, 0.4],
+  [36, 0, 2.8, -6.5, 0, 1.25, -1.2]
 ];
 const vicCam = [
-  [0, 0.5, 4.8, -1.2, 0, 1.4, 2.8],
-  [10, -1.4, 3.6, -5.4, -0.6, 1.15, -2.2],
-  [18, 2.4, 3.3, -3.6, 1.5, 1.5, -2.1],
-  [30, 0.2, 3.2, -7.2, 0, 1.1, -3.4]
+  [0, 0.6, 4.6, -3.2, 0, 1.4, 2.4],
+  [10, -1.8, 3.6, -6.2, -0.4, 1.2, -2.0],
+  [18, 3.2, 3.8, -5.4, 1.0, 1.6, 1.2],
+  [26, 2.2, 2.9, -4.8, 1.4, 1.3, -2.0],
+  [31, 0.2, 3.0, -7.8, 0, 1.15, -4.0]
 ];
 function familyPath(i, victory) {
-  const gate = [[0.15, 0.35], [0.35, 3.6], [-0.45, 3.7], [0.7, 3.45]][i];
-  const door = [[0, 2.35], [0.25, 3.35], [-0.4, 3.5], [0.55, 3.3]][i];
-  const out = [[-1.2, -6.2], [1.55, -2.15], [-0.4, -5.2], [0.5, -4.6]][i];
+  const gate = [[0.15, 0.55], [0.55, 1.45], [-0.55, 1.4], [1.0, 1.35]][i];
+  const doorAt = [[-0.25, 1.9], [0.35, 1.95], [-0.7, 1.85], [0.85, 1.85]][i];
+  const out = [[-1.1, -6.0], [1.55, -2.15], [-0.35, -5.2], [0.45, -4.6]][i];
   const yaw = Math.PI;
   if (!victory) {
     return [
-      [0, gate[0], gate[1], yaw, i === 0 ? "Sit_Floor_Idle" : "Idle"],
-      [7, (gate[0] + door[0]) * 0.5, (gate[1] + door[1]) * 0.5, yaw, "Walking_A"],
-      [14, door[0], door[1], yaw, "Idle"],
-      [40, door[0], door[1], yaw, "Idle"]
+      [0, gate[0], gate[1], yaw, "Idle"],
+      [7, (gate[0] + doorAt[0]) * 0.5, (gate[1] + doorAt[1]) * 0.5, yaw, "Walking_A"],
+      [14, doorAt[0], doorAt[1], yaw, "Idle"],
+      [40, doorAt[0], doorAt[1], yaw, "Idle"]
     ];
   }
   const clip = i === 1 ? "Walking_A" : "Running_A";
   return [
-    [0, door[0], door[1], yaw, "Walking_A"],
-    [8, (door[0] + out[0]) * 0.45, (door[1] + out[1]) * 0.45, yaw, clip],
-    [16, out[0], out[1], i === 1 ? 0.4 : yaw, i === 1 ? "Idle" : "Walking_A"],
-    [32, out[0], out[1], i === 1 ? 0.2 : yaw, "Idle"]
+    [0, doorAt[0], doorAt[1], yaw, "Walking_A"],
+    [8, (doorAt[0] + out[0]) * 0.45, (doorAt[1] + out[1]) * 0.45, yaw, clip],
+    [16, out[0], out[1], i === 1 ? 0.35 : yaw, i === 1 ? "Idle" : "Walking_A"],
+    [32, out[0], out[1], i === 1 ? 0.15 : yaw, "Idle"]
   ];
 }
 function angelPath(i, victory) {
-  const start = i === 0 ? [-4.2, 5.4] : [3.8, 6.2];
-  const house = i === 0 ? [-0.7, 2.45] : [0.75, 2.55];
-  const away = i === 0 ? [-1.8, -5.4] : [0.2, -5.8];
+  const start = i === 0 ? [-3.4, -2.6] : [3.2, -2.2];
+  const houseAt = i === 0 ? [-1.05, 1.3] : [1.1, 1.35];
+  const away = i === 0 ? [-1.8, -5.5] : [0.2, -5.9];
   if (!victory) {
     return [
-      [0, start[0], start[1], Math.PI, "Walking_A"],
-      [8, house[0], house[1], Math.PI, "Walking_A"],
-      [14, house[0], house[1], Math.PI, "Idle"],
-      [40, house[0], house[1], Math.PI, "Spellcasting"]
+      [0, start[0], start[1], 0.25 * (i ? -1 : 1), "Walking_A"],
+      [8, houseAt[0], houseAt[1], 0, "Walking_A"],
+      [14, houseAt[0], houseAt[1], Math.PI, "Idle"],
+      [40, houseAt[0], houseAt[1], Math.PI, "Idle"]
     ];
   }
   return [
-    [0, house[0], house[1], Math.PI, "Walking_A"],
+    [0, houseAt[0], houseAt[1], Math.PI, "Walking_A"],
     [12, away[0], away[1], Math.PI, "Walking_A"],
     [28, away[0], away[1], Math.PI, "Idle"]
   ];
@@ -1249,6 +1296,10 @@ const knightVic = [
 function clearCine() {
   c2.clearRect(0, 0, cine.width, cine.height);
 }
+function clearMeteors() {
+  for (const m of meteors) scene.remove(m.mesh);
+  meteors.length = 0;
+}
 function parkStory() {
   family.forEach((person, i) => {
     house.attach(person);
@@ -1258,10 +1309,19 @@ function parkStory() {
   });
   lifted = false;
   angels.forEach((angel) => { angel.visible = false; });
-  if (salt) salt.scale.y = 0.04;
+  if (salt) salt.visible = false;
+  clearMeteors();
+  skyDome.setMood("#0b0e1e", "#281b28", "#522b1e", 0.85);
+  hemi.intensity = 0.85;
+  moon.intensity = 0.72;
 }
 function renderStory(t, victory, dt) {
   clearCine();
+  pen.clearRect(0, 0, fx.width, fx.height);
+  if (archer.userData.actor) archer.userData.actor.model.visible = false;
+  archer.visible = false;
+  bow.visible = false;
+  aimLine.visible = false;
   if (!lifted) {
     family.forEach((person) => scene.attach(person));
     lifted = true;
@@ -1278,13 +1338,38 @@ function renderStory(t, victory, dt) {
     hp: knightHp.hp,
     downed: false
   });
-  if (salt) {
-    const rise = victory ? Math.min(1, Math.max(0, (t - 17.2) / 3.2)) : 0;
-    salt.scale.y = 0.04 + rise * 2.6;
-    if (rise > 0.45) family[1].visible = false;
+  if (victory) {
+    if (t < 4.5) skyDome.setMood("#1f2848", "#684f48", "#c2844c", 0.35);
+    else if (t < 17) skyDome.setMood("#385888", "#d68b52", "#f6d48e", 0.05);
+    else skyDome.setMood("#442022", "#b84d24", "#ffaa44", 0);
+    hemi.intensity = 1.15;
+    moon.intensity = 1.05;
+    if (t >= 16.5 && t <= 26 && Math.random() < 0.32) {
+      const mesh = new THREE.Mesh(meteorGeo, meteorMat);
+      mesh.position.set(-7 + Math.random() * 14, 12 + Math.random() * 5, 2 + Math.random() * 9);
+      scene.add(mesh);
+      meteors.push({ mesh, vx: (Math.random() - 0.5) * 1.8, vy: -9.5 - Math.random() * 4, vz: (Math.random() - 0.5) * 1.5 });
+    }
+    for (let i = meteors.length - 1; i >= 0; i--) {
+      const m = meteors[i];
+      m.mesh.position.x += m.vx * dt;
+      m.mesh.position.y += m.vy * dt;
+      m.mesh.position.z += m.vz * dt;
+      if (m.mesh.position.y <= 0.2) {
+        fxSys.burst(m.mesh.position.x, 0.3, m.mesh.position.z, 0xff8828, 8, 3.8, -6);
+        scene.remove(m.mesh);
+        meteors.splice(i, 1);
+      }
+    }
   }
-  const flick = 0.8 + Math.abs(Math.sin(t * 9));
-  for (const flame of flames) flame.scale.y = flick;
+  if (salt) {
+    const rise = victory ? Math.min(1, Math.max(0, (t - 21.8) / 2.2)) : 0;
+    salt.visible = rise > 0.02;
+    salt.scale.set(0.95, 0.1 + rise * 1.25, 0.95);
+    if (rise > 0.4) family[1].visible = false;
+  }
+  for (const cf of campfires) stepCampfire(cf, t, fxSys);
+  fxSys.tick(dt);
   renderer.render(scene, camera);
 }
 function frame(now) {
@@ -1370,45 +1455,62 @@ beginBtn.addEventListener("click", (e) => {
   beginFight();
 });
 async function dressWorld() {
-  const gltf = await loadPack(["barbarian", "mage", "rogue", "hood", "skeleton", "skeleton-mage", "home-red", "home-blue", "home-green", "tower", "castle", "rockA", "rockC", "rockE", "treeA", "treeB", "torch", "column", "barrel", "rubble"]);
-  hideMeshes(house);
-  const scales = [0.58, 0.52, 0.46, 0.42];
-  ["barbarian", "mage", "rogue", "hood"].forEach((key, i) => graft(THREE, family[i], gltf[key], scales[i], 0));
-  place(gltf["home-red"], house, 0, 0, 0.45, 2.45, Math.PI);
-  const visitors = ["hood", "mage"];
+  const gltf = await loadPack(["barbarian", "mage", "rogue", "hood", "skeleton", "skeleton-mage", "tower", "castle", "wall", "pillar", "rockA", "rockC", "column", "barrel", "torch"]);
+  graft(THREE, family[0], gltf.barbarian, 0.56, 0, { tint: 0xb88c66, beard: 0x5c4636, headcloth: 0xd9c39e, staff: true });
+  graft(THREE, family[1], gltf.mage, 0.51, 0, { tint: 0xdcb480, headcloth: 0xc27b56 });
+  graft(THREE, family[2], gltf.rogue, 0.45, 0, { tint: 0xd8886e });
+  graft(THREE, family[3], gltf.hood, 0.42, 0, { tint: 0xc4b06a });
   angels.forEach((angel, i) => {
-    const actor = graft(THREE, angel, gltf[visitors[i]], 0.56, 0);
-    glow(actor, i === 0 ? 0xfff1c4 : 0xd7e6ff);
+    graft(THREE, angel, gltf[i === 0 ? "mage" : "hood"], 0.58, 0, { angel: true });
   });
-  salt = place(gltf.column, scene, 1.55, 0, -2.15, 1.15, 0.2);
-  salt.scale.y = 0.04;
-  const raider = createActor(THREE, gltf.skeleton, { scale: 0.58, y: 0 });
+  salt = place(gltf.column, scene, 1.55, 0, -2.15, 0.95, 0.2);
+  salt.traverse((obj) => {
+    if (obj.isMesh && obj.material) {
+      obj.material = new THREE.MeshStandardMaterial({ color: 0xf4f7fa, emissive: 0x8ea0b2, emissiveIntensity: 0.25, roughness: 0.35 });
+    }
+  });
+  salt.visible = false;
+  const raider = createActor(THREE, gltf.hood, { scale: 0.58, y: 0 });
+  raider.model.traverse((obj) => {
+    if (obj.name && (obj.name.includes("Knife") || obj.name === "2H_Crossbow" || obj.name === "Throwable")) obj.visible = false;
+    if (obj.isMesh && obj.material && !Array.isArray(obj.material)) {
+      const m = obj.material.clone();
+      m.color.setHex(0x3a2654);
+      m.emissive.setHex(0x281040);
+      m.emissiveIntensity = 0.45;
+      obj.material = m;
+    }
+  });
+  raider.play("Idle", 0);
+  raider.tick(0.016);
+  raider.model.visible = screen === "fight";
   scene.add(raider.model);
   archer.userData.actor = raider;
   archer.visible = false;
   bow.visible = false;
   const props = [
-    ["home-blue", -8.2, 0, 6.4, 2.4, 0.5],
-    ["home-green", 8.4, 0, 5.2, 2.2, -0.6],
-    ["tower", -6.4, 0, 11.5, 2.3, 0.2],
-    ["castle", 7.2, 0, 12.2, 2.2, 1.1],
-    ["rockA", -5.2, 0, -4.2, 5.4, 0.4],
-    ["rockE", 6.2, 0, -5.6, 4.8, 0.8],
-    ["rockC", -2.8, 0, 7.4, 5, 0.2],
-    ["treeA", -11, 0, -1.2, 3.2, 0.3],
-    ["treeB", 11.2, 0, 0.6, 3.1, 1.2],
-    ["barrel", 2.8, 0, 1.2, 0.6, 0.4],
-    ["rubble", -3.4, 0, 5.8, 1.3, 0.6],
-    ["torch", -7.4, 0, 2.2, 1.15, 0],
-    ["torch", 7.6, 0, -1.4, 1.15, 0.4],
-    ["torch", 5.8, 0, 6.2, 1.15, 1],
-    ["torch", -6.2, 0, -6.4, 1.15, 0.8]
+    ["wall", -8.8, 0, 10.2, 1.05, 0.12],
+    ["wall", -4.4, 0, 10.8, 1.05, 0.04],
+    ["wall", 4.4, 0, 10.8, 1.05, -0.04],
+    ["wall", 8.8, 0, 10.2, 1.05, -0.12],
+    ["pillar", -2.5, 0, 10.6, 0.9, 0],
+    ["pillar", 2.5, 0, 10.6, 0.9, 0],
+    ["pillar", -6.2, 0, 3.6, 0.78, 0],
+    ["pillar", 6.2, 0, 3.6, 0.78, 0],
+    ["tower", -6.8, 0, 12.6, 2.3, 0.2],
+    ["castle", 7.4, 0, 13.0, 1.8, -0.5],
+    ["torch", -3.4, 0, 1.8, 1.35, 0],
+    ["torch", 3.4, 0, 1.8, 1.35, 0],
+    ["rockA", -5.8, 0, -4.4, 2.8, 0.4],
+    ["rockC", 6.4, 0, -5.2, 2.6, 0.8],
+    ["barrel", 3.1, 0, 2.0, 0.44, 0.4],
+    ["barrel", -3.1, 0, 2.2, 0.42, 1.1]
   ];
   for (const [key, x, y, z, scale, yaw] of props) place(gltf[key], scene, x, y, z, scale, yaw);
-  solid(-5.2, -4.2, 0.9);
-  solid(6.2, -5.6, 0.85);
-  solid(2.8, 1.2, 0.45);
-  for (const flame of flames) flame.visible = false;
+  solid(-5.8, -4.4, 0.8);
+  solid(6.4, -5.2, 0.8);
+  solid(3.1, 2.0, 0.55);
+  solid(-3.1, 2.2, 0.55);
   spiritPack = { skeleton: gltf.skeleton, "skeleton-mage": gltf["skeleton-mage"] };
   spiritsDress.flush();
 }
