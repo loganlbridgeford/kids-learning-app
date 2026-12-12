@@ -147,7 +147,9 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       stagger: 0,
       guarded: 0,
       struck: false,
-      pips
+      pips,
+      grow: scale,
+      dying: 0
     });
   }
 
@@ -216,6 +218,20 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
     const knight = hooks.knight();
     const speed = level.meleeMoveSpeed;
     for (const spirit of spirits) {
+      if (spirit.dying > 0) {
+        spirit.dying -= dt;
+        const u = Math.max(0, spirit.dying / 0.32);
+        const s = spirit.grow;
+        spirit.mesh.scale.set(0.86 * s * (0.65 + 0.35 * u), 1.42 * s * Math.max(0.08, u), 0.86 * s * (0.65 + 0.35 * u));
+        spirit.mesh.position.y = 0.2 + 0.58 * u;
+        spirit.mesh.traverse((obj) => {
+          if (!obj.material) return;
+          obj.material.transparent = true;
+          obj.material.opacity = u;
+        });
+        if (spirit.dying <= 0) spirit.dead = true;
+        continue;
+      }
       if (!spirit.alive) continue;
       if (spirit.guarded > 0) spirit.guarded = Math.max(0, spirit.guarded - dt);
       if (spirit.stagger > 0) {
@@ -284,6 +300,11 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       }
       spirit.mesh.position.copy(spirit.pos);
     }
+    for (let i = spirits.length - 1; i >= 0; i--) {
+      if (!spirits[i].dead) continue;
+      scene.remove(spirits[i].mesh);
+      spirits.splice(i, 1);
+    }
     for (let i = sparks.length - 1; i >= 0; i--) {
       sparks[i].life -= dt;
       sparks[i].mesh.scale.setScalar(1 + (0.28 - sparks[i].life) * 3);
@@ -309,11 +330,9 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
         continue;
       }
       spirit.alive = false;
-      scene.remove(spirit.mesh);
-    }
-    for (let i = spirits.length - 1; i >= 0; i--) {
-      if (spirits[i].alive) continue;
-      spirits.splice(i, 1);
+      spirit.dying = 0.32;
+      spirit.arc.visible = false;
+      spirit.rim.visible = false;
     }
   }
 

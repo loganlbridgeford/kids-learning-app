@@ -55,6 +55,7 @@ export function drawRiggedKnight(ctx, x, y, h, pose) {
   const time = pose.time || 0;
   const ready = pose.ready || 0;
   const hurt = Math.max(0, Math.min(1, pose.hurt || 0));
+  const guard = Math.max(0, Math.min(1, pose.guard || 0));
   const facing = pose.facing == null ? 1 : pose.facing;
   const u = h / 220;
   const breath = Math.sin(time * 1.7) * (1 - walk * 0.65);
@@ -152,8 +153,10 @@ export function drawRiggedKnight(ctx, x, y, h, pose) {
     x: 30 * u,
     y: shoulderY + 2 * u
   };
-  const shieldElbow = polar(shieldArm.x, shieldArm.y, 0.45 + armSwing * 0.35, 26 * u);
-  const shieldHand = polar(shieldElbow.x, shieldElbow.y, 0.2, 22 * u);
+  const armAng = lerp(0.45 + armSwing * 0.35, 2.55, guard);
+  const foreAng = lerp(0.25, 3.35, guard);
+  const shieldElbow = polar(shieldArm.x, shieldArm.y, armAng, 26 * u);
+  const shieldHand = polar(shieldElbow.x, shieldElbow.y, foreAng, 22 * u);
   bone(ctx, shieldArm, shieldElbow, 6.2 * u, 5.2 * u, "#d5dee8", "#6a7886");
   bone(ctx, shieldElbow, shieldHand, 5 * u, 4.2 * u, "#e7eef4", "#6a7886");
   ctx.fillStyle = "#f0c9a0";
@@ -162,8 +165,8 @@ export function drawRiggedKnight(ctx, x, y, h, pose) {
   ctx.fill();
 
   ctx.save();
-  ctx.translate(shieldHand.x + 4 * u, shieldHand.y + 6 * u);
-  ctx.rotate(-0.25);
+  ctx.translate(shieldHand.x + lerp(4, -6, guard) * u, shieldHand.y + lerp(6, 2, guard) * u);
+  ctx.rotate(lerp(-0.25, -1.05, guard));
   ctx.fillStyle = "#1e4f9a";
   ctx.beginPath();
   ctx.moveTo(0, -26 * u);
@@ -176,14 +179,18 @@ export function drawRiggedKnight(ctx, x, y, h, pose) {
   ctx.strokeStyle = "#e8c56a";
   ctx.lineWidth = 3 * u;
   ctx.stroke();
-  ctx.strokeStyle = "#f0d078";
-  ctx.lineWidth = 3 * u;
+  ctx.fillStyle = "#f0d078";
   ctx.beginPath();
   ctx.moveTo(0, -16 * u);
+  ctx.lineTo(4.5 * u, -3 * u);
+  ctx.lineTo(15 * u, 0);
+  ctx.lineTo(4.5 * u, 3 * u);
   ctx.lineTo(0, 16 * u);
-  ctx.moveTo(-12 * u, -2 * u);
-  ctx.lineTo(12 * u, -2 * u);
-  ctx.stroke();
+  ctx.lineTo(-4.5 * u, 3 * u);
+  ctx.lineTo(-15 * u, 0);
+  ctx.lineTo(-4.5 * u, -3 * u);
+  ctx.closePath();
+  ctx.fill();
   ctx.restore();
 
   const swordShoulder = { x: -28 * u, y: shoulderY + 2 * u };
@@ -263,8 +270,8 @@ export function drawRiggedKnight(ctx, x, y, h, pose) {
   const blink = Math.sin(time * 0.7) > 0.97 ? 0.2 : 1;
   ctx.fillStyle = "#2f6fbe";
   ctx.beginPath();
-  ctx.ellipse(-6 * u, headY - 1 * u, 2.4 * u, 2.6 * u * blink, 0, 0, Math.PI * 2);
-  ctx.ellipse(6 * u, headY - 1 * u, 2.4 * u, 2.6 * u * blink, 0, 0, Math.PI * 2);
+  ctx.ellipse(-6 * u, headY - 1 * u, 3.1 * u, 3.4 * u * blink, 0, 0, Math.PI * 2);
+  ctx.ellipse(6 * u, headY - 1 * u, 3.1 * u, 3.4 * u * blink, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = "#10243a";
   ctx.beginPath();

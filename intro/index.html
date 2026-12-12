@@ -231,7 +231,7 @@ function drawPerson(x, y, h, o, phase) {
   }
 }
 
-function drawKnight(x, y, h, kneel, ready, time, walk, phase, hurt) {
+function drawKnight(x, y, h, kneel, ready, time, walk, phase, hurt, guard) {
   drawRiggedKnight(ctx, x, y, h, {
     kneel,
     ready,
@@ -239,7 +239,8 @@ function drawKnight(x, y, h, kneel, ready, time, walk, phase, hurt) {
     phase: phase == null ? time * 0.4 : phase,
     time,
     facing: 1,
-    hurt: hurt || 0
+    hurt: hurt || 0,
+    guard: guard || 0
   });
 }
 
@@ -596,15 +597,17 @@ function drawHall(t) {
   let ready = 0;
   let kneel = 0;
   let walk = 0;
-  let phase = t * 1.35;
+  let guard = 0;
+  let phase = t * 2.15;
   let kx = w * 0.5;
   if (t < 29.6) {
     const enter = span(t, 26.0, 28.4);
     kx = lerp(w * -0.05, w * 0.5, enter);
     walk = enter < 0.98 ? 1 : 1 - span(t, 28.4, 29.1);
   }
-  if (t >= 33.4 && t < 36.6) ready = span(t, 33.4, 35.2);
-  else if (t >= 36.6 && t < 40.2) ready = 1 - span(t, 36.6, 37.6);
+  if (t >= 33.2 && t < 34.5) guard = span(t, 33.2, 33.7) * (1 - span(t, 34.0, 34.5));
+  if (t >= 33.4 && t < 36.6) ready = span(t, 34.1, 35.5);
+  else if (t >= 36.6 && t < 40.2) ready = 1 - span(t, 36.6, 37.8);
   else if (t >= 40.2) kneel = span(t, 40.2, 41.6);
   const hit = t >= 28.65 && t <= 29.4 ? Math.sin(((t - 28.65) / 0.75) * Math.PI) : 0;
   if (t >= 28.45 && t <= 29.45) {
@@ -619,7 +622,7 @@ function drawHall(t) {
     disk(0, -28, 14, 9, "#2f6a3e");
     ctx.restore();
   }
-  drawKnight(kx, h * 0.92, h * 0.48, kneel, ready, t, walk, phase, hit);
+  drawKnight(kx, h * 0.92, h * 0.48, kneel, ready, t, walk, phase, hit, guard);
 }
 function drawEat(t) {
   skyFill("#f6e2b8", "#d7ecff");
@@ -772,7 +775,7 @@ function drawCall(t) {
   ctx.lineTo(W * 0.96, H * 0.76);
   ctx.stroke();
   const rise = span(t, 69.6, 71.4);
-  drawKnight(W * 0.42, H * 0.9, H * 0.5, 1 - rise, rise, t);
+  drawKnight(W * 0.42, H * 0.9, H * 0.5, 1 - rise, 0, t, 0, t, 0, rise);
 }
 function drawDoor(t) {
   skyFill("#1a120e", "#3a2a22");

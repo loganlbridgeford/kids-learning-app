@@ -1,4 +1,5 @@
-const REST_Z = 0.2;
+const CARRY_Z = 0.85;
+const CARRY_X = -1.45;
 
 function clothMap(THREE) {
   const canvas = document.createElement("canvas");
@@ -11,21 +12,6 @@ function clothMap(THREE) {
     g.fillStyle = "rgba(255,255,255,0.035)";
     g.fillRect((i * 41) % 120, (i * 67) % 248, 22, 5);
   }
-  g.strokeStyle = "#e2b54e";
-  g.lineWidth = 8;
-  g.lineCap = "round";
-  g.beginPath();
-  g.moveTo(64, 28);
-  g.lineTo(64, 214);
-  g.moveTo(30, 96);
-  g.lineTo(98, 96);
-  g.stroke();
-  g.strokeStyle = "#f6e7b0";
-  g.lineWidth = 3;
-  g.beginPath();
-  g.moveTo(64, 40);
-  g.lineTo(64, 200);
-  g.stroke();
   g.strokeStyle = "#c9a24a";
   g.lineWidth = 4;
   g.setLineDash([7, 5]);
@@ -53,15 +39,18 @@ function shieldMap(THREE) {
   g.strokeStyle = "#e8c56a";
   g.lineWidth = 8;
   g.stroke();
-  g.strokeStyle = "#f0d078";
-  g.lineWidth = 7;
-  g.lineCap = "round";
+  g.fillStyle = "#f0d078";
   g.beginPath();
-  g.moveTo(64, 36);
+  g.moveTo(64, 30);
+  g.lineTo(74, 64);
+  g.lineTo(108, 74);
+  g.lineTo(74, 84);
   g.lineTo(64, 118);
-  g.moveTo(36, 74);
-  g.lineTo(92, 74);
-  g.stroke();
+  g.lineTo(54, 84);
+  g.lineTo(20, 74);
+  g.lineTo(54, 64);
+  g.closePath();
+  g.fill();
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -128,7 +117,14 @@ export function mountKnightRig(THREE, knight) {
     emissive: 0x102040,
     emissiveIntensity: 0.2
   });
-  const plumeMat = metal(THREE, 0xf7fafc, 0.6, 0.02);
+  const plumeMat = metal(THREE, 0xd5dee8, 0.55, 0.08, 0x8aa0b8, 0.2);
+  const scarfMat = new THREE.MeshStandardMaterial({
+    color: 0x1a4f9a,
+    roughness: 0.72,
+    side: THREE.DoubleSide,
+    emissive: 0x102448,
+    emissiveIntensity: 0.2
+  });
 
   const visual = new THREE.Group();
   knight.add(visual);
@@ -169,6 +165,11 @@ export function mountKnightRig(THREE, knight) {
   }
   pauldron(-1);
   pauldron(1);
+  const scarf = mesh(THREE, new THREE.TorusGeometry(0.13, 0.04, 6, 12), scarfMat, spine);
+  scarf.rotation.x = Math.PI / 2;
+  scarf.position.y = 0.56;
+  const scarfTail = mesh(THREE, new THREE.PlaneGeometry(0.16, 0.28), scarfMat, spine);
+  scarfTail.position.set(0.1, 0.4, 0.16);
 
   const head = new THREE.Group();
   head.position.y = 0.72;
@@ -179,10 +180,8 @@ export function mountKnightRig(THREE, knight) {
   const band = mesh(THREE, new THREE.TorusGeometry(0.16, 0.02, 6, 16), gold, head);
   band.rotation.x = Math.PI / 2;
   band.position.y = 0.02;
-  const nasal = mesh(THREE, new THREE.BoxGeometry(0.035, 0.12, 0.04), steelDark, head);
-  nasal.position.set(0, -0.02, 0.18);
   function eye(x) {
-    const e = mesh(THREE, new THREE.SphereGeometry(0.035, 8, 6), metal(THREE, 0x2f74d0, 0.2, 0.05, 0x163e86, 0.4), head);
+    const e = mesh(THREE, new THREE.SphereGeometry(0.042, 8, 6), metal(THREE, 0x2f74d0, 0.2, 0.05, 0x163e86, 0.4), head);
     e.position.set(x, 0.02, 0.16);
     const pupil = mesh(THREE, new THREE.SphereGeometry(0.016, 6, 5), metal(THREE, 0x10243a, 0.4, 0), head);
     pupil.position.set(x, 0.02, 0.19);
@@ -193,13 +192,14 @@ export function mountKnightRig(THREE, knight) {
   smile.position.set(0, -0.06, 0.16);
   smile.rotation.x = Math.PI;
   const plume = new THREE.Group();
-  plume.position.set(0, 0.16, -0.02);
+  plume.position.set(0, 0.1, 0.04);
   head.add(plume);
-  for (let i = 0; i < 3; i++) {
-    const feather = mesh(THREE, new THREE.SphereGeometry(0.05, 8, 6), plumeMat, plume);
-    feather.scale.set(0.45, 2.4 - i * 0.25, 0.35);
-    feather.position.set((i - 1) * 0.03, 0.16 + i * 0.02, -0.02 * i);
-    feather.rotation.x = -0.35;
+  for (let i = 0; i < 5; i++) {
+    const lock = mesh(THREE, new THREE.SphereGeometry(0.05, 8, 6), plumeMat, plume);
+    const side = i - 2;
+    lock.scale.set(0.85, 1.25, 0.6);
+    lock.position.set(side * 0.055, 0.05 - Math.abs(side) * 0.01, 0.1);
+    lock.rotation.z = side * 0.2;
   }
 
   const armL = new THREE.Group();
@@ -233,7 +233,8 @@ export function mountKnightRig(THREE, knight) {
 
   const swordGrp = new THREE.Group();
   swordGrp.position.set(-0.34, 0.48, 0);
-  swordGrp.rotation.z = REST_Z;
+  swordGrp.rotation.z = CARRY_Z;
+  swordGrp.rotation.x = CARRY_X;
   const upperR = mesh(THREE, new THREE.CapsuleGeometry(0.065, 0.16, 3, 8), steel, swordGrp);
   upperR.position.y = -0.14;
   const foreR = new THREE.Group();
@@ -242,17 +243,17 @@ export function mountKnightRig(THREE, knight) {
   const hand = mesh(THREE, new THREE.SphereGeometry(0.055, 8, 6), skin, foreR);
   hand.position.y = -0.26;
   const sword = new THREE.Group();
-  sword.position.set(0, -0.28, 0.02);
+  sword.position.set(0, -0.3, 0.04);
   sword.rotation.z = -0.15;
-  const blade = mesh(THREE, new THREE.BoxGeometry(0.045, 0.72, 0.02), metal(THREE, 0xf6e7a8, 0.22, 0.72, 0xf2d48a, 0.45), sword);
-  blade.position.y = 0.32;
-  const edge = mesh(THREE, new THREE.BoxGeometry(0.012, 0.66, 0.008), metal(THREE, 0xfff6d4, 0.15, 0.8, 0xfff1c2, 0.7), sword);
-  edge.position.set(0.02, 0.32, 0);
+  const blade = mesh(THREE, new THREE.BoxGeometry(0.09, 0.62, 0.05), metal(THREE, 0xf6e7a8, 0.22, 0.72, 0xf2d48a, 0.55), sword);
+  blade.position.y = -0.34;
+  const edge = mesh(THREE, new THREE.BoxGeometry(0.03, 0.54, 0.02), metal(THREE, 0xfff6d4, 0.15, 0.8, 0xfff1c2, 0.85), sword);
+  edge.position.set(0.04, -0.34, 0);
   const cross = mesh(THREE, new THREE.BoxGeometry(0.22, 0.04, 0.045), gold, sword);
   const grip = mesh(THREE, new THREE.CylinderGeometry(0.025, 0.028, 0.14, 8), leather, sword);
-  grip.position.y = -0.1;
+  grip.position.y = 0.08;
   const pommel = mesh(THREE, new THREE.SphereGeometry(0.04, 8, 6), gold, sword);
-  pommel.position.y = -0.18;
+  pommel.position.y = 0.16;
   foreR.add(sword);
   swordGrp.add(foreR);
   spine.add(swordGrp);
@@ -320,11 +321,11 @@ export function mountKnightRig(THREE, knight) {
       legL.userData.foot.rotation.x = 0;
       legR.userData.foot.rotation.x = 0;
     }
-    const swung = Math.abs(swordGrp.rotation.x) > 0.05 || Math.abs(swordGrp.rotation.z - REST_Z) > 0.08;
+    const swung = Math.abs(swordGrp.rotation.x - CARRY_X) > 0.2 || Math.abs(swordGrp.rotation.z - CARRY_Z) > 0.2;
     const armOpp = -Math.sin(phase * Math.PI * 2);
     if (!swung && !downed) {
-      swordGrp.rotation.z = REST_Z + armOpp * 0.28 * walkBlend;
-      swordGrp.rotation.x = 0.08 + (moving ? armOpp * 0.12 : breath * 0.04);
+      swordGrp.rotation.z = CARRY_Z + armOpp * 0.2 * walkBlend;
+      swordGrp.rotation.x = CARRY_X + (moving ? armOpp * 0.16 : breath * 0.03);
     }
     if (blocking) {
       armL.rotation.x = -1.15;
@@ -340,10 +341,10 @@ export function mountKnightRig(THREE, knight) {
     capeHem.rotation.x = 0.35 + capeSwing * 1.4;
     capeHem.rotation.z = capeSwing * 0.2;
     head.rotation.x = breath * 0.05 + (swung ? -swordGrp.rotation.x * 0.15 : 0);
-    head.rotation.z = hit * 0.25;
+    head.rotation.z = hit * 0.55;
     plume.rotation.z = Math.sin(time * 2.4) * 0.08 + (moving ? armOpp * 0.12 : 0);
-    spine.rotation.x = (swung ? swordGrp.rotation.x * 0.12 : breath * 0.02) + hit * 0.45;
-    spine.rotation.z = hit * -0.18 + (swung ? -0.12 : 0);
+    spine.rotation.x = (swung ? swordGrp.rotation.x * 0.12 : breath * 0.02) + hit * 0.9;
+    spine.rotation.z = hit * -0.5 + (swung ? -0.12 : 0);
     if (downed) {
       visual.rotation.z += (1.15 - visual.rotation.z) * Math.min(1, dt * 3);
       visual.position.y += (0.15 - visual.position.y) * Math.min(1, dt * 3);

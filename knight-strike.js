@@ -40,6 +40,7 @@ function swingShape(u) {
 
 export function createSwordSwing(group) {
   const restZ = group.rotation.z;
+  const restX = group.rotation.x;
   const dur = 0.46;
   let life = 0;
   return {
@@ -49,14 +50,14 @@ export function createSwordSwing(group) {
     tick(dt) {
       if (life <= 0) {
         group.rotation.z = restZ;
-        group.rotation.x = 0;
+        group.rotation.x = restX;
         return;
       }
       life = Math.max(0, life - dt);
       const u = 1 - life / dur;
       const curve = swingShape(u);
       group.rotation.z = restZ + curve.back * 0.55 + curve.strike * -1.65;
-      group.rotation.x = curve.back * 1.05 + curve.strike * -0.4;
+      group.rotation.x = restX + curve.back * 1.05 + curve.strike * -0.4;
     }
   };
 }
