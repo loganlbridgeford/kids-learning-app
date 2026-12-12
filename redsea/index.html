@@ -2270,10 +2270,7 @@ function drawOpen(t) {
       member.userData.actor.tick(0.016);
     }
   });
-  if (knight.userData.actor) {
-    knight.userData.actor.play("Idle", 0.2);
-    knight.userData.actor.tick(0.016);
-  }
+  knightRig.update(0.016, { moving: false, blocking: false, hp: knightHp.hp, downed: false });
   egypt.children.forEach((unit) => {
     const horse = unit.userData.horse;
     const driver = unit.userData.driver;
@@ -2311,10 +2308,7 @@ function drawVictory(t) {
     mosesMan.userData.actor.tick(0.016);
   }
   const kneel = t >= KNEEL_AT ? span(t, KNEEL_AT, KNEEL_AT + 1) : 0;
-  if (knight.userData.actor) {
-    knight.userData.actor.play(kneel > 0.2 ? "Sit_Floor_Idle" : "Idle", 0.15);
-    knight.userData.actor.tick(0.016);
-  }
+  knightRig.update(0.016, { moving: step > 0.05 && step < 0.98, blocking: false, hp: knightHp.hp, downed: kneel > 0.2 });
   aim(0.35, 3.3, z - 5.2, 0, 2.3, z + 2);
   renderer.render(scene, camera);
 }
@@ -2333,20 +2327,6 @@ function publishView(dt) {
   });
   if (shot && pose === "wind") swordSwing.at(0.41);
   if (shot && pose === "strike") swordSwing.at(0.58);
-  const actor = knight.userData.actor;
-  if (actor) {
-    const nowMs = performance.now();
-    const moving = shot ? pose !== "block" : velX * velX + velZ * velZ > 0.05;
-    const blockingNow = shot ? pose === "block" : blockActive();
-    const swinging = nowMs < (knight.userData.swingingUntil || 0) || (shot && (pose === "wind" || pose === "strike"));
-    let clip = "Idle";
-    if (screen === "lose") clip = "Death_A";
-    else if (blockingNow) clip = "Blocking";
-    else if (swinging) clip = "1H_Melee_Attack_Slice_Horizontal";
-    else if (moving) clip = "Walking_A";
-    actor.play(clip, 0.1);
-    actor.tick(dt || 0.016);
-  }
 }
 let last = performance.now();
 let shotStart = 0;
@@ -2450,7 +2430,6 @@ function hideMeshes(root) {
   root.traverse((obj) => { if (obj.isMesh) obj.visible = false; });
 }
 async function dressSea() {
-  hideMeshes(knight);
   for (const member of members) {
     member.scale.set(1, 1, 1);
     hideMeshes(member);
@@ -2468,12 +2447,9 @@ async function dressSea() {
       hideMeshes(obj.userData.driver);
     }
   });
-  const keys = ["knight", "mage", "rogue", "hood", "barbarian", "horse", "water", "rockA", "rockC", "rockE"];
+  const keys = ["mage", "rogue", "hood", "barbarian", "horse", "water", "rockA", "rockC", "rockE"];
   const gltf = {};
   await Promise.all(keys.map(async (key) => { gltf[key] = await loadGltf(PACK[key]); }));
-  const knightActor = createActor(THREE, gltf.knight, { scale: 0.62, y: 0.1 });
-  knight.add(knightActor.model);
-  knight.userData.actor = knightActor;
   const casts = [
     [members[0], "barbarian", 0.55],
     [members[1], "rogue", 0.52],

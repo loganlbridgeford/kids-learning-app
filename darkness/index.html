@@ -147,6 +147,7 @@ import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
 import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
 import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
+import { mountKnightRig } from "../knight-rig.js";
 import { arcHitsBody, SWORD_HITS } from "../sword-hit.js";
 import { loadGltf, createActor, PACK } from "../pack.js";
 
@@ -228,69 +229,15 @@ const HOME_Z = 9.6;
 const knightPos = new THREE.Vector3(1.7, 0, -3.2);
 const knight = new THREE.Group();
 scene.add(knight);
-const armor = new THREE.MeshStandardMaterial({ color: 0xc5ced6, roughness: 0.4, metalness: 0.62, emissive: 0x6d7882, emissiveIntensity: 0.42 });
-const capeMat = new THREE.MeshStandardMaterial({ color: 0x1c3f8c, roughness: 0.72, metalness: 0.04, emissive: 0x1a3d86, emissiveIntensity: 0.5, side: THREE.DoubleSide });
-const gold = new THREE.MeshStandardMaterial({ color: 0xd4b15a, roughness: 0.38, metalness: 0.5, emissive: 0x9a7428, emissiveIntensity: 0.55 });
-const skin = new THREE.MeshStandardMaterial({ color: 0xefd0b0, roughness: 0.7, emissive: 0x5c4638, emissiveIntensity: 0.16 });
-const hairMat = new THREE.MeshStandardMaterial({ color: 0xd5dde6, roughness: 0.55, metalness: 0.2, emissive: 0x9aa4b0, emissiveIntensity: 0.35 });
-const swordMat = new THREE.MeshStandardMaterial({ color: 0xf0d078, roughness: 0.3, metalness: 0.6, emissive: 0xffe08a, emissiveIntensity: 0.85 });
-const shieldMat = new THREE.MeshStandardMaterial({ color: 0x1e4f9a, roughness: 0.45, metalness: 0.3, emissive: 0x163e86, emissiveIntensity: 0.4 });
-const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.72, 2, 8), armor);
-body.position.y = 0.78;
-knight.add(body);
-const tabard = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.5, 0.06), capeMat);
-tabard.position.set(0, 0.98, 0.26);
-knight.add(tabard);
-const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), skin);
-head.position.y = 1.42;
-knight.add(head);
-const hair = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), hairMat);
-hair.position.y = 1.56;
-hair.scale.set(1.15, 0.55, 1.05);
-knight.add(hair);
-const cape = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 1.05), capeMat);
-cape.position.set(0, 0.86, -0.22);
-knight.add(cape);
-function trim(w, h, d, x, y, z) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), gold);
-  mesh.position.set(x, y, z);
-  knight.add(mesh);
-}
-trim(0.82, 0.05, 0.04, 0, 1.36, -0.2);
-trim(0.5, 0.045, 0.05, 0, 0.72, 0.28);
-const shieldMesh = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.56, 0.42), shieldMat);
-shieldMesh.position.set(0.34, 0.98, 0.28);
-knight.add(shieldMesh);
-const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.08, 0), gold);
-star.scale.set(1, 1.3, 0.25);
-star.position.set(0.4, 1.02, 0.28);
-knight.add(star);
-const swordGrp = new THREE.Group();
-const blade = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.78, 0.035), swordMat);
-blade.position.y = 0.36;
-swordGrp.add(blade);
-const guard = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.045, 0.05), gold);
-swordGrp.add(guard);
-swordGrp.position.set(-0.34, 0.78, 0.18);
-swordGrp.rotation.z = 0.55;
-knight.add(swordGrp);
+const knightRig = mountKnightRig(THREE, knight);
+const swordGrp = knightRig.swordGrp;
+const skin = new THREE.MeshStandardMaterial({ color: 0xefd0b0, roughness: 0.7 });
+camera.layers.enable(1);
 const swordSwing = createSwordSwing(swordGrp);
 const strikeBuffer = createStrikeBuffer(() => {
   swordSwing.start();
-  knight.userData.swingingUntil = performance.now() + 560;
   swordSlash();
 });
-const fill = new THREE.PointLight(0xfff4e4, 4.5, 2.2, 2);
-fill.position.set(0, 1.5, -0.85);
-fill.layers.set(1);
-knight.add(fill);
-knight.traverse((obj) => { if (obj.isMesh) obj.layers.enable(1); });
-camera.layers.enable(1);
-const belt = new THREE.SpotLight(0xfff0cc, 36, 11.5, BELT_ANGLE, 0.82, 1.5);
-belt.position.set(0, 1.55, 0.2);
-belt.target.position.set(0, 0.02, 4.4);
-knight.add(belt);
-knight.add(belt.target);
 
 
 function familyMember(robeColor, s) {
@@ -1001,10 +948,7 @@ function trySpiritHit(spirit) {
   }
   const before = knightHp.hp;
   if (knightHp.wound(LEVEL.meleeSwingDamage)) showLose();
-  if (knightHp.hp < before) {
-    knight.userData.hurtUntil = performance.now() + 480;
-    spark(knightPos.x, 1.05, knightPos.z);
-  }
+  if (knightHp.hp < before) spark(knightPos.x, 1.05, knightPos.z);
 }
 function spawnSpirits() {
   const count = Math.max(0, LEVEL.meleePerWave);
@@ -1709,7 +1653,7 @@ function drawOpen(t) {
   const step = span(t, openCues[2].at, openCues[3].at);
   familyRoot.position.z = lerp(PATH_START, 1.8, step);
   members.forEach((member) => act(member.userData.actor, step > 0.05 && step < 0.98 ? "Walking_A" : "Idle", 0.016));
-  act(knight.userData.actor, "Idle", 0.016);
+  knightRig.update(0.016, { moving: false, blocking: false, hp: knightHp.hp, downed: false });
   knight.position.copy(knightPos);
   knight.rotation.y = 0.4;
   if (t < openCues[1].at) aim(3.2, 4.8, 10.5, 0, 1.3, 3);
@@ -1725,7 +1669,7 @@ function drawVictory(t) {
   familyRoot.position.z = lerp(HOME_Z - 2.2, HOME_Z + 0.2, step);
   members.forEach((member) => act(member.userData.actor, "Walking_A", 0.016));
   const kneel = t >= KNEEL_AT ? span(t, KNEEL_AT, KNEEL_AT + 1.1) : 0;
-  act(knight.userData.actor, kneel > 0.15 ? "Sit_Floor_Idle" : "Idle", 0.016);
+  knightRig.update(0.016, { moving: false, blocking: false, hp: knightHp.hp, downed: kneel > 0.15 });
   knight.position.copy(knightPos);
   homeLights.forEach((light) => { light.intensity = 12; });
   aim(2.4, 2.5, familyRoot.position.z - 3.4, 0.2, 1.2, familyRoot.position.z + 0.4);
@@ -1735,20 +1679,17 @@ function drawVictory(t) {
 function publishView(dt) {
   knight.position.copy(knightPos);
   knight.rotation.y = yaw;
-  shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
   const mt = performance.now() * 0.001;
   for (const mote of motes) {
     const p = mote.userData.phase;
     mote.position.set(Math.sin(mt * 0.7 + p) * 0.35, 0.7 + (p % 3) * 0.28, 0.5 + ((mt * 0.35 + p) % 3.4));
   }
-  const moving = velX * velX + velZ * velZ > 0.05;
-  let clip = "Idle";
-  if (screen === "lose") clip = "Death_A";
-  else if (performance.now() < (knight.userData.hurtUntil || 0)) clip = "Hit_A";
-  else if (blockActive()) clip = "Blocking";
-  else if (performance.now() < (knight.userData.swingingUntil || 0)) clip = "1H_Melee_Attack_Slice_Horizontal";
-  else if (moving) clip = "Walking_A";
-  act(knight.userData.actor, clip, dt || 0.016);
+  knightRig.update(dt || 0.016, {
+    moving: velX * velX + velZ * velZ > 0.05,
+    blocking: blockActive(),
+    hp: knightHp.hp,
+    downed: screen === "lose"
+  });
 }
 let last = performance.now();
 function frame(now) {
@@ -1836,10 +1777,9 @@ beginBtn.addEventListener("click", (e) => {
 window.addEventListener("resize", resize);
 resize();
 async function dressNight() {
-  const keys = ["knight", "barbarian", "rogue", "hood", "skeleton", "skeleton-mage", "rockA", "rockC"];
+  const keys = ["barbarian", "rogue", "hood", "skeleton", "skeleton-mage", "rockA", "rockC"];
   const gltf = {};
   await Promise.all(keys.map(async (key) => { gltf[key] = await loadGltf(PACK[key]); }));
-  wearGroup(knight, gltf.knight, 0.62, 0);
   [[members[0], "barbarian", 0.56], [members[1], "rogue", 0.52], [members[2], "hood", 0.4]].forEach(([member, key, scale]) => {
     member.scale.set(1, 1, 1);
     wearGroup(member, gltf[key], scale, 0);
