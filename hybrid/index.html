@@ -9,54 +9,55 @@
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #140e0c; overflow: hidden; touch-action: none; }
-  #view, #fx, #look { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #view, #look { position: fixed; inset: 0; width: 100%; height: 100%; }
   #view { z-index: 1; display: block; }
-  #fx { z-index: 2; pointer-events: none; }
   #look { z-index: 3; bottom: 200px; }
   #hud {
     position: fixed; top: 0; left: 0; right: 0; z-index: 5;
-    padding: 10px 12px 0; pointer-events: none; color: #f6efe2;
+    padding: 10px 12px 14px; pointer-events: none; color: #f6efe2;
     font-family: system-ui, sans-serif;
+    background: linear-gradient(180deg, rgba(10, 13, 24, 0.78) 0%, rgba(10, 13, 24, 0.36) 76%, rgba(10, 13, 24, 0) 100%);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
   }
   .hud-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
   .hp { flex: 1; }
   .hp-top { display: flex; justify-content: space-between; font: 700 14px system-ui, sans-serif; }
-  .hp-track { margin-top: 4px; height: 14px; border-radius: 8px; overflow: hidden; background: #241e18; border: 2px solid #e4d3b4; }
-  #health-fill { height: 100%; width: 100%; background: #7d9a62; }
+  .hp-track { margin-top: 4px; height: 13px; border-radius: 8px; overflow: hidden; background: #241e18; border: 2px solid #e4d3b4; }
+  #health-fill { height: 100%; width: 100%; background: #7d9a62; transition: width 0.14s ease; }
   #timer { font: 800 30px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
   .timer-caption { display: block; text-align: right; font: 600 11px system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
-  #role, #score-line { margin: 6px 0 0; font: 600 13px system-ui, sans-serif; }
+  .hud-meta { display: flex; justify-content: space-between; margin: 5px 0 0; font: 600 13px system-ui, sans-serif; }
   #stick, #shield, #sword {
-    position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 6; touch-action: none;
+    position: fixed; bottom: max(22px, env(safe-area-inset-bottom)); z-index: 6; touch-action: none;
   }
   #stick {
-    left: 16px; width: 120px; height: 120px; border-radius: 50%;
+    left: 16px; width: 118px; height: 118px; border-radius: 50%;
     background: rgba(244, 234, 210, 0.16); border: 3px solid #e4d3b4;
   }
   #knob {
-    position: absolute; left: 50%; top: 50%; width: 52px; height: 52px;
-    margin: -26px 0 0 -26px; border-radius: 50%; background: #e4d3b4; pointer-events: none;
+    position: absolute; left: 50%; top: 50%; width: 50px; height: 50px;
+    margin: -25px 0 0 -25px; border-radius: 50%; background: #e4d3b4; pointer-events: none;
   }
   #shield, #sword {
-    width: 92px; height: 92px; border-radius: 50%; color: #fff8ee;
+    width: 88px; height: 88px; border-radius: 50%; color: #fff8ee;
     font: 800 15px system-ui, sans-serif;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
   }
-  #shield {
-    right: 16px; border: 3px solid #c5d4de; background: #3e5c74;
-  }
-  #sword {
-    right: 116px; border: 3px solid #e4d3b4; background: #8d4a32;
-  }
+  #shield { right: 16px; border: 3px solid #c5d4de; background: #3e5c74; }
+  #sword { right: 112px; border: 3px solid #e4d3b4; background: #8d4a32; }
   #shield.up { background: #6e8ea6; box-shadow: inset 0 0 0 4px #f2d48a; }
   #sword.on { background: #c4893a; }
   #hint {
-    position: fixed; left: 16px; right: 16px; bottom: 168px; z-index: 6;
+    position: fixed; left: 16px; right: 16px; bottom: 152px; z-index: 6;
     margin: 0; text-align: center; color: #f6efe2; pointer-events: none;
     font: 600 13px/1.25 system-ui, sans-serif;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
   }
+  [hidden] { display: none !important; }
   #end {
     position: fixed; left: 12px; right: 12px; bottom: 150px; z-index: 7;
     background: #f3e6d0; color: #2a2118; border-radius: 16px; padding: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   }
   #end h2 { margin: 0 0 8px; font: 700 22px Georgia, serif; }
   #end p { margin: 0 0 8px; font: 17px/1.35 system-ui, sans-serif; }
@@ -88,8 +89,10 @@
       <span class="timer-caption">left</span>
     </div>
   </div>
-  <p id="role">Servant on watch</p>
-  <p id="score-line">Score <span id="score">0</span></p>
+  <div class="hud-meta">
+    <span id="role">Servant on watch</span>
+    <span id="score-line">Score <span id="score">0</span></span>
+  </div>
 </div>
 <div id="stick" aria-label="Move the servant"><div id="knob"></div></div>
 <p id="hint">Move with the stick. Tap Sword or swipe. Hold Shield.</p>
@@ -103,9 +106,11 @@
 <script type="module">
 import { createDen } from "../den-scene.js";
 import { LEVEL_DEFAULTS as LEVEL } from "../level-defaults.js";
+import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
 
 const view = document.getElementById("view");
 const look = document.getElementById("look");
+const hud = document.getElementById("hud");
 const stickEl = document.getElementById("stick");
 const knob = document.getElementById("knob");
 const shieldBtn = document.getElementById("shield");
@@ -117,7 +122,10 @@ const hpEl = document.getElementById("hp");
 const healthFill = document.getElementById("health-fill");
 const timerEl = document.getElementById("timer");
 const scoreEl = document.getElementById("score");
+
 const den = createDen(view);
+const knightBar = mountKnightBar(hud);
+const knightHp = createKnightVitals(knightBar, LEVEL);
 
 function readDuration() {
   const raw = new URLSearchParams(location.search).get("t");
@@ -131,7 +139,7 @@ const duration = readDuration();
 const keys = { ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false };
 const stick = { id: null, ang: 0, thrust: 0 };
 const shieldIds = new Set();
-const lookPtr = { id: null, pts: [] };
+const lookPtr = { id: null, x0: 0, y0: 0 };
 let strikeEdge = false;
 let screen = "fight";
 let hp = 100;
@@ -167,11 +175,17 @@ function clearInputs() {
   stick.thrust = 0;
   shieldIds.clear();
   lookPtr.id = null;
-  lookPtr.pts = [];
   strikeEdge = false;
   knob.style.transform = "translate(0px, 0px)";
   shieldBtn.classList.remove("up");
   swordBtn.classList.remove("on");
+}
+
+function setControlsVisible(visible) {
+  stickEl.hidden = !visible;
+  swordBtn.hidden = !visible;
+  shieldBtn.hidden = !visible;
+  document.getElementById("hint").hidden = !visible;
 }
 
 function finish(next) {
@@ -179,6 +193,7 @@ function finish(next) {
   screen = next;
   den.setPhase(next);
   clearInputs();
+  setControlsVisible(false);
   endEl.hidden = false;
   if (next === "win") {
     endTitle.textContent = "The watch held";
@@ -192,11 +207,13 @@ function finish(next) {
 function resetRound() {
   den.reset();
   den.setPhase("fight");
+  knightHp.reset();
   screen = "fight";
   hp = 100;
   score = 0;
   elapsed = 0;
   endEl.hidden = true;
+  setControlsVisible(true);
   clearInputs();
   syncHud();
 }
@@ -242,7 +259,7 @@ function readInput() {
   };
 }
 
-function hurt(amount) {
+function hurtDaniel(amount) {
   hp = Math.max(0, hp - amount);
   if (hp <= 0) finish("lose");
 }
@@ -255,11 +272,17 @@ function frame(now) {
   } else {
     elapsed += dt;
     const result = den.step(dt, readInput(), { harm: true });
+    if (result.kills > 0) score += 100 * result.kills;
     if (result.blocks > 0) score += 10 * result.blocks;
-    if (result.lionWounds > 0) hurt(LEVEL.meleeSwingDamage * result.lionWounds);
-    if (result.shadowWounds > 0) hurt(LEVEL.meleeSwingDamage * result.shadowWounds);
-    if (result.danielHits > 0) hurt(8 * result.danielHits);
-    if (result.arrowHits > 0) hurt(4 * result.arrowHits);
+    for (let i = 0; i < result.lionWounds; i++) {
+      if (knightHp.wound(LEVEL.meleeSwingDamage)) finish("lose");
+    }
+    for (let i = 0; i < result.shadowWounds; i++) {
+      if (knightHp.wound(LEVEL.meleeSwingDamage)) finish("lose");
+    }
+    if (result.danielHits > 0) hurtDaniel(8 * result.danielHits);
+    if (result.arrowHits > 0) hurtDaniel(4 * result.arrowHits);
+    knightHp.tick(dt);
     if (screen === "fight" && duration - elapsed <= 0) finish("win");
     syncHud();
   }
@@ -267,6 +290,7 @@ function frame(now) {
   pub.ready = true;
   pub.screen = screen;
   pub.hp = hp;
+  pub.knightHp = knightHp.hp;
   pub.score = score;
   pub.left = Math.max(0, duration - elapsed);
   pub.x = shot.x;
@@ -299,6 +323,7 @@ function stickUp(e) {
 }
 stickEl.addEventListener("pointerup", stickUp);
 stickEl.addEventListener("pointercancel", stickUp);
+
 swordBtn.addEventListener("pointerdown", (e) => {
   if (screen !== "fight") return;
   e.preventDefault();
@@ -308,6 +333,7 @@ swordBtn.addEventListener("pointerdown", (e) => {
 });
 swordBtn.addEventListener("pointerup", () => swordBtn.classList.remove("on"));
 swordBtn.addEventListener("pointercancel", () => swordBtn.classList.remove("on"));
+
 shieldBtn.addEventListener("pointerdown", (e) => {
   if (screen !== "fight") return;
   e.preventDefault();
@@ -322,31 +348,23 @@ function shieldUp(e) {
 }
 shieldBtn.addEventListener("pointerup", shieldUp);
 shieldBtn.addEventListener("pointercancel", shieldUp);
+
 look.addEventListener("pointerdown", (e) => {
   if (screen !== "fight" || lookPtr.id !== null) return;
   e.preventDefault();
   holdPointer(look, e);
   lookPtr.id = e.pointerId;
-  lookPtr.pts = [{ x: e.clientX, y: e.clientY }];
-});
-look.addEventListener("pointermove", (e) => {
-  if (e.pointerId !== lookPtr.id) return;
-  e.preventDefault();
-  const prev = lookPtr.pts[lookPtr.pts.length - 1];
-  if ((e.clientX - prev.x) ** 2 + (e.clientY - prev.y) ** 2 > 36) {
-    lookPtr.pts.push({ x: e.clientX, y: e.clientY });
-  }
+  lookPtr.x0 = e.clientX;
+  lookPtr.y0 = e.clientY;
 });
 function lookUp(e) {
   if (e.pointerId !== lookPtr.id) return;
-  const a = lookPtr.pts[0];
-  const b = lookPtr.pts[lookPtr.pts.length - 1];
-  if (lookPtr.pts.length >= 2 && Math.hypot(b.x - a.x, b.y - a.y) > 24) strikeEdge = true;
+  if (Math.hypot(e.clientX - lookPtr.x0, e.clientY - lookPtr.y0) > 24) strikeEdge = true;
   lookPtr.id = null;
-  lookPtr.pts = [];
 }
 look.addEventListener("pointerup", lookUp);
 look.addEventListener("pointercancel", lookUp);
+
 document.getElementById("retry").addEventListener("click", resetRound);
 window.addEventListener("resize", resize);
 window.addEventListener("keydown", (e) => {
