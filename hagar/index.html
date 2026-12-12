@@ -107,6 +107,16 @@
   }
   body.cine #look, body.cine #hud, body.cine #stick, body.cine #sword, body.cine #shield, body.cine #hint, body.cine #wave-label { display: none; }
   body.fight #begin, body.lose #begin, body.done #begin { display: none; }
+  @media (max-width: 400px), (max-height: 700px) {
+    #line { font-size: 16px; }
+    #say.big #line { font-size: 20px; }
+    #ref { font-size: 12px; }
+    #stick { width: 100px; height: 100px; }
+    #knob { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+    #shield, #sword { width: 76px; height: 76px; font-size: 13px; }
+    #sword { right: 100px; }
+    #hint { bottom: 132px; font-size: 12px; }
+  }
   body.fight #cine, body.fight #say, body.fight #skip, body.lose #cine, body.lose #say, body.lose #skip { display: none; }
   body.done #skip, body.done #say, body.done #look, body.done #hud, body.done #stick, body.done #sword, body.done #shield, body.done #hint, body.done #wave-label,
   body.lose #stick, body.lose #sword, body.lose #shield, body.lose #hint, body.lose #look, body.lose #wave-label { display: none; }
@@ -147,6 +157,8 @@ import { mountProtectBar } from "../protect-bar.js";
 import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
 import { attachShadowMelee } from "../shadow-melee.js";
 import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
+import { mountKnightRig } from "../knight-rig.js";
+import { drawRiggedKnight } from "../knight-draw.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["hagar", "ishmael"] });
 
@@ -229,71 +241,43 @@ const camera = new THREE.PerspectiveCamera(68, 1, 0.1, LEVEL.cameraFar);
 const knightPos = new THREE.Vector3(0, 0, -3.3);
 const knight = new THREE.Group();
 scene.add(knight);
-const armor = new THREE.MeshStandardMaterial({ color: 0xc5ced6, roughness: 0.4, metalness: 0.62, emissive: 0x6d7882, emissiveIntensity: 0.42 });
-const capeMat = new THREE.MeshStandardMaterial({ color: 0x1c3f8c, roughness: 0.72, metalness: 0.04, emissive: 0x1a3d86, emissiveIntensity: 0.5, side: THREE.DoubleSide });
-const gold = new THREE.MeshStandardMaterial({ color: 0xd4b15a, roughness: 0.38, metalness: 0.5, emissive: 0x9a7428, emissiveIntensity: 0.55 });
 const skin = new THREE.MeshStandardMaterial({ color: 0xefd0b0, roughness: 0.7, emissive: 0x5c4638, emissiveIntensity: 0.16 });
-const hairMat = new THREE.MeshStandardMaterial({ color: 0xd5dde6, roughness: 0.55, metalness: 0.2, emissive: 0x9aa4b0, emissiveIntensity: 0.35 });
-const swordMat = new THREE.MeshStandardMaterial({ color: 0xf0d078, roughness: 0.3, metalness: 0.6, emissive: 0xffe08a, emissiveIntensity: 0.85 });
-const shieldMat = new THREE.MeshStandardMaterial({ color: 0x1e4f9a, roughness: 0.45, metalness: 0.3, emissive: 0x163e86, emissiveIntensity: 0.4 });
-const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.72, 2, 8), armor);
-body.position.y = 0.78;
-knight.add(body);
-const tabard = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.5, 0.06), capeMat);
-tabard.position.set(0, 0.98, 0.26);
-knight.add(tabard);
-const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), skin);
-head.position.y = 1.42;
-knight.add(head);
-const hair = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), hairMat);
-hair.position.y = 1.56;
-hair.scale.set(1.15, 0.55, 1.05);
-knight.add(hair);
-const cape = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 1.05), capeMat);
-cape.position.set(0, 0.86, -0.22);
-knight.add(cape);
-function trim(w, h, d, x, y, z) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), gold);
-  mesh.position.set(x, y, z);
-  knight.add(mesh);
-}
-trim(0.82, 0.05, 0.04, 0, 1.36, -0.2);
-trim(0.5, 0.045, 0.05, 0, 0.72, 0.28);
-const shieldMesh = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.56, 0.42), shieldMat);
-shieldMesh.position.set(0.34, 0.98, 0.28);
-knight.add(shieldMesh);
-const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.08, 0), gold);
-star.scale.set(1, 1.3, 0.25);
-star.position.set(0.4, 1.02, 0.28);
-knight.add(star);
-const swordGrp = new THREE.Group();
-const blade = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.78, 0.035), swordMat);
-blade.position.y = 0.36;
-swordGrp.add(blade);
-const guard = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.045, 0.05), gold);
-swordGrp.add(guard);
-swordGrp.position.set(-0.34, 0.78, 0.18);
-swordGrp.rotation.z = 0.55;
-knight.add(swordGrp);
+const rig = mountKnightRig(THREE, knight);
+const swordGrp = rig.swordGrp;
 const swordSwing = createSwordSwing(swordGrp);
 const strikeBuffer = createStrikeBuffer(() => {
   swordSwing.start();
   swordSlash();
 });
-const fill = new THREE.PointLight(0xfff4e4, 4.5, 2.2, 2);
-fill.position.set(0, 1.5, -0.85);
-fill.layers.set(1);
-knight.add(fill);
-knight.traverse((obj) => { if (obj.isMesh) obj.layers.enable(1); });
 camera.layers.enable(1);
-const belt = new THREE.SpotLight(0xfff0cc, 36, 11.5, BELT_ANGLE, 0.82, 1.5);
-belt.position.set(0, 1.55, 0.2);
-belt.target.position.set(0, 0.02, 4.4);
-knight.add(belt);
-knight.add(belt.target);
 
 
-const sand = new THREE.MeshStandardMaterial({ color: 0xc4a06a, roughness: 1 });
+function grainTexture(base, a, b, rows) {
+  const c = document.createElement("canvas");
+  c.width = 128;
+  c.height = 128;
+  const g = c.getContext("2d");
+  g.fillStyle = base;
+  g.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < rows; i++) {
+    g.strokeStyle = i % 2 ? a : b;
+    g.globalAlpha = 0.45;
+    g.beginPath();
+    const y = (i * 5) % 128;
+    g.moveTo(0, y);
+    g.quadraticCurveTo(40, y + 7, 84, y - 4);
+    g.quadraticCurveTo(110, y + 5, 128, y);
+    g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(9, 9);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const sandMap = grainTexture("#c4a06a", "#a07848", "#e4c492", 28);
+const sand = new THREE.MeshStandardMaterial({ color: 0xffffff, map: sandMap, roughness: 1 });
+const solids = [];
 function dune(x, z, sx, sz) {
   const m = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 7), sand);
   m.scale.set(sx, 0.32, sz);
@@ -304,6 +288,19 @@ dune(-7.2, 5.4, 3.4, 2.4);
 dune(8.1, -2.6, 3.1, 2.2);
 dune(3.6, 8.2, 2.6, 1.8);
 dune(-5.4, -7.2, 2.8, 2);
+dune(1.2, -8.4, 3.6, 2.1);
+dune(-9.4, 1.2, 2.2, 1.6);
+const rockMat = new THREE.MeshStandardMaterial({ color: 0x8d7562, roughness: 1 });
+function rock(x, z, s) {
+  const m = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), rockMat);
+  m.position.set(x, s * 0.32, z);
+  m.rotation.set(s, 0.6, 0.2);
+  scene.add(m);
+  solids.push({ x, z, r: s * 0.9 });
+}
+rock(-6.4, 2.2, 0.62);
+rock(7.2, 3.4, 0.48);
+rock(5.5, -6.2, 0.55);
 const bushMat = new THREE.MeshStandardMaterial({ color: 0x5d6b3a, roughness: 1 });
 function shrub(x, z, s) {
   const g = new THREE.Group();
@@ -315,24 +312,47 @@ function shrub(x, z, s) {
   g.add(b);
   g.position.set(x, 0, z);
   scene.add(g);
+  solids.push({ x, z, r: 0.42 * s });
 }
 shrub(2.4, 3.6, 1.15);
 shrub(-3.8, 5.2, 0.8);
+shrub(6.8, -1.4, 0.7);
+const folkHair = new THREE.MeshStandardMaterial({ color: 0x2a2118, roughness: 0.85 });
 function wanderer(x, z, s, robe) {
   const g = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({ color: robe, roughness: 1 });
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.16 * s, 0.42 * s, 2, 6), mat);
-  body.position.y = 0.46 * s;
-  g.add(body);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.11 * s, 8, 6), skin);
-  head.position.y = 0.88 * s;
+  const mat = new THREE.MeshStandardMaterial({ color: robe, roughness: 0.94 });
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.15 * s, 0.26 * s, 2, 6), mat);
+  torso.position.y = 0.58 * s;
+  g.add(torso);
+  const limb = (px, py, len) => {
+    const pivot = new THREE.Group();
+    pivot.position.set(px, py, 0);
+    const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.042 * s, len, 2, 4), skin);
+    mesh.position.y = -len * 0.55;
+    pivot.add(mesh);
+    g.add(pivot);
+    return pivot;
+  };
+  const legs = [limb(-0.07 * s, 0.36 * s, 0.22 * s), limb(0.07 * s, 0.36 * s, 0.22 * s)];
+  const arms = [limb(-0.2 * s, 0.68 * s, 0.2 * s), limb(0.2 * s, 0.68 * s, 0.2 * s)];
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.12 * s, 8, 6), skin);
+  head.position.y = 0.9 * s;
   g.add(head);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.125 * s, 7, 5), folkHair);
+  hair.scale.set(1.05, 0.45, 1);
+  hair.position.y = 0.97 * s;
+  g.add(hair);
   g.position.set(x, 0, z);
+  g.userData.pose = { torso, legs, arms, s, phase: x * 2 };
   scene.add(g);
   return g;
 }
 const hagar = wanderer(0.35, 1.15, 1, 0xc4a574);
 const ishmael = wanderer(-0.55, 1.95, 0.68, 0x8d6a48);
+const skinBag = new THREE.Mesh(new THREE.SphereGeometry(0.11, 6, 5), new THREE.MeshStandardMaterial({ color: 0x8d4a32, roughness: 0.72 }));
+skinBag.scale.set(0.75, 1.2, 0.7);
+skinBag.position.set(0.02, -0.16, 0.06);
+hagar.userData.pose.arms[1].add(skinBag);
 const hagarHome = hagar.position.clone();
 const boyHome = ishmael.position.clone();
 function pairCenter() {
@@ -354,8 +374,8 @@ for (let i = 0; i < 7; i++) {
 }
 
 const ground = new THREE.Mesh(
-  new THREE.CircleGeometry(LEVEL.arenaRadius, 28),
-  new THREE.MeshStandardMaterial({ color: 0xb08960, roughness: 1 })
+  new THREE.CircleGeometry(LEVEL.arenaRadius, 40),
+  new THREE.MeshStandardMaterial({ color: 0xffffff, map: sandMap, roughness: 1 })
 );
 ground.rotation.x = -Math.PI / 2;
 scene.add(ground);
@@ -368,6 +388,12 @@ scene.add(moon);
 const archerMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 1 });
 const archer = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 0), archerMat);
 archer.scale.set(0.85, 1.5, 0.85);
+const cloak = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.95, 1.35),
+  new THREE.MeshBasicMaterial({ color: 0x140c16, side: THREE.DoubleSide })
+);
+cloak.position.set(0, -0.05, -0.2);
+archer.add(cloak);
 scene.add(archer);
 const attackOrigin = new THREE.Vector3();
 const bow = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, 4, 8, Math.PI), new THREE.MeshBasicMaterial({ color: 0x2a2030 }));
@@ -412,6 +438,7 @@ let yaw = 0;
 let camYaw = 0;
 let velX = 0;
 let velZ = 0;
+let poseDt = 0.016;
 let camX = 0;
 let camZ = -11;
 let screen = "open";
@@ -539,10 +566,28 @@ function litAmount(pos) {
   const fall = smoothstep(9.5, 2.2, Math.hypot(dx, dz));
   return beam * fall;
 }
+function separate(p, r) {
+  const dx = knightPos.x - p.x;
+  const dz = knightPos.z - p.z;
+  const d = Math.hypot(dx, dz) || 0.0001;
+  const min = r + 0.38;
+  if (d >= min) return;
+  knightPos.x = p.x + (dx / d) * min;
+  knightPos.z = p.z + (dz / d) * min;
+}
 function clampKnight() {
   const box = LEVEL.bounds;
-  knightPos.x = Math.max(box.minX, Math.min(box.maxX, knightPos.x));
-  knightPos.z = Math.max(box.minZ, Math.min(box.maxZ, knightPos.z));
+  const boxIn = () => {
+    knightPos.x = Math.max(box.minX, Math.min(box.maxX, knightPos.x));
+    knightPos.z = Math.max(box.minZ, Math.min(box.maxZ, knightPos.z));
+  };
+  boxIn();
+  for (let n = 0; n < 2; n++) {
+    for (const s of solids) separate(s, s.r);
+    separate(hagar.position, 0.72);
+    separate(ishmael.position, 0.52);
+    boxIn();
+  }
 }
 function protectedPoints() {
   return [
@@ -714,6 +759,9 @@ function tickWindup(dt) {
   aimPositions[4] = to.y;
   aimPositions[5] = to.z;
   aimGeo.attributes.position.needsUpdate = true;
+  const pull = 1 - Math.max(windup.left, 0) / LEVEL.archerWindupSec;
+  bow.scale.x = 1 + pull * 0.45;
+  archer.rotation.x = -pull * 0.35;
   if (windup.left > 0) return;
   releaseArrow();
 }
@@ -723,6 +771,8 @@ function releaseArrow() {
   aimLine.visible = false;
   archerMat.emissive.setHex(0x120818);
   archerMat.emissiveIntensity = 1;
+  bow.scale.x = 1;
+  archer.rotation.x = 0;
   if (!shot || !archerUp || screen !== "fight") return;
   const entry = windupLog[windupLog.length - 1];
   if (entry && entry.release == null) entry.release = elapsed;
@@ -790,7 +840,11 @@ function moveWisps(dt) {
         hurt(8);
       }
     }
+    const bob = Math.sin(elapsed * 3.2 + wisp.id);
+    wisp.pos.y = 0.75 + bob * 0.08;
     wisp.mesh.position.copy(wisp.pos);
+    wisp.mesh.lookAt(knightPos.x, wisp.pos.y, knightPos.z);
+    wisp.mesh.scale.setScalar(1.3 * (1 + Math.abs(bob) * 0.04));
     const lit = litAmount(wisp.pos);
     wisp.lit = lit;
     wisp.mat.opacity = 0.14 + 0.86 * lit;
@@ -803,8 +857,22 @@ function moveWisps(dt) {
     wisp.eyeMat.opacity = 0.28 + 0.72 * lit;
   }
   for (let i = wisps.length - 1; i >= 0; i--) {
-    if (wisps[i].alive) continue;
-    scene.remove(wisps[i].mesh);
+    const wisp = wisps[i];
+    if (wisp.alive) continue;
+    if (wisp.dust == null) {
+      wisp.dust = 0.42;
+      wisp.base = { x: wisp.mesh.scale.x, y: wisp.mesh.scale.y, z: wisp.mesh.scale.z };
+    }
+    wisp.dust -= dt;
+    const k = Math.max(0, wisp.dust / 0.42);
+    wisp.pos.y = Math.max(0.05, wisp.pos.y - dt * 2.6);
+    wisp.mesh.position.copy(wisp.pos);
+    wisp.mesh.scale.set(wisp.base.x * (0.3 + 0.7 * k), wisp.base.y * k, wisp.base.z * (0.3 + 0.7 * k));
+    wisp.mat.opacity = 0.9 * k;
+    wisp.coreMat.opacity = 0.85 * k;
+    wisp.eyeMat.opacity = k;
+    if (wisp.dust > 0) continue;
+    scene.remove(wisp.mesh);
     wisps.splice(i, 1);
   }
 }
@@ -838,12 +906,30 @@ function moveArrows(dt) {
     }
   }
 }
+function poseFolk(g, amp) {
+  const p = g.userData.pose;
+  if (!p) return;
+  p.phase += poseDt * 1.8;
+  const breath = Math.sin(p.phase) * 0.025 * p.s;
+  p.torso.position.y = 0.58 * p.s + breath;
+  const sway = Math.sin(p.phase * 0.5) * amp;
+  p.arms[0].rotation.x = 0.2 + sway;
+  p.arms[1].rotation.x = 0.2 - sway;
+  p.legs[0].rotation.x = sway * 0.35;
+  p.legs[1].rotation.x = -sway * 0.35;
+}
 function idleWorld(dt, now) {
-  const t = now * 0.001;
+  poseDt = dt;
   hagarScare = Math.max(0, hagarScare - dt * 1.6);
   hagar.position.z = hagarHome.z - hagarScare * 0.06;
+  hagar.rotation.x = hagarScare * 0.38;
+  ishmael.rotation.z = Math.sin(hagarScare * 14) * 0.16 * hagarScare;
+  poseFolk(hagar, 0.16 + hagarScare);
+  poseFolk(ishmael, 0.32);
   for (const gust of gusts) {
-    gust.position.x += dt * 3.2;
+    gust.position.x += dt * 3.4;
+    gust.rotation.z = Math.sin(gust.position.x * 0.45) * 0.5;
+    gust.position.y = 0.22 + Math.abs(Math.sin(gust.position.x * 0.7)) * 0.4;
     if (gust.position.x > 14) gust.position.x = -14;
   }
 }
@@ -896,6 +982,7 @@ function updateFight(dt, now) {
     }
   }
   if (blocking && elapsed >= blockUntil) endBlock();
+  poseDt = dt;
   moveKnight(dt);
   moveWisps(dt);
   moveArrows(dt);
@@ -1220,29 +1307,85 @@ function disk(x, y, rx, ry, color) {
   c2.ellipse(x, y, Math.max(0.5, rx), Math.max(0.5, ry), 0, 0, Math.PI * 2);
   c2.fill();
 }
-function drawPerson(x, y, h, robe, hair, phase) {
+function limb(x, y, rot, len, thick, color) {
+  c2.save();
+  c2.translate(x, y);
+  c2.rotate(rot);
+  c2.fillStyle = color;
+  c2.fillRect(-thick * 0.5, 0, thick, len);
+  c2.beginPath();
+  c2.arc(0, len, thick * 0.42, 0, Math.PI * 2);
+  c2.fill();
+  c2.restore();
+}
+function drawPerson(x, y, h, robe, hair, phase, opt) {
+  const o = opt || {};
   const u = h / 110;
-  const bob = Math.abs(Math.sin(phase || 0)) * 3 * u;
+  const walk = Math.abs(phase) > 0.35;
+  const now = performance.now() / 1000;
+  const step = walk ? Math.sin(phase) : 0;
+  const bob = (walk ? Math.abs(Math.cos(phase)) * 3.4 : Math.sin(now * 2.1) * 1.15) * u;
+  const breath = Math.sin(now * 2.4 + x * 0.01) * 1.6 * u;
+  const tone = o.skin || "#f0c9a0";
+  const lift = Math.max(0, step);
+  const plant = Math.max(0, -step);
   c2.save();
   c2.translate(x, y - bob);
+  c2.fillStyle = "rgba(42, 28, 16, 0.24)";
+  c2.beginPath();
+  c2.ellipse(step * 4 * u, 3 * u, (13 - Math.abs(step) * 3) * u, 4.2 * u, 0, 0, Math.PI * 2);
+  c2.fill();
+  if (!o.raise) limb(-11 * u, -64 * u + breath, 0.42 + step * 0.75, 24 * u, 4.6 * u, tone);
+  limb(-5 * u, -16 * u, -0.15 + plant * 0.25 - lift * 0.95, 17 * u - lift * 6 * u, 5 * u, tone);
+  limb(5 * u, -16 * u, 0.15 - lift * 0.25 + plant * 0.95, 17 * u - plant * 6 * u, 5 * u, tone);
   c2.fillStyle = robe;
   c2.beginPath();
-  c2.moveTo(-16 * u, -70 * u);
-  c2.quadraticCurveTo(-22 * u, -30 * u, -14 * u, 0);
-  c2.lineTo(14 * u, 0);
-  c2.quadraticCurveTo(22 * u, -30 * u, 16 * u, -70 * u);
+  c2.moveTo(-15 * u, -74 * u + breath);
+  c2.quadraticCurveTo(-22 * u, -34 * u, (-12 - step * 4) * u, 2 * u);
+  c2.lineTo((12 + step * 4) * u, 2 * u);
+  c2.quadraticCurveTo(22 * u, -34 * u, 15 * u, -74 * u + breath);
   c2.closePath();
   c2.fill();
-  c2.fillStyle = "#f0c9a0";
+  if (o.veil) {
+    c2.fillStyle = robe;
+    c2.beginPath();
+    c2.moveTo(-8 * u, -78 * u);
+    c2.quadraticCurveTo(-18 * u, -40 * u, -6 * u, -6 * u);
+    c2.lineTo(2 * u, -8 * u);
+    c2.quadraticCurveTo(-4 * u, -46 * u, 6 * u, -80 * u);
+    c2.fill();
+  }
+  if (o.bands) {
+    o.bands.forEach((color, i) => {
+      c2.fillStyle = color;
+      c2.fillRect(-12 * u, (-58 + i * 12) * u, 24 * u, 4.5 * u);
+    });
+  }
+  if (o.raise) {
+    limb(-8 * u, -62 * u + breath, 0.5, 22 * u, 4.6 * u, tone);
+    limb(4 * u, -68 * u + breath, -2.35, 22 * u, 4.6 * u, tone);
+  } else limb(11 * u, -62 * u + breath, -0.38 - step * 0.75, 22 * u, 4.6 * u, tone);
+  c2.fillStyle = tone;
   c2.beginPath();
-  c2.arc(0, -86 * u, 12 * u, 0, Math.PI * 2);
+  c2.arc(0, -88 * u + breath * 0.25, 12 * u, 0, Math.PI * 2);
   c2.fill();
   c2.fillStyle = hair;
   c2.beginPath();
-  c2.arc(0, -92 * u, 13 * u, Math.PI, 0);
+  c2.arc(0, -93 * u + breath * 0.25, 12.4 * u, Math.PI * 1.02, Math.PI * 1.98);
   c2.fill();
-  disk(-4 * u, -86 * u, 1.3 * u, 1.5 * u, "#2a2118");
-  disk(4 * u, -86 * u, 1.3 * u, 1.5 * u, "#2a2118");
+  disk(-4.2 * u, -88 * u, 1.35 * u, 1.55 * u, "#2a2118");
+  disk(4.2 * u, -88 * u, 1.35 * u, 1.55 * u, "#2a2118");
+  c2.strokeStyle = "rgba(120, 64, 48, 0.55)";
+  c2.lineWidth = Math.max(1, u);
+  c2.beginPath();
+  c2.arc(0, -84 * u, 3.4 * u, 0.2, Math.PI - 0.2);
+  c2.stroke();
+  if (o.beard) {
+    c2.fillStyle = hair;
+    c2.beginPath();
+    c2.ellipse(0, -78 * u, 7 * u, 6 * u, 0, 0, Math.PI);
+    c2.fill();
+  }
   c2.restore();
 }
 function lightShaft(w, h, t) {
@@ -1259,107 +1402,73 @@ function lightShaft(w, h, t) {
   c2.fill();
 }
 function drawKnightFigure(x, y, h, kneel) {
-  const u = h / 260;
-  const k = Math.max(0, Math.min(1, kneel));
-  const drop = k * 36 * u;
-  c2.save();
-  c2.translate(x, y + k * 18);
-  c2.fillStyle = "#1c3f8c";
-  c2.beginPath();
-  c2.moveTo(-16 * u, -88 * u + drop);
-  c2.quadraticCurveTo((-46 - k * 10) * u, -30 * u + drop * 0.35, (-30 - k * 8) * u, -4 * u);
-  c2.lineTo((30 + k * 8) * u, -4 * u);
-  c2.quadraticCurveTo((46 + k * 10) * u, -30 * u + drop * 0.35, 16 * u, -88 * u + drop);
-  c2.fill();
-  c2.strokeStyle = "#e2b54e";
-  c2.lineWidth = 2;
-  c2.stroke();
-  c2.fillStyle = "#c4a574";
-  if (k < 0.45) {
-    c2.fillRect(-10 * u, -26 * u, 8 * u, 26 * u);
-    c2.fillRect(3 * u, -26 * u, 8 * u, 26 * u);
-  } else {
-    c2.fillRect(6 * u, -12 * u, 16 * u, 8 * u);
-  }
-  c2.fillStyle = "#d5dee6";
-  c2.fillRect(-13 * u, -72 * u + drop, 26 * u, 46 * u);
-  c2.fillStyle = "#1e4f9a";
-  c2.fillRect(-8 * u, -66 * u + drop, 16 * u, 26 * u);
-  c2.fillStyle = "rgba(255, 231, 160, 0.85)";
-  c2.fillRect(-16 * u, -42 * u + drop, 32 * u, 8 * u);
-  c2.fillStyle = "#f0d078";
-  c2.fillRect(-13 * u, -40 * u + drop, 26 * u, 4 * u);
-  c2.fillStyle = "#2a5caa";
-  c2.beginPath();
-  c2.moveTo(-28 * u, -66 * u + drop);
-  c2.lineTo(-16 * u, -66 * u + drop);
-  c2.lineTo(-16 * u, -46 * u + drop);
-  c2.lineTo(-22 * u, -38 * u + drop);
-  c2.lineTo(-28 * u, -46 * u + drop);
-  c2.closePath();
-  c2.fill();
-  c2.fillStyle = "#e2b54e";
-  c2.beginPath();
-  c2.moveTo(-22 * u, -58 * u + drop);
-  c2.lineTo(-20 * u, -52 * u + drop);
-  c2.lineTo(-22 * u, -46 * u + drop);
-  c2.lineTo(-24 * u, -52 * u + drop);
-  c2.fill();
-  if (k >= 0.45) {
-    c2.fillStyle = "#d5dee6";
-    c2.beginPath();
-    c2.ellipse(-16 * u, -6 * u, 13 * u, 7 * u, 0, 0, Math.PI * 2);
-    c2.fill();
-    c2.strokeStyle = "#e2b54e";
-    c2.lineWidth = 2;
-    c2.stroke();
-  }
-  c2.fillStyle = "#f0c9a0";
-  c2.beginPath();
-  c2.arc(0, -90 * u + drop, 13 * u, 0, Math.PI * 2);
-  c2.fill();
-  c2.fillStyle = "#e7eef4";
-  c2.beginPath();
-  c2.arc(0, -94 * u + drop, 13 * u, Math.PI, 0);
-  c2.fill();
-  disk(-4.5 * u, -90 * u + drop, 1.8 * u, 2 * u, "#2f6fbe");
-  disk(4.5 * u, -90 * u + drop, 1.8 * u, 2 * u, "#2f6fbe");
-  c2.save();
-  c2.translate(22 * u, -34 * u + drop);
-  c2.rotate(0.35 + k * 0.85);
-  c2.fillStyle = "rgba(255, 231, 160, 0.55)";
-  c2.fillRect(-5 * u, -36 * u, 10 * u, 34 * u);
-  c2.fillStyle = "#ffe7a0";
-  c2.fillRect(-2 * u, -34 * u, 4 * u, 32 * u);
-  c2.fillStyle = "#e2b54e";
-  c2.fillRect(-5 * u, -4 * u, 10 * u, 3 * u);
-  c2.restore();
-  c2.restore();
+  drawRiggedKnight(c2, x, y, h * 0.4, { kneel, time: cineT, phase: 0, walk: 0 });
 }
-
 function drawAngel(x, y, hgt) {
+  const flap = Math.sin(performance.now() / 260) * 0.35;
   c2.save();
+  c2.translate(x, y - hgt * 0.62);
+  c2.fillStyle = "rgba(255, 250, 236, 0.92)";
+  c2.beginPath();
+  c2.ellipse(-hgt * 0.22, 4, hgt * 0.34, hgt * 0.12, -0.7 + flap, 0, Math.PI * 2);
+  c2.ellipse(hgt * 0.22, 4, hgt * 0.34, hgt * 0.12, 0.7 - flap, 0, Math.PI * 2);
+  c2.fill();
+  c2.restore();
   const g = c2.createRadialGradient(x, y - hgt * 0.45, 6, x, y - hgt * 0.4, hgt * 0.75);
-  g.addColorStop(0, "rgba(255, 244, 214, 0.9)");
+  g.addColorStop(0, "rgba(255, 244, 214, 0.55)");
   g.addColorStop(1, "rgba(255, 244, 214, 0)");
   c2.fillStyle = g;
   c2.beginPath();
   c2.ellipse(x, y - hgt * 0.4, hgt * 0.42, hgt * 0.55, 0, 0, Math.PI * 2);
   c2.fill();
-  c2.restore();
-  drawPerson(x, y, hgt, "#f7f1e4", "#f4efe8", 0);
+  drawPerson(x, y, hgt, "#f7f1e4", "#f4efe8", 0, { skin: "#fff6e8", raise: true });
+}
+function drawDesert(groundY, w, h, hot) {
+  sky(hot ? "#fff1d4" : "#4a301c", hot ? "#e7c48a" : "#e7b888");
+  if (!hot) {
+    const sun = c2.createRadialGradient(w * 0.16, h * 0.16, 8, w * 0.16, h * 0.16, 90);
+    sun.addColorStop(0, "rgba(255, 236, 190, 0.95)");
+    sun.addColorStop(1, "rgba(255, 220, 150, 0)");
+    c2.fillStyle = sun;
+    c2.beginPath();
+    c2.arc(w * 0.16, h * 0.16, 90, 0, Math.PI * 2);
+    c2.fill();
+    c2.fillStyle = "#ffe6b4";
+    c2.beginPath();
+    c2.arc(w * 0.16, h * 0.16, 26, 0, Math.PI * 2);
+    c2.fill();
+  }
+  c2.fillStyle = hot ? "#e4c48a" : "#d2b07a";
+  c2.beginPath();
+  c2.moveTo(0, groundY + 6);
+  for (let i = 0; i <= 6; i++) {
+    const x = (w / 6) * i;
+    const crest = groundY - 6 - (i % 2) * 26;
+    c2.quadraticCurveTo(x - w / 12, crest - 18, x, crest);
+  }
+  c2.lineTo(w, h);
+  c2.lineTo(0, h);
+  c2.fill();
 }
 function drawBush(x, ground) {
-  c2.fillStyle = "#5d6b3a";
-  c2.beginPath();
-  c2.ellipse(x, ground - 28, 46, 22, 0, 0, Math.PI * 2);
-  c2.fill();
+  const sway = Math.sin(performance.now() / 420) * 4;
   c2.fillStyle = "#44522c";
   c2.beginPath();
-  c2.ellipse(x - 18, ground - 16, 28, 14, 0, 0, Math.PI * 2);
+  c2.ellipse(x, ground - 8, 62, 16, 0, 0, Math.PI * 2);
+  c2.fill();
+  c2.fillStyle = "#5d6b3a";
+  c2.beginPath();
+  c2.ellipse(x - 8 + sway, ground - 36, 42, 24, 0, 0, Math.PI * 2);
+  c2.fill();
+  c2.fillStyle = "#748454";
+  c2.beginPath();
+  c2.ellipse(x + 18 + sway, ground - 46, 24, 14, 0, 0, Math.PI * 2);
   c2.fill();
 }
-function drawSkin(x, y, s) {
+function drawSkin(x, y, s, phase) {
+  const swing = Math.sin(phase || 0) * 7 * s;
+  c2.save();
+  c2.translate(swing, 0);
   c2.fillStyle = "#8d4a32";
   c2.beginPath();
   c2.moveTo(x, y - 14 * s);
@@ -1367,8 +1476,13 @@ function drawSkin(x, y, s) {
   c2.quadraticCurveTo(x, y + 18 * s, x - 9 * s, y + 10 * s);
   c2.quadraticCurveTo(x - 14 * s, y - 6 * s, x, y - 14 * s);
   c2.fill();
+  c2.fillStyle = "#6ec4d2";
+  c2.beginPath();
+  c2.ellipse(x, y + 2 * s, 4 * s, 6 * s, 0, 0, Math.PI * 2);
+  c2.fill();
   c2.fillStyle = "#5c3218";
   c2.fillRect(x - 3 * s, y - 18 * s, 6 * s, 6 * s);
+  c2.restore();
 }
 function drawSeated(x, y, robe) {
   c2.fillStyle = robe;
@@ -1404,9 +1518,14 @@ function drawWell(x, ground, reveal) {
   c2.beginPath();
   c2.ellipse(x, ground - 6, 32, 13, 0, 0, Math.PI * 2);
   c2.fill();
+  const ripple = 1 + Math.sin(performance.now() / 180) * 0.08;
   c2.fillStyle = "#6ec4d2";
   c2.beginPath();
-  c2.ellipse(x, ground - 6, 16, 6, 0, 0, Math.PI * 2);
+  c2.ellipse(x, ground - 6, 16 * ripple, 6, 0, 0, Math.PI * 2);
+  c2.fill();
+  c2.fillStyle = "rgba(255,255,255,0.55)";
+  c2.beginPath();
+  c2.ellipse(x - 4, ground - 8, 6, 2, -0.4, 0, Math.PI * 2);
   c2.fill();
   c2.globalAlpha = 1;
 }
@@ -1415,25 +1534,31 @@ function drawOpen(t) {
   const h = window.innerHeight;
   const groundY = h * 0.76;
   if (t < 11.7) {
-    sky("#3a2418", "#e0b07a");
-    c2.fillStyle = "#c4a06a";
-    c2.fillRect(0, groundY, w, h);
-    c2.fillStyle = "#d8b888";
-    c2.beginPath();
-    c2.ellipse(w * 0.78, groundY + 8, 70, 18, 0, 0, Math.PI * 2);
-    c2.fill();
-    const step = span(t, 0.6, 10.5);
-    const ax = lerp(w * 0.62, w * 0.28, step);
-    drawPerson(ax, groundY, h * 0.16, "#c4a574", "#3a241c", t * 2.4);
-    drawPerson(ax + 36, groundY, h * 0.11, "#8d6a48", "#2a2118", t * 2.4 + 1);
-    drawSkin(ax + 16, groundY - 24, 0.85);
+    drawDesert(groundY, w, h, false);
+    if (t < 4.9) {
+      drawPerson(w * 0.22, groundY, h * 0.18, "#6e4428", "#3a241c", 0, { beard: true, skin: "#e0b48a" });
+      drawPerson(w * 0.48, groundY, h * 0.16, "#c48a62", "#2a160e", 0, { veil: true, skin: "#c48a62" });
+      drawPerson(w * 0.66, groundY, h * 0.11, "#8d6a48", "#2a2118", 0, { skin: "#c48a62" });
+      drawSkin(w * 0.36, groundY - 28, 0.9, 0);
+    } else {
+      const step = span(t, 4.9, 11.2);
+      const ax = lerp(w * 0.58, w * 0.24, step);
+      drawPerson(w * 0.78, groundY, h * 0.17, "#6e4428", "#3a241c", 0, { beard: true, skin: "#e0b48a" });
+      drawPerson(ax, groundY, h * 0.16, "#c48a62", "#2a160e", t * 2.6, { veil: true, skin: "#c48a62" });
+      drawPerson(ax + 34, groundY, h * 0.11, "#8d6a48", "#2a2118", t * 2.6 + 1.2, { skin: "#c48a62" });
+      drawSkin(ax + 14, groundY - 30, 0.85, t * 2.6);
+      c2.fillStyle = "rgba(120, 78, 40, 0.28)";
+      for (let i = 0; i < 4; i++) {
+        c2.beginPath();
+        c2.ellipse(ax + 50 + i * 16, groundY - 2, 4, 2, 0.4, 0, Math.PI * 2);
+        c2.fill();
+      }
+    }
   } else if (t < 18.7) {
-    sky("#fff1d4", "#e7c48a");
+    drawDesert(groundY, w, h, true);
     lightShaft(w, h, t);
-    c2.fillStyle = "#d8b072";
-    c2.fillRect(0, groundY, w, h);
-    drawPerson(w * 0.4, groundY, h * 0.16, "#c4a574", "#3a241c", 0);
-    drawPerson(w * 0.58, groundY, h * 0.11, "#8d6a48", "#2a2118", 0);
+    drawPerson(w * 0.38, groundY, h * 0.16, "#c48a62", "#2a160e", 0, { veil: true, skin: "#c48a62", raise: true });
+    drawPerson(w * 0.58, groundY, h * 0.11, "#8d6a48", "#2a2118", 0, { skin: "#c48a62" });
   } else {
     sky("#fff6e4", "#e7d3a4");
     lightShaft(w, h, t);
@@ -1452,31 +1577,34 @@ function drawVictory(t) {
   const groundY = h * 0.76;
   if (t < vicCues[3].at) {
     const called = t >= vicCues[1].at;
-    sky(called ? "#fff1d4" : "#3a2418", called ? "#e7c48a" : "#c49258");
-    c2.fillStyle = called ? "#d8b072" : "#c4a06a";
-    c2.fillRect(0, groundY, w, h);
+    drawDesert(groundY, w, h, called);
     if (called) lightShaft(w, h, t);
+    drawPerson(w * 0.66, groundY, h * 0.09, "#8d6a48", "#2a2118", 0, { skin: "#c48a62" });
     drawBush(w * 0.62, groundY);
-    drawPerson(w * 0.64, groundY - 4, h * 0.08, "#8d6a48", "#2a2118", 0);
-    drawSeated(w * 0.24, groundY, "#c4a574");
-    if (called) drawAngel(w * 0.78, groundY - 10, h * 0.15);
+    drawSeated(w * 0.24, groundY, "#c48a62");
+    if (called) drawAngel(w * 0.8, groundY - 8, h * 0.16);
   } else if (t < vicCues[4].at) {
-    sky("#fff6e0", "#f0d2a0");
+    drawDesert(groundY, w, h, true);
     lightShaft(w, h, t);
-    c2.fillStyle = "#e0c090";
-    c2.fillRect(0, groundY, w, h);
     const reveal = span(t, vicCues[3].at, vicCues[3].at + 1.4);
     drawWell(w * 0.74, groundY, reveal);
-    drawPerson(w * 0.28, groundY, h * 0.16, "#c4a574", "#3a241c", 0);
-    drawSkin(w * 0.4, groundY - 22, 1);
-    drawPerson(w * 0.52, groundY, h * 0.11, "#8d6a48", "#2a2118", 0);
+    drawPerson(w * 0.28, groundY, h * 0.16, "#c48a62", "#2a160e", t * 2.2, { veil: true, skin: "#c48a62" });
+    drawSkin(w * 0.4, groundY - 22, 1, t * 2.2);
+    drawPerson(w * 0.52, groundY, h * 0.11, "#8d6a48", "#2a2118", t * 2.2 + 1, { skin: "#c48a62" });
   } else if (t < KNEEL_AT) {
-    sky("#fff6e4", "#f0d7a8");
+    drawDesert(groundY, w, h, true);
     lightShaft(w, h, t);
-    c2.fillStyle = "#e0c090";
-    c2.fillRect(0, groundY, w, h);
-    drawPerson(w * 0.38, groundY, h * 0.15, "#c4a574", "#3a241c", 0);
-    drawPerson(w * 0.56, groundY, h * 0.13, "#8d6a48", "#2a2118", 0);
+    drawPerson(w * 0.34, groundY, h * 0.15, "#c48a62", "#2a160e", 0, { veil: true, skin: "#c48a62" });
+    drawPerson(w * 0.56, groundY, h * 0.14, "#8d6a48", "#2a2118", t * 1.4, { skin: "#c48a62" });
+    c2.strokeStyle = "#6b4428";
+    c2.lineWidth = 3;
+    c2.beginPath();
+    c2.arc(w * 0.66, groundY - h * 0.08, 16, -1.2, 1.2);
+    c2.stroke();
+    c2.beginPath();
+    c2.moveTo(w * 0.66 + Math.cos(-1.2) * 16, groundY - h * 0.08 + Math.sin(-1.2) * 16);
+    c2.lineTo(w * 0.66 + Math.cos(1.2) * 16, groundY - h * 0.08 + Math.sin(1.2) * 16);
+    c2.stroke();
   } else {
     sky("#fff6e4", "#e7d3a4");
     lightShaft(w, h, t);
@@ -1487,10 +1615,15 @@ function drawVictory(t) {
   }
 }
 
-function publishView() {
+function publishView(dt) {
   knight.position.copy(knightPos);
   knight.rotation.y = yaw;
-  shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
+  rig.update(dt, {
+    moving: velX * velX + velZ * velZ > 0.002,
+    blocking: blockActive(),
+    hp: knightHp.hp,
+    downed: screen === "lose"
+  });
 }
 let last = performance.now();
 function frame(now) {
@@ -1522,7 +1655,7 @@ function frame(now) {
     updateFight(dt, now);
   }
   if (screen === "fight" || screen === "lose") {
-    publishView();
+    publishView(dt);
     placeCamera(dt);
     renderer.render(scene, camera);
     drawFx();
