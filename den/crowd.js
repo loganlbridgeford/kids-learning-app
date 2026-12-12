@@ -7,7 +7,7 @@ export const FAR_LIMIT = 0.42;
 const NEAR_LIMIT = 0.24;
 
 // Closest point on body's oriented spine segment (or center if circular) to (px, py).
-function projectOnSpine(body, px, py, out) {
+export function projectOnSpine(body, px, py, out) {
   const hl = body.halfLen || 0;
   if (!hl) {
     out.x = body.x;

@@ -82,6 +82,8 @@ export function createSession(world, input, layout, actors) {
     world.wisps.length = 0;
     world.archer = null;
     world.arrow = null;
+    world.archers.length = 0;
+    world.arrows.length = 0;
     tone(result);
     setScreen(result);
   }

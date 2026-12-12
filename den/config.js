@@ -50,6 +50,17 @@ export const SHADOW_WISP_ROSTER = SPIRIT.weapons.map((w) => (w.kind === "sword" 
 
 export const WISP = { radius: 0.3, speed: 0.6, damage: 34, hurtDistance: 0.55, shoved: 1.6, maxAlive: 4 };
 
+// 3D room archers keep a range band from the knight and loose arcing arrows; draw, aim and release match their clip lengths.
+export const ARCHERS = {
+  radius: 0.3, maxAlive: 2, firstSpawn: 4, spawnSec: 8, hits: 2, flinch: 0.75,
+  near: 2.6, far: 4.2, rushed: 1.9, speed: 0.75, backSpeed: 0.55,
+  drawSec: 1.5, aimSec: 0.5, releaseSec: 26 / 24, cooldown: 1.4,
+  arrowSpeed: 12, gravity: 9.81, damage: 10, aimHeight: 0.95, restSec: 2,
+  tall: { knight: 1.45, daniel: 1.3, lion: 0.9 },
+  // Stone faces of the 3D room, where arrows rebound.
+  wallX: 3.55, wallY: -0.02,
+};
+
 export const ARCHER = { windup: LEVEL_DEFAULTS.archerWindupSec, arrowSpeed: 3.1, arrowDamage: 8, cooldown: 2.4, hurtDistance: 0.5 };
 
 export const SPAWN_DOORS = [-2.15, 2.15];

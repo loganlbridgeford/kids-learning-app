@@ -1,5 +1,5 @@
 import { createKnightVitals } from "../knight-hp.js";
-import { DANIEL, KNIGHT, LION, SPIRIT } from "./config.js";
+import { ARCHERS, DANIEL, KNIGHT, LION, SPIRIT } from "./config.js";
 import { keepOnFloor } from "./crowd.js";
 import { knightBar } from "./hud.js";
 
@@ -36,7 +36,12 @@ export function createWorld() {
     wisps: [],
     archer: null,
     arrow: null,
+    archers: [],
+    arrows: [],
+    archerCap: 0,
+    archerRig: null,
     spawnIn: 0,
+    archerIn: 0,
     vitals: createKnightVitals(knightBar, KNIGHT.vitals),
     bodies: [],
   };
@@ -59,6 +64,7 @@ export function gatherBodies(world) {
   for (const body of world.bystanders) bodies.push(body);
   for (const spirit of world.spirits) bodies.push(spirit);
   if (world.archer) bodies.push(world.archer);
+  for (const archer of world.archers) bodies.push(archer);
   return bodies;
 }
 
@@ -81,5 +87,5 @@ export function resetWatch(world) {
   lions[0].yaw = 0.55;
   lions[1].yaw = -0.55;
   for (const lion of lions) Object.assign(lion, { vx: 0, vy: 0, rest: 1, goalX: lion.x, goalY: lion.y });
-  Object.assign(world, { seed: 1, wave: 0, score: 0, spirits: [], wisps: [], archer: null, arrow: null, spawnIn: 0.45 });
+  Object.assign(world, { seed: 1, wave: 0, score: 0, spirits: [], wisps: [], archer: null, arrow: null, archers: [], arrows: [], spawnIn: 0.45, archerIn: ARCHERS.firstSpawn });
 }

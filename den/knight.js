@@ -22,6 +22,7 @@ function nearestThreat(world, range) {
   };
   world.wisps.forEach(consider);
   world.spirits.forEach(consider);
+  world.archers.forEach(consider);
   return best;
 }
 

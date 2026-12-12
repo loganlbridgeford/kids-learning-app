@@ -75,8 +75,14 @@ export function resolveStrike(world) {
     killSpirit(world, wisp);
     removeAt(world.wisps, i);
   }
-  for (let i = world.spirits.length - 1; i >= 0; i--) {
-    const spirit = world.spirits[i];
+  strikeFoes(world, world.spirits, yaw);
+  strikeFoes(world, world.archers, yaw);
+}
+
+function strikeFoes(world, foes, yaw) {
+  const knight = world.knight;
+  for (let i = foes.length - 1; i >= 0; i--) {
+    const spirit = foes[i];
     if (!arcHitsBody(knight.x, knight.y, yaw, spirit.x, spirit.y, knight.reach, spirit.r, KNIGHT.strikeArc)) continue;
     const ready = spirit.stagger <= 0 && spirit.windup <= 0 && spirit.swing <= 0 && spirit.parriedAt !== spirit.hits;
     if (spirit.guard > 0 && ready && random(world) < spirit.guard) {
@@ -95,11 +101,12 @@ export function resolveStrike(world) {
     spirit.stagger = spirit.flinch;
     spirit.windup = 0;
     spirit.swing = 0;
+    spirit.shot = null;
     burst(spirit.x, spirit.y);
     ring(spirit.x, spirit.y, false);
     if (spirit.hits > 0) continue;
     killSpirit(world, spirit);
     floatText(spirit.x, spirit.y, "Cut through", SPIRIT.heights[spirit.kind] + 0.4);
-    removeAt(world.spirits, i);
+    removeAt(foes, i);
   }
 }
