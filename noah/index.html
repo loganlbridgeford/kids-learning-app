@@ -19,8 +19,9 @@
     padding: max(10px, env(safe-area-inset-top)) 12px 0; pointer-events: none; color: #f6efe2;
     font-family: system-ui, sans-serif;
   }
+  #level-tag { margin: 0 0 2px; font: 700 12px system-ui, sans-serif; letter-spacing: 0.06em; color: #e4d3b4; }
   #wave-label {
-    position: fixed; left: 0; right: 0; top: 24%; z-index: 6; margin: 0;
+    position: fixed; left: 0; right: 0; top: max(226px, 27%); z-index: 6; margin: 0;
     text-align: center; pointer-events: none; opacity: 0;
     font: 800 32px Georgia, serif; color: #fff6e4;
     text-shadow: 0 2px 16px #000;
@@ -30,24 +31,36 @@
   }
   #stick {
     left: 16px; width: 120px; height: 120px; border-radius: 50%;
-    background: rgba(244, 234, 210, 0.16); border: 3px solid #e4d3b4;
+    background: rgba(244, 234, 210, 0.18); border: 3px solid rgba(236, 216, 176, 0.9);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 2px 8px rgba(255, 240, 200, 0.16);
   }
   #knob {
     position: absolute; left: 50%; top: 50%; width: 52px; height: 52px;
-    margin: -26px 0 0 -26px; border-radius: 50%; background: #e4d3b4; pointer-events: none;
+    margin: -26px 0 0 -26px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff8e8, #d8be8f);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45); pointer-events: none;
   }
   #shield, #sword {
     width: 92px; height: 92px; border-radius: 50%; color: #fff8ee;
     font: 800 15px system-ui, sans-serif;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48), inset 0 2px 6px rgba(255, 255, 255, 0.18);
   }
-  #shield { right: 16px; border: 3px solid #c5d4de; background: #3e5c74; }
-  #sword { right: 116px; border: 3px solid #e4d3b4; background: #8d4a32; }
-  #shield.up { background: #6e8ea6; box-shadow: inset 0 0 0 4px #f2d48a; }
-  #sword.on { background: #c4893a; }
+  #shield { right: 16px; border: 3px solid #c5d4de; background: linear-gradient(180deg, #4b6e8a, #2f4a60); }
+  #sword { right: 116px; border: 3px solid #ebd7b0; background: linear-gradient(180deg, #a6573a, #743922); }
+  #shield.up { background: linear-gradient(180deg, #7da1bd, #4a6e8c); box-shadow: 0 0 18px rgba(242, 212, 138, 0.55), inset 0 0 0 4px #f2d48a; }
+  #sword.on { background: linear-gradient(180deg, #dca048, #a96d24); }
   #hint {
     position: fixed; left: 16px; right: 16px; bottom: 158px; z-index: 6;
     margin: 0; text-align: center; color: #f6efe2; pointer-events: none;
-    font: 600 13px/1.25 system-ui, sans-serif;
+    font: 600 13px/1.25 system-ui, sans-serif; text-shadow: 0 1px 6px rgba(0,0,0,0.85);
+  }
+  @media (max-height: 700px) {
+    #stick, #shield, #sword { bottom: max(18px, env(safe-area-inset-bottom)); }
+    #stick { width: 108px; height: 108px; }
+    #shield, #sword { width: 84px; height: 84px; font-size: 14px; }
+    #sword { right: 108px; }
+    #hint { bottom: 136px; font-size: 12px; }
+    #line { font-size: 19px; }
   }
   #say {
     position: fixed; left: 50%; top: 30%; transform: translate(-50%, -50%);
@@ -107,7 +120,7 @@
 <canvas id="fx"></canvas>
 <canvas id="cine"></canvas>
 <div id="look"></div>
-<div id="hud"></div>
+<div id="hud"><p id="level-tag">Level 1</p></div>
 <p id="wave-label">Wave 1</p>
 <div id="stick" aria-label="Move the servant"><div id="knob"></div></div>
 <p id="hint">Tap Strike or press J. Hold Shield or K. Step beside a sword.</p>
@@ -130,9 +143,14 @@ import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
 import { attachShadowMelee } from "../shadow-melee.js";
 import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
 import { mountKnightRig } from "../knight-rig.js";
-import { drawRiggedKnight } from "../knight-draw.js";
-import { makePerson, makeLion as buildLion, makeElephant as buildElephant, makeGiraffe as buildGiraffe, makeSheep as buildSheep, makeBird as buildBird, stepPerson, stepQuadruped, woodMaterial, sandMaterial, makeRock, makeBarrel } from "../cast.js";
-import { loadGltf, createActor, PACK } from "../pack.js";
+import { makePerson, makeLion as buildLion, makeElephant as buildElephant, makeGiraffe as buildGiraffe, makeSheep as buildSheep, makeBird as buildBird, stepPerson, stepQuadruped, woodMaterial, makeBarrel } from "../cast.js";
+import { createActor } from "../pack.js";
+import {
+  loadPack, graft, tintActor, place, drive, makeSpiritDress,
+  makeWispRig, stepWispRig, createFx, addSkyDome,
+  makeGroundTex, sculptTerrain, makeCampfire, stepCampfire,
+  resolveBodies, pushBox, pushCircle, sinkDead, aimRig, mixKeys, moveRig
+} from "../stage.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"] });
 
@@ -230,8 +248,10 @@ const strikeBuffer = createStrikeBuffer(() => {
 });
 
 const wood = woodMaterial(THREE, 0x8d5a32, 1.5);
-const woodDark = woodMaterial(THREE, 0x5a381f, 1.2);
-const plankMat = woodMaterial(THREE, 0xc4893a, 2.2);
+const woodDark = woodMaterial(THREE, 0x56351c, 1.2);
+const plankMat = woodMaterial(THREE, 0xb87a38, 2.2);
+const roofMat = woodMaterial(THREE, 0x6b4122, 1.8);
+const arkWinMat = new THREE.MeshBasicMaterial({ color: 0xffd27c });
 const ark = new THREE.Group();
 scene.add(ark);
 ark.position.set(0, 0, 2.35);
@@ -241,42 +261,64 @@ function box(parent, w, h, d, x, y, z, mat) {
   parent.add(m);
   return m;
 }
-box(ark, 7.4, 0.28, 2.15, 0, 0.2, 0, woodDark);
-box(ark, 1.1, 0.7, 1.5, 3.7, 0.55, 0, wood);
-box(ark, 0.7, 1.05, 0.9, -3.7, 0.7, 0, wood);
-for (let i = 0; i < 8; i++) {
-  const x = -3.15 + i * 0.9;
-  box(ark, 0.1, 2.15, 0.1, x, 1.25, -0.95, wood);
-  box(ark, 0.1, 2.15, 0.1, x, 1.25, 0.95, wood);
-  box(ark, 0.1, 0.1, 2.05, x, 2.3, 0, woodDark);
-  if (i % 2 === 0) {
-    box(ark, 0.78, 0.12, 0.08, x + 0.4, 0.55, -1.02, plankMat);
-    box(ark, 0.78, 0.12, 0.08, x + 0.4, 0.78, -1.02, plankMat);
+// Monumental timber gopher-wood Ark hull, ribs, planked cabin, roof, and boarding ramp
+box(ark, 7.6, 0.34, 2.25, 0, 0.22, 0, woodDark);
+box(ark, 7.9, 0.95, 2.4, 0, 0.82, 0, wood);
+// Sloped bow & stern prows
+const prowGeo = new THREE.BoxGeometry(1.35, 1.05, 1.95);
+const bowProw = new THREE.Mesh(prowGeo, wood);
+bowProw.position.set(4.15, 0.92, 0);
+bowProw.rotation.z = 0.36;
+const sternProw = new THREE.Mesh(prowGeo, wood);
+sternProw.position.set(-4.15, 0.92, 0);
+sternProw.rotation.z = -0.36;
+ark.add(bowProw, sternProw);
+// Vertical timber ribs & upper cabin deck
+for (let i = 0; i < 9; i++) {
+  const x = -3.4 + i * 0.85;
+  box(ark, 0.14, 2.15, 0.14, x, 1.3, -1.2, woodDark);
+  box(ark, 0.14, 2.15, 0.14, x, 1.3, 1.2, woodDark);
+  if (i % 2 === 0 && i < 8) {
+    box(ark, 0.82, 0.16, 0.08, x + 0.42, 1.5, -1.24, plankMat);
+    box(ark, 0.82, 0.16, 0.08, x + 0.42, 1.85, -1.24, plankMat);
   }
 }
-box(ark, 7.2, 0.08, 0.08, 0, 2.45, 0, woodDark);
-box(ark, 0.08, 2.6, 0.08, -2.4, 1.3, -1.35, wood);
-box(ark, 0.08, 2.6, 0.08, 2.2, 1.3, -1.35, wood);
-box(ark, 4.7, 0.08, 0.08, -0.1, 2.55, -1.35, wood);
-const lamp = new THREE.PointLight(0xffc98a, 14, 16, 2);
-lamp.position.set(0.2, 2.2, -1.2);
+// Upper cabin house & pitched timber roof
+box(ark, 5.4, 1.25, 1.88, 0, 1.95, 0, plankMat);
+const roofL = new THREE.Mesh(new THREE.BoxGeometry(5.9, 0.16, 1.38), roofMat);
+roofL.position.set(0, 2.74, -0.52);
+roofL.rotation.x = 0.36;
+const roofR = new THREE.Mesh(new THREE.BoxGeometry(5.9, 0.16, 1.38), roofMat);
+roofR.position.set(0, 2.74, 0.52);
+roofR.rotation.x = -0.36;
+ark.add(roofL, roofR);
+box(ark, 5.95, 0.18, 0.18, 0, 2.98, 0, woodDark);
+for (const wx of [-1.7, 0, 1.7]) {
+  box(ark, 0.68, 0.48, 0.12, wx, 2.02, -0.95, woodDark);
+  box(ark, 0.52, 0.34, 0.1, wx, 2.02, -0.98, arkWinMat);
+}
+// Wide timber loading ramp extending out toward the animals
+const ramp = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.12, 2.1), plankMat);
+ramp.position.set(-0.35, 0.42, -2.05);
+ramp.rotation.x = 0.34;
+ark.add(ramp);
+// Door frame & warm shipyard work lantern
+box(ark, 1.35, 1.35, 0.14, -0.35, 1.15, -1.22, woodDark);
+const lamp = new THREE.PointLight(0xffc98a, 14, 16, 1.8);
+lamp.position.set(-0.35, 2.32, -1.42);
 ark.add(lamp);
-const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 5), new THREE.MeshBasicMaterial({ color: 0xffc98a }));
+const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffe4a0 }));
 bulb.position.copy(lamp.position);
 ark.add(bulb);
-const deck = new THREE.Mesh(new THREE.PlaneGeometry(7.1, 1.9), plankMat);
-deck.rotation.x = -Math.PI / 2;
-deck.position.set(0, 0.36, 0);
-ark.add(deck);
-const rope = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.045, 8, 14), woodDark);
+const rope = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.05, 8, 14), woodDark);
 rope.rotation.x = Math.PI / 2;
-rope.position.set(1.4, 0.42, -0.35);
+rope.position.set(1.85, 1.34, -0.65);
 ark.add(rope);
 const barrel = makeBarrel(THREE);
-barrel.position.set(-2.1, 0.36, 0.35);
+barrel.position.set(-2.55, 1.3, -0.55);
 ark.add(barrel);
 const barrel2 = makeBarrel(THREE);
-barrel2.position.set(-1.55, 0.36, -0.2);
+barrel2.position.set(-1.95, 1.3, -0.82);
 barrel2.rotation.y = 0.4;
 ark.add(barrel2);
 
@@ -321,24 +363,86 @@ roster.forEach((row, i) => {
   animals.push({ kind: row[0], group, hx: row[1], hy: row[3], hz: row[2], scare: 0, awayX: 0, awayZ: 0, phase: i * 0.7 });
 });
 
-const groundGeo = new THREE.CircleGeometry(LEVEL.arenaRadius, 64);
-const groundPos = groundGeo.attributes.position;
-for (let i = 0; i < groundPos.count; i++) {
-  const x = groundPos.getX(i);
-  const y = groundPos.getY(i);
-  const r = Math.hypot(x, y);
-  const edge = Math.min(1, Math.max(0, (r - 5.5) / 7));
-  const h = Math.sin(x * 0.42) * Math.cos(y * 0.31) * 0.42 * (0.15 + edge);
-  groundPos.setZ(i, h);
+const solids = [];
+function solid(x, z, r) { solids.push({ x, z, r }); }
+for (const a of animals) {
+  if (a.kind !== "bird") solid(a.hx, a.hz, a.kind === "elephant" ? 0.85 : 0.62);
 }
-groundGeo.computeVertexNormals();
-const ground = new THREE.Mesh(groundGeo, sandMaterial(THREE, false));
-ground.rotation.x = -Math.PI / 2;
+const fxSys = createFx(THREE, scene);
+const skyDome = addSkyDome(THREE, scene, { top: "#0b1628", mid: "#1b2e46", horizon: "#364642", moonColor: 0xf4ecd2, moonX: -22, moonY: 32, moonZ: 44 });
+const campfires = [];
+for (const [fx, fz] of [[-4.8, -1.6], [4.9, -1.4]]) {
+  const cf = makeCampfire(THREE, fx, fz);
+  scene.add(cf);
+  campfires.push(cf);
+  solid(fx, fz, 0.6);
+}
+// Victory 3D floodwater, falling rain streaks, white dove with olive leaf, and 7-band rainbow arc
+const floodWater = new THREE.Mesh(
+  new THREE.CircleGeometry(56, 48),
+  new THREE.MeshStandardMaterial({ color: 0x265c8a, roughness: 0.25, metalness: 0.22, transparent: true, opacity: 0.86 })
+);
+floodWater.rotation.x = -Math.PI / 2;
+floodWater.position.y = -2.5;
+floodWater.visible = false;
+scene.add(floodWater);
+
+const rainDrops = [];
+const rainGeo = new THREE.CylinderGeometry(0.015, 0.015, 0.72, 4);
+const rainMat = new THREE.MeshBasicMaterial({ color: 0xbce0ff, transparent: true, opacity: 0.55 });
+const rainGroup = new THREE.Group();
+for (let i = 0; i < 65; i++) {
+  const drop = new THREE.Mesh(rainGeo, rainMat);
+  drop.position.set(((i * 19) % 24) - 12, (i * 1.7) % 14, ((i * 31) % 22) - 8);
+  rainGroup.add(drop);
+  rainDrops.push(drop);
+}
+rainGroup.visible = false;
+scene.add(rainGroup);
+
+const dove = new THREE.Group();
+const dWhite = new THREE.MeshStandardMaterial({ color: 0xfaf8f2, emissive: 0x38342a, emissiveIntensity: 0.35, roughness: 0.6 });
+const dBody = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), dWhite);
+dBody.scale.set(0.85, 0.75, 1.45);
+const dHead = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), dWhite);
+dHead.position.set(0, 0.1, 0.22);
+const dBeak = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.1, 5), new THREE.MeshStandardMaterial({ color: 0xe8a842 }));
+dBeak.rotation.x = Math.PI / 2;
+dBeak.position.set(0, 0.09, 0.34);
+const dLeaf = new THREE.Mesh(new THREE.SphereGeometry(0.07, 7, 5), new THREE.MeshStandardMaterial({ color: 0x3f8f48, emissive: 0x16381a, emissiveIntensity: 0.4 }));
+dLeaf.scale.set(1.5, 0.4, 0.8);
+dLeaf.position.set(0.08, 0.07, 0.38);
+const doveWings = [];
+for (const s of [-1, 1]) {
+  const w = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.04, 0.22), dWhite);
+  w.position.set(s * 0.24, 0.06, 0);
+  dove.add(w);
+  doveWings.push(w);
+}
+dove.add(dBody, dHead, dBeak, dLeaf);
+dove.visible = false;
+scene.add(dove);
+
+const rainbow = new THREE.Group();
+const rbColors = [0xe85848, 0xf09638, 0xf2d850, 0x5cb860, 0x4692d8, 0x6a5ac8, 0x9b5cc8];
+rbColors.forEach((col, i) => {
+  const arc = new THREE.Mesh(
+    new THREE.TorusGeometry(13.5 - i * 0.42, 0.2, 8, 48, Math.PI),
+    new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.82, fog: false })
+  );
+  rainbow.add(arc);
+});
+rainbow.position.set(0, 0.4, 14.5);
+rainbow.visible = false;
+scene.add(rainbow);
+
+const ground = sculptTerrain(THREE, 58, makeGroundTex(THREE, "#4d6b38", "#5b7d42", "#415c30", false), 1.35);
 scene.add(ground);
+scene.fog = new THREE.Fog(0x141d24, 22, 54);
 const grass = matteGrass();
 for (let i = 0; i < 28; i++) {
   const a = (i / 28) * Math.PI * 2;
-  const r = 7.2 + (i % 4) * 0.7;
+  const r = 7.4 + (i % 4) * 0.75;
   const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.42 + (i % 3) * 0.12, 5), grass);
   tuft.position.set(Math.cos(a) * r, 0.18, Math.sin(a) * r);
   tuft.rotation.z = (i % 2 === 0 ? 0.2 : -0.15);
@@ -347,15 +451,11 @@ for (let i = 0; i < 28; i++) {
 function matteGrass() {
   return new THREE.MeshStandardMaterial({ color: 0x3d6a32, roughness: 0.9 });
 }
-for (const spot of [[-6.2, 1.4, 1.3], [6.4, -1.2, 0.9], [-2.8, -4.6, 0.7], [3.2, 5.1, 1.1], [7.1, 3.4, 0.6], [-8.2, -2.4, 1.6], [8.4, 2.2, 1.4], [0.4, -7.6, 1.2]]) {
-  const rock = makeRock(THREE, spot[2]);
-  rock.position.set(spot[0], 0, spot[1]);
-  scene.add(rock);
-}
-scene.add(new THREE.HemisphereLight(0x6a7388, 0x12140c, 0.38));
-scene.add(new THREE.AmbientLight(0x1a2030, 0.18));
-const moon = new THREE.DirectionalLight(0xb7c4de, 0.28);
-moon.position.set(-6, 10, -4);
+const hemi = new THREE.HemisphereLight(0x9cb4d6, 0x2c3b20, 0.88);
+scene.add(hemi);
+scene.add(new THREE.AmbientLight(0x283440, 0.36));
+const moon = new THREE.DirectionalLight(0xd8e4f5, 0.74);
+moon.position.set(-7, 13, -5);
 scene.add(moon);
 
 const archerMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 1 });
@@ -518,12 +618,15 @@ function fellInFront() {
 }
 function swordSlash() {
   if (screen !== "fight") return;
+  knight.userData.swingingUntil = performance.now() + 480;
   swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36 });
+  fxSys.burst(knightPos.x + Math.sin(yaw) * 1.15, 1.05, knightPos.z + Math.cos(yaw) * 1.15, 0xffe49e, 6, 3.2, -5.5);
   pub.slashes += 1;
   fellInFront();
   melee.cut(inFront);
   if (archerUp && inFront(archer.position, REACH, 1.05)) {
     archerUp = false;
+    fxSys.burst(archer.position.x, 1.1, archer.position.z, 0xd888ff, 12, 3.6, -4.5);
     clearWindup();
   }
 }
@@ -541,19 +644,14 @@ function clampKnight() {
   const box = LEVEL.bounds;
   knightPos.x = Math.max(box.minX, Math.min(box.maxX, knightPos.x));
   knightPos.z = Math.max(box.minZ, Math.min(box.maxZ, knightPos.z));
-  const x = knightPos.x;
-  const z = knightPos.z;
-  if (x > arkBox.minX && x < arkBox.maxX && z > arkBox.minZ && z < arkBox.maxZ) {
-    const df = z - arkBox.minZ;
-    const db = arkBox.maxZ - z;
-    const dl = x - arkBox.minX;
-    const dr = arkBox.maxX - x;
-    const m = Math.min(df, db, dl, dr);
-    if (m === df) knightPos.z = arkBox.minZ - 0.08;
-    else if (m === db) knightPos.z = arkBox.maxZ + 0.08;
-    else if (m === dl) knightPos.x = arkBox.minX - 0.08;
-    else knightPos.x = arkBox.maxX + 0.08;
-  }
+  pushBox(knightPos, arkBox, 0.08);
+  for (const body of solids) pushCircle(knightPos, body.x, body.z, body.r);
+}
+function shoveSpirits() {
+  resolveBodies(knightPos, melee.spirits, solids, [arkBox]);
+  const box = LEVEL.bounds;
+  knightPos.x = Math.max(box.minX, Math.min(box.maxX, knightPos.x));
+  knightPos.z = Math.max(box.minZ, Math.min(box.maxZ, knightPos.z));
 }
 function protectedPoints() {
   const list = [{ x: noah.position.x, z: noah.position.z, r: 0.85, kind: "noah" }];
@@ -681,23 +779,15 @@ function spawnWisp() {
   const radius = ringRadius();
   const x = noah.position.x + Math.sin(angle) * radius;
   const z = noah.position.z + Math.cos(angle) * radius;
-  const pos = new THREE.Vector3(x, 0.75, z);
-  const mat = new THREE.MeshStandardMaterial({ color: 0x140e16, emissive: 0x050308, roughness: 1, transparent: true, opacity: 0.16, depthWrite: false });
-  const mesh = new THREE.Mesh(wispGeo, mat);
-  const coreMat = new THREE.MeshStandardMaterial({ color: 0x5c3478, emissive: 0x2a1248, roughness: 0.6, transparent: true, opacity: 0, depthWrite: false });
-  const core = new THREE.Mesh(coreGeo, coreMat);
-  mesh.add(core);
-  const eyeMat = new THREE.MeshBasicMaterial({ color: 0x4a2c12, transparent: true, opacity: 0.35, depthWrite: false });
-  const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
-  const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
-  leftEye.position.set(-0.12, 0.08, 0.32);
-  rightEye.position.set(0.12, 0.08, 0.32);
-  mesh.scale.setScalar(1.3);
-  mesh.add(leftEye); mesh.add(rightEye);
+  const pos = new THREE.Vector3(x, 0.78, z);
+  const mat = new THREE.MeshStandardMaterial({ color: 0x241630, emissive: 0x160a24, roughness: 0.85, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
+  const coreMat = new THREE.MeshStandardMaterial({ color: 0x7b42a6, emissive: 0x4b1f78, roughness: 0.45, transparent: true, opacity: 0.75 });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffb24a, transparent: true, opacity: 0.92 });
+  const mesh = makeWispRig(THREE, mat, coreMat, eyeMat);
   mesh.position.copy(pos);
   scene.add(mesh);
   const id = nextId++;
-  wisps.push({ id, alive: true, pos, mesh, mat, coreMat, eyeMat, lit: 0, angle });
+  wisps.push({ id, alive: true, pos, mesh, mat, coreMat, eyeMat, lit: 0, angle, seed: rand() * 6.28 });
   spawnMarks.push({
     id,
     kind: "wisp",
@@ -810,22 +900,19 @@ function moveWisps(dt) {
       }
     }
     wisp.mesh.position.copy(wisp.pos);
+    stepWispRig(wisp.mesh, elapsed, wisp.seed || 0, near.guard.x, near.guard.z);
     const lit = litAmount(wisp.pos);
     wisp.lit = lit;
-    wisp.mat.opacity = 0.14 + 0.86 * lit;
-    wisp.mat.color.setRGB(0.07 + 0.42 * lit, 0.04 + 0.1 * lit, 0.08 + 0.36 * lit);
-    wisp.mat.emissive.setRGB(0.015 + 0.42 * lit, 0.008 + 0.08 * lit, 0.02 + 0.48 * lit);
-    wisp.coreMat.opacity = lit;
-    wisp.coreMat.emissive.setRGB(0.35 * lit, 0.1 * lit, 0.5 * lit);
-    const glow = 0.18 + 0.82 * lit;
-    wisp.eyeMat.color.setRGB(glow, 0.45 * glow, 0.12 * glow);
-    wisp.eyeMat.opacity = 0.28 + 0.72 * lit;
+    wisp.mat.opacity = 0.52 + 0.46 * lit;
+    wisp.mat.color.setRGB(0.18 + 0.42 * lit, 0.1 + 0.12 * lit, 0.24 + 0.38 * lit);
+    wisp.mat.emissive.setRGB(0.08 + 0.42 * lit, 0.03 + 0.1 * lit, 0.14 + 0.48 * lit);
+    wisp.coreMat.opacity = 0.45 + 0.55 * lit;
+    wisp.coreMat.emissive.setRGB(0.18 + 0.35 * lit, 0.05 + 0.1 * lit, 0.28 + 0.5 * lit);
+    const glow = 0.45 + 0.55 * lit;
+    wisp.eyeMat.color.setRGB(glow, 0.52 * glow, 0.16 * glow);
+    wisp.eyeMat.opacity = 0.65 + 0.35 * lit;
   }
-  for (let i = wisps.length - 1; i >= 0; i--) {
-    if (wisps[i].alive) continue;
-    scene.remove(wisps[i].mesh);
-    wisps.splice(i, 1);
-  }
+  sinkDead(wisps, dt, scene, fxSys);
 }
 function moveArrows(dt) {
   for (let i = arrows.length - 1; i >= 0; i--) {
@@ -839,7 +926,10 @@ function moveArrows(dt) {
     const far = arrow.pos.length() > LEVEL.arenaRadius + 4;
     if (blocked || hit || far) {
       const damage = blocked ? Math.max(0, 4 - armorTier().blockStrength) : (hit ? 4 : 0);
-      if (blocked && damage === 0) arrowsDeflected += 1;
+      if (blocked && damage === 0) {
+        arrowsDeflected += 1;
+        fxSys.burst(arrow.pos.x, arrow.pos.y, arrow.pos.z, 0x99d8ff, 8, 3.0, -5);
+      }
       if (damage > 0) {
         arrowsLanded += 1;
         startle(arrow.pos);
@@ -863,6 +953,8 @@ function idleWorld(dt, now) {
   noahScare = Math.max(0, noahScare - dt * 1.6);
   noah.position.z = noahHome.z - noahScare * 0.28;
   noah.rotation.z = noahScare * 0.15;
+  for (const cf of campfires) stepCampfire(cf, t, fxSys);
+  fxSys.tick(dt);
   for (const a of animals) {
     a.scare = Math.max(0, a.scare - dt * 1.3);
     const bob = Math.sin(t * 2.2 + a.phase) * (a.kind === "bird" ? 0.12 : 0.035);
@@ -884,19 +976,25 @@ function idleWorld(dt, now) {
     } else stepQuadruped(a.group, t, a.phase);
   }
   if (noah.userData.actor) {
-    noah.userData.actor.play(noahScare > 0.2 ? "Walking_A" : "Idle", 0.2);
+    if (noah.userData.actor.mallet) noah.userData.actor.mallet.rotation.x = -0.35 + Math.sin(t * 6.5) * 0.65;
+    noah.userData.actor.play(noahScare > 0.2 ? "Hit_A" : "Idle", 0.2);
     noah.userData.actor.tick(dt);
   } else stepPerson(noah, t, 0.4);
   if (archer.userData.actor) {
+    archer.userData.actor.model.visible = archerUp && screen === "fight";
+    archer.userData.actor.model.position.set(archer.position.x, 0, archer.position.z);
+    archer.userData.actor.model.rotation.y = Math.atan2(noah.position.x - archer.position.x, noah.position.z - archer.position.z);
     archer.userData.actor.play(windup ? "1H_Ranged_Aiming" : "Idle", 0.15);
     archer.userData.actor.tick(dt);
   }
 }
+let spiritPack = null;
+const spiritsDress = makeSpiritDress(THREE, () => spiritPack);
 const melee = attachShadowMelee(THREE, scene, LEVEL, {
   origin: () => ({ x: noah.position.x, z: noah.position.z }),
   knight: () => ({ x: knightPos.x, z: knightPos.z, yaw }),
   blocks: (pos) => shieldBlocks(pos),
-  dressSpirit,
+  dressSpirit: (mesh, kind) => spiritsDress.dress(mesh, kind),
   onLanded: () => {
     if (knightHp.wound(LEVEL.meleeSwingDamage)) showLose();
   }
@@ -923,6 +1021,14 @@ function updateFight(dt, now) {
         progress = 100;
         wavesCleared = 3;
         pub.win = { hp: Math.max(0, Math.round(hp)), wavesCleared: 3, progress: 100 };
+        for (const wisp of wisps) scene.remove(wisp.mesh);
+        for (const arrow of arrows) scene.remove(arrow.mesh);
+        wisps.length = 0;
+        arrows.length = 0;
+        swings.length = 0;
+        melee.clear();
+        clearWindup();
+        pen.clearRect(0, 0, fx.width, fx.height);
         screen = "victory";
         skipBtn.hidden = true;
         cineT = 0;
@@ -946,6 +1052,7 @@ function updateFight(dt, now) {
   moveWisps(dt);
   moveArrows(dt);
   melee.update(dt);
+  shoveSpirits();
   knightHp.tick(dt);
   idleWorld(dt, now);
   for (let i = swings.length - 1; i >= 0; i--) {
@@ -957,6 +1064,8 @@ function updateFight(dt, now) {
   syncHud();
 }
 function resetRound() {
+  parkStory();
+  clearCine();
   for (const wisp of wisps) scene.remove(wisp.mesh);
   for (const arrow of arrows) scene.remove(arrow.mesh);
   wisps.length = 0;
@@ -1275,359 +1384,133 @@ function words(cues, t) {
   say.classList.toggle("god", !!cue.god);
 }
 
-function sky(top, bottom) {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const g = c2.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, top);
-  g.addColorStop(1, bottom);
-  c2.fillStyle = g;
-  c2.fillRect(0, 0, w, h);
+const openCam = [
+  [0, -4.6, 4.4, -7.8, 0.2, 1.5, 1.4],
+  [7, 4.8, 4.0, -5.8, 0.4, 1.5, 1.6],
+  [14, -1.8, 3.6, -5.2, 0.6, 1.35, 1.2],
+  [19, 0.4, 2.8, -6.8, 0, 1.25, -1.8],
+  [24, 0, 3.1, -6.4, 0, 1.2, -1.2]
+];
+const vicCam = [
+  [0, -3.6, 4.0, -6.6, 0, 1.6, 1.6],
+  [7, 4.6, 5.2, -7.8, 0, 2.2, 2.0],
+  [13, 0.6, 5.6, -9.4, 0, 2.5, 2.4],
+  [18, 0.2, 4.6, -9.8, 0, 2.6, 2.6],
+  [26, 0.4, 3.6, -8.4, 0, 1.8, 1.2]
+];
+const knightOpen = [
+  [0, -2.2, -8.2, 0.2, "Walking_A"],
+  [12, -0.4, -5.2, 0.05, "Walking_A"],
+  [18, 0, -3.3, 0, "Idle"],
+  [24, 0, -3.3, 0, "Blocking"]
+];
+const knightVic = [
+  [0, 0, -3.3, 0, "Idle"],
+  [17, 0.4, -3.8, 0.15, "Idle"],
+  [22, 0.4, -3.8, 0.15, "Cheer"]
+];
+function clearCine() {
+  c2.clearRect(0, 0, cine.width, cine.height);
 }
-function disk(x, y, rx, ry, color) {
-  c2.fillStyle = color;
-  c2.beginPath();
-  c2.ellipse(x, y, Math.max(0.5, rx), Math.max(0.5, ry), 0, 0, Math.PI * 2);
-  c2.fill();
-}
-function drawPerson(x, y, h, robe, hair, phase) {
-  const u = h / 110;
-  const bob = Math.abs(Math.sin(phase || 0)) * 3 * u;
-  c2.save();
-  c2.translate(x, y - bob);
-  c2.fillStyle = robe;
-  c2.beginPath();
-  c2.moveTo(-16 * u, -70 * u);
-  c2.quadraticCurveTo(-22 * u, -30 * u, -14 * u, 0);
-  c2.lineTo(14 * u, 0);
-  c2.quadraticCurveTo(22 * u, -30 * u, 16 * u, -70 * u);
-  c2.closePath();
-  c2.fill();
-  c2.fillStyle = "#f0c9a0";
-  c2.beginPath();
-  c2.arc(0, -86 * u, 12 * u, 0, Math.PI * 2);
-  c2.fill();
-  c2.fillStyle = hair;
-  c2.beginPath();
-  c2.arc(0, -92 * u, 13 * u, Math.PI, 0);
-  c2.fill();
-  disk(-4 * u, -86 * u, 1.3 * u, 1.5 * u, "#2a2118");
-  disk(4 * u, -86 * u, 1.3 * u, 1.5 * u, "#2a2118");
-  c2.restore();
-}
-function drawArk2D(x, ground, s, planks, t) {
-  c2.save();
-  c2.translate(x, ground);
-  c2.scale(s, s);
-  c2.fillStyle = "#6b4428";
-  c2.fillRect(-168, -150, 8, 150);
-  c2.fillRect(158, -168, 8, 168);
-  c2.fillRect(-188, -158, 48, 7);
-  c2.fillRect(138, -176, 48, 7);
-  c2.fillStyle = "#8d5a32";
-  c2.beginPath();
-  c2.moveTo(-150, 6);
-  c2.quadraticCurveTo(-188, -8, -156, -62);
-  c2.lineTo(-138, -48);
-  c2.lineTo(142, -48);
-  c2.lineTo(168, -78);
-  c2.quadraticCurveTo(198, -10, 150, 8);
-  c2.closePath();
-  c2.fill();
-  c2.fillStyle = "#5c3a22";
-  c2.fillRect(-20, -4, 40, 10);
-  c2.strokeStyle = "#c4893a";
-  c2.lineWidth = 6;
-  c2.lineCap = "round";
-  for (let i = 0; i < 7; i++) {
-    const rx = -112 + i * 36;
-    const sway = Math.sin(t * 0.7 + i) * 2;
-    c2.beginPath();
-    c2.moveTo(rx - 10, -46);
-    c2.quadraticCurveTo(rx + sway, -128, rx + 12, -46);
-    c2.stroke();
+function parkStory() {
+  ark.position.set(0, 0, 2.35);
+  ark.rotation.set(0, 0, 0);
+  noah.position.copy(noahHome);
+  noah.rotation.set(0, Math.PI, 0);
+  noah.visible = true;
+  for (const a of animals) {
+    a.group.visible = true;
+    a.group.position.set(a.hx, a.hy, a.hz);
   }
-  c2.beginPath();
-  c2.moveTo(-124, -118);
-  c2.lineTo(136, -118);
-  c2.stroke();
-  c2.fillStyle = "#e2b15a";
-  const n = Math.max(0, Math.min(4, Math.floor(planks)));
-  for (let i = 0; i < n; i++) c2.fillRect(-132, -18 - i * 12, 150, 8);
-  c2.restore();
+  floodWater.visible = false;
+  floodWater.position.y = -2.5;
+  rainGroup.visible = false;
+  dove.visible = false;
+  rainbow.visible = false;
+  skyDome.setMood("#0b1628", "#1b2e46", "#364642", 0.85);
+  hemi.intensity = 0.88;
+  moon.intensity = 0.74;
 }
-function drawLion2D(x, y, s, t) {
-  const bob = Math.sin(t * 2.4) * 2;
-  c2.save();
-  c2.translate(x, y + bob);
-  c2.fillStyle = "#c9843a";
-  c2.fillRect(-16 * s, -8 * s, 5 * s, 10 * s);
-  c2.fillRect(-4 * s, -8 * s, 5 * s, 10 * s);
-  c2.fillRect(8 * s, -8 * s, 5 * s, 10 * s);
-  c2.fillRect(18 * s, -8 * s, 5 * s, 10 * s);
-  c2.beginPath();
-  c2.ellipse(-2 * s, -16 * s, 24 * s, 12 * s, 0, 0, Math.PI * 2);
-  c2.fill();
-  disk(18 * s, -24 * s, 14 * s, 13 * s, "#8a4e16");
-  disk(22 * s, -26 * s, 8 * s, 8 * s, "#e2b15a");
-  disk(16 * s, -34 * s, 3 * s, 4 * s, "#8a4e16");
-  disk(26 * s, -34 * s, 3 * s, 4 * s, "#8a4e16");
-  c2.strokeStyle = "#8a4e16";
-  c2.lineWidth = 3;
-  c2.beginPath();
-  c2.moveTo(-22 * s, -18 * s);
-  c2.quadraticCurveTo(-36 * s, -28 * s + Math.sin(t * 4) * 5, -30 * s, -6 * s);
-  c2.stroke();
-  c2.restore();
-}
-function drawElephant2D(x, y, s, t) {
-  c2.save();
-  c2.translate(x, y);
-  c2.fillStyle = "#8e969b";
-  c2.fillRect(-18 * s, -10 * s, 7 * s, 12 * s);
-  c2.fillRect(-4 * s, -10 * s, 7 * s, 12 * s);
-  c2.fillRect(10 * s, -10 * s, 7 * s, 12 * s);
-  c2.fillRect(22 * s, -10 * s, 7 * s, 12 * s);
-  c2.beginPath();
-  c2.ellipse(0, -22 * s, 30 * s, 16 * s, 0, 0, Math.PI * 2);
-  c2.fill();
-  disk(26 * s, -32 * s, 11 * s, 11 * s, "#8e969b");
-  disk(16 * s, -36 * s, 10 * s, 14 * s, "#7e868c");
-  c2.fillStyle = "#f4efe4";
-  c2.beginPath();
-  c2.moveTo(30 * s, -28 * s);
-  c2.lineTo(42 * s, -22 * s);
-  c2.lineTo(30 * s, -24 * s);
-  c2.fill();
-  c2.strokeStyle = "#6e767c";
-  c2.lineWidth = Math.max(3, 5 * s);
-  c2.lineCap = "round";
-  c2.beginPath();
-  c2.moveTo(34 * s, -28 * s);
-  c2.quadraticCurveTo(50 * s, -6 * s, 36 * s + Math.sin(t * 2) * 6, 2);
-  c2.stroke();
-  c2.restore();
-}
-function drawGiraffe2D(x, y, s, t) {
-  const sway = Math.sin(t * 1.3) * 4;
-  c2.save();
-  c2.translate(x, y);
-  c2.fillStyle = "#e2b15a";
-  c2.fillRect(-14 * s, -18 * s, 5 * s, 20 * s);
-  c2.fillRect(8 * s, -18 * s, 5 * s, 20 * s);
-  c2.fillRect(-6 * s, -18 * s, 4 * s, 20 * s);
-  c2.fillRect(16 * s, -18 * s, 4 * s, 20 * s);
-  c2.fillRect(-18 * s, -36 * s, 40 * s, 20 * s);
-  c2.fillRect(-4 * s, -108 * s, 9 * s, 76 * s);
-  disk(sway, -116 * s, 9 * s, 8 * s, "#e2b15a");
-  c2.fillRect(-2 * s + sway, -132 * s, 3 * s, 8 * s);
-  c2.fillRect(4 * s + sway, -132 * s, 3 * s, 8 * s);
-  c2.fillStyle = "#6b3e16";
-  disk(-2 * s, -70 * s, 3.2 * s, 3.2 * s, "#6b3e16");
-  disk(2 * s, -48 * s, 3.2 * s, 3.2 * s, "#6b3e16");
-  disk(-8 * s, -28 * s, 3.2 * s, 3.2 * s, "#6b3e16");
-  disk(10 * s, -30 * s, 3.2 * s, 3.2 * s, "#6b3e16");
-  c2.restore();
-}
-function drawSheep2D(x, y, s, t) {
-  const hop = Math.abs(Math.sin(t * 3)) * 3;
-  c2.save();
-  c2.translate(x, y - hop);
-  c2.fillStyle = "#2a241c";
-  c2.fillRect(-10 * s, -8 * s, 3 * s, 9 * s);
-  c2.fillRect(-2 * s, -8 * s, 3 * s, 9 * s);
-  c2.fillRect(6 * s, -8 * s, 3 * s, 9 * s);
-  c2.fillRect(12 * s, -8 * s, 3 * s, 9 * s);
-  disk(0, -16 * s, 14 * s, 11 * s, "#f7f4ee");
-  disk(-12 * s, -14 * s, 9 * s, 8 * s, "#f4efe4");
-  disk(10 * s, -18 * s, 8 * s, 7 * s, "#f7f4ee");
-  disk(16 * s, -20 * s, 6 * s, 6 * s, "#2a241c");
-  c2.restore();
-}
-function drawBird2D(x, y, s, t) {
-  const wing = Math.sin(t * 9) * 12 * s;
-  c2.save();
-  c2.translate(x, y);
-  c2.fillStyle = "#d5e2ea";
-  c2.beginPath();
-  c2.ellipse(0, 0, 10 * s, 5 * s, 0, 0, Math.PI * 2);
-  c2.fill();
-  c2.strokeStyle = "#f7f4ee";
-  c2.lineWidth = 3;
-  c2.beginPath();
-  c2.moveTo(-4 * s, 0);
-  c2.quadraticCurveTo(-16 * s, wing, -24 * s, wing * 0.4);
-  c2.moveTo(2 * s, 0);
-  c2.quadraticCurveTo(16 * s, -wing, 24 * s, -wing * 0.4);
-  c2.stroke();
-  disk(10 * s, -1 * s, 3 * s, 2.4 * s, "#e2b15a");
-  c2.restore();
-}
-function drawGather(ground, t, gather) {
-  const w = window.innerWidth;
-  const rows = [
-    [drawGiraffe2D, 0.08, ground - 6, 1.15],
-    [drawGiraffe2D, 0.93, ground - 6, 1.08],
-    [drawLion2D, 0.16, ground + 78, 1.05],
-    [drawLion2D, 0.30, ground + 86, 0.95],
-    [drawSheep2D, 0.44, ground + 92, 1.05],
-    [drawSheep2D, 0.56, ground + 88, 0.95],
-    [drawElephant2D, 0.72, ground + 78, 0.82],
-    [drawElephant2D, 0.88, ground + 88, 0.74],
-    [drawBird2D, 0.36, ground - 150, 1.15],
-    [drawBird2D, 0.62, ground - 168, 1.05]
-  ];
-  rows.forEach((row, i) => {
-    const side = row[1] < 0.5 ? -1 : 1;
-    const x = w * row[1] + (1 - gather) * side * w * 0.7;
-    row[0](x, row[2], row[3], t + i * 0.4);
+function renderStory(t, victory, dt) {
+  clearCine();
+  pen.clearRect(0, 0, fx.width, fx.height);
+  if (archer.userData.actor) archer.userData.actor.model.visible = false;
+  archer.visible = false;
+  bow.visible = false;
+  aimLine.visible = false;
+  aimRig(camera, victory ? vicCam : openCam, t);
+  moveRig(knight, victory ? knightVic : knightOpen, t, dt);
+  const kStep = mixKeys(victory ? knightVic : knightOpen, t);
+  knightRig.update(dt, {
+    moving: !!(kStep && (kStep[4] === "Walking_A" || kStep[4] === "Running_A")),
+    blocking: !!(kStep && kStep[4] === "Blocking"),
+    hp: knightHp.hp,
+    downed: false
   });
-}
-function lightShaft(w, h, t) {
-  const sway = Math.sin(t * 0.7) * 12;
-  const g = c2.createLinearGradient(w * 0.5, 0, w * 0.5, h * 0.7);
-  g.addColorStop(0, "rgba(255,236,196,0.9)");
-  g.addColorStop(1, "rgba(255,236,196,0)");
-  c2.fillStyle = g;
-  c2.beginPath();
-  c2.moveTo(w * 0.38 + sway, 0);
-  c2.lineTo(w * 0.62 + sway, 0);
-  c2.lineTo(w * 0.55, h * 0.72);
-  c2.lineTo(w * 0.45, h * 0.72);
-  c2.fill();
-}
-function drawKnightFigure(x, y, h, kneel) {
-  drawRiggedKnight(c2, x, y, h, {
-    kneel,
-    ready: 0,
-    time: performance.now() / 1000,
-    walk: 0,
-    phase: performance.now() / 900,
-    facing: 1
-  });
-}
-function drawOpen(t) {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const dark = span(t, 7.6, 10.4);
-  const build = span(t, 14.8, 17.6);
-  if (t < 18.4) {
-    sky(dark > 0.2 ? "#141820" : "#243044", dark > 0.2 ? "#1a140e" : "#c4b48a");
-    const groundY = h * 0.62;
-    c2.fillStyle = dark > 0.5 ? "#1c2418" : "#5e8a46";
-    c2.fillRect(0, groundY + 70, w, h);
-    drawArk2D(w * 0.5, groundY, 1.05, 2 + build * 2, t);
-    drawGather(groundY, t, 1);
-    const walk = span(t, 3.9, 7.2);
-    drawPerson(lerp(w * 0.08, w * 0.2, walk), groundY + 96, h * 0.16, "#c4a574", "#6b5344", t * 4);
-    if (build > 0.05) {
-      drawPerson(w * 0.78, groundY + 96, h * 0.15, "#8d6a48", "#3a241c", t * 5);
-      drawPerson(w * 0.9, groundY + 108, h * 0.12, "#b7c4a2", "#3a241c", t * 5 + 1);
-      c2.save();
-      c2.translate(w * 0.7, groundY + 28);
-      c2.rotate(-0.8 + Math.sin(t * 7) * 0.5);
-      c2.fillStyle = "#5c3a22";
-      c2.fillRect(-3, 0, 6, 36);
-      c2.fillRect(-12, 28, 24, 8);
-      c2.restore();
-    }
-    if (t >= 11.1 && t < 14.9) lightShaft(w, h, t);
-    const veil = dark * (1 - span(t, 10.6, 11.6));
-    if (veil > 0.02) {
-      c2.fillStyle = "rgba(6,8,14," + (0.62 * veil) + ")";
-      c2.fillRect(0, 0, w, h);
-    }
+  for (const cf of campfires) stepCampfire(cf, t, fxSys);
+  if (noah.userData.actor) {
+    if (noah.userData.actor.mallet) noah.userData.actor.mallet.rotation.x = -0.35 + Math.sin(t * 6.5) * 0.65;
+    drive(noah.userData.actor, "Idle", dt, 0.2);
+  }
+  for (const a of animals) {
+    if (a.actor) {
+      a.actor.play(a.kind === "bird" ? "walk" : "idle", 0.2);
+      a.actor.tick(dt);
+    } else stepQuadruped(a.group, t, a.phase);
+  }
+  if (!victory) {
+    floodWater.visible = false;
+    rainGroup.visible = false;
+    dove.visible = false;
+    rainbow.visible = false;
+    if (t >= 11.2 && t <= 14.8) skyDome.setMood("#192642", "#405264", "#8a7048", 0.55);
+    else if (t >= 18.5) skyDome.setMood("#1a2b4a", "#4a5c6c", "#a4824a", 0.45);
+    else skyDome.setMood("#0b1628", "#1b2e46", "#364642", 0.85);
+    hemi.intensity = 0.92;
+    moon.intensity = 0.78;
   } else {
-    sky("#fff6e4", "#e7d3a4");
-    lightShaft(w, h, t);
-    c2.fillStyle = "#f4efe4";
-    c2.fillRect(w * 0.08, h * 0.22, 28, h * 0.5);
-    c2.fillRect(w * 0.84, h * 0.22, 28, h * 0.5);
-    c2.fillStyle = "#e7d7b0";
-    c2.fillRect(w * 0.05, h * 0.2, 46, 14);
-    c2.fillRect(w * 0.8, h * 0.2, 46, 14);
-    c2.fillStyle = "#f7f3ea";
-    c2.fillRect(0, h * 0.78, w, h);
-    const kneel = 1 - span(t, 20.6, 22.3);
-    drawKnightFigure(w * 0.5, h * 0.78, h * 0.46, kneel);
-  }
-}
-function drawVictory(t) {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const flood = span(t, 7.4, 10.2);
-  const ebb = span(t, 11.0, 14.2);
-  const water = flood * (1 - ebb);
-  const shut = span(t, 4.0, 6.6);
-  sky(water > 0.4 ? "#1a2430" : "#d7ecff", water > 0.4 ? "#3a4a3a" : "#f6e7c4");
-  const groundY = h * (0.8 - water * 0.08);
-  if (water > 0.05) {
-    c2.fillStyle = "#16384a";
-    c2.fillRect(0, groundY - water * 40, w, h);
-    c2.strokeStyle = "rgba(200,220,230,0.45)";
-    for (let i = 0; i < 6; i++) {
-      c2.beginPath();
-      const y = groundY + 20 + i * 28;
-      for (let x = 0; x <= w; x += 12) {
-        const yy = y + Math.sin(x * 0.04 + t * 2 + i) * 4;
-        if (x === 0) c2.moveTo(x, yy); else c2.lineTo(x, yy);
+    const floodRise = span(t, 6.2, 10.6) * (1 - span(t, 12.2, 15.8));
+    floodWater.visible = floodRise > 0.01;
+    floodWater.position.y = -0.25 + floodRise * 1.95;
+    ark.position.y = floodRise * 1.8 + (floodRise > 0.05 ? Math.sin(t * 2.4) * 0.14 : 0);
+    ark.rotation.z = floodRise > 0.05 ? Math.sin(t * 1.8) * 0.045 : 0;
+    const hideOutside = floodRise > 0.28;
+    noah.visible = !hideOutside;
+    for (const a of animals) a.group.visible = !hideOutside;
+    rainGroup.visible = t >= 5.2 && t <= 12.4;
+    if (rainGroup.visible) {
+      for (const drop of rainDrops) {
+        drop.position.y -= 13.5 * dt;
+        if (drop.position.y < 0.2) drop.position.y = 13.5;
       }
-      c2.stroke();
     }
-    c2.strokeStyle = "rgba(210,220,230,0.45)";
-    for (let i = 0; i < 18; i++) {
-      const x = (i * 47 + t * 80) % w;
-      const y = (i * 53 + t * 140) % (h * 0.45);
-      c2.beginPath();
-      c2.moveTo(x, y);
-      c2.lineTo(x + 2, y + 14);
-      c2.stroke();
+    dove.visible = t >= 14.2 && t <= 19.2;
+    if (dove.visible) {
+      const f = span(t, 14.2, 18.4);
+      dove.position.set(lerp(-7.5, 0.8, f), lerp(6.8, 3.6, f) + Math.sin(t * 5) * 0.25, lerp(-4.5, 1.4, f));
+      dove.rotation.y = Math.atan2(8.3, 5.9);
+      const flap = Math.sin(t * 14) * 0.55;
+      doveWings[0].rotation.z = flap;
+      doveWings[1].rotation.z = -flap;
     }
-  } else {
-    c2.fillStyle = "#6e9a4c";
-    c2.fillRect(0, groundY, w, h);
-  }
-  const lift = water * 90;
-  const arkY = water > 0.05 ? h * 0.58 : h * 0.62;
-  drawArk2D(w * 0.52, arkY - lift, 1.02, 4, t);
-  if (shut > 0.05 && water < 0.2) {
-    c2.fillStyle = "#3e2918";
-    c2.globalAlpha = shut;
-    c2.fillRect(w * 0.47, arkY - lift - 70, 36, 64);
-    c2.globalAlpha = 1;
-  }
-  if (t < 7.2) drawGather(h * 0.62, t, span(t, 0.3, 3.6));
-  if (ebb > 0.65 && t < 18.1) drawGather(h * 0.62, t, 1);
-  if (t >= 14.4 && t < 18.4) {
-    const fly = span(t, 14.6, 17.2);
-    const dx = lerp(w * 0.15, w * 0.58, fly);
-    const dy = lerp(h * 0.22, h * 0.34, fly) + Math.sin(t * 6) * 6;
-    drawBird2D(dx, dy, 1.4, t);
-    c2.fillStyle = "#3d7a48";
-    c2.beginPath();
-    c2.ellipse(dx + 16, dy + 2, 8, 4, -0.4, 0, Math.PI * 2);
-    c2.fill();
-  }
-  if (t >= 18.1) {
-    sky("#9fd0ea", "#e7f6cf");
-    c2.fillStyle = "#6e9a4c";
-    c2.fillRect(0, h * 0.58, w, h);
-    drawArk2D(w * 0.46, h * 0.6, 0.92, 4, t);
-    drawGather(h * 0.6, t, 1);
-    c2.lineWidth = 8;
-    const colors = ["#e85d4c", "#e2b15a", "#7d9a62", "#3e7cb8", "#7a5ea7"];
-    for (let i = 0; i < colors.length; i++) {
-      c2.strokeStyle = colors[i];
-      c2.globalAlpha = 0.85;
-      c2.beginPath();
-      c2.arc(w * 0.42, h * 0.7, 120 + i * 14, Math.PI * 1.05, Math.PI * 1.95);
-      c2.stroke();
+    rainbow.visible = t >= 17.6;
+    if (t < 6.0) {
+      skyDome.setMood("#192942", "#354d62", "#62726a", 0.35);
+      hemi.intensity = 0.95;
+    } else if (t < 13.5) {
+      skyDome.setMood("#182230", "#2f3d4c", "#4c5b66", 0);
+      hemi.intensity = 0.78;
+    } else if (t < 17.6) {
+      skyDome.setMood("#2e5a88", "#6d9fc2", "#cbd9c4", 0);
+      hemi.intensity = 1.12;
+    } else {
+      skyDome.setMood("#3d7ec2", "#8ec4e6", "#f2ecc2", 0);
+      hemi.intensity = 1.28;
+      moon.intensity = 1.1;
     }
-    c2.globalAlpha = 1;
-    if (t < KNEEL_AT) lightShaft(w, h, t);
-    const kneel = span(t, KNEEL_AT, KNEEL_AT + 1);
-    drawKnightFigure(w * 0.62, h * 0.8, h * 0.42, kneel);
   }
+  fxSys.tick(dt);
+  renderer.render(scene, camera);
 }
 
 function publishView(dt) {
@@ -1640,34 +1523,12 @@ function publishView(dt) {
   if (shot && pose === "walk") phase = Number(params.get("until") || 1000) / 620;
   if (shot && (pose === "wind" || pose === "strike")) phase = pose === "wind" ? 0.35 : 0.72;
   knightRig.update(dt || 0.016, {
-    moving,
+    moving: moving && screen === "fight",
     blocking: shot ? pose === "block" : blockActive(),
     hp: knightHp.hp,
     downed: screen === "lose",
     phase
   });
-  const knightActor = knight.userData.actor;
-  if (knightActor) {
-    const nowMs = performance.now();
-    if (knightHp.hp < (knight.userData.shownHp ?? 100)) knight.userData.hitUntil = nowMs + 420;
-    knight.userData.shownHp = knightHp.hp;
-    const blockingNow = shot ? pose === "block" : blockActive();
-    const swinging = nowMs < (knight.userData.swingingUntil || 0) || (shot && (pose === "wind" || pose === "strike"));
-    let clip = "Idle";
-    if (screen === "lose") clip = "Death_A";
-    else if (nowMs < (knight.userData.hitUntil || 0)) clip = "Hit_A";
-    else if (blockingNow) clip = "Blocking";
-    else if (swinging) clip = "1H_Melee_Attack_Slice_Horizontal";
-    else if (moving) clip = "Walking_A";
-    knightActor.play(clip, 0.1);
-    knightActor.tick(dt || 0.016);
-  }
-  if (shot && pose === "wind") swordSwing.at(0.41);
-  if (shot && pose === "strike") swordSwing.at(0.58);
-  if (shot && knight.userData.pose) {
-    knight.userData.pose.sx = swordGrp.rotation.x;
-    knight.userData.pose.sz = swordGrp.rotation.z;
-  }
 }
 let last = performance.now();
 let shotStart = 0;
@@ -1690,12 +1551,12 @@ function frame(now) {
   }
   if (screen === "open") {
     cineT += dt;
-    drawOpen(cineT);
+    renderStory(cineT, false, dt);
     words(openCues, cineT);
     if (cineT >= OPEN_END) resetRound();
   } else if (screen === "victory") {
     cineT += dt;
-    drawVictory(cineT);
+    renderStory(cineT, true, dt);
     words(vicCues, cineT);
     if (cineT >= VIC_END) {
       screen = "done";
@@ -1707,7 +1568,7 @@ function frame(now) {
       say.style.opacity = "0";
     }
   } else if (screen === "done") {
-    drawVictory(VIC_END - 0.2);
+    renderStory(VIC_END - 0.2, true, dt);
     say.style.opacity = "0";
   } else {
     updateFight(dt, now);
@@ -1759,104 +1620,76 @@ skipBtn.addEventListener("click", (e) => {
   e.preventDefault();
   if (screen === "open") resetRound();
 });
-function hideMeshes(root) {
-  root.traverse((obj) => {
-    if (obj.isMesh) obj.visible = false;
-  });
-}
-function addProp(gltf, x, y, z, scale, yaw) {
-  const model = gltf.scene.clone(true);
-  model.position.set(x, y, z);
-  model.scale.setScalar(scale);
-  model.rotation.y = yaw || 0;
-  model.traverse((obj) => { if (obj.isMesh) obj.frustumCulled = false; });
-  scene.add(model);
-  return model;
-}
-let spiritGltf = null;
-const pendingSpirits = [];
-function applySpirit(mesh, kind) {
-  mesh.traverse((obj) => {
-    if (!obj.isMesh) return;
-    let keep = false;
-    let parent = obj;
-    while (parent) {
-      if (parent.userData && parent.userData.gameplay) { keep = true; break; }
-      parent = parent.parent;
-    }
-    if (!keep) obj.visible = false;
-  });
-  const key = kind === "club" ? "skeleton-mage" : "skeleton";
-  const actor = createActor(THREE, spiritGltf[key], { scale: 0.5, y: 0 });
-  mesh.add(actor.model);
-  mesh.userData.actor = actor;
-}
-function dressSpirit(mesh, kind) {
-  if (!spiritGltf) {
-    pendingSpirits.push({ mesh, kind });
-    return;
-  }
-  applySpirit(mesh, kind);
-}
 async function dressWorld() {
-  hideMeshes(knight);
-  hideMeshes(noah);
-  hideMeshes(ark);
-  hideMeshes(bow);
-  for (const animal of animals) hideMeshes(animal.group);
-  const keys = ["knight", "mage", "hood", "lion", "elephant", "giraffe", "pig", "parrot", "skeleton", "skeleton-mage", "deck", "barrel", "torch", "home-red", "home-blue", "home-green", "tower", "rockA", "rockC", "rockE", "treeA", "treeB"];
-  const gltf = {};
-  await Promise.all(keys.map(async (key) => { gltf[key] = await loadGltf(PACK[key]); }));
-  const knightActor = createActor(THREE, gltf.knight, { scale: 0.62, y: 0.1 });
-  knight.add(knightActor.model);
-  knight.userData.actor = knightActor;
-  const noahActor = createActor(THREE, gltf.mage, { scale: 0.5, y: 0.09 });
-  noah.add(noahActor.model);
-  noah.userData.actor = noahActor;
-  const archerActor = createActor(THREE, gltf.hood, { scale: 0.58, y: 0.1 });
-  archer.add(archerActor.model);
-  archer.userData.actor = archerActor;
-  const animalKey = { lion: "lion", elephant: "elephant", giraffe: "giraffe", sheep: "pig", bird: "parrot" };
-  const animalScale = { lion: 0.68, elephant: 0.95, giraffe: 1.15, sheep: 0.5, bird: 0.22 };
+  const gltf = await loadPack(["barbarian", "hood", "lion", "elephant", "giraffe", "parrot", "skeleton", "skeleton-mage", "barrel", "torch", "rockA", "rockC", "rockE", "treeA", "treeB"]);
+  // Dress Noah as a white-bearded timber builder with mallet (zero axe/hat)
+  graft(THREE, noah, gltf.barbarian, 0.54, 0, { tint: 0xd9c29c, beard: 0xf4f0e6, headcloth: 0xeae0c8, mallet: true });
+  // Dress hooded enemy archer with dark spectral tint and hide during cutscenes
+  const raider = createActor(THREE, gltf.hood, { scale: 0.58, y: 0 });
+  raider.model.traverse((obj) => {
+    if (obj.name && (obj.name.includes("Knife") || obj.name === "2H_Crossbow" || obj.name === "Throwable")) obj.visible = false;
+    if (obj.isMesh && obj.material && !Array.isArray(obj.material)) {
+      const m = obj.material.clone();
+      m.color.setHex(0x3a2654);
+      m.emissive.setHex(0x281040);
+      m.emissiveIntensity = 0.45;
+      obj.material = m;
+    }
+  });
+  raider.play("Idle", 0);
+  raider.tick(0.016);
+  raider.model.visible = screen === "fight";
+  scene.add(raider.model);
+  archer.userData.actor = raider;
+  archer.visible = false;
+  bow.visible = false;
+  // Dress animal pairs (keep woolly procedural sheep; distinct male/female lions!)
+  const animalKey = { lion: "lion", elephant: "elephant", giraffe: "giraffe", bird: "parrot" };
+  const animalScale = { lion: 0.72, elephant: 0.94, giraffe: 1.12, bird: 0.24 };
+  let lionIdx = 0;
   for (const animal of animals) {
-    const actor = createActor(THREE, gltf[animalKey[animal.kind]], { scale: animalScale[animal.kind], yaw: Math.PI / 2 });
+    if (animal.kind === "sheep") continue;
+    animal.group.traverse((obj) => { if (obj.isMesh) obj.visible = false; });
+    const sc = animal.kind === "lion" ? (lionIdx === 0 ? 0.74 : 0.62) : animalScale[animal.kind];
+    const actor = createActor(THREE, gltf[animalKey[animal.kind]], { scale: sc, yaw: Math.PI / 2 });
+    if (animal.kind === "lion") {
+      tintActor(actor, lionIdx === 0 ? 0xc88a50 : 0xf0ca86, null, 0);
+      lionIdx += 1;
+    } else if (animal.kind === "bird") {
+      tintActor(actor, 0xf8f6f0, 0x38342a, 0.25, true);
+    }
+    actor.play(animal.kind === "bird" ? "walk" : "idle", 0);
+    actor.tick(0.016);
     animal.group.add(actor.model);
     animal.actor = actor;
   }
-  const deck = gltf.deck.scene.clone(true);
-  deck.scale.set(1.9, 1, 0.55);
-  deck.position.set(0, 0.22, 0);
-  ark.add(deck);
-  const cabin = gltf["home-red"].scene.clone(true);
-  cabin.scale.setScalar(1.7);
-  cabin.position.set(-2.4, 0.28, 0);
-  ark.add(cabin);
-  const barrel = gltf.barrel.scene.clone(true);
-  barrel.scale.setScalar(0.7);
-  barrel.position.set(2.3, 0.28, 0.35);
-  ark.add(barrel);
-  const torch = gltf.torch.scene.clone(true);
-  torch.scale.setScalar(0.8);
-  torch.position.set(0.4, 0.28, -0.7);
-  ark.add(torch);
   const props = [
-    ["treeA", -8.5, 0, -4, 4.2, 0.4],
-    ["treeB", 7.2, 0, -6.5, 3.6, 1.2],
-    ["treeA", -6.4, 0, 8.2, 3.4, 0.2],
-    ["treeB", 9.1, 0, 5.5, 4, 2.1],
-    ["rockA", -5.2, 0, -2.4, 7, 0.5],
-    ["rockC", 4.8, 0, -3.6, 8, 1.1],
-    ["rockE", 6.4, 0, 3.2, 6.5, 0.3],
-    ["rockA", -7.8, 0, 2.6, 5.5, 1.7],
-    ["home-blue", -9.2, 0, 6.4, 3.4, 0.6],
-    ["home-green", 8.6, 0, -2.2, 2.8, -0.4],
-    ["tower", 2.4, 0, -9.4, 2.2, 0.2]
+    ["treeA", -9.2, 0, -3.6, 3.8, 0.4],
+    ["treeB", 8.6, 0, -5.4, 3.6, 1.2],
+    ["treeA", -7.4, 0, 8.2, 3.6, 0.2],
+    ["treeB", 9.4, 0, 5.8, 4.0, 2.1],
+    ["treeA", -11.2, 0, 3.2, 4.2, 0.8],
+    ["treeB", 11.0, 0, -0.8, 3.8, 1.9],
+    ["treeA", 0.6, 0, 10.6, 3.8, 0.6],
+    ["treeB", -4.2, 0, 10.8, 3.5, 2.4],
+    ["rockA", -5.8, 0, -2.6, 5.2, 0.5],
+    ["rockC", 5.8, 0, -3.2, 5.6, 1.1],
+    ["rockE", 7.0, 0, 3.6, 4.8, 0.3],
+    ["rockA", -7.8, 0, 2.8, 4.4, 1.7],
+    ["barrel", -3.4, 0, 1.0, 0.45, 0.5],
+    ["barrel", 3.4, 0, 1.2, 0.45, 1.2],
+    ["torch", -2.2, 0, 0.9, 1.15, 0],
+    ["torch", 2.6, 0, 0.9, 1.15, 0]
   ];
-  for (const [key, x, y, z, scale, yaw] of props) addProp(gltf[key], x, y, z, scale, yaw);
-  ground.material.color.setHex(0x6d8a45);
-  spiritGltf = { skeleton: gltf.skeleton, "skeleton-mage": gltf["skeleton-mage"] };
-  for (const pending of pendingSpirits) applySpirit(pending.mesh, pending.kind);
-  pendingSpirits.length = 0;
+  for (const [key, x, y, z, scale, yaw] of props) place(gltf[key], scene, x, y, z, scale, yaw);
+  solid(-5.8, -2.6, 0.9);
+  solid(5.8, -3.2, 0.95);
+  solid(7.0, 3.6, 0.85);
+  solid(-7.8, 2.8, 0.85);
+  solid(-3.4, 1.0, 0.48);
+  solid(3.4, 1.2, 0.48);
+  spiritPack = { skeleton: gltf.skeleton, "skeleton-mage": gltf["skeleton-mage"] };
+  spiritsDress.flush();
 }
 window.addEventListener("resize", resize);
 resize();

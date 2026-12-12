@@ -54,17 +54,17 @@ export function graft(THREE, root, gltf, scale, y, opts) {
   }
   if (o.beard != null) {
     const bMat = new THREE.MeshStandardMaterial({ color: o.beard, roughness: 0.85 });
-    const beard = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6), bMat);
-    beard.scale.set(0.95, 1.35, 0.7);
-    beard.position.set(0, 1.56, 0.24);
+    const beard = new THREE.Mesh(new THREE.SphereGeometry(0.24, 9, 7), bMat);
+    beard.scale.set(1.05, 1.3, 0.72);
+    beard.position.set(0, 1.32, 0.28);
     actor.model.add(beard);
   }
   if (o.headcloth != null) {
     const cMat = new THREE.MeshStandardMaterial({ color: o.headcloth, roughness: 0.9 });
-    const wrap = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.16, 10), cMat);
-    wrap.position.set(0, 1.94, -0.02);
-    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.44, 0.16), cMat);
-    tail.position.set(0, 1.68, -0.18);
+    const wrap = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.42, 0.2, 12), cMat);
+    wrap.position.set(0, 1.98, -0.02);
+    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.54, 0.2), cMat);
+    tail.position.set(0, 1.66, -0.26);
     actor.model.add(wrap, tail);
   }
   if (o.staff) {
