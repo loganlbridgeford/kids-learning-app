@@ -103,7 +103,8 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
   }
 }
 </script>
@@ -136,6 +137,10 @@ import { mountProtectBar } from "../protect-bar.js";
 import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
 import { attachShadowMelee } from "../shadow-melee.js";
 import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
+import { mountKnightRig } from "../knight-rig.js";
+import { createActor } from "../pack.js";
+import { sandMaterial } from "../cast.js";
+import { loadPack, graft, place, drive, makeSpiritDress, pushCircle, sinkDead, aimRig, mixKeys, moveRig } from "../stage.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["lot"] });
 
@@ -226,68 +231,18 @@ const camera = new THREE.PerspectiveCamera(68, 1, 0.1, LEVEL.cameraFar);
 const knightPos = new THREE.Vector3(0, 0, -3.3);
 const knight = new THREE.Group();
 scene.add(knight);
-const armor = new THREE.MeshStandardMaterial({ color: 0xc5ced6, roughness: 0.4, metalness: 0.62, emissive: 0x6d7882, emissiveIntensity: 0.42 });
-const capeMat = new THREE.MeshStandardMaterial({ color: 0x1c3f8c, roughness: 0.72, metalness: 0.04, emissive: 0x1a3d86, emissiveIntensity: 0.5, side: THREE.DoubleSide });
-const gold = new THREE.MeshStandardMaterial({ color: 0xd4b15a, roughness: 0.38, metalness: 0.5, emissive: 0x9a7428, emissiveIntensity: 0.55 });
-const skin = new THREE.MeshStandardMaterial({ color: 0xefd0b0, roughness: 0.7, emissive: 0x5c4638, emissiveIntensity: 0.16 });
-const hairMat = new THREE.MeshStandardMaterial({ color: 0xd5dde6, roughness: 0.55, metalness: 0.2, emissive: 0x9aa4b0, emissiveIntensity: 0.35 });
-const swordMat = new THREE.MeshStandardMaterial({ color: 0xf0d078, roughness: 0.3, metalness: 0.6, emissive: 0xffe08a, emissiveIntensity: 0.85 });
-const shieldMat = new THREE.MeshStandardMaterial({ color: 0x1e4f9a, roughness: 0.45, metalness: 0.3, emissive: 0x163e86, emissiveIntensity: 0.4 });
-const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.72, 2, 8), armor);
-body.position.y = 0.78;
-knight.add(body);
-const tabard = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.5, 0.06), capeMat);
-tabard.position.set(0, 0.98, 0.26);
-knight.add(tabard);
-const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), skin);
-head.position.y = 1.42;
-knight.add(head);
-const hair = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), hairMat);
-hair.position.y = 1.56;
-hair.scale.set(1.15, 0.55, 1.05);
-knight.add(hair);
-const cape = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 1.05), capeMat);
-cape.position.set(0, 0.86, -0.22);
-knight.add(cape);
-function trim(w, h, d, x, y, z) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), gold);
-  mesh.position.set(x, y, z);
-  knight.add(mesh);
-}
-trim(0.82, 0.05, 0.04, 0, 1.36, -0.2);
-trim(0.5, 0.045, 0.05, 0, 0.72, 0.28);
-const shieldMesh = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.56, 0.42), shieldMat);
-shieldMesh.position.set(0.34, 0.98, 0.28);
-knight.add(shieldMesh);
-const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.08, 0), gold);
-star.scale.set(1, 1.3, 0.25);
-star.position.set(0.4, 1.02, 0.28);
-knight.add(star);
-const swordGrp = new THREE.Group();
-const blade = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.78, 0.035), swordMat);
-blade.position.y = 0.36;
-swordGrp.add(blade);
-const guard = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.045, 0.05), gold);
-swordGrp.add(guard);
-swordGrp.position.set(-0.34, 0.78, 0.18);
-swordGrp.rotation.z = 0.55;
-knight.add(swordGrp);
+const knightRig = mountKnightRig(THREE, knight);
+const swordGrp = knightRig.swordGrp;
+const shieldMesh = knightRig.shieldMesh;
+const skin = knightRig.skin;
+const gold = knightRig.gold;
+camera.layers.enable(1);
 const swordSwing = createSwordSwing(swordGrp);
 const strikeBuffer = createStrikeBuffer(() => {
   swordSwing.start();
+  knight.userData.swingingUntil = performance.now() + 480;
   swordSlash();
 });
-const fill = new THREE.PointLight(0xfff4e4, 4.5, 2.2, 2);
-fill.position.set(0, 1.5, -0.85);
-fill.layers.set(1);
-knight.add(fill);
-knight.traverse((obj) => { if (obj.isMesh) obj.layers.enable(1); });
-camera.layers.enable(1);
-const belt = new THREE.SpotLight(0xfff0cc, 36, 11.5, BELT_ANGLE, 0.82, 1.5);
-belt.position.set(0, 1.55, 0.2);
-belt.target.position.set(0, 0.02, 4.4);
-knight.add(belt);
-knight.add(belt.target);
 
 
 const wood = new THREE.MeshStandardMaterial({ color: 0x8d5a32, roughness: 0.88 });
@@ -315,6 +270,15 @@ scene.add(fire);
 const flame = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.45, 5), new THREE.MeshBasicMaterial({ color: 0xffb45a }));
 flame.position.set(-1.3, 0.32, 0.2);
 scene.add(flame);
+const allies = [];
+const horses = [];
+const solids = [];
+function solid(x, z, r) { solids.push({ x, z, r }); }
+solid(-6.2, 4.4, 1.05);
+solid(6.5, 3.8, 1.05);
+solid(-5.6, -1.4, 1.05);
+solid(5.9, -2.2, 1.05);
+solid(-1.3, 0.2, 0.42);
 const robeMat = new THREE.MeshStandardMaterial({ color: 0x6e4a32, roughness: 0.9 });
 const lot = new THREE.Group();
 scene.add(lot);
@@ -329,6 +293,7 @@ lhair.position.y = 1.14;
 lot.add(lhair);
 lot.position.set(0.4, 0, 1.7);
 const lotHome = lot.position.clone();
+solid(lotHome.x, lotHome.z, 0.72);
 const allyMat = new THREE.MeshStandardMaterial({ color: 0x3a342c, roughness: 1, transparent: true, opacity: 0.42 });
 function ally(x, z) {
   const g = new THREE.Group();
@@ -340,14 +305,16 @@ function ally(x, z) {
   g.add(head);
   g.position.set(x, 0, z);
   scene.add(g);
+  allies.push(g);
+  solid(x, z, 0.5);
 }
 ally(-8.6, -8.2);
 ally(-6.6, -9.4);
 ally(-10.2, -6.4);
 
 const ground = new THREE.Mesh(
-  new THREE.CircleGeometry(LEVEL.arenaRadius, 28),
-  new THREE.MeshStandardMaterial({ color: 0x5c4632, roughness: 1 })
+  new THREE.CircleGeometry(LEVEL.arenaRadius, 40),
+  sandMaterial(THREE, false)
 );
 ground.rotation.x = -Math.PI / 2;
 scene.add(ground);
@@ -437,10 +404,6 @@ function smoothstep(edge0, edge1, x) {
   const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
   return t * t * (3 - 2 * t);
 }
-function span(t, a, b) {
-  return smoothstep(a, b, t);
-}
-function lerp(a, b, t) { return a + (b - a) * t; }
 function waveBudget() {
   const base = [2, 3, 4][wave - 1] || 4;
   return duration <= 12 ? base : base + 3;
@@ -510,6 +473,7 @@ function fellInFront() {
 }
 function swordSlash() {
   if (screen !== "fight") return;
+  knight.userData.swingingUntil = performance.now() + 480;
   swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36 });
   pub.slashes += 1;
   fellInFront();
@@ -533,6 +497,14 @@ function clampKnight() {
   const box = LEVEL.bounds;
   knightPos.x = Math.max(box.minX, Math.min(box.maxX, knightPos.x));
   knightPos.z = Math.max(box.minZ, Math.min(box.maxZ, knightPos.z));
+  for (const body of solids) pushCircle(knightPos, body.x, body.z, body.r);
+}
+function shoveSpirits() {
+  for (const spirit of melee.spirits) {
+    if (!spirit.alive) continue;
+    for (const body of solids) pushCircle(spirit.pos, body.x, body.z, body.r);
+    spirit.mesh.position.copy(spirit.pos);
+  }
 }
 function protectedPoints() {
   return [{ x: lot.position.x, z: lot.position.z, r: 0.85, kind: "lot" }];
@@ -781,11 +753,7 @@ function moveWisps(dt) {
     wisp.eyeMat.color.setRGB(glow, 0.45 * glow, 0.12 * glow);
     wisp.eyeMat.opacity = 0.28 + 0.72 * lit;
   }
-  for (let i = wisps.length - 1; i >= 0; i--) {
-    if (wisps[i].alive) continue;
-    scene.remove(wisps[i].mesh);
-    wisps.splice(i, 1);
-  }
+  sinkDead(wisps, dt, scene);
 }
 function moveArrows(dt) {
   for (let i = arrows.length - 1; i >= 0; i--) {
@@ -820,12 +788,30 @@ function idleWorld(dt, now) {
   const t = now * 0.001;
   lotScare = Math.max(0, lotScare - dt * 1.6);
   lot.position.z = lotHome.z - lotScare * 0.18;
+  lot.rotation.y = Math.atan2(knightPos.x - lot.position.x, knightPos.z - lot.position.z);
   flame.scale.y = 0.85 + Math.sin(t * 11) * 0.2;
+  drive(lot.userData.actor, lotScare > 0.25 ? "Hit_A" : "Idle", dt, 0.14);
+  for (const man of allies) {
+    man.rotation.y = Math.atan2(lot.position.x - man.position.x, lot.position.z - man.position.z);
+    drive(man.userData.actor, "Idle", dt, 0.2);
+  }
+  const raider = archer.userData.actor;
+  if (raider) {
+    archer.visible = false;
+    bow.visible = false;
+    raider.model.position.set(archer.position.x, 0, archer.position.z);
+    raider.model.rotation.y = Math.atan2(lot.position.x - archer.position.x, lot.position.z - archer.position.z);
+    drive(raider, windup ? "1H_Ranged_Aiming" : "Idle", dt, 0.12);
+  }
+  for (const horse of horses) drive(horse, "walk", dt, 0.25);
 }
+let spiritPack = null;
+const spiritsDress = makeSpiritDress(THREE, () => spiritPack);
 const melee = attachShadowMelee(THREE, scene, LEVEL, {
   origin: () => ({ x: lot.position.x, z: lot.position.z }),
   knight: () => ({ x: knightPos.x, z: knightPos.z, yaw }),
   blocks: (pos) => shieldBlocks(pos),
+  dressSpirit: (mesh, kind) => spiritsDress.dress(mesh, kind),
   onLanded: () => {
     if (knightHp.wound(LEVEL.meleeSwingDamage)) showLose();
   }
@@ -875,6 +861,7 @@ function updateFight(dt, now) {
   moveWisps(dt);
   moveArrows(dt);
   melee.update(dt);
+  shoveSpirits();
   knightHp.tick(dt);
   idleWorld(dt, now);
   for (let i = swings.length - 1; i >= 0; i--) {
@@ -886,6 +873,8 @@ function updateFight(dt, now) {
   syncHud();
 }
 function resetRound() {
+  parkStory();
+  clearCine();
   for (const wisp of wisps) scene.remove(wisp.mesh);
   for (const arrow of arrows) scene.remove(arrow.mesh);
   wisps.length = 0;
@@ -1173,292 +1162,117 @@ function words(cues, t) {
   say.classList.toggle("god", !!cue.god);
 }
 
-function sky(top, bottom) {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const g = c2.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, top);
-  g.addColorStop(1, bottom);
-  c2.fillStyle = g;
-  c2.fillRect(0, 0, w, h);
-}
-function disk(x, y, rx, ry, color) {
-  c2.fillStyle = color;
-  c2.beginPath();
-  c2.ellipse(x, y, Math.max(0.5, rx), Math.max(0.5, ry), 0, 0, Math.PI * 2);
-  c2.fill();
-}
-function drawPerson(x, y, h, robe, hair, phase) {
-  const u = h / 110;
-  const bob = Math.abs(Math.sin(phase || 0)) * 3 * u;
-  c2.save();
-  c2.translate(x, y - bob);
-  c2.fillStyle = robe;
-  c2.beginPath();
-  c2.moveTo(-16 * u, -70 * u);
-  c2.quadraticCurveTo(-22 * u, -30 * u, -14 * u, 0);
-  c2.lineTo(14 * u, 0);
-  c2.quadraticCurveTo(22 * u, -30 * u, 16 * u, -70 * u);
-  c2.closePath();
-  c2.fill();
-  c2.fillStyle = "#f0c9a0";
-  c2.beginPath();
-  c2.arc(0, -86 * u, 12 * u, 0, Math.PI * 2);
-  c2.fill();
-  c2.fillStyle = hair;
-  c2.beginPath();
-  c2.arc(0, -92 * u, 13 * u, Math.PI, 0);
-  c2.fill();
-  disk(-4 * u, -86 * u, 1.3 * u, 1.5 * u, "#2a2118");
-  disk(4 * u, -86 * u, 1.3 * u, 1.5 * u, "#2a2118");
-  c2.restore();
-}
-function lightShaft(w, h, t) {
-  const sway = Math.sin(t * 0.7) * 12;
-  const g = c2.createLinearGradient(w * 0.5, 0, w * 0.5, h * 0.7);
-  g.addColorStop(0, "rgba(255,236,196,0.9)");
-  g.addColorStop(1, "rgba(255,236,196,0)");
-  c2.fillStyle = g;
-  c2.beginPath();
-  c2.moveTo(w * 0.38 + sway, 0);
-  c2.lineTo(w * 0.62 + sway, 0);
-  c2.lineTo(w * 0.55, h * 0.72);
-  c2.lineTo(w * 0.45, h * 0.72);
-  c2.fill();
-}
-function drawKnightFigure(x, y, h, kneel) {
-  const u = h / 260;
-  const k = Math.max(0, Math.min(1, kneel));
-  const drop = k * 36 * u;
-  c2.save();
-  c2.translate(x, y + k * 18);
-  c2.fillStyle = "#1c3f8c";
-  c2.beginPath();
-  c2.moveTo(-16 * u, -88 * u + drop);
-  c2.quadraticCurveTo((-46 - k * 10) * u, -30 * u + drop * 0.35, (-30 - k * 8) * u, -4 * u);
-  c2.lineTo((30 + k * 8) * u, -4 * u);
-  c2.quadraticCurveTo((46 + k * 10) * u, -30 * u + drop * 0.35, 16 * u, -88 * u + drop);
-  c2.fill();
-  c2.strokeStyle = "#e2b54e";
-  c2.lineWidth = 2;
-  c2.stroke();
-  c2.fillStyle = "#c4a574";
-  if (k < 0.45) {
-    c2.fillRect(-10 * u, -26 * u, 8 * u, 26 * u);
-    c2.fillRect(3 * u, -26 * u, 8 * u, 26 * u);
-  } else {
-    c2.fillRect(6 * u, -12 * u, 16 * u, 8 * u);
-  }
-  c2.fillStyle = "#d5dee6";
-  c2.fillRect(-13 * u, -72 * u + drop, 26 * u, 46 * u);
-  c2.fillStyle = "#1e4f9a";
-  c2.fillRect(-8 * u, -66 * u + drop, 16 * u, 26 * u);
-  c2.fillStyle = "rgba(255, 231, 160, 0.85)";
-  c2.fillRect(-16 * u, -42 * u + drop, 32 * u, 8 * u);
-  c2.fillStyle = "#f0d078";
-  c2.fillRect(-13 * u, -40 * u + drop, 26 * u, 4 * u);
-  c2.fillStyle = "#2a5caa";
-  c2.beginPath();
-  c2.moveTo(-28 * u, -66 * u + drop);
-  c2.lineTo(-16 * u, -66 * u + drop);
-  c2.lineTo(-16 * u, -46 * u + drop);
-  c2.lineTo(-22 * u, -38 * u + drop);
-  c2.lineTo(-28 * u, -46 * u + drop);
-  c2.closePath();
-  c2.fill();
-  c2.fillStyle = "#e2b54e";
-  c2.beginPath();
-  c2.moveTo(-22 * u, -58 * u + drop);
-  c2.lineTo(-20 * u, -52 * u + drop);
-  c2.lineTo(-22 * u, -46 * u + drop);
-  c2.lineTo(-24 * u, -52 * u + drop);
-  c2.fill();
-  if (k >= 0.45) {
-    c2.fillStyle = "#d5dee6";
-    c2.beginPath();
-    c2.ellipse(-16 * u, -6 * u, 13 * u, 7 * u, 0, 0, Math.PI * 2);
-    c2.fill();
-    c2.strokeStyle = "#e2b54e";
-    c2.lineWidth = 2;
-    c2.stroke();
-  }
-  c2.fillStyle = "#f0c9a0";
-  c2.beginPath();
-  c2.arc(0, -90 * u + drop, 13 * u, 0, Math.PI * 2);
-  c2.fill();
-  c2.fillStyle = "#e7eef4";
-  c2.beginPath();
-  c2.arc(0, -94 * u + drop, 13 * u, Math.PI, 0);
-  c2.fill();
-  disk(-4.5 * u, -90 * u + drop, 1.8 * u, 2 * u, "#2f6fbe");
-  disk(4.5 * u, -90 * u + drop, 1.8 * u, 2 * u, "#2f6fbe");
-  c2.save();
-  c2.translate(22 * u, -34 * u + drop);
-  c2.rotate(0.35 + k * 0.85);
-  c2.fillStyle = "rgba(255, 231, 160, 0.55)";
-  c2.fillRect(-5 * u, -36 * u, 10 * u, 34 * u);
-  c2.fillStyle = "#ffe7a0";
-  c2.fillRect(-2 * u, -34 * u, 4 * u, 32 * u);
-  c2.fillStyle = "#e2b54e";
-  c2.fillRect(-5 * u, -4 * u, 10 * u, 3 * u);
-  c2.restore();
-  c2.restore();
-}
-
-function drawTower(x, ground, rise) {
-  c2.save();
-  c2.translate(x, ground);
-  c2.fillStyle = "#b08968";
-  c2.fillRect(-78, -16, 156, 16);
-  const h = Math.max(12, rise);
-  c2.fillStyle = "#e4d0ae";
-  c2.beginPath();
-  c2.moveTo(-48, -16);
-  c2.lineTo(-26, -16 - h);
-  c2.lineTo(26, -16 - h);
-  c2.lineTo(48, -16);
-  c2.closePath();
-  c2.fill();
-  c2.strokeStyle = "#8d6a48";
-  c2.lineWidth = 3;
-  for (let i = 0; i < 5; i++) {
-    const y = -28 - i * (h / 6);
-    c2.beginPath();
-    c2.moveTo(-36 + i * 2, y);
-    c2.lineTo(36 - i * 2, y);
-    c2.stroke();
-  }
-  c2.restore();
-}
-function drawOpen(t) {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const groundY = h * 0.68;
-  if (t < 4.4) {
-    sky("#d7ecff", "#f6e7c4");
-    lightShaft(w, h, t);
-    c2.fillStyle = "#6e9a4c";
-    c2.fillRect(0, groundY, w, h);
-    for (let i = 0; i < 6; i++) {
-      const x = w * (0.12 + i * 0.13) + Math.sin(t + i) * 6;
-      drawPerson(x, groundY + 78, h * 0.13, i % 2 ? "#c4a574" : "#8d6a48", "#3a241c", t * 3 + i);
-    }
-  } else if (t < 12.8) {
-    sky("#f0d7a8", "#e7c48a");
-    c2.fillStyle = "#d8b072";
-    c2.fillRect(0, groundY, w, h);
-    drawPerson(w * 0.28, groundY + 86, h * 0.14, "#8d4a32", "#2a2118", t * 2);
-    drawPerson(w * 0.48, groundY + 92, h * 0.13, "#c4a574", "#3a241c", t * 2 + 1);
-    drawPerson(w * 0.68, groundY + 86, h * 0.14, "#6e5344", "#2a2118", t * 2 + 2);
-  } else if (t < 24.2) {
-    sky(t >= 18.4 ? "#fff6e4" : "#e7c48a", t >= 18.4 ? "#d7b07a" : "#c49a62");
-    c2.fillStyle = "#c9924e";
-    c2.fillRect(0, groundY, w, h);
-    drawTower(w * 0.5, groundY, span(t, 12.8, 18.2) * 160);
-    if (t >= 18.4) lightShaft(w, h, t);
-    for (let i = 0; i < 5; i++) drawPerson(w * (0.14 + i * 0.16), groundY + 90, h * 0.11, "#8d6a48", "#2a2118", t);
-  } else if (t < 32.8) {
-    sky("#f4e2c4", "#e7c9a0");
-    c2.fillStyle = "#c9924e";
-    c2.fillRect(0, groundY, w, h);
-    drawTower(w * 0.5, groundY, 120);
-    const scatter = span(t, 24.2, 29);
-    for (let i = 0; i < 6; i++) {
-      const side = i < 3 ? -1 : 1;
-      const x = w * 0.5 + side * (36 + scatter * (70 + (i % 3) * 36));
-      drawPerson(x, groundY + 88, h * 0.12, "#8d6a48", "#2a2118", t * 4 + i);
-    }
-  } else if (t < 50.8) {
-    sky("#fff4dc", "#f0d7a8");
-    if (t < 42.4) lightShaft(w, h, t);
-    c2.fillStyle = "#d8b072";
-    c2.fillRect(0, groundY, w, h);
-    const split = span(t, 46, 50.2);
-    drawPerson(lerp(w * 0.36, w * 0.18, split), groundY + 86, h * 0.16, "#6e4428", "#2a2118", t * 3);
-    drawPerson(lerp(w * 0.52, w * 0.8, split), groundY + 90, h * 0.14, "#c4a574", "#3a241c", t * 3 + 1);
-  } else if (t < 61) {
-    sky("#1a1814", "#3a2a1c");
-    c2.fillStyle = "#3a2e22";
-    c2.fillRect(0, groundY, w, h);
-    c2.fillStyle = "#6b4428";
-    c2.beginPath();
-    c2.moveTo(w * 0.28, groundY);
-    c2.lineTo(w * 0.4, groundY - 72);
-    c2.lineTo(w * 0.52, groundY);
-    c2.fill();
-    const walk = span(t, 51, 58);
-    drawPerson(lerp(w * 0.62, w * 0.84, walk), groundY + 84, h * 0.14, "#5c4030", "#2a2118", t * 4);
-    drawPerson(lerp(w * 0.5, w * 0.7, walk), groundY + 96, h * 0.12, "#c4a574", "#3a241c", t * 4);
-  } else {
-    sky("#fff6e4", "#e7d3a4");
-    lightShaft(w, h, t);
-    c2.fillStyle = "#f4efe4";
-    c2.fillRect(w * 0.08, h * 0.22, 28, h * 0.5);
-    c2.fillRect(w * 0.84, h * 0.22, 28, h * 0.5);
-    c2.fillStyle = "#e7d7b0";
-    c2.fillRect(w * 0.05, h * 0.2, 46, 14);
-    c2.fillRect(w * 0.8, h * 0.2, 46, 14);
-    c2.fillStyle = "#f7f3ea";
-    c2.fillRect(0, h * 0.78, w, h);
-    const kneel = 1 - span(t, 61.6, 63.4);
-    drawKnightFigure(w * 0.5, h * 0.78, h * 0.46, kneel);
-  }
-}
-function drawVictory(t) {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const groundY = h * 0.68;
-  if (t < KNEEL_AT) {
-    if (t < 5.6) {
-      sky("#241c16", "#4a3424");
-      c2.fillStyle = "#3a2e22";
-      c2.fillRect(0, groundY, w, h);
-      const back = span(t, 0.4, 5);
-      drawPerson(lerp(w * 0.18, w * 0.38, back), groundY + 86, h * 0.15, "#6e4428", "#2a2118", t * 3);
-      drawPerson(lerp(w * 0.3, w * 0.5, back), groundY + 96, h * 0.12, "#c4a574", "#3a241c", t * 3);
-      drawPerson(lerp(w * 0.42, w * 0.62, back), groundY + 90, h * 0.13, "#8d6a48", "#2a2118", t * 3 + 1);
-    } else {
-      sky("#fff6e4", "#f0d7a8");
-      lightShaft(w, h, t);
-      c2.fillStyle = "#d8b072";
-      c2.fillRect(0, groundY, w, h);
-      drawPerson(w * 0.36, groundY + 82, h * 0.18, "#f4efe4", "#6b5344", 0);
-      c2.fillStyle = "#e7d3a4";
-      c2.fillRect(w * 0.3, groundY + 18, 26, 14);
-      c2.fillStyle = "#6e4428";
-      c2.beginPath();
-      c2.ellipse(w * 0.44, groundY + 26, 9, 13, 0, 0, Math.PI * 2);
-      c2.fill();
-      drawPerson(w * 0.64, groundY + 90, h * 0.15, "#6e4428", "#2a2118", 0);
-    }
-  } else {
-    sky("#fff6e4", "#e7d3a4");
-    lightShaft(w, h, t);
-    c2.fillStyle = "#d8b072";
-    c2.fillRect(0, groundY, w, h);
-    const kneel = span(t, KNEEL_AT, KNEEL_AT + 1);
-    drawKnightFigure(w * 0.56, h * 0.78, h * 0.42, kneel);
-  }
-}
-
-function publishView() {
+function publishView(dt) {
   knight.position.copy(knightPos);
   knight.rotation.y = yaw;
-  shieldMesh.position.z = blockActive() ? 0.4 : 0.28;
+  const moving = velX * velX + velZ * velZ > 0.04;
+  knightRig.update(dt || 0.016, {
+    moving: moving && screen === "fight",
+    blocking: blockActive(),
+    hp: knightHp.hp,
+    downed: screen === "lose"
+  });
 }
 let last = performance.now();
+const storyCam = [
+  [0, 0.4, 6.8, -9.2, 0.4, 1.1, 1.6],
+  [10, 9.2, 5.6, 1.4, 11.4, 2.8, 9.6],
+  [24, -1.4, 4.4, -6.8, 0.2, 1.1, 1.4],
+  [42, 2.2, 3.6, -4.6, 0.5, 1.05, 1.6],
+  [56, -2.6, 4.1, 0.2, 0.4, 1.0, 1.7],
+  [66, 0.6, 2.5, -6.6, 0.1, 1.25, -2.2],
+  [78, 0.2, 3.2, -5.4, 0.4, 1.1, 1.5]
+];
+const vicCam = [
+  [0, -2.2, 4.4, -6.2, 0.4, 1.1, 1.2],
+  [8, 1.4, 3.4, -2.2, 0.3, 1.15, 0.4],
+  [20, 0.4, 2.7, -5.8, 0.1, 1.2, -2.6]
+];
+const lotKeys = [
+  [0, 6.4, 6.2, Math.PI, "Walking_A"],
+  [16, 3.6, 4.2, Math.PI, "Walking_A"],
+  [36, 1.4, 2.6, Math.PI, "Walking_A"],
+  [50, 0.4, 1.7, Math.PI, "Idle"],
+  [80, 0.4, 1.7, Math.PI, "Idle"]
+];
+const lotVic = [
+  [0, 0.4, 1.7, Math.PI, "Walking_A"],
+  [9, 0.2, -0.6, Math.PI, "Walking_A"],
+  [16, 0.15, -1.8, Math.PI, "Cheer"],
+  [24, 0.15, -1.8, Math.PI, "Idle"]
+];
+const knightKeys = [
+  [0, -1.8, -8.4, 0.15, "Walking_A"],
+  [30, -0.4, -5.6, 0.05, "Walking_A"],
+  [58, 0, -3.3, 0, "Idle"],
+  [68, 0, -3.3, 0.35, "Cheer"],
+  [80, 0, -3.3, 0, "Idle"]
+];
+const knightVic = [
+  [0, 0, -3.3, 0, "Idle"],
+  [12, 0.2, -3.1, 0.2, "Cheer"],
+  [24, 0, -3.3, 0, "Idle"]
+];
+function allyPath(i, victory) {
+  const home = [[-8.6, -8.2], [-6.6, -9.4], [-10.2, -6.4]][i];
+  const camp = [[-1.1, 4.4], [0.1, 4.8], [1.1, 4.2]][i];
+  if (victory) {
+    return [
+      [0, home[0], home[1], 0.5, "Running_A"],
+      [8, home[0] * 0.35, -1.2 - i * 0.4, 0.2, "Running_A"],
+      [16, -1.4 + i * 0.7, -2.4, 0, "Idle"],
+      [24, -1.4 + i * 0.7, -2.4, 0, "Cheer"]
+    ];
+  }
+  return [
+    [0, camp[0], camp[1], 0.4, "Idle"],
+    [18, camp[0] + (i - 1) * 1.4, camp[1] + 0.6, 0.8, "Walking_A"],
+    [32, home[0] * 0.45, home[1] * 0.2, 1.2, "Walking_A"],
+    [48, home[0] * 0.2, -3.2 - i, 0.1, "Running_A"],
+    [60, home[0], home[1], 0.5, "Idle"],
+    [80, home[0], home[1], 0.5, "Idle"]
+  ];
+}
+function clearCine() {
+  c2.clearRect(0, 0, cine.width, cine.height);
+}
+function parkStory() {
+  lot.position.copy(lotHome);
+  lot.rotation.y = Math.PI;
+  const homes = [[-8.6, -8.2], [-6.6, -9.4], [-10.2, -6.4]];
+  allies.forEach((man, i) => {
+    man.position.set(homes[i][0], 0, homes[i][1]);
+    man.rotation.y = 0.4;
+  });
+}
+function renderStory(t, victory, dt) {
+  clearCine();
+  aimRig(camera, victory ? vicCam : storyCam, t);
+  moveRig(lot, victory ? lotVic : lotKeys, t, dt);
+  allies.forEach((man, i) => moveRig(man, allyPath(i, victory), t, dt));
+  moveRig(knight, victory ? knightVic : knightKeys, t, dt);
+  const knightStep = mixKeys(victory ? knightVic : knightKeys, t);
+  knightRig.update(dt, {
+    moving: !!(knightStep && (knightStep[4] === "Walking_A" || knightStep[4] === "Running_A")),
+    blocking: !!(knightStep && knightStep[4] === "Blocking"),
+    hp: knightHp.hp,
+    downed: false
+  });
+  flame.scale.y = 0.85 + Math.sin(t * 11) * 0.2;
+  renderer.render(scene, camera);
+}
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   if (screen === "open") {
     cineT += dt;
-    drawOpen(cineT);
+    renderStory(cineT, false, dt);
     words(openCues, cineT);
     if (cineT >= CALL_AT) beginBtn.hidden = false;
     if (cineT >= CALL_AT + AUTO_AFTER) beginFight();
   } else if (screen === "victory") {
     cineT += dt;
-    drawVictory(cineT);
+    renderStory(cineT, true, dt);
     words(vicCues, cineT);
     if (cineT >= VIC_END) {
       screen = "done";
@@ -1470,13 +1284,13 @@ function frame(now) {
       say.style.opacity = "0";
     }
   } else if (screen === "done") {
-    drawVictory(VIC_END - 0.2);
+    renderStory(VIC_END - 0.2, true, dt);
     say.style.opacity = "0";
   } else {
     updateFight(dt, now);
   }
   if (screen === "fight" || screen === "lose") {
-    publishView();
+    publishView(dt);
     placeCamera(dt);
     renderer.render(scene, camera);
     drawFx();
@@ -1529,8 +1343,52 @@ beginBtn.addEventListener("click", (e) => {
   e.preventDefault();
   beginFight();
 });
+async function dressWorld() {
+  const gltf = await loadPack(["barbarian", "mage", "rogue", "hood", "skeleton", "skeleton-mage", "horse", "home-red", "home-blue", "tower", "castle", "rockA", "rockC", "rockE", "treeA", "treeB", "water", "torch", "barrel"]);
+  graft(THREE, lot, gltf.barbarian, 0.56, 0);
+  ["rogue", "hood", "mage"].forEach((key, i) => graft(THREE, allies[i], gltf[key], 0.52, 0));
+  const raider = createActor(THREE, gltf.skeleton, { scale: 0.58, y: 0 });
+  scene.add(raider.model);
+  archer.userData.actor = raider;
+  archer.visible = false;
+  bow.visible = false;
+  [[-7.4, -7.2], [-5.4, -8.6], [-9.2, -5.2]].forEach(([x, z], i) => {
+    const horse = createActor(THREE, gltf.horse, { scale: 0.46, yaw: 0.5 + i * 0.4 });
+    const clip = horse.actions.get("walk");
+    if (clip) clip.timeScale = 0.35;
+    horse.model.position.set(x, 0, z);
+    scene.add(horse.model);
+    horses.push(horse);
+    solid(x, z, 0.72);
+  });
+  const props = [
+    ["treeA", -9.4, 0, 2.2, 3.5, 0.2],
+    ["treeB", 8.6, 0, 1.4, 3.2, 1.1],
+    ["treeA", -4.6, 0, 8.8, 3.3, 0.4],
+    ["treeB", 5.8, 0, 7.6, 3.6, 1.5],
+    ["rockA", -3.5, 0, -2.4, 5.2, 0.3],
+    ["rockC", 3.8, 0, -1.8, 5.6, 0.8],
+    ["rockE", 2.4, 0, 5.4, 4.8, 0.2],
+    ["tower", 11.6, 0, 10.2, 2.5, 0.4],
+    ["castle", -11.4, 0, 10.8, 2.15, 0.7],
+    ["home-red", 9.2, 0, 8.4, 2.3, -0.5],
+    ["home-blue", -8.6, 0, 7.8, 2.15, 0.6],
+    ["barrel", -2.15, 0, 2.35, 0.65, 0.3],
+    ["torch", -1.3, 0, 0.15, 0.95, 0]
+  ];
+  for (const [key, x, y, z, scale, yaw] of props) place(gltf[key], scene, x, y, z, scale, yaw);
+  solid(-3.5, -2.4, 0.85);
+  solid(3.8, -1.8, 0.9);
+  solid(2.4, 5.4, 0.8);
+  solid(-2.15, 2.35, 0.45);
+  for (let i = -3; i <= 3; i++) place(gltf.water, scene, i * 2.15, 0.02, 12.6, 1.12, 0);
+  flame.visible = false;
+  spiritPack = { skeleton: gltf.skeleton, "skeleton-mage": gltf["skeleton-mage"] };
+  spiritsDress.flush();
+}
 window.addEventListener("resize", resize);
 resize();
+dressWorld();
 if (skipOpen) resetRound();
 else {
   document.body.className = "cine";

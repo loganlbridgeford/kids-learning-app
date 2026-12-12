@@ -309,6 +309,18 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
   function update(dt) {
     const knight = hooks.knight();
     const speed = level.meleeMoveSpeed;
+    for (let i = spirits.length - 1; i >= 0; i--) {
+      const spirit = spirits[i];
+      if (spirit.alive || spirit.fade == null) continue;
+      spirit.fade -= dt;
+      const dying = spirit.mesh.userData.actor;
+      if (dying) dying.tick(dt);
+      spirit.mesh.position.y -= dt * 1.7;
+      if (spirit.fade <= 0) {
+        scene.remove(spirit.mesh);
+        spirits.splice(i, 1);
+      }
+    }
     for (const spirit of spirits) {
       if (!spirit.alive) continue;
       if (spirit.guarded > 0) spirit.guarded = Math.max(0, spirit.guarded - dt);
@@ -412,11 +424,9 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
         continue;
       }
       spirit.alive = false;
-      scene.remove(spirit.mesh);
-    }
-    for (let i = spirits.length - 1; i >= 0; i--) {
-      if (spirits[i].alive) continue;
-      spirits.splice(i, 1);
+      spirit.fade = 0.62;
+      const dying = spirit.mesh.userData.actor;
+      if (dying) dying.play("Death_A", 0.08);
     }
   }
 
