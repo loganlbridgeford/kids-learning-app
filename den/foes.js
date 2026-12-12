@@ -70,6 +70,7 @@ function updateWisps(world, dt, mul) {
     const dx = daniel.x - wisp.x;
     const dy = daniel.y - wisp.y;
     const dist = Math.hypot(dx, dy) || 1;
+    wisp.aim = Math.atan2(dy, dx);
     if (shieldBlocks(world, wisp.x, wisp.y)) {
       const away = Math.hypot(wisp.x - knight.x, wisp.y - knight.y) || 1;
       want.x = ((wisp.x - knight.x) / away) * WISP.shoved;

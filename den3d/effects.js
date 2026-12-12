@@ -1,7 +1,7 @@
 import {
   AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, CircleGeometry, Color, CylinderGeometry,
   DoubleSide, Group, MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry, PointLight, Points, PointsMaterial,
-  RingGeometry, SphereGeometry, Vector3,
+  RingGeometry, Vector3,
 } from "./vendor/three.min.js";
 import { KNIGHT } from "../den/config.js";
 import { RING_LIFE, SMOKE_LIFE, SWIPE_LIFE, TAU, rings, smokes, sparks, swipes } from "../den/fx.js";
@@ -260,8 +260,6 @@ export function createEffects(scene, camera, host, wordLayer, knightActor = null
   let prevSwingResolved = true;
   let prevScore = 0;
 
-  const orbMaterial = new MeshBasicMaterial({ color: 0xc9a6ff });
-  const orbs = [];
   const arrow = new Mesh(new CylinderGeometry(0.02, 0.02, 0.5, 5).rotateX(Math.PI / 2), new MeshBasicMaterial({ color: 0xf0d9a0 }));
   arrow.visible = false;
   scene.add(arrow);
@@ -523,17 +521,6 @@ export function createEffects(scene, camera, host, wordLayer, knightActor = null
       shield.visible = knight.shield;
       shield.position.set(knight.x, 0.04, knight.y);
       shield.rotation.y = -knight.aim;
-
-      const foes = w.wisps;
-      while (orbs.length < foes.length) {
-        const orb = new Mesh(new SphereGeometry(0.15, 10, 8), orbMaterial);
-        orbs.push(orb);
-        scene.add(orb);
-      }
-      orbs.forEach((orb, i) => {
-        orb.visible = i < foes.length;
-        if (orb.visible) orb.position.set(foes[i].x, 0.55 + Math.sin(now / 260 + foes[i].phase) * 0.08, foes[i].y);
-      });
 
       arrow.visible = Boolean(w.arrow);
       if (w.arrow) {

@@ -119,7 +119,7 @@ export async function createDenView(world, canvas, wordLayer) {
       daniel.update(w.daniel, animDt);
       lions.forEach((lion, i) => lion.update(w.lions[i], animDt));
       stepShades(animDt);
-      wisps.update(w.spirits, animDt);
+      wisps.update([w.spirits, w.wisps], animDt);
     },
   };
 

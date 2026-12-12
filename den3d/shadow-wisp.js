@@ -1,12 +1,12 @@
 import { MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry } from "./vendor/three.min.js";
-import { SPIRIT } from "../den/config.js";
+import { SPIRIT, WISP } from "../den/config.js";
 import { DEFAULT_MAT_OPTS } from "./characters-glb.js";
 import { createClipPlayer, instantiateModel, pulseMaterials } from "./model-loader.js";
 import { paintContactShadow } from "./paint.js";
 import { TAU, dampAngle } from "./rig-utils.js";
 
 export const SHADOW_WISP_URL = "./assets/den3d/models/shadow_wisp_v5.glb";
-export const isShadowWisp = (foe) => foe.kind === "sword";
+export const isShadowWisp = (foe) => foe.kind === "sword" || foe.kind === "wisp";
 
 const ATTACK_RATE = 0.8;
 // Attack clip time (frame 16.5 at 24 fps) where the blade crosses the strike line.
@@ -160,22 +160,26 @@ export function createShadowWisps(asset, scene, scale) {
   return {
     // Compile both the opaque and the fading shader variants up front so the first spawn and defeat never hitch.
     prewarm(renderer, camera) {
-      const a = build();
+      const pool = Array.from({ length: WISP.maxAlive + 1 }, build);
       renderer.compile(scene, camera);
-      setOpacity(a, 0.5);
+      for (const a of pool) setOpacity(a, 0.5);
       renderer.compile(scene, camera);
-      setOpacity(a, 1);
-      a.root.visible = false;
-      free.push(a);
+      for (const a of pool) {
+        setOpacity(a, 1);
+        a.root.visible = false;
+        free.push(a);
+      }
     },
-    update(spirits, dt) {
+    update(groups, dt) {
       tick++;
-      for (const foe of spirits) {
-        if (!isShadowWisp(foe)) continue;
-        let a = live.get(foe);
-        if (!a) live.set(foe, (a = spawn(foe)));
-        a.seen = tick;
-        drive(a, foe, dt);
+      for (const foes of groups) {
+        for (const foe of foes) {
+          if (!isShadowWisp(foe)) continue;
+          let a = live.get(foe);
+          if (!a) live.set(foe, (a = spawn(foe)));
+          a.seen = tick;
+          drive(a, foe, dt);
+        }
       }
       for (const [foe, a] of live) {
         if (a.seen === tick || !dissolve(a, dt)) continue;
