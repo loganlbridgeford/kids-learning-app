@@ -162,7 +162,6 @@ import { mountProtectBar } from "../protect-bar.js";
 import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
 import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
 import { mountKnightRig } from "../knight-rig.js";
-import { drawRiggedKnight } from "../knight-draw.js";
 import { makePerson, makeHorse, stepPerson, stepQuadruped, sandMaterial, makeRock } from "../cast.js";
 import { loadGltf, createActor, PACK } from "../pack.js";
 import { arcHitsBody, SWORD_HITS } from "../sword-hit.js";
@@ -368,66 +367,105 @@ const banners = [0x9a3a32, 0xc4a06a, 0x8d4a32, 0x9a3a32, 0xc4a06a];
 for (let i = 0; i < 5; i++) egypt.add(egyptUnit(-4.6 + i * 2.15, banners[i]));
 egypt.position.set(0, 0, -3.95);
 scene.add(egypt);
+function seaSheet(side, length, height, y0, x) {
+  const geo = new THREE.PlaneGeometry(length, height, 46, 18);
+  geo.rotateY(side < 0 ? Math.PI / 2 : -Math.PI / 2);
+  geo.translate(side * x, y0 + height / 2, 9);
+  return geo;
+}
 function makeSeaWall(side) {
-  const geo = new THREE.PlaneGeometry(14, 5.6, 36, 16);
-  geo.translate(0, 2.8, 0);
+  const geo = seaSheet(side, 16.5, 6.4, 0, 3.55);
   const mat = new THREE.MeshStandardMaterial({
-    color: side < 0 ? 0x1d6ea6 : 0x2178b0,
-    roughness: 0.18,
-    metalness: 0.12,
-    emissive: 0x0c4a72,
-    emissiveIntensity: 0.45,
+    color: side < 0 ? 0x14689a : 0x1874a8,
+    roughness: 0.08,
+    metalness: 0.18,
+    emissive: 0x083048,
+    emissiveIntensity: 0.55,
+    transparent: true,
+    opacity: 0.94,
     side: THREE.DoubleSide
   });
   const mesh = new THREE.Mesh(geo, mat);
-  mesh.position.set(side * 8.2, 0, 9.2);
   mesh.userData.base = geo.attributes.position.array.slice();
   mesh.userData.side = side;
   const depthMat = mat.clone();
-  depthMat.color = new THREE.Color(0x083048);
-  depthMat.transparent = true;
-  depthMat.opacity = 0.55;
+  depthMat.color = new THREE.Color(0x06283c);
+  depthMat.opacity = 0.72;
   const depth = new THREE.Mesh(geo, depthMat);
-  depth.position.z = -0.7;
+  depth.position.x = side * -0.7;
   mesh.add(depth);
   return mesh;
 }
 function makeFoam(side) {
-  const geo = new THREE.PlaneGeometry(14, 1.35, 36, 5);
-  geo.translate(0, 0.55, 0);
+  const geo = seaSheet(side, 16.5, 1.25, 0, 3.22);
   const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
     color: 0xf4fbff,
     transparent: true,
-    opacity: 0.78,
+    opacity: 0.82,
     side: THREE.DoubleSide,
     depthWrite: false
   }));
-  mesh.position.set(side * 8.2, 0.15, 9.05);
   mesh.userData.base = geo.attributes.position.array.slice();
   mesh.userData.side = side;
   return mesh;
+}
+function seaDisplace(x, y, z, side, open, t) {
+  const lip = Math.min(1, Math.max(0, y / 6.4));
+  const crest = lip * lip;
+  const curl = open * crest;
+  const wave = Math.sin(t * 1.7 + z * 0.55 + y * 0.42);
+  const chop = Math.sin(t * 2.7 + z * 1.15 - y * 0.65);
+  const outward = side * (curl * 0.42 - crest * curl * 0.16 + wave * 0.14);
+  return {
+    x: x + outward,
+    y: y + curl * 1.45 + chop * (0.16 + crest * 0.42),
+    z: z + wave * 0.28
+  };
 }
 function rollSea(mesh, open, t) {
   const pos = mesh.geometry.attributes.position;
   const base = mesh.userData.base;
   const side = mesh.userData.side;
   for (let i = 0; i < pos.count; i++) {
-    const x = base[i * 3];
-    const y = base[i * 3 + 1];
-    const inner = side < 0 ? (x + 7) / 14 : (7 - x) / 14;
-    const lip = inner * inner;
-    const curl = open * lip;
-    const wave = Math.sin(t * 1.7 + x * 0.55 + y * 0.4);
-    const chop = Math.sin(t * 2.8 + x * 1.3 - y * 0.8);
-    pos.setXYZ(
-      i,
-      x - side * curl * 0.9 + wave * 0.34,
-      y + curl * 1.7 + chop * (0.22 + lip * 0.55),
-      (wave * 0.7 + chop * 0.3) * (0.55 + curl) * (0.4 + lip)
-    );
+    const d = seaDisplace(base[i * 3], base[i * 3 + 1], base[i * 3 + 2], side, open, t);
+    pos.setXYZ(i, d.x, d.y, d.z);
   }
   pos.needsUpdate = true;
   mesh.geometry.computeVertexNormals();
+}
+function stepSea(t, open, dt) {
+  rollSea(seaLeft, open, t);
+  rollSea(seaRight, open, t);
+  rollSea(foamLeft, open, t);
+  rollSea(foamRight, open, t);
+  for (const tile of waterTiles) {
+    const d = seaDisplace(tile.userData.x, tile.userData.y, tile.userData.z, tile.userData.side, open, t);
+    tile.position.set(d.x, d.y, d.z);
+    tile.rotation.z = Math.sin(t * 1.7 + tile.userData.phase) * 0.12;
+  }
+  for (const drop of spray) {
+    if (drop.userData.vy == null) drop.userData.vy = 0;
+    drop.userData.vy -= 8 * dt;
+    drop.position.x += (drop.userData.vx || 0) * dt;
+    drop.position.y += drop.userData.vy * dt;
+    if (drop.position.y <= 0.12) {
+      const side = drop.userData.side;
+      const n = Math.abs(Math.sin(drop.userData.phase * 9.1 + t));
+      const d = seaDisplace(side * 3.3, 4.4, 2.2 + (drop.userData.z % 12), side, open, t);
+      drop.position.set(d.x, d.y, d.z);
+      drop.userData.vy = 1.1 + n * 2.6;
+      drop.userData.vx = -side * (0.5 + n * 1.2);
+    }
+  }
+  pillarLight.intensity = 16 + Math.sin(t * 1.8) * 2.4;
+  fire.rotation.y = t * 0.12;
+  for (let i = 0; i < pillarPuffs.length; i++) {
+    const puff = pillarPuffs[i];
+    const w = t * 0.38 + puff.phase;
+    puff.mesh.position.x = puff.x + Math.sin(w) * 0.035;
+    puff.mesh.position.y = puff.y + Math.sin(w * 0.7 + 0.6) * 0.11;
+    puff.mesh.position.z = puff.z + Math.cos(w * 0.55) * 0.03;
+  }
 }
 const seaLeft = makeSeaWall(-1);
 const seaRight = makeSeaWall(1);
@@ -1504,8 +1542,9 @@ function moveArrows(dt) {
   }
 }
 function laneHalf() {
-  const u = Math.min(1, elapsed / Math.max(duration, 0.01));
-  return 5.4 - u * 2.6;
+  const z = knightPos.z;
+  const inSea = smoothstep(0.6, 3.4, z) * (1 - smoothstep(15.8, 17.6, z));
+  return lerp(7.4, 2.85, inSea);
 }
 function seaOpen() {
   const u = elapsed / Math.max(duration, 0.01);
@@ -1516,8 +1555,10 @@ function idleWorld(dt, now) {
   const t = params.get("shot") === "1" && params.get("ph") != null ? Number(params.get("ph")) : now * 0.001;
   familyScare = Math.max(0, familyScare - dt * 1.6);
   const along = Math.min(1, progress / 100);
-  familyRoot.position.z = PATH_START + (HOME_Z - PATH_START) * along - familyScare * 0.18;
-  familyRoot.position.x = -3.35 + Math.sin(t * 1.4) * 0.05;
+  const z = PATH_START + (HOME_Z - PATH_START) * along - familyScare * 0.18;
+  familyRoot.position.z = z;
+  const sea = smoothstep(2.2, 6.4, z);
+  familyRoot.position.x = lerp(-3.15, -0.65, sea) + Math.sin(t * 1.4) * 0.04;
   members.forEach((member, i) => {
     member.position.y = 0;
     if (member.userData.actor) {
@@ -1541,34 +1582,9 @@ function idleWorld(dt, now) {
       driver.userData.actor.tick(dt);
     } else if (driver) stepPerson(driver, t * 1.4, i);
   });
-  for (const tile of waterTiles) {
-    tile.position.y = 0.4 + Math.sin(t * 2 + tile.userData.phase) * 0.12;
-  }
   const half = laneHalf();
   const open = params.get("shot") === "1" && params.get("open") === "1" ? 4.5 : seaOpen();
-  rollSea(seaLeft, open, t);
-  rollSea(seaRight, open, t);
-  rollSea(foamLeft, open, t);
-  rollSea(foamRight, open, t);
-  for (const drop of spray) {
-    const edge = drop.userData.side * (1.6 + open * 0.35);
-    drop.position.set(
-      edge + Math.sin(t * 3 + drop.userData.phase) * 0.18,
-      0.35 + Math.abs(Math.sin(t * 4.2 + drop.userData.phase)) * (0.55 + open * 0.15),
-      drop.userData.z
-    );
-  }
-  pillar.position.x = 0;
-  pillar.position.z = -0.08;
-  pillarLight.intensity = 16 + Math.sin(t * 1.8) * 2.4;
-  fire.rotation.y = t * 0.12;
-  for (let i = 0; i < pillarPuffs.length; i++) {
-    const puff = pillarPuffs[i];
-    const w = t * 0.38 + puff.phase;
-    puff.mesh.position.x = puff.x + Math.sin(w) * 0.035;
-    puff.mesh.position.y = puff.y + Math.sin(w * 0.7 + 0.6) * 0.11;
-    puff.mesh.position.z = puff.z + Math.cos(w * 0.55) * 0.03;
-  }
+  stepSea(t, open, dt);
   knightPos.x = Math.max(-half + 0.55, Math.min(half - 0.55, knightPos.x));
   const home = familyCenter();
   archer.lookAt(home.x, 1.15, home.z);
@@ -1586,6 +1602,7 @@ function setWorldVisible(on) {
   path.visible = on;
   ground.visible = on;
   familyRoot.visible = on;
+  for (const tile of waterTiles) tile.visible = on;
   archer.visible = on;
   bow.visible = on;
   arena.visible = !on;
@@ -1630,6 +1647,11 @@ function poseFear(name, phase) {
     rZ = 1.4;
     lX = -0.15;
     lZ = -1.45;
+  } else if (phase === "move") {
+    const step = Math.sin(performance.now() * 0.009);
+    figY = Math.abs(step) * 0.08;
+    rX = -1.05 + step * 0.35;
+    lX = -0.25 - step * 0.35;
   } else if (phase === "punish") {
     figX = -0.42;
     figZ = 0.28;
@@ -1938,6 +1960,7 @@ function resetRound() {
   nextId = 1;
   pub.win = null;
   pub.slashes = 0;
+  egypt.position.set(0, 0, -3.95);
   knightPos.set(0, 0, -0.42);
   familyRoot.position.set(-3.35, 0, PATH_START);
   placeArcher(1);
@@ -2230,204 +2253,70 @@ function words(cues, t) {
   say.classList.toggle("big", !!cue.big);
 }
 
-function sky(top, bottom) {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const g = c2.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, top);
-  g.addColorStop(1, bottom);
-  c2.fillStyle = g;
-  c2.fillRect(0, 0, w, h);
-}
-function disk(x, y, rx, ry, color) {
-  c2.fillStyle = color;
-  c2.beginPath();
-  c2.ellipse(x, y, Math.max(0.5, rx), Math.max(0.5, ry), 0, 0, Math.PI * 2);
-  c2.fill();
-}
-function drawPerson(x, y, h, robe, hair, phase) {
-  const u = h / 110;
-  const bob = Math.abs(Math.sin(phase || 0)) * 3 * u;
-  c2.save();
-  c2.translate(x, y - bob);
-  c2.fillStyle = robe;
-  c2.beginPath();
-  c2.moveTo(-16 * u, -70 * u);
-  c2.quadraticCurveTo(-22 * u, -30 * u, -14 * u, 0);
-  c2.lineTo(14 * u, 0);
-  c2.quadraticCurveTo(22 * u, -30 * u, 16 * u, -70 * u);
-  c2.closePath();
-  c2.fill();
-  c2.fillStyle = "#f0c9a0";
-  c2.beginPath();
-  c2.arc(0, -86 * u, 12 * u, 0, Math.PI * 2);
-  c2.fill();
-  c2.fillStyle = hair;
-  c2.beginPath();
-  c2.arc(0, -92 * u, 13 * u, Math.PI, 0);
-  c2.fill();
-  disk(-4 * u, -86 * u, 1.3 * u, 1.5 * u, "#2a2118");
-  disk(4 * u, -86 * u, 1.3 * u, 1.5 * u, "#2a2118");
-  c2.restore();
-}
-function lightShaft(w, h, t) {
-  const sway = Math.sin(t * 0.7) * 12;
-  const g = c2.createLinearGradient(w * 0.5, 0, w * 0.5, h * 0.7);
-  g.addColorStop(0, "rgba(255,236,196,0.9)");
-  g.addColorStop(1, "rgba(255,236,196,0)");
-  c2.fillStyle = g;
-  c2.beginPath();
-  c2.moveTo(w * 0.38 + sway, 0);
-  c2.lineTo(w * 0.62 + sway, 0);
-  c2.lineTo(w * 0.55, h * 0.72);
-  c2.lineTo(w * 0.45, h * 0.72);
-  c2.fill();
-}
-function drawKnightFigure(x, y, h, kneel) {
-  drawRiggedKnight(c2, x, y, h, { kneel: Math.max(0, Math.min(1, kneel)), ready: 0, walk: 0, phase: performance.now() / 900, time: performance.now() / 1000 });
-}
-
-function drawHome(x, ground, lit) {
-  c2.fillStyle = lit ? "#4a3424" : "#1a1612";
-  c2.fillRect(x - 34, ground - 58, 68, 58);
-  c2.fillStyle = lit ? "#2a1c14" : "#100e0c";
-  c2.fillRect(x - 40, ground - 70, 80, 14);
-  c2.fillStyle = lit ? "#ffc56a" : "#2a241c";
-  c2.fillRect(x - 22, ground - 40, 14, 16);
-  c2.fillRect(x + 8, ground - 40, 14, 16);
-  c2.fillStyle = lit ? "#ffe0a0" : "#1c1814";
-  c2.fillRect(x - 8, ground - 28, 16, 28);
-}
-function drawStaff(x, y, h) {
-  const u = h / 110;
-  c2.strokeStyle = "#3a2414";
-  c2.lineWidth = Math.max(4, 5 * u);
-  c2.beginPath();
-  c2.moveTo(x + 18 * u, y - 4);
-  c2.lineTo(x + 26 * u, y - 108 * u);
-  c2.stroke();
-}
-function drawChariot(x, y, sc) {
-  c2.save();
-  c2.translate(x, y);
-  c2.scale(sc || 1.4, sc || 1.4);
-  c2.fillStyle = "rgba(196, 180, 154, 0.6)";
-  c2.beginPath();
-  c2.ellipse(-40, 4, 22, 7, 0, 0, Math.PI * 2);
-  c2.fill();
-  c2.fillStyle = "#8a4e32";
-  c2.beginPath();
-  c2.ellipse(22, -18, 18, 8, 0, 0, Math.PI * 2);
-  c2.fill();
-  c2.fillRect(34, -28, 6, 16);
-  c2.beginPath();
-  c2.ellipse(42, -30, 9, 5, 0.3, 0, Math.PI * 2);
-  c2.fill();
-  c2.fillStyle = "#6a3518";
-  c2.beginPath();
-  c2.moveTo(38, -34);
-  c2.lineTo(44, -42);
-  c2.lineTo(48, -34);
-  c2.fill();
-  c2.fillStyle = "#8a4e32";
-  c2.fillRect(10, -16, 4, 16);
-  c2.fillRect(20, -16, 4, 16);
-  c2.fillRect(30, -14, 4, 14);
-  c2.fillRect(40, -14, 3, 14);
-  c2.strokeStyle = "#6b4228";
-  c2.lineWidth = 2;
-  c2.beginPath();
-  c2.moveTo(4, -16);
-  c2.lineTo(18, -18);
-  c2.stroke();
-  c2.fillStyle = "#5c3a22";
-  c2.fillRect(-22, -22, 30, 16);
-  c2.fillStyle = "#c4a06a";
-  c2.fillRect(-20, -26, 26, 5);
-  c2.strokeStyle = "#e2b54e";
-  c2.lineWidth = 2.5;
-  for (const wx of [-16, 2]) {
-    c2.beginPath();
-    c2.arc(wx, 0, 11, 0, Math.PI * 2);
-    c2.stroke();
-    c2.beginPath();
-    c2.moveTo(wx - 8, 0);
-    c2.lineTo(wx + 8, 0);
-    c2.moveTo(wx, -8);
-    c2.lineTo(wx, 8);
-    c2.stroke();
-  }
-  c2.fillStyle = "#d8c4a0";
-  c2.fillRect(-12, -42, 10, 20);
-  c2.fillStyle = "#9a3a32";
-  c2.beginPath();
-  c2.moveTo(-16, -42);
-  c2.lineTo(-2, -42);
-  c2.lineTo(0, -54);
-  c2.lineTo(-18, -50);
-  c2.fill();
-  c2.strokeStyle = "#6b4228";
-  c2.lineWidth = 2;
-  c2.beginPath();
-  c2.moveTo(-4, -32);
-  c2.lineTo(8, -56);
-  c2.stroke();
-  c2.restore();
-}
-function drawWaters(w, seaTop, shore, gap) {
-  const mid = w * 0.5;
-  c2.fillStyle = "#2f86c4";
-  c2.fillRect(0, seaTop, Math.max(0, mid - gap), shore - seaTop);
-  c2.fillRect(mid + gap, seaTop, Math.max(0, mid - gap), shore - seaTop);
-  c2.fillStyle = "#d7c4a0";
-  c2.fillRect(0, shore - 10, w, 10);
+function aim(px, py, pz, lx, ly, lz) {
+  camera.position.set(px, py, pz);
+  camera.lookAt(lx, ly, lz);
 }
 function drawOpen(t) {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const seaTop = h * 0.36;
-  const shore = h * 0.6;
-  sky("#7f9aaf", "#243646");
-  c2.fillStyle = "#6d5838";
-  c2.fillRect(0, shore, w, h - shore);
-  drawWaters(w, seaTop, shore, 0);
-  lightShaft(w, h, t);
-  const feet = shore + 6;
-  drawPerson(w * 0.42, feet, h * 0.15, "#6e4428", "#2a2118", t);
-  drawPerson(w * 0.56, feet, h * 0.13, "#8a5a3a", "#2a2118", t + 0.6);
-  drawPerson(w * 0.68, feet, h * 0.1, "#e7d3b0", "#2a2118", t + 1.1);
-  drawPerson(w * 0.3, feet, h * 0.16, "#d8c4a0", "#2a2118", 0);
-  drawStaff(w * 0.3, feet, h * 0.16);
-  for (let i = 0; i < 2; i++) drawChariot(w * (0.38 + i * 0.24), h * 0.7, 0.82);
-  for (let i = 0; i < 3; i++) drawChariot(w * (0.3 + i * 0.2), h * 0.86, 1.15);
-  if (t >= openCues[2].at) {
-    const rise = span(t, CALL_AT + 0.4, CALL_AT + 2.1);
-    drawKnightFigure(w * 0.48, h * 0.86, h * 0.32, 1 - rise);
+  c2.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  archer.visible = false;
+  bow.visible = false;
+  const open = span(t, 1.1, 10) * 3.4;
+  stepSea(t, open, 0.016);
+  egypt.position.z = -4.5 + Math.min(0.7, t * 0.035);
+  members.forEach((member) => {
+    if (member.userData.actor) {
+      member.userData.actor.play("Idle", 0.2);
+      member.userData.actor.tick(0.016);
+    }
+  });
+  if (knight.userData.actor) {
+    knight.userData.actor.play("Idle", 0.2);
+    knight.userData.actor.tick(0.016);
   }
+  egypt.children.forEach((unit) => {
+    const horse = unit.userData.horse;
+    const driver = unit.userData.driver;
+    if (horse && horse.userData.actor) {
+      horse.userData.actor.play("run", 0.2);
+      horse.userData.actor.tick(0.016);
+    }
+    if (driver && driver.userData.actor) {
+      driver.userData.actor.play("Idle", 0.2);
+      driver.userData.actor.tick(0.016);
+    }
+  });
+  if (t < openCues[1].at) aim(0.2, 3.6, -7.2, 0, 1.6, 2);
+  else if (t < openCues[2].at) aim(0, 2.8, 1.4, 0, 2.4, 11);
+  else aim(1.6, 2.1, 1.1, -2.6, 1.15, 0.2);
+  renderer.render(scene, camera);
 }
 function drawVictory(t) {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const seaTop = h * 0.3;
-  const shore = h * 0.62;
-  sky("#7f9aaf", "#243646");
-  c2.fillStyle = "#6d5838";
-  c2.fillRect(0, shore, w, h - shore);
-  const gap = 28 + span(t, 0.4, 3.2) * 70;
-  drawWaters(w, seaTop, shore, gap);
-  c2.fillStyle = "#c6a56a";
-  c2.fillRect(w * 0.5 - gap, seaTop, gap * 2, shore - seaTop);
-  lightShaft(w, h, t);
-  const feet = shore + 4;
-  const step = span(t, 0.6, 6);
-  drawPerson(lerp(w * 0.46, w * 0.5, step), feet, h * 0.14, "#6e4428", "#2a2118", t * 2);
-  drawPerson(lerp(w * 0.58, w * 0.62, step), feet, h * 0.12, "#8a5a3a", "#2a2118", t * 2 + 0.4);
-  drawPerson(w * 0.34, feet, h * 0.15, "#d8c4a0", "#2a2118", 0);
-  drawStaff(w * 0.34, feet, h * 0.15);
-  if (t >= KNEEL_AT) {
-    const kneel = span(t, KNEEL_AT, KNEEL_AT + 1);
-    drawKnightFigure(w * 0.72, h * 0.86, h * 0.3, kneel);
+  c2.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  archer.visible = false;
+  bow.visible = false;
+  const open = 3.2 + span(t, 0.2, 6) * 3.2;
+  stepSea(t + 12, open, 0.016);
+  const step = span(t, 0.35, 7.5);
+  const z = lerp(0.6, 12.5, step);
+  familyRoot.position.set(lerp(-2.2, 0, step), 0, z);
+  members.forEach((member) => {
+    if (member.userData.actor) {
+      member.userData.actor.play("Walking_A", 0.2);
+      member.userData.actor.tick(0.016);
+    }
+  });
+  if (mosesMan.userData.actor) {
+    mosesMan.userData.actor.play("Walking_A", 0.2);
+    mosesMan.userData.actor.tick(0.016);
   }
+  const kneel = t >= KNEEL_AT ? span(t, KNEEL_AT, KNEEL_AT + 1) : 0;
+  if (knight.userData.actor) {
+    knight.userData.actor.play(kneel > 0.2 ? "Sit_Floor_Idle" : "Idle", 0.15);
+    knight.userData.actor.tick(0.016);
+  }
+  aim(0.35, 3.3, z - 5.2, 0, 2.3, z + 2);
+  renderer.render(scene, camera);
 }
 
 function publishView(dt) {
@@ -2612,14 +2501,30 @@ async function dressSea() {
     }
   });
   for (const side of [-1, 1]) {
-    for (let i = 0; i < 6; i++) {
-      const tile = gltf.water.scene.clone(true);
-      tile.scale.set(1.3, 1.1, 1.1);
-      tile.position.set(side * 7.4, 0.6, 6.2 + i * 1.7);
-      tile.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
-      tile.userData.phase = i * 0.6 + (side < 0 ? 0 : 1.2);
-      scene.add(tile);
-      waterTiles.push(tile);
+    for (let row = 0; row < 3; row++) {
+      for (let i = 0; i < 7; i++) {
+        const pivot = new THREE.Group();
+        const tile = gltf.water.scene.clone(true);
+        tile.position.y = 0.6;
+        tile.rotation.z = Math.PI / 2;
+        tile.scale.set(0.62, 0.16, 0.42);
+        tile.traverse((obj) => {
+          if (!obj.isMesh || !obj.material) return;
+          obj.material = obj.material.clone();
+          obj.material.transparent = true;
+          obj.material.opacity = 0.34;
+          obj.material.depthWrite = false;
+          obj.material.side = THREE.DoubleSide;
+        });
+        pivot.add(tile);
+        pivot.userData.side = side;
+        pivot.userData.x = side * 3.42;
+        pivot.userData.y = 1.15 + row * 1.7;
+        pivot.userData.z = 2.1 + i * 2.05;
+        pivot.userData.phase = i * 0.55 + row + (side < 0 ? 0 : 1.3);
+        scene.add(pivot);
+        waterTiles.push(pivot);
+      }
     }
   }
   [[-2.2, 0, 8.4, "rockA", 5], [2.4, 0, 10.2, "rockC", 6], [-1.2, 0, 12.4, "rockE", 4.5], [1.6, 0, 6.8, "rockA", 4]].forEach(([x, y, z, key, scale]) => {
