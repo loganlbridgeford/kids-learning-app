@@ -1504,21 +1504,13 @@ function drawWall(x, ground, h) {
   c2.fillRect(x - 78 * u, ground - 156 * u, 156 * u, 156 * u);
   c2.fillStyle = "#241c16";
   c2.fillRect(x - 18 * u, ground - 112 * u, 36 * u, 44 * u);
-  const top = ground - 68 * u;
-  const drop = Math.max(8, top - (ground - 2));
-  const aspect = cordImg.naturalWidth && cordImg.naturalHeight ? cordImg.naturalWidth / cordImg.naturalHeight : 24 / 1199;
-  const width = Math.max(8, drop * aspect);
-  if (cordImg.complete && cordImg.naturalWidth) {
-    c2.drawImage(cordImg, x - width / 2, top, width, drop);
-  } else {
-    c2.strokeStyle = "#9a2430";
-    c2.lineWidth = Math.max(3, 5 * u);
-    c2.lineCap = "round";
-    c2.beginPath();
-    c2.moveTo(x, top);
-    c2.lineTo(x, ground - 2);
-    c2.stroke();
-  }
+  c2.strokeStyle = "#9a2430";
+  c2.lineWidth = Math.max(3, 5 * u);
+  c2.lineCap = "round";
+  c2.beginPath();
+  c2.moveTo(x, ground - 68 * u);
+  c2.lineTo(x, ground - 2);
+  c2.stroke();
 }
 function drawOpen(t) {
   const w = window.innerWidth;
