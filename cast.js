@@ -270,22 +270,22 @@ export function makePerson(THREE, opts) {
   eyePair(THREE, head, 0.03, 0.12, 0.055, o.iris == null ? 0x3a5a28 : o.iris);
   const browL = mesh(THREE, new THREE.SphereGeometry(0.03, 6, 4), hairMat, head);
   browL.scale.set(1.6, 0.35, 0.4);
-  browL.position.set(-0.05, 0.07, 0.13);
+  browL.position.set(-0.055, 0.1, 0.12);
   const browR = browL.clone();
   browR.position.x = 0.05;
   head.add(browR);
   if (o.beard) {
     const beard = mesh(THREE, new THREE.SphereGeometry(0.12, 10, 8), hairMat, head);
-    beard.scale.set(0.9, 1.15, 0.55);
-    beard.position.set(0, -0.12, 0.04);
+    beard.scale.set(0.82, 0.7, 0.48);
+    beard.position.set(0, -0.18, 0.07);
   } else {
     const mouth = mesh(THREE, new THREE.TorusGeometry(0.035, 0.008, 4, 8, Math.PI), matte(THREE, 0xa85a48, 0.6), head);
     mouth.position.set(0, -0.06, 0.13);
     mouth.rotation.x = Math.PI;
   }
   const hair = mesh(THREE, new THREE.SphereGeometry(0.17, 12, 10), hairMat, head);
-  hair.scale.set(1.05, o.longHair ? 0.85 : 0.55, 1.02);
-  hair.position.y = o.longHair ? 0.02 : 0.1;
+  hair.scale.set(1.05, o.longHair ? 0.85 : 0.4, 1.02);
+  hair.position.y = o.longHair ? 0.02 : 0.14;
   if (o.longHair) {
     const lock = mesh(THREE, new THREE.SphereGeometry(0.08, 8, 6), hairMat, head);
     lock.scale.set(0.7, 2.2, 0.5);
@@ -330,12 +330,15 @@ export function makeLion(THREE) {
   const fur = furMaterial(THREE, 0xd08a3c);
   const maneMat = furMaterial(THREE, 0x6e3412);
   const dark = matte(THREE, 0x2a160e, 0.7);
-  const torso = lathe(THREE, [[0.2, 0], [0.32, 0.18], [0.36, 0.55], [0.3, 0.95], [0.2, 1.2]], fur, root);
-  torso.rotation.z = Math.PI / 2;
-  torso.position.set(-0.55, 0.74, 0);
+  const torso = mesh(THREE, new THREE.SphereGeometry(0.36, 16, 12), fur, root);
+  torso.scale.set(1.65, 0.78, 0.72);
+  torso.position.set(0.02, 0.74, 0);
+  const haunch = mesh(THREE, new THREE.SphereGeometry(0.28, 12, 10), fur, root);
+  haunch.scale.set(0.9, 0.85, 0.75);
+  haunch.position.set(-0.42, 0.72, 0);
   const chest = mesh(THREE, new THREE.SphereGeometry(0.26, 12, 10), fur, root);
-  chest.scale.set(0.85, 0.9, 0.8);
-  chest.position.set(0.42, 0.8, 0);
+  chest.scale.set(0.9, 0.85, 0.78);
+  chest.position.set(0.4, 0.8, 0);
   const head = new THREE.Group();
   head.position.set(0.78, 0.96, 0);
   const skull = mesh(THREE, new THREE.SphereGeometry(0.28, 14, 12), fur, head);
