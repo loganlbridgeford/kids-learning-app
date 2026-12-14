@@ -81,11 +81,13 @@
   #boss-card { top: 11%; }
   #end h2, #boss-card h2 { margin: 0 0 8px; font: 700 26px Georgia, serif; }
   #end p, #boss-card p { margin: 0 0 14px; font: 17px/1.35 system-ui, sans-serif; }
-  #boss-go, #retry, #begin {
+  #boss-go, #retry, #next, #begin {
     width: 100%; min-height: 50px; border: 0; border-radius: 13px; color: #fff8ee; font: 800 18px system-ui, sans-serif;
   }
   #boss-go { background: #1e4f9a; }
   #retry { background: #8d4a32; }
+  #next { display: none; margin-top: 8px; background: #1e4f9a; text-decoration: none; text-align: center; line-height: 50px; }
+  body.done #next { display: block; }
   #begin {
     position: fixed; left: 16px; right: 16px; width: auto; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 8;
     min-height: 52px; background: #8d4a32; font-size: 20px;
@@ -128,6 +130,7 @@
   <h2 id="end-title">Level complete</h2>
   <p id="end-copy"></p>
   <button id="retry" type="button">Retry</button>
+  <a id="next" href="../amalek/">Next level</a>
 </div>
 <script type="module">
 import * as THREE from "three";

@@ -1,0 +1,246 @@
+{
+  "replace": true,
+  "backgrounds": {
+    "back": {
+      "file": "back.webp",
+      "parallax": 0.12,
+      "lift": 0
+    },
+    "middle": {
+      "file": "middle.webp",
+      "parallax": 0.38,
+      "lift": 0
+    },
+    "front": {
+      "file": "front.webp",
+      "parallax": 0.7,
+      "lift": 0
+    }
+  },
+  "actors": {
+    "adam": {
+      "file": "adam_loader.webp",
+      "facing": "right",
+      "worldHeight": 1.5,
+      "pixelHeight": 121,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true,
+          "stride": 0.553
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12.8,
+          "loop": false,
+          "windupFrames": 2
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 21.33,
+          "loop": false
+        }
+      }
+    },
+    "cain": {
+      "file": "cain_loader.webp",
+      "facing": "right",
+      "worldHeight": 1.536,
+      "pixelHeight": 126,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true,
+          "stride": 0.559
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12.8,
+          "loop": false,
+          "windupFrames": 2
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 21.33,
+          "loop": false
+        }
+      }
+    },
+    "abel": {
+      "file": "abel_loader.webp",
+      "facing": "right",
+      "worldHeight": 1.51,
+      "pixelHeight": 118,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true,
+          "stride": 0.576
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12.8,
+          "loop": false,
+          "windupFrames": 2
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 21.33,
+          "loop": false
+        }
+      }
+    },
+    "cherub": {
+      "file": "cherub_loader.webp",
+      "facing": "right",
+      "worldHeight": 2.302,
+      "pixelHeight": 186,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true,
+          "stride": 0.226
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 10.67,
+          "loop": false,
+          "windupFrames": 3
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 21.33,
+          "loop": false
+        }
+      }
+    },
+    "serpent": {
+      "file": "serpent_loader.webp",
+      "facing": "right",
+      "worldHeight": 0.86,
+      "pixelHeight": 70,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 10.0,
+          "loop": true,
+          "stride": 0.364
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12.8,
+          "loop": false,
+          "windupFrames": 2
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 21.33,
+          "loop": false
+        }
+      }
+    },
+    "eve": {
+      "file": "eve_loader.webp",
+      "facing": "right",
+      "worldHeight": 1.395,
+      "pixelHeight": 113,
+      "cols": 8,
+      "rows": 4,
+      "cell": [
+        206,
+        345
+      ],
+      "anchor_in_cell": [
+        103,
+        338
+      ],
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true,
+          "stride": 0.76
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12.8,
+          "loop": false,
+          "windupFrames": 2
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 21.33,
+          "loop": false
+        }
+      }
+    }
+  }
+}

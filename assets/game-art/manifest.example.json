@@ -1,0 +1,36 @@
+{
+  "replace": false,
+  "backgrounds": {
+    "back": { "file": "back.png", "parallax": 0.15, "depth": 18, "y": 6, "width": 48, "height": 16 },
+    "middle": { "file": "middle.png", "parallax": 0.45, "depth": 11, "y": 3.2, "width": 36, "height": 12 },
+    "front": { "file": "front.png", "parallax": 0.82, "depth": 6, "y": 1.4, "width": 28, "height": 8 }
+  },
+  "actors": {
+    "knight": {
+      "file": "knight.png",
+      "worldHeight": 1.46,
+      "pixelHeight": 118,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": { "row": 0, "frames": 4, "fps": 6, "loop": true },
+        "walk": { "row": 1, "frames": 8, "fps": 8, "loop": true, "stride": 0.9 },
+        "attack": { "row": 2, "frames": 6, "fps": 14, "loop": false, "windupFrames": 2 },
+        "hit": { "row": 3, "frames": 3, "fps": 12, "loop": false }
+      }
+    },
+    "lion": {
+      "file": "lion.png",
+      "worldHeight": 1.05,
+      "pixelHeight": 150,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": { "row": 0, "frames": 4, "fps": 5, "loop": true },
+        "walk": { "row": 1, "frames": 8, "fps": 8, "loop": true, "stride": 1.4 },
+        "attack": { "row": 2, "frames": 6, "fps": 12, "loop": false, "windupFrames": 2 },
+        "hit": { "row": 3, "frames": 3, "fps": 12, "loop": false }
+      }
+    }
+  }
+}
