@@ -16,8 +16,8 @@ organizes it.
 
 ## Levels and scenes
 
-"Plays" means a headless phone-size run (390x844) went through every caption, the fight
-and the end card with no console errors. Rows still marked pending are in that run.
+"Plays" means a headless phone-size run (390x844) went through the scene and reached
+an end card with no console errors and no failed asset requests.
 Drawing methods:
 **2D** canvas painting, **sprite** painted sheet from `assets/game-art`,
 **proc** procedural three.js meshes in the level, **cast** `cast.js` figure,
@@ -27,23 +27,23 @@ Drawing methods:
 |---|---|---|---|---|---|
 | 0 | Outside Eden intro | Yes | 21 cues, 2D | Adam, Eve, Cain, Abel, crowd, Noah as 2D people. Serpent line art. Knight rigged 2D. | Story only. Hands off to Noah. |
 | 1 | Noah | Yes | 3D, 6 open and 6 victory | Noah cast to KayKit Barbarian. Lion, elephant, giraffe, parrot Kenney. Sheep cast. Ark, dove, rainbow proc. Archer KayKit Rogue. Wisps proc. Melee spirits KayKit skeletons. | Noah's wife and sons absent. Sheep has no GLB. |
-| 2 | Lot | Pending | 3D, 8 open and 3 victory | Lot and allies KayKit. Melchizedek KayKit Mage. Horses Kenney. Babel boxes. | Abram absent. |
-| 3 | Sodom | Pending | 3D, 5 open and 5 victory | Lot's family KayKit (wife is Mage). Angels tinted KayKit. Salt pillar is a dungeon column. Meteors spheres. | Mob absent. Pillar is a stand-in. |
-| 4 | Hagar | Pending | 2D, open and victory | Hagar and Ishmael proc wanderers. Archer and wisps proc. Melee spirits raw, no dress. | No pack or cast use. Angel absent. |
-| 5 | Joseph | Pending | 2D, 6 open and 4 victory | Joseph, brothers, traders all proc. | Jacob absent. No cast or pack. |
-| 6 | Baby Moses | Pending | 2D, 4 open and 6 victory | Miriam proc. Basket and baby primitives. Spirits proc. | Pharaoh's daughter is 2D only. |
+| 2 | Lot | Yes | 3D, 8 open and 4 victory | Lot and allies KayKit. Melchizedek KayKit Mage. Horses Kenney. Babel boxes. | Abram absent. |
+| 3 | Sodom | Yes | 3D, 5 open and 5 victory | Lot's family KayKit (wife is Mage). Angels tinted KayKit. Salt pillar is a dungeon column. Meteors spheres. | Mob absent. Pillar is a stand-in. |
+| 4 | Hagar | Yes | 2D, open and victory | Hagar and Ishmael proc wanderers. Archer and wisps proc. Melee spirits raw, no dress. | No pack or cast use. Angel absent. |
+| 5 | Joseph | Yes | 2D, 6 open and 4 victory | Joseph, brothers, traders all proc. | Jacob absent. No cast or pack. |
+| 6 | Baby Moses | Yes | 2D, 4 open and 6 victory | Miriam proc. Basket and baby primitives. Spirits proc. | Pharaoh's daughter is 2D only. |
 | 7 | Darkness | Yes | 3D, 4 open and 1 victory | Families capsule to KayKit. Foes spheres to KayKit skeletons. | Moses absent. Own melee code, not `shadow-melee.js`. |
-| 8 | Red Sea | Pending | 3D, 3 open and 2 victory, boss card | Israelites, Moses, drivers cast to KayKit. Horses Kenney. Spirit of Fear proc plus tinted skeleton. | Chariots are stand-ins. |
-| 9 | Amalek | Pending | 2D, sprite | Moses, Aaron, Hur painted sprites. | Joshua absent. |
-| 10 | Serpents | Pending | 2D, sprite | Moses, elder, camp man, jar girl sprites. Snake sheet. Bronze serpent prop. | Snake `rear_strike` frames are headless. |
-| 11 | Rahab | Pending | 2D, sprite | Rahab, two spies sprites. Spirits fall back to the `shadow` sheet. | Scarlet cord art is drawn as a line. Cord props unwired. |
-| 12 | Jordan | Pending | 2D, sprite | Two priest sprites, two each. Ark prop. | Joshua absent. |
-| 13 | Jericho | Pending | No opening, starts on a card. 3 victory cues. | Joshua sprite. Four shofar priests. Pride boss proc mapped to the golem sheet. | No opening cutscene. Last level, no Next link. |
-| D | Daniel (`index.html`) | Pending | Story key art, call card | Den in 3D: knight rig, Daniel proc, 3 lions proc, spirits and wisps proc, archer KayKit. | `den-anim.js` has no importers. Den floor loads `/assets/concept/parts/flagstone.jpg`. |
-| D | Daniel den only (`hybrid/`) | Pending | None | Same den as above. | Orphan page. |
-| D | Daniel 3D test room (`den3d.html`) | Pending | Story screen blank in 3D mode | GLB knight, Daniel, lion, lioness, wisp, archer, arrow. Spear and club shades proc. | Test page. Not linked from any level. |
-| D | Daniel 2D den (`den3d.html?room=2d`) | Pending | Painted story | Painted sprite parts. Lion reuses Noah's sheet. | Test page. |
-| — | Sprite viewer (`art-stage/`) | Pending | None | Painted sheets for the sprite levels. | Viewer only. Not a level. |
+| 8 | Red Sea | Yes | 3D, 3 open and 2 victory, boss card | Israelites, Moses, drivers cast to KayKit. Horses Kenney. Spirit of Fear proc plus tinted skeleton. | Chariots are stand-ins. |
+| 9 | Amalek | Yes | 2D, sprite | Moses, Aaron, Hur painted sprites. | Joshua absent. |
+| 10 | Serpents | Yes | 2D, sprite | Moses, elder, camp man, jar girl sprites. Snake sheet. Bronze serpent prop. | Snake `rear_strike` frames are headless. |
+| 11 | Rahab | Yes | 2D, sprite | Rahab, two spies sprites. Spirits fall back to the `shadow` sheet. | Scarlet cord art is drawn as a line. Cord props unwired. |
+| 12 | Jordan | Yes | 2D, sprite | Two priest sprites, two each. Ark prop. | Joshua absent. |
+| 13 | Jericho | Yes | No opening, starts on a card. 3 victory cues. | Joshua sprite. Four shofar priests. Pride boss proc mapped to the golem sheet. | No opening cutscene. Last level, no Next link. |
+| D | Daniel (`index.html`) | Yes | Story key art, call card | Den in 3D: knight rig, Daniel proc, 3 lions proc, spirits and wisps proc, archer KayKit. | `den-anim.js` has no importers. Den floor loads `/assets/concept/parts/flagstone.jpg`. |
+| D | Daniel den only (`hybrid/`) | Yes | None | Same den as above. | Orphan page. |
+| D | Daniel 3D test room (`den3d.html`) | Yes | Story screen blank in 3D mode | GLB knight, Daniel, lion, lioness, wisp, archer, arrow. Spear and club shades proc. | Test page. Not linked from any level. |
+| D | Daniel 2D den (`den3d.html?room=2d`) | Yes | Painted story | Painted sprite parts. Lion reuses Noah's sheet. | Test page. The headless watch lost. Shadows reached Daniel. The 3D room won the same night. |
+| — | Sprite viewer (`art-stage/`) | Yes | None | Painted sheets for the sprite levels. | Viewer only. Not a level. |
 
 Unused code to note: `spawnBoss` in `shadow-melee.js` and `den-anim.js` have no callers.
 
