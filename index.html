@@ -651,7 +651,6 @@ function strike() {
   if (game.screen !== "fight") return;
   strikeEdge = true;
   if (game.lesson === "strike") advanceLesson();
-  else if (game.lesson === "fight") tone("strike");
   strikeBtn.classList.add("on");
   setTimeout(() => strikeBtn.classList.remove("on"), 140);
 }

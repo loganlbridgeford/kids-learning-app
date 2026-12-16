@@ -309,14 +309,16 @@ export function drawRiggedKnight(ctx, x, y, h, pose = {}) {
     y: swordShoulder.y + lerp(ka.ty, kb.ty, lt) * u
   };
 
-  if (ready > 0.32 && ready < 0.78) {
-    const smear = Math.sin(((ready - 0.32) / 0.46) * Math.PI);
+  if (ready > 0.16 && ready < 0.9) {
+    const smear = Math.sin(((ready - 0.16) / 0.74) * Math.PI);
+    const ang = Math.atan2(bladeTip.y - swordShoulder.y, bladeTip.x - swordShoulder.x);
+    const rad = Math.hypot(bladeTip.x - swordShoulder.x, bladeTip.y - swordShoulder.y);
     ctx.save();
-    ctx.strokeStyle = "rgba(255, 234, 148, " + (0.62 * smear) + ")";
-    ctx.lineWidth = 14 * u * smear;
+    ctx.strokeStyle = "rgba(255, 228, 150, " + (0.7 * smear) + ")";
+    ctx.lineWidth = (8 + 10 * smear) * u;
     ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.arc(swordShoulder.x - 10 * u, swordShoulder.y + 4 * u, 68 * u, Math.PI * 0.72, Math.PI * 1.48);
+    ctx.arc(swordShoulder.x, swordShoulder.y, rad, ang - 0.95 * smear, ang);
     ctx.stroke();
     ctx.restore();
   }

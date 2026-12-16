@@ -1,4 +1,5 @@
 import { arcHitsBody, SWORD_HITS } from "./sword-hit.js";
+import { landHit } from "./strike-feel.js";
 
 const SWING_ARC = 0.7;
 const SWING_DUR = 0.32;
@@ -443,6 +444,7 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       if (!spirit.alive) continue;
       const body = 0.62 * (spirit.grow > 1.2 ? 1.4 : 1);
       if (!arcHitsBody(knight.x, knight.z, yaw, spirit.pos.x, spirit.pos.z, level.swordRange, body, 1.05)) continue;
+      landHit();
       spirit.hits -= 1;
       syncPips(spirit);
       emitParticles(spirit.pos.x, spirit.pos.y + 0.35, spirit.pos.z, 4, 0xfff0b0, 1.6);

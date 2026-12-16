@@ -35,12 +35,21 @@ export function createClipPlayer(clips) {
     held = false;
   }
 
+  function restart(next) {
+    name = "idle";
+    frame = 0;
+    acc = 0;
+    held = false;
+    play(next);
+  }
+
   function finish(distance) {
     play(distance > 0.002 ? "walk" : "idle");
   }
 
   return {
     play,
+    restart,
     tick({ dt, distance, attack, hit }) {
       const moved = distance > 0.002;
       if (hit && name !== "hit") play("hit");
@@ -49,6 +58,15 @@ export function createClipPlayer(clips) {
       const clip = clips[name];
       if ((name === "attack" || name === "hit") && clip.holdFrame != null) {
         frame = clip.holdFrame;
+        return;
+      }
+      if (name === "attack" && clip.beats) {
+        acc += dt;
+        const beats = clip.beats;
+        let next = 0;
+        while (next < beats.length - 1 && acc >= beats[next + 1]) next += 1;
+        frame = next;
+        if (next === beats.length - 1 && acc >= beats[next] + 0.04) finish(distance);
         return;
       }
       if (name === "attack" || name === "hit") {

@@ -1,3 +1,5 @@
+import { afterPose, beginSwing, clearTrail, focusSword, poseFromPhase, tickDefers } from "./strike-feel.js";
+
 const COOLDOWN = 0.2;
 const SWING_DUR = 0.42;
 
@@ -26,19 +28,7 @@ export function createStrikeBuffer(onSwing) {
 }
 
 function swingShape(u) {
-  if (u < 0.26) {
-    const t = u / 0.26;
-    const e = 1 - (1 - t) * (1 - t);
-    return { back: e, strike: 0, glow: e * 0.45 };
-  }
-  if (u < 0.56) {
-    const t = (u - 0.26) / 0.3;
-    const e = t * t * (3 - 2 * t);
-    return { back: 1 - e, strike: e, glow: 0.45 + Math.sin(t * Math.PI) * 0.55 };
-  }
-  const t = (u - 0.56) / 0.44;
-  const settle = (1 - t) * (1 - t) * Math.cos(t * Math.PI * 0.65);
-  return { back: 0, strike: Math.max(0, settle), glow: (1 - t) * 0.35 };
+  return poseFromPhase(u);
 }
 
 export function createSwordSwing(group) {
@@ -49,10 +39,13 @@ export function createSwordSwing(group) {
   let phase = 0;
   return {
     start() {
+      beginSwing(group);
       life = SWING_DUR;
       phase = 0.001;
     },
     tick(dt) {
+      focusSword(group);
+      tickDefers(dt);
       if (life <= 0) {
         phase = 0;
         group.rotation.x = restX;
@@ -60,6 +53,9 @@ export function createSwordSwing(group) {
         group.rotation.z = restZ;
         group.userData.swingGlow = 0;
         group.userData.swingPhase = 0;
+        group.userData.swingBack = 0;
+        group.userData.swingStrike = 0;
+        clearTrail(group);
         return;
       }
       life = Math.max(0, life - dt);
@@ -70,6 +66,9 @@ export function createSwordSwing(group) {
       group.rotation.z = restZ + c.back * 0.65 - c.strike * 1.55;
       group.userData.swingGlow = c.glow;
       group.userData.swingPhase = phase;
+      group.userData.swingBack = c.back;
+      group.userData.swingStrike = c.strike;
+      afterPose(group, dt);
     },
     get active() {
       return life > 0;

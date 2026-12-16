@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import { LEVEL_DEFAULTS as LEVEL } from "./level-defaults.js";
 import { createSwordSwing } from "./knight-strike.js";
+import { deferHit, landHit } from "./strike-feel.js";
+import { paintSwings } from "./slash-fx.js";
 import { mountKnightRig } from "./knight-rig.js";
 import { attachShadowMelee } from "./shadow-melee.js";
 import { clothMaterial, furMaterial, stoneMaterial } from "./cast.js";
@@ -753,6 +755,7 @@ export function createDen(canvas) {
     for (const wisp of wisps) {
       if (!wisp.alive || !inFront(wisp.pos, REACH, 1.08)) continue;
       wisp.alive = false;
+      landHit();
       felled += 1;
       burst3d(wisp.pos.x, wisp.pos.y, wisp.pos.z, 0xc792ff, 8);
     }
@@ -1051,7 +1054,7 @@ export function createDen(canvas) {
     });
     if (shot && (pose === "wind" || pose === "strike") && !swordSwing.active) {
       swordSwing.start();
-      swordSwing.tick(pose === "wind" ? 0.1 : 0.2);
+      swordSwing.tick(pose === "wind" ? 0.06 : 0.12);
     }
   }
 
@@ -1077,6 +1080,13 @@ export function createDen(canvas) {
     kbZ += nz * power;
     kbVy = Math.max(kbVy, 3.6);
     shake = Math.max(shake, 0.14);
+  }
+
+  let bankedKills = 0;
+  function takeBank() {
+    const n = bankedKills;
+    bankedKills = n - n;
+    return n;
   }
 
   function step(dt, input, options) {
@@ -1132,24 +1142,28 @@ export function createDen(canvas) {
 
     if (input.strike && phase === "fight") {
       swordSwing.start();
-      slash = 0.32;
-      swings.push({ x: knight.position.x, z: knight.position.z, yaw, life: 0.34 });
-      kills += cutWisps();
-      const aliveBefore = melee.spirits.filter((s) => s.alive).length;
-      melee.cut();
-      const cutCount = Math.max(0, aliveBefore - melee.spirits.filter((s) => s.alive).length);
-      if (cutCount > 0) {
-        kills += cutCount;
-        shake = Math.max(shake, 0.08);
-      }
-      if (archerUp && inFront(archer.position, REACH, 1.08)) {
-        archerUp = false;
-        archer.visible = false;
-        clearWindup();
-        kills += 1;
-        burst3d(archer.position.x, 1.0, archer.position.z, 0xc792ff, 12);
-        shake = Math.max(shake, 0.08);
-      }
+      deferHit(() => {
+        slash = 0.32;
+        swings.push({ x: knight.position.x, z: knight.position.z, yaw, life: 0.34, reach: REACH });
+        let n = cutWisps();
+        const aliveBefore = melee.spirits.filter((s) => s.alive).length;
+        melee.cut();
+        const cutCount = Math.max(0, aliveBefore - melee.spirits.filter((s) => s.alive).length);
+        if (cutCount > 0) {
+          n += cutCount;
+          shake = Math.max(shake, 0.08);
+        }
+        if (archerUp && inFront(archer.position, REACH, 1.08)) {
+          archerUp = false;
+          landHit();
+          archer.visible = false;
+          clearWindup();
+          n += 1;
+          burst3d(archer.position.x, 1.0, archer.position.z, 0xc792ff, 12);
+          shake = Math.max(shake, 0.08);
+        }
+        bankedKills += n;
+      });
     }
 
     swordSwing.tick(dt);
@@ -1325,6 +1339,7 @@ export function createDen(canvas) {
 
     const hurt = lionWounds + shadowWounds + danielHits + arrowHits;
     if (hurt > 0) vitals = Math.max(0, vitals - hurt);
+    kills += takeBank();
     return { lionWounds, shadowWounds, blocks: blocks + guardCount, danielHits, arrowHits, kills };
   }
 
@@ -1402,37 +1417,11 @@ export function createDen(canvas) {
     return { sx: (proj.x * 0.5 + 0.5) * w, sy: (-proj.y * 0.5 + 0.5) * h, behind: proj.z > 1 };
   }
 
-  function strokeSwing(swing, width, style) {
-    pen.lineWidth = width;
-    pen.strokeStyle = style;
-    pen.beginPath();
-    let started = false;
-    for (let i = 0; i <= 16; i += 1) {
-      const ang = -0.95 + (1.9 * i) / 16;
-      const p = project({ x: swing.x + Math.sin(swing.yaw + ang) * 1.65, y: 1.08, z: swing.z + Math.cos(swing.yaw + ang) * 1.65 });
-      if (p.behind) {
-        started = false;
-        continue;
-      }
-      if (!started) {
-        pen.moveTo(p.sx, p.sy);
-        started = true;
-      } else pen.lineTo(p.sx, p.sy);
-    }
-    pen.stroke();
-  }
-
   function drawFx() {
     const w = fx.clientWidth || fx.width;
     const h = fx.clientHeight || fx.height;
     pen.clearRect(0, 0, w, h);
-    pen.lineCap = "round";
-    pen.lineJoin = "round";
-    for (const swing of swings) {
-      const fade = swing.life / 0.34;
-      strokeSwing(swing, 15, "rgba(220, 148, 48, " + 0.55 * fade + ")");
-      strokeSwing(swing, 6, "rgba(255, 245, 212, " + fade + ")");
-    }
+    paintSwings(pen, project, swings, swordSwing.phase, sword);
   }
 
   function render() {
