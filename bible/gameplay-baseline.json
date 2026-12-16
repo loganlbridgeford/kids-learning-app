@@ -69,7 +69,8 @@
       "knight-hp.js": {},
       "knight-strike.js": {
         "COOLDOWN": 0.2,
-        "SWING_DUR": 0.42
+        "SWING_DUR": 0.42,
+        "HIT_AT": 0.12
       },
       "shadow-melee.js": {
         "SWING_ARC": 0.7,
