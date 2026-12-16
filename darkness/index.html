@@ -132,6 +132,8 @@ import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
 import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
 import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
+import { deferHit, landHit } from "../strike-feel.js";
+import { paintSwings } from "../slash-fx.js";
 import { mountKnightRig } from "../knight-rig.js";
 import { arcHitsBody, SWORD_HITS } from "../sword-hit.js";
 import { loadGltf, createActor, PACK } from "../pack.js";
@@ -196,7 +198,7 @@ const knightRig = mountKnightRig(THREE, knight);
 const swordGrp = knightRig.swordGrp;
 const familySkin = new THREE.MeshStandardMaterial({ color: 0xefd0b0, roughness: 0.7 });
 const swordSwing = createSwordSwing(swordGrp);
-const strikeBuffer = createStrikeBuffer(() => { swordSwing.start(); swordSlash(); });
+const strikeBuffer = createStrikeBuffer(() => { swordSwing.start(); deferHit(swordSlash); });
 
 function canvasTex(canvas, rx = 1, ry = 1) {
   const tex = new THREE.CanvasTexture(canvas);
@@ -600,12 +602,14 @@ function fellInFront() {
   for (const wisp of wisps) {
     if (!wisp.alive || !inFront(wisp.pos, REACH, 1.05)) continue;
     wisp.alive = false;
+    landHit();
     spark(wisp.pos.x, 0.9, wisp.pos.z);
   }
   for (const spirit of spirits) {
     if (!spirit.alive || !arcHitsBody(knightPos.x, knightPos.z, yaw, spirit.pos.x, spirit.pos.z, REACH, 0.62, 1.05)) continue;
     if (spirit.hits == null) spirit.hits = spirit.kind === "sword" ? SWORD_HITS : 1;
     spirit.hits -= 1;
+    landHit();
     spark((spirit.pos.x + knightPos.x) / 2, 1.15, (spirit.pos.z + knightPos.z) / 2);
     dustPuff(spirit.pos.x, spirit.pos.z, 3);
     const away = Math.atan2(spirit.pos.x - knightPos.x, spirit.pos.z - knightPos.z);
@@ -619,11 +623,11 @@ function fellInFront() {
 }
 function swordSlash() {
   if (screen !== "fight") return;
-  swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36 });
+  swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36, reach: REACH });
   pub.slashes += 1;
   fellInFront();
   if (archerUp && inFront(archer.position, REACH, 1.05)) {
-    archerUp = false;
+    archerUp = false; landHit();
     spark(archer.position.x, 1.1, archer.position.z);
     clearWindup();
   }
@@ -1115,18 +1119,7 @@ function groundAxes() {
 function drawFx() {
   pen.clearRect(0, 0, window.innerWidth, window.innerHeight);
   pen.lineWidth = 8; pen.lineCap = "round"; pen.lineJoin = "round";
-  for (const s of swings) {
-    pen.strokeStyle = "rgba(255, 240, 206, " + (s.life / 0.36) + ")";
-    pen.beginPath();
-    let started = false;
-    for (let i = 0; i <= 16; i++) {
-      const ang = -0.95 + (1.9 * i) / 16;
-      const p = project({ x: s.x + Math.sin(s.yaw + ang) * 1.55, y: 1.05, z: s.z + Math.cos(s.yaw + ang) * 1.55 });
-      if (p.behind) { started = false; continue; }
-      if (!started) { pen.moveTo(p.sx, p.sy); started = true; } else pen.lineTo(p.sx, p.sy);
-    }
-    pen.stroke();
-  }
+  paintSwings(pen, project, swings, swordSwing.phase, swordGrp);
 }
 
 function steerFrom(cx, cy) {

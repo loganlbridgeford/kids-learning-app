@@ -536,11 +536,14 @@ export function mountKnightRig(THREE, knight) {
     const bounce = Math.abs(Math.sin(phase * Math.PI * 2));
     const swingPhase = swordGrp.userData.swingPhase || 0;
     const swingGlow = swordGrp.userData.swingGlow || 0;
+    const swingBack = swordGrp.userData.swingBack || 0;
+    const swingCut = swordGrp.userData.swingStrike || 0;
     const swinging = swingPhase > 0;
     const hitKick = Math.sin((hit / 0.36) * Math.PI);
 
     const crouch = blockBlend * 0.06;
     visual.position.y = (moving ? bounce * 0.055 * walkBlend : breath * 0.014) - crouch;
+    visual.position.x = swinging ? (swingCut - swingBack) * 0.05 : 0;
     shadow.scale.setScalar(1 - visual.position.y * 0.65);
 
     poseLeg(legL, phase, walkBlend);
@@ -566,9 +569,9 @@ export function mountKnightRig(THREE, knight) {
     armL.rotation.z = -0.14 + (0.28 + 0.14) * blockBlend;
     foreL.rotation.x = -0.18 + (-0.38 + 0.18) * blockBlend;
 
-    const swingTwist = swinging ? Math.sin(swingPhase * Math.PI * 1.45 - 0.45) * 0.42 : 0;
+    const swingTwist = swinging ? swingCut * 0.62 - swingBack * 0.5 : 0;
     spine.rotation.y = -stride * 0.1 * walkBlend + swingTwist - blockBlend * 0.22;
-    spine.rotation.x = 0.1 * walkBlend + blockBlend * 0.12 - hitKick * 0.38 + breath * 0.02;
+    spine.rotation.x = 0.1 * walkBlend + blockBlend * 0.12 - hitKick * 0.38 + breath * 0.02 + swingBack * 0.1 - swingCut * 0.08;
     spine.rotation.z = hitKick * 0.18;
     spine.scale.y = 1 + breath * 0.018 * (1 - walkBlend);
 

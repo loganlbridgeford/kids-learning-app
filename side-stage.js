@@ -33,7 +33,10 @@ export function sideCastManifest() {
         clips: {
           idle: { row: 0, frames: 8, fps: 8, loop: true },
           walk: { row: 1, frames: 8, fps: 10, loop: true, stride: 0.691 },
-          attack: { row: 2, frames: 8, fps: 16, loop: false, windupFrames: 4 },
+          attack: {
+            row: 2, frames: 8, fps: 16, loop: false, windupFrames: 3,
+            beats: [0, 0.07, 0.095, 0.12, 0.19, 0.28, 0.35, 0.42]
+          },
           hit: { row: 3, frames: 8, fps: 26.67, loop: false }
         }
       }),

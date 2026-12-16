@@ -559,6 +559,17 @@ export function bindLevelArt(THREE, opts) {
         const hurting = driven
           ? !!driven.hit
           : !!(rig.group.userData.hurting > 0 || (isKnight && knightHit));
+        if (isKnight && opts.sword) {
+          const swingId = opts.sword.userData.swingId || 0;
+          if (swingId !== rig.swingId) {
+            rig.swingId = swingId;
+            rig.swingFresh = true;
+          }
+          if (rig.swingFresh && attacking) {
+            rig.player.restart("attack");
+            rig.swingFresh = false;
+          }
+        }
         rig.player.tick({ dt, distance, attack: attacking, hit: hurting });
         const pose = rig.player.pose();
         let screenX = 0;

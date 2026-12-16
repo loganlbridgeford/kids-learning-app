@@ -170,6 +170,8 @@ import { mountProtectBar } from "../protect-bar.js";
 import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
 import { attachShadowMelee } from "../shadow-melee.js";
 import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
+import { deferHit, landHit } from "../strike-feel.js";
+import { paintSwings } from "../slash-fx.js";
 import { bindArrowKeys } from "../keyboard-move.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, {
@@ -298,7 +300,7 @@ knight.add(swordGrp);
 const swordSwing = createSwordSwing(swordGrp);
 const strikeBuffer = createStrikeBuffer(() => {
   swordSwing.start();
-  swordSlash();
+  deferHit(swordSlash);
 });
 const fill = new THREE.PointLight(0xfff4e4, 4.5, 2.2, 2);
 fill.position.set(0, 1.5, -0.85);
@@ -732,6 +734,7 @@ function fellInFront() {
     if (!wisp.alive) continue;
     if (!inFront(wisp.pos, REACH, 1.05)) continue;
     wisp.alive = false;
+    landHit();
   }
 }
 function swordHitsWall() {
@@ -741,14 +744,16 @@ function swordHitsWall() {
 }
 function swordSlash() {
   if (screen !== "fight") return;
-  swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36 });
+  swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36, reach: REACH });
   pub.slashes += 1;
   if (swordHitsWall()) {
     wallClang = 0.22;
     pub.wallHits += 1;
+    landHit();
   }
   if (bossUp && pride.phase === "punish" && pride.hp > 0 && inFront(pride.pos, REACH, 1.05)) {
     pride.hp -= 1;
+    landHit();
     pride.hurt = 0.45;
     pub.prideHits = pride.max - pride.hp;
     prideCloth.emissiveIntensity = 1.4;
@@ -757,7 +762,7 @@ function swordSlash() {
   fellInFront();
   melee.cut(inFront);
   if (archerUp && inFront(archer.position, REACH, 1.05)) {
-    archerUp = false;
+    archerUp = false; landHit();
     clearWindup();
   }
 }
@@ -1549,23 +1554,7 @@ function drawFx() {
   pen.lineWidth = 8;
   pen.lineCap = "round";
   pen.lineJoin = "round";
-  for (const swing of swings) {
-    pen.strokeStyle = "rgba(244, 236, 214, " + (swing.life / 0.36) + ")";
-    pen.beginPath();
-    let started = false;
-    for (let i = 0; i <= 16; i++) {
-      const ang = -0.95 + (1.9 * i) / 16;
-      const p = project({
-        x: swing.x + Math.sin(swing.yaw + ang) * 1.55,
-        y: 1.05,
-        z: swing.z + Math.cos(swing.yaw + ang) * 1.55
-      });
-      if (p.behind) { started = false; continue; }
-      if (!started) { pen.moveTo(p.sx, p.sy); started = true; }
-      else pen.lineTo(p.sx, p.sy);
-    }
-    pen.stroke();
-  }
+  paintSwings(pen, project, swings, swordSwing.phase, swordGrp);
 }
 function steerFrom(clientX, clientY) {
   const r = stickEl.getBoundingClientRect();
