@@ -1,0 +1,308 @@
+{
+  "replace": false,
+  "backgrounds": {
+    "back": {
+      "parallax": 0.12,
+      "lift": 0.06,
+      "focus": 0.1,
+      "bias": 0.16,
+      "file": "back.webp"
+    },
+    "middle": {
+      "parallax": 0.38,
+      "lift": 0.06,
+      "focus": 0.1,
+      "bias": 0.16,
+      "hot": {
+        "x": 0.623,
+        "y": 0.67
+      },
+      "file": "middle.webp"
+    },
+    "front": {
+      "parallax": 0.7,
+      "lift": 0.06,
+      "focus": 0.1,
+      "bias": 0.16,
+      "file": "front.webp"
+    }
+  },
+  "actors": {
+    "knight": {
+      "file": "../knight/knight.webp",
+      "facing": "right",
+      "worldHeight": 1.528,
+      "pixelHeight": 126,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 10.0,
+          "loop": true,
+          "stride": 0.691
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 16.0,
+          "loop": false,
+          "windupFrames": 4
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 26.67,
+          "loop": false
+        }
+      }
+    },
+    "spearman": {
+      "file": "spearman_loader.webp",
+      "facing": "right",
+      "worldHeight": 1.476,
+      "pixelHeight": 119,
+      "cols": 8,
+      "rows": 4,
+      "cell": [
+        362,
+        365
+      ],
+      "anchor_in_cell": [
+        181,
+        358
+      ],
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true,
+          "stride": 0.549
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12.8,
+          "loop": false,
+          "windupFrames": 2
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 21.33,
+          "loop": false
+        }
+      }
+    },
+    "shieldman": {
+      "file": "shieldman_loader.webp",
+      "facing": "right",
+      "worldHeight": 1.502,
+      "pixelHeight": 117,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true,
+          "stride": 0.525
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12.8,
+          "loop": false,
+          "windupFrames": 2
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 21.33,
+          "loop": false
+        }
+      }
+    },
+    "elder": {
+      "file": "elder_loader.webp",
+      "facing": "right",
+      "worldHeight": 1.499,
+      "pixelHeight": 114,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true,
+          "stride": 0.468
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12.8,
+          "loop": false,
+          "windupFrames": 2
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 21.33,
+          "loop": false
+        }
+      }
+    },
+    "shadow": {
+      "file": "shadow_loader.webp",
+      "facing": "right",
+      "worldHeight": 1.586,
+      "pixelHeight": 132,
+      "cols": 8,
+      "rows": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true,
+          "stride": 0.172
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12.8,
+          "loop": false,
+          "windupFrames": 3
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 21.33,
+          "loop": false
+        }
+      }
+    },
+    "lot": {
+      "file": "lot_loader.webp",
+      "facing": "right",
+      "worldHeight": 1.488,
+      "pixelHeight": 120,
+      "cols": 8,
+      "rows": 4,
+      "cell": [
+        230,
+        368
+      ],
+      "anchor_in_cell": [
+        115,
+        360
+      ],
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true,
+          "stride": 0.809
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12.8,
+          "loop": false,
+          "windupFrames": 2
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 21.33,
+          "loop": false
+        }
+      }
+    },
+    "abram": {
+      "file": "abram_loader.webp",
+      "facing": "right",
+      "worldHeight": 1.476,
+      "pixelHeight": 119,
+      "cols": 8,
+      "rows": 4,
+      "cell": [
+        326,
+        365
+      ],
+      "anchor_in_cell": [
+        163,
+        358
+      ],
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 6.0,
+          "loop": true
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 8.0,
+          "loop": true,
+          "stride": 0.809
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12.8,
+          "loop": false,
+          "windupFrames": 2
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 21.33,
+          "loop": false
+        }
+      }
+    }
+  }
+}

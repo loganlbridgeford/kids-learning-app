@@ -1,0 +1,248 @@
+{
+ "replace": true,
+ "level": "/joseph/",
+ "px_per_metre": 200,
+ "source_size": [
+  4560,
+  2160
+ ],
+ "backgrounds": {
+  "back": {
+   "file": "back.webp",
+   "parallax": 0.25,
+   "depth": 16
+  },
+  "middle": {
+   "file": "middle.webp",
+   "parallax": 1.0,
+   "depth": 8.6
+  },
+  "front": {
+   "file": "front.webp",
+   "parallax": 1.35,
+   "depth": 2.2
+  }
+ },
+ "actors": {
+  "joseph": {
+   "file": "joseph_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.452,
+   "pixelHeight": 117,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    238,
+    359
+   ],
+   "anchor_in_cell": [
+    119,
+    352
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.742
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "bro1": {
+   "file": "bro1_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.517,
+   "pixelHeight": 123,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    300,
+    375
+   ],
+   "anchor_in_cell": [
+    150,
+    368
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.507
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "bro2": {
+   "file": "bro2_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.537,
+   "pixelHeight": 124,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    324,
+    380
+   ],
+   "anchor_in_cell": [
+    162,
+    372
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.509
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "bro3": {
+   "file": "bro3_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.468,
+   "pixelHeight": 119,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    334,
+    363
+   ],
+   "anchor_in_cell": [
+    167,
+    356
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.486
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  },
+  "trader": {
+   "file": "trader_loader.webp",
+   "facing": "right",
+   "worldHeight": 1.504,
+   "pixelHeight": 122,
+   "cols": 8,
+   "rows": 4,
+   "cell": [
+    292,
+    372
+   ],
+   "anchor_in_cell": [
+    146,
+    365
+   ],
+   "clips": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8,
+     "fps": 8.0,
+     "loop": true,
+     "stride": 0.742
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8,
+     "fps": 12.8,
+     "loop": false,
+     "windupFrames": 2
+    },
+    "hit": {
+     "row": 3,
+     "frames": 8,
+     "fps": 21.33,
+     "loop": false
+    }
+   }
+  }
+ }
+}

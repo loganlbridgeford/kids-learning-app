@@ -1,0 +1,11 @@
+{
+  "name": "den3d-build",
+  "private": true,
+  "type": "module",
+  "description": "Rebuilds den3d/vendor/three.min.js from three.js. Not needed to run the game.",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}
