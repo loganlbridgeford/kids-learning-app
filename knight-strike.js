@@ -1,7 +1,9 @@
-import { afterPose, beginSwing, clearTrail, focusSword, poseFromPhase, tickDefers } from "./strike-feel.js";
+import { afterPose, beginSwing, clearTrail, focusSword, poseFromPhase, setHitDelay, tickDefers } from "./strike-feel.js";
 
 const COOLDOWN = 0.2;
 const SWING_DUR = 0.42;
+const HIT_AT = 0.12;
+setHitDelay(HIT_AT);
 
 export function createStrikeBuffer(onSwing) {
   let lock = 0;
