@@ -124,7 +124,8 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
   }
 }
 </script>
@@ -161,6 +162,7 @@ import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight
 import { deferHit, landHit } from "../strike-feel.js";
 import { paintSwings } from "../slash-fx.js";
 import { bindArrowKeys } from "../keyboard-move.js";
+import { mountEnemy, mountArrow } from "../pack.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { swordRange: 2.2, arrowTargets: ["people"] });
 
@@ -330,23 +332,13 @@ function serpentPoints(height, width) {
   }
   return pts;
 }
-function addSerpent(parent, mat, eyeMaterial, height, width, radius) {
+function addSerpent(parent, mat, height, width, radius) {
   const curve = new THREE.CatmullRomCurve3(serpentPoints(height, width));
   const body = new THREE.Mesh(new THREE.TubeGeometry(curve, 12, radius, 5, false), mat);
   parent.add(body);
   const head = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.75, 7, 6), mat);
-  const end = curve.getPoint(1);
-  head.position.copy(end);
+  head.position.copy(curve.getPoint(1));
   parent.add(head);
-  if (eyeMaterial) {
-    const eye = new THREE.SphereGeometry(radius * 0.45, 6, 5);
-    const left = new THREE.Mesh(eye, eyeMaterial);
-    const right = new THREE.Mesh(eye, eyeMaterial);
-    left.position.set(end.x - radius * 0.7, end.y + radius * 0.15, end.z + radius);
-    right.position.set(end.x + radius * 0.7, end.y + radius * 0.15, end.z + radius);
-    parent.add(left);
-    parent.add(right);
-  }
   return body;
 }
 const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 2.15, 6), woodMat);
@@ -355,7 +347,7 @@ scene.add(pole);
 const sign = new THREE.Group();
 sign.position.y = 0.95;
 pole.add(sign);
-addSerpent(sign, bronzeMat, null, 0.62, 0.14, 0.04);
+addSerpent(sign, bronzeMat, 0.62, 0.14, 0.04);
 pole.visible = false;
 const bronze = new THREE.Group();
 bronze.position.set(0, 0, 2.35);
@@ -454,6 +446,9 @@ const attackOrigin = new THREE.Vector3();
 const bow = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, 4, 8, Math.PI), new THREE.MeshBasicMaterial({ color: 0x2a2030 }));
 bow.rotation.z = Math.PI / 2;
 scene.add(bow);
+const archerSkin = mountEnemy(THREE, "shadow_archer");
+scene.add(archerSkin.model);
+archer.skin = archerSkin;
 const aimPositions = new Float32Array(6);
 const aimGeo = new THREE.BufferGeometry();
 aimGeo.setAttribute("position", new THREE.BufferAttribute(aimPositions, 3));
@@ -470,7 +465,6 @@ const windupLog = [];
 const archerLog = [];
 const arrowLog = [];
 
-const coreGeo = new THREE.IcosahedronGeometry(0.2, 0);
 const arrowGeo = new THREE.CylinderGeometry(0.06, 0.06, 1.05, 5);
 const arrowMat = new THREE.MeshBasicMaterial({ color: 0xf0d7a4 });
 const up = new THREE.Vector3(0, 1, 0);
@@ -506,6 +500,7 @@ let shotIn = 2.2;
 let hillScare = 0;
 let nextId = 1;
 const wisps = [];
+const fallen = [];
 const arrows = [];
 const swings = [];
 const stick = { id: null, ang: 0, thrust: 0 };
@@ -596,6 +591,7 @@ function fellInFront() {
     if (!wisp.alive) continue;
     if (!inFront(wisp.pos, REACH, 1.05)) continue;
     wisp.alive = false;
+    wisp.skin.play("hit", 0.06);
     landHit();
   }
 }
@@ -607,6 +603,7 @@ function swordSlash() {
   melee.cut(inFront);
   if (archerUp && inFront(archer.position, REACH, 1.05)) {
     archerUp = false; landHit();
+    archerSkin.play("defeat");
     clearWindup();
   }
 }
@@ -685,6 +682,7 @@ function placeArcher(w) {
   attackOrigin.set(x - Math.sin(angle) * 0.55, 1.2 + foot, z - Math.cos(angle) * 0.55);
   bow.position.set(attackOrigin.x, 1.2 + foot, attackOrigin.z);
   archerUp = true;
+  archerSkin.reset();
   clearWindup();
   archerLog.push({
     wave: w,
@@ -718,6 +716,41 @@ function scatterSpawn() {
   }
   return best;
 }
+function makeSerpent(x, z) {
+  const skin = mountEnemy(THREE, "fiery_serpent_wisp");
+  skin.model.position.set(x, 0, z);
+  skin.model.rotation.y = Math.atan2(CAMP.x - x, CAMP.z - z);
+  skin.fade(0.14);
+  scene.add(skin.model);
+  return skin;
+}
+function poseSerpent(wisp, aim, lit, dt) {
+  const model = wisp.skin.model;
+  model.rotation.y += angDiff(aim, model.rotation.y) * (1 - Math.exp(-dt * 6));
+  wisp.lit = lit;
+  wisp.skin.play("move");
+  wisp.skin.fade(0.14 + 0.86 * lit);
+  wisp.skin.tick(dt);
+}
+function dropSerpent(wisp) {
+  const life = wisp.skin.role === "attack" ? 0.9 : 0.6;
+  fallen.push({ skin: wisp.skin, from: 0.14 + 0.86 * wisp.lit, life, max: life, shown: wisp.skin.model.visible });
+}
+function fadeFallen(dt) {
+  for (let i = fallen.length - 1; i >= 0; i--) {
+    const f = fallen[i];
+    f.life -= dt;
+    f.skin.fade(f.from * Math.max(0, f.life / f.max));
+    f.skin.tick(dt);
+    if (f.life > 0) continue;
+    scene.remove(f.skin.model);
+    fallen.splice(i, 1);
+  }
+}
+function hideSerpents() {
+  for (const wisp of wisps.concat(fallen)) scene.remove(wisp.skin.model);
+  fallen.length = 0;
+}
 function spawnWisp() {
   if (wisps.filter((w) => w.alive).length >= snakeCap()) return;
   const spot = scatterSpawn();
@@ -725,19 +758,10 @@ function spawnWisp() {
   const z = spot.z;
   const angle = Math.atan2(x - CAMP.x, z - CAMP.z);
   const pos = new THREE.Vector3(x, 0.02, z);
-  const mat = new THREE.MeshStandardMaterial({ color: 0x140e16, emissive: 0x050308, roughness: 1, transparent: true, opacity: 0.16, depthWrite: false });
-  const mesh = new THREE.Group();
-  const eyeMat = new THREE.MeshBasicMaterial({ color: 0x4a2c12, transparent: true, opacity: 0.35, depthWrite: false });
-  addSerpent(mesh, mat, eyeMat, 0.85, 0.2, 0.08);
-  const coreMat = new THREE.MeshStandardMaterial({ color: 0x5c3478, emissive: 0x2a1248, roughness: 0.6, transparent: true, opacity: 0, depthWrite: false });
-  const core = new THREE.Mesh(coreGeo, coreMat);
-  core.position.y = 0.85;
-  mesh.add(core);
-  mesh.position.copy(pos);
-  scene.add(mesh);
+  const skin = makeSerpent(x, z);
   const id = nextId++;
   wisps.push({
-    id, alive: true, pos, mesh, mat, coreMat, eyeMat, lit: 0, angle,
+    id, alive: true, pos, skin, lit: 0, angle,
     aimX: CAMP.x + (rand() - 0.5) * 10,
     aimZ: CAMP.z + (rand() - 0.5) * 3.5,
     weave: rand() * Math.PI * 2,
@@ -794,8 +818,9 @@ function releaseArrow() {
   const origin = attackOrigin.clone();
   const aim = new THREE.Vector3(shot.aim.x, shot.aim.y, shot.aim.z).sub(origin);
   if (aim.length() < 0.2) return;
+  archerSkin.play("release");
   const vel = aim.normalize().multiplyScalar(duration <= 12 ? 2.1 : 2.6);
-  const mesh = new THREE.Mesh(arrowGeo, arrowMat);
+  const mesh = mountArrow(THREE, new THREE.Mesh(arrowGeo, arrowMat));
   mesh.position.copy(origin);
   scene.add(mesh);
   arrows.push({ id: nextId++, pos: origin.clone(), vel, mesh, target: shot.target });
@@ -857,29 +882,20 @@ function moveWisps(dt) {
       wisp.pos.z += (tz / dist) * pace * dt + (tx / dist) * side * dt;
       if (near.gap < 0.15) {
         wisp.alive = false;
+        wisp.skin.play("attack");
         startle(wisp.pos);
         hurt(8);
       }
     }
     wisp.pos.y = 0.02;
-    wisp.mesh.position.copy(wisp.pos);
-    wisp.mesh.rotation.y = Math.atan2(tx, tz);
-    const lit = litAmount(wisp.pos);
-    wisp.lit = lit;
-    wisp.mat.opacity = 0.14 + 0.86 * lit;
-    wisp.mat.color.setRGB(0.07 + 0.42 * lit, 0.04 + 0.1 * lit, 0.08 + 0.36 * lit);
-    wisp.mat.emissive.setRGB(0.015 + 0.42 * lit, 0.008 + 0.08 * lit, 0.02 + 0.48 * lit);
-    wisp.coreMat.opacity = lit;
-    wisp.coreMat.emissive.setRGB(0.35 * lit, 0.1 * lit, 0.5 * lit);
-    const glow = 0.18 + 0.82 * lit;
-    wisp.eyeMat.color.setRGB(glow, 0.45 * glow, 0.12 * glow);
-    wisp.eyeMat.opacity = 0.28 + 0.72 * lit;
+    poseSerpent(wisp, Math.atan2(tx, tz), litAmount(wisp.pos), dt);
   }
   for (let i = wisps.length - 1; i >= 0; i--) {
     if (wisps[i].alive) continue;
-    scene.remove(wisps[i].mesh);
+    dropSerpent(wisps[i]);
     wisps.splice(i, 1);
   }
+  fadeFallen(dt);
 }
 function moveArrows(dt) {
   for (let i = arrows.length - 1; i >= 0; i--) {
@@ -909,6 +925,26 @@ function moveArrows(dt) {
       arrows.splice(i, 1);
     }
   }
+}
+function moveArcher(dt) {
+  const model = archerSkin.model;
+  const aim = Math.atan2(CAMP.x - archer.position.x, CAMP.z - archer.position.z);
+  model.rotation.y += angDiff(aim, model.rotation.y) * (1 - Math.exp(-dt * 6));
+  archerSkin.play(windup ? "draw" : "idle", 0.15);
+  archerSkin.tick(dt);
+}
+function seatSkins() {
+  laneFoes().forEach((foe, index) => {
+    const pos = foe.pos || foe.position;
+    foe.skin.model.position.set(pos.x, 0, pos.z);
+    foe.skin.model.visible = index < 4;
+  });
+  for (const f of fallen) f.skin.model.visible = f.shown;
+}
+function laneFoes() {
+  const list = wisps.concat(melee.spirits, archerUp || archerSkin.role === "defeat" ? [archer] : []);
+  for (const foe of list) foe._sheet = "snake";
+  return list;
 }
 function idleWorld(dt, now) {
   const t = now * 0.001;
@@ -973,6 +1009,7 @@ function updateFight(dt, now) {
   moveKnight(dt);
   moveWisps(dt);
   moveArrows(dt);
+  moveArcher(dt);
   melee.update(dt);
   for (const spirit of melee.spirits) {
     spirit.pos.y = 0.78 + hillHeight(spirit.pos.x, spirit.pos.z);
@@ -990,7 +1027,7 @@ function updateFight(dt, now) {
 }
 function resetRound() {
   posedAt = performance.now();
-  for (const wisp of wisps) scene.remove(wisp.mesh);
+  hideSerpents();
   for (const arrow of arrows) scene.remove(arrow.mesh);
   wisps.length = 0;
   arrows.length = 0;
@@ -1654,13 +1691,7 @@ const stage = createSideStage(THREE, {
   hud: document.getElementById("hud"),
   hint: document.getElementById("hint"),
   hide: () => [bow, pole],
-  lane: () => {
-    const list = wisps.concat(melee.spirits, archerUp ? [archer] : []);
-    list.forEach((foe) => {
-      if (foe) foe._sheet = "snake";
-    });
-    return list;
-  },
+  lane: laneFoes,
   laneBox: {
     slots: [
       { x: -1.85, z: -0.35 },
@@ -1729,6 +1760,7 @@ function frame(now) {
   if (screen === "fight" || screen === "lose") {
     publishView();
     stage.present(dt);
+    seatSkins();
     placeCamera();
     renderer.render(scene, camera);
     drawFx();
