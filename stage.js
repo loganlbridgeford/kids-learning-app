@@ -169,7 +169,7 @@ export function makeWispRig(THREE, baseMat, coreMat, eyeMat) {
   }
   const skin = mountEnemy(THREE, "shadow_wisp");
   root.add(skin.model);
-  root.userData.wisp = { core, tendrils, baseY: 0.78, skin, t: null };
+  root.userData.wisp = { core, tendrils, baseY: 0.78, skin, veil: baseMat, t: null };
   return root;
 }
 
@@ -188,6 +188,7 @@ export function stepWispRig(mesh, t, seed, targetX, targetZ) {
   const aim = Math.atan2(targetX - mesh.position.x, targetZ - mesh.position.z);
   mesh.rotation.y += Math.atan2(Math.sin(aim - mesh.rotation.y), Math.cos(aim - mesh.rotation.y)) * (dt ? 1 - Math.exp(-dt * 8) : 1);
   w.skin.play(Math.hypot(targetX - mesh.position.x, targetZ - mesh.position.z) < 1.1 ? "attack" : "move");
+  w.skin.fade(w.veil.opacity);
   groundSkin(mesh, w.skin, dt);
   w.core.rotation.y = t * 2.8 + seed;
   w.core.scale.setScalar(0.9 + Math.sin(t * 6 + seed) * 0.15);
