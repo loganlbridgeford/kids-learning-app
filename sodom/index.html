@@ -524,7 +524,7 @@ function swordSlash() {
   if (archerUp && inFront(archer.position, REACH, 1.05)) {
     archerUp = false; landHit();
     archerSkin.play("defeat");
-    fxSys.burst(archer.position.x, 1.1, archer.position.z, 0xd888ff, 12, 3.6, -4.5);
+    fxSys.burst(archer.position.x, 1.1, archer.position.z, 0xd01810, 12, 3.6, -4.5);
     clearWindup();
   }
 }

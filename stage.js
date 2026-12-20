@@ -540,10 +540,9 @@ export function sinkDead(list, dt, scene, fx) {
       item.popped = true;
       if (fx) fx.burst(item.pos.x, 0.8, item.pos.z, skin ? 0xd01810 : 0xc880ff, 9, 3.2, -3.5);
     }
-    item.fade = (item.fade == null ? (skin?.ready ? 0.9 : 0.42) : item.fade) - dt;
+    item.fade = (item.fade == null ? (skin?.ready ? 2 : 0.42) : item.fade) - dt;
     if (skin?.ready) {
       skin.play("defeat", 0.06);
-      skin.fade(Math.min(1, Math.max(0, item.fade / 0.45)));
       groundSkin(item.mesh, skin, dt);
       if (item.fade <= 0) {
         scene.remove(item.mesh);
