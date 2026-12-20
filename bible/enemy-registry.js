@@ -18,7 +18,8 @@ export const ENEMIES = {
 };
 
 export const ALLIES = {
-  noah_daniel_base: { md5: "e5ede926f96e9b6d024eabbe1b0b5dfa", meters: 1.6974, radius: 0.3, dir: CHARACTER_DIR, prop: "noah_mallet", mat: STORYBOOK, stride: 0.702, clips: { move: "walk" } }
+  noah_daniel_base: { md5: "e5ede926f96e9b6d024eabbe1b0b5dfa", meters: 1.6974, radius: 0.3, dir: CHARACTER_DIR, prop: "noah_mallet", mat: STORYBOOK, stride: 0.702, clips: { move: "walk" } },
+  knight_v5g: { md5: "c9a913f98122d98ec58949c8f2a322cd", meters: 1.78, radius: 0.46, dir: "/assets/den3d/models/", weapon: "Hand.R", blade: "knight_sword", mat: STORYBOOK, stride: 0.93, clips: { move: "walk", attack: "attack" } }
 };
 
 export const CAST = { ...ENEMIES, ...ALLIES };

@@ -87,6 +87,25 @@ test("Noah ships all eight clips, grounded, and his mallet never touches the flo
   }
 });
 
+test("the ally knight is den3d's storybook GLB, stands on the floor in every clip, and strikes inside its attack", () => {
+  const spec = ALLIES.knight_v5g;
+  const md5 = createHash("md5").update(glb("knight_v5g")).digest("hex");
+  assert.equal(md5, "c9a913f98122d98ec58949c8f2a322cd");
+  assert.equal(spec.md5, md5);
+  assert.equal(BOUNDS.knight_v5g.md5, md5);
+  assert.equal(CAST.knight_v5g, spec);
+  const clips = clipsOf(glb("knight_v5g"));
+  assert.deepEqual([...clips].sort(), ["attack", "block", "hit", "idle", "kneel_rise", "run", "turn_left", "turn_right", "walk"]);
+  for (const clip of clips) {
+    const b = BOUNDS.knight_v5g.clips[clip];
+    const floor = b.minY + clipLift("knight_v5g", clip);
+    assert.ok(floor >= 0 && floor <= 0.25, clip + " stands at " + floor);
+  }
+  assert.ok(Math.abs(BOUNDS.knight_v5g.clips.idle.maxY - spec.meters) < 0.01, "meters is the measured idle height");
+  const attack = BOUNDS.knight_v5g.clips[spec.clips.attack];
+  assert.ok(attack.strike > 0 && attack.strike < attack.duration, "knight strike " + attack.strike);
+});
+
 test("every attack clip has a weapon strike frame inside the clip", () => {
   for (const [key, spec] of Object.entries(ENEMIES)) {
     const clip = spec.clips.attack ?? (BOUNDS[key].clips.attack && "attack");

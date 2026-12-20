@@ -357,5 +357,56 @@
         "duration": 1
       }
     }
+  },
+  "knight_v5g": {
+    "md5": "c9a913f98122d98ec58949c8f2a322cd",
+    "clips": {
+      "attack": {
+        "minY": -0.0093,
+        "maxY": 2.2444,
+        "strike": 0.646,
+        "duration": 1.167
+      },
+      "block": {
+        "minY": -0.0093,
+        "maxY": 1.7799,
+        "duration": 1
+      },
+      "hit": {
+        "minY": -0.0093,
+        "maxY": 1.7802,
+        "duration": 0.667
+      },
+      "idle": {
+        "minY": -0.0087,
+        "maxY": 1.7797,
+        "duration": 2
+      },
+      "kneel_rise": {
+        "minY": -0.0093,
+        "maxY": 1.7799,
+        "duration": 2.667
+      },
+      "run": {
+        "minY": -0.0125,
+        "maxY": 1.716,
+        "duration": 0.667
+      },
+      "turn_left": {
+        "minY": -0.0095,
+        "maxY": 1.7621,
+        "duration": 0.792
+      },
+      "turn_right": {
+        "minY": -0.0095,
+        "maxY": 1.7621,
+        "duration": 0.792
+      },
+      "walk": {
+        "minY": -0.0106,
+        "maxY": 1.7584,
+        "duration": 0.917
+      }
+    }
   }
 }

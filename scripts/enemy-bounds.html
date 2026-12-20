@@ -7,7 +7,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { CAST, enemyUrl, clipName } from "../bible/enemy-registry.js";
-import { repairTurns } from "../bible/enemy-model.js";
+import { bladeTip, repairTurns } from "../bible/enemy-model.js";
 
 const FPS = 24;
 const v = new THREE.Vector3();
@@ -18,7 +18,7 @@ for (const [key, spec] of Object.entries(CAST)) {
   if (spec.rolledTurns) repairTurns(gltf.animations, spec.rolledTurns);
   const meshes = [];
   root.traverse((o) => { if (o.isMesh) meshes.push(o); });
-  const weapon = spec.weapon && root.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(spec.weapon));
+  const blade = bladeTip(THREE, root, spec);
   const mixer = new THREE.AnimationMixer(root);
   const sample = () => {
     root.updateMatrixWorld(true);
@@ -49,8 +49,8 @@ for (const [key, spec] of Object.entries(CAST)) {
       lo = Math.min(lo, a);
       hi = Math.max(hi, b);
       propLo = Math.min(propLo, c);
-      if (clip && weapon && clip.name === clipName(key, "attack")) {
-        const tip = weapon.localToWorld(new THREE.Vector3(0, 0.6, 0));
+      if (clip && blade && clip.name === clipName(key, "attack")) {
+        const tip = blade.bone.localToWorld(blade.local.clone());
         if (prev && tip.distanceTo(prev) > peak) { peak = tip.distanceTo(prev); strike = (f - 0.5) / FPS; }
         prev = tip;
       }

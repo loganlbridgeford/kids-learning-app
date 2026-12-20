@@ -24,6 +24,30 @@ export function clipLift(key, clip) {
   return Math.max(0, CLEAR - (b?.minY ?? CLEAR), PROP_CLEAR - (b?.propMinY ?? PROP_CLEAR));
 }
 
+export function bladeTip(THREE, root, spec) {
+  const bone = spec.weapon && root.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(spec.weapon));
+  if (!bone) return null;
+  const local = new THREE.Vector3(0, 0.6, 0);
+  let blade = null;
+  if (spec.blade) root.getObjectByName(spec.blade)?.traverse((o) => { if (o.isMesh && !blade) blade = o; });
+  if (blade) {
+    root.updateMatrixWorld(true);
+    const origin = bone.getWorldPosition(new THREE.Vector3());
+    const pos = blade.geometry.attributes.position;
+    const v = new THREE.Vector3();
+    let best = -1;
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      if (blade.isSkinnedMesh) blade.applyBoneTransform(i, v);
+      v.applyMatrix4(blade.matrixWorld);
+      const d = v.distanceToSquared(origin);
+      if (d > best) { best = d; local.copy(v); }
+    }
+    bone.worldToLocal(local);
+  }
+  return { bone, local };
+}
+
 function storybook(THREE, mat, { roughness, metalness, emissiveLift }) {
   if (mat.map) mat.map.colorSpace = THREE.SRGBColorSpace;
   if ("roughness" in mat) mat.roughness = roughness;
@@ -111,6 +135,7 @@ export function enemyKit(THREE, load, clone) {
       get role() { return shot || base; },
       has: (role) => actions.has(role),
       play,
+      rate,
       scrub,
       tick,
       flash,
@@ -149,6 +174,10 @@ export function enemyKit(THREE, load, clone) {
       shot = "";
       fade(1);
       if (mixer && actions.has("idle")) start((base = "idle"), 0.2);
+    }
+
+    function rate(role, k) {
+      actions.get(role)?.setEffectiveTimeScale(k);
     }
 
     function scrub(role, t, run = false) {
