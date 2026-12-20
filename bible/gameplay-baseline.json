@@ -288,7 +288,7 @@
       ],
       "camera": {
         "fov": [
-          68
+          42
         ]
       },
       "speeds": {
@@ -309,20 +309,17 @@
       "colliders": {
         "solids": [
           "a.hx, a.hz, a.kind === \"elephant\" ? 0.85 : 0.62",
-          "fx, fz, 0.6",
-          "-5.8, -2.6, 0.9",
-          "5.8, -3.2, 0.95",
-          "7.0, 3.6, 0.85",
-          "-7.8, 2.8, 0.85",
-          "-3.4, 1.0, 0.48",
-          "3.4, 1.2, 0.48"
+          "body.x, body.z, body.r"
         ],
         "boxes": [
-          "arkBox: { minX: -4.15, maxX: 4.25, minZ: 1.22, maxZ: 3.45 }"
+          "arkBox: { minX: -4.15, maxX: 4.25, minZ: 1.22, maxZ: 3.45 }",
+          "rampBox: { minX: -3.2, maxX: -0.75, minZ: 0.92, maxZ: 1.22 }"
         ],
         "push": [
-          "pushBox(knightPos, arkBox, 0.08)",
-          "pushCircle(knightPos, body.x, body.z, body.r)"
+          "pushBox(knightPos, b, 0.08)",
+          "pushCircle(knightPos, body.x, body.z, body.r)",
+          "pushCircle(wisp.pos, body.x, body.z, body.r + WISP_PAD)",
+          "pushBox(wisp.pos, b, WISP_PAD)"
         ]
       },
       "level": {
@@ -336,12 +333,12 @@
         "archerMinDistance": 13,
         "fogNear": 26,
         "fogFar": 78,
-        "cameraFar": 180,
-        "cameraBack": 10.8,
+        "cameraFar": 260,
+        "cameraBack": 11.2,
         "cameraPivot": 2.2,
-        "cameraLookAhead": 2.6,
+        "cameraLookAhead": 2.4,
         "cameraTilt": 55,
-        "cameraHeight": 18.56592408764749,
+        "cameraHeight": 13.6,
         "swordRange": 3.6,
         "shieldReach": 2.2,
         "shieldArc": 1.05,
@@ -375,7 +372,8 @@
         "arrowTargets": [
           "noah",
           "ark"
-        ]
+        ],
+        "fogDensity": 0.016
       },
       "constants": {
         "REACH": "LEVEL.swordRange",
@@ -386,6 +384,8 @@
         "OPEN_END": 22.8,
         "KNEEL_AT": "vicCues[vicCues.length - 1].at + vicCues[vicCues.length - 1].dur",
         "VIC_END": "KNEEL_AT + 3.5",
+        "BODY": 0.3,
+        "WISP_PAD": 0.3,
         "ARK_AIM": {
           "x": 0,
           "z": 2.35
@@ -419,6 +419,11 @@
         ],
         "clampKnight": [
           0.08
+        ],
+        "spiritPad": [
+          0.12,
+          0.7,
+          0
         ],
         "protectedPoints": [
           0.85,
