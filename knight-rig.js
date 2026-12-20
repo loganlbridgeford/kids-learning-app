@@ -1,3 +1,24 @@
+import { mountEnemy } from "./pack.js";
+import { bladeTip } from "./bible/enemy-model.js";
+import { CAST, METER } from "./bible/enemy-registry.js";
+import BOUNDS from "./bible/enemy-bounds.json" with { type: "json" };
+import { SWING_DUR, SWING_IMPACT, swingElapsed } from "./strike-feel.js";
+
+const KNIGHT = "knight_v5g";
+// den3d's ground speed for the run clip at rate 1, in GLB meters per second.
+const RUN_SPEED = 1.97;
+const BLOCK_HOLD = 0.46;
+const BLOCK_RATE = 1.45;
+const ATTACK_FROM = 0.25;
+const ATTACK_CLIP = BOUNDS[KNIGHT].clips[CAST[KNIGHT].clips.attack];
+const ATTACK_END = ATTACK_CLIP.duration - 0.16;
+
+function attackTime(elapsed) {
+  const strike = ATTACK_CLIP.strike;
+  if (elapsed <= SWING_IMPACT) return ATTACK_FROM + ((strike - ATTACK_FROM) * elapsed) / SWING_IMPACT;
+  return strike + ((ATTACK_END - strike) * (elapsed - SWING_IMPACT)) / (SWING_DUR - SWING_IMPACT);
+}
+
 const CARRY_X = -0.14;
 const CARRY_Y = 0.08;
 const CARRY_Z = -0.28;
@@ -483,6 +504,30 @@ export function mountKnightRig(THREE, knight) {
     if (obj.isMesh) obj.layers.enable(1);
   });
 
+  const glb = mountEnemy(THREE, KNIGHT);
+  glb.model.visible = false;
+  visual.add(glb.model);
+  glb.loaded.then(() => {
+    if (!glb.ready) return;
+    glb.model.traverse((obj) => {
+      if (obj.isMesh) obj.layers.enable(1);
+    });
+    const tip = bladeTip(THREE, glb.model, CAST[KNIGHT]);
+    const mark = new THREE.Object3D();
+    mark.position.copy(tip.local);
+    tip.bone.add(mark);
+    swordGrp.clear();
+    const proxy = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.02), new THREE.MeshBasicMaterial({ visible: false }));
+    swordGrp.add(proxy);
+    swordGrp.position.set(0, 0, 0);
+    tip.bone.add(swordGrp);
+    swordGrp.userData.bladeTip = mark;
+    legL.visible = false;
+    legR.visible = false;
+    spine.visible = false;
+    glb.model.visible = true;
+  });
+
   let phase = 0;
   let walkBlend = 0;
   let blockBlend = 0;
@@ -490,6 +535,11 @@ export function mountKnightRig(THREE, knight) {
   let hit = 0;
   let lastHp = null;
   let lastStep = 0;
+  let speed = 0;
+  let running = false;
+  let swung = false;
+  let blockT = 0;
+  const lastPos = new THREE.Vector3().copy(knight.position);
   const rig = { legL, legR, armL, foreL, swordGrp, foreR, cape: capePivot, capeHem: capeLower, spine, head, hair, visual };
 
   function poseLeg(joint, p, amt) {
@@ -508,29 +558,37 @@ export function mountKnightRig(THREE, knight) {
     d.vz = -0.55;
   }
 
-  function update(dt, state) {
-    const moving = !!(state && state.moving);
-    const blocking = !!(state && state.blocking);
-    const downed = !!(state && state.downed);
-    time += dt;
-    if (state && typeof state.hp === "number") {
-      if (lastHp == null) lastHp = state.hp;
-      if (state.hp < lastHp - 0.01) hit = 0.36;
-      lastHp = state.hp;
+  function driveGlb(dt, moving, blocking, hurt) {
+    const step = knight.position.distanceTo(lastPos) / Math.max(dt, 1e-3);
+    lastPos.copy(knight.position);
+    speed += (Math.min(step, 6) - speed) * Math.min(1, dt * 10);
+    const swingPhase = swordGrp.userData.swingPhase || 0;
+    if (swingPhase > 0) {
+      if (!swung && glb.role === "hit") glb.reset();
+      swung = true;
+      glb.scrub("attack", attackTime(swingElapsed(swingPhase, !!swordGrp.userData.contact)));
+    } else if (swung) {
+      swung = false;
+      glb.scrub("attack", ATTACK_END, true);
+    } else if (hurt) glb.play("hit", 0.1);
+    if (blocking) {
+      if (glb.role !== "block") blockT = 0;
+      blockT = Math.min(BLOCK_HOLD, blockT + dt * BLOCK_RATE);
+      glb.scrub("block", blockT);
+    } else if (moving) {
+      running = speed > (running ? 0.82 : 1.05) * METER;
+      const role = running ? "run" : "move";
+      glb.play(role, 0.17);
+      const ref = running ? RUN_SPEED * METER : glb.speed;
+      glb.rate(role, speed > 0.06 ? Math.min(1.75, Math.max(0.35, speed / ref)) : 1);
+    } else {
+      running = false;
+      glb.play("idle", 0.18);
     }
-    if (hit > 0) hit = Math.max(0, hit - dt);
+    glb.tick(dt);
+  }
 
-    walkBlend += ((moving ? 1 : 0) - walkBlend) * Math.min(1, dt * 9);
-    blockBlend += ((blocking ? 1 : 0) - blockBlend) * Math.min(1, dt * 14);
-    if (moving) {
-      phase += dt * 1.85;
-      const halfStep = Math.floor(phase * 2);
-      if (halfStep !== lastStep) {
-        lastStep = halfStep;
-        spawnDust(halfStep % 2 === 0 ? -1 : 1);
-      }
-    }
-
+  function posePrimitive(moving, downed) {
     const breath = Math.sin(time * 2.1);
     const stride = Math.sin(phase * Math.PI * 2);
     const bounce = Math.abs(Math.sin(phase * Math.PI * 2));
@@ -595,6 +653,38 @@ export function mountKnightRig(THREE, knight) {
     beltGlow.emissiveIntensity = 1.35 + Math.sin(time * 4.5) * 0.25 + swingGlow * 0.9;
     bladeMat.emissiveIntensity = 0.85 + swingGlow * 1.25;
     auraMat.opacity = 0.22 + swingGlow * 0.48;
+  }
+
+  function update(dt, state) {
+    const moving = !!(state && state.moving);
+    const blocking = !!(state && state.blocking);
+    const downed = !!(state && state.downed);
+    time += dt;
+    let hurt = false;
+    if (state && typeof state.hp === "number") {
+      if (lastHp == null) lastHp = state.hp;
+      if (state.hp < lastHp - 0.01) hurt = true;
+      lastHp = state.hp;
+    }
+    if (hurt) hit = 0.36;
+    if (hit > 0) hit = Math.max(0, hit - dt);
+
+    walkBlend += ((moving ? 1 : 0) - walkBlend) * Math.min(1, dt * 9);
+    blockBlend += ((blocking ? 1 : 0) - blockBlend) * Math.min(1, dt * 14);
+    if (moving) {
+      phase += dt * 1.85;
+      const halfStep = Math.floor(phase * 2);
+      if (halfStep !== lastStep) {
+        lastStep = halfStep;
+        spawnDust(halfStep % 2 === 0 ? -1 : 1);
+      }
+    }
+
+    if (glb.ready) {
+      driveGlb(dt, moving && !downed, blocking && !downed, hurt);
+      visual.position.set(0, 0, 0);
+      shadow.scale.setScalar(1);
+    } else posePrimitive(moving, downed);
 
     for (const d of dusts) {
       if (d.life <= 0) continue;
