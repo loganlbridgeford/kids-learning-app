@@ -202,12 +202,10 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
 
     const hits = spec.hits || SWORD_HITS;
     const pips = new THREE.Group();
+    const pipMat = new THREE.MeshStandardMaterial({ color: 0xf2d48a, emissive: 0x7a5414, roughness: 0.45, metalness: 0.3 });
     for (let i = 0; i < hits && hits > 1; i++) {
-      const pip = new THREE.Mesh(
-        new THREE.BoxGeometry(0.08, 0.08, 0.08),
-        new THREE.MeshBasicMaterial({ color: 0xf2d48a })
-      );
-      pip.position.set((i - (hits - 1) / 2) * 0.14, skin.height + 0.2, 0.06);
+      const pip = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 8), pipMat);
+      pip.position.set((i - (hits - 1) / 2) * 0.17, skin.height + 0.2, 0);
       pips.add(pip);
     }
     skin.model.add(pips);
@@ -488,6 +486,7 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
     spirit.body.visible = !skin.ready;
     skin.model.position.set(spirit.pos.x, 0, spirit.pos.z);
     skin.model.rotation.y = spirit.facing;
+    spirit.pips.rotation.y = -spirit.facing;
     if (spirit.dying > 0 || spirit.dead) {
       const u = Math.max(0, spirit.dying / DISSOLVE_DUR);
       skin.model.position.y = (1 - u) * 0.3;
