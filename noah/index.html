@@ -153,14 +153,7 @@ import {
 } from "../stage.js";
 import { createYard, SUN_DIR } from "./yard.js";
 
-const LEVEL = Object.assign({}, LEVEL_DEFAULTS, {
-  arrowTargets: ["noah", "ark"],
-  cameraBack: 11.2,
-  cameraHeight: 13.6,
-  cameraLookAhead: 2.4,
-  fogDensity: 0.016,
-  cameraFar: 260
-});
+const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"], cameraBack: 11.2, cameraHeight: 13.6, cameraLookAhead: 2.4, fogDensity: 0.016, cameraFar: 260 });
 
 const view = document.getElementById("view");
 const fx = document.getElementById("fx");
