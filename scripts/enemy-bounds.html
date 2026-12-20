@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { ENEMIES, enemyUrl, clipName } from "../bible/enemy-registry.js";
+import { repairTurns } from "../bible/enemy-model.js";
+
+const FPS = 24;
+const v = new THREE.Vector3();
+const out = {};
+for (const [key, spec] of Object.entries(ENEMIES)) {
+  const gltf = await new GLTFLoader().loadAsync(enemyUrl(key));
+  const root = gltf.scene;
+  if (spec.rolledTurns) repairTurns(gltf.animations, spec.rolledTurns);
+  const meshes = [];
+  root.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  const weapon = spec.weapon && root.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(spec.weapon));
+  const mixer = new THREE.AnimationMixer(root);
+  const sample = () => {
+    root.updateMatrixWorld(true);
+    let lo = Infinity, hi = -Infinity;
+    for (const m of meshes) {
+      const pos = m.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i);
+        if (m.isSkinnedMesh) m.applyBoneTransform(i, v);
+        v.applyMatrix4(m.matrixWorld);
+        if (v.y < lo) lo = v.y;
+        if (v.y > hi) hi = v.y;
+      }
+    }
+    return [lo, hi];
+  };
+  const clips = {};
+  const tracks = gltf.animations.length ? gltf.animations : [null];
+  for (const clip of tracks) {
+    const action = clip && mixer.clipAction(clip).play();
+    const frames = clip ? Math.round(clip.duration * FPS) : 0;
+    let lo = Infinity, hi = -Infinity, peak = 0, strike = 0, prev = null;
+    for (let f = 0; f <= frames; f++) {
+      if (action) { action.time = f / FPS; mixer.update(0); }
+      const [a, b] = sample();
+      lo = Math.min(lo, a);
+      hi = Math.max(hi, b);
+      if (clip && weapon && clip.name === clipName(key, "attack")) {
+        const tip = weapon.localToWorld(new THREE.Vector3(0, 0.6, 0));
+        if (prev && tip.distanceTo(prev) > peak) { peak = tip.distanceTo(prev); strike = (f - 0.5) / FPS; }
+        prev = tip;
+      }
+    }
+    if (action) action.stop();
+    clips[clip ? clip.name : "bind"] = { minY: +lo.toFixed(4), maxY: +hi.toFixed(4), ...(strike ? { strike: +strike.toFixed(3) } : {}), ...(clip ? { duration: +clip.duration.toFixed(3) } : {}) };
+  }
+  out[key] = { md5: spec.md5, clips };
+}
+window.__bounds = out;
+</script>
