@@ -91,12 +91,12 @@ export function paintYardGround(THREE, area, marks, seed = 11) {
   const X = (x) => (x - area.x0) * k;
   const Y = (z) => (z - area.z0) * k;
 
-  g.fillStyle = "#4f5a2c";
+  g.fillStyle = "#5e6634";
   g.fillRect(0, 0, px, px);
   b.fillStyle = "#808080";
   b.fillRect(0, 0, px, px);
 
-  const grassTones = ["#5d6a32", "#4a5626", "#6b7236", "#55602b", "#717a3c", "#3f4a22"];
+  const grassTones = ["#6c7638", "#58622e", "#7a823e", "#626c32", "#848a46", "#4c5628"];
   for (let i = 0; i < 2600; i++) {
     blob(g, rand() * px, rand() * px, (0.25 + rand() * 0.7) * k, grassTones[i % grassTones.length] + "cc", grassTones[i % grassTones.length] + "00");
   }
@@ -112,6 +112,34 @@ export function paintYardGround(THREE, area, marks, seed = 11) {
     }
   };
   for (const d of marks.dirt) dirt(d.x, d.z, d.rx, d.rz, d.tone || [122, 92, 60], d.alpha ?? 0.5, d.frays || 900);
+
+  const blades = ["#7c8a42", "#5e6c30", "#8f9a4e", "#4c5826", "#a4a45a", "#3c4820"];
+  g.lineCap = "round";
+  b.lineCap = "round";
+  for (let i = 0; i < 90000; i++) {
+    const wx = area.x0 + rand() * area.size;
+    const wz = area.z0 + rand() * area.size;
+    const bare = marks.dirt.some((d) => ((wx - d.x) / d.rx) ** 2 + ((wz - d.z) / d.rz) ** 2 < 0.55 + rand() * 0.45);
+    if (bare) continue;
+    const x = X(wx);
+    const y = Y(wz);
+    const len = (0.05 + rand() * 0.09) * k;
+    const lean = (rand() - 0.5) * 0.9;
+    g.strokeStyle = blades[i % blades.length];
+    g.globalAlpha = 0.55 + rand() * 0.35;
+    g.lineWidth = 0.9 + rand() * 1.1;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + Math.sin(lean) * len, y - Math.cos(lean) * len);
+    g.stroke();
+    b.strokeStyle = rand() > 0.5 ? "#b0b0b0" : "#5a5a5a";
+    b.lineWidth = 1;
+    b.beginPath();
+    b.moveTo(x, y);
+    b.lineTo(x + Math.sin(lean) * len, y - Math.cos(lean) * len);
+    b.stroke();
+  }
+  g.globalAlpha = 1;
 
   for (const r of marks.ruts || []) {
     g.lineCap = b.lineCap = "round";
@@ -875,38 +903,3 @@ export function storybookHide(THREE, mesh, o) {
   return mat;
 }
 
-export function paintWool(THREE, seed = 61) {
-  const p = pair(256, 256);
-  const { g, b } = p;
-  const rand = seeded(seed);
-  g.fillStyle = "#d9ccb4";
-  g.fillRect(0, 0, 256, 256);
-  b.fillStyle = "#707070";
-  b.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 900; i++) {
-    const x = rand() * 256;
-    const y = rand() * 256;
-    const r = 4 + rand() * 7;
-    const k = rand();
-    g.fillStyle = k > 0.5 ? "rgba(245, 236, 216, 0.55)" : "rgba(160, 140, 110, 0.35)";
-    g.beginPath();
-    g.arc(x, y, r, 0, Math.PI * 2);
-    g.fill();
-    g.strokeStyle = "rgba(120, 100, 76, 0.35)";
-    g.lineWidth = 1.2;
-    g.beginPath();
-    g.arc(x, y, r * 0.7, rand() * 6, rand() * 6 + 3.5);
-    g.stroke();
-    const grad = b.createRadialGradient(x, y, 0, x, y, r);
-    grad.addColorStop(0, "rgba(255,255,255,0.5)");
-    grad.addColorStop(1, "rgba(0,0,0,0.25)");
-    b.fillStyle = grad;
-    b.beginPath();
-    b.arc(x, y, r, 0, Math.PI * 2);
-    b.fill();
-  }
-  return {
-    map: canvasTex(THREE, p.color, { repeat: [3, 2] }),
-    bump: canvasTex(THREE, p.bump, { repeat: [3, 2], srgb: false })
-  };
-}

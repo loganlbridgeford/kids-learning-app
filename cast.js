@@ -559,31 +559,6 @@ export function makeGiraffe(THREE) {
   return root;
 }
 
-export function makeBird(THREE) {
-  const root = new THREE.Group();
-  const feather = matte(THREE, 0xf4f7f8, 0.55);
-  const body = mesh(THREE, new THREE.SphereGeometry(0.1, 10, 8), feather, root);
-  body.scale.set(1.5, 0.8, 0.75);
-  body.position.y = 0.12;
-  const head = new THREE.Group();
-  head.position.set(0.12, 0.16, 0);
-  mesh(THREE, new THREE.SphereGeometry(0.055, 8, 6), feather, head);
-  eyePair(THREE, head, 0.01, 0.04, 0.02, 0x203040, true);
-  const beak = mesh(THREE, new THREE.ConeGeometry(0.02, 0.08, 5), matte(THREE, 0xe2b15a, 0.5), head);
-  beak.rotation.z = -Math.PI / 2;
-  beak.position.x = 0.07;
-  root.add(head);
-  const wing = mesh(THREE, new THREE.SphereGeometry(0.08, 8, 6), feather, root);
-  wing.scale.set(1.8, 0.35, 0.8);
-  wing.position.set(-0.02, 0.14, 0.08);
-  const wing2 = wing.clone();
-  wing2.position.z = -0.08;
-  root.add(wing2);
-  root.userData.wings = [wing, wing2];
-  root.userData.rig = { head, wings: [wing, wing2] };
-  return root;
-}
-
 export function stepPerson(group, time, phase) {
   const rig = group.userData.rig;
   if (!rig || !rig.legL) return;
