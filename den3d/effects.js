@@ -13,7 +13,7 @@ const SPARK_COUNT = sparks.length;
 const POINT_COUNT = SPARK_COUNT + smokes.length * PUFFS + IMPACT_SPARKS;
 const SPARK = new Color(0xf2d48a);
 const IMPACT_COL = new Color(0xfff4c2);
-const PUFF_COLORS = [new Color(0x5a3a78), new Color(0x35205a), new Color(0x201040)];
+const PUFF_COLORS = [new Color(0xd01810), new Color(0x8a0c0c), new Color(0x3a0606)];
 const world = new Vector3();
 const LABEL_MARGIN = 6;
 
