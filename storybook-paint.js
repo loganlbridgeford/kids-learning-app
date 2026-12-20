@@ -747,3 +747,164 @@ export function createFlameMaterial(THREE, phase) {
     fog: false
   });
 }
+
+// ---- animal hides ------------------------------------------------------------------------------------------
+// Low-poly palette models keep their texture only as a light/dark mask (eyes, hooves, tusks stay readable);
+// the colour is replaced with a painted hide pattern computed in the model's bind-pose space, so it sticks to
+// the skin while the rig animates.
+const HIDE_NOISE = `
+  varying vec3 vHideP;
+  uniform vec3 uHideBase;
+  uniform vec3 uHidePatch;
+  uniform vec3 uHideLine;
+  uniform float uHideScale;
+  uniform float uHideL0;
+  float hideHash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+  vec3 hideHash3(vec3 p) {
+    return fract(sin(vec3(dot(p, vec3(127.1, 311.7, 74.7)), dot(p, vec3(269.5, 183.3, 246.1)), dot(p, vec3(113.5, 271.9, 124.6)))) * 43758.5453);
+  }
+  float hideNoise(vec3 p) {
+    vec3 i = floor(p);
+    vec3 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(
+      mix(mix(hideHash(i), hideHash(i + vec3(1, 0, 0)), f.x), mix(hideHash(i + vec3(0, 1, 0)), hideHash(i + vec3(1, 1, 0)), f.x), f.y),
+      mix(mix(hideHash(i + vec3(0, 0, 1)), hideHash(i + vec3(1, 0, 1)), f.x), mix(hideHash(i + vec3(0, 1, 1)), hideHash(i + vec3(1, 1, 1)), f.x), f.y),
+      f.z);
+  }
+  float hideFbm(vec3 p) { return hideNoise(p) * 0.55 + hideNoise(p * 2.1 + 3.1) * 0.3 + hideNoise(p * 4.3 + 7.7) * 0.15; }
+  vec3 hideVoronoi(vec3 p) {
+    vec3 i = floor(p);
+    vec3 f = fract(p);
+    float f1 = 8.0;
+    float f2 = 8.0;
+    vec3 cell = vec3(0.0);
+    for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) {
+      vec3 g = vec3(float(x), float(y), float(z));
+      vec3 o = hideHash3(i + g) * 0.8 + 0.1;
+      float d = length(g + o - f);
+      if (d < f1) { f2 = f1; f1 = d; cell = i + g; }
+      else if (d < f2) f2 = d;
+    }
+    return vec3(f1, f2, hideHash(cell));
+  }
+`;
+const HIDE_COLOUR = `
+  #include <map_fragment>
+  {
+    float lum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+    float shade = clamp(pow(lum / uHideL0, 0.6), 0.35, 1.15);
+    vec3 p = vHideP * uHideScale;
+    vec3 hide = uHideBase * (0.84 + 0.32 * hideFbm(p * 3.0));
+    #ifdef HIDE_GIRAFFE
+      vec3 v = hideVoronoi(p * 12.0 + hideFbm(p * 6.0) * 0.6);
+      float edge = smoothstep(0.04, 0.1, v.y - v.x);
+      vec3 patchCol = uHidePatch * (0.78 + 0.4 * v.z) * (0.9 + 0.2 * hideFbm(p * 14.0));
+      hide = mix(uHideLine * (0.92 + 0.16 * hideFbm(p * 8.0)), patchCol, edge);
+      hide = mix(hide, uHideLine, smoothstep(0.32, 0.1, vHideP.y * uHideScale) * 0.6);
+    #endif
+    #ifdef HIDE_WRINKLE
+      float w = abs(sin(p.y * 110.0 + hideFbm(p * 9.0) * 9.0 + sin(p.z * 31.0) * 1.5));
+      hide *= mix(0.86, 1.0, smoothstep(0.0, 0.25, w));
+      hide *= 0.84 + 0.3 * hideFbm(p * 30.0);
+    #endif
+    diffuseColor.rgb = hide * shade;
+  }
+`;
+
+function linearLum(r, g, b) {
+  const lin = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  return 0.2126 * lin(r / 255) + 0.7152 * lin(g / 255) + 0.0722 * lin(b / 255);
+}
+
+function bodyLuminance(mesh) {
+  const mat = mesh.material;
+  const uv = mesh.geometry.attributes.uv;
+  const img = mat.map && mat.map.image;
+  if (!uv || !img || !img.width) return 0.3;
+  const c = document.createElement("canvas");
+  c.width = Math.min(256, img.width);
+  c.height = Math.min(256, img.height);
+  const g = c.getContext("2d", { willReadFrequently: true });
+  g.drawImage(img, 0, 0, c.width, c.height);
+  const px = g.getImageData(0, 0, c.width, c.height).data;
+  const flip = mat.map.flipY;
+  const vals = [];
+  const step = Math.max(1, Math.floor(uv.count / 2000));
+  for (let i = 0; i < uv.count; i += step) {
+    const u = ((uv.getX(i) % 1) + 1) % 1;
+    const v = ((uv.getY(i) % 1) + 1) % 1;
+    const x = Math.min(c.width - 1, Math.floor(u * c.width));
+    const y = Math.min(c.height - 1, Math.floor((flip ? 1 - v : v) * c.height));
+    const k = (y * c.width + x) * 4;
+    vals.push(linearLum(px[k], px[k + 1], px[k + 2]));
+  }
+  vals.sort((a, b) => a - b);
+  return Math.max(0.02, vals[Math.floor(vals.length * 0.6)] || 0.3);
+}
+
+export function storybookHide(THREE, mesh, o) {
+  const src = mesh.material;
+  const box = new THREE.Box3().setFromBufferAttribute(mesh.geometry.attributes.position);
+  const height = Math.max(1e-3, box.max.y - box.min.y);
+  const base = new THREE.Color(o.base);
+  const mat = new THREE.MeshStandardMaterial({
+    map: src.map,
+    roughness: o.roughness ?? 0.8,
+    metalness: 0,
+    emissive: base.clone().multiplyScalar(o.lift ?? 0.1)
+  });
+  mat.defines = {};
+  if (o.kind === "giraffe") mat.defines.HIDE_GIRAFFE = "";
+  if (o.kind === "elephant") mat.defines.HIDE_WRINKLE = "";
+  const uniforms = {
+    uHideBase: { value: base },
+    uHidePatch: { value: new THREE.Color(o.patch ?? o.base) },
+    uHideLine: { value: new THREE.Color(o.line ?? o.base) },
+    uHideScale: { value: 1 / height },
+    uHideL0: { value: bodyLuminance(mesh) }
+  };
+  mat.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = "varying vec3 vHideP;\n" + shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvHideP = position;");
+    shader.fragmentShader = HIDE_NOISE + shader.fragmentShader.replace("#include <map_fragment>", HIDE_COLOUR);
+  };
+  mat.customProgramCacheKey = () => "hide-" + (o.kind || "plain");
+  return mat;
+}
+
+export function paintWool(THREE, seed = 61) {
+  const p = pair(256, 256);
+  const { g, b } = p;
+  const rand = seeded(seed);
+  g.fillStyle = "#d9ccb4";
+  g.fillRect(0, 0, 256, 256);
+  b.fillStyle = "#707070";
+  b.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 900; i++) {
+    const x = rand() * 256;
+    const y = rand() * 256;
+    const r = 4 + rand() * 7;
+    const k = rand();
+    g.fillStyle = k > 0.5 ? "rgba(245, 236, 216, 0.55)" : "rgba(160, 140, 110, 0.35)";
+    g.beginPath();
+    g.arc(x, y, r, 0, Math.PI * 2);
+    g.fill();
+    g.strokeStyle = "rgba(120, 100, 76, 0.35)";
+    g.lineWidth = 1.2;
+    g.beginPath();
+    g.arc(x, y, r * 0.7, rand() * 6, rand() * 6 + 3.5);
+    g.stroke();
+    const grad = b.createRadialGradient(x, y, 0, x, y, r);
+    grad.addColorStop(0, "rgba(255,255,255,0.5)");
+    grad.addColorStop(1, "rgba(0,0,0,0.25)");
+    b.fillStyle = grad;
+    b.beginPath();
+    b.arc(x, y, r, 0, Math.PI * 2);
+    b.fill();
+  }
+  return {
+    map: canvasTex(THREE, p.color, { repeat: [3, 2] }),
+    bump: canvasTex(THREE, p.bump, { repeat: [3, 2], srgb: false })
+  };
+}
