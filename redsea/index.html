@@ -143,8 +143,10 @@ import { deferHit, landHit } from "../strike-feel.js";
 import { paintSwings } from "../slash-fx.js";
 import { mountKnightRig } from "../knight-rig.js";
 import { makePerson, makeHorse, stepPerson, stepQuadruped, sandMaterial, stoneMaterial, makeRock } from "../cast.js";
-import { loadGltf, createActor, PACK } from "../pack.js";
+import { loadGltf, createActor, mountEnemy, mountArrow, PACK } from "../pack.js";
 import { arcHitsBody, SWORD_HITS } from "../sword-hit.js";
+import { MELEE_SKINS, BOSS_SKIN } from "../bible/enemy-registry.js";
+import { makeWispRig, stepWispRig, sinkDead } from "../stage.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["people"] });
 const $ = (id) => document.getElementById(id);
@@ -158,7 +160,7 @@ const knightBar = mountKnightBar(hud);
 const knightHp = createKnightVitals(knightBar, LEVEL);
 const familiesBar = mountProtectBar(hud, { label: "People", value: 100, color: "#c4a574" });
 const homeBar = mountProtectBar(hud, { label: "Path", value: 0, color: "#7eb6c9" });
-const fearBar = mountProtectBar(hud, { label: "Spirit of Fear", value: 100, color: "#7a4a86" });
+const fearBar = mountProtectBar(hud, { label: "Spirit of Fear", value: 100, color: "#a01c14" });
 fearBar.root.hidden = true;
 
 const REACH = LEVEL.swordRange;
@@ -167,6 +169,8 @@ const SHIELD_ARC = 1.25;
 const BELT_ANGLE = 0.78;
 const PATH_START = 0.2;
 const HOME_Z = 5.8;
+const TURN_RATE = 9;
+const SLAM_PEAK = 0.85;
 
 const openCues = [
   { at: 0.35, dur: 9.2, text: "And Moses said to the people, \"Fear not, stand firm, and see the salvation of the LORD, which he will work for you today. For the Egyptians whom you see today, you shall never see again.\"", ref: "Exodus 14:13" },
@@ -607,13 +611,13 @@ fearMesh.add(fearFigure);
 addShadowDisc(fearMesh, 1.25, 0.06);
 
 const cloakGeo = new THREE.CylinderGeometry(0.45, 1.38, 2.45, 18, 8, true);
-const fearCloakMat = new THREE.MeshStandardMaterial({ color: 0x130b1b, roughness: 0.92, emissive: 0x351852, emissiveIntensity: 0.55, transparent: true, opacity: 0.92, side: THREE.DoubleSide });
+const fearCloakMat = new THREE.MeshStandardMaterial({ color: 0x140a0a, roughness: 0.92, emissive: 0x4a0a08, emissiveIntensity: 0.55, transparent: true, opacity: 0.92, side: THREE.DoubleSide });
 const fearCloak = new THREE.Mesh(cloakGeo, fearCloakMat);
 fearCloak.position.y = 1.3;
 fearCloak.userData.base = cloakGeo.attributes.position.array.slice();
 fearFigure.add(fearCloak);
 
-const crownMat = new THREE.MeshStandardMaterial({ color: 0x1b1226, metalness: 0.55, roughness: 0.35, emissive: 0x562a84, emissiveIntensity: 0.45 });
+const crownMat = new THREE.MeshStandardMaterial({ color: 0x1a1010, metalness: 0.55, roughness: 0.35, emissive: 0x8a0c0c, emissiveIntensity: 0.45 });
 const crownGrp = new THREE.Group();
 crownGrp.position.y = 2.9;
 for (const side of [-1, 1]) {
@@ -621,20 +625,20 @@ for (const side of [-1, 1]) {
   horn.position.set(side * 0.28, 0.22, 0.05);
   horn.rotation.z = -side * 0.48;
   crownGrp.add(horn);
-  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.08, 7, 6), new THREE.MeshBasicMaterial({ color: 0xffe27a }));
+  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.08, 7, 6), new THREE.MeshBasicMaterial({ color: 0xff3a24 }));
   eye.position.set(side * 0.16, -0.18, 0.36);
   crownGrp.add(eye);
 }
-const fearEyeLight = new THREE.PointLight(0xffcb66, 2.4, 5, 1.8);
+const fearEyeLight = new THREE.PointLight(0xff3a24, 2.4, 5, 1.8);
 fearEyeLight.position.set(0, -0.15, 0.65);
 crownGrp.add(fearEyeLight);
 fearFigure.add(crownGrp);
 
 const fearBlade = new THREE.Group();
-const bladeMat = new THREE.MeshStandardMaterial({ color: 0x20182b, roughness: 0.3, metalness: 0.6, emissive: 0x6a4496, emissiveIntensity: 0.6 });
+const bladeMat = new THREE.MeshStandardMaterial({ color: 0x1e1212, roughness: 0.3, metalness: 0.6, emissive: 0x8a0c0c, emissiveIntensity: 0.6 });
 const bladeCore = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.3, 0.08), bladeMat);
 bladeCore.position.y = 1.2;
-const bladeEdge = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.2, 0.04), new THREE.MeshBasicMaterial({ color: 0xebd8ff }));
+const bladeEdge = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.2, 0.04), new THREE.MeshBasicMaterial({ color: 0xff3a24 }));
 bladeEdge.position.set(0.12, 1.2, 0);
 const bladeGuard = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.12, 0.16), crownMat);
 fearBlade.add(bladeCore, bladeEdge, bladeGuard);
@@ -647,11 +651,14 @@ const ringMark = new THREE.Mesh(new THREE.RingGeometry(3.15, 3.55, 32), new THRE
 ringMark.rotation.x = -Math.PI / 2; ringMark.position.y = 0.08; ringMark.visible = false;
 const lungeMark = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.04, 3.3), new THREE.MeshBasicMaterial({ color: 0xff4455, transparent: true, opacity: 0.72 }));
 lungeMark.position.set(0, 0.09, 1.85); lungeMark.visible = false;
-const shockRing = new THREE.Mesh(new THREE.RingGeometry(0.6, 0.95, 32), new THREE.MeshBasicMaterial({ color: 0xd99eff, transparent: true, opacity: 0, side: THREE.DoubleSide }));
+const shockRing = new THREE.Mesh(new THREE.RingGeometry(0.6, 0.95, 32), new THREE.MeshBasicMaterial({ color: 0xff3a24, transparent: true, opacity: 0, side: THREE.DoubleSide }));
 shockRing.rotation.x = -Math.PI / 2; shockRing.position.y = 0.1;
 fearMesh.add(sweepMark, ringMark, lungeMark, shockRing);
 fearMesh.visible = false;
 scene.add(fearMesh);
+const fearSkin = mountEnemy(THREE, BOSS_SKIN, { scale: 1.5 });
+fearSkin.model.visible = false;
+scene.add(fearSkin.model);
 
 const fear = { hp: 8, max: 8, phase: "move", pattern: 0, timer: 0.7, pos: new THREE.Vector3(0, 0, 3.2), vx: 0, vz: 0, facing: Math.PI, lungeFrom: new THREE.Vector3(), lungeTo: new THREE.Vector3(), resolved: false, bonusPunish: false, shock: 0, hitFlash: 0 };
 const FEAR_PATTERNS = ["sweep", "lunge", "ring"];
@@ -677,6 +684,9 @@ const attackOrigin = new THREE.Vector3();
 const bow = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.045, 4, 10, Math.PI), new THREE.MeshBasicMaterial({ color: 0xd7c4a4 }));
 bow.rotation.z = Math.PI / 2; bow.visible = false;
 scene.add(bow);
+const archerSkin = mountEnemy(THREE, "shadow_archer");
+archerSkin.model.visible = false;
+scene.add(archerSkin.model);
 const aimPositions = new Float32Array(6);
 const aimGeo = new THREE.BufferGeometry();
 aimGeo.setAttribute("position", new THREE.BufferAttribute(aimPositions, 3));
@@ -699,7 +709,7 @@ let screen = "open", cineT = 0, wave = 1, waveElapsed = 0, breathLeft = 0, spawn
 let blocking = false, blockUntil = 0, labelUntil = 0, wavesCleared = 0, shotIn = 2.2, familyScare = 0, nextId = 1;
 let arrowsFired = 0, arrowsLanded = 0, arrowsDeflected = 0, archerUp = true, windup = null, dustTimer = 0;
 const spawnMarks = [], windupLog = [], archerLog = [], arrowLog = [];
-const wisps = [], spirits = [], arrows = [], swings = [], particles = [], packs = {};
+const wisps = [], spirits = [], arrows = [], swings = [], particles = [];
 pub.foes = spirits;
 const stick = { id: null, ang: 0, thrust: 0 };
 const shieldIds = new Set();
@@ -754,6 +764,9 @@ function spawnBurst(x, y, z, color, count = 7, speed = 3.4, isDust = false) {
 }
 const spark = (x, y, z, col = 0xffe49a) => spawnBurst(x, y, z, col, 7, 3.5, false);
 const dustPuff = (x, z, n = 2) => spawnBurst(x, 0.08, z, 0xb89c72, n, 1.0, true);
+const ember = (x, y, z) => { spawnBurst(x, y, z, 0xd01810, 10, 3.5, false); spawnBurst(x, y, z, 0xff3a24, 4, 2.4, false); };
+const fxSys = { burst: (x, y, z, color, count, speed) => spawnBurst(x, y, z, color, count, speed, false) };
+function drop(o) { scene.remove(o.mesh); if (o.skin) scene.remove(o.skin.model); }
 
 function stepParticles(dt) {
   for (let i = particles.length - 1; i >= 0; i--) {
@@ -771,53 +784,41 @@ function stepParticles(dt) {
   }
 }
 
-function hushBody(mesh) {
-  if (!mesh || mesh.userData.keep) return;
-  if (mesh.isMesh && mesh.material && !Array.isArray(mesh.material)) {
-    mesh.material.transparent = true; mesh.material.opacity = 0;
-    mesh.material.colorWrite = false; mesh.material.depthWrite = false;
-    mesh.material.needsUpdate = true;
-  }
-  for (const child of mesh.children) hushBody(child);
-}
-function wear(mesh, gltf, scale, drop, tint = 0x42226e) {
-  if (!gltf || !mesh || mesh.userData.actor) return null;
-  mesh.scale.set(1, 1, 1);
-  hushBody(mesh);
-  const actor = createActor(THREE, gltf, { scale, y: -drop });
-  actor.model.traverse((obj) => {
-    if (!obj.isMesh || !obj.material || Array.isArray(obj.material)) return;
-    obj.material = obj.material.clone();
-    if (obj.material.emissive) { obj.material.emissive = new THREE.Color(tint); obj.material.emissiveIntensity = 0.5; }
-  });
-  mesh.add(actor.model);
-  mesh.userData.actor = actor;
-  return actor;
-}
 function act(actor, clip, dt) { if (!actor) return; actor.play(clip, 0.14); actor.tick(dt); }
-function fadeActor(actor, u) {
-  if (!actor) return;
-  actor.model.traverse((obj) => {
-    if (!obj.isMesh || !obj.material || Array.isArray(obj.material)) return;
-    obj.material.transparent = true; obj.material.opacity = u;
-  });
-}
 function reap(list, dt) {
   for (let i = list.length - 1; i >= 0; i--) {
     const foe = list[i];
     if (foe.alive) continue;
+    if (foe.dissolve == null) ember(foe.pos.x, 0.9, foe.pos.z);
     foe.dissolve = (foe.dissolve == null ? 0.65 : foe.dissolve) - dt;
     const u = Math.max(0, foe.dissolve / 0.65);
-    const actor = foe.mesh.userData.actor;
-    act(actor, "Death_A", dt);
-    fadeActor(actor, u);
     foe.mesh.position.y = (foe.pos.y || 0) * (0.25 + 0.75 * u);
-    if (foe.arc) foe.arc.visible = false;
-    if (foe.rim) foe.rim.visible = false;
+    foe.arc.visible = false; foe.rim.visible = false;
     if (foe.dissolve > 0) continue;
-    scene.remove(foe.mesh);
+    drop(foe);
     list.splice(i, 1);
   }
+}
+function swingClipTime(s) {
+  const strike = s.skin.strike;
+  const lead = Math.min(strike, SWING_DUR * 0.55);
+  if (s.windup > 0) return (strike - lead) * (1 - (s.windup / LEVEL.meleeWindupSec) ** 3);
+  return strike - lead + lead * Math.min(1, (SWING_DUR - s.swing) / (SWING_DUR * 0.55));
+}
+function poseSkin(s, dt) {
+  const skin = s.skin;
+  s.body.visible = !skin.ready;
+  s.hitFlash = Math.max(0, s.hitFlash - dt);
+  skin.model.position.set(s.pos.x, 0, s.pos.z);
+  skin.model.rotation.y = s.facing;
+  if (!s.alive) {
+    const u = s.dissolve == null ? 1 : Math.max(0, s.dissolve / 0.65);
+    skin.model.position.y = (1 - u) * 0.3;
+    skin.fade(u);
+  } else if (s.windup > 0 || (s.swing > 0 && !s.struck)) skin.scrub("attack", swingClipTime(s));
+  else skin.play(s.walking ? "move" : "idle");
+  skin.flash(s.hitFlash / 0.16);
+  skin.tick(dt);
 }
 function pushOut(pos, other, min) {
   const dx = pos.x - other.x, dz = pos.z - other.z, d = Math.hypot(dx, dz);
@@ -830,7 +831,6 @@ function fellInFront() {
   for (const w of wisps) { if (w.alive && inFront(w.pos, REACH, 1.05)) { w.alive = false; landHit(); spark(w.pos.x, 0.9, w.pos.z); } }
   for (const s of spirits) {
     if (!s.alive || !arcHitsBody(knightPos.x, knightPos.z, yaw, s.pos.x, s.pos.z, REACH, 0.62, 1.05)) continue;
-    if (s.hits == null) s.hits = s.kind === "sword" ? SWORD_HITS : 1;
     s.hits -= 1;
     landHit();
     spark((s.pos.x + knightPos.x) / 2, 1.15, (s.pos.z + knightPos.z) / 2);
@@ -838,8 +838,10 @@ function fellInFront() {
     const away = Math.atan2(s.pos.x - knightPos.x, s.pos.z - knightPos.z);
     s.vx = Math.sin(away) * 5.8; s.vz = Math.cos(away) * 5.8;
     s.stagger = 0.28; s.windup = 0; s.swing = 0;
-    if (s.pips) s.pips.children.forEach((pip, i) => { pip.visible = i < s.hits; });
+    s.pips.children.forEach((pip, i) => { pip.visible = i < s.hits; });
     if (s.hits <= 0) s.alive = false;
+    if (s.alive) { s.hitFlash = 0.16; s.skin.play("hit"); }
+    else s.skin.play(s.skin.has("defeat") ? "defeat" : "hit", 0.06);
   }
 }
 function swordSlash() {
@@ -848,7 +850,10 @@ function swordSlash() {
   pub.slashes += 1;
   if (screen === "boss") { landOnFear(); return; }
   fellInFront();
-  if (archerUp && inFront(archer.position, REACH, 1.05)) { archerUp = false; landHit(); spark(archer.position.x, 1.1, archer.position.z); clearWindup(); }
+  if (archerUp && inFront(archer.position, REACH, 1.05)) {
+    archerUp = false; landHit(); ember(archer.position.x, 1.1, archer.position.z); clearWindup();
+    archerSkin.play("defeat");
+  }
 }
 function litAmount(pos) {
   const dx = pos.x - knightPos.x, dz = pos.z - knightPos.z;
@@ -897,7 +902,7 @@ function placeArcher(w) {
   attackOrigin.set(x - Math.sin(angle) * 0.55, 1.2, z - Math.cos(angle) * 0.55);
   bow.position.set(attackOrigin.x, 1.2, attackOrigin.z);
   archer.lookAt(origin.x, 1.15, origin.z);
-  archerUp = true; clearWindup();
+  archerUp = true; archerSkin.reset(); clearWindup();
   archerLog.push({ wave: w, x, z, angle: angle * 180 / Math.PI, distFamilies: Math.min(...protectedPoints().map((p) => Math.hypot(x - p.x, z - p.z))) });
 }
 function clearWindup() { windup = null; aimLine.visible = false; archerRim.visible = false; archerMat.emissive.setHex(0x120818); archerMat.emissiveIntensity = 0.55; }
@@ -918,13 +923,12 @@ function spawnWisp() {
   const angle = spawnAngle(spawned, waveBudget()), radius = ringRadius(), origin = familyCenter();
   const x = origin.x + Math.sin(angle) * radius, z = origin.z + Math.cos(angle) * radius;
   const pos = new THREE.Vector3(x, 0.75, z);
-  const mat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 0.55 });
-  const mesh = new THREE.Mesh(wispGeo, mat);
-  mesh.scale.set(0.82, 1.4, 0.82);
-  addShadowDisc(mesh, 0.36, -0.72);
+  const mat = new THREE.MeshStandardMaterial({ color: 0x160a0c, emissive: 0x2a0606, roughness: 0.85, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
+  const coreMat = new THREE.MeshStandardMaterial({ color: 0xd01810, emissive: 0x8a0c0c, roughness: 0.45, transparent: true, opacity: 0.75 });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: 0xff3a24 });
+  const mesh = makeWispRig(THREE, mat, coreMat, eyeMat);
   mesh.position.copy(pos);
   scene.add(mesh);
-  if (packs.skeleton) wear(mesh, packs.skeleton, 0.48, pos.y);
   const id = nextId++;
   wisps.push({ id, alive: true, pos, mesh, mat, lit: 0, angle });
   spawnMarks.push({ id, kind: "wisp", wave, angle: angle * 180 / Math.PI, center: waveDirection(wave) * 180 / Math.PI, arc: LEVEL.waveArcDeg, x, z });
@@ -940,6 +944,7 @@ function trySpiritHit(s) {
     const away = Math.atan2(s.pos.x - knightPos.x, s.pos.z - knightPos.z);
     s.vx = Math.sin(away) * (LEVEL.spiritPushback * 6.5); s.vz = Math.cos(away) * (LEVEL.spiritPushback * 6.5);
     s.windup = 0; s.swing = 0; s.blocked = true; s.arc.visible = false; s.rim.visible = false;
+    s.hitFlash = 0.16; s.skin.play("hit");
     return;
   }
   const before = knightHp.hp;
@@ -947,14 +952,16 @@ function trySpiritHit(s) {
   if (knightHp.hp < before) spark(knightPos.x, 1.05, knightPos.z);
 }
 function spawnSpirits() {
-  for (let i = spirits.length - 1; i >= 0; i--) { if (!spirits[i].boss) { scene.remove(spirits[i].mesh); spirits.splice(i, 1); } }
+  for (let i = spirits.length - 1; i >= 0; i--) { if (!spirits[i].boss) { drop(spirits[i]); spirits.splice(i, 1); } }
   const count = Math.max(0, LEVEL.meleePerWave), weapons = LEVEL.meleeWeapons, origin = familyCenter();
   for (let i = 0; i < count; i++) {
     const weapon = weapons[(i + wave - 1) % weapons.length];
     const angle = spawnAngle(i, count), x = origin.x + Math.sin(angle) * 6.2, z = origin.z + Math.cos(angle) * 6.2;
     const mat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 0.45 });
-    const mesh = new THREE.Mesh(wispGeo, mat);
-    mesh.scale.set(0.86, 1.42, 0.86);
+    const mesh = new THREE.Group();
+    const body = new THREE.Mesh(wispGeo, mat);
+    body.scale.set(0.86, 1.42, 0.86);
+    mesh.add(body);
     addShadowDisc(mesh, 0.48, -0.75);
     const arc = new THREE.Mesh(new THREE.TorusGeometry(Math.max(1.2, weapon.reach), 0.08, 4, 20, 1.8), new THREE.MeshBasicMaterial({ color: 0xff4455, transparent: true, opacity: 0.85 }));
     arc.rotation.x = Math.PI / 2; arc.position.set(0, -0.73, 0.2); arc.visible = false; arc.userData.keep = true;
@@ -962,23 +969,22 @@ function spawnSpirits() {
     const rim = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.048, 6, 20), rimMat);
     rim.rotation.x = Math.PI / 2; rim.position.y = -0.73; rim.visible = false; rim.userData.keep = true;
     mesh.add(arc, rim);
-    const maxHits = weapon.kind === "sword" ? SWORD_HITS : 1;
     const pips = new THREE.Group();
-    if (weapon.kind === "sword") {
-      for (let n = 0; n < maxHits; n++) {
-        const pip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), new THREE.MeshBasicMaterial({ color: 0xf2d48a }));
-        pip.position.set((n - (maxHits - 1) / 2) * 0.14, 1.15, 0.1);
-        pips.add(pip);
-      }
-      pips.userData.keep = true; mesh.add(pips);
+    for (let n = 0; n < SWORD_HITS; n++) {
+      const pip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), new THREE.MeshBasicMaterial({ color: 0xf2d48a }));
+      pip.position.set((n - (SWORD_HITS - 1) / 2) * 0.14, 1.15, 0.1);
+      pips.add(pip);
     }
+    mesh.add(pips);
     const pos = new THREE.Vector3(x, 0.78, z);
     mesh.position.copy(pos);
     const facing = Math.atan2(knightPos.x - x, knightPos.z - z);
     mesh.rotation.y = facing;
-    scene.add(mesh);
-    if (packs.skeleton) wear(mesh, packs.skeleton, 0.64, pos.y);
-    spirits.push({ id: nextId++, kind: weapon.kind, reach: weapon.reach, alive: true, pos, vx: 0, vz: 0, mesh, mat, arc, rim, rimMat, facing, windup: 0, swing: 0, stagger: 0, struck: false, hits: maxHits, pips });
+    const skin = mountEnemy(THREE, MELEE_SKINS[weapon.kind]);
+    skin.model.position.set(x, 0, z);
+    skin.model.rotation.y = facing;
+    scene.add(mesh, skin.model);
+    spirits.push({ id: nextId++, kind: weapon.kind, reach: weapon.reach, alive: true, pos, vx: 0, vz: 0, mesh, body, skin, mat, arc, rim, rimMat, facing, windup: 0, swing: 0, stagger: 0, struck: false, hits: SWORD_HITS, pips, hitFlash: 0, walking: false });
   }
 }
 function moveSpirits(dt) {
@@ -987,13 +993,12 @@ function moveSpirits(dt) {
     if (!s.alive) continue;
     s.pos.x += s.vx * dt; s.pos.z += s.vz * dt;
     s.vx *= drag; s.vz *= drag;
-    if (s.stagger > 0) { s.stagger -= dt; s.mesh.position.copy(s.pos); s.mesh.rotation.y = s.facing; act(s.mesh.userData.actor, "Hit_A", dt); continue; }
+    if (s.stagger > 0) { s.stagger -= dt; s.walking = false; s.mesh.position.copy(s.pos); s.mesh.rotation.y = s.facing; continue; }
     const dx = knightPos.x - s.pos.x, dz = knightPos.z - s.pos.z, dist = Math.hypot(dx, dz) || 1;
     const busy = s.windup > 0 || s.swing > 0;
-    if (!busy) s.facing = Math.atan2(dx, dz);
+    if (!busy) s.facing += angDiff(Math.atan2(dx, dz), s.facing) * (1 - Math.exp(-dt * TURN_RATE));
     s.mesh.rotation.y = s.facing;
-    const walking = !busy && dist > s.reach * 0.92;
-    act(s.mesh.userData.actor, s.swing > 0 ? "1H_Melee_Attack_Slice_Horizontal" : s.windup > 0 ? "Taunt" : walking ? "Walking_D_Skeletons" : "Idle_Combat", dt);
+    const walking = s.walking = !busy && dist > s.reach * 0.92;
     if (walking) { s.pos.x += (dx / dist) * speed * dt; s.pos.z += (dz / dist) * speed * dt; }
     else if (!busy) { s.windup = LEVEL.meleeWindupSec; s.struck = false; }
     if (s.windup > 0) {
@@ -1004,11 +1009,12 @@ function moveSpirits(dt) {
     if (s.swing > 0) {
       const prev = s.swing; s.swing -= dt; s.arc.visible = true;
       const mid = SWING_DUR * 0.45;
-      if (!s.struck && prev > mid && s.swing <= mid) { s.struck = true; trySpiritHit(s); }
+      if (!s.struck && prev > mid && s.swing <= mid) { s.struck = true; s.skin.scrub("attack", s.skin.strike, true); trySpiritHit(s); }
       if (s.swing <= 0) { s.swing = 0; s.stagger = s.blocked ? LEVEL.spiritStaggerSec : 0.55; s.blocked = false; s.arc.visible = false; s.rim.visible = false; }
     } else if (s.windup <= 0) { s.arc.visible = false; s.rim.visible = false; }
     s.mesh.position.copy(s.pos);
   }
+  for (const s of spirits) poseSkin(s, dt);
   reap(spirits, dt);
   stepParticles(dt);
 }
@@ -1036,8 +1042,9 @@ function releaseArrow() {
   if (entry && entry.release == null) entry.release = elapsed;
   const origin = attackOrigin.clone(), aim = new THREE.Vector3(shot.aim.x, shot.aim.y, shot.aim.z).sub(origin);
   if (aim.length() < 0.2) return;
+  archerSkin.play("release");
   const vel = aim.normalize().multiplyScalar(duration <= 12 ? 2.1 : 2.6);
-  const mesh = new THREE.Mesh(arrowGeo, arrowMat);
+  const mesh = mountArrow(THREE, new THREE.Mesh(arrowGeo, arrowMat));
   mesh.position.copy(origin); scene.add(mesh);
   arrows.push({ id: nextId++, pos: origin.clone(), vel, mesh, target: shot.target });
   arrowsFired += 1; shotIn = duration <= 12 ? 4.8 : 6.5;
@@ -1083,11 +1090,11 @@ function moveWisps(dt) {
       w.pos.x += (tx / dist) * speed * dt; w.pos.z += (tz / dist) * speed * dt;
       if (near.gap < 0.15) { w.alive = false; familyScare = 1; hurt(8); }
     }
-    w.mesh.position.copy(w.pos); w.mesh.lookAt(knightPos.x, w.pos.y, knightPos.z);
-    act(w.mesh.userData.actor, "Walking_D_Skeletons", dt);
+    w.mesh.position.copy(w.pos);
+    stepWispRig(w.mesh, elapsed, w.id, near.guard.x, near.guard.z);
     w.lit = litAmount(w.pos);
   }
-  reap(wisps, dt);
+  sinkDead(wisps, dt, scene, fxSys);
 }
 function moveArrows(dt) {
   for (let i = arrows.length - 1; i >= 0; i--) {
@@ -1145,9 +1152,15 @@ function idleWorld(dt, now) {
   stepSea(t, open, dt);
   const half = laneHalf();
   knightPos.x = Math.max(-half + 0.55, Math.min(half - 0.55, knightPos.x));
-  act(archer.userData.actor, !archerUp ? "Death_A" : windup ? "Spellcast_Shoot" : "Idle", dt);
   const home = familyCenter();
   archer.lookAt(home.x, 1.15, home.z);
+  archerMat.visible = !archerSkin.ready;
+  bow.visible = !archerSkin.ready && archer.visible;
+  archerSkin.model.visible = (archerUp || archerSkin.role === "defeat") && screen === "fight";
+  archerSkin.model.position.set(archer.position.x, 0, archer.position.z);
+  archerSkin.model.rotation.y = Math.atan2(home.x - archer.position.x, home.z - archer.position.z);
+  archerSkin.play(windup ? "draw" : "idle", 0.15);
+  archerSkin.tick(dt);
 }
 
 function setWorldVisible(on) {
@@ -1155,9 +1168,10 @@ function setWorldVisible(on) {
   for (const r of shoreRocks) r.visible = on;
   for (const d of spray) d.visible = on;
   archer.visible = on && screen === "fight";
+  archerSkin.model.visible = archer.visible && archerUp;
   bow.visible = false;
   arena.visible = !on;
-  fearMesh.visible = !on;
+  fearMesh.visible = fearSkin.model.visible = !on;
 }
 function hideFearMarks() { sweepMark.visible = false; ringMark.visible = false; lungeMark.visible = false; }
 function showFearMark() {
@@ -1166,6 +1180,26 @@ function showFearMark() {
   if (n === "sweep") sweepMark.visible = true;
   else if (n === "ring") ringMark.visible = true;
   else lungeMark.visible = true;
+}
+function poseFear(role, name, phase, dt) {
+  const skin = fearSkin;
+  fearFigure.visible = !skin.ready;
+  skin.model.position.set(fear.pos.x, 0, fear.pos.z);
+  skin.model.rotation.y += angDiff(fear.facing, skin.model.rotation.y) * (1 - Math.exp(-dt * TURN_RATE));
+  const swing = name === "ring" ? "slam" : "attack";
+  const peak = swing === "slam" ? SLAM_PEAK : skin.strike;
+  if (screen === "bossintro") skin.play("roar");
+  else if (role === swing) {
+    const left = phase === "telegraph" ? fear.timer + (name === "lunge" ? 0.32 : 0.28) : Math.max(fear.timer, 0);
+    if (left > peak) skin.play("roar");
+    else skin.scrub(swing, peak - left);
+    fear.swung = false;
+  } else {
+    if (phase === "punish" && !fear.swung) { fear.swung = true; skin.scrub(swing, peak, true); }
+    skin.play(role);
+  }
+  skin.flash(fear.hitFlash / 0.25);
+  skin.tick(dt);
 }
 function stepFearVisual(name, phase, dt, t) {
   const pos = fearCloak.geometry.attributes.position, base = fearCloak.userData.base;
@@ -1182,11 +1216,10 @@ function stepFearVisual(name, phase, dt, t) {
   fearCloakMat.emissiveIntensity = fear.hitFlash > 0 ? 1.8 : phase === "telegraph" ? 0.95 : 0.55;
   if (fear.hitFlash > 0) fear.hitFlash = Math.max(0, fear.hitFlash - dt);
 
-  const clip = fear.hitFlash > 0.08 ? "Hit_B"
-    : phase === "telegraph" ? (name === "ring" ? "Spellcast_Raise" : "Taunt")
-    : phase === "act" ? (name === "sweep" ? "2H_Melee_Attack_Slice" : name === "lunge" ? "1H_Melee_Attack_Jump_Chop" : "2H_Melee_Attack_Spin")
-    : phase === "punish" ? "Hit_A" : "Walking_D_Skeletons";
-  act(fearFigure.userData.actor, clip, dt);
+  const role = fear.hitFlash > 0.08 ? "hit"
+    : phase === "telegraph" || phase === "act" ? (name === "ring" ? "slam" : "attack")
+    : phase === "punish" ? "idle" : "move";
+  poseFear(role, name, phase, dt);
 
   const u = phase === "act" ? 1 - Math.max(fear.timer, 0) / (name === "lunge" ? 0.32 : 0.28) : 0;
   if (name === "sweep" && phase === "telegraph") { fearBlade.rotation.set(0.3, -1.35, -0.7); fearFigure.rotation.x = -0.12; }
@@ -1208,7 +1241,7 @@ function stepFearVisual(name, phase, dt, t) {
 
 function openBossIntro() {
   clearWindup();
-  [wisps, spirits, arrows].forEach((l) => { l.forEach((o) => scene.remove(o.mesh)); l.length = 0; });
+  [wisps, spirits, arrows].forEach((l) => { l.forEach(drop); l.length = 0; });
   setWorldVisible(false);
   knightPos.set(0, 0, -2.6); yaw = 0; camYaw = 0; camX = 0; camZ = -13.2;
   Object.assign(fear, { hp: fear.max, phase: "move", pattern: 0, timer: 0.7, vx: 0, vz: 0, resolved: false, bonusPunish: false, shock: 0, hitFlash: 0 });
@@ -1235,7 +1268,7 @@ function winBoss() {
   inBoss = false; pub.boss = "won";
   pub.win = { hp: knightHp.hp, wavesCleared: 3, progress: 100, boss: true };
   fearBar.root.hidden = true; bossCard.hidden = true; hideFearMarks();
-  spark(fear.pos.x, 1.5, fear.pos.z, 0xd8a8ff);
+  spark(fear.pos.x, 1.5, fear.pos.z, 0xff3a24);
   setWorldVisible(true);
   screen = "victory"; cine.style.display = ""; cineT = 0; skipBtn.hidden = true;
   document.body.className = "cine"; clearInputs(); endEl.hidden = true;
@@ -1256,7 +1289,7 @@ function resolveFearHit() {
   } else if (dist < 3.5) hurtKnight(16);
 }
 function landOnFear() {
-  if (fear.phase !== "punish" || fear.hp <= 0) { spark(fear.pos.x, 1.3, fear.pos.z, 0x9988bb); return; }
+  if (fear.phase !== "punish" || fear.hp <= 0) { spark(fear.pos.x, 1.3, fear.pos.z, 0x8a0c0c); return; }
   if (!arcHitsBody(knightPos.x, knightPos.z, yaw, fear.pos.x, fear.pos.z, REACH, 1.0, 1.05)) return;
   fear.hp -= 1; fear.hitFlash = 0.25; landHit();
   fearBar.set((fear.hp / fear.max) * 100);
@@ -1346,7 +1379,7 @@ function resetRound() {
   inBoss = false; setWorldVisible(true);
   fearBar.root.hidden = true; familiesBar.root.hidden = false; homeBar.root.hidden = false;
   bossCard.hidden = true; cine.style.display = ""; hideFearMarks();
-  [wisps, spirits, particles, arrows].forEach((l) => { l.forEach((o) => scene.remove(o.mesh)); l.length = 0; });
+  [wisps, spirits, particles, arrows].forEach((l) => { l.forEach(drop); l.length = 0; });
   swings.length = 0; spawnMarks.length = 0; windupLog.length = 0; archerLog.length = 0; arrowLog.length = 0;
   seed = 7; elapsed = 0; hp = 100; progress = 0; yaw = 0; camYaw = 0; velX = 0; velZ = 0;
   wave = 1; waveElapsed = 0; breathLeft = 0; spawned = 0; wavesCleared = 0; shotIn = 2.4;
@@ -1595,7 +1628,7 @@ async function dressSea() {
     if (o.userData?.horse) { o.userData.horse.rotation.y = 0; hideMeshes(o.userData.horse); }
     if (o.userData?.driver) { o.userData.driver.scale.set(1, 1, 1); o.userData.driver.position.y = 0.45; hideMeshes(o.userData.driver); }
   });
-  const keys = ["mage", "rogue", "hood", "barbarian", "horse", "skeleton", "skeleton-mage", "rockA", "rockC", "rockE", "wall", "pillar", "column", "torch", "rubble"];
+  const keys = ["mage", "rogue", "hood", "barbarian", "horse", "rockA", "rockC", "rockE", "wall", "pillar", "column", "torch", "rubble"];
   const gltf = {};
   await Promise.all(keys.map(async (k) => { gltf[k] = await loadGltf(PACK[k]); }));
 
@@ -1608,21 +1641,6 @@ async function dressSea() {
     if (u.userData.horse) { const a = createActor(THREE, gltf.horse, { scale: 1.7, yaw: Math.PI / 2 }); u.userData.horse.add(a.model); u.userData.horse.userData.actor = a; }
     if (u.userData.driver) { const a = createActor(THREE, gltf[drivers[i]], { scale: 0.42, y: 0.02 }); u.userData.driver.add(a.model); u.userData.driver.userData.actor = a; }
   });
-
-  packs.skeleton = gltf.skeleton;
-  wear(archer, gltf["skeleton-mage"], 0.68, 1.15);
-  for (const s of spirits) wear(s.mesh, gltf.skeleton, 0.64, s.pos.y);
-  for (const w of wisps) wear(w.mesh, gltf.skeleton, 0.48, w.pos.y);
-
-  const fearActor = createActor(THREE, gltf.skeleton, { scale: 1.38, y: 0.05 });
-  fearActor.model.traverse((o) => {
-    if (!o.isMesh || !o.material || Array.isArray(o.material)) return;
-    o.material = o.material.clone();
-    o.material.color.setHex(0x1e1428);
-    if (o.material.emissive) { o.material.emissive = new THREE.Color(0x522682); o.material.emissiveIntensity = 0.65; }
-  });
-  fearFigure.add(fearActor.model);
-  fearFigure.userData.actor = fearActor;
 
   [[-2.4, 8.6, "rockA", 5], [2.5, 10.6, "rockC", 6], [-1.5, 13.8, "rockE", 4.5], [1.9, 7.0, "rockA", 4]].forEach(([x, z, k, sc]) => {
     const r = gltf[k].scene.clone(true); r.position.set(x, 0, z); r.scale.setScalar(sc);
