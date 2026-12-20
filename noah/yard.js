@@ -542,11 +542,11 @@ export function createYard(THREE, scene) {
       const n = 12;
       for (let k = n; k >= 0; k--) {
         const h = hullAt(s, k / n);
-        pts.push([h.x, h.y, -(h.w - 0.02)]);
+        pts.push([h.x, h.y, -(h.w - 0.07)]);
       }
       for (let k = 1; k <= n; k++) {
         const h = hullAt(s, k / n);
-        pts.push([h.x, h.y, h.w - 0.02]);
+        pts.push([h.x, h.y, h.w - 0.07]);
       }
       if (over) {
         const a = hullAt(s, 1);
@@ -914,19 +914,38 @@ export function createYard(THREE, scene) {
     },
     tree(g, w, kind) {
       const olive = kind === "olive";
-      const h = olive ? 1.6 : 2.6;
-      const trunk = mesh(THREE, poleGeo(THREE, w * 0.55, w, h, 9, 2, rand), mats.grey, g, 0, h / 2, 0, 0, 0, olive ? 0.08 : 0);
-      trunk.castShadow = true;
-      const mat = olive ? mats.olive : mats.cedar;
-      const pads = olive ? [[0, h + 0.55, 0, 1.3], [0.7, h + 0.2, 0.3, 0.9], [-0.6, h + 0.3, -0.2, 0.95], [0.1, h + 1.1, -0.1, 0.8]]
-        : [[0, h - 0.3, 0, 2.1], [0, h + 0.55, 0, 1.75], [0, h + 1.35, 0, 1.35], [0, h + 2.05, 0, 0.9], [0, h + 2.6, 0, 0.5]];
-      for (const [x, y, z, r] of pads) {
-        const geo = lumpy(THREE, new THREE.IcosahedronGeometry(1, 2), 0.42, Math.floor(rand() * 999));
-        const uv = geo.attributes.uv;
-        for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 4, uv.getY(i) * 2);
-        const pad = mesh(THREE, geo, mat, g, x, y, z, 0, rand() * 3, 0);
-        pad.scale.set(r, olive ? r * 0.62 : r * 0.38, r * (0.85 + rand() * 0.2));
+      const h = olive ? 1.5 : 4.2;
+      const up = new THREE.Vector3(0, 1, 0);
+      const limb = (from, dir, len, r0, r1) => {
+        const m = mesh(THREE, poleGeo(THREE, r1, r0, len, 8, 2, rand), mats.grey, g, from.x + dir.x * len / 2, from.y + dir.y * len / 2, from.z + dir.z * len / 2);
+        m.quaternion.setFromUnitVectors(up, dir);
+        return from.clone().addScaledVector(dir, len);
+      };
+      const clump = (c, r, flat) => {
+        for (let i = 0; i < 4; i++) {
+          const geo = lumpy(THREE, new THREE.SphereGeometry(1, 16, 11), 0.36, Math.floor(rand() * 999));
+          const uv = geo.attributes.uv;
+          for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * 3, uv.getY(k) * 2);
+          const s = r * (0.55 + rand() * 0.35);
+          const a = rand() * TAU;
+          const blob = mesh(THREE, geo, olive ? mats.olive : mats.cedar, g, c.x + Math.cos(a) * r * 0.55, c.y + (rand() - 0.3) * r * flat, c.z + Math.sin(a) * r * 0.55, 0, rand() * 3, 0);
+          blob.scale.set(s, s * flat, s * (0.85 + rand() * 0.3));
+        }
+      };
+      const lean = new THREE.Vector3((rand() - 0.5) * 0.16, 1, (rand() - 0.5) * 0.16).normalize();
+      const top = limb(new THREE.Vector3(), lean, h, w, w * 0.45);
+      const n = olive ? 4 : 6;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * TAU + rand() * 0.7;
+        const at = olive ? h * (0.7 + rand() * 0.25) : h * (0.35 + (i / n) * 0.55);
+        const from = lean.clone().multiplyScalar(at);
+        const rise = olive ? 0.9 + rand() * 0.4 : 0.15 + rand() * 0.2;
+        const dir = new THREE.Vector3(Math.cos(a), rise, Math.sin(a)).normalize();
+        const len = (olive ? 0.9 : 1.9 - (i / n) * 1.1) * (0.8 + rand() * 0.35);
+        const tip = limb(from, dir, len, w * 0.42, w * 0.16);
+        clump(tip, olive ? 0.7 : 0.95 - (i / n) * 0.35, olive ? 0.72 : 0.48);
       }
+      clump(top, olive ? 0.85 : 0.6, olive ? 0.7 : 0.6);
       contact(g, 0, 0, w * 9, w * 9);
     },
     tower(g, w, d) {
