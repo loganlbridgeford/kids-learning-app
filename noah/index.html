@@ -145,15 +145,22 @@ import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight
 import { deferHit, landHit } from "../strike-feel.js";
 import { paintSwings } from "../slash-fx.js";
 import { mountKnightRig } from "../knight-rig.js";
-import { makePerson, makeLion as buildLion, makeElephant as buildElephant, makeGiraffe as buildGiraffe, makeSheep as buildSheep, makeBird as buildBird, stepPerson, stepQuadruped, woodMaterial, makeBarrel } from "../cast.js";
+import { makePerson, makeLion as buildLion, makeElephant as buildElephant, makeGiraffe as buildGiraffe, makeSheep as buildSheep, makeBird as buildBird, stepPerson, stepQuadruped, woodMaterial } from "../cast.js";
 import { createActor, mountEnemy, mountArrow } from "../pack.js";
 import {
-  loadPack, graft, tintActor, place, drive,   makeWispRig, stepWispRig, createFx, addSkyDome,
-  makeGroundTex, sculptTerrain, makeCampfire, stepCampfire,
-  resolveBodies, pushBox, pushCircle, sinkDead, aimRig, mixKeys, moveRig
+  loadPack, tintActor, makeWispRig, stepWispRig, createFx,
+  resolveBodies, pushBox, pushCircle, steer, sinkDead, aimRig, mixKeys, moveRig
 } from "../stage.js";
+import { createYard, SUN_DIR } from "./yard.js";
 
-const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"] });
+const LEVEL = Object.assign({}, LEVEL_DEFAULTS, {
+  arrowTargets: ["noah", "ark"],
+  cameraBack: 11.2,
+  cameraHeight: 13.6,
+  cameraLookAhead: 2.4,
+  fogDensity: 0.016,
+  cameraFar: 260
+});
 
 const view = document.getElementById("view");
 const fx = document.getElementById("fx");
@@ -223,14 +230,18 @@ const breathDur = duration <= 12 ? 0.55 : 2;
 const waveLen = (duration - breathDur * 2) / 3;
 
 const renderer = new THREE.WebGLRenderer({
-  canvas: view, antialias: false, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true
+  canvas: view, antialias: true, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true
 });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.setClearColor(0x10141c, 1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.setClearColor(0x6a5a5c, 1);
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x10141c, LEVEL.fogNear, LEVEL.fogFar);
-const camera = new THREE.PerspectiveCamera(68, 1, 0.1, LEVEL.cameraFar);
+scene.fog = new THREE.FogExp2(0x9a7f74, LEVEL.fogDensity);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.3, LEVEL.cameraFar);
 
 const knightPos = new THREE.Vector3(0, 0, -3.3);
 const knight = new THREE.Group();
@@ -248,80 +259,12 @@ const strikeBuffer = createStrikeBuffer(() => {
   deferHit(swordSlash);
 });
 
-const wood = woodMaterial(THREE, 0x8d5a32, 1.5);
 const woodDark = woodMaterial(THREE, 0x56351c, 1.2);
-const plankMat = woodMaterial(THREE, 0xb87a38, 2.2);
-const roofMat = woodMaterial(THREE, 0x6b4122, 1.8);
-const arkWinMat = new THREE.MeshBasicMaterial({ color: 0xffd27c });
 const ark = new THREE.Group();
 scene.add(ark);
 ark.position.set(0, 0, 2.35);
-function box(parent, w, h, d, x, y, z, mat) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-  m.position.set(x, y, z);
-  parent.add(m);
-  return m;
-}
-// Monumental timber gopher-wood Ark hull, ribs, planked cabin, roof, and boarding ramp
-box(ark, 7.6, 0.34, 2.25, 0, 0.22, 0, woodDark);
-box(ark, 7.9, 0.95, 2.4, 0, 0.82, 0, wood);
-// Sloped bow & stern prows
-const prowGeo = new THREE.BoxGeometry(1.35, 1.05, 1.95);
-const bowProw = new THREE.Mesh(prowGeo, wood);
-bowProw.position.set(4.15, 0.92, 0);
-bowProw.rotation.z = 0.36;
-const sternProw = new THREE.Mesh(prowGeo, wood);
-sternProw.position.set(-4.15, 0.92, 0);
-sternProw.rotation.z = -0.36;
-ark.add(bowProw, sternProw);
-// Vertical timber ribs & upper cabin deck
-for (let i = 0; i < 9; i++) {
-  const x = -3.4 + i * 0.85;
-  box(ark, 0.14, 2.15, 0.14, x, 1.3, -1.2, woodDark);
-  box(ark, 0.14, 2.15, 0.14, x, 1.3, 1.2, woodDark);
-  if (i % 2 === 0 && i < 8) {
-    box(ark, 0.82, 0.16, 0.08, x + 0.42, 1.5, -1.24, plankMat);
-    box(ark, 0.82, 0.16, 0.08, x + 0.42, 1.85, -1.24, plankMat);
-  }
-}
-// Upper cabin house & pitched timber roof
-box(ark, 5.4, 1.25, 1.88, 0, 1.95, 0, plankMat);
-const roofL = new THREE.Mesh(new THREE.BoxGeometry(5.9, 0.16, 1.38), roofMat);
-roofL.position.set(0, 2.74, -0.52);
-roofL.rotation.x = 0.36;
-const roofR = new THREE.Mesh(new THREE.BoxGeometry(5.9, 0.16, 1.38), roofMat);
-roofR.position.set(0, 2.74, 0.52);
-roofR.rotation.x = -0.36;
-ark.add(roofL, roofR);
-box(ark, 5.95, 0.18, 0.18, 0, 2.98, 0, woodDark);
-for (const wx of [-1.7, 0, 1.7]) {
-  box(ark, 0.68, 0.48, 0.12, wx, 2.02, -0.95, woodDark);
-  box(ark, 0.52, 0.34, 0.1, wx, 2.02, -0.98, arkWinMat);
-}
-// Wide timber loading ramp extending out toward the animals
-const ramp = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.12, 2.1), plankMat);
-ramp.position.set(-0.35, 0.42, -2.05);
-ramp.rotation.x = 0.34;
-ark.add(ramp);
-// Door frame & warm shipyard work lantern
-box(ark, 1.35, 1.35, 0.14, -0.35, 1.15, -1.22, woodDark);
-const lamp = new THREE.PointLight(0xffc98a, 14, 16, 1.8);
-lamp.position.set(-0.35, 2.32, -1.42);
-ark.add(lamp);
-const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffe4a0 }));
-bulb.position.copy(lamp.position);
-ark.add(bulb);
-const rope = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.05, 8, 14), woodDark);
-rope.rotation.x = Math.PI / 2;
-rope.position.set(1.85, 1.34, -0.65);
-ark.add(rope);
-const barrel = makeBarrel(THREE);
-barrel.position.set(-2.55, 1.3, -0.55);
-ark.add(barrel);
-const barrel2 = makeBarrel(THREE);
-barrel2.position.set(-1.95, 1.3, -0.82);
-barrel2.rotation.y = 0.4;
-ark.add(barrel2);
+const yard = createYard(THREE, scene);
+yard.buildArk(ark);
 
 const noah = makePerson(THREE, { robe: 0xc4a574, hair: 0xf2f0ea, beard: true, skin: 0xe0b090, sash: 0x6a2e24 });
 scene.add(noah);
@@ -378,14 +321,63 @@ for (const a of animals) {
   if (a.kind !== "bird") solid(a.hx, a.hz, a.kind === "elephant" ? 0.85 : 0.62);
 }
 const fxSys = createFx(THREE, scene);
-const skyDome = addSkyDome(THREE, scene, { top: "#0b1628", mid: "#1b2e46", horizon: "#364642", moonColor: 0xf4ecd2, moonX: -22, moonY: 32, moonZ: 44 });
-const campfires = [];
-for (const [fx, fz] of [[-4.8, -1.6], [4.9, -1.4]]) {
-  const cf = makeCampfire(THREE, fx, fz);
-  scene.add(cf);
-  campfires.push(cf);
-  solid(fx, fz, 0.6);
+const arkBox = { minX: -4.15, maxX: 4.25, minZ: 1.22, maxZ: 3.45 };
+const rampBox = { minX: -3.2, maxX: -0.75, minZ: 0.92, maxZ: 1.22 };
+const BODY = 0.3;
+const WISP_PAD = 0.3;
+// Each row builds the prop and its collider: r = circle about (x, z), box = local half-extents, posts = local circles.
+const YARD = [
+  { kind: "tower", x: -3.2, z: 4.3, w: 1.4, d: 1.0, box: [0.84, 0.56] },
+  { kind: "tower", x: 2.5, z: 4.3, w: 1.4, d: 1.0, box: [0.84, 0.56] },
+  { kind: "walkway", x: -0.35, z: 4.3, w: 4.3, d: 0.8, posts: [[-0.86, 0.4, 0.1], [0.86, 0.4, 0.1]] },
+  { kind: "crane", x: 4.9, z: 5.0, r: 0.16 },
+  { kind: "pitchfire", x: 4.9, z: -1.4, r: 0.72 },
+  { kind: "barrels", x: 6.1, z: -0.3, r: 0.72 },
+  { kind: "lumber", x: -6.6, z: -0.45, w: 2.6, d: 0.9, box: [1.4, 0.48] },
+  { kind: "sawhorses", x: -4.4, z: -2.3, w: 1.6, box: [0.96, 0.4] },
+  { kind: "bench", x: 6.6, z: -3.2, w: 1.6, d: 0.6, box: [0.82, 0.32] },
+  { kind: "bench", x: -6.8, z: -3.9, yaw: Math.PI, w: 1.6, d: 0.6, box: [0.82, 0.32] },
+  { kind: "rope", x: -4.9, z: 0.9, r: 0.3 },
+  { kind: "rope", x: 2.2, z: 0.62, r: 0.3 },
+  { kind: "post", x: -2.9, z: -0.9, r: 0.16 },
+  { kind: "post", x: 3.0, z: -0.2, yaw: Math.PI, r: 0.16 },
+  { kind: "boulder", x: -7.8, z: 2.8, w: 0.85, r: 0.85 },
+  { kind: "boulder", x: 7.0, z: 3.6, w: 0.85, r: 0.85 },
+  { kind: "boulder", x: -5.9, z: -5.6, w: 0.6, r: 0.6 },
+  { kind: "boulder", x: 8.2, z: -4.6, w: 0.7, r: 0.7 },
+  { kind: "stump", x: 2.9, z: -5.2, w: 0.3, r: 0.34 },
+  { kind: "stump", x: -2.6, z: -6.4, w: 0.34, r: 0.38 },
+  { kind: "logs", x: 7.8, z: 1.3, yaw: Math.PI / 2, w: 2.2, d: 1.0, box: [1.12, 0.5] },
+  { kind: "tree", x: -9.6, z: -2.4, w: 0.42, extra: "cedar", r: 0.45 },
+  { kind: "tree", x: 9.8, z: -0.9, w: 0.34, extra: "olive", r: 0.38 },
+  { kind: "tree", x: -10.5, z: 4.6, w: 0.44, extra: "cedar", r: 0.47 },
+  { kind: "tree", x: 10.2, z: 5.6, w: 0.44, extra: "cedar", r: 0.47 },
+  { kind: "tree", x: -6.8, z: 9.2, w: 0.36, extra: "olive", r: 0.4 },
+  { kind: "tree", x: 1.2, z: 10.8, w: 0.46, extra: "cedar", r: 0.5 },
+  { kind: "tree", x: 6.5, z: 9.5, w: 0.34, extra: "olive", r: 0.38 },
+  { kind: "tree", x: -8.5, z: -9.0, w: 0.42, extra: "cedar", r: 0.45 },
+  { kind: "tree", x: 8.0, z: -10.0, w: 0.36, extra: "olive", r: 0.4 }
+];
+const yardSolids = [];
+const yardBoxes = [rampBox];
+for (const row of YARD) {
+  const turn = row.yaw || 0;
+  yard.prop(row.kind, row.x, row.z, turn, row.w, row.d, row.extra);
+  const c = Math.cos(turn);
+  const sn = Math.sin(turn);
+  if (row.r) yardSolids.push({ x: row.x, z: row.z, r: row.r + BODY });
+  for (const [px, pz, pr] of row.posts || []) yardSolids.push({ x: row.x + px * c + pz * sn, z: row.z - px * sn + pz * c, r: pr + BODY });
+  if (row.box) {
+    const hx = Math.abs(row.box[0] * c) + Math.abs(row.box[1] * sn) + BODY;
+    const hz = Math.abs(row.box[0] * sn) + Math.abs(row.box[1] * c) + BODY;
+    yardBoxes.push({ minX: row.x - hx, maxX: row.x + hx, minZ: row.z - hz, maxZ: row.z + hz });
+  }
 }
+for (const body of yardSolids) solid(body.x, body.z, body.r);
+const boxes = [arkBox, ...yardBoxes];
+yard.finish(ark, (x, z, r) =>
+  solids.some((b) => Math.hypot(x - b.x, z - b.z) < b.r - BODY + r) ||
+  boxes.some((b) => x > b.minX + BODY - r && x < b.maxX - BODY + r && z > b.minZ + BODY - r && z < b.maxZ - BODY + r));
 // Victory 3D floodwater, falling rain streaks, white dove with olive leaf, and 7-band rainbow arc
 const floodWater = new THREE.Mesh(
   new THREE.CircleGeometry(56, 48),
@@ -445,27 +437,71 @@ rainbow.position.set(0, 0.4, 14.5);
 rainbow.visible = false;
 scene.add(rainbow);
 
-const ground = sculptTerrain(THREE, 58, makeGroundTex(THREE, "#4d6b38", "#5b7d42", "#415c30", false), 1.35);
-scene.add(ground);
-scene.fog = new THREE.Fog(0x141d24, 22, 54);
-const grass = matteGrass();
-for (let i = 0; i < 28; i++) {
-  const a = (i / 28) * Math.PI * 2;
-  const r = 7.4 + (i % 4) * 0.75;
-  const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.42 + (i % 3) * 0.12, 5), grass);
-  tuft.position.set(Math.cos(a) * r, 0.18, Math.sin(a) * r);
-  tuft.rotation.z = (i % 2 === 0 ? 0.2 : -0.15);
-  scene.add(tuft);
-}
-function matteGrass() {
-  return new THREE.MeshStandardMaterial({ color: 0x3d6a32, roughness: 0.9 });
-}
-const hemi = new THREE.HemisphereLight(0x9cb4d6, 0x2c3b20, 0.88);
+const hemi = new THREE.HemisphereLight(0x9cb4e8, 0x6f4a2a, 0.88);
 scene.add(hemi);
-scene.add(new THREE.AmbientLight(0x283440, 0.36));
-const moon = new THREE.DirectionalLight(0xd8e4f5, 0.74);
-moon.position.set(-7, 13, -5);
-scene.add(moon);
+const sun = new THREE.DirectionalLight(0xffddb0, 2.1);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.camera.left = -12;
+sun.shadow.camera.right = 12;
+sun.shadow.camera.top = 12;
+sun.shadow.camera.bottom = -12;
+sun.shadow.camera.near = 1;
+sun.shadow.camera.far = 60;
+sun.shadow.bias = -0.0005;
+sun.shadow.normalBias = 0.025;
+sun.shadow.radius = 4;
+scene.add(sun, sun.target);
+const rim = new THREE.DirectionalLight(0x7fa0ff, 0.6);
+rim.position.set(-14, 9, 16);
+scene.add(rim);
+const MOODS = {
+  dusk: { top: "#2c3a6a", mid: "#9a6a78", horizon: "#f0a868", ground: "#5a4438", cloudLit: "#ffc890", cloudDark: "#3c3448", sunColor: "#ffc27a", sun: 1, storm: 0, fog: 0x9a7f74, hemi: 0.88, key: 2.1, keyColor: 0xffddb0 },
+  gather: { top: "#1e2440", mid: "#4e4658", horizon: "#9a7462", ground: "#3a3030", cloudLit: "#c89a80", cloudDark: "#282434", sunColor: "#e0a070", sun: 0.45, storm: 0.6, fog: 0x5e5458, hemi: 0.8, key: 1.2, keyColor: 0xe8c0a0 },
+  storm: { top: "#141a28", mid: "#2a3242", horizon: "#4c5662", ground: "#24282e", cloudLit: "#6a7484", cloudDark: "#1a1e28", sunColor: "#8090a0", sun: 0, storm: 1, fog: 0x3a424c, hemi: 0.72, key: 0.5, keyColor: 0xb0c0d8 },
+  clearing: { top: "#3a6aa0", mid: "#86a8c8", horizon: "#e8d8b8", ground: "#4c5a5c", cloudLit: "#fff0d8", cloudDark: "#7a8494", sunColor: "#fff0c0", sun: 0.8, storm: 0.25, fog: 0x9eb0bc, hemi: 1.0, key: 1.8, keyColor: 0xfff0d0 },
+  rainbow: { top: "#3d7ec2", mid: "#8ec4e6", horizon: "#f2ecc2", ground: "#56685c", cloudLit: "#ffffff", cloudDark: "#a0aab8", sunColor: "#fff6d0", sun: 1, storm: 0, fog: 0xb8cad4, hemi: 1.12, key: 2.0, keyColor: 0xfff4dc }
+};
+function setMood(name) {
+  const m = MOODS[name];
+  yard.sky.set(m);
+  scene.fog.color.setHex(m.fog);
+  renderer.setClearColor(m.fog, 1);
+  hemi.intensity = m.hemi;
+  sun.intensity = m.key;
+  sun.color.setHex(m.keyColor);
+}
+setMood("dusk");
+const castCheck = { at: -1 };
+function castShadows(t) {
+  if (t - castCheck.at < 0.5) return;
+  castCheck.at = t;
+  scene.traverse((obj) => {
+    if (!obj.isMesh && !obj.isSkinnedMesh) return;
+    if (obj.userData.shadowSet) return;
+    let p = obj;
+    while (p && p !== scene && p !== yard.root && p !== ark) p = p.parent;
+    if (p === yard.root || p === ark) return;
+    obj.userData.shadowSet = true;
+    if (obj.material && obj.material.transparent) return;
+    obj.castShadow = true;
+  });
+}
+function aimSun(cx, cz) {
+  sun.target.position.set(cx, 0, cz);
+  sun.position.set(cx + SUN_DIR.x * 30, SUN_DIR.y * 30, cz + SUN_DIR.z * 30);
+}
+const feetList = [];
+function placeFeet() {
+  feetList.length = 0;
+  if (knight.visible) feetList.push({ x: knightPos.x, z: knightPos.z, r: 0.55 });
+  if (noah.visible) feetList.push({ x: noah.position.x, z: noah.position.z, r: 0.5 });
+  for (const a of animals) if (a.group.visible) feetList.push({ x: a.group.position.x, z: a.group.position.z, r: a.kind === "elephant" ? 1.0 : a.kind === "bird" ? 0.22 : 0.62, k: a.kind === "bird" ? 1 : 0.7 });
+  for (const sp of melee.spirits) if (sp.alive) feetList.push({ x: sp.pos.x, z: sp.pos.z, r: 0.45 + (sp.radius || 0) * 0.4 });
+  for (const w of wisps) if (w.alive) feetList.push({ x: w.pos.x, z: w.pos.z, r: 0.38 });
+  if (archer.visible && archerUp) feetList.push({ x: archer.position.x, z: archer.position.z, r: 0.5 });
+  yard.feet(feetList);
+}
 
 const archerMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 1 });
 const archer = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 0), archerMat);
@@ -505,14 +541,13 @@ const arrowGeo = new THREE.CylinderGeometry(0.06, 0.06, 1.05, 5);
 const arrowMat = new THREE.MeshBasicMaterial({ color: 0xf0d7a4 });
 const up = new THREE.Vector3(0, 1, 0);
 const proj = new THREE.Vector3();
-const arkBox = { minX: -4.15, maxX: 4.25, minZ: 1.22, maxZ: 3.45 };
 const noahHome = new THREE.Vector3(1.7, 0, 0.95);
 
 const pub = {
   ready: false, screen: "open", hp: 100, progress: 0, wave: 1, wavesCleared: 0,
   enemies: [], win: null, slashes: 0
 };
-window.game = pub;
+window.game = pub; window.__scene = scene;
 
 let seed = 1;
 let elapsed = 0;
@@ -659,11 +694,24 @@ function clampKnight() {
   const box = LEVEL.bounds;
   knightPos.x = Math.max(box.minX, Math.min(box.maxX, knightPos.x));
   knightPos.z = Math.max(box.minZ, Math.min(box.maxZ, knightPos.z));
-  pushBox(knightPos, arkBox, 0.08);
+  for (const b of boxes) pushBox(knightPos, b, 0.08);
   for (const body of solids) pushCircle(knightPos, body.x, body.z, body.r);
 }
+function spiritPad(spirit) {
+  return Math.max(0.12, 0.7 * (spirit.radius || 0) - BODY);
+}
 function shoveSpirits() {
-  resolveBodies(knightPos, melee.spirits, solids, [arkBox]);
+  resolveBodies(knightPos, melee.spirits, solids, boxes);
+  for (const sp of melee.spirits) {
+    if (!sp.alive) continue;
+    const pad = spiritPad(sp);
+    let moved = false;
+    for (const body of yardSolids) moved = pushCircle(sp.pos, body.x, body.z, body.r + pad) || moved;
+    for (const b of yardBoxes) moved = pushBox(sp.pos, b, pad) || moved;
+    if (!moved) continue;
+    sp.mesh.position.copy(sp.pos);
+    if (sp.skin) sp.skin.model.position.set(sp.pos.x, sp.skin.model.position.y, sp.pos.z);
+  }
   const box = LEVEL.bounds;
   knightPos.x = Math.max(box.minX, Math.min(box.maxX, knightPos.x));
   knightPos.z = Math.max(box.minZ, Math.min(box.maxZ, knightPos.z));
@@ -796,8 +844,8 @@ function spawnWisp() {
   const x = noah.position.x + Math.sin(angle) * radius;
   const z = noah.position.z + Math.cos(angle) * radius;
   const pos = new THREE.Vector3(x, 0.78, z);
-  const mat = new THREE.MeshStandardMaterial({ color: 0x241630, emissive: 0x160a24, roughness: 0.85, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
-  const coreMat = new THREE.MeshStandardMaterial({ color: 0x7b42a6, emissive: 0x4b1f78, roughness: 0.45, transparent: true, opacity: 0.75 });
+  const mat = new THREE.MeshStandardMaterial({ color: 0x140c0c, emissive: 0x0a0404, roughness: 0.85, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
+  const coreMat = new THREE.MeshStandardMaterial({ color: 0x8a0c0c, emissive: 0x4a0c08, roughness: 0.45, transparent: true, opacity: 0.75 });
   const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffb24a, transparent: true, opacity: 0.92 });
   const mesh = makeWispRig(THREE, mat, coreMat, eyeMat);
   mesh.position.copy(pos);
@@ -908,8 +956,11 @@ function moveWisps(dt) {
       wisp.pos.x += (ax / ad) * 3.2 * dt;
       wisp.pos.z += (az / ad) * 3.2 * dt;
     } else {
-      wisp.pos.x += (tx / dist) * speed * dt;
-      wisp.pos.z += (tz / dist) * speed * dt;
+      const walk = steer(wisp.pos, tx / dist, tz / dist, yardSolids, yardBoxes, { pad: WISP_PAD, target: near.guard });
+      wisp.pos.x += walk.x * speed * dt;
+      wisp.pos.z += walk.z * speed * dt;
+      for (const body of yardSolids) pushCircle(wisp.pos, body.x, body.z, body.r + WISP_PAD);
+      for (const b of yardBoxes) pushBox(wisp.pos, b, WISP_PAD);
       if (near.gap < 0.15) {
         wisp.alive = false;
         startle(wisp.pos);
@@ -921,12 +972,12 @@ function moveWisps(dt) {
     const lit = litAmount(wisp.pos);
     wisp.lit = lit;
     wisp.mat.opacity = 0.52 + 0.46 * lit;
-    wisp.mat.color.setRGB(0.18 + 0.42 * lit, 0.1 + 0.12 * lit, 0.24 + 0.38 * lit);
-    wisp.mat.emissive.setRGB(0.08 + 0.42 * lit, 0.03 + 0.1 * lit, 0.14 + 0.48 * lit);
+    wisp.mat.color.setRGB(0.07 + 0.42 * lit, 0.04 + 0.04 * lit, 0.04 + 0.04 * lit);
+    wisp.mat.emissive.setRGB(0.015 + 0.42 * lit, 0.005 + 0.03 * lit, 0.004 + 0.02 * lit);
     wisp.coreMat.opacity = 0.45 + 0.55 * lit;
-    wisp.coreMat.emissive.setRGB(0.18 + 0.35 * lit, 0.05 + 0.1 * lit, 0.28 + 0.5 * lit);
+    wisp.coreMat.emissive.setRGB(0.5 * lit, 0.04 * lit, 0.03 * lit);
     const glow = 0.45 + 0.55 * lit;
-    wisp.eyeMat.color.setRGB(glow, 0.52 * glow, 0.16 * glow);
+    wisp.eyeMat.color.setRGB(glow, 0.23 * glow, 0.14 * glow);
     wisp.eyeMat.opacity = 0.65 + 0.35 * lit;
   }
   sinkDead(wisps, dt, scene, fxSys);
@@ -970,7 +1021,10 @@ function idleWorld(dt, now) {
   noahScare = Math.max(0, noahScare - dt * 1.6);
   noah.position.z = noahHome.z - noahScare * 0.28;
   noah.rotation.z = noahSkin.ready ? 0 : noahScare * 0.15;
-  for (const cf of campfires) stepCampfire(cf, t, fxSys);
+  yard.tick(t);
+  aimSun(knightPos.x, knightPos.z + 2);
+  castShadows(t);
+  placeFeet();
   fxSys.tick(dt);
   for (const a of animals) {
     a.scare = Math.max(0, a.scare - dt * 1.3);
@@ -1010,6 +1064,7 @@ const melee = attachShadowMelee(THREE, scene, LEVEL, {
   origin: () => ({ x: noah.position.x, z: noah.position.z }),
   knight: () => ({ x: knightPos.x, z: knightPos.z, yaw }),
   blocks: (pos) => shieldBlocks(pos),
+  steer: (spirit, dx, dz, target) => steer(spirit.pos, dx, dz, yardSolids, yardBoxes, { pad: spiritPad(spirit), target }),
   onLanded: () => {
     if (knightHp.wound(LEVEL.meleeSwingDamage)) showLose();
   }
@@ -1294,7 +1349,7 @@ function publish() {
   const nz = noah.position.z;
   const box = LEVEL.bounds;
   pub.level = {
-    arenaRadius: ground.geometry.parameters.radius,
+    arenaRadius: Math.max(-LEVEL.bounds.minX, LEVEL.bounds.maxX),
     archerMinDistance: LEVEL.archerMinDistance,
     minX: box.minX,
     maxX: box.maxX,
@@ -1430,9 +1485,8 @@ function parkStory() {
   rainGroup.visible = false;
   dove.visible = false;
   rainbow.visible = false;
-  skyDome.setMood("#0b1628", "#1b2e46", "#364642", 0.85);
-  hemi.intensity = 0.88;
-  moon.intensity = 0.74;
+  yard.root.visible = true;
+  setMood("dusk");
 }
 function noahBeatAt(t, victory, walkEnd) {
   if (victory) return t >= KNEEL_AT ? "pray" : "idle";
@@ -1478,7 +1532,9 @@ function renderStory(t, victory, dt) {
     hp: knightHp.hp,
     downed: false
   });
-  for (const cf of campfires) stepCampfire(cf, t, fxSys);
+  yard.tick(t);
+  aimSun(0, 1);
+  castShadows(t);
   stepNoahStory(t, victory, dt);
   for (const a of animals) {
     if (a.actor) {
@@ -1491,11 +1547,7 @@ function renderStory(t, victory, dt) {
     rainGroup.visible = false;
     dove.visible = false;
     rainbow.visible = false;
-    if (t >= 11.2 && t <= 14.8) skyDome.setMood("#192642", "#405264", "#8a7048", 0.55);
-    else if (t >= 18.5) skyDome.setMood("#1a2b4a", "#4a5c6c", "#a4824a", 0.45);
-    else skyDome.setMood("#0b1628", "#1b2e46", "#364642", 0.85);
-    hemi.intensity = 0.92;
-    moon.intensity = 0.78;
+    setMood(t >= 11.2 && t <= 14.8 ? "gather" : "dusk");
   } else {
     const floodRise = span(t, 6.2, 10.6) * (1 - span(t, 12.2, 15.8));
     floodWater.visible = floodRise > 0.01;
@@ -1505,6 +1557,7 @@ function renderStory(t, victory, dt) {
     const hideOutside = floodRise > 0.28;
     noah.visible = !hideOutside;
     for (const a of animals) a.group.visible = !hideOutside;
+    yard.root.visible = !hideOutside;
     rainGroup.visible = t >= 5.2 && t <= 12.4;
     if (rainGroup.visible) {
       for (const drop of rainDrops) {
@@ -1522,21 +1575,9 @@ function renderStory(t, victory, dt) {
       doveWings[1].rotation.z = -flap;
     }
     rainbow.visible = t >= 17.6;
-    if (t < 6.0) {
-      skyDome.setMood("#192942", "#354d62", "#62726a", 0.35);
-      hemi.intensity = 0.95;
-    } else if (t < 13.5) {
-      skyDome.setMood("#182230", "#2f3d4c", "#4c5b66", 0);
-      hemi.intensity = 0.78;
-    } else if (t < 17.6) {
-      skyDome.setMood("#2e5a88", "#6d9fc2", "#cbd9c4", 0);
-      hemi.intensity = 1.12;
-    } else {
-      skyDome.setMood("#3d7ec2", "#8ec4e6", "#f2ecc2", 0);
-      hemi.intensity = 1.28;
-      moon.intensity = 1.1;
-    }
+    setMood(t < 6.0 ? "gather" : t < 13.5 ? "storm" : t < 17.6 ? "clearing" : "rainbow");
   }
+  placeFeet();
   fxSys.tick(dt);
   renderer.render(scene, camera);
 }
@@ -1649,7 +1690,7 @@ skipBtn.addEventListener("click", (e) => {
   if (screen === "open") resetRound();
 });
 async function dressWorld() {
-  const gltf = await loadPack(["barbarian", "hood", "lion", "elephant", "giraffe", "parrot", "barrel", "torch", "rockA", "rockC", "rockE", "treeA", "treeB"]);
+  const gltf = await loadPack(["lion", "elephant", "giraffe", "parrot"]);
   // Dress animal pairs (keep woolly procedural sheep; distinct male/female lions!)
   const animalKey = { lion: "lion", elephant: "elephant", giraffe: "giraffe", bird: "parrot" };
   const animalScale = { lion: 0.72, elephant: 0.94, giraffe: 1.12, bird: 0.24 };
@@ -1670,31 +1711,6 @@ async function dressWorld() {
     animal.group.add(actor.model);
     animal.actor = actor;
   }
-  const props = [
-    ["treeA", -9.2, 0, -3.6, 3.8, 0.4],
-    ["treeB", 8.6, 0, -5.4, 3.6, 1.2],
-    ["treeA", -7.4, 0, 8.2, 3.6, 0.2],
-    ["treeB", 9.4, 0, 5.8, 4.0, 2.1],
-    ["treeA", -11.2, 0, 3.2, 4.2, 0.8],
-    ["treeB", 11.0, 0, -0.8, 3.8, 1.9],
-    ["treeA", 0.6, 0, 10.6, 3.8, 0.6],
-    ["treeB", -4.2, 0, 10.8, 3.5, 2.4],
-    ["rockA", -5.8, 0, -2.6, 5.2, 0.5],
-    ["rockC", 5.8, 0, -3.2, 5.6, 1.1],
-    ["rockE", 7.0, 0, 3.6, 4.8, 0.3],
-    ["rockA", -7.8, 0, 2.8, 4.4, 1.7],
-    ["barrel", -3.4, 0, 1.0, 0.45, 0.5],
-    ["barrel", 3.4, 0, 1.2, 0.45, 1.2],
-    ["torch", -2.2, 0, 0.9, 1.15, 0],
-    ["torch", 2.6, 0, 0.9, 1.15, 0]
-  ];
-  for (const [key, x, y, z, scale, yaw] of props) place(gltf[key], scene, x, y, z, scale, yaw);
-  solid(-5.8, -2.6, 0.9);
-  solid(5.8, -3.2, 0.95);
-  solid(7.0, 3.6, 0.85);
-  solid(-7.8, 2.8, 0.85);
-  solid(-3.4, 1.0, 0.48);
-  solid(3.4, 1.2, 0.48);
 }
 window.addEventListener("resize", resize);
 resize();
