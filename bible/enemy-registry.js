@@ -3,6 +3,8 @@ import { ADULT_HEAD } from "../cast-scale.js";
 export const KNIGHT_METERS = 1.78;
 export const METER = ADULT_HEAD / KNIGHT_METERS;
 export const ENEMY_DIR = "/assets/enemies/";
+export const CHARACTER_DIR = "/assets/characters/";
+export const STORYBOOK = { roughness: 0.78, metalness: 0.02, emissiveLift: 0.12 };
 
 export const ENEMIES = {
   sword_spirit: { md5: "8a874cbd9c6eee08fe7d988ba0b1ca0a", meters: 1.9, radius: 0.48, weapon: "Sword", rolledTurns: "Body", clips: { move: "walk", attack: "slash" } },
@@ -15,16 +17,22 @@ export const ENEMIES = {
   shadow_archer_arrow: { md5: "8f735a16953d9f5e26eba3d79a7804f1", meters: 0.43, radius: 0.05, clips: {} }
 };
 
+export const ALLIES = {
+  noah_daniel_base: { md5: "e5ede926f96e9b6d024eabbe1b0b5dfa", meters: 1.6974, radius: 0.3, dir: CHARACTER_DIR, prop: "noah_mallet", mat: STORYBOOK, clips: { move: "walk" } }
+};
+
+export const CAST = { ...ENEMIES, ...ALLIES };
+
 export const MELEE_SKINS = { sword: "sword_spirit", spear: "spear_spirit", club: "club_spirit" };
 export const BOSS_SKIN = "spirit_of_fear";
 
-export const ONCE = new Set(["attack", "slam", "hit", "defeat", "draw", "release", "roar", "turn_left", "turn_right"]);
+export const ONCE = new Set(["attack", "slam", "hit", "defeat", "draw", "release", "roar", "turn_left", "turn_right", "kneel_pray", "stand_up"]);
 
 export function enemyUrl(key) {
-  if (!ENEMIES[key]) throw new Error("unknown enemy " + key);
-  return ENEMY_DIR + key + ".glb";
+  if (!CAST[key]) throw new Error("unknown enemy " + key);
+  return (CAST[key].dir ?? ENEMY_DIR) + key + ".glb";
 }
 
 export function clipName(key, role) {
-  return ENEMIES[key].clips[role] ?? role;
+  return CAST[key].clips[role] ?? role;
 }

@@ -1,4 +1,4 @@
-// Measures skinned bounds of every enemy clip in Chrome and writes bible/enemy-bounds.json.
+// Measures skinned bounds of every cast (enemy and ally) clip in Chrome and writes bible/enemy-bounds.json.
 // Usage: serve the repo root (python3 -m http.server 47321), then
 //   node scripts/enemy-bounds.mjs [http://127.0.0.1:47321] [path/to/chrome]
 import { writeFileSync } from "node:fs";

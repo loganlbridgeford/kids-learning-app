@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
-import { ENEMIES, MELEE_SKINS, BOSS_SKIN, enemyUrl } from "./enemy-registry.js";
+import { ALLIES, CAST, MELEE_SKINS, BOSS_SKIN, ENEMIES, enemyUrl } from "./enemy-registry.js";
 import { clipLift } from "./enemy-model.js";
 import { LEVELS } from "./gameplay-baseline.mjs";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
@@ -32,8 +32,8 @@ function clipsOf(buf) {
   return (json.animations || []).map((a) => a.name);
 }
 
-test("every enemy GLB matches its registry md5 and measured bounds", () => {
-  for (const [key, spec] of Object.entries(ENEMIES)) {
+test("every cast GLB matches its registry md5 and measured bounds", () => {
+  for (const [key, spec] of Object.entries(CAST)) {
     const md5 = createHash("md5").update(glb(key)).digest("hex");
     assert.equal(md5, spec.md5, key);
     assert.equal(BOUNDS[key]?.md5, spec.md5, key + " bounds were measured on this file");
@@ -41,7 +41,7 @@ test("every enemy GLB matches its registry md5 and measured bounds", () => {
 });
 
 test("every registry role maps to a clip the GLB ships, and the bounds cover every clip", () => {
-  for (const [key, spec] of Object.entries(ENEMIES)) {
+  for (const [key, spec] of Object.entries(CAST)) {
     const clips = clipsOf(glb(key));
     for (const [role, clip] of Object.entries(spec.clips)) assert.ok(clips.includes(clip), key + " " + role + " -> " + clip);
     for (const clip of clips) assert.ok(BOUNDS[key].clips[clip], key + " " + clip + " measured");
@@ -58,8 +58,8 @@ test("every registry role maps to a clip the GLB ships, and the bounds cover eve
   for (const clip of ["draw", "release"]) assert.ok(clipsOf(glb("shadow_archer")).includes(clip), "archer " + clip);
 });
 
-test("no clip of the seven spirits dips below the floor, and none floats", () => {
-  for (const key of Object.keys(ENEMIES)) {
+test("no clip of the seven spirits or the allies dips below the floor, and none floats", () => {
+  for (const key of Object.keys(CAST)) {
     if (key === "shadow_archer_arrow") continue;
     for (const [clip, b] of Object.entries(BOUNDS[key].clips)) {
       const lift = clipLift(key, clip);
@@ -67,6 +67,23 @@ test("no clip of the seven spirits dips below the floor, and none floats", () =>
       assert.ok(lift <= 0.25, key + " " + clip + " lift " + lift);
       assert.ok(b.minY + lift <= 0.25, key + " " + clip + " floats at " + (b.minY + lift));
     }
+  }
+});
+
+test("Noah ships all eight clips, grounded, and his mallet never touches the floor", () => {
+  const key = "noah_daniel_base";
+  const spec = ALLIES[key];
+  assert.equal(createHash("md5").update(glb(key)).digest("hex"), "e5ede926f96e9b6d024eabbe1b0b5dfa");
+  assert.equal(enemyUrl(key), "/assets/characters/noah_daniel_base.glb");
+  const clips = ["hit", "idle", "kneel_pray", "pray_loop", "stand_up", "turn_left", "turn_right", "walk"];
+  assert.deepEqual(clipsOf(glb(key)).sort(), clips);
+  for (const clip of clips) {
+    const b = BOUNDS[key].clips[clip];
+    assert.ok(b, clip + " measured");
+    const lift = clipLift(key, clip);
+    assert.ok(b.minY + lift >= 0, clip + " min_z " + b.minY);
+    assert.ok(b.minY + lift <= 0.25, clip + " floats at " + (b.minY + lift));
+    assert.ok(b.propMinY + lift >= 0.02, clip + " " + spec.prop + " at " + (b.propMinY + lift));
   }
 });
 

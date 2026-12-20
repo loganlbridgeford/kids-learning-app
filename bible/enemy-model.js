@@ -1,7 +1,8 @@
 import BOUNDS from "./enemy-bounds.json" with { type: "json" };
-import { ENEMIES, METER, ONCE, clipName, enemyUrl } from "./enemy-registry.js";
+import { ALLIES, CAST, METER, ONCE, clipName, enemyUrl } from "./enemy-registry.js";
 
 const CLEAR = 0.01;
+const PROP_CLEAR = 0.02;
 const FADE = 0.16;
 const TURN_RATE = 2.4;
 const CRIMSON = [1, 0.2, 0.14];
@@ -18,8 +19,19 @@ export function repairTurns(clips, bone) {
 }
 
 export function clipLift(key, clip) {
-  const minY = BOUNDS[key]?.clips[clip]?.minY ?? CLEAR;
-  return Math.max(0, CLEAR - minY);
+  const b = BOUNDS[key]?.clips[clip];
+  return Math.max(0, CLEAR - (b?.minY ?? CLEAR), PROP_CLEAR - (b?.propMinY ?? PROP_CLEAR));
+}
+
+function storybook(THREE, mat, { roughness, metalness, emissiveLift }) {
+  if (mat.map) mat.map.colorSpace = THREE.SRGBColorSpace;
+  if ("roughness" in mat) mat.roughness = roughness;
+  if ("metalness" in mat) mat.metalness = metalness;
+  if (emissiveLift && mat.map && mat.emissive) {
+    mat.emissive.setScalar(emissiveLift);
+    mat.emissiveMap = mat.map;
+    mat.emissiveIntensity = 1;
+  }
 }
 
 function angDiff(a, b) {
@@ -60,7 +72,7 @@ export function enemyKit(THREE, load, clone) {
   function asset(key) {
     if (!assets.has(key)) {
       assets.set(key, load(enemyUrl(key)).then((gltf) => {
-        if (ENEMIES[key].rolledTurns) repairTurns(gltf.animations, ENEMIES[key].rolledTurns);
+        if (CAST[key].rolledTurns) repairTurns(gltf.animations, CAST[key].rolledTurns);
         return { scene: gltf.scene, clips: gltf.animations, turns: turnYaws(gltf.scene, gltf.animations) };
       }));
     }
@@ -69,8 +81,10 @@ export function enemyKit(THREE, load, clone) {
 
   return function mount(key, { scale = 1 } = {}) {
     const size = METER * scale;
+    const enemy = !ALLIES[key];
+    const look = CAST[key].mat;
     const model = new THREE.Group();
-    model.userData.enemy = true;
+    if (enemy) model.userData.enemy = true;
     const inner = new THREE.Group();
     inner.scale.setScalar(size);
     model.add(inner);
@@ -89,8 +103,8 @@ export function enemyKit(THREE, load, clone) {
     const handle = {
       model,
       ready: false,
-      height: ENEMIES[key].meters * size,
-      radius: ENEMIES[key].radius * size,
+      height: CAST[key].meters * size,
+      radius: CAST[key].radius * size,
       strike: BOUNDS[key]?.clips[clipName(key, "attack")]?.strike ?? 0,
       get role() { return shot || base; },
       has: (role) => actions.has(role),
@@ -211,18 +225,20 @@ export function enemyKit(THREE, load, clone) {
       const copies = new Map();
       root.traverse((o) => {
         if (!o.isMesh) return;
-        o.userData.enemy = true;
+        if (enemy) o.userData.enemy = true;
         o.castShadow = true;
+        o.receiveShadow = !!look;
         o.frustumCulled = false;
         o.material = copies.get(o.material) || copies.set(o.material, o.material.clone()).get(o.material);
       });
       for (const mat of copies.values()) {
-        if (mat.emissive) mat.emissive.multiply(new THREE.Color(...CRIMSON));
+        if (enemy && mat.emissive) mat.emissive.multiply(new THREE.Color(...CRIMSON));
+        if (look) storybook(THREE, mat, look);
         mats.push({ mat, color: mat.color.clone(), glow: mat.emissiveIntensity, opacity: mat.opacity, transparent: mat.transparent, depthWrite: mat.depthWrite });
       }
       inner.add(root);
       mixer = new THREE.AnimationMixer(root);
-      const roleOf = Object.fromEntries(Object.entries(ENEMIES[key].clips).map(([role, clip]) => [clip, role]));
+      const roleOf = Object.fromEntries(Object.entries(CAST[key].clips).map(([role, clip]) => [clip, role]));
       for (const clip of a.clips) {
         const role = roleOf[clip.name] ?? clip.name;
         if (!actions.has(role)) actions.set(role, mixer.clipAction(clip));
