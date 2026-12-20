@@ -146,10 +146,9 @@ import { deferHit, landHit } from "../strike-feel.js";
 import { paintSwings } from "../slash-fx.js";
 import { mountKnightRig } from "../knight-rig.js";
 import { makePerson, makeLion as buildLion, makeElephant as buildElephant, makeGiraffe as buildGiraffe, makeSheep as buildSheep, makeBird as buildBird, stepPerson, stepQuadruped, woodMaterial, makeBarrel } from "../cast.js";
-import { createActor } from "../pack.js";
+import { createActor, mountEnemy, mountArrow } from "../pack.js";
 import {
-  loadPack, graft, tintActor, place, drive, makeSpiritDress,
-  makeWispRig, stepWispRig, createFx, addSkyDome,
+  loadPack, graft, tintActor, place, drive,   makeWispRig, stepWispRig, createFx, addSkyDome,
   makeGroundTex, sculptTerrain, makeCampfire, stepCampfire,
   resolveBodies, pushBox, pushCircle, sinkDead, aimRig, mixKeys, moveRig
 } from "../stage.js";
@@ -471,6 +470,10 @@ const attackOrigin = new THREE.Vector3();
 const bow = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, 4, 8, Math.PI), new THREE.MeshBasicMaterial({ color: 0x2a2030 }));
 bow.rotation.z = Math.PI / 2;
 scene.add(bow);
+const archerSkin = mountEnemy(THREE, "shadow_archer");
+archerSkin.model.visible = false;
+scene.add(archerSkin.model);
+archer.userData.actor = archerSkin;
 const aimPositions = new Float32Array(6);
 const aimGeo = new THREE.BufferGeometry();
 aimGeo.setAttribute("position", new THREE.BufferAttribute(aimPositions, 3));
@@ -629,6 +632,7 @@ function swordSlash() {
   melee.cut(inFront);
   if (archerUp && inFront(archer.position, REACH, 1.05)) {
     archerUp = false; landHit();
+    archerSkin.play("defeat");
     fxSys.burst(archer.position.x, 1.1, archer.position.z, 0xd888ff, 12, 3.6, -4.5);
     clearWindup();
   }
@@ -730,6 +734,7 @@ function placeArcher(w) {
   attackOrigin.set(x - Math.sin(angle) * 0.55, 1.2, z - Math.cos(angle) * 0.55);
   bow.position.set(attackOrigin.x, 1.2, attackOrigin.z);
   archerUp = true;
+  archerSkin.reset();
   clearWindup();
   archerLog.push({
     wave: w,
@@ -841,8 +846,9 @@ function releaseArrow() {
   const origin = attackOrigin.clone();
   const aim = new THREE.Vector3(shot.aim.x, shot.aim.y, shot.aim.z).sub(origin);
   if (aim.length() < 0.2) return;
+  archerSkin.play("release");
   const vel = aim.normalize().multiplyScalar(duration <= 12 ? 2.1 : 2.6);
-  const mesh = new THREE.Mesh(arrowGeo, arrowMat);
+  const mesh = mountArrow(THREE, new THREE.Mesh(arrowGeo, arrowMat));
   mesh.position.copy(origin);
   scene.add(mesh);
   arrows.push({ id: nextId++, pos: origin.clone(), vel, mesh, target: shot.target });
@@ -984,20 +990,18 @@ function idleWorld(dt, now) {
     noah.userData.actor.tick(dt);
   } else stepPerson(noah, t, 0.4);
   if (archer.userData.actor) {
-    archer.userData.actor.model.visible = archerUp && screen === "fight";
+    bow.visible = !archerSkin.ready;
+    archer.userData.actor.model.visible = (archerUp || archerSkin.role === "defeat") && screen === "fight";
     archer.userData.actor.model.position.set(archer.position.x, 0, archer.position.z);
     archer.userData.actor.model.rotation.y = Math.atan2(noah.position.x - archer.position.x, noah.position.z - archer.position.z);
-    archer.userData.actor.play(windup ? "1H_Ranged_Aiming" : "Idle", 0.15);
+    archer.userData.actor.play(windup ? "draw" : "idle", 0.15);
     archer.userData.actor.tick(dt);
   }
 }
-let spiritPack = null;
-const spiritsDress = makeSpiritDress(THREE, () => spiritPack);
 const melee = attachShadowMelee(THREE, scene, LEVEL, {
   origin: () => ({ x: noah.position.x, z: noah.position.z }),
   knight: () => ({ x: knightPos.x, z: knightPos.z, yaw }),
   blocks: (pos) => shieldBlocks(pos),
-  dressSpirit: (mesh, kind) => spiritsDress.dress(mesh, kind),
   onLanded: () => {
     if (knightHp.wound(LEVEL.meleeSwingDamage)) showLose();
   }
@@ -1092,6 +1096,7 @@ function resetRound() {
   arrowsFired = 0;
   arrowsLanded = 0;
   archerUp = true;
+  archerSkin.reset();
   spawnMarks.length = 0;
   windupLog.length = 0;
   archerLog.length = 0;
@@ -1608,28 +1613,9 @@ skipBtn.addEventListener("click", (e) => {
   if (screen === "open") resetRound();
 });
 async function dressWorld() {
-  const gltf = await loadPack(["barbarian", "hood", "lion", "elephant", "giraffe", "parrot", "skeleton", "skeleton-mage", "barrel", "torch", "rockA", "rockC", "rockE", "treeA", "treeB"]);
+  const gltf = await loadPack(["barbarian", "hood", "lion", "elephant", "giraffe", "parrot", "barrel", "torch", "rockA", "rockC", "rockE", "treeA", "treeB"]);
   // Dress Noah as a white-bearded timber builder with mallet (zero axe/hat)
   graft(THREE, noah, gltf.barbarian, 0.54, 0, { tint: 0xd9c29c, beard: 0xf4f0e6, headcloth: 0xeae0c8, mallet: true });
-  // Dress hooded enemy archer with dark spectral tint and hide during cutscenes
-  const raider = createActor(THREE, gltf.hood, { scale: 0.58, y: 0 });
-  raider.model.traverse((obj) => {
-    if (obj.name && (obj.name.includes("Knife") || obj.name === "2H_Crossbow" || obj.name === "Throwable")) obj.visible = false;
-    if (obj.isMesh && obj.material && !Array.isArray(obj.material)) {
-      const m = obj.material.clone();
-      m.color.setHex(0x3a2654);
-      m.emissive.setHex(0x281040);
-      m.emissiveIntensity = 0.45;
-      obj.material = m;
-    }
-  });
-  raider.play("Idle", 0);
-  raider.tick(0.016);
-  raider.model.visible = screen === "fight";
-  scene.add(raider.model);
-  archer.userData.actor = raider;
-  archer.visible = false;
-  bow.visible = false;
   // Dress animal pairs (keep woolly procedural sheep; distinct male/female lions!)
   const animalKey = { lion: "lion", elephant: "elephant", giraffe: "giraffe", bird: "parrot" };
   const animalScale = { lion: 0.72, elephant: 0.94, giraffe: 1.12, bird: 0.24 };
@@ -1675,8 +1661,6 @@ async function dressWorld() {
   solid(-7.8, 2.8, 0.85);
   solid(-3.4, 1.0, 0.48);
   solid(3.4, 1.2, 0.48);
-  spiritPack = { skeleton: gltf.skeleton, "skeleton-mage": gltf["skeleton-mage"] };
-  spiritsDress.flush();
 }
 window.addEventListener("resize", resize);
 resize();
