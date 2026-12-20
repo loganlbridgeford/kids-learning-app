@@ -6,62 +6,59 @@
 <title>Noah and the ark</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%238d5a32'/%3E%3C/svg%3E">
 <style>
-  :root { color-scheme: dark; }
+  :root { color-scheme: dark; --tray: calc(148px + max(12px, env(safe-area-inset-bottom))); }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #07080e; overflow: hidden; touch-action: none; }
-  #view, #fx, #look, #cine { position: fixed; inset: 0; width: 100%; height: 100%; }
-  #view { z-index: 1; display: block; }
+  #view, #fx, #look, #cine { position: fixed; inset: 0; }
+  #view { z-index: 1; display: block; width: 100%; height: 100%; }
+  body.fight #view { height: calc(100% - var(--tray)); }
   #fx { z-index: 2; pointer-events: none; }
-  #look { z-index: 3; bottom: 188px; }
+  #look { z-index: 3; bottom: var(--tray); }
   #cine { z-index: 4; pointer-events: none; }
   #hud {
     position: fixed; top: 0; left: 0; right: 0; z-index: 5;
-    padding: max(10px, env(safe-area-inset-top)) 12px 0; pointer-events: none; color: #f6efe2;
-    font-family: system-ui, sans-serif;
+    padding: max(10px, env(safe-area-inset-top)) 12px 12px; pointer-events: none; color: #fff;
+    font-family: system-ui, sans-serif; background: rgba(16, 12, 10, 0.74);
+    border-radius: 0 0 16px 16px; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
   }
-  #level-tag { margin: 0 0 2px; font: 700 12px system-ui, sans-serif; letter-spacing: 0.06em; color: #e4d3b4; }
+  .hud-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .hp { flex: 1; }
+  .hp-top { display: flex; justify-content: space-between; font: 700 14px system-ui, sans-serif; }
+  .hp-track { margin-top: 4px; height: 14px; border-radius: 8px; overflow: hidden; background: #241e18; border: 2px solid #e4d3b4; }
+  #health-fill { height: 100%; width: 100%; background: #7d9a62; }
+  #timer { font: 800 30px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .timer-caption { display: block; text-align: right; font: 600 11px system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+  #role, #score-line { margin: 6px 0 0; font: 600 13px system-ui, sans-serif; }
   #wave-label {
     position: fixed; left: 0; right: 0; top: max(226px, 27%); z-index: 6; margin: 0;
     text-align: center; pointer-events: none; opacity: 0;
     font: 800 32px Georgia, serif; color: #fff6e4;
     text-shadow: 0 2px 16px #000;
   }
-  #stick, #shield, #sword {
-    position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 6; touch-action: none;
+  #controls {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; height: var(--tray);
+    display: flex; flex-direction: column; gap: 6px; padding: 4px 12px max(12px, env(safe-area-inset-bottom));
+    background: linear-gradient(#2c241c, #221c16); touch-action: none;
   }
+  #pad { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   #stick {
-    left: 16px; width: 120px; height: 120px; border-radius: 50%;
-    background: rgba(244, 234, 210, 0.18); border: 3px solid rgba(236, 216, 176, 0.9);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 2px 8px rgba(255, 240, 200, 0.16);
+    width: 120px; height: 120px; flex: 0 0 120px; border-radius: 50%; position: relative;
+    background: rgba(244, 234, 210, 0.16); border: 3px solid #e4d3b4; touch-action: none;
   }
   #knob {
     position: absolute; left: 50%; top: 50%; width: 52px; height: 52px;
-    margin: -26px 0 0 -26px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff8e8, #d8be8f);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45); pointer-events: none;
+    margin: -26px 0 0 -26px; border-radius: 50%; background: #e4d3b4; pointer-events: none;
   }
   #shield, #sword {
-    width: 92px; height: 92px; border-radius: 50%; color: #fff8ee;
-    font: 800 15px system-ui, sans-serif;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48), inset 0 2px 6px rgba(255, 255, 255, 0.18);
+    width: 88px; height: 88px; flex: 0 0 88px; padding: 0; border-radius: 50%; color: #fff8ee;
+    font: 800 16px system-ui, sans-serif; touch-action: none;
   }
-  #shield { right: 16px; border: 3px solid #c5d4de; background: linear-gradient(180deg, #4b6e8a, #2f4a60); }
-  #sword { right: 116px; border: 3px solid #ebd7b0; background: linear-gradient(180deg, #a6573a, #743922); }
-  #shield.up { background: linear-gradient(180deg, #7da1bd, #4a6e8c); box-shadow: 0 0 18px rgba(242, 212, 138, 0.55), inset 0 0 0 4px #f2d48a; }
-  #sword.on { background: linear-gradient(180deg, #dca048, #a96d24); }
-  #hint {
-    position: fixed; left: 16px; right: 16px; bottom: 158px; z-index: 6;
-    margin: 0; text-align: center; color: #f6efe2; pointer-events: none;
-    font: 600 13px/1.25 system-ui, sans-serif; text-shadow: 0 1px 6px rgba(0,0,0,0.85);
-  }
-  @media (max-height: 700px) {
-    #stick, #shield, #sword { bottom: max(18px, env(safe-area-inset-bottom)); }
-    #stick { width: 108px; height: 108px; }
-    #shield, #sword { width: 84px; height: 84px; font-size: 14px; }
-    #sword { right: 108px; }
-    #hint { bottom: 136px; font-size: 12px; }
-    #line { font-size: 19px; }
-  }
+  #sword { border: 3px solid #e4d3b4; background: #8d4a32; }
+  #sword.on { background: #c4893a; }
+  #shield { border: 3px solid #c5d4de; background: #3e5c74; }
+  #shield.up { background: #6e8ea6; box-shadow: inset 0 0 0 4px #f2d48a; }
+  #hint { margin: 0; text-align: center; color: #f6efe2; font: 600 14px/1.25 system-ui, sans-serif; pointer-events: none; }
+  @media (max-height: 700px) { #line { font-size: 19px; } }
   #say {
     position: fixed; left: 50%; top: 30%; transform: translate(-50%, -50%);
     width: min(88%, 420px); text-align: center; pointer-events: none; opacity: 0; z-index: 7;
@@ -101,10 +98,10 @@
   }
   #next { display: none; margin-top: 8px; background: #1e4f9a; text-decoration: none; line-height: 48px; }
   body.done #next { display: block; }
-  body.cine #look, body.cine #hud, body.cine #stick, body.cine #sword, body.cine #shield, body.cine #hint, body.cine #wave-label { display: none; }
+  body.cine #look, body.cine #hud, body.cine #controls, body.cine #wave-label { display: none; }
   body.fight #cine, body.fight #say, body.fight #skip, body.lose #cine, body.lose #say, body.lose #skip { display: none; }
-  body.done #skip, body.done #say, body.done #look, body.done #hud, body.done #stick, body.done #sword, body.done #shield, body.done #hint, body.done #wave-label,
-  body.lose #stick, body.lose #sword, body.lose #shield, body.lose #hint, body.lose #look, body.lose #wave-label { display: none; }
+  body.done #skip, body.done #say, body.done #look, body.done #hud, body.done #controls, body.done #wave-label,
+  body.lose #controls, body.lose #look, body.lose #wave-label { display: none; }
 </style>
 <script type="importmap">
 {
@@ -120,12 +117,29 @@
 <canvas id="fx"></canvas>
 <canvas id="cine"></canvas>
 <div id="look"></div>
-<div id="hud"><p id="level-tag">Level 1</p></div>
+<div id="hud">
+  <div class="hud-row">
+    <div class="hp">
+      <div class="hp-top"><span>Noah</span><span id="hp">100</span></div>
+      <div class="hp-track"><div id="health-fill"></div></div>
+    </div>
+    <div>
+      <span id="timer">0%</span>
+      <span class="timer-caption">ark built</span>
+    </div>
+  </div>
+  <p id="role">Servant guarding the ark</p>
+  <p id="score-line">Ark <span id="ark-hp">100</span></p>
+</div>
 <p id="wave-label">Wave 1</p>
-<div id="stick" aria-label="Move the servant"><div id="knob"></div></div>
-<p id="hint">Tap Strike or press J. Hold Shield or K. Step beside a sword.</p>
-<button id="sword" type="button">Strike</button>
-<button id="shield" type="button">Shield</button>
+<div id="controls">
+  <p id="hint">Tap Strike to cut a shadow. Hold Shield to block.</p>
+  <div id="pad">
+    <div id="stick" aria-label="Move the servant"><div id="knob"></div></div>
+    <button id="sword" type="button">Strike</button>
+    <button id="shield" type="button">Shield</button>
+  </div>
+</div>
 <div id="say"><p id="line"></p><p id="ref"></p></div>
 <button id="skip" type="button">Skip</button>
 <div id="end" hidden>
@@ -138,20 +152,18 @@
 import * as THREE from "three";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
-import { mountProtectBar } from "../protect-bar.js";
 import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
 import { attachShadowMelee } from "../shadow-melee.js";
 import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
 import { deferHit, landHit } from "../strike-feel.js";
 import { paintSwings } from "../slash-fx.js";
 import { mountKnightRig } from "../knight-rig.js";
-import { makePerson, makeLion as buildLion, makeElephant as buildElephant, makeGiraffe as buildGiraffe, makeSheep as buildSheep, makeBird as buildBird, stepPerson, stepQuadruped, woodMaterial } from "../cast.js";
+import { makePerson, makeLion as buildLion, makeElephant as buildElephant, makeGiraffe as buildGiraffe, makeSheep as buildSheep, stepPerson, stepQuadruped, woodMaterial } from "../cast.js";
 import { createActor, mountEnemy, mountArrow, loadGltf } from "../pack.js";
 import { METER, STORYBOOK } from "../bible/enemy-registry.js";
-import { storybookHide, paintWool } from "../storybook-paint.js";
 import { sculptAnimal } from "../herd-sculpt.js";
 import {
-  loadPack, makeWispRig, stepWispRig, createFx,
+  makeWispRig, stepWispRig, createFx,
   resolveBodies, pushBox, pushCircle, steer, sinkDead, aimRig, mixKeys, moveRig
 } from "../stage.js";
 import { createYard, SUN_DIR } from "./yard.js";
@@ -176,9 +188,10 @@ const waveLabel = document.getElementById("wave-label");
 const hud = document.getElementById("hud");
 const knightBar = mountKnightBar(hud);
 const knightHp = createKnightVitals(knightBar, LEVEL);
-const noahBar = mountProtectBar(hud, { label: "Noah", value: 100, color: "#7d9a62" });
-const arkBar = mountProtectBar(hud, { label: "Ark", value: 100, color: "#8d4a32" });
-const buildBar = mountProtectBar(hud, { label: "Build", value: 0, color: "#c4893a" });
+const hpText = document.getElementById("hp");
+const hpFill = document.getElementById("health-fill");
+const buildText = document.getElementById("timer");
+const arkText = document.getElementById("ark-hp");
 const say = document.getElementById("say");
 const lineEl = document.getElementById("line");
 const refEl = document.getElementById("ref");
@@ -247,6 +260,9 @@ const swordGrp = knightRig.swordGrp;
 const shieldMesh = knightRig.shieldMesh;
 const skin = knightRig.skin;
 const gold = knightRig.gold;
+knightRig.fill.visible = false;
+knightRig.beltLight.visible = false;
+knightRig.blob.visible = false;
 camera.layers.enable(1);
 const swordSwing = createSwordSwing(swordGrp);
 const strikeBuffer = createStrikeBuffer(() => {
@@ -289,7 +305,6 @@ function makeLion() { return buildLion(THREE); }
 function makeElephant() { return buildElephant(THREE); }
 function makeGiraffe() { return buildGiraffe(THREE); }
 function makeSheep() { return buildSheep(THREE); }
-function makeBird() { return buildBird(THREE); }
 const roster = [
   ["lion", -3.6, 0.5, 0],
   ["lion", -4.55, 1.25, 0],
@@ -298,15 +313,13 @@ const roster = [
   ["giraffe", -5.35, 2.15, 0],
   ["giraffe", 5.4, 2.3, 0],
   ["sheep", -2.15, 0.28, 0],
-  ["sheep", 2.2, 0.22, 0],
-  ["bird", -0.45, 2.15, 3.05],
-  ["bird", 0.95, 2.4, 3.2]
+  ["sheep", 2.2, 0.22, 0]
 ];
-const makers = { lion: makeLion, elephant: makeElephant, giraffe: makeGiraffe, sheep: makeSheep, bird: makeBird };
+const makers = { lion: makeLion, elephant: makeElephant, giraffe: makeGiraffe, sheep: makeSheep };
 roster.forEach((row, i) => {
   const group = makers[row[0]]();
   group.position.set(row[1], row[3], row[2]);
-  if (row[1] > 0 && row[0] !== "bird") group.rotation.y = Math.PI;
+  if (row[1] > 0) group.rotation.y = Math.PI;
   scene.add(group);
   animals.push({ kind: row[0], group, hx: row[1], hy: row[3], hz: row[2], scare: 0, awayX: 0, awayZ: 0, phase: i * 0.7 });
 });
@@ -314,7 +327,7 @@ roster.forEach((row, i) => {
 const solids = [];
 function solid(x, z, r) { solids.push({ x, z, r }); }
 for (const a of animals) {
-  if (a.kind !== "bird") solid(a.hx, a.hz, a.kind === "elephant" ? 0.85 : 0.62);
+  solid(a.hx, a.hz, a.kind === "elephant" ? 0.85 : 0.62);
 }
 const fxSys = createFx(THREE, scene);
 const arkBox = { minX: -4.15, maxX: 4.25, minZ: 1.22, maxZ: 3.45 };
@@ -420,7 +433,7 @@ dove.visible = false;
 scene.add(dove);
 
 // Rainbow as a sky-sphere shell around the camera: the bow is the 42° circle about the antisolar point, with
-// soft additive bands, a faint reversed secondary at 51°, and a fade into the horizon haze.
+// six painted watercolour bands with brush-broken edges, a faint reversed secondary at 51°, and a fade into the horizon haze.
 const rainbowMat = new THREE.ShaderMaterial({
   uniforms: { uAnti: { value: new THREE.Vector3(0, -0.42, 0.9).normalize() }, uFade: { value: 0 } },
   vertexShader: `
@@ -435,30 +448,41 @@ const rainbowMat = new THREE.ShaderMaterial({
     varying vec3 vWorld;
     uniform vec3 uAnti;
     uniform float uFade;
-    vec3 spectrum(float u) {
-      float r = smoothstep(0.42, 0.82, u) + 0.35 * (1.0 - smoothstep(0.0, 0.22, u));
-      float g = exp(-pow((u - 0.52) / 0.2, 2.0));
-      float b = exp(-pow((u - 0.18) / 0.2, 2.0));
-      return vec3(r, g, b);
+    const vec3 BANDS[6] = vec3[6](vec3(0.55, 0.36, 0.6), vec3(0.45, 0.6, 0.78), vec3(0.56, 0.72, 0.48), vec3(0.93, 0.83, 0.5), vec3(0.9, 0.62, 0.36), vec3(0.83, 0.42, 0.34));
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float noise(vec2 p) {
+      vec2 i = floor(p), f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
     }
-    float envelope(float u) { return smoothstep(-0.25, 0.2, u) * (1.0 - smoothstep(0.8, 1.25, u)); }
+    vec4 bow(float u) {
+      if (u < 0.0 || u > 1.0) return vec4(0.0);
+      float f = u * 6.0;
+      int i = int(min(5.0, floor(f)));
+      float edge = smoothstep(0.0, 0.28, fract(f)) * smoothstep(1.0, 0.72, fract(f));
+      float body = smoothstep(0.0, 0.12, u) * smoothstep(1.0, 0.88, u);
+      return vec4(BANDS[i], body * mix(0.72, 1.0, edge));
+    }
     void main() {
       vec3 d = normalize(vWorld - cameraPosition);
-      float ang = degrees(acos(clamp(dot(d, normalize(uAnti)), -1.0, 1.0)));
-      float u1 = (ang - 40.2) / 2.4;
-      float u2 = 1.0 - (ang - 50.2) / 3.2;
-      vec3 col = spectrum(u1) * envelope(u1) * 0.05 + spectrum(u2) * envelope(u2) * 0.016;
-      col = mix(vec3(dot(col, vec3(0.333))), col, 0.8);
-      col += vec3(1.0, 0.96, 0.9) * 0.035 * (1.0 - smoothstep(30.0, 40.0, ang));
-      float horizon = smoothstep(-0.01, 0.16, d.y);
-      gl_FragColor = vec4(col * horizon * uFade, 1.0);
+      vec3 a = normalize(uAnti);
+      float ang = degrees(acos(clamp(dot(d, a), -1.0, 1.0)));
+      vec3 side = normalize(cross(a, vec3(0.0, 1.0, 0.0)));
+      float arc = atan(dot(d, cross(side, a)), dot(d, side));
+      float brush = noise(vec2(arc * 34.0, ang * 1.6)) * 0.6 + noise(vec2(arc * 90.0, ang * 5.0)) * 0.4;
+      vec4 c = bow((ang - 40.0 + (brush - 0.5) * 0.5) / 4.6);
+      vec4 c2 = bow(1.0 - (ang - 50.5) / 5.0);
+      c2.a *= 0.3;
+      vec4 col = c.a >= c2.a ? c : c2;
+      float ends = smoothstep(-0.01, 0.22, d.y) * (0.75 + 0.25 * sin(arc * 2.0 + 1.3));
+      float alpha = col.a * mix(0.6, 1.0, brush) * ends * uFade * 0.9;
+      gl_FragColor = vec4(col.rgb, alpha);
       #include <colorspace_fragment>
     }
   `,
   side: THREE.BackSide,
   transparent: true,
   depthWrite: false,
-  blending: THREE.AdditiveBlending,
   fog: false
 });
 const rainbow = new THREE.Mesh(new THREE.SphereGeometry(110, 48, 24), rainbowMat);
@@ -471,28 +495,30 @@ scene.add(rainbow);
 const hemi = new THREE.HemisphereLight(0x9cb4e8, 0x6f4a2a, 0.88);
 scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffddb0, 1.5);
-sun.castShadow = true;
-sun.shadow.mapSize.set(1024, 1024);
-sun.shadow.camera.left = -12;
-sun.shadow.camera.right = 12;
-sun.shadow.camera.top = 12;
-sun.shadow.camera.bottom = -12;
-sun.shadow.camera.near = 1;
-sun.shadow.camera.far = 60;
-sun.shadow.bias = -0.0005;
-sun.shadow.normalBias = 0.025;
-sun.shadow.radius = 4;
 scene.add(sun, sun.target);
+const overhead = new THREE.DirectionalLight(0xffe2b8, 2.0);
+overhead.castShadow = true;
+overhead.shadow.mapSize.set(2048, 2048);
+overhead.shadow.camera.left = -12;
+overhead.shadow.camera.right = 12;
+overhead.shadow.camera.top = 12;
+overhead.shadow.camera.bottom = -12;
+overhead.shadow.camera.near = 1;
+overhead.shadow.camera.far = 60;
+overhead.shadow.bias = -0.0005;
+overhead.shadow.normalBias = 0.025;
+overhead.shadow.radius = 3;
+scene.add(overhead, overhead.target);
 const rim = new THREE.DirectionalLight(0x7fa0ff, 0.6);
 rim.position.set(-14, 9, 16);
 scene.add(rim);
 const postFloodSun = new THREE.Vector3(-0.1, 0.44, -0.89).normalize();
 const MOODS = {
-  dusk: { top: "#2c3a6a", mid: "#9a6a78", horizon: "#f0a868", ground: "#5a4438", cloudLit: "#ffc890", cloudDark: "#3c3448", sunColor: "#ffc27a", sun: 1, storm: 0, fog: 0x8e8076, fogDensity: LEVEL.fogDensity, hemi: 0.88, key: 2.0, keyColor: 0xffddb0, sunDir: SUN_DIR, hills: { near: "#66683a", far: "#7a6c7e", top: "#a88a5c" } },
-  gather: { top: "#1e2440", mid: "#4e4658", horizon: "#9a7462", ground: "#3a3030", cloudLit: "#c89a80", cloudDark: "#282434", sunColor: "#e0a070", sun: 0.45, storm: 0.6, fog: 0x5e5458, fogDensity: LEVEL.fogDensity, hemi: 0.8, key: 1.2, keyColor: 0xe8c0a0, sunDir: SUN_DIR, hills: { near: "#4a4e32", far: "#56505e", top: "#6e6450" } },
+  dusk: { top: "#2c3a6a", mid: "#9a6a78", horizon: "#f0a868", ground: "#5a4438", cloudLit: "#ffc890", cloudDark: "#3c3448", sunColor: "#ffc27a", sun: 1, storm: 0, fog: 0x8e8076, fogDensity: LEVEL.fogDensity, hemi: 0.6, key: 2.0, keyColor: 0xffddb0, sunDir: SUN_DIR, hills: { near: "#66683a", far: "#7a6c7e", top: "#a88a5c" } },
+  gather: { top: "#1e2440", mid: "#4e4658", horizon: "#9a7462", ground: "#3a3030", cloudLit: "#c89a80", cloudDark: "#282434", sunColor: "#e0a070", sun: 0.45, storm: 0.6, fog: 0x5e5458, fogDensity: LEVEL.fogDensity, hemi: 0.56, key: 1.2, keyColor: 0xe8c0a0, sunDir: SUN_DIR, hills: { near: "#4a4e32", far: "#56505e", top: "#6e6450" } },
   storm: { top: "#141a28", mid: "#2a3242", horizon: "#4c5662", ground: "#24282e", cloudLit: "#6a7484", cloudDark: "#1a1e28", sunColor: "#8090a0", sun: 0, storm: 1, fog: 0x3a424c, fogDensity: LEVEL.fogDensity, hemi: 0.72, key: 0.5, keyColor: 0xb0c0d8, sunDir: SUN_DIR, hills: { near: "#343a34", far: "#3e4450", top: "#4a4c4a" } },
-  clearing: { top: "#284a80", mid: "#7e92b6", horizon: "#f0b878", ground: "#4a4636", cloudLit: "#ffcc94", cloudDark: "#3a4058", sunColor: "#ffc880", sun: 0.9, storm: 0.42, stormU: 0.75, paint: 0.85, fog: 0x9c9ca6, fogDensity: 0.009, hemi: 0.98, key: 2.1, keyColor: 0xffdcae, sunDir: postFloodSun, hills: { near: "#4a6420", far: "#56749c", top: "#d0a650" } },
-  rainbow: { top: "#2a5694", mid: "#869cc0", horizon: "#f6cc94", ground: "#4c5638", cloudLit: "#ffd8a4", cloudDark: "#424a64", sunColor: "#ffd496", sun: 1, storm: 0.26, stormU: 0.75, paint: 1, fog: 0xa2acb8, fogDensity: 0.0075, hemi: 1.06, key: 2.25, keyColor: 0xffe2b8, sunDir: postFloodSun, hills: { near: "#507024", far: "#5a7ca4", top: "#d8b058" } }
+  clearing: { top: "#3e5a80", mid: "#a49c9e", horizon: "#f2bc80", ground: "#4a4636", cloudLit: "#ffcc94", cloudDark: "#3a4058", sunColor: "#ffc880", sun: 0.9, storm: 0.42, stormU: 0.75, paint: 0.85, fog: 0x9c9ca6, fogDensity: 0.009, hemi: 0.98, key: 2.1, keyColor: 0xffdcae, sunDir: postFloodSun, hills: { near: "#4a6420", far: "#56749c", top: "#d0a650" } },
+  rainbow: { top: "#4a6488", mid: "#b8a898", horizon: "#f6c88c", ground: "#4c5638", cloudLit: "#ffd6a0", cloudDark: "#424a64", sunColor: "#ffd496", sun: 1, storm: 0.26, stormU: 0.75, paint: 1, fog: 0xa2acb8, fogDensity: 0.0075, hemi: 1.06, key: 2.25, keyColor: 0xffe2b8, sunDir: postFloodSun, hills: { near: "#507024", far: "#5a7ca4", top: "#d8b058" } }
 };
 const sunAim = new THREE.Vector3().copy(SUN_DIR);
 function setMood(name) {
@@ -510,7 +536,6 @@ function setMood(name) {
 }
 setMood("dusk");
 const castCheck = { at: -1 };
-const herd = new Set(animals.map((a) => a.group));
 const scenery = new Set([yard.root, ark, yard.far, yard.ground, yard.land, yard.sky.dome, floodWater, rainGroup, rainbow]);
 function castShadows(t) {
   if (t - castCheck.at < 0.5) return;
@@ -520,10 +545,10 @@ function castShadows(t) {
     if (obj.userData.shadowSet) return;
     if (obj.isInstancedMesh) return;
     let p = obj;
-    while (p && p !== scene && !scenery.has(p) && !herd.has(p) && !/wisp|spirit/.test(p.name)) p = p.parent;
+    while (p && p !== scene && !scenery.has(p) && !/wisp|spirit/.test(p.name)) p = p.parent;
     if (scenery.has(p)) return;
     obj.userData.shadowSet = true;
-    if (herd.has(p) || (p && /wisp|spirit/.test(p.name))) {
+    if (p && /wisp|spirit/.test(p.name)) {
       obj.castShadow = false;
       return;
     }
@@ -534,13 +559,12 @@ function castShadows(t) {
 function aimSun(cx, cz) {
   sun.target.position.set(cx, 0, cz);
   sun.position.set(cx + sunAim.x * 30, sunAim.y * 30, cz + sunAim.z * 30);
+  overhead.target.position.set(cx, 0, cz);
+  overhead.position.set(cx + 7, 11, cz + 1);
 }
 const feetList = [];
 function placeFeet() {
   feetList.length = 0;
-  if (knight.visible) feetList.push({ x: knightPos.x, z: knightPos.z, r: 0.55 });
-  if (noah.visible) feetList.push({ x: noah.position.x, z: noah.position.z, r: 0.5 });
-  for (const a of animals) if (a.group.visible) feetList.push({ x: a.group.position.x, z: a.group.position.z, r: a.kind === "elephant" ? 1.0 : a.kind === "bird" ? 0.22 : 0.62, k: a.kind === "bird" ? 1 : 0.7 });
   for (const sp of melee.spirits) if (sp.alive) feetList.push({ x: sp.pos.x, z: sp.pos.z, r: 0.45 + (sp.radius || 0) * 0.4 });
   for (const w of wisps) if (w.alive) feetList.push({ x: w.pos.x, z: w.pos.z, r: 0.38 });
   if (archer.visible && archerUp) feetList.push({ x: archer.position.x, z: archer.position.z, r: 0.5 });
@@ -586,6 +610,7 @@ const arrowMat = new THREE.MeshBasicMaterial({ color: 0xf0d7a4 });
 const up = new THREE.Vector3(0, 1, 0);
 const proj = new THREE.Vector3();
 const noahHome = new THREE.Vector3(1.7, 0, 0.95);
+const noahKneel = new THREE.Vector3(1.2, 0, -0.65);
 
 const pub = {
   ready: false, screen: "open", hp: 100, progress: 0, wave: 1, wavesCleared: 0,
@@ -650,9 +675,10 @@ function holdPointer(el, e) {
   if (e.isTrusted) el.setPointerCapture(e.pointerId);
 }
 function syncHud() {
-  noahBar.set(hp);
-  arkBar.set(arkHp);
-  buildBar.set(progress);
+  hpText.textContent = String(Math.max(0, Math.round(hp)));
+  hpFill.style.width = Math.max(0, hp) + "%";
+  arkText.textContent = String(Math.max(0, Math.round(arkHp)));
+  buildText.textContent = Math.round(progress) + "%";
   waveLabel.textContent = "Wave " + wave;
   waveLabel.style.opacity = elapsed < labelUntil ? "1" : "0";
 }
@@ -698,8 +724,8 @@ function shieldBlocks(pos) {
 function project(pos) {
   proj.set(pos.x, pos.y, pos.z).project(camera);
   return {
-    sx: (proj.x * 0.5 + 0.5) * window.innerWidth,
-    sy: (-proj.y * 0.5 + 0.5) * window.innerHeight,
+    sx: (proj.x * 0.5 + 0.5) * viewW,
+    sy: (-proj.y * 0.5 + 0.5) * viewH,
     behind: proj.z > 1
   };
 }
@@ -766,7 +792,7 @@ function protectedPoints() {
   const list = [{ x: noah.position.x, z: noah.position.z, r: 0.85, kind: "noah" }];
   list.push({ x: 0, z: 2.35, r: 1.15, kind: "ark" });
   for (const a of animals) {
-    list.push({ x: a.group.position.x, z: a.group.position.z, r: a.kind === "bird" ? 0.7 : 0.95, kind: a.kind, animal: a });
+    list.push({ x: a.group.position.x, z: a.group.position.z, r: 0.95, kind: a.kind, animal: a });
   }
   return list;
 }
@@ -1074,19 +1100,13 @@ function idleWorld(dt, now) {
   fxSys.tick(dt);
   for (const a of animals) {
     a.scare = Math.max(0, a.scare - dt * 1.3);
-    const bob = a.sculpt ? 0 : Math.sin(t * 2.2 + a.phase) * (a.kind === "bird" ? 0.12 : 0.035);
+    const bob = a.sculpt ? 0 : Math.sin(t * 2.2 + a.phase) * 0.035;
     a.group.position.x = a.hx + a.awayX * a.scare * 0.85;
     a.group.position.z = a.hz + a.awayZ * a.scare * 0.85;
     a.group.position.y = a.hy + bob + a.scare * 0.18;
-    if (a.kind === "bird" && a.group.userData.wings) {
-      const flap = Math.sin(t * 9 + a.phase) * 0.7;
-      a.group.userData.wings[0].rotation.z = flap;
-      a.group.userData.wings[1].rotation.z = -flap;
-    }
-    if (a.kind === "sheep") a.group.position.y += Math.abs(Math.sin(t * 3 + a.phase)) * 0.04;
     if (a.sculpt) a.sculpt.userData.step(t, a.scare, a.phase);
     else if (a.actor) {
-      const clip = a.kind === "bird" ? "walk" : (a.scare > 0.2 ? "run" : "idle");
+      const clip = a.scare > 0.2 ? "run" : "idle";
       a.actor.play(clip, 0.2);
       a.actor.tick(dt);
     } else stepQuadruped(a.group, t, a.phase);
@@ -1364,13 +1384,17 @@ function onLookUp(e) {
   lookPtr.pts = [];
 }
 
+let viewW = 0;
+let viewH = 0;
 function resize() {
+  viewW = view.clientWidth;
+  viewH = view.clientHeight;
   const w = window.innerWidth;
   const h = window.innerHeight;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(dpr);
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
+  renderer.setSize(viewW, viewH, false);
+  camera.aspect = viewW / viewH;
   camera.updateProjectionMatrix();
   fx.width = Math.round(w * dpr);
   fx.height = Math.round(h * dpr);
@@ -1498,8 +1522,8 @@ const vicCam = [
   [7, 7.5, 6.5, -12, 0, 2.6, 2.4],
   [13, 0.5, 7.5, -15, 0, 3.0, 3],
   [18, 0.8, 4.0, -12, 0.8, 3.6, 3],
-  [23, 0.9, 2.5, -9.2, 0.9, 2.5, 3],
-  [26, 0.9, 2.5, -9.2, 0.9, 2.5, 3]
+  [23, 0.7, 1.85, -7.0, 0.7, 2.25, 3],
+  [26, 0.7, 1.85, -7.0, 0.7, 2.25, 3]
 ];
 const knightOpen = [
   [0, -2.2, -8.2, 0.2, "Walking_A"],
@@ -1550,7 +1574,7 @@ function stepNoahStory(t, victory, dt) {
   const walkEnd = noahWalkAt + noahStart.distanceTo(noahHome) / noahSkin.speed;
   const heading = Math.atan2(noahHome.x - noahStart.x, noahHome.z - noahStart.z) - Math.PI;
   const u = victory ? 1 : Math.min(1, Math.max(0, (t - noahWalkAt) / (walkEnd - noahWalkAt)));
-  noah.position.lerpVectors(noahStart, noahHome, u);
+  noah.position.lerpVectors(noahStart, victory ? noahKneel : noahHome, u);
   noah.rotation.z = 0;
   noahSkin.model.rotation.y = victory ? 0 : heading * (1 - span(t, walkEnd, walkEnd + noahTurnTime));
   const beat = noahBeatAt(t, victory, walkEnd);
@@ -1590,7 +1614,7 @@ function renderStory(t, victory, dt) {
   for (const a of animals) {
     if (a.sculpt) a.sculpt.userData.step(t, 0, a.phase);
     else if (a.actor) {
-      a.actor.play(a.kind === "bird" ? "walk" : "idle", 0.2);
+      a.actor.play("idle", 0.2);
       a.actor.tick(dt);
     } else stepQuadruped(a.group, t, a.phase);
   }
@@ -1619,8 +1643,9 @@ function renderStory(t, victory, dt) {
     }
     dove.visible = t >= 14.2 && t <= 19.2;
     if (dove.visible) {
-      const f = span(t, 14.2, 18.4);
-      dove.position.set(lerp(-7.5, 0.8, f), lerp(6.8, 3.6, f) + Math.sin(t * 5) * 0.25, lerp(-4.5, 1.4, f));
+      const f = span(t, 14.2, 17.2);
+      const away = span(t, 17.6, 19.2);
+      dove.position.set(lerp(-7.5, 0.8, f) + away * 9, lerp(6.8, 3.6, f) + away * 6 + Math.sin(t * 5) * 0.25, lerp(-4.5, 1.4, f) + away * 3);
       dove.rotation.y = Math.atan2(8.3, 5.9);
       const flap = Math.sin(t * 14) * 0.55;
       doveWings[0].rotation.z = flap;
@@ -1656,6 +1681,7 @@ function publishView(dt) {
 let last = performance.now();
 let shotStart = 0;
 function frame(now) {
+  if (view.clientWidth !== viewW || view.clientHeight !== viewH) resize();
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   if (params.get("shot") === "1" && screen === "fight") {
@@ -1761,28 +1787,11 @@ function storybookActor(actor) {
 const HIDES = {
   elephant: { kind: "elephant", base: "#7a7268", lift: 0.06 },
   giraffe: { kind: "giraffe", base: "#d8b87e", patch: "#8e5426", line: "#ecdcb4", lift: 0.08, scale: 0.75 },
-  bird: { kind: "plain", base: "#a89a88", lift: 0.08 }
+  sheep: { kind: "plain", base: "#efe4cf", lift: 0.07 }
 };
-function hideActor(actor, hide) {
-  actor.model.traverse((obj) => {
-    if (!obj.isMesh || !obj.material || Array.isArray(obj.material)) return;
-    obj.material = storybookHide(THREE, obj, hide);
-  });
-}
-function dressSheep(group) {
-  const fleece = paintWool(THREE);
-  const wool = new THREE.MeshStandardMaterial({ map: fleece.map, bumpMap: fleece.bump, bumpScale: 2.2, color: 0xf0e6d4, roughness: 0.9, metalness: 0, emissive: 0x2a2620, emissiveIntensity: 1 });
-  const face = new THREE.MeshStandardMaterial({ color: 0x3a2e26, roughness: 0.8, metalness: 0, emissive: 0x0e0a08, emissiveIntensity: 1 });
-  group.traverse((obj) => {
-    if (!obj.isMesh || !obj.material || !obj.material.color) return;
-    const hex = obj.material.color.getHex();
-    if (hex === new THREE.Color(0xf7f4ee).getHex()) obj.material = wool;
-    else if (hex === new THREE.Color(0x2c241c).getHex()) obj.material = face;
-  });
-}
 function sculptHerd() {
   for (const animal of animals) {
-    if (animal.kind !== "elephant" && animal.kind !== "giraffe") continue;
+    if (animal.kind === "lion") continue;
     animal.group.traverse((obj) => { if (obj.isMesh) obj.visible = false; });
     animal.sculpt = sculptAnimal(THREE, animal.kind, HIDES[animal.kind]);
     animal.sculpt.userData.step(0, 0, animal.phase);
@@ -1790,38 +1799,24 @@ function sculptHerd() {
   }
 }
 async function dressWorld() {
-  const [gltf, lionGlb, lionessGlb] = await Promise.all([
-    loadPack(["parrot"]),
+  const lions = animals.filter((a) => a.kind === "lion");
+  for (const animal of lions) animal.group.traverse((obj) => { if (obj.isMesh) obj.visible = false; });
+  const glbs = await Promise.all([
     loadGltf("../assets/den3d/models/lion_v4.glb"),
     loadGltf("../assets/den3d/models/lioness_v4.glb")
   ]);
-  let lionIdx = 0;
-  for (const animal of animals) {
-    if (animal.sculpt) continue;
-    if (animal.kind === "sheep") {
-      dressSheep(animal.group);
-      continue;
-    }
-    animal.group.traverse((obj) => { if (obj.isMesh) obj.visible = false; });
-    let actor;
-    if (animal.kind === "lion") {
-      actor = createActor(THREE, lionIdx === 0 ? lionGlb : lionessGlb, { scale: METER, yaw: Math.PI / 2 });
-      storybookActor(actor);
-      lionIdx += 1;
-    } else {
-      actor = createActor(THREE, gltf.parrot, { scale: 0.2, yaw: Math.PI / 2 });
-      hideActor(actor, HIDES[animal.kind]);
-    }
-    actor.play(animal.kind === "bird" ? "walk" : "idle", 0);
+  lions.forEach((animal, i) => {
+    const actor = createActor(THREE, glbs[i], { scale: METER, yaw: Math.PI / 2 });
+    storybookActor(actor);
+    actor.play("idle", 0);
     actor.tick(0.016);
     animal.group.add(actor.model);
     animal.actor = actor;
-  }
+  });
 }
-window.addEventListener("resize", resize);
 resize();
-sculptHerd();
 dressWorld();
+sculptHerd();
 if (skipOpen) resetRound();
 else {
   document.body.className = "cine";

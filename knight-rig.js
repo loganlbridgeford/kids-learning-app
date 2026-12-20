@@ -709,6 +709,9 @@ export function mountKnightRig(THREE, knight) {
   return {
     swordGrp,
     shieldMesh: shield,
+    fill,
+    beltLight,
+    blob: shadow,
     skin,
     gold,
     rig,
