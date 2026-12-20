@@ -306,12 +306,12 @@ function makeElephant() { return buildElephant(THREE); }
 function makeGiraffe() { return buildGiraffe(THREE); }
 function makeSheep() { return buildSheep(THREE); }
 const roster = [
-  ["lion", -3.6, 0.5, 0],
-  ["lion", -4.55, 1.25, 0],
-  ["elephant", 3.35, 0.4, 0],
-  ["elephant", 4.55, 1.25, 0],
-  ["giraffe", -5.35, 2.15, 0],
-  ["giraffe", 5.4, 2.3, 0],
+  ["lion", -3.6, 0.3, 0],
+  ["lion", -4.95, 1.0, 0],
+  ["elephant", 3.35, 0.25, 0],
+  ["elephant", 5.2, 0.9, 0],
+  ["giraffe", -5.6, 2.3, 0],
+  ["giraffe", 5.7, 2.5, 0],
   ["sheep", -2.15, 0.28, 0],
   ["sheep", 2.2, 0.22, 0]
 ];
@@ -341,12 +341,12 @@ const YARD = [
   { kind: "walkway", x: -0.35, z: 4.3, w: 4.3, d: 0.8 },
   { kind: "crane", x: 5.6, z: 5.4, r: 0.16 },
   { kind: "pitchfire", x: 5.2, z: -1.6, r: 0.72 },
-  { kind: "barrels", x: 6.3, z: -0.7, r: 0.72 },
+  { kind: "barrels", x: 6.1, z: -0.9, r: 0.72 },
   { kind: "lumber", x: -7.0, z: -0.7, w: 2.6, d: 0.9, box: [1.4, 0.48] },
   { kind: "sawhorses", x: -4.0, z: -2.8, w: 1.6, box: [0.96, 0.4] },
   { kind: "bench", x: 7.2, z: -4.0, w: 1.6, d: 0.6, box: [0.82, 0.32] },
   { kind: "bench", x: -7.2, z: -4.4, yaw: Math.PI, w: 1.6, d: 0.6, box: [0.82, 0.32] },
-  { kind: "rope", x: -9.0, z: -1.9, r: 0.3 },
+  { kind: "rope", x: -9.6, z: 0.6, r: 0.3 },
   { kind: "rope", x: 3.9, z: 3.95, r: 0.3 },
   { kind: "post", x: -1.7, z: -1.8, r: 0.16 },
   { kind: "post", x: 2.9, z: -2.6, yaw: Math.PI, r: 0.16 },
@@ -766,8 +766,10 @@ function clampKnight() {
   const box = LEVEL.bounds;
   knightPos.x = Math.max(box.minX, Math.min(box.maxX, knightPos.x));
   knightPos.z = Math.max(box.minZ, Math.min(box.maxZ, knightPos.z));
-  for (const b of boxes) pushBox(knightPos, b, 0.08);
-  for (const body of solids) pushCircle(knightPos, body.x, body.z, body.r);
+  for (let pass = 0; pass < 4; pass++) {
+    for (const b of boxes) pushBox(knightPos, b, 0.08);
+    for (const body of solids) pushCircle(knightPos, body.x, body.z, body.r);
+  }
 }
 function spiritPad(spirit) {
   return Math.max(0.12, 0.7 * (spirit.radius || 0) - BODY);
@@ -784,9 +786,7 @@ function shoveSpirits() {
     sp.mesh.position.copy(sp.pos);
     if (sp.skin) sp.skin.model.position.set(sp.pos.x, sp.skin.model.position.y, sp.pos.z);
   }
-  const box = LEVEL.bounds;
-  knightPos.x = Math.max(box.minX, Math.min(box.maxX, knightPos.x));
-  knightPos.z = Math.max(box.minZ, Math.min(box.maxZ, knightPos.z));
+  clampKnight();
 }
 function protectedPoints() {
   const list = [{ x: noah.position.x, z: noah.position.z, r: 0.85, kind: "noah" }];
@@ -1474,6 +1474,18 @@ pub.seek = (x, z) => {
 };
 pub.slash = swordSlash;
 pub.face = (x, z) => { yaw = Math.atan2(x - knightPos.x, z - knightPos.z); };
+pub.warp = (x, z) => {
+  knightPos.set(x, 0, z);
+  velX = 0;
+  velZ = 0;
+  clampKnight();
+};
+pub.calm = () => {
+  melee.clear();
+  for (const w of wisps) w.alive = false;
+  archerUp = false;
+  clearWindup();
+};
 pub.chase = (x, z) => {
   if (screen !== "fight") return;
   const dx = x - knightPos.x;

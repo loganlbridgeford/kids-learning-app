@@ -455,7 +455,7 @@ export function createYard(THREE, scene) {
       { pts: [[17, -9], [12.5, -6.4], [8.8, -3.8], [6.2, -2.4]], nx: -0.5, nz: 0.86 }
     ],
     sawdust: [{ x: -4.0, z: -2.8, r: 1.3 }, { x: 7.2, z: -4.0, r: 1.1 }, { x: -7.0, z: -0.7, r: 1.4 }, { x: 2.6, z: 2.6, r: 2.2 }, { x: -1.4, z: 1.2, r: 1.1 }],
-    pitch: [{ x: 5.2, z: -1.6, r: 1.2 }, { x: 6.3, z: -0.7, r: 1.0 }, { x: -3.0, z: 2.2, r: 1.6 }],
+    pitch: [{ x: 5.2, z: -1.6, r: 1.2 }, { x: 6.1, z: -0.9, r: 1.0 }, { x: -3.0, z: 2.2, r: 1.6 }],
     shade: [{ x: 0, z: 2.35, r: 5.4, a: 0.34 }]
   };
   const groundTex = paintYardGround(THREE, AREA, groundMarks, 11);
