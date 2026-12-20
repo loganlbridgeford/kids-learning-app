@@ -13,7 +13,7 @@ export function mountEnemy(THREE, key, options) {
 
 export function mountArrow(THREE, fallback) {
   const arrow = mountEnemy(THREE, "shadow_archer_arrow", { scale: 3 });
-  arrow.model.scale.set(8, 8, 1);
+  arrow.model.scale.set(4, 4, 1);
   arrow.model.rotation.x = -Math.PI / 2;
   arrow.model.position.y = -arrow.height / 2;
   const holder = new THREE.Group();
