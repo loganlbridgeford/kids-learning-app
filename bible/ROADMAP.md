@@ -27,9 +27,9 @@ Drawing methods:
 |---|---|---|---|---|---|
 | 0 | Outside Eden intro | Yes | 21 cues, 2D | Adam, Eve, Cain, Abel, crowd, Noah as 2D people. Serpent line art. Knight rigged 2D. | Story only. Hands off to Noah. |
 | 1 | Noah | Yes | 3D, 6 open and 6 victory | Noah cast to KayKit Barbarian. Lion, elephant, giraffe, parrot Kenney. Sheep cast. Ark, dove, rainbow proc. Archer KayKit Rogue. Wisps proc. Melee spirits KayKit skeletons. | Noah's wife and sons absent. Sheep has no GLB. |
-| 2 | Lot | Yes | 3D, 8 open and 4 victory | Lot and allies KayKit. Melchizedek KayKit Mage. Horses Kenney. Babel boxes. | Abram absent. |
+| 2 | Lot | Yes | 3D, 8 open and 4 victory | Lot and allies KayKit. Abram Daniel-base GLB. Melchizedek KayKit Mage. Horses Kenney. Babel boxes. | Abram is a visual skin only. |
 | 3 | Sodom | Yes | 3D, 5 open and 5 victory | Lot's family KayKit (wife is Mage). Angels tinted KayKit. Salt pillar is a dungeon column. Meteors spheres. | Mob absent. Pillar is a stand-in. |
-| 4 | Hagar | Yes | 2D, open and victory | Hagar and Ishmael proc wanderers. Archer and wisps proc. Melee spirits raw, no dress. | No pack or cast use. Angel absent. |
+| 4 | Hagar | Yes | 2D, open and victory | Hagar and Ishmael proc wanderers. Sarah Daniel-base GLB at camp edge. Archer and wisps proc. Melee spirits raw, no dress. | No pack or cast use. Angel absent. |
 | 5 | Joseph | Yes | 2D, 6 open and 4 victory | Joseph, brothers, traders all proc. | Jacob absent. No cast or pack. |
 | 6 | Baby Moses | Yes | 2D, 4 open and 6 victory | Miriam proc. Basket and baby primitives. Spirits proc. | Pharaoh's daughter is 2D only. |
 | 7 | Darkness | Yes | 3D, 4 open and 1 victory | Families capsule to KayKit. Foes spheres to KayKit skeletons. | Moses absent. Own melee code, not `shadow-melee.js`. |

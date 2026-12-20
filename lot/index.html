@@ -161,6 +161,7 @@ import {
   makeCampfire, stepCampfire, makeStoneHouse,
   resolveBodies, pushCircle, sinkDead, aimRig, mixKeys, moveRig
 } from "../stage.js";
+import { spawnCharacter } from "../bible/character-registry.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["lot"] });
 
@@ -855,6 +856,11 @@ function idleWorld(dt, now) {
     drive(raider, windup ? "1H_Ranged_Aiming" : "Idle", dt, 0.12);
   }
   for (const horse of horses) drive(horse, "walk", dt, 0.25);
+  if (abrahamSkin) {
+    abrahamSkin.setPose(abrahamFight.x, abrahamFight.z, abrahamFight.yaw);
+    abrahamSkin.play("idle");
+    abrahamSkin.update(dt);
+  }
 }
 let spiritPack = null;
 const spiritsDress = makeSpiritDress(THREE, () => spiritPack);
@@ -968,6 +974,10 @@ function resetRound() {
   pub.slashes = 0;
   knightPos.set(0, 0, -3.3);
   lot.position.copy(lotHome);
+  if (abrahamSkin) {
+    abrahamSkin.setPose(abrahamFight.x, abrahamFight.z, abrahamFight.yaw);
+    abrahamSkin.play("idle");
+  }
   placeArcher(1);
   melee.clear();
   melee.spawn(1);
@@ -1256,6 +1266,27 @@ const knightVic = [
   [12, 0.2, -3.1, 0.2, "Cheer"],
   [24, 0, -3.3, 0, "Idle"]
 ];
+let abrahamSkin = null;
+const abrahamFight = { x: -2.05, z: 1.25, yaw: Math.atan2(0.4 - -2.05, 1.7 - 1.25) };
+const abrahamOpen = [
+  [0, 5.5, 6.5, Math.PI, "walk"],
+  [16, 2.7, 4.5, Math.PI, "walk"],
+  [36, 0.2, 2.9, Math.PI, "walk"],
+  [42.4, -0.55, 2.25, 2.7, "walk"],
+  [50, -0.95, 2.15, 0.45, "idle"],
+  [55.8, -0.75, 1.55, 0.15, "walk"],
+  [61, abrahamFight.x, abrahamFight.z, abrahamFight.yaw, "idle"],
+  [80, abrahamFight.x, abrahamFight.z, abrahamFight.yaw, "idle"]
+];
+const abrahamVic = [
+  [0, -1.05, 1.35, Math.PI, "idle"],
+  [8, 0.55, -0.85, 0.2, "walk"],
+  [12.2, 1.15, -1.85, 0.35, "walk"],
+  [12.4, 1.15, -1.85, 0.35, "kneel_pray"],
+  [20.2, 1.15, -1.85, 0.35, "kneel_pray"],
+  [20.4, 1.15, -1.85, 0.35, "stand_up"],
+  [24, 1.15, -1.85, 0.35, "stand_up"]
+];
 function allyPath(i, victory) {
   const home = [[-8.6, -8.2], [-6.6, -9.4], [-10.2, -6.4]][i];
   const camp = [[-1.1, 4.4], [0.1, 4.8], [1.1, 4.2]][i];
@@ -1288,6 +1319,12 @@ function parkStory() {
     man.rotation.y = 0.4;
   });
   melchizedek.visible = false;
+  if (abrahamSkin) {
+    const step = mixKeys(abrahamOpen, 0);
+    abrahamSkin.setPose(step[1], step[2], step[3]);
+    abrahamSkin.play(step[4]);
+    abrahamSkin.update(0.016);
+  }
   babelBeam.visible = false;
   skyDome.setMood("#091020", "#19263c", "#3b2c26", 0.85);
   hemi.intensity = 0.85;
@@ -1304,6 +1341,12 @@ function renderStory(t, victory, dt) {
   moveRig(lot, victory ? lotVic : lotKeys, t, dt);
   allies.forEach((man, i) => moveRig(man, allyPath(i, victory), t, dt));
   moveRig(knight, victory ? knightVic : knightKeys, t, dt);
+  if (abrahamSkin) {
+    const step = mixKeys(victory ? abrahamVic : abrahamOpen, t);
+    abrahamSkin.setPose(step[1], step[2], step[3]);
+    abrahamSkin.play(step[4]);
+    abrahamSkin.update(dt);
+  }
   const knightStep = mixKeys(victory ? knightVic : knightKeys, t);
   knightRig.update(dt, {
     moving: !!(knightStep && (knightStep[4] === "Walking_A" || knightStep[4] === "Running_A")),
@@ -1416,6 +1459,11 @@ beginBtn.addEventListener("click", (e) => {
   beginFight();
 });
 async function dressWorld() {
+  abrahamSkin = await spawnCharacter(scene, "abraham", { x: abrahamOpen[0][1], z: abrahamOpen[0][2], yaw: abrahamOpen[0][3] });
+  if (abrahamSkin && screen === "fight") {
+    abrahamSkin.setPose(abrahamFight.x, abrahamFight.z, abrahamFight.yaw);
+    abrahamSkin.play("idle");
+  }
   const gltf = await loadPack(["barbarian", "mage", "rogue", "hood", "skeleton", "skeleton-mage", "horse", "tower", "castle", "rockA", "rockC", "rockE", "treeA", "treeB", "water", "torch", "barrel"]);
   graft(THREE, lot, gltf.barbarian, 0.56, 0, { tint: 0xc29368, beard: 0x5c4636, headcloth: 0xdcc59e, staff: true });
   graft(THREE, allies[0], gltf.barbarian, 0.58, 0, { tint: 0xb68b60, beard: 0xd6d2ca, headcloth: 0xe8ddc6, staff: true });

@@ -139,7 +139,8 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
   }
 }
 </script>
@@ -176,6 +177,7 @@ import { deferHit, landHit } from "../strike-feel.js";
 import { paintSwings } from "../slash-fx.js";
 import { mountKnightRig } from "../knight-rig.js";
 import { drawRiggedKnight } from "../knight-draw.js";
+import { spawnCharacter } from "../bible/character-registry.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["hagar", "ishmael"] });
 
@@ -470,6 +472,11 @@ skinBag.position.set(0.03, -0.15, 0.07);
 hagar.userData.pose.arms[1].add(skinBag);
 const hagarHome = hagar.position.clone();
 const boyHome = ishmael.position.clone();
+let sarahSkin = null;
+const sarahCamp = { x: 2.55, z: -2.15, yaw: Math.atan2(0.35 - 2.55, 1.15 - -2.15) };
+(async () => {
+  sarahSkin = await spawnCharacter(scene, "sarah", sarahCamp);
+})();
 function pairCenter() {
   return {
     x: (hagar.position.x + ishmael.position.x) / 2,
@@ -1218,6 +1225,11 @@ function updateFight(dt, now) {
   melee.update(dt);
   knightHp.tick(dt);
   idleWorld(dt, now);
+  if (sarahSkin) {
+    sarahSkin.setPose(sarahCamp.x, sarahCamp.z, sarahCamp.yaw);
+    sarahSkin.play("idle");
+    sarahSkin.update(dt);
+  }
   for (let i = swings.length - 1; i >= 0; i--) {
     swings[i].life -= dt;
     if (swings[i].life <= 0) swings.splice(i, 1);
@@ -2132,6 +2144,12 @@ function frame(now) {
     cineT += dt;
     drawOpen(cineT);
     words(openCues, cineT);
+    if (sarahSkin) {
+      sarahSkin.play("idle");
+      sarahSkin.update(dt);
+    }
+    placeCamera(dt);
+    renderer.render(scene, camera);
     if (cineT >= CALL_AT) beginBtn.hidden = false;
     if (cineT >= CALL_AT + AUTO_AFTER) beginFight();
   } else if (screen === "victory") {
