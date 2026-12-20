@@ -365,8 +365,9 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       spirit.moving = !busy && dist > spirit.reach * 0.92;
 
       if (spirit.moving) {
-        spirit.pos.x += (dx / dist) * speed * dt;
-        spirit.pos.z += (dz / dist) * speed * dt;
+        const walk = hooks.steer ? hooks.steer(spirit, dx / dist, dz / dist, knight) : { x: dx / dist, z: dz / dist };
+        spirit.pos.x += walk.x * speed * dt;
+        spirit.pos.z += walk.z * speed * dt;
         spirit.body.rotation.x = 0.18;
         spirit.body.rotation.z = Math.sin(elapsed * 5.2 + spirit.seed) * 0.08;
       } else if (!busy) {

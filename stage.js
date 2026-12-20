@@ -493,6 +493,79 @@ export function pushBox(pos, box, pad) {
   return true;
 }
 
+function slideAlong(x, z, nx, nz, gap, margin, side) {
+  const into = x * nx + z * nz;
+  if (into >= 0) return null;
+  const w = gap <= 0 ? 1 : 1 - gap / margin;
+  const tx = -nz;
+  const tz = nx;
+  const along = x * tx + z * tz;
+  const dir = side || (along < 0 ? -1 : 1);
+  const tang = dir * Math.max(along * dir, w);
+  const keep = into * (1 - w);
+  return [tx * tang + nx * keep, tz * tang + nz * keep];
+}
+
+// Which way round a box to go: the turn that swings the body toward the target about the box centre, so the
+// choice holds steady along a face and round its corners; a dead-centre approach takes the nearer end.
+function boxSide(pos, box, nx, nz, target) {
+  const cx = (box.minX + box.maxX) / 2;
+  const cz = (box.minZ + box.maxZ) / 2;
+  if (target) {
+    const turn = (pos.x - cx) * (target.z - cz) - (pos.z - cz) * (target.x - cx);
+    const scale = Math.hypot(pos.x - cx, pos.z - cz) * Math.hypot(target.x - cx, target.z - cz);
+    if (Math.abs(turn) > scale * 1e-3) return turn > 0 ? 1 : -1;
+  }
+  const alongX = Math.abs(nz) >= Math.abs(nx);
+  const up = (alongX ? pos.x - cx : pos.z - cz) >= 0 ? 1 : -1;
+  const tangentAxis = alongX ? -nz : nx;
+  return up * (tangentAxis >= 0 ? 1 : -1);
+}
+
+// Bend a walk direction (unit dirX, dirZ) around round and box colliders: within `margin` of an obstacle the
+// part heading into it fades out, and a head-on approach slides along it instead of stalling. Boxes are rounded
+// the way that turns toward `target`, so a body never flips back and forth along a long face.
+export function steer(pos, dirX, dirZ, solids, boxes, opts) {
+  const o = opts || {};
+  const pad = o.pad || 0;
+  const margin = o.margin || 0.6;
+  let x = dirX;
+  let z = dirZ;
+  for (const s of solids || []) {
+    const dx = pos.x - s.x;
+    const dz = pos.z - s.z;
+    const d = Math.hypot(dx, dz);
+    const gap = d - s.r - pad;
+    if (gap > margin) continue;
+    const nx = d > 1e-6 ? dx / d : 0;
+    const nz = d > 1e-6 ? dz / d : -1;
+    const next = slideAlong(x, z, nx, nz, gap, margin, 0);
+    if (next) [x, z] = next;
+  }
+  for (const b of boxes || []) {
+    const px = Math.max(b.minX, Math.min(b.maxX, pos.x));
+    const pz = Math.max(b.minZ, Math.min(b.maxZ, pos.z));
+    let dx = pos.x - px;
+    let dz = pos.z - pz;
+    let d = Math.hypot(dx, dz);
+    let gap = d - pad;
+    if (d < 1e-6) {
+      const faces = [[pos.x - b.minX, -1, 0], [b.maxX - pos.x, 1, 0], [pos.z - b.minZ, 0, -1], [b.maxZ - pos.z, 0, 1]];
+      faces.sort((p, q) => p[0] - q[0]);
+      [, dx, dz] = faces[0];
+      d = 1;
+      gap = -faces[0][0] - pad;
+    }
+    if (gap > margin) continue;
+    const nx = dx / d;
+    const nz = dz / d;
+    const next = slideAlong(x, z, nx, nz, gap, margin, boxSide(pos, b, nx, nz, o.target));
+    if (next) [x, z] = next;
+  }
+  const len = Math.hypot(x, z);
+  return len > 1e-6 ? { x: x / len, z: z / len } : { x: dirX, z: dirZ };
+}
+
 export function resolveBodies(knightPos, meleeSpirits, solids, boxes) {
   for (const s of solids) pushCircle(knightPos, s.x, s.z, s.r);
   for (const b of boxes || []) pushBox(knightPos, b, 0.1);
