@@ -969,7 +969,7 @@ function idleWorld(dt, now) {
   hammer.rotation.z = -0.5 + Math.sin(t * 7) * (noahScare > 0.2 ? 0.15 : 0.85);
   noahScare = Math.max(0, noahScare - dt * 1.6);
   noah.position.z = noahHome.z - noahScare * 0.28;
-  noah.rotation.z = noahScare * 0.15;
+  noah.rotation.z = noahSkin.ready ? 0 : noahScare * 0.15;
   for (const cf of campfires) stepCampfire(cf, t, fxSys);
   fxSys.tick(dt);
   for (const a of animals) {
