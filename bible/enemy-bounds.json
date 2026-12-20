@@ -305,54 +305,54 @@
       }
     }
   },
-  "noah_daniel_base": {
-    "md5": "e5ede926f96e9b6d024eabbe1b0b5dfa",
+  "noah_v3_1_sculpted": {
+    "md5": "3c2cbb93a2abfcfe127a25bdcb3239db",
     "clips": {
       "hit": {
         "minY": 0.007,
-        "maxY": 1.7086,
+        "maxY": 1.6502,
         "propMinY": 0.5215,
         "duration": 0.667
       },
       "idle": {
         "minY": 0.0083,
-        "maxY": 1.7094,
+        "maxY": 1.6492,
         "propMinY": 0.4873,
         "duration": 2
       },
       "kneel_pray": {
         "minY": 0.003,
-        "maxY": 1.7101,
+        "maxY": 1.6496,
         "propMinY": 0.018,
         "duration": 1.333
       },
       "pray_loop": {
         "minY": 0.0094,
-        "maxY": 1.126,
+        "maxY": 1.0695,
         "propMinY": 0.018,
         "duration": 3
       },
       "stand_up": {
         "minY": 0.003,
-        "maxY": 1.7101,
+        "maxY": 1.6496,
         "propMinY": 0.0163,
         "duration": 1.333
       },
       "turn_left": {
         "minY": 0.0062,
-        "maxY": 1.7094,
+        "maxY": 1.6481,
         "propMinY": 0.472,
         "duration": 0.792
       },
       "turn_right": {
         "minY": 0.0065,
-        "maxY": 1.7094,
+        "maxY": 1.6481,
         "propMinY": 0.4736,
         "duration": 0.792
       },
       "walk": {
         "minY": 0.0055,
-        "maxY": 1.6917,
+        "maxY": 1.6311,
         "propMinY": 0.445,
         "duration": 1
       }

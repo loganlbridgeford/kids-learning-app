@@ -292,7 +292,7 @@ noah.userData.rig.armR.add(hammer);
 noah.position.set(1.7, 0, 0.95);
 noah.rotation.y = Math.PI;
 const noahBody = [...noah.children];
-const noahSkin = mountEnemy(THREE, "noah_daniel_base");
+const noahSkin = mountEnemy(THREE, "noah_v3_1_sculpted");
 noah.add(noahSkin.model);
 noahSkin.loaded.then(() => { for (const part of noahBody) part.visible = !noahSkin.ready; });
 const noahStart = new THREE.Vector3(0.1, 0, 0.55);

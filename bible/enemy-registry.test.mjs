@@ -71,10 +71,10 @@ test("no clip of the seven spirits or the allies dips below the floor, and none 
 });
 
 test("Noah ships all eight clips, grounded, and his mallet never touches the floor", () => {
-  const key = "noah_daniel_base";
+  const key = "noah_v3_1_sculpted";
   const spec = ALLIES[key];
-  assert.equal(createHash("md5").update(glb(key)).digest("hex"), "e5ede926f96e9b6d024eabbe1b0b5dfa");
-  assert.equal(enemyUrl(key), "/assets/characters/noah_daniel_base.glb");
+  assert.equal(createHash("md5").update(glb(key)).digest("hex"), "3c2cbb93a2abfcfe127a25bdcb3239db");
+  assert.equal(enemyUrl(key), "/assets/characters/noah_v3_1_sculpted.glb");
   const clips = ["hit", "idle", "kneel_pray", "pray_loop", "stand_up", "turn_left", "turn_right", "walk"];
   assert.deepEqual(clipsOf(glb(key)).sort(), clips);
   for (const clip of clips) {
