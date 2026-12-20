@@ -51,12 +51,12 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
 
   function weaponMesh(kind) {
     const g = new THREE.Group();
-    const darkMetal = new THREE.MeshStandardMaterial({ color: 0x3b3348, roughness: 0.45, metalness: 0.55 });
+    const darkMetal = new THREE.MeshStandardMaterial({ color: 0x2c2424, roughness: 0.45, metalness: 0.55 });
     const paleEdge = new THREE.MeshBasicMaterial({ color: 0xf4ece0 });
     const wood = new THREE.MeshStandardMaterial({ color: 0x5c3a24, roughness: 0.88 });
     const arm = new THREE.Mesh(
       new THREE.CapsuleGeometry(0.06, 0.22, 3, 6),
-      new THREE.MeshStandardMaterial({ color: 0x1b1124, roughness: 0.9 })
+      new THREE.MeshStandardMaterial({ color: 0x140c0c, roughness: 0.9 })
     );
     arm.rotation.x = Math.PI / 2;
     arm.position.z = 0.08;
@@ -84,7 +84,7 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       const grip = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.07, 0.18), wood);
       grip.position.z = 0.12;
       g.add(grip);
-      const cross = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.065, 0.065), new THREE.MeshBasicMaterial({ color: 0xd7b56a }));
+      const cross = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.065, 0.065), new THREE.MeshBasicMaterial({ color: 0x5a1610 }));
       cross.position.z = 0.24;
       g.add(cross);
       const blade = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.86, 4), paleEdge);
@@ -125,14 +125,14 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
     const scale = spec.scale || 1;
 
     const mat = new THREE.MeshStandardMaterial({
-      color: 0x160d20,
-      emissive: 0x241038,
+      color: 0x120a0a,
+      emissive: 0x3a0606,
       roughness: 0.88,
       emissiveIntensity: 0.55
     });
     const trimMat = new THREE.MeshStandardMaterial({
-      color: 0x2a183c,
-      emissive: 0x3b1854,
+      color: 0x1e1010,
+      emissive: 0x5a0a08,
       roughness: 0.8,
       emissiveIntensity: 0.45
     });
@@ -165,7 +165,7 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       body.add(shoulder);
     }
 
-    const eyeMat = new THREE.MeshBasicMaterial({ color: spec.boss ? 0xff6a4a : 0xffcc58 });
+    const eyeMat = new THREE.MeshBasicMaterial({ color: spec.boss ? 0xff6a4a : 0xff3a24 });
     const left = new THREE.Mesh(eyeGeo, eyeMat);
     const right = new THREE.Mesh(eyeGeo, eyeMat);
     left.position.set(-0.11, 0.58, 0.25);
@@ -336,11 +336,11 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       if (spirit.hitFlash > 0) {
         spirit.hitFlash = Math.max(0, spirit.hitFlash - dt);
         const f = spirit.hitFlash / 0.16;
-        spirit.mat.emissive.setHex(f > 0.25 ? 0xffe49a : 0x241038);
+        spirit.mat.emissive.setHex(f > 0.25 ? 0xff6a4a : 0x3a0606);
         spirit.mat.emissiveIntensity = 0.55 + f * 1.6;
         spirit.body.scale.set(1 + f * 0.14, 1 - f * 0.12, 1 + f * 0.14);
       } else {
-        spirit.mat.emissive.setHex(0x241038);
+        spirit.mat.emissive.setHex(0x3a0606);
         spirit.mat.emissiveIntensity = 0.55;
         spirit.body.scale.set(1, 1, 1);
       }
