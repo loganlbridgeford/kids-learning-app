@@ -84,7 +84,7 @@ export function createSwordSwing(group) {
 export function bindStrikePress(button, buffer, live) {
   window.addEventListener("pointerdown", (e) => {
     if (!live() || (e.button != null && e.button > 0)) return;
-    if (e.target === button) return;
+    if (button.contains(e.target)) return;
     const r = button.getBoundingClientRect();
     const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
     if (!inside) return;
