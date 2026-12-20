@@ -177,7 +177,7 @@ import { deferHit, landHit } from "../strike-feel.js";
 import { paintSwings } from "../slash-fx.js";
 import { mountKnightRig } from "../knight-rig.js";
 import { drawRiggedKnight } from "../knight-draw.js";
-import { spawnS1 } from "../bible/characters/index.js";
+import { spawnCharacter } from "../bible/character-registry.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["hagar", "ishmael"] });
 
@@ -475,7 +475,7 @@ const boyHome = ishmael.position.clone();
 let sarahSkin = null;
 const sarahCamp = { x: 2.55, z: -2.15, yaw: Math.atan2(0.35 - 2.55, 1.15 - -2.15) };
 (async () => {
-  sarahSkin = await spawnS1(scene, "sarah", sarahCamp);
+  sarahSkin = await spawnCharacter(scene, "sarah", sarahCamp);
 })();
 function pairCenter() {
   return {

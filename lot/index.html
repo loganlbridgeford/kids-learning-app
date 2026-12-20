@@ -161,7 +161,7 @@ import {
   makeCampfire, stepCampfire, makeStoneHouse,
   resolveBodies, pushCircle, sinkDead, aimRig, mixKeys, moveRig
 } from "../stage.js";
-import { spawnS1 } from "../bible/characters/index.js";
+import { spawnCharacter } from "../bible/character-registry.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["lot"] });
 
@@ -1456,7 +1456,7 @@ beginBtn.addEventListener("click", (e) => {
   beginFight();
 });
 async function dressWorld() {
-  abrahamSkin = await spawnS1(scene, "abraham", { x: abrahamOpen[0][1], z: abrahamOpen[0][2], yaw: abrahamOpen[0][3] });
+  abrahamSkin = await spawnCharacter(scene, "abraham", { x: abrahamOpen[0][1], z: abrahamOpen[0][2], yaw: abrahamOpen[0][3] });
   if (abrahamSkin && screen === "fight") {
     abrahamSkin.setPose(abrahamFight.x, abrahamFight.z, abrahamFight.yaw);
     abrahamSkin.play("idle");
