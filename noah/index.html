@@ -336,6 +336,14 @@ hammer.position.set(0.05, -0.42, 0.06);
 noah.userData.rig.armR.add(hammer);
 noah.position.set(1.7, 0, 0.95);
 noah.rotation.y = Math.PI;
+const noahBody = [...noah.children];
+const noahSkin = mountEnemy(THREE, "noah_daniel_base");
+noah.add(noahSkin.model);
+noahSkin.loaded.then(() => { for (const part of noahBody) part.visible = !noahSkin.ready; });
+const noahStart = new THREE.Vector3(0.1, 0, 0.55);
+const noahWalkAt = 0.8;
+const noahTurnTime = 0.6;
+let noahBeat = "";
 
 const animals = [];
 function makeLion() { return buildLion(THREE); }
@@ -984,10 +992,10 @@ function idleWorld(dt, now) {
       a.actor.tick(dt);
     } else stepQuadruped(a.group, t, a.phase);
   }
-  if (noah.userData.actor) {
-    if (noah.userData.actor.mallet) noah.userData.actor.mallet.rotation.x = -0.35 + Math.sin(t * 6.5) * 0.65;
-    noah.userData.actor.play(noahScare > 0.2 ? "Hit_A" : "Idle", 0.2);
-    noah.userData.actor.tick(dt);
+  if (noahSkin.ready) {
+    noahSkin.play("idle");
+    if (noahScare > 0.2) noahSkin.play("hit");
+    noahSkin.tick(dt);
   } else stepPerson(noah, t, 0.4);
   if (archer.userData.actor) {
     bow.visible = !archerSkin.ready;
@@ -1410,6 +1418,9 @@ function parkStory() {
   noah.position.copy(noahHome);
   noah.rotation.set(0, Math.PI, 0);
   noah.visible = true;
+  noahSkin.model.rotation.y = 0;
+  noahSkin.reset();
+  noahBeat = "";
   for (const a of animals) {
     a.group.visible = true;
     a.group.position.set(a.hx, a.hy, a.hz);
@@ -1422,6 +1433,34 @@ function parkStory() {
   skyDome.setMood("#0b1628", "#1b2e46", "#364642", 0.85);
   hemi.intensity = 0.88;
   moon.intensity = 0.74;
+}
+function noahBeatAt(t, victory, walkEnd) {
+  if (victory) return t >= KNEEL_AT ? "pray" : "idle";
+  if (t >= noahWalkAt && t < walkEnd) return "walk";
+  if (t >= 11.2 && t < 14.8) return "pray";
+  return t >= 14.8 ? "stand" : "idle";
+}
+function stepNoahStory(t, victory, dt) {
+  if (!noahSkin.ready) return;
+  const walkEnd = noahWalkAt + noahStart.distanceTo(noahHome) / noahSkin.speed;
+  const heading = Math.atan2(noahHome.x - noahStart.x, noahHome.z - noahStart.z) - Math.PI;
+  const u = victory ? 1 : Math.min(1, Math.max(0, (t - noahWalkAt) / (walkEnd - noahWalkAt)));
+  noah.position.lerpVectors(noahStart, noahHome, u);
+  noah.rotation.z = 0;
+  noahSkin.model.rotation.y = victory ? 0 : heading * (1 - span(t, walkEnd, walkEnd + noahTurnTime));
+  const beat = noahBeatAt(t, victory, walkEnd);
+  if (beat !== noahBeat) {
+    noahBeat = beat;
+    if (beat === "walk") noahSkin.play("move", 0.2);
+    else if (beat === "pray") {
+      noahSkin.play("kneel_pray");
+      noahSkin.play("pray_loop");
+    } else if (beat === "stand") {
+      noahSkin.play("stand_up");
+      noahSkin.play("idle");
+    } else noahSkin.play("idle");
+  }
+  noahSkin.tick(dt);
 }
 function renderStory(t, victory, dt) {
   clearCine();
@@ -1440,10 +1479,7 @@ function renderStory(t, victory, dt) {
     downed: false
   });
   for (const cf of campfires) stepCampfire(cf, t, fxSys);
-  if (noah.userData.actor) {
-    if (noah.userData.actor.mallet) noah.userData.actor.mallet.rotation.x = -0.35 + Math.sin(t * 6.5) * 0.65;
-    drive(noah.userData.actor, "Idle", dt, 0.2);
-  }
+  stepNoahStory(t, victory, dt);
   for (const a of animals) {
     if (a.actor) {
       a.actor.play(a.kind === "bird" ? "walk" : "idle", 0.2);
@@ -1614,8 +1650,6 @@ skipBtn.addEventListener("click", (e) => {
 });
 async function dressWorld() {
   const gltf = await loadPack(["barbarian", "hood", "lion", "elephant", "giraffe", "parrot", "barrel", "torch", "rockA", "rockC", "rockE", "treeA", "treeB"]);
-  // Dress Noah as a white-bearded timber builder with mallet (zero axe/hat)
-  graft(THREE, noah, gltf.barbarian, 0.54, 0, { tint: 0xd9c29c, beard: 0xf4f0e6, headcloth: 0xeae0c8, mallet: true });
   // Dress animal pairs (keep woolly procedural sheep; distinct male/female lions!)
   const animalKey = { lion: "lion", elephant: "elephant", giraffe: "giraffe", bird: "parrot" };
   const animalScale = { lion: 0.72, elephant: 0.94, giraffe: 1.12, bird: 0.24 };
