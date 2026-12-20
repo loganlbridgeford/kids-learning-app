@@ -504,6 +504,8 @@ function alongCurve(curve, samples = 64) {
 // A thin leaf (an ear) as a fan around `centre` out to `outline`, thickened and cupped.
 // Built in a local plane: x back/forward, y up, z out of the plane; `fold` curls the top edge outward.
 function leaf(THREE, outline, centre, thick, cup, fold = 0, rings = 6) {
+  const loop = new THREE.CatmullRomCurve3(outline.map((q) => new THREE.Vector3(q[0], q[1], 0)), true);
+  outline = loop.getSpacedPoints(32).slice(0, 32).map((v) => [v.x, v.y]);
   const pos = [];
   const idx = [];
   const S = outline.length;
@@ -512,7 +514,7 @@ function leaf(THREE, outline, centre, thick, cup, fold = 0, rings = 6) {
     for (let j = 0; j < S; j++) {
       const x = centre[0] + rho * (outline[j][0] - centre[0]);
       const y = centre[1] + rho * (outline[j][1] - centre[1]);
-      const th = thick * (1 - 0.75 * rho) + 0.003;
+      const th = thick * (1 - 0.75 * rho) + 0.003 + 0.006 * smooth(0.8, 1, rho);
       pos.push(x, y, cup * rho * rho + fold * smooth(0.06, 0.2, y) * rho + side * th);
       out.push(pos.length / 3 - 1);
     }
@@ -627,7 +629,7 @@ function elephantSpec(THREE) {
   const eye = lin(THREE, 0x2a1a10);
   return {
     cell: 0.02,
-    target: 4300,
+    target: 4000,
     lenWeight: 0.0015,
     sigma: 0.045,
     aoStep: 0.035,
@@ -660,9 +662,9 @@ function elephantSpec(THREE) {
       for (const s of [1, -1]) {
         const tusk = tube(THREE, tuskPath(s), (u) => 0.025 * (1 - 0.8 * Math.pow(u, 1.4)), 14, 8);
         sc.geometry(tusk.geo, KERATIN, "tusk", () => [["head", 1]]);
-        const ear = leaf(THREE, ELEPHANT_EAR, [-0.17, -0.08], 0.024, 0.075, 0.05);
+        const ear = leaf(THREE, ELEPHANT_EAR, [-0.17, -0.08], 0.024, 0.075, 0.05, 4);
         const m = new THREE.Matrix4().makeTranslation(0.63, 1.12, s * 0.19)
-          .multiply(new THREE.Matrix4().makeRotationY(s * 0.22))
+          .multiply(new THREE.Matrix4().makeRotationY(s * 0.1))
           .multiply(new THREE.Matrix4().makeRotationX(-s * 0.08))
           .multiply(new THREE.Matrix4().makeScale(1, 1, s));
         sc.geometry(placed(ear, m), HIDE, s > 0 ? "earL" : "earR", () => [[s > 0 ? "earL" : "earR", 1]]);
@@ -714,7 +716,7 @@ function elephantSpec(THREE) {
       B.head.rotation.y = Math.sin(t * 0.43 + ph * 2) * 0.09;
       B.head.rotation.x = -sway * 0.03;
       const flap = 0.5 + 0.5 * Math.sin(t * 1.25 + ph);
-      const ear = 0.02 + flap * flap * 0.26 + s * 0.45;
+      const ear = 0.02 + flap * flap * 0.16 + s * 0.5;
       B.earL.rotation.y = ear;
       B.earR.rotation.y = -ear;
       B.earL.rotation.z = Math.sin(t * 1.25 + ph) * 0.03;
@@ -749,8 +751,9 @@ function giraffeSpec(THREE) {
     cone([0.41, 1.39, 0], [0.52, 1.62, 0], 0.085, 0.065, "neck1", 0.05, { sz: 0.8 }),
     cone([0.52, 1.62, 0], [0.6, 1.82, 0], 0.065, 0.054, "neck2", 0.04, { sz: 0.85 }),
     ell([0.635, 1.875, 0], [0.072, 0.056, 0.05], "head", 0.04),
-    cone([0.66, 1.87, 0], [0.795, 1.765, 0], 0.046, 0.03, "head", 0.035),
-    cone([0.665, 1.84, 0], [0.775, 1.745, 0], 0.03, 0.021, "jaw", 0.02),
+    cone([0.66, 1.875, 0], [0.815, 1.755, 0], 0.044, 0.026, "head", 0.035, { sz: 0.85 }),
+    ell([0.8, 1.758, 0], [0.032, 0.026, 0.026], "head", 0.025),
+    cone([0.665, 1.84, 0], [0.79, 1.735, 0], 0.028, 0.02, "jaw", 0.02),
     ell([0.7, 1.905, 0], [0.026, 0.02, 0.02], "head", 0.025),
     ...sides((s) => [ell([0.668, 1.9, s * 0.042], [0.022, 0.02, 0.014], "head", 0.02)]),
     ...sides((s) => [ell([0.675, 1.902, s * 0.053], [0.013, 0.012, 0.009], "head", 0.008, { sub: true })])
@@ -768,7 +771,8 @@ function giraffeSpec(THREE) {
   const tailBones = ["tail0", "tail1", "tail2"];
   const neckPath = [[0.6, 1.86, 0], [0.56, 1.72, 0], [0.48, 1.53, 0], [0.38, 1.36, 0], [0.27, 1.21, 0], [0.18, 1.16, 0]];
   const skin = lin(THREE, 0xffffff);
-  const muzzle = [0.62, 0.55, 0.5];
+  const face = [1.22, 1.14, 1.06];
+  const lips = [0.55, 0.48, 0.44];
   const hoof = lin(THREE, 0x2e241c);
   const mane = lin(THREE, 0x6b4420);
   const black = lin(THREE, 0x1a1410);
@@ -857,7 +861,7 @@ function giraffeSpec(THREE) {
       if (tag === "knob" || tag === "tuft") return black;
       if (tag === "eye") return eye;
       let c = skin;
-      if (p[0] > 0.72 && p[1] > 1.7) c = mix(c, muzzle, smooth(0.72, 0.79, p[0]) * 0.7);
+      if (p[1] > 1.7) c = mix(mix(c, face, smooth(0.66, 0.76, p[0])), lips, smooth(0.8, 0.84, p[0]) * 0.8);
       if (tag === "ossicone") c = mix(c, [0.55, 0.45, 0.38], smooth(1.93, 1.98, p[1]));
       return scale(c, ao);
     },
