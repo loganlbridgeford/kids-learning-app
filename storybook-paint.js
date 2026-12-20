@@ -804,8 +804,10 @@ const HIDE_COLOUR = `
       hide = mix(hide, uHideLine, smoothstep(0.32, 0.1, vHideP.y * uHideScale) * 0.6);
     #endif
     #ifdef HIDE_WRINKLE
-      float w = abs(sin(p.y * 110.0 + hideFbm(p * 9.0) * 9.0 + sin(p.z * 31.0) * 1.5));
-      hide *= mix(0.86, 1.0, smoothstep(0.0, 0.25, w));
+      float w = abs(sin(p.y * 70.0 + hideFbm(p * 7.0) * 8.0 + sin(p.z * 23.0) * 1.2));
+      hide *= mix(0.88, 1.0, smoothstep(0.0, 0.3, w));
+      vec3 cr = hideVoronoi(p * 38.0 + hideFbm(p * 11.0) * 0.5);
+      hide *= 1.0 - (1.0 - smoothstep(0.0, 0.08, cr.y - cr.x)) * 0.22;
       hide *= 0.84 + 0.3 * hideFbm(p * 30.0);
     #endif
     diffuseColor.rgb = hide * shade;
@@ -861,7 +863,7 @@ export function storybookHide(THREE, mesh, o) {
     uHideBase: { value: base },
     uHidePatch: { value: new THREE.Color(o.patch ?? o.base) },
     uHideLine: { value: new THREE.Color(o.line ?? o.base) },
-    uHideScale: { value: 1 / height },
+    uHideScale: { value: o.scale ?? 1 / height },
     uHideL0: { value: bodyLuminance(mesh) }
   };
   mat.onBeforeCompile = (shader) => {
