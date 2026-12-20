@@ -202,6 +202,40 @@ export function mergeStatic(THREE, root) {
   return out;
 }
 
+// Distant land: painted fields and groves that cool and lift toward the haze with distance, lighter on the
+// crests, so the hills read as layered storybook country rather than one fogged silhouette.
+const HILL_FRAG = `
+  varying vec3 vHillW;
+  uniform vec3 uHillNear;
+  uniform vec3 uHillFar;
+  uniform vec3 uHillTop;
+  float hillHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float hillNoise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hillHash(i), hillHash(i + vec2(1, 0)), f.x), mix(hillHash(i + vec2(0, 1)), hillHash(i + vec2(1, 1)), f.x), f.y);
+  }
+  float hillFbm(vec2 p) { return hillNoise(p) * 0.55 + hillNoise(p * 2.3 + 4.1) * 0.3 + hillNoise(p * 5.1 + 9.3) * 0.15; }
+`;
+const HILL_COLOUR = `
+  #include <map_fragment>
+  {
+    float d = length(vHillW.xz);
+    float farK = smoothstep(30.0, 112.0, d);
+    float crest = clamp(vHillW.y / 18.0, 0.0, 1.0);
+    vec3 mid = mix(uHillNear, uHillFar, 0.4) * vec3(0.96, 1.08, 0.92);
+    vec3 tone = farK < 0.5 ? mix(uHillNear, mid, farK * 2.0) : mix(mid, uHillFar, farK * 2.0 - 1.0);
+    tone = mix(tone, uHillTop, crest * crest * (0.65 - farK * 0.3));
+    float groves = smoothstep(0.52, 0.66, hillFbm(vHillW.xz * 0.13 + vHillW.y * 0.05));
+    tone = mix(tone, tone * vec3(0.38, 0.52, 0.44), groves * (1.0 - farK * 0.5));
+    float fields = hillFbm(vHillW.xz * 0.045 + 2.0);
+    tone *= 0.55 + fields * 0.9;
+    tone *= 0.86 + 0.28 * hillNoise(vHillW.xz * 0.9 + vHillW.y);
+    diffuseColor.rgb = mix(diffuseColor.rgb, tone, smoothstep(24.0, 36.0, d));
+  }
+`;
+
 const SKY_VERT = `
   varying vec3 vDir;
   void main() {
@@ -222,7 +256,25 @@ const SKY_FRAG = `
   uniform float uSun;
   uniform float uStorm;
   uniform float uStormU;
+  uniform float uPaint;
   uniform sampler2D uClouds;
+  float skyHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float skyNoise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(skyHash(i), skyHash(i + vec2(1, 0)), f.x), mix(skyHash(i + vec2(0, 1)), skyHash(i + vec2(1, 1)), f.x), f.y);
+  }
+  float skyFbm(vec2 p) {
+    float a = 0.5;
+    float t = 0.0;
+    for (int i = 0; i < 5; i++) {
+      t += skyNoise(p) * a;
+      p = mat2(1.6, 1.2, -1.2, 1.6) * p + 3.7;
+      a *= 0.5;
+    }
+    return t;
+  }
   void main() {
     vec3 d = normalize(vDir);
     float h = d.y;
@@ -240,7 +292,23 @@ const SKY_FRAG = `
     float lit = c.r * (1.0 - uStorm * 0.85) * (1.0 - bank * 0.8);
     vec3 cloud = mix(uCloudDark, uCloudLit, lit);
     cloud += uSunColor * pow(s, 3.0) * lit * 0.6 * uSun;
-    col = mix(col, cloud, cover * smoothstep(-0.02, 0.03, h));
+    col = mix(col, cloud, cover * smoothstep(-0.02, 0.03, h) * (1.0 - uPaint));
+    if (uPaint > 0.0) {
+      // Painted cloud deck for the clearing storm: banks projected on a ceiling plane, lit on the sun side
+      // with warm rims, thinning to a clear gold strip at the horizon.
+      vec2 p = d.xz / (max(h, 0.0) + 0.16) * 0.55 + vec2(3.0, 1.0);
+      vec2 toSun = normalize(uSunDir.xz + 1e-4) * 0.18;
+      float n = skyFbm(p);
+      float nSun = skyFbm(p + toSun);
+      float bankP = 1.0 - smoothstep(0.1, 0.4, az);
+      float deck = smoothstep(0.4, 0.6, n + bankP * 0.16 - smoothstep(0.25, 0.8, h) * 0.18);
+      deck *= smoothstep(0.012, 0.07, h);
+      float rim = clamp((nSun - n) * 5.0 + 0.45, 0.0, 1.0);
+      vec3 painted = mix(uCloudDark, uCloudLit, rim * 0.8 + 0.08);
+      painted += uSunColor * smoothstep(0.44, 0.5, n) * (1.0 - smoothstep(0.5, 0.6, n)) * 0.35;
+      painted = mix(painted, uHorizon, (1.0 - smoothstep(0.0, 0.22, h)) * 0.45);
+      col = mix(col, painted, deck * uPaint);
+    }
     col += uSunColor * pow(s, 900.0) * 6.0 * uSun * (1.0 - cover * 0.7);
     gl_FragColor = vec4(col, 1.0);
     #include <tonemapping_fragment>
@@ -264,6 +332,7 @@ function createSky(THREE, scene) {
     uSun: { value: 1 },
     uStorm: { value: 0 },
     uStormU: { value: stormU },
+    uPaint: { value: 0 },
     uClouds: { value: paintSkyClouds(THREE, sunU, stormU) }
   };
   const dome = new THREE.Mesh(
@@ -285,6 +354,9 @@ function createSky(THREE, scene) {
       if (mood.sunColor) uniforms.uSunColor.value.set(mood.sunColor);
       if (mood.sun != null) uniforms.uSun.value = mood.sun;
       if (mood.storm != null) uniforms.uStorm.value = mood.storm;
+      uniforms.uStormU.value = mood.stormU ?? stormU;
+      uniforms.uPaint.value = mood.paint ?? 0;
+      if (mood.sunDir) uniforms.uSunDir.value.set(mood.sunDir.x, mood.sunDir.y, mood.sunDir.z);
     }
   };
 }
@@ -403,16 +475,30 @@ export function createYard(THREE, scene) {
     const z = lp.getZ(i);
     const r = Math.hypot(x, z);
     const a = Math.atan2(z, x);
-    const rise = Math.max(0, (r - 25) / 30);
+    const rise = Math.max(0, (r - 26) / 40);
     const hills = rise * rise * (3.4 + Math.sin(a * 3 + 0.7) * 1.8 + Math.sin(a * 7 + 2.1) * 0.9 + Math.sin(r * 0.21) * 0.8);
     lp.setY(i, r < 25 ? -0.03 : hills - 0.03);
   }
   landGeo.computeVertexNormals();
-  const land = new THREE.Mesh(landGeo, std({ map: meadowTex.map, bumpMap: meadowTex.bump, bumpScale: 1.6, color: 0xd8d0b8, roughness: 0.95, emissive: 0x1c2010, emissiveMap: meadowTex.map, emissiveIntensity: 0.14 }));
+  const hillUniforms = {
+    uHillNear: { value: new THREE.Color("#5e6a34") },
+    uHillFar: { value: new THREE.Color("#7c7f8e") },
+    uHillTop: { value: new THREE.Color("#b0a070") }
+  };
+  const paintHills = (mat) => {
+    mat.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, hillUniforms);
+      shader.vertexShader = "varying vec3 vHillW;\n" + shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvHillW = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+      shader.fragmentShader = HILL_FRAG + shader.fragmentShader.replace("#include <map_fragment>", HILL_COLOUR);
+    };
+    mat.customProgramCacheKey = () => "hills";
+    return mat;
+  };
+  const land = new THREE.Mesh(landGeo, paintHills(std({ map: meadowTex.map, bumpMap: meadowTex.bump, bumpScale: 1.6, color: 0xd8d0b8, roughness: 0.95, emissive: 0x1c2010, emissiveMap: meadowTex.map, emissiveIntensity: 0.14 })));
   land.receiveShadow = true;
   scene.add(land);
 
-  const hillMat = std({ map: meadowTex.map, color: 0x8a9478, roughness: 1, emissive: 0x202418, emissiveIntensity: 0.3 });
+  const hillMat = paintHills(std({ map: meadowTex.map, color: 0xd8d0b8, roughness: 1, emissive: 0x202418, emissiveIntensity: 0.2 }));
   for (let i = 0; i < 9; i++) {
     const a = (i / 9) * TAU + rand() * 0.4;
     const r = 78 + rand() * 14;
@@ -424,6 +510,13 @@ export function createYard(THREE, scene) {
   }
 
   const sky = createSky(THREE, scene);
+  const hills = {
+    set(m) {
+      if (m.near) hillUniforms.uHillNear.value.set(m.near);
+      if (m.far) hillUniforms.uHillFar.value.set(m.far);
+      if (m.top) hillUniforms.uHillTop.value.set(m.top);
+    }
+  };
 
   // ---- the ark ----------------------------------------------------------------------------------------------
   function buildArk(ark) {
@@ -1114,5 +1207,5 @@ export function createYard(THREE, scene) {
     mergeStatic(THREE, far);
   }
 
-  return { root, far, ground, land, sky, mats, lights, buildArk, prop, finish, tick, feet, hullAt, scatterAt };
+  return { root, far, ground, land, sky, hills, mats, lights, buildArk, prop, finish, tick, feet, hullAt, scatterAt };
 }
