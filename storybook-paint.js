@@ -376,7 +376,7 @@ export function paintStrakes(THREE, rows, pitchEnd, seed = 41) {
   const r = rough.getContext("2d");
   const rand = seeded(seed);
   const rowH = h / rows;
-  const woods = [[150, 98, 56], [138, 88, 50], [162, 108, 62], [128, 82, 46], [146, 94, 52]];
+  const woods = [[124, 90, 62], [112, 80, 54], [136, 100, 68], [104, 76, 52], [120, 88, 60]];
   g.fillStyle = "#24160c";
   g.fillRect(0, 0, w, h);
   b.fillStyle = "#202020";

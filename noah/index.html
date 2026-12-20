@@ -240,7 +240,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.setClearColor(0x6a5a5c, 1);
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x9a7f74, LEVEL.fogDensity);
+scene.fog = new THREE.FogExp2(0x8e8076, LEVEL.fogDensity);
 const camera = new THREE.PerspectiveCamera(42, 1, 0.3, LEVEL.cameraFar);
 
 const knightPos = new THREE.Vector3(0, 0, -3.3);
@@ -325,26 +325,26 @@ const arkBox = { minX: -4.15, maxX: 4.25, minZ: 1.22, maxZ: 3.45 };
 const rampBox = { minX: -3.2, maxX: -0.75, minZ: 0.92, maxZ: 1.22 };
 const BODY = 0.3;
 const WISP_PAD = 0.3;
-// Each row builds the prop and its collider: r = circle about (x, z), box = local half-extents, posts = local circles.
+// Each row builds the prop and its collider: r = circle about (x, z), box = local half-extents.
 const YARD = [
   { kind: "tower", x: -3.2, z: 4.3, w: 1.4, d: 1.0, box: [0.84, 0.56] },
   { kind: "tower", x: 2.5, z: 4.3, w: 1.4, d: 1.0, box: [0.84, 0.56] },
-  { kind: "walkway", x: -0.35, z: 4.3, w: 4.3, d: 0.8, posts: [[-0.86, 0.4, 0.1], [0.86, 0.4, 0.1]] },
-  { kind: "crane", x: 4.9, z: 5.0, r: 0.16 },
-  { kind: "pitchfire", x: 4.9, z: -1.4, r: 0.72 },
-  { kind: "barrels", x: 6.1, z: -0.3, r: 0.72 },
-  { kind: "lumber", x: -6.6, z: -0.45, w: 2.6, d: 0.9, box: [1.4, 0.48] },
-  { kind: "sawhorses", x: -4.4, z: -2.3, w: 1.6, box: [0.96, 0.4] },
-  { kind: "bench", x: 6.6, z: -3.2, w: 1.6, d: 0.6, box: [0.82, 0.32] },
-  { kind: "bench", x: -6.8, z: -3.9, yaw: Math.PI, w: 1.6, d: 0.6, box: [0.82, 0.32] },
-  { kind: "rope", x: -4.9, z: 0.9, r: 0.3 },
-  { kind: "rope", x: 2.2, z: 0.62, r: 0.3 },
-  { kind: "post", x: -2.9, z: -0.9, r: 0.16 },
-  { kind: "post", x: 3.0, z: -0.2, yaw: Math.PI, r: 0.16 },
+  { kind: "walkway", x: -0.35, z: 4.3, w: 4.3, d: 0.8 },
+  { kind: "crane", x: 5.6, z: 5.4, r: 0.16 },
+  { kind: "pitchfire", x: 5.2, z: -1.6, r: 0.72 },
+  { kind: "barrels", x: 6.3, z: -0.7, r: 0.72 },
+  { kind: "lumber", x: -7.0, z: -0.7, w: 2.6, d: 0.9, box: [1.4, 0.48] },
+  { kind: "sawhorses", x: -4.0, z: -2.8, w: 1.6, box: [0.96, 0.4] },
+  { kind: "bench", x: 7.2, z: -4.0, w: 1.6, d: 0.6, box: [0.82, 0.32] },
+  { kind: "bench", x: -7.2, z: -4.4, yaw: Math.PI, w: 1.6, d: 0.6, box: [0.82, 0.32] },
+  { kind: "rope", x: -9.0, z: -1.9, r: 0.3 },
+  { kind: "rope", x: 3.9, z: 3.95, r: 0.3 },
+  { kind: "post", x: -1.7, z: -1.8, r: 0.16 },
+  { kind: "post", x: 2.9, z: -2.6, yaw: Math.PI, r: 0.16 },
   { kind: "boulder", x: -7.8, z: 2.8, w: 0.85, r: 0.85 },
-  { kind: "boulder", x: 7.0, z: 3.6, w: 0.85, r: 0.85 },
-  { kind: "boulder", x: -5.9, z: -5.6, w: 0.6, r: 0.6 },
-  { kind: "boulder", x: 8.2, z: -4.6, w: 0.7, r: 0.7 },
+  { kind: "boulder", x: 7.8, z: 4.5, w: 0.85, r: 0.85 },
+  { kind: "boulder", x: -5.0, z: -6.4, w: 0.6, r: 0.6 },
+  { kind: "boulder", x: 9.6, z: -5.9, w: 0.7, r: 0.7 },
   { kind: "stump", x: 2.9, z: -5.2, w: 0.3, r: 0.34 },
   { kind: "stump", x: -2.6, z: -6.4, w: 0.34, r: 0.38 },
   { kind: "logs", x: 7.8, z: 1.3, yaw: Math.PI / 2, w: 2.2, d: 1.0, box: [1.12, 0.5] },
@@ -355,7 +355,7 @@ const YARD = [
   { kind: "tree", x: -6.8, z: 9.2, w: 0.36, extra: "olive", r: 0.4 },
   { kind: "tree", x: 1.2, z: 10.8, w: 0.46, extra: "cedar", r: 0.5 },
   { kind: "tree", x: 6.5, z: 9.5, w: 0.34, extra: "olive", r: 0.38 },
-  { kind: "tree", x: -8.5, z: -9.0, w: 0.42, extra: "cedar", r: 0.45 },
+  { kind: "tree", x: -11.5, z: -8.0, w: 0.42, extra: "cedar", r: 0.45 },
   { kind: "tree", x: 8.0, z: -10.0, w: 0.36, extra: "olive", r: 0.4 }
 ];
 const yardSolids = [];
@@ -366,7 +366,6 @@ for (const row of YARD) {
   const c = Math.cos(turn);
   const sn = Math.sin(turn);
   if (row.r) yardSolids.push({ x: row.x, z: row.z, r: row.r + BODY });
-  for (const [px, pz, pr] of row.posts || []) yardSolids.push({ x: row.x + px * c + pz * sn, z: row.z - px * sn + pz * c, r: pr + BODY });
   if (row.box) {
     const hx = Math.abs(row.box[0] * c) + Math.abs(row.box[1] * sn) + BODY;
     const hz = Math.abs(row.box[0] * sn) + Math.abs(row.box[1] * c) + BODY;
@@ -439,7 +438,7 @@ scene.add(rainbow);
 
 const hemi = new THREE.HemisphereLight(0x9cb4e8, 0x6f4a2a, 0.88);
 scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffddb0, 2.1);
+const sun = new THREE.DirectionalLight(0xffddb0, 1.5);
 sun.castShadow = true;
 sun.shadow.mapSize.set(1024, 1024);
 sun.shadow.camera.left = -12;
@@ -456,11 +455,11 @@ const rim = new THREE.DirectionalLight(0x7fa0ff, 0.6);
 rim.position.set(-14, 9, 16);
 scene.add(rim);
 const MOODS = {
-  dusk: { top: "#2c3a6a", mid: "#9a6a78", horizon: "#f0a868", ground: "#5a4438", cloudLit: "#ffc890", cloudDark: "#3c3448", sunColor: "#ffc27a", sun: 1, storm: 0, fog: 0x9a7f74, hemi: 0.88, key: 2.1, keyColor: 0xffddb0 },
+  dusk: { top: "#2c3a6a", mid: "#9a6a78", horizon: "#f0a868", ground: "#5a4438", cloudLit: "#ffc890", cloudDark: "#3c3448", sunColor: "#ffc27a", sun: 1, storm: 0, fog: 0x8e8076, hemi: 0.88, key: 1.5, keyColor: 0xffddb0 },
   gather: { top: "#1e2440", mid: "#4e4658", horizon: "#9a7462", ground: "#3a3030", cloudLit: "#c89a80", cloudDark: "#282434", sunColor: "#e0a070", sun: 0.45, storm: 0.6, fog: 0x5e5458, hemi: 0.8, key: 1.2, keyColor: 0xe8c0a0 },
   storm: { top: "#141a28", mid: "#2a3242", horizon: "#4c5662", ground: "#24282e", cloudLit: "#6a7484", cloudDark: "#1a1e28", sunColor: "#8090a0", sun: 0, storm: 1, fog: 0x3a424c, hemi: 0.72, key: 0.5, keyColor: 0xb0c0d8 },
-  clearing: { top: "#3a6aa0", mid: "#86a8c8", horizon: "#e8d8b8", ground: "#4c5a5c", cloudLit: "#fff0d8", cloudDark: "#7a8494", sunColor: "#fff0c0", sun: 0.8, storm: 0.25, fog: 0x9eb0bc, hemi: 1.0, key: 1.8, keyColor: 0xfff0d0 },
-  rainbow: { top: "#3d7ec2", mid: "#8ec4e6", horizon: "#f2ecc2", ground: "#56685c", cloudLit: "#ffffff", cloudDark: "#a0aab8", sunColor: "#fff6d0", sun: 1, storm: 0, fog: 0xb8cad4, hemi: 1.12, key: 2.0, keyColor: 0xfff4dc }
+  clearing: { top: "#3a6aa0", mid: "#7c9cc0", horizon: "#e8c8a0", ground: "#4c5a5c", cloudLit: "#fff0d8", cloudDark: "#7a8494", sunColor: "#fff0c0", sun: 0.8, storm: 0.25, fog: 0x8c9aa4, hemi: 1.0, key: 1.8, keyColor: 0xfff0d0 },
+  rainbow: { top: "#3672b8", mid: "#7cb0d8", horizon: "#f0d4a4", ground: "#56685c", cloudLit: "#ffffff", cloudDark: "#a0aab8", sunColor: "#fff6d0", sun: 1, storm: 0, fog: 0x9cacb4, hemi: 1.12, key: 2.0, keyColor: 0xfff4dc }
 };
 function setMood(name) {
   const m = MOODS[name];
@@ -473,16 +472,23 @@ function setMood(name) {
 }
 setMood("dusk");
 const castCheck = { at: -1 };
+const herd = new Set(animals.map((a) => a.group));
+const scenery = new Set([yard.root, ark, yard.far, yard.ground, yard.land, yard.sky.dome, floodWater, rainGroup, rainbow]);
 function castShadows(t) {
   if (t - castCheck.at < 0.5) return;
   castCheck.at = t;
   scene.traverse((obj) => {
     if (!obj.isMesh && !obj.isSkinnedMesh) return;
     if (obj.userData.shadowSet) return;
+    if (obj.isInstancedMesh) return;
     let p = obj;
-    while (p && p !== scene && p !== yard.root && p !== ark) p = p.parent;
-    if (p === yard.root || p === ark) return;
+    while (p && p !== scene && !scenery.has(p) && !herd.has(p) && !/wisp|spirit/.test(p.name)) p = p.parent;
+    if (scenery.has(p)) return;
     obj.userData.shadowSet = true;
+    if (herd.has(p) || (p && /wisp|spirit/.test(p.name))) {
+      obj.castShadow = false;
+      return;
+    }
     if (obj.material && obj.material.transparent) return;
     obj.castShadow = true;
   });
@@ -547,7 +553,8 @@ const pub = {
   ready: false, screen: "open", hp: 100, progress: 0, wave: 1, wavesCleared: 0,
   enemies: [], win: null, slashes: 0
 };
-window.game = pub; window.__scene = scene;
+window.game = pub;
+pub.colliders = { solids, boxes, yardSolids, yardBoxes, body: BODY };
 
 let seed = 1;
 let elapsed = 0;
@@ -1440,18 +1447,18 @@ function words(cues, t) {
 }
 
 const openCam = [
-  [0, -4.6, 4.4, -7.8, 0.2, 1.5, 1.4],
-  [7, 4.8, 4.0, -5.8, 0.4, 1.5, 1.6],
-  [14, -1.8, 3.6, -5.2, 0.6, 1.35, 1.2],
-  [19, 0.4, 2.8, -6.8, 0, 1.25, -1.8],
-  [24, 0, 3.1, -6.4, 0, 1.2, -1.2]
+  [0, -11, 6.2, -9.5, 0.4, 1.6, 1.6],
+  [7, 5.5, 3.6, -7.8, 0.8, 1.4, 1.2],
+  [14, -2.6, 2.6, -5.0, 1.2, 1.1, 1.0],
+  [19, 0.6, 4.2, -9.6, 0.4, 1.0, -0.8],
+  [24, 0.4, 4.6, -10.4, 0.4, 1.0, -0.4]
 ];
 const vicCam = [
-  [0, -3.6, 4.0, -6.6, 0, 1.6, 1.6],
-  [7, 4.6, 5.2, -7.8, 0, 2.2, 2.0],
-  [13, 0.6, 5.6, -9.4, 0, 2.5, 2.4],
-  [18, 0.2, 4.6, -9.8, 0, 2.6, 2.6],
-  [26, 0.4, 3.6, -8.4, 0, 1.8, 1.2]
+  [0, -6.5, 3.8, -8.6, 1.2, 1.4, 1.2],
+  [7, 7.5, 6.5, -12, 0, 2.6, 2.4],
+  [13, 0.5, 7.5, -15, 0, 3.0, 3],
+  [18, 0.6, 4.2, -12.5, 0.4, 3.2, 4],
+  [26, 1.0, 2.7, -8.6, 1.0, 2.9, 3.0]
 ];
 const knightOpen = [
   [0, -2.2, -8.2, 0.2, "Walking_A"],

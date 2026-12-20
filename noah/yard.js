@@ -297,9 +297,9 @@ export function createYard(THREE, scene) {
   const far = new THREE.Group();
   scene.add(far);
 
-  const timberTex = paintTimber(THREE, [150, 100, 58], [1, 1], 31);
-  const freshTex = paintTimber(THREE, [192, 146, 92], [1, 1], 37);
-  const greyTex = paintTimber(THREE, [118, 96, 74], [1, 1], 43);
+  const timberTex = paintTimber(THREE, [128, 94, 64], [1, 1], 31);
+  const freshTex = paintTimber(THREE, [178, 144, 104], [1, 1], 37);
+  const greyTex = paintTimber(THREE, [112, 98, 84], [1, 1], 43);
   const strakeTex = paintStrakes(THREE, HULL.rows, 0.36, 41);
   const ropeTex = paintRope(THREE, [1, 1]);
   const stoneTex = paintStone(THREE, [1, 1], 71);
@@ -372,18 +372,18 @@ export function createYard(THREE, scene) {
   const AREA = { x0: -18, z0: -17.5, size: 36, px: 2048 };
   const groundMarks = {
     dirt: [
-      { x: 0.2, z: 0.6, rx: 9.6, rz: 6.8, tone: [118, 86, 54], alpha: 0.5, frays: 1700 },
-      { x: 0.1, z: 2.3, rx: 6.2, rz: 2.8, tone: [92, 64, 40], alpha: 0.55, frays: 700 },
-      { x: -5.6, z: -1.2, rx: 3.2, rz: 2.2, tone: [134, 100, 64], alpha: 0.45, frays: 360 },
-      { x: 5.6, z: -2.0, rx: 2.8, rz: 2.2, tone: [110, 80, 52], alpha: 0.45, frays: 300 },
-      { x: 0, z: -4.5, rx: 3.6, rz: 2.4, tone: [126, 94, 60], alpha: 0.35, frays: 320 }
+      { x: 0.2, z: 0.6, rx: 9.6, rz: 6.8, tone: [176, 150, 110], alpha: 0.66, frays: 2200 },
+      { x: 0.1, z: 2.3, rx: 6.2, rz: 2.8, tone: [120, 94, 66], alpha: 0.55, frays: 700 },
+      { x: -5.6, z: -1.2, rx: 3.2, rz: 2.2, tone: [176, 146, 104], alpha: 0.5, frays: 360 },
+      { x: 5.6, z: -2.0, rx: 2.8, rz: 2.2, tone: [150, 120, 86], alpha: 0.5, frays: 300 },
+      { x: 0, z: -4.5, rx: 3.6, rz: 2.4, tone: [160, 130, 92], alpha: 0.4, frays: 320 }
     ],
     ruts: [
       { pts: [[-17, -7.5], [-12, -5.2], [-8.6, -2.6], [-6.4, -0.8]], nx: 0.45, nz: 0.9 },
       { pts: [[17, -9], [12.5, -6.4], [8.8, -3.8], [6.2, -2.4]], nx: -0.5, nz: 0.86 }
     ],
-    sawdust: [{ x: -4.4, z: -2.3, r: 1.3 }, { x: 6.6, z: -3.2, r: 1.1 }, { x: -6.6, z: -0.4, r: 1.4 }, { x: 2.6, z: 2.6, r: 2.2 }, { x: -1.4, z: 1.2, r: 1.1 }],
-    pitch: [{ x: 4.9, z: -1.4, r: 1.2 }, { x: 6.1, z: -0.3, r: 1.0 }, { x: -3.0, z: 2.2, r: 1.6 }],
+    sawdust: [{ x: -4.0, z: -2.8, r: 1.3 }, { x: 7.2, z: -4.0, r: 1.1 }, { x: -7.0, z: -0.7, r: 1.4 }, { x: 2.6, z: 2.6, r: 2.2 }, { x: -1.4, z: 1.2, r: 1.1 }],
+    pitch: [{ x: 5.2, z: -1.6, r: 1.2 }, { x: 6.3, z: -0.7, r: 1.0 }, { x: -3.0, z: 2.2, r: 1.6 }],
     shade: [{ x: 0, z: 2.35, r: 5.4, a: 0.34 }]
   };
   const groundTex = paintYardGround(THREE, AREA, groundMarks, 11);
@@ -499,6 +499,15 @@ export function createYard(THREE, scene) {
         mesh(THREE, sweepGeo(THREE, wale, [0, 1, 0], 0.07, 0.05, span), mats.grey, hull);
       }
     }
+    const deckN = 14;
+    for (let k = 0; k < deckN; k++) {
+      const sa = -0.97 + (k / deckN) * 0.8;
+      const sb = -0.97 + ((k + 1) / deckN) * 0.8;
+      const ha = hullAt(sa, 1);
+      const hb = hullAt(sb, 1);
+      const len = Math.hypot(hb.x - ha.x, hb.y - ha.y) + 0.02;
+      mesh(THREE, boxGeo(THREE, len, 0.07, Math.min(ha.w, hb.w) * 2 + 0.06, span, r2), mats.timber, hull, (ha.x + hb.x) / 2, (ha.y + hb.y) / 2 - 0.04, 0, 0, 0, Math.atan2(hb.y - ha.y, hb.x - ha.x));
+    }
     for (const s of ribs) {
       if (s < -0.15) continue;
       const h = hullAt(s, 1);
@@ -589,7 +598,7 @@ export function createYard(THREE, scene) {
     contact(stand, rampFoot[0] - 0.2, rampZ, 1.0, 0.9);
 
     const lampAt = new THREE.Vector3(-2.25, 2.75, -1.45);
-    lantern(hull, lampAt.x, lampAt.y, lampAt.z, 0.95, 16);
+    lantern(hull, lampAt.x, lampAt.y, lampAt.z, 0.95, 10);
     mesh(THREE, boxGeo(THREE, 0.08, 0.08, 0.42, span, r2), mats.grey, hull, lampAt.x, lampAt.y + 0.36, lampAt.z + 0.2);
     contact(stand, 0, 0, 9.2, 3.2);
     return { hull, lampAt };
@@ -706,7 +715,7 @@ export function createYard(THREE, scene) {
       const log = poleGeo(THREE, 0.07, 0.08, 0.9, 7, 2, rand);
       for (let i = 0; i < 4; i++) mesh(THREE, log, mats.grey, g, 0, 0.1, 0, 0, (i / 4) * Math.PI, Math.PI / 2 - 0.12);
       mesh(THREE, lumpy(THREE, new THREE.SphereGeometry(0.34, 12, 6, 0, TAU, 0, Math.PI / 2), 0.2, 9), mats.coal, g, 0, 0.02, 0, 0, 0, 0, false).scale.set(1, 0.35, 1);
-      fire(g, 0, 0.12, 0, 2.0, 18.5);
+      fire(g, 0, 0.12, 0, 2.0, 11);
       const legGeo = poleGeo(THREE, 0.025, 0.025, 1.45, 6, 2, rand);
       for (let i = 0; i < 3; i++) {
         const a = (i / 3) * TAU + 0.3;
@@ -764,7 +773,7 @@ export function createYard(THREE, scene) {
       const brace = mesh(THREE, boxGeo(THREE, 0.38, 0.05, 0.05, 2, rand), mats.grey, g, 0.14, h - 0.3, 0);
       brace.rotation.z = 0.78;
       mesh(THREE, poleGeo(THREE, 0.006, 0.006, 0.2, 4, 2, rand), mats.rope, g, 0.5, h - 0.24, 0);
-      lantern(g, 0.5, h - 0.48, 0, 1, 17);
+      lantern(g, 0.5, h - 0.48, 0, 1, 8);
       for (let i = 0; i < 3; i++) {
         const a = (i / 3) * TAU;
         mesh(THREE, lumpy(THREE, new THREE.IcosahedronGeometry(0.12, 0), 0.3, 20 + i), mats.stone, g, Math.cos(a) * 0.17, 0.04, Math.sin(a) * 0.17);
@@ -858,10 +867,6 @@ export function createYard(THREE, scene) {
       const boards = Math.round(w / 0.3);
       for (let i = 0; i < boards; i++) mesh(THREE, boxGeo(THREE, w / boards - 0.03, 0.05, d, 2, rand), mats.timber, g, -w / 2 + (i + 0.5) * (w / boards), y, 0, 0, (rand() - 0.5) * 0.02, 0);
       for (const sz of [-d / 2, d / 2]) mesh(THREE, boxGeo(THREE, w, 0.1, 0.1, 2, rand), mats.grey, g, 0, y - 0.08, sz);
-      for (const sx of [-w * 0.2, w * 0.2]) {
-        mesh(THREE, poleGeo(THREE, 0.065, 0.075, y + 0.9, 7, 2, rand), mats.grey, g, sx, (y + 0.9) / 2, d / 2);
-        contact(g, sx, d / 2, 0.5, 0.5);
-      }
       for (let k = 0; k <= 4; k++) mesh(THREE, poleGeo(THREE, 0.03, 0.03, 0.85, 6, 2, rand), mats.grey, g, -w / 2 + (k / 4) * w, y + 0.45, d / 2);
       const rail = mesh(THREE, poleGeo(THREE, 0.03, 0.03, w, 6, 2, rand), mats.rope, g, 0, y + 0.86, d / 2);
       rail.rotation.z = Math.PI / 2;
@@ -1100,8 +1105,8 @@ export function createYard(THREE, scene) {
 
   function finish(ark, blocked) {
     scatter([
-      { x: -4.4, z: -2.3, r: 1.1, n: 140 }, { x: 6.6, z: -3.2, r: 0.9, n: 90 }, { x: -6.6, z: -0.4, r: 1.6, n: 120 },
-      { x: 2.4, z: 1.1, r: 1.8, n: 120 }, { x: -1.6, z: 0.9, r: 1.2, n: 70 }, { x: 4.6, z: 3.9, r: 1.4, n: 70 }, { x: -6.5, z: -3.9, r: 0.9, n: 60 }
+      { x: -4.0, z: -2.8, r: 1.1, n: 140 }, { x: 7.2, z: -4.0, r: 0.9, n: 90 }, { x: -7.0, z: -0.7, r: 1.6, n: 120 },
+      { x: 2.4, z: 1.1, r: 1.8, n: 120 }, { x: -1.6, z: 0.9, r: 1.2, n: 70 }, { x: 4.6, z: 3.9, r: 1.4, n: 70 }, { x: -7.2, z: -4.4, r: 0.9, n: 60 }
     ], blocked);
     addEmbers();
     mergeStatic(THREE, root);
