@@ -498,7 +498,7 @@ export function resolveBodies(knightPos, meleeSpirits, solids, boxes) {
   const alive = meleeSpirits.filter((sp) => sp.alive);
   for (let i = 0; i < alive.length; i++) {
     const a = alive[i];
-    const minSep = 0.92;
+    const minSep = Math.max(0.92, 0.46 + (a.radius || 0));
     const dx = knightPos.x - a.pos.x;
     const dz = knightPos.z - a.pos.z;
     const d = Math.hypot(dx, dz);
@@ -516,8 +516,9 @@ export function resolveBodies(knightPos, meleeSpirits, solids, boxes) {
       const sdx = a.pos.x - b.pos.x;
       const sdz = a.pos.z - b.pos.z;
       const sd = Math.hypot(sdx, sdz);
-      if (sd < 0.88 && sd > 1e-4) {
-        const push = (0.88 - sd) * 0.5 / sd;
+      const gap = Math.max(0.88, (a.radius || 0) + (b.radius || 0));
+      if (sd < gap && sd > 1e-4) {
+        const push = (gap - sd) * 0.5 / sd;
         a.pos.x += sdx * push; a.pos.z += sdz * push;
         b.pos.x -= sdx * push; b.pos.z -= sdz * push;
       }

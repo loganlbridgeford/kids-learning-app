@@ -89,6 +89,7 @@ export function enemyKit(THREE, load, clone) {
       model,
       ready: false,
       height: ENEMIES[key].meters * size,
+      radius: ENEMIES[key].radius * size,
       strike: BOUNDS[key]?.clips[clipName(key, "attack")]?.strike ?? 0,
       get role() { return shot || base; },
       has: (role) => actions.has(role),

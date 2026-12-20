@@ -5,14 +5,14 @@ export const METER = ADULT_HEAD / KNIGHT_METERS;
 export const ENEMY_DIR = "/assets/enemies/";
 
 export const ENEMIES = {
-  sword_spirit: { md5: "8a874cbd9c6eee08fe7d988ba0b1ca0a", meters: 1.9, weapon: "Sword", rolledTurns: "Body", clips: { move: "walk", attack: "slash" } },
-  spear_spirit: { md5: "5835c1895ba3b8a2e2eaffea63cf04a8", meters: 2.11, weapon: "Spear", clips: { move: "walk", attack: "thrust" } },
-  club_spirit: { md5: "dccefd18fdd91813379ffe075020eed9", meters: 2.23, weapon: "Club", rolledTurns: "Root", clips: { move: "walk", attack: "swing" } },
-  fiery_serpent_wisp: { md5: "5c002bb12af7e19204766ccbde13ad6b", meters: 1.56, weapon: "Head", clips: { move: "slither", attack: "rear_strike" } },
-  spirit_of_fear: { md5: "33881899c956654b24a7af313f015b02", meters: 2.88, weapon: "Claws.R", clips: { move: "walk", attack: "claw_slash", slam: "attack" } },
-  shadow_wisp: { md5: "8095e61c4e22ce0c8d306838cd942d2b", meters: 0.86, weapon: "Hand.R", clips: {} },
-  shadow_archer: { md5: "c7e674ccbfdbcd7bfdd532da1e709b40", meters: 1.09, weapon: "StringNock", clips: { attack: "release" } },
-  shadow_archer_arrow: { md5: "8f735a16953d9f5e26eba3d79a7804f1", meters: 0.43, clips: {} }
+  sword_spirit: { md5: "8a874cbd9c6eee08fe7d988ba0b1ca0a", meters: 1.9, radius: 0.48, weapon: "Sword", rolledTurns: "Body", clips: { move: "walk", attack: "slash" } },
+  spear_spirit: { md5: "5835c1895ba3b8a2e2eaffea63cf04a8", meters: 2.11, radius: 0.39, weapon: "Spear", clips: { move: "walk", attack: "thrust" } },
+  club_spirit: { md5: "dccefd18fdd91813379ffe075020eed9", meters: 2.23, radius: 0.86, weapon: "Club", rolledTurns: "Root", clips: { move: "walk", attack: "swing" } },
+  fiery_serpent_wisp: { md5: "5c002bb12af7e19204766ccbde13ad6b", meters: 1.56, radius: 0.52, weapon: "Head", clips: { move: "slither", attack: "rear_strike" } },
+  spirit_of_fear: { md5: "33881899c956654b24a7af313f015b02", meters: 2.88, radius: 0.73, weapon: "Claws.R", clips: { move: "walk", attack: "claw_slash", slam: "attack" } },
+  shadow_wisp: { md5: "8095e61c4e22ce0c8d306838cd942d2b", meters: 0.86, radius: 0.18, weapon: "Hand.R", clips: {} },
+  shadow_archer: { md5: "c7e674ccbfdbcd7bfdd532da1e709b40", meters: 1.09, radius: 0.28, weapon: "StringNock", clips: { attack: "release" } },
+  shadow_archer_arrow: { md5: "8f735a16953d9f5e26eba3d79a7804f1", meters: 0.43, radius: 0.05, clips: {} }
 };
 
 export const MELEE_SKINS = { sword: "sword_spirit", spear: "spear_spirit", club: "club_spirit" };

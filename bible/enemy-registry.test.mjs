@@ -20,6 +20,7 @@ registerHooks({
 });
 const { attachShadowMelee } = await import("../shadow-melee.js");
 const { createStrikeBuffer, bindStrikePress } = await import("../knight-strike.js");
+const { resolveBodies } = await import("../stage.js");
 
 function glb(key) {
   return readFileSync(new URL(enemyUrl(key).slice(1), root));
@@ -210,5 +211,25 @@ test("the attack clip reaches its weapon strike exactly on the damage frame", ()
   const before = scrubs.slice(0, hit).map((s) => s.t);
   for (let i = 1; i < before.length; i++) assert.ok(before[i] >= before[i - 1] - 1e-9, "the attack clip never rewinds");
   assert.ok(spirit.skin.strike - before.at(-1) < 0.03, "no visible jump at the strike");
+  done();
+});
+
+test("bodies never overlap the knight or each other, sized to each model", () => {
+  const { melee, done } = arena();
+  melee.spawn(1);
+  const [a, b, c] = melee.spirits;
+  a.pos.set(0.1, a.pos.y, 0.2);
+  b.pos.set(0.2, b.pos.y, 0.1);
+  c.pos.set(-0.1, c.pos.y, 0.15);
+  const pos = { x: 0, z: 0 };
+  for (let i = 0; i < 60; i++) resolveBodies(pos, melee.spirits, [], []);
+  for (const s of melee.spirits) {
+    assert.ok(s.radius > 0, s.kind + " radius");
+    assert.ok(Math.hypot(s.pos.x - pos.x, s.pos.z - pos.z) >= Math.max(0.92, 0.46 + s.radius) - 0.01, s.kind + " clears the knight");
+    for (const o of melee.spirits) {
+      if (o === s) continue;
+      assert.ok(Math.hypot(s.pos.x - o.pos.x, s.pos.z - o.pos.z) >= Math.max(0.88, s.radius + o.radius) - 0.02, s.kind + " clears " + o.kind);
+    }
+  }
   done();
 });

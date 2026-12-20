@@ -219,6 +219,7 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       reach: spec.reach,
       boss: !!spec.boss,
       hits,
+      radius: skin.radius,
       alive: true,
       dead: false,
       pos,
