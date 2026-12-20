@@ -357,7 +357,7 @@ export function createYard(THREE, scene) {
     parent.add(g);
     const entry = { group: g, flameMat, halo, phase, light: null, base: 0 };
     if (light) {
-      const pl = new THREE.PointLight(0xff9636, light, 11.2, 1.28);
+      const pl = new THREE.PointLight(0xff9636, light, 7, 1.28);
       pl.position.set(x, y + 0.45 * size, z);
       parent.add(pl);
       entry.light = pl;
@@ -598,7 +598,7 @@ export function createYard(THREE, scene) {
     contact(stand, rampFoot[0] - 0.2, rampZ, 1.0, 0.9);
 
     const lampAt = new THREE.Vector3(-2.25, 2.75, -1.45);
-    lantern(hull, lampAt.x, lampAt.y, lampAt.z, 0.95, 10);
+    lantern(hull, lampAt.x, lampAt.y, lampAt.z, 0.95, 7);
     mesh(THREE, boxGeo(THREE, 0.08, 0.08, 0.42, span, r2), mats.grey, hull, lampAt.x, lampAt.y + 0.36, lampAt.z + 0.2);
     contact(stand, 0, 0, 9.2, 3.2);
     return { hull, lampAt };
@@ -622,7 +622,7 @@ export function createYard(THREE, scene) {
     const halo = new THREE.Mesh(new THREE.PlaneGeometry(0.9 * s, 0.9 * s), mats.halo);
     halo.userData.live = true;
     g.add(halo);
-    const pl = new THREE.PointLight(0xff9636, light || 16, 11.2, 1.28);
+    const pl = new THREE.PointLight(0xff9636, light || 6, 6.5, 1.28);
     g.add(pl);
     lights.push(pl);
     flames.push({ group: null, flameMat: null, halo, phase: flames.length * 2.17 + 1.1, light: pl, base: light || 16 });
@@ -715,7 +715,7 @@ export function createYard(THREE, scene) {
       const log = poleGeo(THREE, 0.07, 0.08, 0.9, 7, 2, rand);
       for (let i = 0; i < 4; i++) mesh(THREE, log, mats.grey, g, 0, 0.1, 0, 0, (i / 4) * Math.PI, Math.PI / 2 - 0.12);
       mesh(THREE, lumpy(THREE, new THREE.SphereGeometry(0.34, 12, 6, 0, TAU, 0, Math.PI / 2), 0.2, 9), mats.coal, g, 0, 0.02, 0, 0, 0, 0, false).scale.set(1, 0.35, 1);
-      fire(g, 0, 0.12, 0, 2.0, 11);
+      fire(g, 0, 0.12, 0, 2.0, 8);
       const legGeo = poleGeo(THREE, 0.025, 0.025, 1.45, 6, 2, rand);
       for (let i = 0; i < 3; i++) {
         const a = (i / 3) * TAU + 0.3;
@@ -773,7 +773,7 @@ export function createYard(THREE, scene) {
       const brace = mesh(THREE, boxGeo(THREE, 0.38, 0.05, 0.05, 2, rand), mats.grey, g, 0.14, h - 0.3, 0);
       brace.rotation.z = 0.78;
       mesh(THREE, poleGeo(THREE, 0.006, 0.006, 0.2, 4, 2, rand), mats.rope, g, 0.5, h - 0.24, 0);
-      lantern(g, 0.5, h - 0.48, 0, 1, 8);
+      lantern(g, 0.5, h - 0.48, 0, 1, 5);
       for (let i = 0; i < 3; i++) {
         const a = (i / 3) * TAU;
         mesh(THREE, lumpy(THREE, new THREE.IcosahedronGeometry(0.12, 0), 0.3, 20 + i), mats.stone, g, Math.cos(a) * 0.17, 0.04, Math.sin(a) * 0.17);
