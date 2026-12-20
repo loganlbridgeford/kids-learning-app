@@ -1,4 +1,4 @@
-import { loadGltf, createActor, PACK } from "./pack.js";
+import { loadGltf, createActor, mountEnemy, PACK } from "./pack.js";
 
 const FANTASY_HIDE = new Set([
   "Barbarian_Hat", "1H_Axe", "1H_Axe_Offhand", "2H_Axe", "Barbarian_Round_Shield", "Mug",
@@ -134,44 +134,6 @@ export function drive(actor, clip, dt, fade) {
   actor.tick(dt || 0.016);
 }
 
-export function makeSpiritDress(THREE, getPack) {
-  const pending = [];
-  function apply(mesh, kind) {
-    const pack = getPack();
-    if (!pack) {
-      pending.push([mesh, kind]);
-      return;
-    }
-    mesh.traverse((obj) => {
-      if (!obj.isMesh) return;
-      let node = obj;
-      let keep = false;
-      while (node) {
-        if (node.userData && node.userData.gameplay) { keep = true; break; }
-        node = node.parent;
-      }
-      if (!keep) obj.visible = false;
-    });
-    const key = kind === "club" ? "skeleton-mage" : "skeleton";
-    const actor = createActor(THREE, pack[key], { scale: kind === "club" ? 0.62 : 0.56, y: 0 });
-    const tint = kind === "spear" ? 0x99d8d0 : kind === "club" ? 0xd8a888 : 0xb896d8;
-    const em = kind === "spear" ? 0x103840 : kind === "club" ? 0x38180c : 0x26103c;
-    tintActor(actor, tint, em, 0.42);
-    actor.play("Idle", 0);
-    actor.tick(0.016);
-    mesh.add(actor.model);
-    mesh.userData.actor = actor;
-  }
-  return {
-    dress(mesh, kind) { apply(mesh, kind); },
-    flush() {
-      if (!getPack()) return;
-      const queued = pending.splice(0, pending.length);
-      for (const [mesh, kind] of queued) apply(mesh, kind);
-    }
-  };
-}
-
 export function makeWispRig(THREE, baseMat, coreMat, eyeMat) {
   const root = new THREE.Group();
   const cloak = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.05, 7, 1, true), baseMat);
@@ -205,15 +167,28 @@ export function makeWispRig(THREE, baseMat, coreMat, eyeMat) {
     root.add(t);
     tendrils.push(t);
   }
-  root.userData.wisp = { core, tendrils, baseY: 0.78 };
+  const skin = mountEnemy(THREE, "shadow_wisp");
+  root.add(skin.model);
+  root.userData.wisp = { core, tendrils, baseY: 0.78, skin, t: null };
   return root;
+}
+
+function groundSkin(mesh, skin, dt) {
+  for (const part of mesh.children) if (part !== skin.model) part.visible = !skin.ready;
+  skin.model.position.y = -mesh.position.y / mesh.scale.y;
+  skin.tick(dt);
 }
 
 export function stepWispRig(mesh, t, seed, targetX, targetZ) {
   const w = mesh.userData.wisp;
   if (!w) return;
+  const dt = w.t == null ? 0 : Math.min(0.1, t - w.t);
+  w.t = t;
   mesh.position.y = w.baseY + Math.sin(t * 4.2 + seed) * 0.12;
-  mesh.rotation.y = Math.atan2(targetX - mesh.position.x, targetZ - mesh.position.z);
+  const aim = Math.atan2(targetX - mesh.position.x, targetZ - mesh.position.z);
+  mesh.rotation.y += Math.atan2(Math.sin(aim - mesh.rotation.y), Math.cos(aim - mesh.rotation.y)) * (dt ? 1 - Math.exp(-dt * 8) : 1);
+  w.skin.play(Math.hypot(targetX - mesh.position.x, targetZ - mesh.position.z) < 1.1 ? "attack" : "move");
+  groundSkin(mesh, w.skin, dt);
   w.core.rotation.y = t * 2.8 + seed;
   w.core.scale.setScalar(0.9 + Math.sin(t * 6 + seed) * 0.15);
   w.tendrils.forEach((tr, i) => {
@@ -550,6 +525,7 @@ export function resolveBodies(knightPos, meleeSpirits, solids, boxes) {
     for (const s of solids) pushCircle(a.pos, s.x, s.z, s.r + 0.12);
     for (const b of boxes || []) pushBox(a.pos, b, 0.18);
     a.mesh.position.copy(a.pos);
+    if (a.skin) a.skin.model.position.set(a.pos.x, a.skin.model.position.y, a.pos.z);
   }
   for (const s of solids) pushCircle(knightPos, s.x, s.z, s.r);
   for (const b of boxes || []) pushBox(knightPos, b, 0.1);
@@ -559,11 +535,22 @@ export function sinkDead(list, dt, scene, fx) {
   for (let i = list.length - 1; i >= 0; i--) {
     const item = list[i];
     if (item.alive) continue;
+    const skin = item.mesh.userData.wisp?.skin;
     if (!item.popped) {
       item.popped = true;
-      if (fx) fx.burst(item.pos.x, 0.8, item.pos.z, 0xc880ff, 9, 3.2, -3.5);
+      if (fx) fx.burst(item.pos.x, 0.8, item.pos.z, skin ? 0xd01810 : 0xc880ff, 9, 3.2, -3.5);
     }
-    item.fade = (item.fade == null ? 0.42 : item.fade) - dt;
+    item.fade = (item.fade == null ? (skin?.ready ? 0.9 : 0.42) : item.fade) - dt;
+    if (skin?.ready) {
+      skin.play("defeat", 0.06);
+      skin.fade(Math.min(1, Math.max(0, item.fade / 0.45)));
+      groundSkin(item.mesh, skin, dt);
+      if (item.fade <= 0) {
+        scene.remove(item.mesh);
+        list.splice(i, 1);
+      }
+      continue;
+    }
     item.mesh.position.y -= dt * 1.9;
     item.mesh.rotation.y += dt * 7;
     const next = Math.max(0.04, item.mesh.scale.x * (1 - dt * 2.1));

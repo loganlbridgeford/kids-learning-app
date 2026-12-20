@@ -1,9 +1,12 @@
 import { arcHitsBody, SWORD_HITS } from "./sword-hit.js";
 import { landHit } from "./strike-feel.js";
+import { mountEnemy } from "./pack.js";
+import { MELEE_SKINS, BOSS_SKIN } from "./bible/enemy-registry.js";
 
 const SWING_ARC = 0.7;
 const SWING_DUR = 0.32;
 const DISSOLVE_DUR = 0.42;
+const TURN_RATE = 9;
 
 function angDiff(a, b) {
   return Math.atan2(Math.sin(a - b), Math.cos(a - b));
@@ -193,21 +196,23 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
     const facing = Math.atan2(knight.x - x, knight.z - z);
     mesh.rotation.y = facing;
 
-    const hits = spec.hits || (spec.kind === "sword" ? SWORD_HITS : 1);
-    const pips = new THREE.Group();
-    if (spec.kind === "sword") {
-      for (let i = 0; i < hits; i++) {
-        const pip = new THREE.Mesh(
-          new THREE.BoxGeometry(0.08, 0.08, 0.08),
-          new THREE.MeshBasicMaterial({ color: 0xf2d48a })
-        );
-        pip.position.set((i - (hits - 1) / 2) * 0.14, 1.12, 0.06);
-        pips.add(pip);
-      }
-      mesh.add(pips);
-    }
+    const skin = mountEnemy(THREE, spec.boss ? BOSS_SKIN : MELEE_SKINS[spec.kind]);
+    skin.model.position.set(x, 0, z);
+    skin.model.rotation.y = facing;
 
-    scene.add(mesh);
+    const hits = spec.hits || SWORD_HITS;
+    const pips = new THREE.Group();
+    for (let i = 0; i < hits && hits > 1; i++) {
+      const pip = new THREE.Mesh(
+        new THREE.BoxGeometry(0.08, 0.08, 0.08),
+        new THREE.MeshBasicMaterial({ color: 0xf2d48a })
+      );
+      pip.position.set((i - (hits - 1) / 2) * 0.14, skin.height + 0.2, 0.06);
+      pips.add(pip);
+    }
+    skin.model.add(pips);
+
+    scene.add(mesh, skin.model);
     spirits.push({
       id: nextId++,
       kind: spec.kind,
@@ -220,6 +225,7 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       vx: 0,
       vz: 0,
       mesh,
+      skin,
       body,
       mat,
       held,
@@ -250,7 +256,7 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
   function spawn(wave) {
     for (let i = spirits.length - 1; i >= 0; i--) {
       if (spirits[i].boss) continue;
-      scene.remove(spirits[i].mesh);
+      scene.remove(spirits[i].mesh, spirits[i].skin.model);
       spirits.splice(i, 1);
     }
     const count = Math.max(0, level.meleePerWave);
@@ -287,6 +293,7 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
     spirit.swing = 0;
     spirit.stagger = stagger;
     spirit.hitFlash = 0.16;
+    spirit.skin.play("hit");
     spirit.arc.visible = false;
     spirit.rim.visible = false;
   }
@@ -340,6 +347,7 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       const hover = Math.sin(elapsed * 3.8 + spirit.seed) * 0.06;
       if (spirit.guarded > 0) spirit.guarded = Math.max(0, spirit.guarded - dt);
       if (spirit.stagger > 0) {
+        spirit.moving = false;
         spirit.stagger -= dt;
         spirit.body.rotation.x = -0.22 * (spirit.stagger / 0.45);
         spirit.mesh.position.set(spirit.pos.x, spirit.pos.y + hover, spirit.pos.z);
@@ -351,10 +359,11 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       const dz = knight.z - spirit.pos.z;
       const dist = Math.hypot(dx, dz) || 1;
       const busy = spirit.windup > 0 || spirit.swing > 0;
-      if (!busy) spirit.facing = Math.atan2(dx, dz);
+      if (!busy) spirit.facing += angDiff(Math.atan2(dx, dz), spirit.facing) * (1 - Math.exp(-dt * TURN_RATE));
       spirit.mesh.rotation.y = spirit.facing;
+      spirit.moving = !busy && dist > spirit.reach * 0.92;
 
-      if (!busy && dist > spirit.reach * 0.92) {
+      if (spirit.moving) {
         spirit.pos.x += (dx / dist) * speed * dt;
         spirit.pos.z += (dz / dist) * speed * dt;
         spirit.body.rotation.x = 0.18;
@@ -390,6 +399,7 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
         const mid = SWING_DUR * 0.45;
         if (!spirit.struck && prev > mid && spirit.swing <= mid) {
           spirit.struck = true;
+          spirit.skin.scrub("attack", spirit.skin.strike, true);
           const aim = Math.atan2(knight.x - spirit.pos.x, knight.z - spirit.pos.z);
           const gap = Math.hypot(knight.x - spirit.pos.x, knight.z - spirit.pos.z);
           if (gap <= spirit.reach && Math.abs(angDiff(spirit.facing, aim)) <= SWING_ARC) {
@@ -413,9 +423,11 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       spirit.mesh.position.set(spirit.pos.x, spirit.pos.y + hover, spirit.pos.z);
     }
 
+    for (const spirit of spirits) poseSkin(spirit, dt);
+
     for (let i = spirits.length - 1; i >= 0; i--) {
       if (!spirits[i].dead) continue;
-      scene.remove(spirits[i].mesh);
+      scene.remove(spirits[i].mesh, spirits[i].skin.model);
       spirits.splice(i, 1);
     }
 
@@ -454,15 +466,38 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
       }
       spirit.alive = false;
       spirit.dying = DISSOLVE_DUR;
+      spirit.skin.play(spirit.skin.has("defeat") ? "defeat" : "hit", 0.06);
       spirit.arc.visible = false;
       spirit.rim.visible = false;
-      emitParticles(spirit.pos.x, spirit.pos.y + 0.25, spirit.pos.z, 8, 0x8b48c8, 1.9);
-      emitParticles(spirit.pos.x, spirit.pos.y + 0.35, spirit.pos.z, 4, 0xffdf80, 1.3);
+      emitParticles(spirit.pos.x, spirit.pos.y + 0.25, spirit.pos.z, 8, 0x8a0c0c, 1.9);
+      emitParticles(spirit.pos.x, spirit.pos.y + 0.35, spirit.pos.z, 4, 0xff3a24, 1.3);
     }
   }
 
+  function strikeTime(spirit) {
+    const strike = spirit.skin.strike;
+    const lead = Math.min(strike, SWING_DUR * 0.55);
+    if (spirit.windup > 0) return (strike - lead) * (1 - (spirit.windup / level.meleeWindupSec) ** 3);
+    return strike - lead + lead * Math.min(1, (SWING_DUR - spirit.swing) / (SWING_DUR * 0.55));
+  }
+
+  function poseSkin(spirit, dt) {
+    const skin = spirit.skin;
+    spirit.body.visible = !skin.ready;
+    skin.model.position.set(spirit.pos.x, 0, spirit.pos.z);
+    skin.model.rotation.y = spirit.facing;
+    if (spirit.dying > 0 || spirit.dead) {
+      const u = Math.max(0, spirit.dying / DISSOLVE_DUR);
+      skin.model.position.y = (1 - u) * 0.3;
+      skin.fade(u);
+    } else if (spirit.windup > 0 || (spirit.swing > 0 && !spirit.struck)) skin.scrub("attack", strikeTime(spirit));
+    else skin.play(spirit.moving ? "move" : "idle");
+    skin.flash(spirit.hitFlash / 0.16);
+    skin.tick(dt);
+  }
+
   function clear() {
-    for (const spirit of spirits) scene.remove(spirit.mesh);
+    for (const spirit of spirits) scene.remove(spirit.mesh, spirit.skin.model);
     spirits.length = 0;
     for (const sp of sparks) scene.remove(sp.mesh);
     sparks.length = 0;
