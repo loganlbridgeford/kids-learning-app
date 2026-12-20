@@ -70,6 +70,7 @@ export function enemyKit(THREE, load, clone) {
   return function mount(key, { scale = 1 } = {}) {
     const size = METER * scale;
     const model = new THREE.Group();
+    model.userData.enemy = true;
     const inner = new THREE.Group();
     inner.scale.setScalar(size);
     model.add(inner);
@@ -210,6 +211,7 @@ export function enemyKit(THREE, load, clone) {
       const copies = new Map();
       root.traverse((o) => {
         if (!o.isMesh) return;
+        o.userData.enemy = true;
         o.castShadow = true;
         o.frustumCulled = false;
         o.material = copies.get(o.material) || copies.set(o.material, o.material.clone()).get(o.material);

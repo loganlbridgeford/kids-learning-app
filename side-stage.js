@@ -638,7 +638,7 @@ export function createSideStage(THREE, opts) {
 
   function hideRings() {
     scene.traverse((obj) => {
-      if (!obj.isMesh || obj.userData.stage || !obj.material || !obj.material.color) return;
+      if (!obj.isMesh || obj.userData.stage || obj.userData.enemy || !obj.material || !obj.material.color) return;
       const color = obj.material.color;
       const arrow = color.r > 0.85 && color.g > 0.7 && color.b > 0.5 && color.g < 0.92;
       if (arrow) return;
@@ -654,7 +654,7 @@ export function createSideStage(THREE, opts) {
 
   function hideTelegraphs() {
     scene.traverse((obj) => {
-      if (obj.userData.stage || !obj.material || !obj.material.color) return;
+      if (obj.userData.stage || obj.userData.enemy || !obj.material || !obj.material.color) return;
       if (!obj.isMesh && !obj.isLine) return;
       const color = obj.material.color;
       const red = color.r > 0.7 && color.g < 0.4 && color.b < 0.45 && color.r > color.g + 0.25;
@@ -691,6 +691,11 @@ export function createSideStage(THREE, opts) {
     return sprite;
   }
 
+  function skinOf(foe) {
+    const skin = foe.skin || foe.mesh?.userData.wisp?.skin || foe.userData?.actor;
+    return skin?.ready && skin.model.userData.enemy ? skin : null;
+  }
+
   function laneOf(list) {
     const slots = (opts.laneBox && opts.laneBox.slots) || [
       { x: -1.35, z: -0.4 },
@@ -715,6 +720,15 @@ export function createSideStage(THREE, opts) {
       pos.x = x;
       pos.z = z;
       if (pos.y > 0.4) pos.y = 0;
+      const skin = skinOf(foe);
+      if (skin) {
+        skin.model.visible = true;
+        if (foe.mesh) foe.mesh.visible = true;
+        if (foe.arc) foe.arc.visible = false;
+        if (foe.rim) foe.rim.visible = false;
+        if (foe.isMesh) foe.visible = false;
+        return;
+      }
       if (!anchors.has(foe)) {
         const anchor = new THREE.Group();
         scene.add(anchor);
@@ -744,11 +758,13 @@ export function createSideStage(THREE, opts) {
     });
     queued.forEach((foe) => {
       if (shown.includes(foe)) return;
+      const skin = skinOf(foe);
+      if (skin) skin.model.visible = false;
       if (foe.mesh) foe.mesh.visible = false;
       if (foe.figure) foe.figure.visible = false;
       if (foe.visible !== undefined && foe.isMesh) foe.visible = false;
     });
-    const live = new Set(shown);
+    const live = new Set(shown.filter((foe) => !skinOf(foe)));
     for (const [foe, anchor] of anchors) {
       if (live.has(foe)) continue;
       if (anchor.userData.blob) scene.remove(anchor.userData.blob);
