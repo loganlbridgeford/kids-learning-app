@@ -18,7 +18,7 @@ export const ENEMIES = {
 };
 
 export const ALLIES = {
-  noah_daniel_base: { md5: "e5ede926f96e9b6d024eabbe1b0b5dfa", meters: 1.6974, radius: 0.3, dir: CHARACTER_DIR, prop: "noah_mallet", mat: STORYBOOK, clips: { move: "walk" } }
+  noah_daniel_base: { md5: "e5ede926f96e9b6d024eabbe1b0b5dfa", meters: 1.6974, radius: 0.3, dir: CHARACTER_DIR, prop: "noah_mallet", mat: STORYBOOK, stride: 0.702, clips: { move: "walk" } }
 };
 
 export const CAST = { ...ENEMIES, ...ALLIES };

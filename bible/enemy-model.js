@@ -3,6 +3,7 @@ import { ALLIES, CAST, METER, ONCE, clipName, enemyUrl } from "./enemy-registry.
 
 const CLEAR = 0.01;
 const PROP_CLEAR = 0.02;
+const BLEND_PAD = 0.02;
 const FADE = 0.16;
 const TURN_RATE = 2.4;
 const CRIMSON = [1, 0.2, 0.14];
@@ -105,6 +106,7 @@ export function enemyKit(THREE, load, clone) {
       ready: false,
       height: CAST[key].meters * size,
       radius: CAST[key].radius * size,
+      speed: (CAST[key].stride ?? 0) * size,
       strike: BOUNDS[key]?.clips[clipName(key, "attack")]?.strike ?? 0,
       get role() { return shot || base; },
       has: (role) => actions.has(role),
@@ -176,13 +178,15 @@ export function enemyKit(THREE, load, clone) {
         }
       }
       let w = 0;
+      let top = 0;
       let lift = 0;
       let twist = 0;
       for (const [role, a] of actions) {
-        const k = a.getEffectiveWeight();
+        const k = a.isScheduled() ? a.getEffectiveWeight() : 0;
         if (k <= 0) continue;
         const name = a.getClip().name;
         w += k;
+        top = Math.max(top, k);
         lift += k * clipLift(key, name);
         const yaws = turns[name];
         if (yaws) {
@@ -191,7 +195,7 @@ export function enemyKit(THREE, load, clone) {
           twist += k * (yaws[i] + (yaws[i + 1] - yaws[i]) * (u - i));
         }
       }
-      inner.position.y = w > 0 ? (lift / w) * size : 0;
+      inner.position.y = w > 0 ? (lift / w + BLEND_PAD * 2 * (1 - top / w)) * size : 0;
       inner.rotation.y = -twist;
     }
 
