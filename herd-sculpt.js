@@ -908,19 +908,21 @@ function sheepSpec(THREE) {
     cone([0.24, 0.56, 0], [0.42, 0.7, 0], 0.15, 0.1, "body", 0.06),
     ell([0.43, 0.8, 0], [0.08, 0.06, 0.08], "head", 0.03),
     ell([-0.37, 0.56, 0], [0.07, 0.08, 0.06], "body", 0.04),
-    ...curls,
-    ell([0.53, 0.74, 0], [0.1, 0.085, 0.08], "head", 0.05, { tilt: -0.5 }),
-    cone([0.56, 0.73, 0], [0.66, 0.63, 0], 0.068, 0.044, "head", 0.04, { sz: 0.85 }),
-    ...sides((s) => [ell([0.648, 0.648, s * 0.018], [0.012, 0.008, 0.01], "head", 0.008, { sub: true })])
+    ...curls
   ];
   const legs = [[0.17, 1], [0.17, -1], [-0.2, 1], [-0.2, -1]];
   const wool = lin(THREE, 0xffffff);
-  const face = lin(THREE, 0x241a14);
-  const hoof = lin(THREE, 0x1e1814);
-  const eye = lin(THREE, 0x140e0a);
+  const face = lin(THREE, 0x7a5844);
+  const ear = lin(THREE, 0x4a3426);
+  const leg = lin(THREE, 0x4a3224);
+  const nose = lin(THREE, 0x2a1c16);
+  const hoof = lin(THREE, 0x1a1310);
+  const eye = lin(THREE, 0x0c0806);
+  const blob = (c, r, tilt = 0) => placed(new THREE.SphereGeometry(1, 22, 16), new THREE.Matrix4().makeTranslation(...c)
+    .multiply(new THREE.Matrix4().makeRotationZ(tilt)).multiply(new THREE.Matrix4().makeScale(...r)));
   return {
     cell: 0.012,
-    target: 4200,
+    target: 6500,
     lenWeight: 0.001,
     sigma: 0.03,
     aoStep: 0.02,
@@ -936,30 +938,33 @@ function sheepSpec(THREE) {
     prims,
     parts(sc) {
       for (const [x, s] of legs) {
-        const lg = tube(THREE, [[x, 0.42, s * 0.1], [x + 0.005, 0.24, s * 0.1], [x, 0.05, s * 0.1]], (u) => 0.046 - 0.014 * u, 14, 8);
-        sc.geometry(lg.geo, HIDE, "leg", () => [["root", 1]]);
-        const h = new THREE.CylinderGeometry(0.022, 0.027, 0.045, 9, 1).translate(x, 0.0225, s * 0.1);
+        const lg = tube(THREE, [[x, 0.42, s * 0.1], [x + 0.01, 0.24, s * 0.1], [x, 0.1, s * 0.1], [x + 0.004, 0.045, s * 0.1]], (u) => 0.044 - 0.016 * u + 0.006 * Math.exp(-((u - 0.45) ** 2) / 0.004) + 0.005 * Math.exp(-((u - 0.86) ** 2) / 0.003), 24, 12);
+        sc.geometry(lg.geo, HAIR, "leg", () => [["root", 1]]);
+        const h = new THREE.CylinderGeometry(0.026, 0.034, 0.062, 12, 1).translate(x + 0.004, 0.031, s * 0.1);
         sc.geometry(h, KERATIN, "hoof", () => [["root", 1]]);
       }
+      const head = () => [["head", 1]];
+      sc.geometry(blob([0.53, 0.75, 0], [0.095, 0.078, 0.064], -0.45), HAIR, "face", head);
+      sc.geometry(blob([0.612, 0.682, 0], [0.072, 0.044, 0.041], -0.8), HAIR, "face", head);
+      sc.geometry(blob([0.652, 0.641, 0], [0.017, 0.015, 0.026], -0.8), KERATIN, "nose", head);
       for (const s of [1, -1]) {
-        const ear = new THREE.SphereGeometry(1, 10, 6).scale(0.035, 0.012, 0.06).translate(0, 0, 0.05);
-        const m = new THREE.Matrix4().makeTranslation(0.5, 0.78, s * 0.06)
-          .multiply(new THREE.Matrix4().makeRotationY(s * 0.35))
-          .multiply(new THREE.Matrix4().makeRotationX(s * 0.45))
+        const m = new THREE.Matrix4().makeTranslation(0.51, 0.79, s * 0.06)
+          .multiply(new THREE.Matrix4().makeRotationY(s * 0.5))
+          .multiply(new THREE.Matrix4().makeRotationX(s * 1.05))
           .multiply(new THREE.Matrix4().makeScale(1, 1, s));
-        sc.geometry(placed(ear, m), HIDE, "ear", () => [[s > 0 ? "earL" : "earR", 1]]);
-        const eyeGeo = new THREE.SphereGeometry(0.013, 10, 8).translate(0.575, 0.77, s * 0.066);
-        sc.geometry(eyeGeo, EYE, "eye", () => [["head", 1]]);
+        sc.geometry(placed(new THREE.SphereGeometry(1, 14, 8).scale(0.032, 0.014, 0.075).translate(0, 0, 0.065), m), HAIR, "ear", () => [[s > 0 ? "earL" : "earR", 1]]);
+        sc.geometry(new THREE.SphereGeometry(0.012, 12, 10).translate(0.574, 0.776, s * 0.054), EYE, "eye", head);
       }
     },
     paint(p, n, ao, tag) {
       if (tag === "hoof") return scale(hoof, 0.6 + 0.4 * ao);
       if (tag === "eye") return eye;
-      if (tag === "leg" || tag === "ear") return scale(face, 0.7 + 0.3 * ao);
-      const skin = smooth(0.46, 0.5, p[0]) * (1 - smooth(0.78, 0.82, p[1]));
+      if (tag === "nose") return nose;
+      if (tag === "ear") return scale(ear, 0.65 + 0.35 * ao);
+      if (tag === "leg") return scale(leg, (0.6 + 0.4 * smooth(0.05, 0.4, p[1])) * (0.7 + 0.3 * ao));
+      if (tag === "face") return scale(mix(face, nose, smooth(0.6, 0.67, p[0]) * 0.55), (0.7 + 0.3 * ao) * (0.94 + 0.06 * Math.sin(p[0] * 190) * Math.sin(p[1] * 170 + p[2] * 150)));
       const curl = 0.92 + 0.08 * Math.sin(p[0] * 61 + p[2] * 47) * Math.sin(p[1] * 53);
-      const c = mix(scale(wool, curl), face, skin);
-      return scale(c, ao * (1 - smooth(0.5, 0.35, p[1]) * 0.15));
+      return scale(wool, curl * ao * (1 - smooth(0.5, 0.35, p[1]) * 0.15));
     },
     step(B, t, scare, ph) {
       const s = Math.min(1, scare);
@@ -987,7 +992,7 @@ function buildKind(THREE, kind, hide) {
   const hideMat = storybookHide(THREE, { material: { map: null }, geometry }, hide);
   hideMat.vertexColors = true;
   hideMat.color.setScalar(0.3);
-  const lift = new THREE.Color(hide.base).multiplyScalar(0.08);
+  const lift = new THREE.Color(hide.base).multiplyScalar(hide.auxLift ?? 0.08);
   const aux = (roughness, side = THREE.FrontSide) => new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness, metalness: 0, emissive: lift, side });
   const materials = [hideMat, aux(0.5), aux(0.2), aux(0.92, THREE.DoubleSide)];
   return { spec, geometry, materials, tris: geometry.index.count / 3, counts };

@@ -313,7 +313,7 @@ const roster = [
   ["giraffe", -5.6, 2.3, 0],
   ["giraffe", 5.7, 2.5, 0],
   ["sheep", -2.15, 0.28, 0],
-  ["sheep", 2.2, 0.22, 0]
+  ["sheep", -3.0, -1.0, 0]
 ];
 const makers = { lion: makeLion, elephant: makeElephant, giraffe: makeGiraffe, sheep: makeSheep };
 roster.forEach((row, i) => {
@@ -1799,7 +1799,7 @@ function storybookActor(actor) {
 const HIDES = {
   elephant: { kind: "elephant", base: "#7a7268", lift: 0.06 },
   giraffe: { kind: "giraffe", base: "#d8b87e", patch: "#8e5426", line: "#ecdcb4", lift: 0.08, scale: 0.75 },
-  sheep: { kind: "plain", base: "#efe4cf", lift: 0.07 }
+  sheep: { kind: "plain", base: "#efe4cf", lift: 0.07, auxLift: 0.012 }
 };
 function sculptHerd() {
   for (const animal of animals) {
