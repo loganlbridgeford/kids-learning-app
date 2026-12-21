@@ -40,11 +40,11 @@ test("an enemy straight ahead at 2.5 is not hit", () => {
 
 test("the drawn slash sits in front of the knight and inside the cone", () => {
   for (const yaw of yaws) {
-    const swing = { x: knight.x, z: knight.z, yaw, reach: 1.75, arc: SWORD_CONE / 2, width: 1.45 };
+    const swing = { x: knight.x, z: knight.z, yaw, reach: 1.55, arc: SWORD_CONE / 2, width: 1.45 };
     const mid = slashPoint(swing, 0.5);
     const ahead = (mid.x - knight.x) * Math.sin(yaw) + (mid.z - knight.z) * Math.cos(yaw);
     assert.ok(ahead > 0, `yaw ${yaw}`);
-    assert.ok(Math.abs(ahead - 1.75) < 1e-9);
+    assert.ok(Math.abs(ahead - 1.55) < 1e-9);
     assert.ok(swing.reach + 0.62 * swing.width / 2 <= SWORD_REACH + 1e-9, "the glow ends at the hit reach");
     for (const u of [0.01, 0.99]) {
       const end = slashPoint(swing, u);
