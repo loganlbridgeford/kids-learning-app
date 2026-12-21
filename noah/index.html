@@ -8,7 +8,7 @@
 <style>
   :root { color-scheme: dark; --tray: calc(148px + max(12px, env(safe-area-inset-bottom))); }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: #07080e; overflow: hidden; touch-action: none; }
+  html, body { margin: 0; height: 100%; background: #07080e; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   #view, #fx, #look, #cine { position: fixed; inset: 0; }
   #view { z-index: 1; display: block; width: 100%; height: 100%; }
   body.fight #view { height: calc(100% - var(--tray)); }
