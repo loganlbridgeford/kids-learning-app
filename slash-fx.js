@@ -3,7 +3,7 @@ const IMPACT_U = 0.12 / 0.42;
 const ARC = 1.05;
 const CRESCENT_SWEEP = 0.2;
 const CRESCENT_TAIL = 0.16;
-export const BLADE_RADIUS = 1.2;
+export const BLADE_RADIUS = 1.85;
 const RIBBON_DEPTH = 0.38;
 
 function pinTip(group) {
@@ -104,7 +104,7 @@ function ribbonEdge(pen, project, swing, tail, lead, depth) {
     const d = i / steps;
     const u = lead + (tail - lead) * d;
     const taper = Math.sin(Math.min(1, d * 3.5) * Math.PI / 2) * (1 - d * 0.45);
-    const y = 1.32 - 0.36 * u;
+    const y = 1.48 - 0.22 * u;
     const o = slashPoint(swing, u, BLADE_RADIUS);
     const n = slashPoint(swing, u, BLADE_RADIUS - depth * taper);
     const so = project({ x: o.x, y, z: o.z });
