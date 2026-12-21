@@ -2,9 +2,9 @@ const WIND_U = 0.07 / 0.42;
 const IMPACT_U = 0.12 / 0.42;
 const ARC = 1.05;
 const CRESCENT_SWEEP = 0.2;
-const CRESCENT_TAIL = 0.09;
+const CRESCENT_TAIL = 0.16;
 export const BLADE_RADIUS = 1.2;
-const RIBBON_DEPTH = 0.55;
+const RIBBON_DEPTH = 0.38;
 
 function pinTip(group) {
   if (group.userData.bladeTip) return group.userData.bladeTip;
@@ -144,9 +144,9 @@ function paintCrescent(pen, project, swing) {
   if (!glow || !edge) return;
   pen.globalCompositeOperation = "lighter";
   fillRibbon(pen, glow, [
-    [0, "rgba(255, 232, 150, " + (0.95 * fade) + ")"],
-    [0.45, "rgba(255, 182, 68, " + (0.58 * fade) + ")"],
-    [0.78, "rgba(240, 130, 36, " + (0.18 * fade) + ")"],
+    [0, "rgba(255, 232, 150, " + (0.8 * fade) + ")"],
+    [0.45, "rgba(255, 182, 68, " + (0.42 * fade) + ")"],
+    [0.78, "rgba(240, 130, 36, " + (0.12 * fade) + ")"],
     [1, "rgba(240, 130, 36, 0)"]
   ]);
   pen.globalCompositeOperation = "source-over";
