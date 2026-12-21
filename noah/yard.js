@@ -1250,5 +1250,27 @@ export function createYard(THREE, scene) {
     mergeStatic(THREE, far);
   }
 
-  return { root, far, ground, land, sky, hills, mats, lights, buildArk, prop, finish, tick, feet, hullAt, scatterAt };
+  function buildFinishedArk(group) {
+    const hull = new THREE.Group();
+    group.add(hull);
+    for (let i = 0; i < HULL.rows; i++) {
+      const v0 = i / HULL.rows;
+      const v1 = (i + 1) / HULL.rows;
+      for (const side of [-1, 1]) mesh(THREE, stripGeo(THREE, -0.99, 0.99, v0, v1 + 0.01, side, HULL.rows, 0.02), mats.hull, hull);
+    }
+    for (let k = 0; k < 16; k++) {
+      const s = -0.94 + (k / 15) * 1.88;
+      const h = hullAt(s, 1);
+      mesh(THREE, boxGeo(THREE, 0.28, 0.08, h.w * 2 + 0.08, 2, seeded(3)), mats.timber, hull, h.x, h.y - 0.02, 0);
+    }
+    const mid = hullAt(0, 1);
+    mesh(THREE, boxGeo(THREE, 5.4, 0.1, mid.w * 1.7, 2, seeded(4)), mats.fresh, hull, HULL_C, mid.y + 0.06, 0);
+    const roofY = mid.y + 1.15;
+    mesh(THREE, boxGeo(THREE, 5.6, 0.12, mid.w * 1.85, 2, seeded(5)), mats.timber, hull, HULL_C, roofY, 0);
+    mesh(THREE, boxGeo(THREE, 5.2, 0.7, 0.12, 2, seeded(6)), mats.grey, hull, HULL_C, roofY - 0.4, mid.w * 0.82);
+    mesh(THREE, boxGeo(THREE, 5.2, 0.7, 0.12, 2, seeded(7)), mats.grey, hull, HULL_C, roofY - 0.4, -mid.w * 0.82);
+    group.visible = false;
+  }
+
+  return { root, far, ground, land, sky, hills, mats, lights, buildArk, buildFinishedArk, prop, finish, tick, feet, hullAt, scatterAt };
 }

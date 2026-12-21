@@ -174,14 +174,14 @@ import { createActor, mountEnemy, mountArrow, loadGltf } from "../pack.js";
 import { METER, STORYBOOK } from "../bible/enemy-registry.js";
 import { sculptAnimal } from "../herd-sculpt.js";
 import {
-  makeWispRig, stepWispRig, createFx,
+  makeWispRig, stepWispRig, createPooledFx,
   resolveBodies, pushBox, pushCircle, steer, sinkDead, aimRig, mixKeys, moveRig
 } from "../stage.js";
 import { createYard, SUN_DIR } from "./yard.js";
 import { CYCLE, createHammerArm, lineRobe, smoothCloth } from "./hammer.js";
 import { createIdleLife } from "./idle-life.js";
 
-const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"], swordRange: SWORD_REACH, swordCone: SWORD_CONE, meleeWeapons: [{ kind: "sword", reach: 2.1 }, { kind: "spear", reach: 2.3 }, { kind: "club", reach: 1.9 }], bounds: { minX: -5.2, maxX: 8.6, minZ: -5.95, maxZ: 7.85 }, archerMinDistance: 6.5, waveStartDeg: -115, waveRotateDeg: -65, waveArcDeg: 80, fogDensity: 0.016, cameraFar: 260 });
+const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"], swordRange: 1.85, swordCone: SWORD_CONE, meleeWeapons: [{ kind: "sword", reach: 2.1 }, { kind: "spear", reach: 2.3 }, { kind: "club", reach: 1.9 }], bounds: { minX: -5.2, maxX: 8.6, minZ: -5.95, maxZ: 7.85 }, archerMinDistance: 6.5, waveStartDeg: -115, waveRotateDeg: -65, waveArcDeg: 80, fogDensity: 0.016, cameraFar: 260 });
 
 const view = document.getElementById("view");
 const fx = document.getElementById("fx");
@@ -247,7 +247,7 @@ function readDuration() {
   return Math.min(n, 600);
 }
 const duration = readDuration();
-const breathDur = duration <= 12 ? 0.55 : 2;
+const breathDur = duration <= 12 ? 0.55 : 1.8;
 const waveLen = (duration - breathDur * 2) / 3;
 
 const renderer = new THREE.WebGLRenderer({
@@ -259,6 +259,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false;
 renderer.setClearColor(0x6a5a5c, 1);
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x8e8076, LEVEL.fogDensity);
@@ -299,6 +300,10 @@ scene.add(ark);
 ark.position.set(0, 0, 2.35);
 const yard = createYard(THREE, scene);
 yard.buildArk(ark);
+const finishedArk = new THREE.Group();
+finishedArk.position.copy(ark.position);
+scene.add(finishedArk);
+yard.buildFinishedArk(finishedArk);
 
 const noah = makePerson(THREE, { robe: 0xc4a574, hair: 0xf2f0ea, beard: true, skin: 0xe0b090, sash: 0x6a2e24 });
 scene.add(noah);
@@ -365,7 +370,7 @@ function solid(x, z, r) { solids.push({ x, z, r }); }
 for (const a of animals) {
   solid(a.hx, a.hz, a.kind === "elephant" ? 0.85 : 0.62);
 }
-const fxSys = createFx(THREE, scene);
+const fxSys = createPooledFx(THREE, scene);
 const arkBox = { minX: -4.15, maxX: 4.25, minZ: 1.22, maxZ: 3.45 };
 const rampBox = { minX: -3.2, maxX: -0.75, minZ: 0.92, maxZ: 1.22 };
 const BODY = 0.3;
@@ -421,10 +426,10 @@ for (const row of YARD) {
 }
 for (const body of yardSolids) solid(body.x, body.z, body.r);
 const FAMILY = [
-  { key: "noah_wife_v3_1_sculpted", open: [-1.6, -0.6, -2.15, 0.28], fight: [0.1, 0.92, true], vic: [0.7, 0.0, true] },
-  { key: "shem_v3_1_sculpted", open: [4.3, -0.75, 3.35, 0.25], fight: [-0.45, 0.55, false], vic: [-0.45, 0.55, false] },
-  { key: "ham_v3_1_sculpted", open: [-4.4, -0.55, -3.6, 0.3], fight: [1.12, 0.52, false], vic: [1.12, 0.52, false] },
-  { key: "japheth_v3_1_sculpted", open: [6.7, 1.9, 5.9, 2.75], fight: [0.72, 0.92, true], vic: [0.72, 0.92, false] }
+  { key: "noah_wife_v3_1_sculpted", open: [-1.6, -0.6, -2.15, 0.28], fight: [0.1, 0.92, true], vic: [1.15, 0.15, true] },
+  { key: "shem_v3_1_sculpted", open: [4.3, -0.75, 3.35, 0.25], fight: [-0.45, 0.55, false], vic: [-0.15, 0.85, false] },
+  { key: "ham_v3_1_sculpted", open: [-4.4, -0.55, -3.6, 0.3], fight: [1.12, 0.52, false], vic: [1.85, 0.7, false] },
+  { key: "japheth_v3_1_sculpted", open: [6.7, 1.9, 5.9, 2.75], fight: [0.72, 0.92, true], vic: [0.55, 1.35, false] }
 ];
 const family = FAMILY.map((spec, i) => {
   const skin = mountEnemy(THREE, spec.key);
@@ -570,15 +575,15 @@ const sun = new THREE.DirectionalLight(0xffddb0, 1.5);
 scene.add(sun, sun.target);
 const overhead = new THREE.DirectionalLight(0xffe2b8, 2.0);
 overhead.castShadow = true;
-overhead.shadow.mapSize.set(2048, 2048);
+overhead.shadow.mapSize.set(1024, 1024);
 overhead.shadow.camera.left = -12;
 overhead.shadow.camera.right = 12;
 overhead.shadow.camera.top = 12;
 overhead.shadow.camera.bottom = -12;
 overhead.shadow.camera.near = 1;
 overhead.shadow.camera.far = 60;
-overhead.shadow.bias = -0.0005;
-overhead.shadow.normalBias = 0.025;
+overhead.shadow.bias = -0.00035;
+overhead.shadow.normalBias = 0.045;
 overhead.shadow.radius = 3;
 scene.add(overhead, overhead.target);
 const rim = new THREE.DirectionalLight(0x7fa0ff, 0.6);
@@ -669,12 +674,20 @@ function crimsonRim(root) {
 const archerSkin = mountEnemy(THREE, "shadow_archer");
 archerSkin.loaded.then(() => crimsonRim(archerSkin.model));
 archerSkin.model.visible = false;
+archerSkin.model.scale.setScalar(1.28);
 scene.add(archerSkin.model);
 archer.userData.actor = archerSkin;
 const aimPositions = new Float32Array(6);
 const aimGeo = new THREE.BufferGeometry();
 aimGeo.setAttribute("position", new THREE.BufferAttribute(aimPositions, 3));
-const aimLine = new THREE.Line(aimGeo, new THREE.LineBasicMaterial({ color: 0xff2233 }));
+const aimLine = new THREE.Line(aimGeo, new THREE.LineBasicMaterial({ color: 0xff3a32 }));
+const aimBand = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.11, 0.11, 1, 8),
+  new THREE.MeshBasicMaterial({ color: 0xff4a38, transparent: true, opacity: 0.92, depthWrite: false })
+);
+aimBand.visible = false;
+aimBand.frustumCulled = false;
+scene.add(aimBand);
 aimLine.visible = false;
 aimLine.frustumCulled = false;
 scene.add(aimLine);
@@ -692,6 +705,26 @@ const coreGeo = new THREE.IcosahedronGeometry(0.2, 0);
 const eyeGeo = new THREE.SphereGeometry(0.05, 6, 5);
 const arrowGeo = new THREE.CylinderGeometry(0.06, 0.06, 1.05, 5);
 const arrowMat = new THREE.MeshBasicMaterial({ color: 0xf0d7a4 });
+const wispPool = [];
+for (let i = 0; i < 8; i++) {
+  const mat = new THREE.MeshStandardMaterial({ color: 0x140c0c, emissive: 0x0a0404, roughness: 0.85, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
+  const coreMat = new THREE.MeshStandardMaterial({ color: 0x8a0c0c, emissive: 0x4a0c08, roughness: 0.45, transparent: true, opacity: 0.75 });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffb24a, transparent: true, opacity: 0.92 });
+  const mesh = makeWispRig(THREE, mat, coreMat, eyeMat);
+  mesh.userData.wisp.skin.loaded.then(() => crimsonRim(mesh));
+  wispPool.push({ mesh, mat, coreMat, eyeMat, busy: false });
+}
+const arrowPool = [];
+for (let i = 0; i < 6; i++) arrowPool.push(mountArrow(THREE, new THREE.Mesh(arrowGeo, arrowMat)));
+function freeCombatPools() {
+  for (const slot of wispPool) {
+    if (!slot.busy) continue;
+    if (wisps.some((w) => w.mesh === slot.mesh)) continue;
+    slot.busy = false;
+    slot.mesh.scale.setScalar(1);
+    slot.mesh.rotation.set(0, 0, 0);
+  }
+}
 const up = new THREE.Vector3(0, 1, 0);
 const proj = new THREE.Vector3();
 const noahHome = new THREE.Vector3(1.7, 0, 0.95);
@@ -772,8 +805,8 @@ function syncHud() {
   hpFill.style.width = Math.max(0, hp) + "%";
   arkText.textContent = String(Math.max(0, Math.round(arkHp)));
   buildText.textContent = Math.round(progress) + "%";
-  waveLabel.textContent = "Wave " + wave;
-  waveLabel.style.opacity = elapsed < labelUntil ? "1" : "0";
+  waveLabel.textContent = breathLeft > 0 && wave === 1 ? "Ready" : "Wave " + wave;
+  waveLabel.style.opacity = breathLeft > 0 || elapsed < labelUntil ? "1" : "0";
 }
 function clearInputs() {
   stick.id = null;
@@ -798,10 +831,10 @@ function inFront(pos, reach, arc) {
   return Math.abs(angDiff(Math.atan2(dx, dz), yaw)) <= arc;
 }
 function swordReaches(pos) {
-  return inSwordCone(knightPos.x, knightPos.z, yaw, pos.x, pos.z);
+  return inSwordCone(knightPos.x, knightPos.z, yaw, pos.x, pos.z, 1.85, SWORD_CONE);
 }
 function blockActive() {
-  return blocking && elapsed < blockUntil;
+  return blocking && (shieldIds.size || elapsed < blockUntil);
 }
 function beginBlock() {
   if (screen !== "fight") return;
@@ -836,7 +869,7 @@ function fellInFront() {
 function swordSlash() {
   if (screen !== "fight") return;
   knight.userData.swingingUntil = performance.now() + 480;
-  swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.3, span: 0.3, reach: 1.55, arc: SWORD_CONE / 2, width: 1.45 });
+  swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.3, span: 0.3, reach: 1.85, arc: SWORD_CONE / 2, width: 1.45 });
   fxSys.burst(knightPos.x + Math.sin(yaw) * 1.15, 1.05, knightPos.z + Math.cos(yaw) * 1.15, 0xffe49e, 6, 3.2, -5.5);
   pub.slashes += 1;
   fellInFront();
@@ -941,21 +974,19 @@ function targetPoint(name) {
   if (name === "ark") return { name, x: ARK_AIM.x, z: ARK_AIM.z, y: 1.3, r: 1.55 };
   return { name: "noah", x: noah.position.x, z: noah.position.z, y: 0.9, r: 0.75 };
 }
+const ARCHER_STANDS = [[3.35, -2.15], [-2.45, -2.55], [3.55, -3.15]];
 function placeArcher(w) {
-  let angle = waveDirection(w);
-  let x = noah.position.x;
-  let z = noah.position.z;
-  for (let i = 0; i < 60; i++) {
-    const turn = waveDirection(w) + [0, 0.22, -0.22, 0.44, -0.44][i % 5];
-    const dist = LEVEL.archerMinDistance + Math.floor(i / 5);
-    const tx = noah.position.x + Math.sin(turn) * dist;
-    const tz = noah.position.z + Math.cos(turn) * dist;
-    if (Math.hypot(tx - ARK_AIM.x, tz - ARK_AIM.z) < LEVEL.archerMinDistance - 0.05 || occupied(tx, tz, 1.1)) continue;
-    angle = turn;
-    x = tx;
-    z = tz;
+  let x = ARCHER_STANDS[0][0];
+  let z = ARCHER_STANDS[0][1];
+  for (let i = 0; i < ARCHER_STANDS.length; i++) {
+    const stand = ARCHER_STANDS[(w - 1 + i) % ARCHER_STANDS.length];
+    if (occupied(stand[0], stand[1], 0.7)) continue;
+    if (animals.some((a) => Math.hypot(stand[0] - a.group.position.x, stand[1] - a.group.position.z) < 1.35)) continue;
+    x = stand[0];
+    z = stand[1];
     break;
   }
+  const angle = Math.atan2(x - noah.position.x, z - noah.position.z);
   archer.position.set(x, 0, z);
   attackOrigin.set(x - Math.sin(angle) * 0.55, 1.2, z - Math.cos(angle) * 0.55);
   bow.position.set(attackOrigin.x, 1.2, attackOrigin.z);
@@ -974,6 +1005,7 @@ function placeArcher(w) {
 function clearWindup() {
   windup = null;
   aimLine.visible = false;
+  aimBand.visible = false;
   archerMat.emissive.setHex(0x120818);
   archerMat.emissiveIntensity = 1;
 }
@@ -1009,20 +1041,26 @@ function spawnAngle(slot, count) {
 }
 function spawnWisp() {
   if (wisps.filter((w) => w.alive).length >= (duration <= 12 ? 4 : 5)) return;
-  const angle = spawnAngle(spawned, waveBudget());
+  let angle = spawnAngle(spawned, waveBudget());
   const radius = ringRadius();
-  const x = noah.position.x + Math.sin(angle) * radius;
-  const z = noah.position.z + Math.cos(angle) * radius;
+  let x = noah.position.x + Math.sin(angle) * radius;
+  let z = noah.position.z + Math.cos(angle) * radius;
+  if (z < -2.2) {
+    angle += Math.PI;
+    x = noah.position.x + Math.sin(angle) * radius;
+    z = noah.position.z + Math.cos(angle) * radius;
+  }
+  const slot = wispPool.find((s) => !s.busy);
+  if (!slot) return;
+  slot.busy = true;
   const pos = new THREE.Vector3(x, 0.78, z);
-  const mat = new THREE.MeshStandardMaterial({ color: 0x140c0c, emissive: 0x0a0404, roughness: 0.85, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
-  const coreMat = new THREE.MeshStandardMaterial({ color: 0x8a0c0c, emissive: 0x4a0c08, roughness: 0.45, transparent: true, opacity: 0.75 });
-  const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffb24a, transparent: true, opacity: 0.92 });
-  const mesh = makeWispRig(THREE, mat, coreMat, eyeMat);
-  mesh.userData.wisp.skin.loaded.then(() => crimsonRim(mesh));
+  const mesh = slot.mesh;
   mesh.position.copy(pos);
+  mesh.scale.setScalar(1);
+  mesh.rotation.set(0, 0, 0);
   scene.add(mesh);
   const id = nextId++;
-  wisps.push({ id, alive: true, pos, mesh, mat, coreMat, eyeMat, lit: 0, angle, seed: rand() * 6.28 });
+  wisps.push({ id, alive: true, pos, mesh, mat: slot.mat, coreMat: slot.coreMat, eyeMat: slot.eyeMat, lit: 0, angle, seed: rand() * 6.28 });
   spawnMarks.push({
     id,
     kind: "wisp",
@@ -1043,6 +1081,7 @@ function startWindup() {
   windup = { left: LEVEL.archerWindupSec, target: name, aim: point, started: elapsed };
   windupLog.push({ start: elapsed, release: null, target: name });
   aimLine.visible = true;
+  aimBand.visible = true;
   archerMat.emissive.setHex(0xff3344);
   archerMat.emissiveIntensity = 1.4;
 }
@@ -1058,6 +1097,11 @@ function tickWindup(dt) {
   aimPositions[4] = to.y;
   aimPositions[5] = to.z;
   aimGeo.attributes.position.needsUpdate = true;
+  const dx = to.x - from.x, dy = to.y - 1.25, dz = to.z - from.z;
+  const len = Math.hypot(dx, dy, dz) || 1;
+  aimBand.position.set((from.x + to.x) / 2, (1.25 + to.y) / 2, (from.z + to.z) / 2);
+  aimBand.scale.set(1, len, 1);
+  aimBand.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(dx / len, dy / len, dz / len));
   if (windup.left > 0) return;
   releaseArrow();
 }
@@ -1065,6 +1109,7 @@ function releaseArrow() {
   const shot = windup;
   windup = null;
   aimLine.visible = false;
+  aimBand.visible = false;
   archerMat.emissive.setHex(0x120818);
   archerMat.emissiveIntensity = 1;
   if (!shot || !archerUp || screen !== "fight") return;
@@ -1075,8 +1120,9 @@ function releaseArrow() {
   if (aim.length() < 0.2) return;
   archerSkin.play("release");
   const vel = aim.normalize().multiplyScalar(duration <= 12 ? 2.1 : 2.6);
-  const mesh = mountArrow(THREE, new THREE.Mesh(arrowGeo, arrowMat));
+  const mesh = arrowPool.find((m) => !arrows.some((a) => a.mesh === m)) || arrowPool.at(0);
   mesh.position.copy(origin);
+  mesh.visible = true;
   scene.add(mesh);
   arrows.push({ id: nextId++, pos: origin.clone(), vel, mesh, target: shot.target });
   arrowsFired += 1;
@@ -1115,7 +1161,7 @@ function moveKnight(dt) {
   clampKnight();
 }
 function moveWisps(dt) {
-  const speed = duration <= 12 ? 1.25 : 1.35 + wave * 0.12;
+  const speed = duration <= 12 ? 1.25 : (wave === 1 ? 0.92 : 1.12 + wave * 0.1);
   for (const wisp of wisps) {
     if (!wisp.alive) continue;
     const near = nearestGuard(wisp.pos);
@@ -1145,8 +1191,8 @@ function moveWisps(dt) {
     const lit = litAmount(wisp.pos);
     wisp.lit = lit;
     wisp.mat.opacity = 0.84 + 0.14 * lit;
-    wisp.mat.color.setRGB(0.07 + 0.42 * lit, 0.04 + 0.04 * lit, 0.04 + 0.04 * lit);
-    wisp.mat.emissive.setRGB(0.12 + 0.32 * lit, 0.012 + 0.03 * lit, 0.008 + 0.02 * lit);
+    wisp.mat.color.setRGB(0.28 + 0.42 * lit, 0.05 + 0.05 * lit, 0.04 + 0.04 * lit);
+    wisp.mat.emissive.setRGB(0.38 + 0.4 * lit, 0.04 + 0.04 * lit, 0.03 + 0.02 * lit);
     wisp.coreMat.opacity = 0.8 + 0.2 * lit;
     wisp.coreMat.emissive.setRGB(0.32 + 0.3 * lit, 0.03 + 0.02 * lit, 0.02 + 0.02 * lit);
     const glow = 0.45 + 0.55 * lit;
@@ -1154,6 +1200,7 @@ function moveWisps(dt) {
     wisp.eyeMat.opacity = 0.65 + 0.35 * lit;
   }
   sinkDead(wisps, dt, scene, fxSys);
+  freeCombatPools();
 }
 function moveArrows(dt) {
   for (let i = arrows.length - 1; i >= 0; i--) {
@@ -1249,7 +1296,11 @@ function idleWorld(dt, now) {
 const melee = attachShadowMelee(THREE, scene, LEVEL, {
   origin: () => ({ x: noah.position.x, z: noah.position.z }),
   knight: () => ({ x: knightPos.x, z: knightPos.z, yaw }),
-  blocks: (pos) => shieldBlocks(pos),
+  blocks: (pos) => {
+    if (!shieldBlocks(pos)) return false;
+    fxSys.burst((knightPos.x * 2 + pos.x) / 3, 1.1, (knightPos.z * 2 + pos.z) / 3, 0x99d8ff, 10, 3.0, -5);
+    return true;
+  },
   steer: (spirit, dx, dz, target) => steer(spirit.pos, dx, dz, yardSolids, yardBoxes, { pad: spiritPad(spirit), target }),
   onLanded: () => {
     if (knightHp.wound(LEVEL.meleeSwingDamage)) showLose();
@@ -1297,21 +1348,30 @@ function updateFight(dt, now) {
       wave += 1;
       placeArcher(wave);
       melee.spawn(wave);
+      for (const s of melee.spirits) {
+        if (s.pos.z < -2.2) {
+          s.pos.z = -1.4;
+          s.mesh.position.z = -1.4;
+          s.skin.model.position.z = -1.4;
+        }
+      }
       breathLeft = breathDur;
       waveElapsed = 0;
       spawned = 0;
       labelUntil = elapsed + breathDur + 0.6;
     }
   }
-  if (blocking && elapsed >= blockUntil) endBlock();
+  if (blocking && !blockActive()) endBlock();
   const contact = swordGrp.userData.contact ? swordGrp.userData.swingId : 0;
   if (contact && contact !== hitSeen) { hitSeen = contact; hitStop = 0.048; }
   const foeDt = hitStop > 0 ? 0 : dt;
   hitStop = Math.max(0, hitStop - dt);
   moveKnight(dt);
-  moveWisps(foeDt);
-  moveArrows(foeDt);
-  melee.update(foeDt);
+  if (breathLeft <= 0) {
+    moveWisps(foeDt);
+    moveArrows(foeDt);
+    melee.update(foeDt);
+  }
   for (const s of melee.spirits) if (!s.rimmed && s.skin.ready) s.rimmed = crimsonRim(s.skin.model);
   shoveSpirits();
   knightHp.tick(dt);
@@ -1331,6 +1391,7 @@ function resetRound() {
   for (const arrow of arrows) scene.remove(arrow.mesh);
   wisps.length = 0;
   arrows.length = 0;
+  freeCombatPools();
   swings.length = 0;
   seed = 7;
   elapsed = 0;
@@ -1347,7 +1408,7 @@ function resetRound() {
   velZ = 0;
   wave = 1;
   waveElapsed = 0;
-  breathLeft = 0;
+  breathLeft = breathDur;
   spawned = 0;
   wavesCleared = 0;
   shotIn = 2.4;
@@ -1371,6 +1432,13 @@ function resetRound() {
   placeArcher(1);
   melee.clear();
   melee.spawn(1);
+  for (const s of melee.spirits) {
+    if (s.pos.z < -2.2) {
+      s.pos.z = -1.4;
+      s.mesh.position.z = -1.4;
+      s.skin.model.position.z = -1.4;
+    }
+  }
   knightHp.reset();
   for (const a of animals) {
     a.scare = 0;
@@ -1504,7 +1572,7 @@ function onShieldDown(e) {
 function onShieldUp(e) {
   if (!shieldIds.has(e.pointerId)) return;
   shieldIds.delete(e.pointerId);
-  shieldBtn.classList.toggle("up", shieldIds.size > 0);
+  if (!shieldIds.size) endBlock();
 }
 function onLookDown(e) {
   if (screen !== "fight" || lookPtr.id !== null) return;
@@ -1674,17 +1742,17 @@ function words(cues, t) {
 const openCam = [
   [0, -11, 6.2, -9.5, 0.4, 1.6, 1.6],
   [7, 5.5, 3.6, -7.8, 0.8, 1.4, 1.2],
-  [14, -2.6, 2.6, -5.0, 1.2, 1.1, 1.0],
+  [14, -3.4, 3.1, -5.6, 1.35, 1.25, 1.05],
   [19, 0.6, 4.2, -9.6, 0.4, 1.0, -0.8],
   [24, 0.4, 4.6, -10.4, 0.4, 1.0, -0.4]
 ];
 const vicCam = [
   [0, -6.5, 3.8, -8.6, 1.2, 1.4, 1.2],
-  [7, 7.5, 6.5, -12, 0, 2.6, 2.4],
-  [13, 0.5, 7.5, -15, 0, 3.0, 3],
-  [18, 0.8, 4.0, -12, 0.8, 3.6, 3],
-  [23, 0.7, 1.85, -7.0, 0.7, 2.25, 3],
-  [26, 0.7, 1.85, -7.0, 0.7, 2.25, 3]
+  [7, 7.5, 7.4, -12, 0, 4.4, 2.4],
+  [13, 0.5, 8.2, -15, 0, 4.6, 3],
+  [18, 0.0, 3.8, -12.6, 0.0, 2.4, 1.4],
+  [23, -0.15, 3.35, -12.8, -0.15, 2.15, 1.05],
+  [26, -0.15, 3.35, -12.8, -0.15, 2.15, 1.05]
 ];
 const knightOpen = [
   [0, -2.2, -8.2, 0.2, "Walking_A"],
@@ -1694,11 +1762,13 @@ const knightOpen = [
 ];
 const knightVic = [
   [0, 0, -3.3, 0, "Idle"],
-  [12.4, 0, -3.3, 0, "Idle"],
-  [12.5, 0, -3.3, 0, "Walking_A"],
-  [15.5, 0.1, -0.5, 0.03, "Walking_A"],
-  [16.3, 0.1, -0.5, Math.PI - 0.35, "Idle"],
-  [22, 0.1, -0.5, Math.PI - 0.35, "Cheer"]
+  [1.2, 0, -3.3, 0.4, "Walking_A"],
+  [4.4, -2.4, 1.15, 0.9, "Walking_A"],
+  [5.6, -0.2, 2.35, 0, "Idle"],
+  [15.6, -0.2, 2.35, 0, "Idle"],
+  [16.4, -1.45, 0.25, Math.PI, "Walking_A"],
+  [17.4, -1.45, 0.25, Math.PI, "Idle"],
+  [22, -1.45, 0.25, Math.PI, "Cheer"]
 ];
 function clearCine() {
   c2.clearRect(0, 0, cine.width, cine.height);
@@ -1706,6 +1776,12 @@ function clearCine() {
 function parkStory() {
   ark.position.set(0, 0, 2.35);
   ark.rotation.set(0, 0, 0);
+  ark.visible = true;
+  finishedArk.visible = false;
+  finishedArk.position.copy(ark.position);
+  finishedArk.rotation.set(0, 0, 0);
+  knight.position.y = 0;
+  knight.rotation.z = 0;
   noah.position.copy(noahHome);
   noah.rotation.set(0, Math.PI, 0);
   noah.visible = true;
@@ -1797,6 +1873,13 @@ function renderStory(t, victory, dt) {
     floodWater.position.y = -0.25 + floodRise * 1.95;
     ark.position.y = floodRise * 1.8 + (floodRise > 0.05 ? Math.sin(t * 2.4) * 0.14 : 0);
     ark.rotation.z = floodRise > 0.05 ? Math.sin(t * 1.8) * 0.045 : 0;
+    ark.visible = false;
+    finishedArk.visible = true;
+    finishedArk.position.copy(ark.position);
+    finishedArk.rotation.copy(ark.rotation);
+    const aboard = t >= 5.6 && t < 16.4;
+    knight.position.y = aboard ? ark.position.y + 4.36 : 0;
+    knight.rotation.z = aboard ? ark.rotation.z : 0;
     const hideOutside = floodRise > 0.28;
     noah.visible = !hideOutside;
     for (const a of animals) a.group.visible = !hideOutside;
@@ -1825,6 +1908,7 @@ function renderStory(t, victory, dt) {
   }
   placeFeet();
   fxSys.tick(dt);
+  renderer.shadowMap.needsUpdate = (renderer.info.render.frame & 1) === 0;
   renderer.render(scene, camera);
 }
 
@@ -1892,6 +1976,7 @@ function frame(now) {
   if (screen === "fight" || screen === "lose") {
     publishView(dt);
     placeCamera(dt);
+    renderer.shadowMap.needsUpdate = (renderer.info.render.frame & 1) === 0;
     renderer.render(scene, camera);
     drawFx();
   }
@@ -1987,6 +2072,18 @@ resize();
 const castIn = Promise.all([dressWorld(), knightRig.actor.loaded, noahSkin.loaded, ...family.map((f) => f.skin.loaded)]);
 sculptHerd();
 let castLive = skipOpen;
+knightRig.actor.loaded.then(() => {
+  knight.traverse((obj) => {
+    if (!obj.isMesh || !obj.material) return;
+    for (const mat of [].concat(obj.material)) {
+      mat.polygonOffset = true;
+      mat.polygonOffsetFactor = 1;
+      mat.polygonOffsetUnits = 1;
+    }
+    obj.receiveShadow = true;
+    obj.castShadow = true;
+  });
+});
 castIn.then(() => renderer.compileAsync(scene, camera)).finally(() => { castLive = true; });
 if (skipOpen) resetRound();
 else {
