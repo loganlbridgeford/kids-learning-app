@@ -164,9 +164,10 @@ export function paintSwings(pen, project, swings, phase, sword) {
     if (open <= 0.02) continue;
     const fade = Math.max(0, Math.min(1, swing.life / 0.36)) * (0.35 + 0.65 * open);
     if (swing.arc) {
-      fillCrescent(pen, project, swing, open, 0.62, "rgba(255, 178, 60, " + (0.42 * fade) + ")");
-      fillCrescent(pen, project, swing, open, 0.3, "rgba(255, 238, 190, " + (0.9 * fade) + ")");
-      fillCrescent(pen, project, swing, open, 0.11, "rgba(255, 255, 248, " + fade + ")");
+      const w = swing.width || 1;
+      fillCrescent(pen, project, swing, open, 0.62 * w, "rgba(255, 178, 60, " + (0.42 * fade) + ")");
+      fillCrescent(pen, project, swing, open, 0.3 * w, "rgba(255, 238, 190, " + (0.9 * fade) + ")");
+      fillCrescent(pen, project, swing, open, 0.11 * w, "rgba(255, 255, 248, " + fade + ")");
       continue;
     }
     strokeArc(pen, project, swing, open, 22, "rgba(255, 176, 64, " + (0.28 * fade) + ")", 1.02);
