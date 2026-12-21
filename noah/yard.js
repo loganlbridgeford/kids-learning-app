@@ -166,13 +166,13 @@ function mesh(THREE, geo, mat, parent, x, y, z, rx, ry, rz, cast = true) {
 }
 
 // Bake every static mesh under `root` into one geometry per material, so the whole yard costs a handful of
-// draw calls. Meshes flagged `userData.live` (flames, glows) stay separate.
+// draw calls. Meshes flagged `userData.live` (flames, glows) stay separate, and hidden ones stay hidden.
 export function mergeStatic(THREE, root) {
   root.updateMatrixWorld(true);
   const inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
   const buckets = new Map();
   const dead = [];
-  root.traverse((obj) => {
+  root.traverseVisible((obj) => {
     if (!obj.isMesh || obj.isInstancedMesh || obj.userData.live) return;
     let p = obj.parent;
     while (p && p !== root) {

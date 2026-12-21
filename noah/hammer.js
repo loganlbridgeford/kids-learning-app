@@ -7,7 +7,7 @@ const REACH = 0.493;
 const FACE = 0.092;
 const BUTT = 0.1;
 const BENCH_TOP = 0.87;
-const REST = [0, 0.95];
+const REST = [0, 1.02];
 const ELBOW = 1.0;
 const BLEND_RATE = 10;
 
