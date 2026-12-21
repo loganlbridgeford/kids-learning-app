@@ -266,7 +266,16 @@ knightRig.beltLight.visible = false;
 knightRig.blob.visible = false;
 camera.layers.enable(1);
 const swordSwing = createSwordSwing(swordGrp);
+let strikeAim = null;
+let strikeLeft = 0;
 const strikeBuffer = createStrikeBuffer(() => {
+  let best = SWORD_REACH + 0.6;
+  strikeAim = null;
+  for (const p of fightPoints().slice(2)) {
+    const d = Math.hypot(p.x - knightPos.x, p.z - knightPos.z);
+    if (d < best) { best = d; strikeAim = Math.atan2(p.x - knightPos.x, p.z - knightPos.z); }
+  }
+  strikeLeft = 0.42;
   swordSwing.start();
   knight.userData.swingingUntil = performance.now() + 480;
   deferHit(swordSlash);
@@ -690,6 +699,8 @@ let progress = 0;
 let yaw = 0;
 let velX = 0;
 let velZ = 0;
+let hitStop = 0;
+let hitSeen = 0;
 const CAM_PITCH = 50 * Math.PI / 180;
 const CAM_NEAR = 18;
 const CAM_FAR = 30;
@@ -1066,14 +1077,16 @@ function moveKnight(dt) {
     const axes = groundAxes();
     const mx = axes.fx * screenUp + axes.rx * screenRight;
     const mz = axes.fz * screenUp + axes.rz * screenRight;
-    const along = Math.abs(screenUp);
-    const lateral = Math.abs(screenRight);
-    const speedScale = (along + lateral * 0.75) / (along + lateral || 1);
-    tx = mx * speed * stick.thrust * speedScale;
-    tz = mz * speed * stick.thrust * speedScale;
-    const face = Math.atan2(mx, mz);
-    yaw += angDiff(face, yaw) * (1 - Math.exp(-dt * 5.6));
+    tx = mx * speed * stick.thrust;
+    tz = mz * speed * stick.thrust;
+    if (strikeAim === null) yaw += angDiff(Math.atan2(mx, mz), yaw) * (1 - Math.exp(-dt * 14));
   }
+  if (strikeAim !== null) yaw += angDiff(strikeAim, yaw) * (1 - Math.exp(-dt * 20));
+  strikeLeft = Math.max(0, strikeLeft - dt);
+  if (strikeLeft <= 0) strikeAim = null;
+  const pace = strikeLeft > 0 ? 0.55 : 1;
+  tx *= pace;
+  tz *= pace;
   const rate = stick.thrust > 0 ? 17.8 : 21;
   const blend = 1 - Math.exp(-dt * rate);
   velX += (tx - velX) * blend;
@@ -1130,10 +1143,22 @@ function moveWisps(dt) {
 function moveArrows(dt) {
   for (let i = arrows.length - 1; i >= 0; i--) {
     const arrow = arrows[i];
+    if (arrow.spent) arrow.vel.y -= 9.8 * dt;
     arrow.pos.addScaledVector(arrow.vel, dt);
+    if (arrow.spent && arrow.pos.y <= 0.05) {
+      arrow.pos.y = 0.05;
+      arrow.vel.y = 0;
+      if (arrow.vel.lengthSq() > 0) arrow.mesh.quaternion.setFromUnitVectors(up, arrow.vel.normalize());
+      arrow.vel.set(0, 0, 0);
+      arrow.rest = (arrow.rest || 0) + dt;
+    }
     arrow.mesh.position.copy(arrow.pos);
-    arrow.mesh.quaternion.setFromUnitVectors(up, arrow.vel.clone().normalize());
-    const blocked = shieldBlocks(arrow.pos);
+    if (arrow.vel.lengthSq() > 0) arrow.mesh.quaternion.setFromUnitVectors(up, arrow.vel.clone().normalize());
+    if (arrow.spent) {
+      if (arrow.rest > 1.2) { scene.remove(arrow.mesh); arrows.splice(i, 1); }
+      continue;
+    }
+    const blocked = blockActive() && inFront(arrow.pos, 0.95, SHIELD_ARC);
     const aim = targetPoint(arrow.target || "noah");
     const hit = Math.hypot(arrow.pos.x - aim.x, arrow.pos.z - aim.z) < aim.r;
     const far = arrow.pos.length() > LEVEL.arenaRadius + 4;
@@ -1142,6 +1167,12 @@ function moveArrows(dt) {
       if (blocked && damage === 0) {
         arrowsDeflected += 1;
         fxSys.burst(arrow.pos.x, arrow.pos.y, arrow.pos.z, 0x99d8ff, 8, 3.0, -5);
+        const nx = arrow.pos.x - knightPos.x;
+        const nz = arrow.pos.z - knightPos.z;
+        const nl = Math.hypot(nx, nz) || 1;
+        const into = (arrow.vel.x * nx + arrow.vel.z * nz) / nl;
+        arrow.vel.set((arrow.vel.x - 2 * into * nx / nl) * 0.3, 2.6, (arrow.vel.z - 2 * into * nz / nl) * 0.3);
+        arrow.spent = true;
       }
       if (damage > 0) {
         arrowsLanded += 1;
@@ -1155,6 +1186,7 @@ function moveArrows(dt) {
         noah: Math.max(0, Math.round(hp)),
         ark: Math.max(0, Math.round(arkHp))
       });
+      if (arrow.spent) continue;
       scene.remove(arrow.mesh);
       arrows.splice(i, 1);
     }
@@ -1257,10 +1289,14 @@ function updateFight(dt, now) {
     }
   }
   if (blocking && elapsed >= blockUntil) endBlock();
+  const contact = swordGrp.userData.contact ? swordGrp.userData.swingId : 0;
+  if (contact && contact !== hitSeen) { hitSeen = contact; hitStop = 0.048; }
+  const foeDt = hitStop > 0 ? 0 : dt;
+  hitStop = Math.max(0, hitStop - dt);
   moveKnight(dt);
-  moveWisps(dt);
-  moveArrows(dt);
-  melee.update(dt);
+  moveWisps(foeDt);
+  moveArrows(foeDt);
+  melee.update(foeDt);
   for (const s of melee.spirits) if (!s.rimmed && s.skin.ready) s.rimmed = crimsonRim(s.skin.model);
   shoveSpirits();
   knightHp.tick(dt);
@@ -1289,6 +1325,9 @@ function resetRound() {
   yaw = 0;
   camFocus.set(0.85, 0, -1.2);
   camDist = CAM_NEAR;
+  strikeAim = null;
+  strikeLeft = 0;
+  hitStop = 0;
   velX = 0;
   velZ = 0;
   wave = 1;
@@ -1506,7 +1545,7 @@ function publish() {
   pub.wave = wave;
   pub.wavesCleared = wavesCleared;
   pub.enemies = wisps.filter((w) => w.alive).map((w) => ({ id: w.id, x: w.pos.x, y: w.pos.y, z: w.pos.z, lit: w.lit }));
-  pub.arrows = arrows.map((a) => ({ id: a.id, x: a.pos.x, z: a.pos.z, target: a.target }));
+  pub.arrows = arrows.filter((a) => !a.spent).map((a) => ({ id: a.id, x: a.pos.x, z: a.pos.z, target: a.target }));
   pub.x = knightPos.x;
   pub.z = knightPos.z;
   pub.yaw = yaw;
