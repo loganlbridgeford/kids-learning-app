@@ -712,8 +712,8 @@ function elephantSpec(THREE) {
       B.body.position.z = sway * 0.016;
       B.body.position.y = 0.88 + Math.sin(t * 1.4 + ph) * 0.005;
       B.body.rotation.x = sway * 0.02;
-      B.head.rotation.z = Math.sin(t * 0.7 + ph) * 0.035 + s * 0.16;
-      B.head.rotation.y = Math.sin(t * 0.43 + ph * 2) * 0.09;
+      B.head.rotation.z = Math.sin(t * 0.7 + ph) * 0.07 + s * 0.16;
+      B.head.rotation.y = Math.sin(t * 0.6 + ph * 2) * 0.18;
       B.head.rotation.x = -sway * 0.03;
       const flap = 0.5 + 0.5 * Math.sin(t * 1.25 + ph);
       const ear = 0.02 + flap * flap * 0.16 + s * 0.5;
@@ -871,12 +871,12 @@ function giraffeSpec(THREE) {
       B.body.position.z = Math.sin(t * 0.7 + ph) * 0.01;
       B.body.position.y = 0.95 + Math.sin(t * 1.3 + ph) * 0.003;
       B.neck0.rotation.z = sway * 0.035 + s * 0.1;
-      B.neck0.rotation.x = Math.sin(t * 0.42 + ph) * 0.035;
+      B.neck0.rotation.x = Math.sin(t * 0.42 + ph) * 0.06;
       B.neck1.rotation.z = Math.sin(t * 0.6 + ph - 0.6) * 0.03 + s * 0.04;
       B.neck2.rotation.z = Math.sin(t * 0.6 + ph - 1.2) * 0.025;
-      B.neck2.rotation.x = Math.sin(t * 0.42 + ph - 0.8) * 0.03;
+      B.neck2.rotation.x = Math.sin(t * 0.42 + ph - 0.8) * 0.05;
       B.head.rotation.z = -sway * 0.05 - s * 0.12 + Math.sin(t * 1.1 + ph) * 0.02;
-      B.head.rotation.y = Math.sin(t * 0.37 + ph * 1.7) * 0.18;
+      B.head.rotation.y = Math.sin(t * 0.55 + ph * 1.7) * 0.3;
       const chewing = smooth(0.2, 0.5, Math.sin(t * 0.33 + ph)) * (1 - s);
       B.jaw.rotation.y = Math.sin(t * 6.5) * 0.09 * chewing;
       B.jaw.rotation.z = -Math.abs(Math.sin(t * 6.5)) * 0.06 * chewing;
@@ -970,8 +970,8 @@ function sheepSpec(THREE) {
       const s = Math.min(1, scare);
       const graze = smooth(0.3, 0.8, Math.sin(t * 0.35 + ph)) * (1 - s);
       B.body.position.y = 0.52 + Math.sin(t * 1.6 + ph) * 0.004;
-      B.head.rotation.z = -graze * 0.55 + s * 0.2 + Math.sin(t * 2.1 + ph) * 0.03;
-      B.head.rotation.y = Math.sin(t * 0.5 + ph * 1.3) * 0.2 * (1 - graze);
+      B.head.rotation.z = -graze * 0.55 + s * 0.2 + Math.sin(t * 2.1 + ph) * 0.05;
+      B.head.rotation.y = Math.sin(t * 0.7 + ph * 1.3) * 0.32 * (1 - graze);
       const flick = Math.pow(Math.max(0, Math.sin(t * 1.1 + ph * 2)), 14);
       B.earL.rotation.x = flick * 0.35 - s * 0.25;
       B.earR.rotation.x = -flick * 0.35 + s * 0.25;
@@ -1025,7 +1025,7 @@ export function sculptAnimal(THREE, kind, hide) {
   // The legs follow the root, so swelling the body bone breathes the barrel without moving a hoof.
   root.userData.step = (t, scare, phase) => {
     b.spec.step(byName, t, scare, phase);
-    const breath = 1 + 0.016 * Math.sin(t * (1.6 + scare * 2.4) + phase * 2.1);
+    const breath = 1 + 0.026 * Math.sin(t * (1.6 + scare * 2.4) + phase * 2.1);
     byName.body.scale.set(1, breath, breath);
   };
   return root;

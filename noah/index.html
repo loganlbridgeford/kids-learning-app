@@ -1774,6 +1774,7 @@ function renderStory(t, victory, dt) {
     else if (a.actor) {
       a.actor.play("idle", 0.2);
       a.actor.tick(dt);
+      a.life(t);
     } else stepQuadruped(a.group, t, a.phase);
   }
   if (!victory) {
@@ -1971,6 +1972,7 @@ async function dressWorld() {
     actor.tick(0.016);
     animal.group.add(actor.model);
     animal.actor = actor;
+    animal.life = createIdleLife(THREE, actor.model, 1.3 + i * 2.1);
   });
 }
 resize();
