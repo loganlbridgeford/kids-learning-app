@@ -168,7 +168,7 @@ import {
   resolveBodies, pushBox, pushCircle, steer, sinkDead, aimRig, mixKeys, moveRig
 } from "../stage.js";
 import { createYard, SUN_DIR } from "./yard.js";
-import { createHammerArm, lineRobe, smoothCloth } from "./hammer.js";
+import { CYCLE, createHammerArm, lineRobe, smoothCloth } from "./hammer.js";
 import { createIdleLife } from "./idle-life.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"], swordRange: SWORD_REACH, swordCone: SWORD_CONE, meleeWeapons: [{ kind: "sword", reach: 2.1 }, { kind: "spear", reach: 2.3 }, { kind: "club", reach: 1.9 }], bounds: { minX: -5.2, maxX: 8.6, minZ: -5.95, maxZ: 7.85 }, archerMinDistance: 6.5, waveStartDeg: -115, waveRotateDeg: -65, waveArcDeg: 80, fogDensity: 0.016, cameraFar: 260 });
@@ -1714,11 +1714,12 @@ function parkStory() {
   yard.root.visible = true;
   setMood("dusk");
 }
+const noahPray = [11.2, 14.8];
 function noahBeatAt(t, victory, walkEnd) {
   if (victory) return t >= KNEEL_AT ? "pray" : "idle";
   if (t >= noahWalkAt && t < walkEnd) return "walk";
-  if (t >= 11.2 && t < 14.8) return "pray";
-  return t >= 14.8 ? "stand" : "idle";
+  if (t >= noahPray[0] && t < noahPray[1]) return "pray";
+  return t >= noahPray[1] ? "stand" : "idle";
 }
 function stepNoahStory(t, victory, dt) {
   if (!noahSkin.ready) return;
@@ -1731,18 +1732,18 @@ function stepNoahStory(t, victory, dt) {
   const beat = noahBeatAt(t, victory, walkEnd);
   if (beat !== noahBeat) {
     noahBeat = beat;
-    if (beat === "walk") noahSkin.play("move", 0.2);
+    if (beat === "walk") noahSkin.play("move", 0.3);
     else if (beat === "pray") {
-      noahSkin.play("kneel_pray");
-      noahSkin.play("pray_loop");
+      noahSkin.play("kneel_pray", 0.3);
+      noahSkin.play("pray_loop", 0.3);
     } else if (beat === "stand") {
-      noahSkin.play("stand_up");
-      noahSkin.play("idle");
-    } else noahSkin.play("idle");
+      noahSkin.play("stand_up", 0.3);
+      noahSkin.play("idle", 0.3);
+    } else noahSkin.play("idle", 0.3);
   }
   noahSkin.tick(dt);
-  const atBench = !victory && t >= walkEnd + noahTurnTime && (beat === "idle" || (beat === "stand" && t >= 16.3));
-  workMallet(atBench ? "hammer" : "rest", t, dt);
+  const atBench = !victory && t >= walkEnd + noahTurnTime && ((beat === "idle" && t < noahPray[0] - CYCLE) || (beat === "stand" && t >= 16.3));
+  workMallet(atBench ? "hammer" : "finish", t, dt);
 }
 function renderStory(t, victory, dt) {
   clearCine();

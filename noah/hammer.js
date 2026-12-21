@@ -1,4 +1,4 @@
-const CYCLE = 1.15;
+export const CYCLE = 1.15;
 const LIFT_END = 0.58;
 const HOLD_END = 0.7;
 const STRIKE_END = 0.82;
@@ -8,9 +8,8 @@ const FACE = 0.092;
 const BUTT = 0.1;
 const BENCH_TOP = 0.87;
 const REST = [0, 0.95];
-const SHOULDER = [0.05, 0.12];
-const ELBOW = 0.8;
-const BLEND_RATE = 7;
+const ELBOW = 1.0;
+const BLEND_RATE = 10;
 
 const smooth = (u) => u * u * (3 - 2 * u);
 const lerp = (a, b, u) => a + (b - a) * u;
@@ -157,9 +156,11 @@ export function lineRobe(THREE, robe, shawl, { color, low = 0.12, high = 1.3, ho
   return mesh;
 }
 
-// Noah's hands are one welded, clasped mesh, so he swings two-handed: both arms turn about the
-// shoulder line and both forearms about the elbow line, which keeps the clasp rigid.
+// Noah's hands are one welded, clasped mesh, so he swings two-handed: both forearms turn about the
+// elbow line, which keeps the clasp rigid. The shawl is skinned to the upper arms, so they stay put.
 // `home` is his model frame at the bench, where the mallet rests whenever he is not hammering.
+// "finish" lands the stroke in progress and lets go of the mallet there, so it never leaves the
+// bench in his hands while the next clip moves them.
 export function createHammerArm(THREE, model, home) {
   const bones = {};
   let mesh = null;
@@ -172,9 +173,8 @@ export function createHammerArm(THREE, model, home) {
   const mallet = bones.Mallet;
   const meshToBone = new THREE.Matrix4();
   if (mesh) meshToBone.multiplyMatrices(mesh.skeleton.boneInverses[mesh.skeleton.bones.indexOf(mallet)], mesh.bindMatrix).invert();
-  const arms = [bones.UpperArmL, bones.UpperArmR];
   const fore = [bones.LowerArmL, bones.LowerArmR];
-  const driven = [bones.Spine, ...arms, ...fore];
+  const driven = [bones.Spine, ...fore];
   const base = driven.map(() => new THREE.Quaternion());
   const wrote = driven.map(() => new THREE.Quaternion(NaN));
   const frameQ = new THREE.Quaternion();
@@ -191,6 +191,7 @@ export function createHammerArm(THREE, model, home) {
   let last = 0;
   let hammering = false;
   let gripped = false;
+  let placed = false;
 
   const dir = (x, y, z, o) => o.set(x, y, z).applyQuaternion(frameQ).normalize();
   const planeDir = (phi, o) => dir(0, Math.sin(phi), Math.cos(phi), o);
@@ -236,15 +237,16 @@ export function createHammerArm(THREE, model, home) {
   return {
     pose(mode, t, dt) {
       if (!mesh) return null;
-      const on = mode === "hammer";
+      const struck = hammering && strikes(t - start) > strikes(last - start);
+      const on = mode === "hammer" || (mode === "finish" && hammering && !struck);
       if (on && !hammering) {
-        start = last = t;
-        gripped = false;
+        start = t;
+        gripped = placed = false;
       }
+      if (hammering && !on) placed = struck;
       hammering = on;
-      armW += ((on ? 1 : 0) - armW) * (1 - Math.exp(-BLEND_RATE * Math.max(0, dt)));
-      const struck = on && strikes(t - start) > strikes(last - start);
       last = t;
+      armW += ((on ? 1 : 0) - armW) * (1 - Math.exp(-BLEND_RATE * Math.max(0, dt)));
       driven.forEach((b, i) => base[i].copy(b.quaternion.equals(wrote[i]) ? base[i] : b.quaternion));
       driven.forEach((b, i) => b.quaternion.copy(base[i]));
       out.copy(rest);
@@ -254,7 +256,6 @@ export function createHammerArm(THREE, model, home) {
         frameInv.copy(model.matrixWorld).invert();
         const lift = on ? hammerLift(t - start) : 0;
         lean(0.04 + 0.06 * (1 - lift));
-        turn(arms, lerp(SHOULDER[0], SHOULDER[1], lift));
         if (!gripped) {
           const at = clasp(V[3]);
           const a = Math.asin(clamp((BENCH_TOP + FACE - V[4].copy(at).applyMatrix4(frameInv).y) / REACH, -1, 1));
@@ -265,7 +266,7 @@ export function createHammerArm(THREE, model, home) {
         turn(fore, ELBOW * lift);
         driven.forEach((b, i) => b.quaternion.copy(Q[0].copy(base[i]).slerp(b.quaternion, armW)));
         bones.Spine.updateMatrixWorld(true);
-        held.multiplyMatrices(bones.HandR.matrixWorld, grip);
+        if (!placed || struck) held.multiplyMatrices(bones.HandR.matrixWorld, grip);
         if (struck) contact.set(GRIP[0], GRIP[1] + REACH, GRIP[2]).applyMatrix4(held).setY(BENCH_TOP);
         const w = smooth(clamp((armW - 0.3) / 0.7, 0, 1));
         held.decompose(V[4], Q[0], V[6]);
