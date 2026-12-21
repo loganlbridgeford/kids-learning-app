@@ -89,6 +89,21 @@
     background: radial-gradient(ellipse at 50% 0%, rgba(255,236,190,0.62), rgba(255,206,110,0.16) 42%, transparent 70%);
     z-index: -1;
   }
+  #sky-scrim {
+    display: none; position: fixed; left: 0; right: 0; top: 0; height: 46%;
+    pointer-events: none; z-index: 6;
+    background: linear-gradient(to bottom, rgba(10,12,18,0.72), rgba(10,12,18,0.38) 52%, transparent);
+  }
+  body.victory #sky-scrim { display: block; }
+  body.victory #line, body.victory #ref {
+    color: #fffaf0;
+    text-shadow: 0 1px 0 #000, 0 2px 4px rgba(0,0,0,0.95), 0 0 14px rgba(0,0,0,0.92), 0 3px 18px rgba(0,0,0,0.8);
+  }
+  body.victory #say.god #line {
+    color: #fff4cc;
+    text-shadow: 0 1px 0 #1a1206, 0 2px 6px rgba(0,0,0,0.96), 0 0 16px rgba(0,0,0,0.9);
+  }
+  body.victory #say.god::before { opacity: 0.18; }
   #skip {
     position: fixed; top: max(10px, env(safe-area-inset-top)); right: 12px; z-index: 8;
     min-height: 34px; padding: 0 12px; border-radius: 999px;
@@ -125,6 +140,7 @@
 <canvas id="view"></canvas>
 <canvas id="fx"></canvas>
 <canvas id="cine"></canvas>
+<div id="sky-scrim"></div>
 <div id="look"></div>
 <div id="hud">
   <div class="hud-row">
@@ -390,7 +406,7 @@ const YARD = [
   { kind: "bench", x: -7.2, z: -4.4, yaw: Math.PI, w: 1.6, d: 0.6, box: [0.82, 0.32] },
   { kind: "rope", x: -9.6, z: 0.6, r: 0.3 },
   { kind: "rope", x: 3.9, z: 3.95, r: 0.3 },
-  { kind: "post", x: -1.7, z: -1.8, r: 0.16 },
+  { kind: "post", x: -6.4, z: -3.6, r: 0.16 },
   { kind: "post", x: 4.6, z: -2.6, yaw: Math.PI, r: 0.16 },
   { kind: "boulder", x: -7.8, z: 2.8, w: 0.85, r: 0.85 },
   { kind: "boulder", x: 7.8, z: 4.5, w: 0.85, r: 0.85 },
@@ -426,10 +442,10 @@ for (const row of YARD) {
 }
 for (const body of yardSolids) solid(body.x, body.z, body.r);
 const FAMILY = [
-  { key: "noah_wife_v3_1_sculpted", open: [-1.6, -0.6, -2.15, 0.28], fight: [0.1, 0.92, true], vic: [1.15, 0.15, true] },
-  { key: "shem_v3_1_sculpted", open: [4.3, -0.75, 3.35, 0.25], fight: [-0.45, 0.55, false], vic: [-0.15, 0.85, false] },
-  { key: "ham_v3_1_sculpted", open: [-4.4, -0.55, -3.6, 0.3], fight: [1.12, 0.52, false], vic: [1.85, 0.7, false] },
-  { key: "japheth_v3_1_sculpted", open: [6.7, 1.9, 5.9, 2.75], fight: [0.72, 0.92, true], vic: [0.55, 1.35, false] }
+  { key: "noah_wife_v3_1_sculpted", open: [-1.6, -0.6, -2.15, 0.28], fight: [0.1, 0.92, true], vic: [0.42, -0.58, false] },
+  { key: "shem_v3_1_sculpted", open: [4.3, -0.75, 3.35, 0.25], fight: [-0.45, 0.55, false], vic: [-0.38, 0.22, false] },
+  { key: "ham_v3_1_sculpted", open: [-4.4, -0.55, -3.6, 0.3], fight: [1.12, 0.52, false], vic: [2.42, -0.18, false] },
+  { key: "japheth_v3_1_sculpted", open: [6.7, 1.9, 5.9, 2.75], fight: [0.72, 0.92, true], vic: [1.78, 0.48, false] }
 ];
 const family = FAMILY.map((spec, i) => {
   const skin = mountEnemy(THREE, spec.key);
@@ -642,9 +658,9 @@ function aimSun(cx, cz) {
 const feetList = [];
 function placeFeet() {
   feetList.length = 0;
-  for (const sp of melee.spirits) if (sp.alive) feetList.push({ x: sp.pos.x, z: sp.pos.z, r: 0.45 + (sp.radius || 0) * 0.4 });
+  for (const sp of melee.spirits) if (sp.alive && sp.skin.ready) feetList.push({ x: sp.pos.x, z: sp.pos.z, r: 0.45 + (sp.radius || 0) * 0.4 });
   for (const w of wisps) if (w.alive) feetList.push({ x: w.pos.x, z: w.pos.z, r: 0.38 });
-  if (archer.visible && archerUp) feetList.push({ x: archer.position.x, z: archer.position.z, r: 0.5 });
+  if (archer.visible && archerUp && archerSkin.ready) feetList.push({ x: archer.position.x, z: archer.position.z, r: 0.5 });
   yard.feet(feetList);
 }
 
@@ -672,6 +688,8 @@ function crimsonRim(root) {
   return true;
 }
 const archerSkin = mountEnemy(THREE, "shadow_archer");
+const meleeWarm = ["sword_spirit", "spear_spirit", "club_spirit"].map((key) => mountEnemy(THREE, key));
+function foesReady() { return archerSkin.ready && meleeWarm.every((skin) => skin.ready); }
 archerSkin.loaded.then(() => crimsonRim(archerSkin.model));
 archerSkin.model.visible = false;
 archerSkin.model.scale.setScalar(1.28);
@@ -694,7 +712,7 @@ scene.add(aimLine);
 let arrowsFired = 0;
 let arrowsLanded = 0;
 let arrowsDeflected = 0;
-let archerUp = true;
+let archerUp = false;
 let windup = null;
 const windupLog = [];
 const archerLog = [];
@@ -761,6 +779,7 @@ let cineT = 0;
 let wave = 1;
 let waveElapsed = 0;
 let breathLeft = 0;
+let waveLive = false;
 let spawned = 0;
 const spawnMarks = [];
 let arkHp = 100;
@@ -805,8 +824,9 @@ function syncHud() {
   hpFill.style.width = Math.max(0, hp) + "%";
   arkText.textContent = String(Math.max(0, Math.round(arkHp)));
   buildText.textContent = Math.round(progress) + "%";
-  waveLabel.textContent = breathLeft > 0 && wave === 1 ? "Ready" : "Wave " + wave;
-  waveLabel.style.opacity = breathLeft > 0 || elapsed < labelUntil ? "1" : "0";
+  const holding = !waveLive && wave === 1;
+  waveLabel.textContent = holding ? "Ready" : "Wave " + wave;
+  waveLabel.style.opacity = holding || breathLeft > 0 || elapsed < labelUntil ? "1" : "0";
 }
 function clearInputs() {
   stick.id = null;
@@ -1285,8 +1305,8 @@ function idleWorld(dt, now) {
   } else stepPerson(noah, t, 0.4);
   stageFamily("fight", t, dt, false);
   if (archer.userData.actor) {
-    bow.visible = !archerSkin.ready;
-    archer.userData.actor.model.visible = (archerUp || archerSkin.role === "defeat") && screen === "fight";
+    bow.visible = archerUp && !archerSkin.ready;
+    archer.userData.actor.model.visible = archerSkin.ready && (archerUp || archerSkin.role === "defeat") && screen === "fight";
     archer.userData.actor.model.position.set(archer.position.x, 0, archer.position.z);
     archer.userData.actor.model.rotation.y = Math.atan2(noah.position.x - archer.position.x, noah.position.z - archer.position.z);
     archer.userData.actor.play(windup ? "draw" : "idle", 0.15);
@@ -1313,6 +1333,19 @@ function updateFight(dt, now) {
   progress = Math.min(100, (elapsed / duration) * 100);
   if (breathLeft > 0) {
     breathLeft -= dt;
+  } else if (!waveLive) {
+    if (foesReady()) {
+      placeArcher(wave);
+      melee.spawn(wave);
+      for (const s of melee.spirits) {
+        if (s.pos.z < -2.2) {
+          s.pos.z = -1.4;
+          s.mesh.position.z = -1.4;
+          s.skin.model.position.z = -1.4;
+        }
+      }
+      waveLive = true;
+    }
   } else {
     waveElapsed += dt;
     const budget = waveBudget();
@@ -1339,22 +1372,16 @@ function updateFight(dt, now) {
         screen = "victory";
         skipBtn.hidden = true;
         cineT = 0;
-        document.body.className = "cine";
+        document.body.className = "cine victory";
         clearInputs();
         endEl.hidden = true;
         return;
       }
       wavesCleared = wave;
       wave += 1;
-      placeArcher(wave);
-      melee.spawn(wave);
-      for (const s of melee.spirits) {
-        if (s.pos.z < -2.2) {
-          s.pos.z = -1.4;
-          s.mesh.position.z = -1.4;
-          s.skin.model.position.z = -1.4;
-        }
-      }
+      melee.clear();
+      archerUp = false;
+      waveLive = false;
       breathLeft = breathDur;
       waveElapsed = 0;
       spawned = 0;
@@ -1367,12 +1394,22 @@ function updateFight(dt, now) {
   const foeDt = hitStop > 0 ? 0 : dt;
   hitStop = Math.max(0, hitStop - dt);
   moveKnight(dt);
-  if (breathLeft <= 0) {
+  if (breathLeft <= 0 && waveLive) {
     moveWisps(foeDt);
     moveArrows(foeDt);
     melee.update(foeDt);
   }
-  for (const s of melee.spirits) if (!s.rimmed && s.skin.ready) s.rimmed = crimsonRim(s.skin.model);
+  for (const s of melee.spirits) {
+    if (!s.skin.ready) {
+      s.body.visible = false;
+      s.mesh.visible = false;
+      s.skin.model.visible = false;
+    } else {
+      s.mesh.visible = true;
+      s.skin.model.visible = true;
+    }
+    if (!s.rimmed && s.skin.ready) s.rimmed = crimsonRim(s.skin.model);
+  }
   shoveSpirits();
   knightHp.tick(dt);
   idleWorld(dt, now);
@@ -1409,12 +1446,13 @@ function resetRound() {
   wave = 1;
   waveElapsed = 0;
   breathLeft = breathDur;
+  waveLive = false;
   spawned = 0;
   wavesCleared = 0;
   shotIn = 2.4;
   arrowsFired = 0;
   arrowsLanded = 0;
-  archerUp = true;
+  archerUp = false;
   archerSkin.reset();
   spawnMarks.length = 0;
   windupLog.length = 0;
@@ -1429,16 +1467,7 @@ function resetRound() {
   knightPos.set(0, 0, -3.3);
   noah.position.copy(noahHome);
   noahSkin.model.rotation.y = workYaw;
-  placeArcher(1);
   melee.clear();
-  melee.spawn(1);
-  for (const s of melee.spirits) {
-    if (s.pos.z < -2.2) {
-      s.pos.z = -1.4;
-      s.mesh.position.z = -1.4;
-      s.skin.model.position.z = -1.4;
-    }
-  }
   knightHp.reset();
   for (const a of animals) {
     a.scare = 0;
@@ -1763,12 +1792,12 @@ const knightOpen = [
 const knightVic = [
   [0, 0, -3.3, 0, "Idle"],
   [1.2, 0, -3.3, 0.4, "Walking_A"],
-  [4.4, -2.4, 1.15, 0.9, "Walking_A"],
-  [5.6, -0.2, 2.35, 0, "Idle"],
+  [3.6, -2.4, 1.15, 0.9, "Walking_A"],
+  [4.8, -0.2, 2.35, 0, "Idle"],
   [15.6, -0.2, 2.35, 0, "Idle"],
-  [16.4, -1.45, 0.25, Math.PI, "Walking_A"],
-  [17.4, -1.45, 0.25, Math.PI, "Idle"],
-  [22, -1.45, 0.25, Math.PI, "Cheer"]
+  [16.4, -1.85, -0.72, Math.PI, "Walking_A"],
+  [17.4, -1.85, -0.72, Math.PI, "Idle"],
+  [22, -1.85, -0.72, Math.PI, "Cheer"]
 ];
 function clearCine() {
   c2.clearRect(0, 0, cine.width, cine.height);
@@ -1852,14 +1881,48 @@ function renderStory(t, victory, dt) {
   aimSun(0, 1);
   castShadows(t);
   stepNoahStory(t, victory, dt);
-  stageFamily(victory ? "vic" : "open", t, dt, victory && span(t, 6.2, 10.6) * (1 - span(t, 12.2, 15.8)) > 0.28);
+  const inside = victory && t >= 3.7 && t < 15.8;
+  stageFamily(victory ? "vic" : "open", t, dt, inside);
+  if (victory && t >= 2.35 && t < 3.7) {
+    const u = span(t, 2.35, 3.7);
+    for (const f of family) {
+      f.group.position.x = lerp(f.spec.vic[0], -1.55, u);
+      f.group.position.z = lerp(f.spec.vic[1], 1.08, u);
+      f.group.rotation.y = Math.atan2(-1.55 - f.group.position.x, 1.08 - f.group.position.z);
+    }
+  }
   for (const a of animals) {
     if (a.sculpt) a.sculpt.userData.step(t, 0, a.phase);
     else if (a.actor) {
-      a.actor.play("idle", 0.2);
+      a.actor.play(victory && t >= 2.35 && t < 3.7 ? "run" : "idle", 0.2);
       a.actor.tick(dt);
       a.life(t);
     } else stepQuadruped(a.group, t, a.phase);
+  }
+  if (victory) {
+    const boarding = t >= 2.35 && t < 3.7;
+    const u = span(t, 2.35, 3.7);
+    let sheep = 0;
+    animals.forEach((a, i) => {
+      if (t < 2.35) a.group.position.set(a.hx, a.hy, a.hz);
+      else if (boarding) {
+        a.group.position.x = lerp(a.hx, -1.85 + (i % 4) * 0.38, u);
+        a.group.position.z = lerp(a.hz, 1.02 + Math.floor(i / 4) * 0.22, u);
+      } else if (t >= 15.8) {
+        if (a.kind === "sheep") {
+          const spot = sheep++ ? [3.85, 0.42] : [3.25, -0.72];
+          a.group.position.set(spot[0], a.hy, spot[1]);
+        } else a.group.position.set(a.hx, a.hy, a.hz);
+      }
+      a.group.visible = !inside;
+    });
+    if (boarding && noahSkin.ready) {
+      noah.position.x = lerp(1.2, -1.35, u);
+      noah.position.z = lerp(-0.65, 1.05, u);
+      noahSkin.model.rotation.y = Math.atan2(-1.35 - noah.position.x, 1.05 - noah.position.z);
+      noahSkin.play("move", 0.2);
+    }
+    noah.visible = !inside;
   }
   if (!victory) {
     floodWater.visible = false;
@@ -1877,13 +1940,10 @@ function renderStory(t, victory, dt) {
     finishedArk.visible = true;
     finishedArk.position.copy(ark.position);
     finishedArk.rotation.copy(ark.rotation);
-    const aboard = t >= 5.6 && t < 16.4;
+    const aboard = t >= 4.8 && t < 16.4;
     knight.position.y = aboard ? ark.position.y + 4.36 : 0;
     knight.rotation.z = aboard ? ark.rotation.z : 0;
-    const hideOutside = floodRise > 0.28;
-    noah.visible = !hideOutside;
-    for (const a of animals) a.group.visible = !hideOutside;
-    yard.root.visible = !hideOutside;
+    yard.root.visible = floodRise <= 0.28;
     rainGroup.visible = t >= 5.2 && t <= 12.4;
     if (rainGroup.visible) {
       for (const drop of rainDrops) {
