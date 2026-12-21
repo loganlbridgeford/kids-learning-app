@@ -802,6 +802,7 @@ export function createYard(THREE, scene) {
       }
       mesh(THREE, boxGeo(THREE, w * 0.8, 0.07, 0.07, 2, rand), mats.timber, g, 0, 0.25, 0);
       const mallet = new THREE.Group();
+      mallet.name = "mallet";
       mallet.position.set(-w * 0.28, 0.93, 0.05);
       mallet.rotation.y = 0.5;
       g.add(mallet);

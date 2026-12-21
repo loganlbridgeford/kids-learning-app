@@ -168,7 +168,7 @@ import {
   resolveBodies, pushBox, pushCircle, steer, sinkDead, aimRig, mixKeys, moveRig
 } from "../stage.js";
 import { createYard, SUN_DIR } from "./yard.js";
-import { createHammerArm, hammerStruck } from "./hammer.js";
+import { createHammerArm, lineRobe, smoothCloth } from "./hammer.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"], swordRange: SWORD_REACH, swordCone: SWORD_CONE, meleeWeapons: [{ kind: "sword", reach: 2.1 }, { kind: "spear", reach: 2.3 }, { kind: "club", reach: 1.9 }], bounds: { minX: -5.2, maxX: 8.6, minZ: -5.95, maxZ: 7.85 }, archerMinDistance: 6.5, waveStartDeg: -115, waveRotateDeg: -65, waveArcDeg: 80, fogDensity: 0.016, cameraFar: 260 });
 
@@ -307,18 +307,17 @@ noah.add(noahSkin.model);
 let noahArm = null;
 noahSkin.loaded.then(() => {
   for (const part of noahBody) part.visible = !noahSkin.ready;
-  if (noahSkin.ready) noahArm = createHammerArm(THREE, noahSkin.model);
+  if (!noahSkin.ready) return;
+  const robe = noahSkin.model.getObjectByName("daniel");
+  const shawl = noahSkin.model.getObjectByName("noah_v3_1_shoulder_yoke");
+  smoothCloth(robe, { shade: true });
+  smoothCloth(shawl);
+  lineRobe(THREE, robe, shawl, { color: 0x283252 });
+  noahArm = createHammerArm(THREE, noahSkin.model, new THREE.Matrix4().makeRotationY(Math.PI + workYaw).setPosition(noahHome));
 });
-let hammerClock = 0;
-const chipAt = new THREE.Vector3();
 function workMallet(mode, t, dt) {
-  if (!noahArm) return;
-  noahArm.pose(mode, t, dt);
-  if (mode === "hammer" && hammerStruck(hammerClock, t)) {
-    noahArm.strikePoint(chipAt);
-    fxSys.burst(chipAt.x, chipAt.y, chipAt.z, 0xe2bd84, 5, 1.7, -7);
-  }
-  hammerClock = t;
+  const hit = noahArm && noahArm.pose(mode, t, dt);
+  if (hit) fxSys.burst(hit.x, hit.y, hit.z, 0xe2bd84, 5, 1.7, -7);
 }
 const noahStart = new THREE.Vector3(0.1, 0, 0.55);
 const noahWalkAt = 0.8;
@@ -369,7 +368,7 @@ const YARD = [
   { kind: "barrels", x: 6.1, z: -0.9, r: 0.72 },
   { kind: "lumber", x: -7.0, z: -0.7, w: 2.6, d: 0.9, box: [1.4, 0.48] },
   { kind: "sawhorses", x: -4.0, z: -2.8, w: 1.6, box: [0.96, 0.4] },
-  { kind: "bench", x: 2.0, z: 0.15, yaw: Math.PI / 2, w: 0.9, d: 0.45, box: [0.47, 0.24] },
+  { kind: "bench", x: 2.0, z: 0.15, yaw: Math.PI / 2, w: 0.9, d: 0.45, box: [0.47, 0.24], work: true },
   { kind: "bench", x: 7.2, z: -4.0, w: 1.6, d: 0.6, box: [0.82, 0.32] },
   { kind: "bench", x: -7.2, z: -4.4, yaw: Math.PI, w: 1.6, d: 0.6, box: [0.82, 0.32] },
   { kind: "rope", x: -9.6, z: 0.6, r: 0.3 },
@@ -397,7 +396,8 @@ const yardSolids = [];
 const yardBoxes = [rampBox];
 for (const row of YARD) {
   const turn = row.yaw || 0;
-  yard.prop(row.kind, row.x, row.z, turn, row.w, row.d, row.extra);
+  const prop = yard.prop(row.kind, row.x, row.z, turn, row.w, row.d, row.extra);
+  if (row.work) prop.getObjectByName("mallet").visible = false;
   const c = Math.cos(turn);
   const sn = Math.sin(turn);
   if (row.r) yardSolids.push({ x: row.x, z: row.z, r: row.r + BODY });
@@ -682,6 +682,8 @@ const arrowMat = new THREE.MeshBasicMaterial({ color: 0xf0d7a4 });
 const up = new THREE.Vector3(0, 1, 0);
 const proj = new THREE.Vector3();
 const noahHome = new THREE.Vector3(1.7, 0, 0.95);
+const workBench = YARD.find((row) => row.work);
+const workYaw = Math.atan2(noahHome.x - workBench.x, noahHome.z - workBench.z);
 const noahKneel = new THREE.Vector3(1.2, 0, -0.65);
 
 const pub = {
@@ -1219,7 +1221,7 @@ function idleWorld(dt, now) {
     noahSkin.play("idle");
     if (noahScare > 0.2) noahSkin.play("hit");
     noahSkin.tick(dt);
-    workMallet(noahScare > 0.2 ? "carry" : "hammer", t, dt);
+    workMallet(noahScare > 0.2 ? "rest" : "hammer", t, dt);
   } else stepPerson(noah, t, 0.4);
   stageFamily("fight", t, dt, false);
   if (archer.userData.actor) {
@@ -1352,6 +1354,7 @@ function resetRound() {
   pub.slashes = 0;
   knightPos.set(0, 0, -3.3);
   noah.position.copy(noahHome);
+  noahSkin.model.rotation.y = workYaw;
   placeArcher(1);
   melee.clear();
   melee.spawn(1);
@@ -1721,7 +1724,7 @@ function stepNoahStory(t, victory, dt) {
   const u = victory ? 1 : Math.min(1, Math.max(0, (t - noahWalkAt) / (walkEnd - noahWalkAt)));
   noah.position.lerpVectors(noahStart, victory ? noahKneel : noahHome, u);
   noah.rotation.z = 0;
-  noahSkin.model.rotation.y = victory ? 0 : heading * (1 - span(t, walkEnd, walkEnd + noahTurnTime));
+  noahSkin.model.rotation.y = victory ? 0 : lerp(heading, workYaw, span(t, walkEnd, walkEnd + noahTurnTime));
   const beat = noahBeatAt(t, victory, walkEnd);
   if (beat !== noahBeat) {
     noahBeat = beat;
@@ -1736,7 +1739,7 @@ function stepNoahStory(t, victory, dt) {
   }
   noahSkin.tick(dt);
   const atBench = !victory && t >= walkEnd + noahTurnTime && (beat === "idle" || (beat === "stand" && t >= 16.3));
-  workMallet(beat === "pray" ? "ground" : atBench ? "hammer" : "carry", t, dt);
+  workMallet(atBench ? "hammer" : "rest", t, dt);
 }
 function renderStory(t, victory, dt) {
   clearCine();
