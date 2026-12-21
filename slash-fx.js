@@ -1,6 +1,8 @@
 const WIND_U = 0.07 / 0.42;
 const IMPACT_U = 0.12 / 0.42;
 const ARC = 1.05;
+const CRESCENT_SWEEP = 0.2;
+export const CRESCENT_GLOW = 0.78;
 
 function pinTip(group) {
   if (group.userData.bladeTip) return group.userData.bladeTip;
@@ -113,6 +115,21 @@ function fillCrescent(pen, project, swing, open, width, style) {
   pen.fill();
 }
 
+// The crescent keeps its own clock from the Strike press, so it sweeps the whole cone on every
+// swing even when the sword's pose phase has already ended or been restarted by a queued press.
+function paintCrescent(pen, project, swing) {
+  const age = swing.span - swing.life;
+  const open = 1 - Math.pow(1 - Math.min(1, age / CRESCENT_SWEEP), 3);
+  const fade = Math.min(1, swing.life / (swing.span - CRESCENT_SWEEP));
+  if (open <= 0.02 || fade <= 0) return;
+  const w = swing.width || 1;
+  pen.globalCompositeOperation = "lighter";
+  fillCrescent(pen, project, swing, open, CRESCENT_GLOW * w, "rgba(255, 168, 48, " + (0.55 * fade) + ")");
+  pen.globalCompositeOperation = "source-over";
+  fillCrescent(pen, project, swing, open, 0.36 * w, "rgba(255, 240, 200, " + (0.95 * fade) + ")");
+  fillCrescent(pen, project, swing, open, 0.14 * w, "rgba(255, 255, 250, " + fade + ")");
+}
+
 function openOf(swing, phase, newest) {
   if (swing.shown) return 1;
   if (!(newest && phase >= IMPACT_U)) return phase <= WIND_U ? 0 : Math.min(1, (phase - WIND_U) / (IMPACT_U - WIND_U));
@@ -160,16 +177,13 @@ export function paintSwings(pen, project, swings, phase, sword) {
   const last = swings.length - 1;
   for (let i = 0; i <= last; i++) {
     const swing = swings[i];
+    if (swing.arc) {
+      paintCrescent(pen, project, swing);
+      continue;
+    }
     const open = openOf(swing, i === last ? phase : 1, i === last);
     if (open <= 0.02) continue;
     const fade = Math.max(0, Math.min(1, swing.life / 0.36)) * (0.35 + 0.65 * open);
-    if (swing.arc) {
-      const w = swing.width || 1;
-      fillCrescent(pen, project, swing, open, 0.62 * w, "rgba(255, 178, 60, " + (0.42 * fade) + ")");
-      fillCrescent(pen, project, swing, open, 0.3 * w, "rgba(255, 238, 190, " + (0.9 * fade) + ")");
-      fillCrescent(pen, project, swing, open, 0.11 * w, "rgba(255, 255, 248, " + fade + ")");
-      continue;
-    }
     strokeArc(pen, project, swing, open, 22, "rgba(255, 176, 64, " + (0.28 * fade) + ")", 1.02);
     strokeArc(pen, project, swing, open, 8, "rgba(255, 236, 186, " + (0.55 * fade) + ")", 1.08);
     strokeArc(pen, project, swing, open, 3, "rgba(255, 252, 236, " + fade + ")", 1.08);

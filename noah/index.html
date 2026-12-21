@@ -823,7 +823,7 @@ function fellInFront() {
 function swordSlash() {
   if (screen !== "fight") return;
   knight.userData.swingingUntil = performance.now() + 480;
-  swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36, reach: 1.55, arc: SWORD_CONE / 2, width: 1.45 });
+  swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.3, span: 0.3, reach: 1.55, arc: SWORD_CONE / 2, width: 1.45 });
   fxSys.burst(knightPos.x + Math.sin(yaw) * 1.15, 1.05, knightPos.z + Math.cos(yaw) * 1.15, 0xffe49e, 6, 3.2, -5.5);
   pub.slashes += 1;
   fellInFront();
