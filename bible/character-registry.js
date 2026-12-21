@@ -1,8 +1,7 @@
 import { loadCharacter } from "./character-model.js";
 
 export const characters = {
-  abraham: "/assets/characters/abraham_daniel_base.glb",
-  sarah: "/assets/characters/sarah_daniel_base.glb"
+  abraham: "/assets/characters/abraham_daniel_base.glb"
 };
 
 export async function spawnCharacter(scene, id, pose) {

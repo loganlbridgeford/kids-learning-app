@@ -4,8 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 const approved = {
-  abraham: ["/assets/characters/abraham_daniel_base.glb", "4b2c030e1c6f8610444c96dae6efdf76"],
-  sarah: ["/assets/characters/sarah_daniel_base.glb", "3f96659fadf6498d8921b1b6f61baaa0"]
+  abraham: ["/assets/characters/abraham_daniel_base.glb", "4b2c030e1c6f8610444c96dae6efdf76"]
 };
 const clips = ["hit", "idle", "kneel_pray", "pray_loop", "stand_up", "turn_left", "turn_right", "walk"];
 
