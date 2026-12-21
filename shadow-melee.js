@@ -177,10 +177,10 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
     body.add(held);
 
     const arc = new THREE.Mesh(
-      new THREE.TorusGeometry(TELL_RADIUS / scale, 0.06, 4, 20, 2 * SWING_ARC).rotateZ(Math.PI / 2 - SWING_ARC),
+      new THREE.TorusGeometry(TELL_RADIUS / scale, 0.06, 4, 20, 2 * SWING_ARC),
       new THREE.MeshBasicMaterial({ color: 0xff4455 })
     );
-    arc.rotation.x = Math.PI / 2;
+    arc.rotation.set(Math.PI / 2, 0, Math.PI / 2 - SWING_ARC);
     arc.position.set(0, -0.58, 0);
     arc.visible = false;
     mesh.add(arc);

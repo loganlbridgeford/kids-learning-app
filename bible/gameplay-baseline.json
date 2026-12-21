@@ -74,6 +74,7 @@
       },
       "shadow-melee.js": {
         "SWING_ARC": 0.7,
+        "TELL_RADIUS": 0.9,
         "SWING_DUR": 0.32,
         "DISSOLVE_DUR": 0.42,
         "TURN_RATE": 9
@@ -412,7 +413,8 @@
           3
         ],
         "swordSlash": [
-          0.36,
+          0.3,
+          0.3,
           1.55,
           2,
           1.45,
