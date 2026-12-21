@@ -4,6 +4,7 @@ import { mountEnemy } from "./pack.js";
 import { MELEE_SKINS, BOSS_SKIN } from "./bible/enemy-registry.js";
 
 const SWING_ARC = 0.7;
+const TELL_RADIUS = 0.9;
 const SWING_DUR = 0.32;
 const DISSOLVE_DUR = 0.42;
 const TURN_RATE = 9;
@@ -176,11 +177,11 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
     body.add(held);
 
     const arc = new THREE.Mesh(
-      new THREE.TorusGeometry(Math.max(1.2, spec.reach) / scale, 0.075, 4, 20, 1.8),
+      new THREE.TorusGeometry(TELL_RADIUS / scale, 0.06, 4, 20, 2 * SWING_ARC).rotateZ(Math.PI / 2 - SWING_ARC),
       new THREE.MeshBasicMaterial({ color: 0xff4455 })
     );
     arc.rotation.x = Math.PI / 2;
-    arc.position.set(0, -0.58, 0.2);
+    arc.position.set(0, -0.58, 0);
     arc.visible = false;
     mesh.add(arc);
 
