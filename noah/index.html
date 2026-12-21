@@ -1003,7 +1003,7 @@ function spawnWisp() {
   const coreMat = new THREE.MeshStandardMaterial({ color: 0x8a0c0c, emissive: 0x4a0c08, roughness: 0.45, transparent: true, opacity: 0.75 });
   const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffb24a, transparent: true, opacity: 0.92 });
   const mesh = makeWispRig(THREE, mat, coreMat, eyeMat);
-  crimsonRim(mesh);
+  mesh.userData.wisp.skin.loaded.then(() => crimsonRim(mesh));
   mesh.position.copy(pos);
   scene.add(mesh);
   const id = nextId++;
@@ -1129,11 +1129,11 @@ function moveWisps(dt) {
     stepWispRig(wisp.mesh, elapsed, wisp.seed || 0, near.guard.x, near.guard.z);
     const lit = litAmount(wisp.pos);
     wisp.lit = lit;
-    wisp.mat.opacity = 0.52 + 0.46 * lit;
+    wisp.mat.opacity = 0.84 + 0.14 * lit;
     wisp.mat.color.setRGB(0.07 + 0.42 * lit, 0.04 + 0.04 * lit, 0.04 + 0.04 * lit);
-    wisp.mat.emissive.setRGB(0.015 + 0.42 * lit, 0.005 + 0.03 * lit, 0.004 + 0.02 * lit);
-    wisp.coreMat.opacity = 0.45 + 0.55 * lit;
-    wisp.coreMat.emissive.setRGB(0.5 * lit, 0.04 * lit, 0.03 * lit);
+    wisp.mat.emissive.setRGB(0.12 + 0.32 * lit, 0.012 + 0.03 * lit, 0.008 + 0.02 * lit);
+    wisp.coreMat.opacity = 0.8 + 0.2 * lit;
+    wisp.coreMat.emissive.setRGB(0.32 + 0.3 * lit, 0.03 + 0.02 * lit, 0.02 + 0.02 * lit);
     const glow = 0.45 + 0.55 * lit;
     wisp.eyeMat.color.setRGB(glow, 0.23 * glow, 0.14 * glow);
     wisp.eyeMat.opacity = 0.65 + 0.35 * lit;
@@ -1386,7 +1386,7 @@ function placeCamera(dt) {
   for (const p of pts) {
     for (const y of [0.1, 1.9]) {
       const v = fitProbe.set(p.x, y, p.z).project(camera);
-      need = Math.max(need, Math.abs(v.x) / 0.86, Math.abs(v.y - fitBand.mid) / fitBand.half);
+      need = Math.max(need, Math.abs(v.x) / 0.8, Math.abs(v.y - fitBand.mid) / fitBand.half);
     }
   }
   const ease = 1 - Math.exp(-dt * (need > 1 ? 9 : 3.6));
@@ -1436,7 +1436,7 @@ function drawFx() {
   pen.lineWidth = 8;
   pen.lineCap = "round";
   pen.lineJoin = "round";
-  paintSwings(pen, project, swings, swordSwing.phase, swordGrp);
+  paintSwings(pen, project, swings, swordSwing.phase, null);
 }
 function steerFrom(clientX, clientY) {
   const r = stickEl.getBoundingClientRect();
