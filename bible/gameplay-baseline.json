@@ -788,8 +788,7 @@
       },
       "colliders": {
         "solids": [
-          "lotHome.x, lotHome.z, 0.72",
-          "soldierHomes[i][0], soldierHomes[i][1], 0.5"
+          "lotHome.x, lotHome.z, 0.72"
         ],
         "push": [
           "pushCircle(knightPos, body.x, body.z, body.r)"
@@ -873,6 +872,7 @@
         "swordSlash": [
           0.3,
           0.3,
+          1.85,
           2,
           1.45,
           1
@@ -1078,9 +1078,10 @@
         "placeCamera": [
           0,
           0.68,
-          0.62,
+          0.48,
           0.76,
           0.1,
+          2.15,
           1.9,
           1,
           1,

@@ -164,9 +164,8 @@ import { deferHit, landHit } from "../strike-feel.js";
 import { paintSwings } from "../slash-fx.js";
 import { inSwordCone, SWORD_REACH, SWORD_CONE } from "../sword-hit.js";
 import { mountKnightRig } from "../knight-rig.js";
-import { makePerson, stepPerson } from "../cast.js";
-import { mountEnemy, mountArrow } from "../pack.js";
 import { spawnCharacter } from "../bible/character-registry.js";
+import { mountEnemy, mountArrow } from "../pack.js";
 import {
   makeWispRig, stepWispRig, createPooledFx,
   resolveBodies, pushCircle, sinkDead, aimRig, mixKeys, moveRig
@@ -284,37 +283,47 @@ const solids = camp.solids;
 function solid(x, z, r) { solids.push({ x, z, r }); }
 const fxSys = createPooledFx(THREE, scene);
 
-const lot = makePerson(THREE, { robe: 0x6e4a32, hair: 0x2a2118, beard: true, skin: 0xc29368, sash: 0x8a4030 });
-scene.add(lot);
-lot.position.set(0.4, 0, 1.7);
+const castSkin = { lot: null, wife: null, daughterA: null, daughterB: null };
+function holdCast(id) {
+  const root = new THREE.Group();
+  scene.add(root);
+  spawnCharacter(scene, id, { x: 0, z: 0, yaw: 0 }).then((skin) => {
+    if (!skin) return;
+    root.add(skin.group);
+    skin.group.position.set(0, 0, 0);
+    skin.group.rotation.y = 0;
+    castSkin[id === "lot" ? "lot" : id === "lot_wife" ? "wife" : id === "lot_daughter_a" ? "daughterA" : "daughterB"] = skin;
+  });
+  return root;
+}
+function tickCast(skin, dt, clip) {
+  if (!skin) return;
+  skin.play(clip);
+  skin.update(dt);
+}
+const lot = holdCast("lot");
+lot.position.set(0.55, 0, -1.55);
 const lotHome = lot.position.clone();
 solid(lotHome.x, lotHome.z, 0.72);
 const lotShadow = camp.plantShadow(lotHome.x, lotHome.z, 0.55);
 
-const elder = makePerson(THREE, { robe: 0xd8c8a4, hair: 0xe8e0d4, beard: true, skin: 0xe0b090, sash: 0x6a5a38 });
-elder.position.set(2.4, 0, -1.1);
-elder.visible = false;
-scene.add(elder);
-const elderShadow = camp.plantShadow(2.4, -1.1, 0.48);
-elderShadow.visible = false;
-
-const soldiers = [
-  makePerson(THREE, { robe: 0x4a5a48, hair: 0x2a2118, beard: true, skin: 0xb68b60, sash: 0x3a3024 }),
-  makePerson(THREE, { robe: 0x5a4638, hair: 0x1a120c, beard: false, skin: 0xa48060, sash: 0x6a2e24 }),
-  makePerson(THREE, { robe: 0x3e4a5c, hair: 0x3a2418, beard: true, skin: 0xc4a078, sash: 0x4a3020 })
-];
-const soldierHomes = [[-8.6, -8.2], [-6.6, -9.4], [-10.2, -6.4]];
-const soldierShadows = [];
-soldiers.forEach((man, i) => {
-  man.position.set(soldierHomes[i][0], 0, soldierHomes[i][1]);
-  scene.add(man);
-  solid(soldierHomes[i][0], soldierHomes[i][1], 0.5);
-  soldierShadows.push(camp.plantShadow(soldierHomes[i][0], soldierHomes[i][1], 0.48));
-});
+const wife = holdCast("lot_wife");
+const daughterA = holdCast("lot_daughter_a");
+const daughterB = holdCast("lot_daughter_b");
+wife.visible = false;
+daughterA.visible = false;
+daughterB.visible = false;
+const wifeShadow = camp.plantShadow(0.9, -0.16, 0.42);
+const daughterAShadow = camp.plantShadow(1.7, -0.16, 0.38);
+const daughterBShadow = camp.plantShadow(2.45, -0.16, 0.38);
+wifeShadow.visible = false;
+daughterAShadow.visible = false;
+daughterBShadow.visible = false;
 
 let abram = null;
-const abramShadow = camp.plantShadow(-1.5, 0.4, 0.5);
-spawnCharacter(scene, "abraham", { x: -1.5, z: 0.4, yaw: 0.35 }).then((skin) => {
+const abramHome = { x: -2.35, z: -2.85 };
+const abramShadow = camp.plantShadow(abramHome.x, abramHome.z, 0.5);
+spawnCharacter(scene, "abraham", { x: abramHome.x, z: abramHome.z, yaw: 0.35 }).then((skin) => {
   abram = skin;
 });
 
@@ -346,20 +355,13 @@ archerSkin.model.scale.setScalar(1.28);
 scene.add(archerSkin.model);
 archer.userData.actor = archerSkin;
 const aimBand = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.26, 0.26, 1, 10),
-  new THREE.MeshBasicMaterial({ color: 0xff2418, depthWrite: false, depthTest: false })
-);
-const aimOutline = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.36, 0.36, 1, 10),
-  new THREE.MeshBasicMaterial({ color: 0x140202, depthWrite: false, depthTest: false })
+  new THREE.CylinderGeometry(0.11, 0.11, 1, 8),
+  new THREE.MeshBasicMaterial({ color: 0xff4a38, transparent: true, opacity: 0.92, depthWrite: false })
 );
 aimBand.visible = false;
-aimOutline.visible = false;
 aimBand.frustumCulled = false;
-aimOutline.frustumCulled = false;
-aimOutline.renderOrder = 8;
 aimBand.renderOrder = 9;
-scene.add(aimOutline, aimBand);
+scene.add(aimBand);
 let arrowsFired = 0;
 let arrowsLanded = 0;
 let arrowsDeflected = 0;
@@ -533,7 +535,7 @@ function fellInFront() {
 function swordSlash() {
   if (screen !== "fight") return;
   knight.userData.swingingUntil = performance.now() + 480;
-  swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.3, span: 0.3, reach: SWORD_REACH, arc: SWORD_CONE / 2, width: 1.45 });
+  swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.3, span: 0.3, reach: 1.85, arc: SWORD_CONE / 2, width: 1.45 });
   fxSys.burst(knightPos.x + Math.sin(yaw) * 1.15, 1.05, knightPos.z + Math.cos(yaw) * 1.15, 0xffe49e, 6, 3.2, -5.5);
   pub.slashes += 1;
   fellInFront();
@@ -642,7 +644,6 @@ function placeArcher(w) {
 function clearWindup() {
   windup = null;
   aimBand.visible = false;
-  aimOutline.visible = false;
   archerMat.emissive.setHex(0x120818);
   archerMat.emissiveIntensity = 1;
 }
@@ -713,7 +714,6 @@ function startWindup() {
   windup = { left: LEVEL.archerWindupSec, target: name, aim: point, started: elapsed };
   windupLog.push({ start: elapsed, release: null, target: name });
   aimBand.visible = true;
-  aimOutline.visible = true;
   archerMat.emissive.setHex(0xff3344);
   archerMat.emissiveIntensity = 1.4;
 }
@@ -727,11 +727,8 @@ function tickWindup(dt) {
   const mid = { x: (from.x + to.x) / 2, y: (1.25 + to.y) / 2, z: (from.z + to.z) / 2 };
   const dir = new THREE.Vector3(dx / len, dy / len, dz / len);
   aimBand.position.set(mid.x, mid.y, mid.z);
-  aimOutline.position.copy(aimBand.position);
   aimBand.scale.set(1, len, 1);
-  aimOutline.scale.set(1, len, 1);
   aimBand.quaternion.setFromUnitVectors(up, dir);
-  aimOutline.quaternion.copy(aimBand.quaternion);
   if (windup.left > 0) return;
   releaseArrow();
 }
@@ -739,7 +736,6 @@ function releaseArrow() {
   const shot = windup;
   windup = null;
   aimBand.visible = false;
-  aimOutline.visible = false;
   archerMat.emissive.setHex(0x120818);
   archerMat.emissiveIntensity = 1;
   if (!shot || !archerUp || screen !== "fight") return;
@@ -868,25 +864,26 @@ function idleWorld(dt, now) {
   lotScare = Math.max(0, lotScare - dt * 1.6);
   lot.position.z = lotHome.z - lotScare * 0.18;
   lot.rotation.y = Math.atan2(knightPos.x - lot.position.x, knightPos.z - lot.position.z);
-  stepPerson(lot, t, 0.4);
+  tickCast(castSkin.lot, dt, lotScare > 0.25 ? "hit" : "idle");
   lotShadow.position.set(lot.position.x, 0.03, lot.position.z);
+  wife.visible = false;
+  daughterA.visible = false;
+  daughterB.visible = false;
+  wifeShadow.visible = false;
+  daughterAShadow.visible = false;
+  daughterBShadow.visible = false;
   if (abram) {
-    abram.setPose(-1.5, 0.4, Math.atan2(lot.position.x + 1.5, lot.position.z - 0.4));
+    abram.setPose(abramHome.x, abramHome.z, Math.atan2(lot.position.x - abramHome.x, lot.position.z - abramHome.z));
     abram.play(lotScare > 0.25 ? "hit" : "idle");
     abram.update(dt);
-    abramShadow.position.set(-1.5, 0.03, 0.4);
+    abramShadow.position.set(abramHome.x, 0.03, abramHome.z);
   }
-  soldiers.forEach((man, i) => {
-    man.visible = false;
-    soldierShadows[i].visible = false;
-  });
   camp.setFight();
   camp.tick(t, fxSys);
   camp.moon.target.position.set(knightPos.x, 0, knightPos.z);
   knightShadow.position.set(knightPos.x, 0.03, knightPos.z);
   blockRing.visible = blockActive();
   blockRing.position.set(knightPos.x, 0.04, knightPos.z);
-  elderShadow.visible = false;
   fxSys.tick(dt);
   if (archer.userData.actor) {
     archer.visible = false;
@@ -1074,8 +1071,8 @@ function placeCamera(dt) {
   camera.updateMatrixWorld();
   let need = 0;
   for (const p of pts) {
-    const pad = p === knightPos ? 0.68 : (archerUp && p === archer.position ? 0.62 : 0.76);
-    for (const y of [0.1, 1.9]) {
+    const pad = p === knightPos ? 0.68 : (archerUp && p === archer.position ? 0.48 : 0.76);
+    for (const y of [0.1, archerUp && p === archer.position ? 2.15 : 1.9]) {
       const v = fitProbe.set(p.x, y, p.z).project(camera);
       need = Math.max(need, Math.abs(v.x) / pad, Math.abs(v.y - fitBand.mid) / fitBand.half);
     }
@@ -1102,7 +1099,7 @@ function drawFx() {
   pen.lineWidth = 8;
   pen.lineCap = "round";
   pen.lineJoin = "round";
-  paintSwings(pen, project, swings, swordSwing.phase, swordGrp);
+  paintSwings(pen, project, swings, swordSwing.phase, null);
 }
 function steerFrom(clientX, clientY) {
   const r = stickEl.getBoundingClientRect();
@@ -1209,6 +1206,8 @@ function publish() {
   pub.hp = Math.max(0, Math.round(hp));
   pub.knightHp = Math.max(0, Math.round(knightHp.hp));
   pub.abram = !!abram;
+  pub.lotReady = !!castSkin.lot;
+  pub.castReady = !!(castSkin.lot && castSkin.wife && castSkin.daughterA && castSkin.daughterB);
   pub.progress = Math.max(0, Math.min(100, Math.round(progress)));
   pub.wave = wave;
   pub.wavesCleared = wavesCleared;
@@ -1364,16 +1363,16 @@ function publishView(dt) {
 }
 let last = performance.now();
 const storyCam = [
-  [0, 0.42, 1.46, -1.42, 0.02, 1.24, -3.28],
-  [3.5, 0.55, 1.5, -1.55, 0.04, 1.22, -3.26],
+  [0, 0.1, 1.62, -0.05, 0.02, 1.42, -3.28],
+  [3.5, 0.14, 1.64, 0.0, 0.04, 1.4, -3.26],
   [4.2, 4.4, 8.4, 1.6, 12.2, 3.8, 10.6],
   [12.4, 4.8, 8.6, 2.0, 12.2, 3.9, 10.6],
   [15.6, -0.6, 2.85, 2.55, -0.6, 1.16, -2.7],
   [22.8, -0.6, 2.75, 2.35, -0.6, 1.16, -2.7],
   [23.6, 1.7, 2.55, -1.4, 1.55, 1.12, 2.55],
   [28.4, -0.5, 2.9, 2.4, -0.7, 1.14, -2.2],
-  [31.2, 0.55, 1.52, -1.48, 0.04, 1.24, -3.26],
-  [40, 0.48, 1.5, -1.5, 0.02, 1.22, -3.28]
+  [31.2, 0.12, 1.64, -0.02, 0.04, 1.4, -3.26],
+  [40, 0.1, 1.62, -0.05, 0.02, 1.42, -3.28]
 ];
 const vicCam = [
   [0, 0.0, 2.18, -10.35, 0.0, 1.16, -0.16],
@@ -1383,8 +1382,8 @@ const vicCam = [
 const lotKeys = [
   [0, 6.4, 6.2, Math.PI, "Idle"],
   [16, 3.6, 4.2, Math.PI, "Idle"],
-  [28, 0.4, 1.7, Math.PI, "Idle"],
-  [40, 0.4, 1.7, Math.PI, "Idle"]
+  [28, 0.55, -1.55, Math.PI, "Idle"],
+  [40, 0.55, -1.55, Math.PI, "Idle"]
 ];
 const knightKeys = [
   [0, 0, -3.3, 0.12, "Idle"],
@@ -1395,13 +1394,12 @@ const knightKeys = [
   [40, 0, -3.3, 0, "Idle"]
 ];
 const VIC_LINE = [
-  { who: "knight", x: -2.34, z: -0.22 },
-  { who: "abram", x: -1.56, z: -0.16 },
-  { who: "lot", x: -0.78, z: -0.14 },
-  { who: "soldier0", x: 0.0, z: -0.14 },
-  { who: "soldier1", x: 0.78, z: -0.16 },
-  { who: "soldier2", x: 1.56, z: -0.18 },
-  { who: "elder", x: 2.34, z: -0.16 }
+  { who: "knight", x: -2.2, z: -0.22 },
+  { who: "abram", x: -1.32, z: -0.16 },
+  { who: "lot", x: -0.44, z: -0.14 },
+  { who: "wife", x: 0.44, z: -0.14 },
+  { who: "daughterA", x: 1.28, z: -0.16 },
+  { who: "daughterB", x: 2.12, z: -0.18 }
 ];
 function clearCine() {
   c2.clearRect(0, 0, cine.width, cine.height);
@@ -1415,16 +1413,15 @@ function parkStory() {
   abramShadow.visible = true;
   lot.position.copy(lotHome);
   lot.rotation.y = Math.PI;
-  soldiers.forEach((man, i) => {
-    man.position.set(soldierHomes[i][0], 0, soldierHomes[i][1]);
-    man.rotation.y = 0.4;
-    man.visible = true;
-  });
-  elder.visible = false;
-  elderShadow.visible = false;
+  wife.visible = false;
+  daughterA.visible = false;
+  daughterB.visible = false;
+  wifeShadow.visible = false;
+  daughterAShadow.visible = false;
+  daughterBShadow.visible = false;
   camp.setNight();
   camp.babelBeam.visible = false;
-  if (abram) abram.setPose(-1.5, 0.4, Math.PI);
+  if (abram) abram.setPose(abramHome.x, abramHome.z, Math.PI);
 }
 function stageVictoryCast() {
   knight.visible = true;
@@ -1438,29 +1435,24 @@ function stageVictoryCast() {
   if (abram) abram.setPose(VIC_LINE[1].x, VIC_LINE[1].z, Math.PI);
   lot.position.set(VIC_LINE[2].x, 0, VIC_LINE[2].z);
   lot.rotation.y = Math.PI;
-  soldiers[0].visible = true;
-  soldiers[0].position.set(VIC_LINE[3].x, 0, VIC_LINE[3].z);
-  soldiers[0].rotation.y = Math.PI;
-  soldiers[1].visible = true;
-  soldiers[1].position.set(VIC_LINE[4].x, 0, VIC_LINE[4].z);
-  soldiers[1].rotation.y = Math.PI;
-  soldiers[2].visible = true;
-  soldiers[2].position.set(VIC_LINE[5].x, 0, VIC_LINE[5].z);
-  soldiers[2].rotation.y = Math.PI;
-  elder.visible = true;
-  elder.position.set(VIC_LINE[6].x, 0, VIC_LINE[6].z);
-  elder.rotation.y = Math.PI;
+  wife.visible = true;
+  daughterA.visible = true;
+  daughterB.visible = true;
+  wife.position.set(VIC_LINE[3].x, 0, VIC_LINE[3].z);
+  daughterA.position.set(VIC_LINE[4].x, 0, VIC_LINE[4].z);
+  daughterB.position.set(VIC_LINE[5].x, 0, VIC_LINE[5].z);
+  wife.rotation.y = Math.PI;
+  daughterA.rotation.y = Math.PI;
+  daughterB.rotation.y = Math.PI;
   knightShadow.position.set(VIC_LINE[0].x, 0.03, VIC_LINE[0].z);
   abramShadow.position.set(VIC_LINE[1].x, 0.03, VIC_LINE[1].z);
   lotShadow.position.set(VIC_LINE[2].x, 0.03, VIC_LINE[2].z);
-  soldierShadows[0].position.set(VIC_LINE[3].x, 0.03, VIC_LINE[3].z);
-  soldierShadows[1].position.set(VIC_LINE[4].x, 0.03, VIC_LINE[4].z);
-  soldierShadows[2].position.set(VIC_LINE[5].x, 0.03, VIC_LINE[5].z);
-  soldierShadows[0].visible = true;
-  soldierShadows[1].visible = true;
-  soldierShadows[2].visible = true;
-  elderShadow.visible = true;
-  elderShadow.position.set(VIC_LINE[6].x, 0.03, VIC_LINE[6].z);
+  wifeShadow.visible = true;
+  daughterAShadow.visible = true;
+  daughterBShadow.visible = true;
+  wifeShadow.position.set(VIC_LINE[3].x, 0.03, VIC_LINE[3].z);
+  daughterAShadow.position.set(VIC_LINE[4].x, 0.03, VIC_LINE[4].z);
+  daughterBShadow.position.set(VIC_LINE[5].x, 0.03, VIC_LINE[5].z);
 }
 function renderStory(t, victory, dt) {
   clearCine();
@@ -1469,7 +1461,6 @@ function renderStory(t, victory, dt) {
   archer.visible = false;
   bow.visible = false;
   aimBand.visible = false;
-  aimOutline.visible = false;
   blockRing.visible = false;
   aimRig(camera, victory ? vicCam : storyCam, t);
   const cineFov = victory ? 62 : fightFov;
@@ -1483,14 +1474,20 @@ function renderStory(t, victory, dt) {
     stageVictoryCast();
     knightRig.update(dt, { moving: false, blocking: false, hp: knightHp.hp, downed: false });
     if (abram) { abram.play("idle"); abram.update(dt); }
-    stepPerson(lot, t, 0.2);
-    stepPerson(soldiers[0], t, 0.4);
-    stepPerson(soldiers[1], t, 0.7);
-    stepPerson(soldiers[2], t, 0.95);
-    stepPerson(elder, t, 1.1);
+    tickCast(castSkin.lot, dt, "idle");
+    tickCast(castSkin.wife, dt, "idle");
+    tickCast(castSkin.daughterA, dt, "idle");
+    tickCast(castSkin.daughterB, dt, "idle");
   } else {
     camp.setNight();
+    wife.visible = false;
+    daughterA.visible = false;
+    daughterB.visible = false;
+    wifeShadow.visible = false;
+    daughterAShadow.visible = false;
+    daughterBShadow.visible = false;
     moveRig(lot, lotKeys, t, dt);
+    tickCast(castSkin.lot, dt, t > 27 ? "walk" : "idle");
     moveRig(knight, knightKeys, t, dt);
     const knightStep = mixKeys(knightKeys, t);
     knightRig.update(dt, {
@@ -1500,21 +1497,10 @@ function renderStory(t, victory, dt) {
       downed: false
     });
     const babelBeat = t >= 3.9 && t < 15.4;
-    const raidBeat = t >= 27.1;
     knight.visible = !babelBeat;
     lot.visible = !babelBeat;
     knightShadow.visible = !babelBeat;
     lotShadow.visible = !babelBeat;
-    soldiers.forEach((man, i) => {
-      man.visible = raidBeat;
-      soldierShadows[i].visible = raidBeat;
-      if (raidBeat) {
-        man.position.set(-2.7 + i * 0.9, 0, -3.35);
-        man.rotation.y = 0;
-      }
-      stepPerson(man, t, i);
-      soldierShadows[i].position.set(man.position.x, 0.03, man.position.z);
-    });
     lotShadow.position.set(lot.position.x, 0.03, lot.position.z);
     knightShadow.position.set(knight.position.x, 0.03, knight.position.z);
     if (abram) {
