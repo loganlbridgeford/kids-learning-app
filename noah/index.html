@@ -1114,11 +1114,11 @@ function moveWisps(dt) {
       wisp.pos.x += (ax / ad) * 3.2 * dt;
       wisp.pos.z += (az / ad) * 3.2 * dt;
     } else {
-      const walk = steer(wisp.pos, tx / dist, tz / dist, yardSolids, yardBoxes, { pad: WISP_PAD, target: near.guard });
+      const walk = steer(wisp.pos, tx / dist, tz / dist, yardSolids, boxes, { pad: WISP_PAD, target: near.guard });
       wisp.pos.x += walk.x * speed * dt;
       wisp.pos.z += walk.z * speed * dt;
       for (const body of yardSolids) pushCircle(wisp.pos, body.x, body.z, body.r + WISP_PAD);
-      for (const b of yardBoxes) pushBox(wisp.pos, b, WISP_PAD);
+      for (const b of boxes) pushBox(wisp.pos, b, WISP_PAD);
       if (near.gap < 0.15) {
         wisp.alive = false;
         startle(wisp.pos);
