@@ -399,6 +399,38 @@ for (const row of YARD) {
   }
 }
 for (const body of yardSolids) solid(body.x, body.z, body.r);
+const FAMILY = [
+  { key: "noah_wife_v3_1_sculpted", open: [-1.6, -0.6, -2.15, 0.28], fight: [0.1, 0.92, true], vic: [0.7, 0.0, true] },
+  { key: "shem_v3_1_sculpted", open: [4.3, -0.75, 3.35, 0.25], fight: [-0.45, 0.55, false], vic: [-0.45, 0.55, false] },
+  { key: "ham_v3_1_sculpted", open: [-4.4, -0.55, -3.6, 0.3], fight: [1.12, 0.52, false], vic: [1.12, 0.52, false] },
+  { key: "japheth_v3_1_sculpted", open: [6.7, 1.9, 5.9, 2.75], fight: [0.72, 0.92, true], vic: [0.72, 0.92, false] }
+];
+const family = FAMILY.map((spec, i) => {
+  const skin = mountEnemy(THREE, spec.key);
+  const group = new THREE.Group();
+  group.add(skin.model);
+  scene.add(group);
+  solid(spec.fight[0], spec.fight[1], 0.28 + BODY);
+  skin.loaded.then(() => skin.tick(i * 0.43));
+  return { spec, skin, group, beat: "" };
+});
+function stageFamily(where, t, dt, hidden) {
+  for (const f of family) {
+    const [x, z, kneels] = where === "open" ? f.spec.open : where === "fight" ? f.spec.fight : [f.spec.vic[0], f.spec.vic[1], f.spec.vic[2] && t >= KNEEL_AT];
+    f.group.position.set(x, 0, z);
+    f.group.rotation.y = where === "open" ? Math.atan2(f.spec.open[2] - x, f.spec.open[3] - z) : Math.PI;
+    f.group.visible = !hidden;
+    const beat = where === "open" ? "idle" : kneels ? "pray" : "idle";
+    if (beat !== f.beat) {
+      f.beat = beat;
+      if (beat === "pray") {
+        f.skin.play("kneel_pray");
+        f.skin.play("pray_loop");
+      } else f.skin.play("idle");
+    }
+    f.skin.tick(dt);
+  }
+}
 const boxes = [arkBox, ...yardBoxes];
 yard.finish(ark, (x, z, r) =>
   solids.some((b) => Math.hypot(x - b.x, z - b.z) < b.r - BODY + r) ||
@@ -1136,6 +1168,7 @@ function idleWorld(dt, now) {
     noahSkin.tick(dt);
     workMallet(noahScare > 0.2 ? "carry" : "hammer", t, dt);
   } else stepPerson(noah, t, 0.4);
+  stageFamily("fight", t, dt, false);
   if (archer.userData.actor) {
     bow.visible = !archerSkin.ready;
     archer.userData.actor.model.visible = (archerUp || archerSkin.role === "defeat") && screen === "fight";
@@ -1645,6 +1678,7 @@ function renderStory(t, victory, dt) {
   aimSun(0, 1);
   castShadows(t);
   stepNoahStory(t, victory, dt);
+  stageFamily(victory ? "vic" : "open", t, dt, victory && span(t, 6.2, 10.6) * (1 - span(t, 12.2, 15.8)) > 0.28);
   for (const a of animals) {
     if (a.sculpt) a.sculpt.userData.step(t, 0, a.phase);
     else if (a.actor) {

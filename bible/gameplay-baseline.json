@@ -313,7 +313,8 @@
       "colliders": {
         "solids": [
           "a.hx, a.hz, a.kind === \"elephant\" ? 0.85 : 0.62",
-          "body.x, body.z, body.r"
+          "body.x, body.z, body.r",
+          "spec.fight[0], spec.fight[1], 0.28 + BODY"
         ],
         "boxes": [
           "arkBox: { minX: -4.15, maxX: 4.25, minZ: 1.22, maxZ: 3.45 }",
