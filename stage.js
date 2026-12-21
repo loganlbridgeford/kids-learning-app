@@ -1,4 +1,4 @@
-import { loadGltf, createActor, PACK } from "./pack.js";
+import { loadGltf, createActor, mountEnemy, PACK } from "./pack.js";
 
 const FANTASY_HIDE = new Set([
   "Barbarian_Hat", "1H_Axe", "1H_Axe_Offhand", "2H_Axe", "Barbarian_Round_Shield", "Mug",
@@ -134,44 +134,6 @@ export function drive(actor, clip, dt, fade) {
   actor.tick(dt || 0.016);
 }
 
-export function makeSpiritDress(THREE, getPack) {
-  const pending = [];
-  function apply(mesh, kind) {
-    const pack = getPack();
-    if (!pack) {
-      pending.push([mesh, kind]);
-      return;
-    }
-    mesh.traverse((obj) => {
-      if (!obj.isMesh) return;
-      let node = obj;
-      let keep = false;
-      while (node) {
-        if (node.userData && node.userData.gameplay) { keep = true; break; }
-        node = node.parent;
-      }
-      if (!keep) obj.visible = false;
-    });
-    const key = kind === "club" ? "skeleton-mage" : "skeleton";
-    const actor = createActor(THREE, pack[key], { scale: kind === "club" ? 0.62 : 0.56, y: 0 });
-    const tint = kind === "spear" ? 0x99d8d0 : kind === "club" ? 0xd8a888 : 0xb896d8;
-    const em = kind === "spear" ? 0x103840 : kind === "club" ? 0x38180c : 0x26103c;
-    tintActor(actor, tint, em, 0.42);
-    actor.play("Idle", 0);
-    actor.tick(0.016);
-    mesh.add(actor.model);
-    mesh.userData.actor = actor;
-  }
-  return {
-    dress(mesh, kind) { apply(mesh, kind); },
-    flush() {
-      if (!getPack()) return;
-      const queued = pending.splice(0, pending.length);
-      for (const [mesh, kind] of queued) apply(mesh, kind);
-    }
-  };
-}
-
 export function makeWispRig(THREE, baseMat, coreMat, eyeMat) {
   const root = new THREE.Group();
   const cloak = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.05, 7, 1, true), baseMat);
@@ -205,15 +167,29 @@ export function makeWispRig(THREE, baseMat, coreMat, eyeMat) {
     root.add(t);
     tendrils.push(t);
   }
-  root.userData.wisp = { core, tendrils, baseY: 0.78 };
+  const skin = mountEnemy(THREE, "shadow_wisp");
+  root.add(skin.model);
+  root.userData.wisp = { core, tendrils, baseY: 0.78, skin, veil: baseMat, t: null };
   return root;
+}
+
+function groundSkin(mesh, skin, dt) {
+  for (const part of mesh.children) if (part !== skin.model) part.visible = !skin.ready;
+  skin.model.position.y = -mesh.position.y / mesh.scale.y;
+  skin.tick(dt);
 }
 
 export function stepWispRig(mesh, t, seed, targetX, targetZ) {
   const w = mesh.userData.wisp;
   if (!w) return;
+  const dt = w.t == null ? 0 : Math.min(0.1, t - w.t);
+  w.t = t;
   mesh.position.y = w.baseY + Math.sin(t * 4.2 + seed) * 0.12;
-  mesh.rotation.y = Math.atan2(targetX - mesh.position.x, targetZ - mesh.position.z);
+  const aim = Math.atan2(targetX - mesh.position.x, targetZ - mesh.position.z);
+  mesh.rotation.y += Math.atan2(Math.sin(aim - mesh.rotation.y), Math.cos(aim - mesh.rotation.y)) * (dt ? 1 - Math.exp(-dt * 8) : 1);
+  w.skin.play(Math.hypot(targetX - mesh.position.x, targetZ - mesh.position.z) < 1.1 ? "attack" : "move");
+  w.skin.fade(w.veil.opacity);
+  groundSkin(mesh, w.skin, dt);
   w.core.rotation.y = t * 2.8 + seed;
   w.core.scale.setScalar(0.9 + Math.sin(t * 6 + seed) * 0.15);
   w.tendrils.forEach((tr, i) => {
@@ -259,6 +235,53 @@ export function createFx(THREE, scene) {
         p.m.material.dispose();
         list.splice(i, 1);
       }
+    }
+  }
+  return { burst, tick };
+}
+
+export function createPooledFx(THREE, scene, cap = 96) {
+  const geo = new THREE.SphereGeometry(0.08, 6, 5);
+  const pool = [];
+  for (let i = 0; i < cap; i++) {
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false }));
+    m.visible = false;
+    m.frustumCulled = false;
+    scene.add(m);
+    pool.push({ m, life: 0, max: 0.62, vx: 0, vy: 0, vz: 0, g: -7.5 });
+  }
+  let cursor = 0;
+  function burst(x, y, z, color, count, speed, gravity) {
+    const n = count || 8;
+    for (let i = 0; i < n; i++) {
+      const p = pool[cursor];
+      cursor = (cursor + 1) % cap;
+      p.m.visible = true;
+      p.m.position.set(x, y, z);
+      p.m.material.color.setHex(color);
+      p.m.material.opacity = 0.95;
+      const a = (i / n) * Math.PI * 2;
+      const spd = (speed || 2.8) * (0.55 + (i % 3) * 0.2);
+      p.vx = Math.cos(a) * spd;
+      p.vy = 1.2 + (i % 4) * 0.5;
+      p.vz = Math.sin(a) * spd;
+      p.g = gravity == null ? -7.5 : gravity;
+      p.life = 0.42 + (i % 3) * 0.08;
+      p.max = 0.62;
+    }
+  }
+  function tick(dt) {
+    for (const p of pool) {
+      if (p.life <= 0) continue;
+      p.life -= dt;
+      p.vy += p.g * dt;
+      p.m.position.x += p.vx * dt;
+      p.m.position.y = Math.max(0.04, p.m.position.y + p.vy * dt);
+      p.m.position.z += p.vz * dt;
+      const k = Math.max(0, p.life / p.max);
+      p.m.scale.setScalar(0.35 + k * 0.9);
+      p.m.material.opacity = k;
+      if (p.life <= 0) p.m.visible = false;
     }
   }
   return { burst, tick };
@@ -517,13 +540,86 @@ export function pushBox(pos, box, pad) {
   return true;
 }
 
+function slideAlong(x, z, nx, nz, gap, margin, side) {
+  const into = x * nx + z * nz;
+  if (into >= 0) return null;
+  const w = gap <= 0 ? 1 : 1 - gap / margin;
+  const tx = -nz;
+  const tz = nx;
+  const along = x * tx + z * tz;
+  const dir = side || (along < 0 ? -1 : 1);
+  const tang = dir * Math.max(along * dir, w);
+  const keep = into * (1 - w);
+  return [tx * tang + nx * keep, tz * tang + nz * keep];
+}
+
+// Which way round a box to go: the turn that swings the body toward the target about the box centre, so the
+// choice holds steady along a face and round its corners; a dead-centre approach takes the nearer end.
+function boxSide(pos, box, nx, nz, target) {
+  const cx = (box.minX + box.maxX) / 2;
+  const cz = (box.minZ + box.maxZ) / 2;
+  if (target) {
+    const turn = (pos.x - cx) * (target.z - cz) - (pos.z - cz) * (target.x - cx);
+    const scale = Math.hypot(pos.x - cx, pos.z - cz) * Math.hypot(target.x - cx, target.z - cz);
+    if (Math.abs(turn) > scale * 1e-3) return turn > 0 ? 1 : -1;
+  }
+  const alongX = Math.abs(nz) >= Math.abs(nx);
+  const up = (alongX ? pos.x - cx : pos.z - cz) >= 0 ? 1 : -1;
+  const tangentAxis = alongX ? -nz : nx;
+  return up * (tangentAxis >= 0 ? 1 : -1);
+}
+
+// Bend a walk direction (unit dirX, dirZ) around round and box colliders: within `margin` of an obstacle the
+// part heading into it fades out, and a head-on approach slides along it instead of stalling. Boxes are rounded
+// the way that turns toward `target`, so a body never flips back and forth along a long face.
+export function steer(pos, dirX, dirZ, solids, boxes, opts) {
+  const o = opts || {};
+  const pad = o.pad || 0;
+  const margin = o.margin || 0.6;
+  let x = dirX;
+  let z = dirZ;
+  for (const s of solids || []) {
+    const dx = pos.x - s.x;
+    const dz = pos.z - s.z;
+    const d = Math.hypot(dx, dz);
+    const gap = d - s.r - pad;
+    if (gap > margin) continue;
+    const nx = d > 1e-6 ? dx / d : 0;
+    const nz = d > 1e-6 ? dz / d : -1;
+    const next = slideAlong(x, z, nx, nz, gap, margin, 0);
+    if (next) [x, z] = next;
+  }
+  for (const b of boxes || []) {
+    const px = Math.max(b.minX, Math.min(b.maxX, pos.x));
+    const pz = Math.max(b.minZ, Math.min(b.maxZ, pos.z));
+    let dx = pos.x - px;
+    let dz = pos.z - pz;
+    let d = Math.hypot(dx, dz);
+    let gap = d - pad;
+    if (d < 1e-6) {
+      const faces = [[pos.x - b.minX, -1, 0], [b.maxX - pos.x, 1, 0], [pos.z - b.minZ, 0, -1], [b.maxZ - pos.z, 0, 1]];
+      faces.sort((p, q) => p[0] - q[0]);
+      [, dx, dz] = faces[0];
+      d = 1;
+      gap = -faces[0][0] - pad;
+    }
+    if (gap > margin) continue;
+    const nx = dx / d;
+    const nz = dz / d;
+    const next = slideAlong(x, z, nx, nz, gap, margin, boxSide(pos, b, nx, nz, o.target));
+    if (next) [x, z] = next;
+  }
+  const len = Math.hypot(x, z);
+  return len > 1e-6 ? { x: x / len, z: z / len } : { x: dirX, z: dirZ };
+}
+
 export function resolveBodies(knightPos, meleeSpirits, solids, boxes) {
   for (const s of solids) pushCircle(knightPos, s.x, s.z, s.r);
   for (const b of boxes || []) pushBox(knightPos, b, 0.1);
   const alive = meleeSpirits.filter((sp) => sp.alive);
   for (let i = 0; i < alive.length; i++) {
     const a = alive[i];
-    const minSep = 0.92;
+    const minSep = Math.max(0.92, 0.46 + (a.radius || 0));
     const dx = knightPos.x - a.pos.x;
     const dz = knightPos.z - a.pos.z;
     const d = Math.hypot(dx, dz);
@@ -541,8 +637,9 @@ export function resolveBodies(knightPos, meleeSpirits, solids, boxes) {
       const sdx = a.pos.x - b.pos.x;
       const sdz = a.pos.z - b.pos.z;
       const sd = Math.hypot(sdx, sdz);
-      if (sd < 0.88 && sd > 1e-4) {
-        const push = (0.88 - sd) * 0.5 / sd;
+      const gap = Math.max(0.88, (a.radius || 0) + (b.radius || 0));
+      if (sd < gap && sd > 1e-4) {
+        const push = (gap - sd) * 0.5 / sd;
         a.pos.x += sdx * push; a.pos.z += sdz * push;
         b.pos.x -= sdx * push; b.pos.z -= sdz * push;
       }
@@ -550,6 +647,7 @@ export function resolveBodies(knightPos, meleeSpirits, solids, boxes) {
     for (const s of solids) pushCircle(a.pos, s.x, s.z, s.r + 0.12);
     for (const b of boxes || []) pushBox(a.pos, b, 0.18);
     a.mesh.position.copy(a.pos);
+    if (a.skin) a.skin.model.position.set(a.pos.x, a.skin.model.position.y, a.pos.z);
   }
   for (const s of solids) pushCircle(knightPos, s.x, s.z, s.r);
   for (const b of boxes || []) pushBox(knightPos, b, 0.1);
@@ -559,11 +657,21 @@ export function sinkDead(list, dt, scene, fx) {
   for (let i = list.length - 1; i >= 0; i--) {
     const item = list[i];
     if (item.alive) continue;
+    const skin = item.mesh.userData.wisp?.skin;
     if (!item.popped) {
       item.popped = true;
-      if (fx) fx.burst(item.pos.x, 0.8, item.pos.z, 0xc880ff, 9, 3.2, -3.5);
+      if (fx) fx.burst(item.pos.x, 0.8, item.pos.z, skin ? 0xd01810 : 0xc880ff, 9, 3.2, -3.5);
     }
-    item.fade = (item.fade == null ? 0.42 : item.fade) - dt;
+    item.fade = (item.fade == null ? (skin?.ready ? 2 : 0.42) : item.fade) - dt;
+    if (skin?.ready) {
+      skin.play("defeat", 0.06);
+      groundSkin(item.mesh, skin, dt);
+      if (item.fade <= 0) {
+        scene.remove(item.mesh);
+        list.splice(i, 1);
+      }
+      continue;
+    }
     item.mesh.position.y -= dt * 1.9;
     item.mesh.rotation.y += dt * 7;
     const next = Math.max(0.04, item.mesh.scale.x * (1 - dt * 2.1));

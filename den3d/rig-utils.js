@@ -1,5 +1,5 @@
 import {
-  BufferAttribute, BufferGeometry, MathUtils, Matrix3, Mesh, MeshStandardMaterial, Vector3,
+  BufferAttribute, BufferGeometry, MathUtils, Matrix3, Mesh, Vector3,
 } from "./vendor/three.min.js";
 
 export const TAU = Math.PI * 2;
@@ -9,22 +9,6 @@ export const CHAR_SCALE = 0.76;
 export function dampAngle(from, to, rate, dt) {
   const delta = MathUtils.euclideanModulo(to - from + Math.PI, TAU) - Math.PI;
   return from + delta * (1 - Math.exp(-rate * dt));
-}
-
-export function makeMat(opts) {
-  return new MeshStandardMaterial({ roughness: 0.75, metalness: 0.04, ...opts });
-}
-
-export function addPart(parent, geometry, material, pos, rot, scale) {
-  const mesh = new Mesh(geometry, material);
-  if (pos) mesh.position.set(pos[0], pos[1], pos[2]);
-  if (rot) mesh.rotation.set(rot[0], rot[1], rot[2]);
-  if (scale) {
-    if (typeof scale === "number") mesh.scale.setScalar(scale);
-    else mesh.scale.set(scale[0], scale[1], scale[2]);
-  }
-  parent.add(mesh);
-  return mesh;
 }
 
 const vPos = new Vector3();
@@ -116,15 +100,4 @@ export function optimizeDraws(root) {
       group.add(out);
     }
   }
-}
-
-export function enableShadows(root) {
-  optimizeDraws(root);
-  root.traverse((node) => {
-    if (!node.isMesh) return;
-    if (!node.userData.noShadow) {
-      node.castShadow = true;
-      node.receiveShadow = true;
-    }
-  });
 }

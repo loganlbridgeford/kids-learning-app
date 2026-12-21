@@ -107,6 +107,7 @@
 import { createDen } from "../den-scene.js";
 import { LEVEL_DEFAULTS as LEVEL } from "../level-defaults.js";
 import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
+import { createStrikeBuffer, bindStrikePress } from "../knight-strike.js";
 
 const view = document.getElementById("view");
 const look = document.getElementById("look");
@@ -141,6 +142,7 @@ const stick = { id: null, ang: 0, thrust: 0 };
 const shieldIds = new Set();
 const lookPtr = { id: null, x0: 0, y0: 0 };
 let strikeEdge = false;
+const strikeBuffer = createStrikeBuffer(() => { strikeEdge = true; });
 let screen = "fight";
 let hp = 100;
 let score = 0;
@@ -271,6 +273,7 @@ function frame(now) {
     den.step(dt, { forward: 0, strafe: 0, strike: false, block: false }, { harm: false });
   } else {
     elapsed += dt;
+    strikeBuffer.tick(dt);
     const result = den.step(dt, readInput(), { harm: true });
     if (result.kills > 0) score += 100 * result.kills;
     if (result.blocks > 0) score += 10 * result.blocks;
@@ -324,12 +327,13 @@ function stickUp(e) {
 stickEl.addEventListener("pointerup", stickUp);
 stickEl.addEventListener("pointercancel", stickUp);
 
+bindStrikePress(swordBtn, strikeBuffer, () => screen === "fight");
 swordBtn.addEventListener("pointerdown", (e) => {
   if (screen !== "fight") return;
   e.preventDefault();
   holdPointer(swordBtn, e);
   swordBtn.classList.add("on");
-  strikeEdge = true;
+  strikeBuffer.press();
 });
 swordBtn.addEventListener("pointerup", () => swordBtn.classList.remove("on"));
 swordBtn.addEventListener("pointercancel", () => swordBtn.classList.remove("on"));
@@ -359,7 +363,7 @@ look.addEventListener("pointerdown", (e) => {
 });
 function lookUp(e) {
   if (e.pointerId !== lookPtr.id) return;
-  if (Math.hypot(e.clientX - lookPtr.x0, e.clientY - lookPtr.y0) > 24) strikeEdge = true;
+  if (Math.hypot(e.clientX - lookPtr.x0, e.clientY - lookPtr.y0) > 24) strikeBuffer.press();
   lookPtr.id = null;
 }
 look.addEventListener("pointerup", lookUp);
@@ -377,7 +381,7 @@ window.addEventListener("keydown", (e) => {
   if (e.repeat) return;
   if (e.key === "s" || e.key === "S") {
     e.preventDefault();
-    strikeEdge = true;
+    strikeBuffer.press();
     swordBtn.classList.add("on");
   } else if (e.key === "d" || e.key === "D") {
     e.preventDefault();

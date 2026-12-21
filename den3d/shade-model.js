@@ -1,106 +1,128 @@
-import {
-  CapsuleGeometry, ConeGeometry, CylinderGeometry, Group, LatheGeometry, MathUtils, SphereGeometry,
-  Vector2,
-} from "./vendor/three.min.js";
-import { CHAR_SCALE, TAU, addPart, dampAngle, enableShadows, makeMat } from "./rig-utils.js";
+import { MathUtils } from "./vendor/three.min.js";
+import { SPIRIT } from "../den/config.js";
+import BOUNDS from "../bible/enemy-bounds.json" with { type: "json" };
+import { clipLift } from "../bible/enemy-model.js";
+import { MELEE_SKINS, clipName } from "../bible/enemy-registry.js";
+import { createClipPlayer, instantiateModel, loadModel, pulseMaterials } from "./model-loader.js";
+import { CHAR_SCALE, dampAngle } from "./rig-utils.js";
+import { HIT_GLOW } from "./shadow-wisp.js";
 
 const YAW_RATE = 10;
+const SWING_TO_HIT = SPIRIT.swingSec * 0.55;
+const FADE_OUT = 0.6;
+const KINDS = ["spear", "club"];
 
-function attachWeapon(hand, kind, weaponMat, glowMat) {
-  if (kind === "spear") {
-    addPart(hand, new CylinderGeometry(0.024, 0.024, 1.45, 6), weaponMat, [0, 0, 0.35], [Math.PI / 2, 0, 0]);
-    addPart(hand, new ConeGeometry(0.065, 0.28, 5), glowMat, [0, 0, 1.15], [Math.PI / 2, 0, 0]);
-  } else if (kind === "club") {
-    addPart(hand, new CylinderGeometry(0.035, 0.065, 0.75, 7), weaponMat, [0, 0, 0.25], [Math.PI / 2, 0, 0]);
-    addPart(hand, new SphereGeometry(0.12, 8, 6), glowMat, [0, 0, 0.62]);
-  }
+export function loadShadeAssets() {
+  return Promise.all(KINDS.map((kind) => loadModel("./assets/enemies/" + MELEE_SKINS[kind] + ".glb")))
+    .then((assets) => Object.fromEntries(KINDS.map((kind, i) => [kind, assets[i]])));
 }
 
-export function createShadePool(scale = CHAR_SCALE) {
+// Spear and club spirits keep the knight's true height ratio; each clip is lifted by its lowest point so nothing sinks.
+export function createShadePool(assets, scale = CHAR_SCALE) {
   const free = [];
-  const cloakMat = makeMat({ color: 0x3a205c, emissive: 0x1a0936, emissiveIntensity: 0.75, roughness: 0.85 });
-  const hoodMat = makeMat({ color: 0x2a1448, emissive: 0x14062b, emissiveIntensity: 0.65, roughness: 0.88 });
-  const eyeMat = makeMat({ color: 0xe9d2ff, emissive: 0xb97aff, emissiveIntensity: 1.8, roughness: 0.2 });
-  const weaponMat = makeMat({ color: 0x241338, emissive: 0x3b1870, emissiveIntensity: 0.7, roughness: 0.7 });
-  const glowMat = makeMat({ color: 0x8e56e0, emissive: 0x6b2dc7, emissiveIntensity: 1.0, roughness: 0.45 });
 
   function build(kind) {
-    const group = new Group();
-    const rig = new Group();
-    rig.scale.setScalar(scale * 0.94);
-    group.add(rig);
+    const key = MELEE_SKINS[kind];
+    const asset = assets[kind];
+    const { root, materials, baseEmissives } = instantiateModel(asset, { scale, cloneMaterials: true });
+    const mats = new Set();
+    root.traverse((node) => {
+      if (node.isMesh) mats.add(node.material);
+    });
+    const fadeMats = [...mats];
+    const attack = clipName(key, "attack");
+    return {
+      kind, key, group: root, materials, baseEmissives, fadeMats,
+      baseOpacity: fadeMats.map((m) => m.opacity),
+      solids: fadeMats.filter((m) => !m.transparent),
+      clips: asset.animations.map((clip) => clip.name),
+      player: createClipPlayer(root, asset.animations),
+      attack,
+      strike: BOUNDS[key].clips[attack].strike,
+      yaw: 0, kick: 0, age: 0, mode: "loop", fading: false, fresh: true,
+    };
+  }
 
-    const body = new Group();
-    rig.add(body);
+  function setOpacity(a, f) {
+    const fading = f < 0.999;
+    if (fading !== a.fading) {
+      a.fading = fading;
+      for (const m of a.solids) {
+        m.transparent = fading;
+        m.needsUpdate = true;
+      }
+    }
+    for (let i = 0; i < a.fadeMats.length; i++) a.fadeMats[i].opacity = a.baseOpacity[i] * f;
+  }
 
-    // Floating cloaked shadow robe tapering down to wispy hem
-    const pts = [
-      new Vector2(0.10, 1.32), new Vector2(0.24, 1.16), new Vector2(0.20, 0.78),
-      new Vector2(0.29, 0.26), new Vector2(0.22, 0.08),
-    ];
-    addPart(body, new LatheGeometry(pts, 14), cloakMat);
+  function lift(a) {
+    let weight = 0;
+    let y = 0;
+    for (const name of a.clips) {
+      const action = a.player.get(name);
+      const k = action.isRunning() ? action.getEffectiveWeight() : 0;
+      if (k <= 0) continue;
+      weight += k;
+      y += k * clipLift(a.key, name);
+    }
+    return weight > 0 ? (y / weight) * scale : 0;
+  }
 
-    // Pointed dark hood & glowing eyes inside shadow cowl
-    const head = new Group();
-    head.position.set(0, 1.32, 0);
-    body.add(head);
-    addPart(head, new SphereGeometry(0.15, 12, 10), hoodMat, [0, 0.08, 0]);
-    addPart(head, new ConeGeometry(0.16, 0.28, 10), hoodMat, [0, 0.16, -0.06], [-0.45, 0, 0]);
-    addPart(head, new SphereGeometry(0.028, 6, 6), eyeMat, [-0.052, 0.08, 0.125]);
-    addPart(head, new SphereGeometry(0.028, 6, 6), eyeMat, [0.052, 0.08, 0.125]);
+  function hold(a, name, timeScale) {
+    if (a.player.current() !== name) a.player.play(name, { fade: 0.25, loop: true, timeScale });
+    else a.player.setTimeScale(timeScale);
+  }
 
-    const armR = new Group();
-    armR.position.set(-0.24, 1.14, 0.04);
-    body.add(armR);
-    addPart(armR, new CapsuleGeometry(0.06, 0.34, 5, 8), cloakMat, [0, -0.18, 0]);
-    const handR = new Group();
-    handR.position.set(0, -0.36, 0.04);
-    armR.add(handR);
-    attachWeapon(handR, kind, weaponMat, glowMat);
-
-    const armL = new Group();
-    armL.position.set(0.24, 1.14, 0.04);
-    body.add(armL);
-    addPart(armL, new CapsuleGeometry(0.06, 0.34, 5, 8), cloakMat, [0, -0.18, 0]);
-
-    enableShadows(group);
-    return { kind, group, body, armR, armL, head, yaw: 0, phase: 0, swing: 0 };
+  function settle(a, dt) {
+    a.player.update(dt);
+    a.group.position.y = lift(a);
+    a.kick = Math.max(0, a.kick - dt * 3.2);
+    pulseMaterials(a.materials, a.baseEmissives, a.kick, ...HIT_GLOW);
   }
 
   return {
     take(kind) {
       const at = free.findIndex((actor) => actor.kind === kind);
-      return at >= 0 ? free.splice(at, 1)[0] : build(kind);
+      const actor = at >= 0 ? free.splice(at, 1)[0] : build(kind);
+      Object.assign(actor, { mode: "loop", kick: 0, age: 0, fresh: true });
+      actor.player.play(clipName(actor.key, "idle"), { fade: 0, loop: true, restart: true });
+      setOpacity(actor, 1);
+      return actor;
     },
     give(actor) {
       actor.group.visible = false;
       free.push(actor);
     },
     update(actor, foe, aimAt, dt) {
-      actor.yaw = dampAngle(actor.yaw, Math.PI / 2 - aimAt, YAW_RATE, dt);
+      const target = Math.PI / 2 - aimAt;
+      actor.yaw = actor.fresh ? target : dampAngle(actor.yaw, target, YAW_RATE, dt);
+      actor.fresh = false;
+      if (foe.windup > 0 && foe.windup <= actor.strike - SWING_TO_HIT && actor.mode !== "attack") {
+        actor.mode = "attack";
+        const startAt = Math.max(0, actor.strike - (foe.windup + SWING_TO_HIT));
+        actor.player.play(actor.attack, { fade: 0.12, loop: false, restart: true, startAt });
+      }
+      if (actor.mode !== "loop" && actor.player.isDone()) actor.mode = "loop";
+      if (actor.mode === "loop") {
+        const speed = Math.hypot(foe.vx, foe.vy);
+        if (speed > 0.15) hold(actor, clipName(actor.key, "move"), MathUtils.clamp(speed / SPIRIT.speed, 0.6, 1.4));
+        else hold(actor, clipName(actor.key, "idle"), 1);
+      }
       actor.group.visible = true;
       actor.group.position.set(foe.x, 0, foe.y);
       actor.group.rotation.y = actor.yaw;
-
-      const speed = Math.hypot(foe.vx, foe.vy);
-      actor.phase = (actor.phase + dt * (2.6 + speed * 2.5)) % TAU;
-      actor.body.position.y = 0.06 + Math.sin(actor.phase) * 0.04;
-      actor.body.rotation.x = MathUtils.clamp(speed * 0.22, 0, 0.25);
-
-      if (foe.stagger > 0) {
-        actor.body.rotation.x = -0.35;
-        actor.armR.rotation.set(-0.6, 0, -0.5);
-        actor.armL.rotation.set(-0.6, 0, 0.5);
-      } else if (foe.windup > 0) {
-        actor.armR.rotation.set(-2.3, 0, -0.45);
-        actor.armL.rotation.set(-0.4, 0, 0.3);
-      } else if (foe.swing > 0) {
-        actor.armR.rotation.set(-0.45, 0.6, 0.35);
-        actor.armL.rotation.set(0.3, 0, 0.2);
-      } else {
-        actor.armR.rotation.set(-0.35 + Math.sin(actor.phase) * 0.2, 0, -0.15);
-        actor.armL.rotation.set(-0.2 - Math.sin(actor.phase) * 0.2, 0, 0.15);
+      settle(actor, dt);
+    },
+    // Spear and club spirits have no defeat clip: flinch through the hit clip and fade out.
+    dissolve(actor, dt) {
+      if (actor.mode !== "fall") {
+        Object.assign(actor, { mode: "fall", kick: 1, age: 0 });
+        actor.player.play(clipName(actor.key, "hit"), { fade: 0.08, loop: false, restart: true });
       }
+      actor.age += dt;
+      settle(actor, dt);
+      setOpacity(actor, 1 - MathUtils.smoothstep(actor.age, 0, FADE_OUT));
+      return actor.age >= FADE_OUT;
     },
   };
 }

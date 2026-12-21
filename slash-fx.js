@@ -1,6 +1,10 @@
 const WIND_U = 0.07 / 0.42;
 const IMPACT_U = 0.12 / 0.42;
 const ARC = 1.05;
+const CRESCENT_SWEEP = 0.2;
+const CRESCENT_TAIL = 0.16;
+export const BLADE_RADIUS = 1.85;
+const RIBBON_DEPTH = 0.38;
 
 function pinTip(group) {
   if (group.userData.bladeTip) return group.userData.bladeTip;
@@ -87,6 +91,72 @@ function strokeArc(pen, project, swing, open, width, style, y) {
   pen.stroke();
 }
 
+export function slashPoint(swing, u, radius = swing.reach) {
+  const ang = swing.yaw - swing.arc + 2 * swing.arc * u;
+  return { x: swing.x + Math.sin(ang) * radius, z: swing.z + Math.cos(ang) * radius };
+}
+
+function ribbonEdge(pen, project, swing, tail, lead, depth) {
+  const steps = 24;
+  const outer = [];
+  const inner = [];
+  for (let i = 0; i <= steps; i++) {
+    const d = i / steps;
+    const u = lead + (tail - lead) * d;
+    const taper = Math.sin(Math.min(1, d * 3.5) * Math.PI / 2) * (1 - d * 0.45);
+    const y = 1.48 - 0.22 * u;
+    const o = slashPoint(swing, u, BLADE_RADIUS);
+    const n = slashPoint(swing, u, BLADE_RADIUS - depth * taper);
+    const so = project({ x: o.x, y, z: o.z });
+    const si = project({ x: n.x, y: y - depth * taper * 0.4, z: n.z });
+    if (!so || so.behind || !si || si.behind) return null;
+    outer.push(so);
+    inner.push(si);
+  }
+  return outer.concat(inner.reverse());
+}
+
+function fillRibbon(pen, edge, stops) {
+  const tip = edge[0];
+  const end = edge[edge.length / 2 - 1];
+  const grad = pen.createLinearGradient(tip.sx, tip.sy, end.sx, end.sy);
+  for (const [at, style] of stops) grad.addColorStop(at, style);
+  pen.fillStyle = grad;
+  pen.beginPath();
+  pen.moveTo(tip.sx, tip.sy);
+  for (const s of edge) pen.lineTo(s.sx, s.sy);
+  pen.closePath();
+  pen.fill();
+}
+
+const easeOut = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+
+// The crescent keeps its own clock from the Strike press, so it sweeps the whole cone on every
+// swing even when the sword's pose phase has already ended or been restarted by a queued press.
+function paintCrescent(pen, project, swing) {
+  const age = swing.span - swing.life;
+  const lead = easeOut(age / CRESCENT_SWEEP);
+  const tail = easeOut((age - CRESCENT_TAIL) / CRESCENT_SWEEP);
+  const fade = Math.min(1, swing.life / (swing.span - CRESCENT_SWEEP));
+  if (lead - tail <= 0.02 || fade <= 0) return;
+  const glow = ribbonEdge(pen, project, swing, tail, lead, RIBBON_DEPTH);
+  const edge = ribbonEdge(pen, project, swing, tail, lead, 0.1);
+  if (!glow || !edge) return;
+  pen.globalCompositeOperation = "lighter";
+  fillRibbon(pen, glow, [
+    [0, "rgba(255, 232, 150, " + (0.8 * fade) + ")"],
+    [0.45, "rgba(255, 182, 68, " + (0.42 * fade) + ")"],
+    [0.78, "rgba(240, 130, 36, " + (0.12 * fade) + ")"],
+    [1, "rgba(240, 130, 36, 0)"]
+  ]);
+  pen.globalCompositeOperation = "source-over";
+  fillRibbon(pen, edge, [
+    [0, "rgba(255, 255, 248, " + fade + ")"],
+    [0.6, "rgba(236, 242, 250, " + (0.85 * fade) + ")"],
+    [1, "rgba(236, 242, 250, 0)"]
+  ]);
+}
+
 function openOf(swing, phase, newest) {
   if (swing.shown) return 1;
   if (!(newest && phase >= IMPACT_U)) return phase <= WIND_U ? 0 : Math.min(1, (phase - WIND_U) / (IMPACT_U - WIND_U));
@@ -134,6 +204,10 @@ export function paintSwings(pen, project, swings, phase, sword) {
   const last = swings.length - 1;
   for (let i = 0; i <= last; i++) {
     const swing = swings[i];
+    if (swing.arc) {
+      paintCrescent(pen, project, swing);
+      continue;
+    }
     const open = openOf(swing, i === last ? phase : 1, i === last);
     if (open <= 0.02) continue;
     const fade = Math.max(0, Math.min(1, swing.life / 0.36)) * (0.35 + 0.65 * open);

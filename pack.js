@@ -1,8 +1,26 @@
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
+import { enemyKit } from "./bible/enemy-model.js";
 
 const loader = new GLTFLoader();
 const cache = new Map();
+let enemies = null;
+
+export function mountEnemy(THREE, key, options) {
+  enemies ??= enemyKit(THREE, loadGltf, SkeletonUtils.clone);
+  return enemies(key, options);
+}
+
+export function mountArrow(THREE, fallback) {
+  const arrow = mountEnemy(THREE, "shadow_archer_arrow", { scale: 3 });
+  arrow.model.scale.set(4, 4, 1);
+  arrow.model.rotation.x = -Math.PI / 2;
+  arrow.model.position.y = -arrow.height / 2;
+  const holder = new THREE.Group();
+  holder.add(arrow.model, fallback);
+  arrow.loaded.then(() => { fallback.visible = !arrow.ready; });
+  return holder;
+}
 
 export function loadGltf(url) {
   let pending = cache.get(url);

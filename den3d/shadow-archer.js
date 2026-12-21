@@ -1,12 +1,11 @@
 import { Group, MathUtils, Vector3 } from "./vendor/three.min.js";
 import { ARCHERS } from "../den/config.js";
-import { DEFAULT_MAT_OPTS } from "./characters-glb.js";
 import { createClipPlayer, instantiateModel, pulseMaterials } from "./model-loader.js";
 import { dampAngle } from "./rig-utils.js";
-import { SHADOW_SIZE } from "./shadow-wisp.js";
+import { HIT_GLOW, SHADOW_SIZE } from "./shadow-wisp.js";
 
-export const SHADOW_ARCHER_URL = "./assets/den3d/models/shadow_archer_v2b.glb";
-export const SHADOW_ARROW_URL = "./assets/den3d/models/shadow_archer_arrow_v2.glb";
+export const SHADOW_ARCHER_URL = "./assets/enemies/shadow_archer.glb";
+export const SHADOW_ARROW_URL = "./assets/enemies/shadow_archer_arrow.glb";
 
 // Authored root speeds of the in-place move and back_off clips, so feet match the logic's ground speed.
 const MOVE_SPEED = 0.75;
@@ -27,7 +26,7 @@ export function createShadowArchers(asset, arrowAsset, scene, scale) {
   let tick = 0;
 
   function build() {
-    const { root, materials, baseEmissives } = instantiateModel(asset, { scale: size, cloneMaterials: true, materialOpts: DEFAULT_MAT_OPTS });
+    const { root, materials, baseEmissives } = instantiateModel(asset, { scale: size, cloneMaterials: true });
     root.traverse((node) => {
       if (!node.isMesh || !node.material.transparent) return;
       node.castShadow = false;
@@ -40,7 +39,7 @@ export function createShadowArchers(asset, arrowAsset, scene, scale) {
   // Pivot each flying arrow about its middle so a deflected shaft tumbles end over end; the half turn about the
   // shaft matches the nocked arrow's roll, which lookAt's upright framing would otherwise flip.
   function buildArrow() {
-    const { root } = instantiateModel(arrowAsset, { scale: size, materialOpts: DEFAULT_MAT_OPTS });
+    const { root } = instantiateModel(arrowAsset, { scale: size });
     root.position.z = -rig.arrowLength / 2;
     root.rotation.z = Math.PI;
     const holder = new Group();
@@ -113,14 +112,14 @@ export function createShadowArchers(asset, arrowAsset, scene, scale) {
     a.root.rotation.y = a.yaw;
     a.player.update(dt);
     a.kick = Math.max(0, a.kick - dt * 3.2);
-    pulseMaterials(a.materials, a.baseEmissives, a.kick, 0.5, 0.32, 0.9);
+    pulseMaterials(a.materials, a.baseEmissives, a.kick, ...HIT_GLOW);
   }
 
   function dissolve(a, dt) {
     if (a.mode !== "defeat") act(a, "defeat", { fade: 0.1 });
     a.player.update(dt);
     a.kick = Math.max(0, a.kick - dt * 3.2);
-    pulseMaterials(a.materials, a.baseEmissives, a.kick, 0.5, 0.32, 0.9);
+    pulseMaterials(a.materials, a.baseEmissives, a.kick, ...HIT_GLOW);
     return a.player.isDone();
   }
 

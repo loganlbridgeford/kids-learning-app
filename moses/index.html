@@ -139,7 +139,8 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
   }
 }
 </script>
@@ -171,6 +172,8 @@ import { armorTier } from "../armor-tiers.js";
 import { mountProtectBar } from "../protect-bar.js";
 import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
 import { attachShadowMelee } from "../shadow-melee.js";
+import { mountEnemy, mountArrow } from "../pack.js";
+import { makeWispRig, stepWispRig, sinkDead } from "../stage.js";
 import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
 import { deferHit, landHit } from "../strike-feel.js";
 import { paintSwings } from "../slash-fx.js";
@@ -637,12 +640,12 @@ const dawn = new THREE.DirectionalLight(0xffd496, 0.95);
 dawn.position.set(9, 13, -4);
 scene.add(dawn);
 
-function buildEvilSpirit(scale, isArcher) {
+function buildArcherFallback(scale) {
   const g = new THREE.Group();
-  const cloakMat = new THREE.MeshStandardMaterial({ color: 0x1a1026, emissive: 0x220c32, emissiveIntensity: 0.65, roughness: 0.85 });
-  const coreMat = new THREE.MeshStandardMaterial({ color: 0x4b2266, emissive: 0x762898, emissiveIntensity: 0.72, roughness: 0.6 });
-  const hornMat = new THREE.MeshStandardMaterial({ color: 0x2d1838, roughness: 0.6 });
-  const eyeMat = new THREE.MeshBasicMaterial({ color: isArcher ? 0xff4455 : 0xffaa33 });
+  const cloakMat = new THREE.MeshStandardMaterial({ color: 0x180808, emissive: 0x3a0606, emissiveIntensity: 0.65, roughness: 0.85 });
+  const coreMat = new THREE.MeshStandardMaterial({ color: 0x8a0c0c, emissive: 0xd01810, emissiveIntensity: 0.72, roughness: 0.6 });
+  const hornMat = new THREE.MeshStandardMaterial({ color: 0x2a0c0c, roughness: 0.6 });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: 0xff3a24 });
 
   const cloak = new THREE.Mesh(new THREE.ConeGeometry(0.42 * scale, 1.18 * scale, 8), cloakMat);
   cloak.position.y = 0.02 * scale;
@@ -663,34 +666,34 @@ function buildEvilSpirit(scale, isArcher) {
     eye.position.set(sx * 0.095 * scale, 0.46 * scale, 0.22 * scale);
     g.add(eye);
   }
-  if (isArcher) {
-    const bowGrp = new THREE.Group();
-    const bowMat = new THREE.MeshStandardMaterial({ color: 0x4a243c, emissive: 0x3b1224, emissiveIntensity: 0.4, roughness: 0.55 });
-    const bowArc = new THREE.Mesh(new THREE.TorusGeometry(0.46 * scale, 0.042 * scale, 6, 12, Math.PI), bowMat);
-    bowArc.rotation.z = -Math.PI / 2;
-    bowGrp.add(bowArc);
-    const strMat = new THREE.LineBasicMaterial({ color: 0xe6d4f0 });
-    const strPos = new Float32Array([0, 0.46 * scale, 0, 0, 0, 0, 0, -0.46 * scale, 0]);
-    const strGeo = new THREE.BufferGeometry();
-    strGeo.setAttribute("position", new THREE.BufferAttribute(strPos, 3));
-    const strLine = new THREE.Line(strGeo, strMat);
-    bowGrp.add(strLine);
-    const nocked = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.85, 5), new THREE.MeshBasicMaterial({ color: 0xffd088 }));
-    nocked.rotation.x = Math.PI / 2;
-    nocked.position.set(0, 0, 0.15);
-    nocked.visible = false;
-    bowGrp.add(nocked);
-    bowGrp.position.set(0.32 * scale, 0.18 * scale, 0.34 * scale);
-    g.add(bowGrp);
-    return { g, mat: cloakMat, coreMat, eyeMat, bowGrp, strPos, strGeo, nocked };
-  }
-  return { g, mat: cloakMat, coreMat, eyeMat };
+  const bowGrp = new THREE.Group();
+  const bowMat = new THREE.MeshStandardMaterial({ color: 0x2a1010, emissive: 0x3a0606, emissiveIntensity: 0.4, roughness: 0.55 });
+  const bowArc = new THREE.Mesh(new THREE.TorusGeometry(0.46 * scale, 0.042 * scale, 6, 12, Math.PI), bowMat);
+  bowArc.rotation.z = -Math.PI / 2;
+  bowGrp.add(bowArc);
+  const strMat = new THREE.LineBasicMaterial({ color: 0xff3a24 });
+  const strPos = new Float32Array([0, 0.46 * scale, 0, 0, 0, 0, 0, -0.46 * scale, 0]);
+  const strGeo = new THREE.BufferGeometry();
+  strGeo.setAttribute("position", new THREE.BufferAttribute(strPos, 3));
+  const strLine = new THREE.Line(strGeo, strMat);
+  bowGrp.add(strLine);
+  const nocked = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.85, 5), new THREE.MeshBasicMaterial({ color: 0xffd088 }));
+  nocked.rotation.x = Math.PI / 2;
+  nocked.position.set(0, 0, 0.15);
+  nocked.visible = false;
+  bowGrp.add(nocked);
+  bowGrp.position.set(0.32 * scale, 0.18 * scale, 0.34 * scale);
+  g.add(bowGrp);
+  return { g, mat: cloakMat, bowGrp, strPos, strGeo, nocked };
 }
 
-const archerRig = buildEvilSpirit(1.18, true);
+const archerRig = buildArcherFallback(1.18);
 const archer = archerRig.g;
 const archerMat = archerRig.mat;
 scene.add(archer);
+const archerSkin = mountEnemy(THREE, "shadow_archer");
+archerSkin.model.visible = false;
+scene.add(archerSkin.model);
 const attackOrigin = new THREE.Vector3();
 const bow = archerRig.bowGrp;
 const aimPositions = new Float32Array(6);
@@ -875,7 +878,7 @@ function fellInFront() {
     if (!inFront(wisp.pos, REACH, 1.05)) continue;
     wisp.alive = false;
     landHit();
-    spawnEmbers(wisp.pos, 0xffaa33, 8);
+    spawnEmbers(wisp.pos, 0xd01810, 8);
   }
 }
 function swordSlash() {
@@ -886,8 +889,9 @@ function swordSlash() {
   melee.cut(inFront);
   if (archerUp && inFront(archer.position, REACH, 1.05)) {
     archerUp = false; landHit();
+    archerSkin.play("defeat");
     archer.visible = false;
-    spawnEmbers(archer.position, 0xff4466, 12);
+    spawnEmbers(archer.position, 0xff3a24, 12);
     clearWindup();
   }
 }
@@ -987,6 +991,8 @@ function placeArcher(w) {
   archer.lookAt(basket.position.x, 1.05, basket.position.z);
   attackOrigin.set(x - Math.sin(angle) * 0.55, 1.2, z - Math.cos(angle) * 0.55);
   archerUp = true;
+  archerSkin.reset();
+  archerSkin.model.rotation.y = Math.atan2(basket.position.x - x, basket.position.z - z);
   clearWindup();
   archerLog.push({
     wave: w,
@@ -999,7 +1005,7 @@ function placeArcher(w) {
 function clearWindup() {
   windup = null;
   aimLine.visible = false;
-  archerMat.emissive.setHex(0x220c32);
+  archerMat.emissive.setHex(0x3a0606);
   archerMat.emissiveIntensity = 0.65;
   archerRig.nocked.visible = false;
   archerRig.strPos[5] = 0;
@@ -1043,12 +1049,14 @@ function spawnWisp() {
   const x = basket.position.x + Math.sin(angle) * radius;
   const z = basket.position.z + Math.cos(angle) * radius;
   const pos = new THREE.Vector3(x, 0.85, z);
-  const spirit = buildEvilSpirit(0.95, false);
-  const mesh = spirit.g;
+  const mat = new THREE.MeshStandardMaterial({ color: 0x180808, emissive: 0x3a0606, emissiveIntensity: 0.65, roughness: 0.85, side: THREE.DoubleSide });
+  const coreMat = new THREE.MeshStandardMaterial({ color: 0x8a0c0c, emissive: 0xd01810, emissiveIntensity: 0.72, roughness: 0.6 });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: 0xff3a24 });
+  const mesh = makeWispRig(THREE, mat, coreMat, eyeMat);
   mesh.position.copy(pos);
   scene.add(mesh);
   const id = nextId++;
-  wisps.push({ id, alive: true, pos, mesh, mat: spirit.mat, coreMat: spirit.coreMat, eyeMat: spirit.eyeMat, lit: 0, angle });
+  wisps.push({ id, alive: true, pos, mesh, mat, coreMat, eyeMat, lit: 0, angle });
   spawnMarks.push({
     id,
     kind: "wisp",
@@ -1098,7 +1106,7 @@ function releaseArrow() {
   const shot = windup;
   windup = null;
   aimLine.visible = false;
-  archerMat.emissive.setHex(0x220c32);
+  archerMat.emissive.setHex(0x3a0606);
   archerMat.emissiveIntensity = 0.65;
   bow.scale.set(1, 1, 1);
   archerRig.strPos[5] = 0;
@@ -1110,8 +1118,9 @@ function releaseArrow() {
   const origin = attackOrigin.clone();
   const aim = new THREE.Vector3(shot.aim.x, shot.aim.y, shot.aim.z).sub(origin);
   if (aim.length() < 0.2) return;
+  archerSkin.play("release");
   const vel = aim.normalize().multiplyScalar(duration <= 12 ? 2.1 : 2.6);
-  const mesh = createArrowMesh();
+  const mesh = mountArrow(THREE, createArrowMesh());
   mesh.position.copy(origin);
   scene.add(mesh);
   arrows.push({ id: nextId++, pos: origin.clone(), vel, mesh, target: shot.target });
@@ -1171,39 +1180,16 @@ function moveWisps(dt) {
         hurt(8);
       }
     }
-    const bob = Math.sin(elapsed * 3.1 + wisp.id);
-    wisp.pos.y = 0.85 + bob * 0.09;
     wisp.mesh.position.copy(wisp.pos);
-    wisp.mesh.lookAt(knightPos.x, wisp.pos.y, knightPos.z);
+    stepWispRig(wisp.mesh, elapsed, wisp.id, near.guard.x, near.guard.z);
     const lit = litAmount(wisp.pos);
     wisp.lit = lit;
     wisp.mat.emissiveIntensity = 0.55 + 0.55 * lit;
-    if (wisp.coreMat) wisp.coreMat.emissiveIntensity = 0.6 + 0.9 * lit;
+    wisp.coreMat.emissiveIntensity = 0.6 + 0.9 * lit;
     const glow = 0.45 + 0.55 * lit;
-    wisp.eyeMat.color.setRGB(glow, 0.55 * glow, 0.14 * glow);
+    wisp.eyeMat.color.setRGB(glow, 0.23 * glow, 0.14 * glow);
   }
-  for (let i = wisps.length - 1; i >= 0; i--) {
-    const wisp = wisps[i];
-    if (wisp.alive) continue;
-    if (wisp.dust == null) {
-      wisp.dust = 0.42;
-      wisp.base = { x: wisp.mesh.scale.x, y: wisp.mesh.scale.y, z: wisp.mesh.scale.z };
-      wisp.mat.transparent = true;
-      if (wisp.coreMat) wisp.coreMat.transparent = true;
-    }
-    wisp.dust -= dt;
-    const k = Math.max(0, wisp.dust / 0.42);
-    wisp.pos.y = Math.max(0.05, wisp.pos.y - dt * 2.6);
-    wisp.mesh.position.copy(wisp.pos);
-    wisp.mesh.scale.set(wisp.base.x * (0.3 + 0.7 * k), wisp.base.y * k, wisp.base.z * (0.3 + 0.7 * k));
-    wisp.mat.opacity = k;
-    if (wisp.coreMat) wisp.coreMat.opacity = k;
-    wisp.eyeMat.transparent = true;
-    wisp.eyeMat.opacity = k;
-    if (wisp.dust > 0) continue;
-    scene.remove(wisp.mesh);
-    wisps.splice(i, 1);
-  }
+  sinkDead(wisps, dt, scene);
 }
 function moveArrows(dt) {
   for (let i = arrows.length - 1; i >= 0; i--) {
@@ -1261,6 +1247,16 @@ function idleWorld(dt, now) {
     m.leftArm.rotation.x = -basketScare * 0.25;
   }
   if (archerUp) archer.position.y = 1.05 + Math.sin(t * 2.5) * 0.06;
+  poseArcherSkin(dt, windup ? windup.aim : basket.position);
+}
+function poseArcherSkin(dt, aim) {
+  if (archerSkin.ready) archer.visible = false;
+  archerSkin.model.visible = (archerUp || archerSkin.role === "defeat") && screen === "fight";
+  archerSkin.model.position.set(archer.position.x, 0, archer.position.z);
+  const face = Math.atan2(aim.x - archer.position.x, aim.z - archer.position.z);
+  archerSkin.model.rotation.y += angDiff(face, archerSkin.model.rotation.y) * (1 - Math.exp(-dt * 8));
+  archerSkin.play(windup ? "draw" : "idle", 0.15);
+  archerSkin.tick(dt);
 }
 const melee = attachShadowMelee(THREE, scene, LEVEL, {
   origin: () => ({ x: basket.position.x, z: basket.position.z }),
@@ -1351,6 +1347,7 @@ function resetRound() {
   arrowsFired = 0;
   arrowsLanded = 0;
   archerUp = true;
+  archerSkin.reset();
   spawnMarks.length = 0;
   windupLog.length = 0;
   archerLog.length = 0;

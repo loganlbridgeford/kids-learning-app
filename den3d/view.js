@@ -7,7 +7,7 @@ import { createEffects } from "./effects.js";
 import { loadModel } from "./model-loader.js";
 import { CHAR_SCALE } from "./rig-utils.js";
 import { ROOM_DEPTH, createRoom } from "./room.js";
-import { createShadePool } from "./shade-model.js";
+import { createShadePool, loadShadeAssets } from "./shade-model.js";
 import { SHADOW_ARCHER_URL, SHADOW_ARROW_URL, createShadowArchers } from "./shadow-archer.js";
 import { SHADOW_WISP_URL, createShadowWisps, isShadowWisp } from "./shadow-wisp.js";
 
@@ -28,6 +28,7 @@ export async function createDenView(world, canvas, wordLayer) {
   const room = createRoom(world.daniel);
   const { scene } = room;
   const camera = new PerspectiveCamera(FOV, 1, 0.4, 50);
+  const shadeAssets = loadShadeAssets();
 
   const [knightAsset, danielAsset, lionAsset, lionessAsset, wispAsset, archerAsset, arrowAsset] = await Promise.all([
     loadModel("./assets/den3d/models/knight_v5g.glb"),
@@ -46,7 +47,7 @@ export async function createDenView(world, canvas, wordLayer) {
       ? createGlbLion(lionAsset, CHAR_SCALE, 0.73, lion.phase)
       : createGlbLion(lionessAsset, CHAR_SCALE, 0.75, lion.phase)
   ));
-  const shades = createShadePool(CHAR_SCALE);
+  const shades = createShadePool(await shadeAssets, CHAR_SCALE);
   scene.add(knight.group, daniel.group, ...lions.map((lion) => lion.group));
   const effects = createEffects(scene, camera, canvas, wordLayer, knight);
   const wisps = createShadowWisps(wispAsset, scene, CHAR_SCALE);
@@ -104,7 +105,7 @@ export async function createDenView(world, canvas, wordLayer) {
     };
     for (const spirit of world.spirits) if (!isShadowWisp(spirit)) show(spirit);
     for (const [foe, actor] of active) {
-      if (actor.seen === frame) continue;
+      if (actor.seen === frame || !shades.dissolve(actor, dt)) continue;
       active.delete(foe);
       shades.give(actor);
     }

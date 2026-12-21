@@ -81,15 +81,21 @@ function shape(u) {
   return { back: 0, strike: settle + over, glow: (1 - t) * 0.5 };
 }
 
-export function poseFromPhase(phase) {
-  const contact = !!(active && active.userData.contact);
+export const SWING_DUR = DUR;
+export const SWING_IMPACT = IMPACT;
+
+export function swingElapsed(phase, contact) {
   let elapsed = phase * DUR;
   if (contact && elapsed >= IMPACT && elapsed < IMPACT + STOP) elapsed = IMPACT;
   else if (contact && elapsed >= IMPACT + STOP) {
     const u = (elapsed - IMPACT - STOP) / (DUR - IMPACT - STOP);
     elapsed = IMPACT + u * (DUR - IMPACT);
   }
-  return shape(Math.max(0, Math.min(1, elapsed / DUR)));
+  return Math.max(0, Math.min(DUR, elapsed));
+}
+
+export function poseFromPhase(phase) {
+  return shape(swingElapsed(phase, !!(active && active.userData.contact)) / DUR);
 }
 
 export function afterPose(group, dt) {

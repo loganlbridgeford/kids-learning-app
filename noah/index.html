@@ -6,62 +6,68 @@
 <title>Noah and the ark</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%238d5a32'/%3E%3C/svg%3E">
 <style>
-  :root { color-scheme: dark; }
+  :root { color-scheme: dark; --tray: calc(148px + max(12px, env(safe-area-inset-bottom))); }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: #07080e; overflow: hidden; touch-action: none; }
-  #view, #fx, #look, #cine { position: fixed; inset: 0; width: 100%; height: 100%; }
-  #view { z-index: 1; display: block; }
-  #fx { z-index: 2; pointer-events: none; }
-  #look { z-index: 3; bottom: 188px; }
-  #cine { z-index: 4; pointer-events: none; }
+  html, body { margin: 0; height: 100%; background: #07080e; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #view, #fx, #look, #cine { position: fixed; inset: 0; }
+  #view { z-index: 1; display: block; width: 100%; height: 100%; }
+  #veil {
+    position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(#2c1e1a, #6b3f2a 48%, #c07a42 82%, #e0a463); color: #f7ecd8; pointer-events: none;
+    transition: opacity 0.5s ease-out;
+  }
+  #veil p { margin: 0 0 10px; font: 600 14px system-ui, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.8; }
+  #veil h1 { margin: 0; font: 600 34px/1.2 Georgia, "Times New Roman", serif; text-shadow: 0 2px 18px rgba(0,0,0,0.5); }
+  #view.live ~ #veil { opacity: 0; }
+  #view:not(.live) ~ #skip { visibility: hidden; }
+  body.fight #view { height: calc(100% - var(--tray)); }
+  #fx { z-index: 2; pointer-events: none; width: 100%; height: 100%; }
+  #look { z-index: 3; bottom: var(--tray); }
+  #cine { z-index: 4; pointer-events: none; width: 100%; height: 100%; }
   #hud {
     position: fixed; top: 0; left: 0; right: 0; z-index: 5;
-    padding: max(10px, env(safe-area-inset-top)) 12px 0; pointer-events: none; color: #f6efe2;
-    font-family: system-ui, sans-serif;
+    padding: max(10px, env(safe-area-inset-top)) 12px 12px; pointer-events: none; color: #fff;
+    font-family: system-ui, sans-serif; background: rgba(16, 12, 10, 0.74);
+    border-radius: 0 0 16px 16px; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
   }
-  #level-tag { margin: 0 0 2px; font: 700 12px system-ui, sans-serif; letter-spacing: 0.06em; color: #e4d3b4; }
+  .hud-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .hp { flex: 1; }
+  .hp-top { display: flex; justify-content: space-between; font: 700 14px system-ui, sans-serif; }
+  .hp-track { margin-top: 4px; height: 14px; border-radius: 8px; overflow: hidden; background: #241e18; border: 2px solid #e4d3b4; }
+  #health-fill { height: 100%; width: 100%; background: #7d9a62; }
+  #timer { font: 800 30px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .timer-caption { display: block; text-align: right; font: 600 11px system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+  #role, #score-line { margin: 6px 0 0; font: 600 13px system-ui, sans-serif; }
   #wave-label {
     position: fixed; left: 0; right: 0; top: max(226px, 27%); z-index: 6; margin: 0;
     text-align: center; pointer-events: none; opacity: 0;
     font: 800 32px Georgia, serif; color: #fff6e4;
     text-shadow: 0 2px 16px #000;
   }
-  #stick, #shield, #sword {
-    position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 6; touch-action: none;
+  #controls {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; height: var(--tray);
+    display: flex; flex-direction: column; gap: 6px; padding: 4px 12px max(12px, env(safe-area-inset-bottom));
+    background: linear-gradient(#2c241c, #221c16); touch-action: none;
   }
+  #pad { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   #stick {
-    left: 16px; width: 120px; height: 120px; border-radius: 50%;
-    background: rgba(244, 234, 210, 0.18); border: 3px solid rgba(236, 216, 176, 0.9);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 2px 8px rgba(255, 240, 200, 0.16);
+    width: 120px; height: 120px; flex: 0 0 120px; border-radius: 50%; position: relative;
+    background: rgba(244, 234, 210, 0.16); border: 3px solid #e4d3b4; touch-action: none;
   }
   #knob {
     position: absolute; left: 50%; top: 50%; width: 52px; height: 52px;
-    margin: -26px 0 0 -26px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff8e8, #d8be8f);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45); pointer-events: none;
+    margin: -26px 0 0 -26px; border-radius: 50%; background: #e4d3b4; pointer-events: none;
   }
   #shield, #sword {
-    width: 92px; height: 92px; border-radius: 50%; color: #fff8ee;
-    font: 800 15px system-ui, sans-serif;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48), inset 0 2px 6px rgba(255, 255, 255, 0.18);
+    width: 88px; height: 88px; flex: 0 0 88px; padding: 0; border-radius: 50%; color: #fff8ee;
+    font: 800 16px system-ui, sans-serif; touch-action: none;
   }
-  #shield { right: 16px; border: 3px solid #c5d4de; background: linear-gradient(180deg, #4b6e8a, #2f4a60); }
-  #sword { right: 116px; border: 3px solid #ebd7b0; background: linear-gradient(180deg, #a6573a, #743922); }
-  #shield.up { background: linear-gradient(180deg, #7da1bd, #4a6e8c); box-shadow: 0 0 18px rgba(242, 212, 138, 0.55), inset 0 0 0 4px #f2d48a; }
-  #sword.on { background: linear-gradient(180deg, #dca048, #a96d24); }
-  #hint {
-    position: fixed; left: 16px; right: 16px; bottom: 158px; z-index: 6;
-    margin: 0; text-align: center; color: #f6efe2; pointer-events: none;
-    font: 600 13px/1.25 system-ui, sans-serif; text-shadow: 0 1px 6px rgba(0,0,0,0.85);
-  }
-  @media (max-height: 700px) {
-    #stick, #shield, #sword { bottom: max(18px, env(safe-area-inset-bottom)); }
-    #stick { width: 108px; height: 108px; }
-    #shield, #sword { width: 84px; height: 84px; font-size: 14px; }
-    #sword { right: 108px; }
-    #hint { bottom: 136px; font-size: 12px; }
-    #line { font-size: 19px; }
-  }
+  #sword { border: 3px solid #e4d3b4; background: #8d4a32; }
+  #sword.on { background: #c4893a; }
+  #shield { border: 3px solid #c5d4de; background: #3e5c74; }
+  #shield.up { background: #6e8ea6; box-shadow: inset 0 0 0 4px #f2d48a; }
+  #hint { margin: 0; text-align: center; color: #f6efe2; font: 600 14px/1.25 system-ui, sans-serif; pointer-events: none; }
+  @media (max-height: 700px) { #line { font-size: 19px; } }
   #say {
     position: fixed; left: 50%; top: 30%; transform: translate(-50%, -50%);
     width: min(88%, 420px); text-align: center; pointer-events: none; opacity: 0; z-index: 7;
@@ -83,6 +89,21 @@
     background: radial-gradient(ellipse at 50% 0%, rgba(255,236,190,0.62), rgba(255,206,110,0.16) 42%, transparent 70%);
     z-index: -1;
   }
+  #sky-scrim {
+    display: none; position: fixed; left: 0; right: 0; top: 0; height: 46%;
+    pointer-events: none; z-index: 6;
+    background: linear-gradient(to bottom, rgba(10,12,18,0.72), rgba(10,12,18,0.38) 52%, transparent);
+  }
+  body.victory #sky-scrim { display: block; }
+  body.victory #line, body.victory #ref {
+    color: #fffaf0;
+    text-shadow: 0 1px 0 #000, 0 2px 4px rgba(0,0,0,0.95), 0 0 14px rgba(0,0,0,0.92), 0 3px 18px rgba(0,0,0,0.8);
+  }
+  body.victory #say.god #line {
+    color: #fff4cc;
+    text-shadow: 0 1px 0 #1a1206, 0 2px 6px rgba(0,0,0,0.96), 0 0 16px rgba(0,0,0,0.9);
+  }
+  body.victory #say.god::before { opacity: 0.18; }
   #skip {
     position: fixed; top: max(10px, env(safe-area-inset-top)); right: 12px; z-index: 8;
     min-height: 34px; padding: 0 12px; border-radius: 999px;
@@ -101,10 +122,10 @@
   }
   #next { display: none; margin-top: 8px; background: #1e4f9a; text-decoration: none; line-height: 48px; }
   body.done #next { display: block; }
-  body.cine #look, body.cine #hud, body.cine #stick, body.cine #sword, body.cine #shield, body.cine #hint, body.cine #wave-label { display: none; }
+  body.cine #look, body.cine #hud, body.cine #controls, body.cine #wave-label { display: none; }
   body.fight #cine, body.fight #say, body.fight #skip, body.lose #cine, body.lose #say, body.lose #skip { display: none; }
-  body.done #skip, body.done #say, body.done #look, body.done #hud, body.done #stick, body.done #sword, body.done #shield, body.done #hint, body.done #wave-label,
-  body.lose #stick, body.lose #sword, body.lose #shield, body.lose #hint, body.lose #look, body.lose #wave-label { display: none; }
+  body.done #skip, body.done #say, body.done #look, body.done #hud, body.done #controls, body.done #wave-label,
+  body.lose #controls, body.lose #look, body.lose #wave-label { display: none; }
 </style>
 <script type="importmap">
 {
@@ -119,15 +140,34 @@
 <canvas id="view"></canvas>
 <canvas id="fx"></canvas>
 <canvas id="cine"></canvas>
+<div id="sky-scrim"></div>
 <div id="look"></div>
-<div id="hud"><p id="level-tag">Level 1</p></div>
+<div id="hud">
+  <div class="hud-row">
+    <div class="hp">
+      <div class="hp-top"><span>Noah</span><span id="hp">100</span></div>
+      <div class="hp-track"><div id="health-fill"></div></div>
+    </div>
+    <div>
+      <span id="timer">0%</span>
+      <span class="timer-caption">ark built</span>
+    </div>
+  </div>
+  <p id="role">Servant guarding the ark</p>
+  <p id="score-line">Ark <span id="ark-hp">100</span></p>
+</div>
 <p id="wave-label">Wave 1</p>
-<div id="stick" aria-label="Move the servant"><div id="knob"></div></div>
-<p id="hint">Tap Strike or press J. Hold Shield or K. Step beside a sword.</p>
-<button id="sword" type="button">Strike</button>
-<button id="shield" type="button">Shield</button>
+<div id="controls">
+  <p id="hint">Tap Strike to cut a shadow. Hold Shield to block.</p>
+  <div id="pad">
+    <div id="stick" aria-label="Move the servant"><div id="knob"></div></div>
+    <button id="sword" type="button">Strike</button>
+    <button id="shield" type="button">Shield</button>
+  </div>
+</div>
 <div id="say"><p id="line"></p><p id="ref"></p></div>
 <button id="skip" type="button">Skip</button>
+<div id="veil"><p>Level 1 · Noah</p><h1>Noah and the Ark</h1></div>
 <div id="end" hidden>
   <h2 id="end-title">Level complete</h2>
   <p id="end-copy"></p>
@@ -138,23 +178,26 @@
 import * as THREE from "three";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
 import { armorTier } from "../armor-tiers.js";
-import { mountProtectBar } from "../protect-bar.js";
 import { mountKnightBar, createKnightVitals } from "../knight-hp.js";
 import { attachShadowMelee } from "../shadow-melee.js";
 import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
 import { deferHit, landHit } from "../strike-feel.js";
 import { paintSwings } from "../slash-fx.js";
+import { inSwordCone, SWORD_REACH, SWORD_CONE } from "../sword-hit.js";
 import { mountKnightRig } from "../knight-rig.js";
-import { makePerson, makeLion as buildLion, makeElephant as buildElephant, makeGiraffe as buildGiraffe, makeSheep as buildSheep, makeBird as buildBird, stepPerson, stepQuadruped, woodMaterial, makeBarrel } from "../cast.js";
-import { createActor } from "../pack.js";
+import { makePerson, makeLion as buildLion, makeElephant as buildElephant, makeGiraffe as buildGiraffe, makeSheep as buildSheep, stepPerson, stepQuadruped, woodMaterial } from "../cast.js";
+import { createActor, mountEnemy, mountArrow, loadGltf } from "../pack.js";
+import { METER, STORYBOOK } from "../bible/enemy-registry.js";
+import { sculptAnimal } from "../herd-sculpt.js";
 import {
-  loadPack, graft, tintActor, place, drive, makeSpiritDress,
-  makeWispRig, stepWispRig, createFx, addSkyDome,
-  makeGroundTex, sculptTerrain, makeCampfire, stepCampfire,
-  resolveBodies, pushBox, pushCircle, sinkDead, aimRig, mixKeys, moveRig
+  makeWispRig, stepWispRig, createPooledFx,
+  resolveBodies, pushBox, pushCircle, steer, sinkDead, aimRig, mixKeys, moveRig
 } from "../stage.js";
+import { createYard, SUN_DIR } from "./yard.js";
+import { CYCLE, createHammerArm, lineRobe, smoothCloth } from "./hammer.js";
+import { createIdleLife } from "./idle-life.js";
 
-const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"] });
+const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"], swordRange: 1.85, swordCone: SWORD_CONE, meleeWeapons: [{ kind: "sword", reach: 2.1 }, { kind: "spear", reach: 2.3 }, { kind: "club", reach: 1.9 }], bounds: { minX: -5.2, maxX: 8.6, minZ: -5.95, maxZ: 7.85 }, archerMinDistance: 6.5, waveStartDeg: -115, waveRotateDeg: -65, waveArcDeg: 80, fogDensity: 0.016, cameraFar: 260 });
 
 const view = document.getElementById("view");
 const fx = document.getElementById("fx");
@@ -174,15 +217,15 @@ const waveLabel = document.getElementById("wave-label");
 const hud = document.getElementById("hud");
 const knightBar = mountKnightBar(hud);
 const knightHp = createKnightVitals(knightBar, LEVEL);
-const noahBar = mountProtectBar(hud, { label: "Noah", value: 100, color: "#7d9a62" });
-const arkBar = mountProtectBar(hud, { label: "Ark", value: 100, color: "#8d4a32" });
-const buildBar = mountProtectBar(hud, { label: "Build", value: 0, color: "#c4893a" });
+const hpText = document.getElementById("hp");
+const hpFill = document.getElementById("health-fill");
+const buildText = document.getElementById("timer");
+const arkText = document.getElementById("ark-hp");
 const say = document.getElementById("say");
 const lineEl = document.getElementById("line");
 const refEl = document.getElementById("ref");
 const skipBtn = document.getElementById("skip");
 
-const REACH = LEVEL.swordRange;
 const SHIELD_REACH = 2.6;
 const SHIELD_ARC = 1.25;
 const TILT = 55 * Math.PI / 180;
@@ -220,109 +263,63 @@ function readDuration() {
   return Math.min(n, 600);
 }
 const duration = readDuration();
-const breathDur = duration <= 12 ? 0.55 : 2;
+const breathDur = duration <= 12 ? 0.55 : 1.8;
 const waveLen = (duration - breathDur * 2) / 3;
 
 const renderer = new THREE.WebGLRenderer({
-  canvas: view, antialias: false, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true
+  canvas: view, antialias: true, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true
 });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.setClearColor(0x10141c, 1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false;
+renderer.setClearColor(0x6a5a5c, 1);
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x10141c, LEVEL.fogNear, LEVEL.fogFar);
-const camera = new THREE.PerspectiveCamera(68, 1, 0.1, LEVEL.cameraFar);
+scene.fog = new THREE.FogExp2(0x8e8076, LEVEL.fogDensity);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.3, LEVEL.cameraFar);
 
 const knightPos = new THREE.Vector3(0, 0, -3.3);
 const knight = new THREE.Group();
 scene.add(knight);
-const knightRig = mountKnightRig(THREE, knight);
+const knightRig = mountKnightRig(THREE, knight, "knight_v5k_sculpted");
 const swordGrp = knightRig.swordGrp;
 const shieldMesh = knightRig.shieldMesh;
 const skin = knightRig.skin;
 const gold = knightRig.gold;
+knightRig.fill.visible = false;
+knightRig.beltLight.visible = false;
+knightRig.blob.visible = false;
 camera.layers.enable(1);
 const swordSwing = createSwordSwing(swordGrp);
+const knightLife = createIdleLife(THREE, knightRig.actor.model, 2.9);
+let strikeAim = null;
+let strikeLeft = 0;
 const strikeBuffer = createStrikeBuffer(() => {
+  let best = SWORD_REACH + 0.6;
+  strikeAim = null;
+  for (const p of fightPoints().slice(2)) {
+    const d = Math.hypot(p.x - knightPos.x, p.z - knightPos.z);
+    if (d < best) { best = d; strikeAim = Math.atan2(p.x - knightPos.x, p.z - knightPos.z); }
+  }
+  strikeLeft = 0.42;
   swordSwing.start();
   knight.userData.swingingUntil = performance.now() + 480;
   deferHit(swordSlash);
 });
 
-const wood = woodMaterial(THREE, 0x8d5a32, 1.5);
 const woodDark = woodMaterial(THREE, 0x56351c, 1.2);
-const plankMat = woodMaterial(THREE, 0xb87a38, 2.2);
-const roofMat = woodMaterial(THREE, 0x6b4122, 1.8);
-const arkWinMat = new THREE.MeshBasicMaterial({ color: 0xffd27c });
 const ark = new THREE.Group();
 scene.add(ark);
 ark.position.set(0, 0, 2.35);
-function box(parent, w, h, d, x, y, z, mat) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-  m.position.set(x, y, z);
-  parent.add(m);
-  return m;
-}
-// Monumental timber gopher-wood Ark hull, ribs, planked cabin, roof, and boarding ramp
-box(ark, 7.6, 0.34, 2.25, 0, 0.22, 0, woodDark);
-box(ark, 7.9, 0.95, 2.4, 0, 0.82, 0, wood);
-// Sloped bow & stern prows
-const prowGeo = new THREE.BoxGeometry(1.35, 1.05, 1.95);
-const bowProw = new THREE.Mesh(prowGeo, wood);
-bowProw.position.set(4.15, 0.92, 0);
-bowProw.rotation.z = 0.36;
-const sternProw = new THREE.Mesh(prowGeo, wood);
-sternProw.position.set(-4.15, 0.92, 0);
-sternProw.rotation.z = -0.36;
-ark.add(bowProw, sternProw);
-// Vertical timber ribs & upper cabin deck
-for (let i = 0; i < 9; i++) {
-  const x = -3.4 + i * 0.85;
-  box(ark, 0.14, 2.15, 0.14, x, 1.3, -1.2, woodDark);
-  box(ark, 0.14, 2.15, 0.14, x, 1.3, 1.2, woodDark);
-  if (i % 2 === 0 && i < 8) {
-    box(ark, 0.82, 0.16, 0.08, x + 0.42, 1.5, -1.24, plankMat);
-    box(ark, 0.82, 0.16, 0.08, x + 0.42, 1.85, -1.24, plankMat);
-  }
-}
-// Upper cabin house & pitched timber roof
-box(ark, 5.4, 1.25, 1.88, 0, 1.95, 0, plankMat);
-const roofL = new THREE.Mesh(new THREE.BoxGeometry(5.9, 0.16, 1.38), roofMat);
-roofL.position.set(0, 2.74, -0.52);
-roofL.rotation.x = 0.36;
-const roofR = new THREE.Mesh(new THREE.BoxGeometry(5.9, 0.16, 1.38), roofMat);
-roofR.position.set(0, 2.74, 0.52);
-roofR.rotation.x = -0.36;
-ark.add(roofL, roofR);
-box(ark, 5.95, 0.18, 0.18, 0, 2.98, 0, woodDark);
-for (const wx of [-1.7, 0, 1.7]) {
-  box(ark, 0.68, 0.48, 0.12, wx, 2.02, -0.95, woodDark);
-  box(ark, 0.52, 0.34, 0.1, wx, 2.02, -0.98, arkWinMat);
-}
-// Wide timber loading ramp extending out toward the animals
-const ramp = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.12, 2.1), plankMat);
-ramp.position.set(-0.35, 0.42, -2.05);
-ramp.rotation.x = 0.34;
-ark.add(ramp);
-// Door frame & warm shipyard work lantern
-box(ark, 1.35, 1.35, 0.14, -0.35, 1.15, -1.22, woodDark);
-const lamp = new THREE.PointLight(0xffc98a, 14, 16, 1.8);
-lamp.position.set(-0.35, 2.32, -1.42);
-ark.add(lamp);
-const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffe4a0 }));
-bulb.position.copy(lamp.position);
-ark.add(bulb);
-const rope = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.05, 8, 14), woodDark);
-rope.rotation.x = Math.PI / 2;
-rope.position.set(1.85, 1.34, -0.65);
-ark.add(rope);
-const barrel = makeBarrel(THREE);
-barrel.position.set(-2.55, 1.3, -0.55);
-ark.add(barrel);
-const barrel2 = makeBarrel(THREE);
-barrel2.position.set(-1.95, 1.3, -0.82);
-barrel2.rotation.y = 0.4;
-ark.add(barrel2);
+const yard = createYard(THREE, scene);
+yard.buildArk(ark);
+const finishedArk = new THREE.Group();
+finishedArk.position.copy(ark.position);
+scene.add(finishedArk);
+yard.buildFinishedArk(finishedArk);
 
 const noah = makePerson(THREE, { robe: 0xc4a574, hair: 0xf2f0ea, beard: true, skin: 0xe0b090, sash: 0x6a2e24 });
 scene.add(noah);
@@ -337,30 +334,49 @@ hammer.position.set(0.05, -0.42, 0.06);
 noah.userData.rig.armR.add(hammer);
 noah.position.set(1.7, 0, 0.95);
 noah.rotation.y = Math.PI;
+const noahBody = [...noah.children];
+const noahSkin = mountEnemy(THREE, "noah_v3_1_sculpted");
+noah.add(noahSkin.model);
+let noahArm = null;
+noahSkin.loaded.then(() => {
+  for (const part of noahBody) part.visible = !noahSkin.ready;
+  if (!noahSkin.ready) return;
+  const robe = noahSkin.model.getObjectByName("daniel");
+  const shawl = noahSkin.model.getObjectByName("noah_v3_1_shoulder_yoke");
+  smoothCloth(robe, { shade: true });
+  smoothCloth(shawl);
+  lineRobe(THREE, robe, shawl, { color: 0x283252 });
+  noahArm = createHammerArm(THREE, noahSkin.model, new THREE.Matrix4().makeRotationY(Math.PI + workYaw).setPosition(noahHome));
+});
+function workMallet(mode, t, dt) {
+  const hit = noahArm && noahArm.pose(mode, t, dt);
+  if (hit) fxSys.burst(hit.x, hit.y, hit.z, 0xe2bd84, 5, 1.7, -7);
+}
+const noahStart = new THREE.Vector3(0.1, 0, 0.55);
+const noahWalkAt = 0.8;
+const noahTurnTime = 0.6;
+let noahBeat = "";
 
 const animals = [];
 function makeLion() { return buildLion(THREE); }
 function makeElephant() { return buildElephant(THREE); }
 function makeGiraffe() { return buildGiraffe(THREE); }
 function makeSheep() { return buildSheep(THREE); }
-function makeBird() { return buildBird(THREE); }
 const roster = [
-  ["lion", -3.6, 0.5, 0],
-  ["lion", -4.55, 1.25, 0],
-  ["elephant", 3.35, 0.4, 0],
-  ["elephant", 4.55, 1.25, 0],
-  ["giraffe", -5.35, 2.15, 0],
-  ["giraffe", 5.4, 2.3, 0],
+  ["lion", -3.6, 0.3, 0],
+  ["lion", -4.95, 1.0, 0],
+  ["elephant", 3.35, 0.25, 0],
+  ["elephant", 5.55, 1.15, 0],
+  ["giraffe", -5.6, 2.3, 0],
+  ["giraffe", 5.9, 2.75, 0],
   ["sheep", -2.15, 0.28, 0],
-  ["sheep", 2.2, 0.22, 0],
-  ["bird", -0.45, 2.15, 3.05],
-  ["bird", 0.95, 2.4, 3.2]
+  ["sheep", -3.0, -1.0, 0]
 ];
-const makers = { lion: makeLion, elephant: makeElephant, giraffe: makeGiraffe, sheep: makeSheep, bird: makeBird };
+const makers = { lion: makeLion, elephant: makeElephant, giraffe: makeGiraffe, sheep: makeSheep };
 roster.forEach((row, i) => {
   const group = makers[row[0]]();
   group.position.set(row[1], row[3], row[2]);
-  if (row[1] > 0 && row[0] !== "bird") group.rotation.y = Math.PI;
+  if (row[1] > 0) group.rotation.y = Math.PI;
   scene.add(group);
   animals.push({ kind: row[0], group, hx: row[1], hy: row[3], hz: row[2], scare: 0, awayX: 0, awayZ: 0, phase: i * 0.7 });
 });
@@ -368,17 +384,101 @@ roster.forEach((row, i) => {
 const solids = [];
 function solid(x, z, r) { solids.push({ x, z, r }); }
 for (const a of animals) {
-  if (a.kind !== "bird") solid(a.hx, a.hz, a.kind === "elephant" ? 0.85 : 0.62);
+  solid(a.hx, a.hz, a.kind === "elephant" ? 0.85 : 0.62);
 }
-const fxSys = createFx(THREE, scene);
-const skyDome = addSkyDome(THREE, scene, { top: "#0b1628", mid: "#1b2e46", horizon: "#364642", moonColor: 0xf4ecd2, moonX: -22, moonY: 32, moonZ: 44 });
-const campfires = [];
-for (const [fx, fz] of [[-4.8, -1.6], [4.9, -1.4]]) {
-  const cf = makeCampfire(THREE, fx, fz);
-  scene.add(cf);
-  campfires.push(cf);
-  solid(fx, fz, 0.6);
+const fxSys = createPooledFx(THREE, scene);
+const arkBox = { minX: -4.15, maxX: 4.25, minZ: 1.22, maxZ: 3.45 };
+const rampBox = { minX: -3.2, maxX: -0.75, minZ: 0.92, maxZ: 1.22 };
+const BODY = 0.3;
+const WISP_PAD = 0.3;
+// Each row builds the prop and its collider: r = circle about (x, z), box = local half-extents.
+const YARD = [
+  { kind: "tower", x: -3.2, z: 4.3, w: 1.4, d: 1.0, box: [0.84, 0.56] },
+  { kind: "tower", x: 2.5, z: 4.3, w: 1.4, d: 1.0, box: [0.84, 0.56] },
+  { kind: "walkway", x: -0.35, z: 4.3, w: 4.3, d: 0.8 },
+  { kind: "crane", x: 5.6, z: 5.4, r: 0.16 },
+  { kind: "pitchfire", x: 5.2, z: -1.6, r: 0.72 },
+  { kind: "barrels", x: 6.1, z: -0.9, r: 0.72 },
+  { kind: "lumber", x: -7.0, z: -0.7, w: 2.6, d: 0.9, box: [1.4, 0.48] },
+  { kind: "sawhorses", x: -4.0, z: -2.8, w: 1.6, box: [0.96, 0.4] },
+  { kind: "bench", x: 2.0, z: 0.15, yaw: Math.PI / 2, w: 0.9, d: 0.45, box: [0.47, 0.24], work: true },
+  { kind: "bench", x: 7.2, z: -4.0, w: 1.6, d: 0.6, box: [0.82, 0.32] },
+  { kind: "bench", x: -7.2, z: -4.4, yaw: Math.PI, w: 1.6, d: 0.6, box: [0.82, 0.32] },
+  { kind: "rope", x: -9.6, z: 0.6, r: 0.3 },
+  { kind: "rope", x: 3.9, z: 3.95, r: 0.3 },
+  { kind: "post", x: -6.4, z: -3.6, r: 0.16 },
+  { kind: "post", x: 4.6, z: -2.6, yaw: Math.PI, r: 0.16 },
+  { kind: "boulder", x: -7.8, z: 2.8, w: 0.85, r: 0.85 },
+  { kind: "boulder", x: 7.8, z: 4.5, w: 0.85, r: 0.85 },
+  { kind: "boulder", x: -5.0, z: -6.4, w: 0.6, r: 0.6 },
+  { kind: "boulder", x: 9.6, z: -5.9, w: 0.7, r: 0.7 },
+  { kind: "stump", x: 2.9, z: -5.2, w: 0.3, r: 0.34 },
+  { kind: "stump", x: -2.6, z: -6.4, w: 0.34, r: 0.38 },
+  { kind: "logs", x: 7.8, z: 1.3, yaw: Math.PI / 2, w: 2.2, d: 1.0, box: [1.12, 0.5] },
+  { kind: "tree", x: -9.6, z: -2.4, w: 0.42, extra: "cedar", r: 0.45 },
+  { kind: "tree", x: 9.8, z: -0.9, w: 0.34, extra: "olive", r: 0.38 },
+  { kind: "tree", x: -10.5, z: 4.6, w: 0.44, extra: "cedar", r: 0.47 },
+  { kind: "tree", x: 10.2, z: 5.6, w: 0.44, extra: "cedar", r: 0.47 },
+  { kind: "tree", x: -6.8, z: 9.2, w: 0.36, extra: "olive", r: 0.4 },
+  { kind: "tree", x: 1.2, z: 10.8, w: 0.46, extra: "cedar", r: 0.5 },
+  { kind: "tree", x: 6.5, z: 9.5, w: 0.34, extra: "olive", r: 0.38 },
+  { kind: "tree", x: -11.5, z: -8.0, w: 0.42, extra: "cedar", r: 0.45 },
+  { kind: "tree", x: 8.0, z: -10.0, w: 0.36, extra: "olive", r: 0.4 }
+];
+const yardSolids = [];
+const yardBoxes = [rampBox];
+for (const row of YARD) {
+  const turn = row.yaw || 0;
+  const prop = yard.prop(row.kind, row.x, row.z, turn, row.w, row.d, row.extra);
+  if (row.work) prop.getObjectByName("mallet").visible = false;
+  const c = Math.cos(turn);
+  const sn = Math.sin(turn);
+  if (row.r) yardSolids.push({ x: row.x, z: row.z, r: row.r + BODY });
+  if (row.box) {
+    const hx = Math.abs(row.box[0] * c) + Math.abs(row.box[1] * sn) + BODY;
+    const hz = Math.abs(row.box[0] * sn) + Math.abs(row.box[1] * c) + BODY;
+    yardBoxes.push({ minX: row.x - hx, maxX: row.x + hx, minZ: row.z - hz, maxZ: row.z + hz });
+  }
 }
+for (const body of yardSolids) solid(body.x, body.z, body.r);
+const FAMILY = [
+  { key: "noah_wife_v3_1_sculpted", open: [-1.6, -0.6, -2.15, 0.28], fight: [0.1, 0.92, true], vic: [0.42, -0.58, false] },
+  { key: "shem_v3_1_sculpted", open: [4.3, -0.75, 3.35, 0.25], fight: [-0.45, 0.55, false], vic: [-0.38, 0.22, false] },
+  { key: "ham_v3_1_sculpted", open: [-4.4, -0.55, -3.6, 0.3], fight: [1.12, 0.52, false], vic: [2.42, -0.18, false] },
+  { key: "japheth_v3_1_sculpted", open: [6.7, 1.9, 5.9, 2.75], fight: [0.72, 0.92, true], vic: [1.78, 0.48, false] }
+];
+const family = FAMILY.map((spec, i) => {
+  const skin = mountEnemy(THREE, spec.key);
+  const group = new THREE.Group();
+  group.add(skin.model);
+  scene.add(group);
+  solid(spec.fight[0], spec.fight[1], 0.28 + BODY);
+  skin.loaded.then(() => skin.tick(i * 0.43));
+  return { spec, skin, group, beat: "", life: createIdleLife(THREE, skin.model, 0.4 + i * 1.7) };
+});
+function stageFamily(where, t, dt, hidden) {
+  for (const f of family) {
+    const [x, z, kneels] = where === "open" ? f.spec.open : where === "fight" ? f.spec.fight : [f.spec.vic[0], f.spec.vic[1], f.spec.vic[2] && t >= KNEEL_AT];
+    f.group.position.set(x, 0, z);
+    f.group.rotation.y = where === "open" ? Math.atan2(f.spec.open[2] - x, f.spec.open[3] - z) : Math.PI;
+    f.group.visible = !hidden;
+    const beat = where === "open" ? "idle" : kneels ? "pray" : "idle";
+    if (beat !== f.beat) {
+      f.beat = beat;
+      if (beat === "pray") {
+        f.skin.play("kneel_pray");
+        f.skin.play("pray_loop");
+      } else f.skin.play("idle");
+    }
+    f.skin.tick(dt);
+    f.life(t, f.skin.weight("idle"));
+  }
+}
+const boxes = [arkBox, ...yardBoxes];
+const occupied = (x, z, r) =>
+  solids.some((b) => Math.hypot(x - b.x, z - b.z) < b.r - BODY + r) ||
+  boxes.some((b) => x > b.minX + BODY - r && x < b.maxX - BODY + r && z > b.minZ + BODY - r && z < b.maxZ - BODY + r);
+yard.finish(ark, occupied);
 // Victory 3D floodwater, falling rain streaks, white dove with olive leaf, and 7-band rainbow arc
 const floodWater = new THREE.Mesh(
   new THREE.CircleGeometry(56, 48),
@@ -425,40 +525,144 @@ dove.add(dBody, dHead, dBeak, dLeaf);
 dove.visible = false;
 scene.add(dove);
 
-const rainbow = new THREE.Group();
-const rbColors = [0xe85848, 0xf09638, 0xf2d850, 0x5cb860, 0x4692d8, 0x6a5ac8, 0x9b5cc8];
-rbColors.forEach((col, i) => {
-  const arc = new THREE.Mesh(
-    new THREE.TorusGeometry(13.5 - i * 0.42, 0.2, 8, 48, Math.PI),
-    new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.82, fog: false })
-  );
-  rainbow.add(arc);
+// Rainbow as a sky-sphere shell around the camera: the bow is the 42° circle about the antisolar point, with
+// six painted watercolour bands with brush-broken edges, a faint reversed secondary at 51°, and a fade into the horizon haze.
+const rainbowMat = new THREE.ShaderMaterial({
+  uniforms: { uAnti: { value: new THREE.Vector3(0, -0.42, 0.9).normalize() }, uFade: { value: 0 } },
+  vertexShader: `
+    varying vec3 vWorld;
+    void main() {
+      vec4 w = modelMatrix * vec4(position, 1.0);
+      vWorld = w.xyz;
+      gl_Position = projectionMatrix * viewMatrix * w;
+    }
+  `,
+  fragmentShader: `
+    varying vec3 vWorld;
+    uniform vec3 uAnti;
+    uniform float uFade;
+    const vec3 BANDS[6] = vec3[6](vec3(0.55, 0.36, 0.6), vec3(0.45, 0.6, 0.78), vec3(0.56, 0.72, 0.48), vec3(0.93, 0.83, 0.5), vec3(0.9, 0.62, 0.36), vec3(0.83, 0.42, 0.34));
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float noise(vec2 p) {
+      vec2 i = floor(p), f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+    }
+    vec4 bow(float u) {
+      if (u < 0.0 || u > 1.0) return vec4(0.0);
+      float f = u * 6.0;
+      int i = int(min(5.0, floor(f)));
+      float edge = smoothstep(0.0, 0.28, fract(f)) * smoothstep(1.0, 0.72, fract(f));
+      float body = smoothstep(0.0, 0.12, u) * smoothstep(1.0, 0.88, u);
+      return vec4(BANDS[i], body * mix(0.72, 1.0, edge));
+    }
+    void main() {
+      vec3 d = normalize(vWorld - cameraPosition);
+      vec3 a = normalize(uAnti);
+      float ang = degrees(acos(clamp(dot(d, a), -1.0, 1.0)));
+      vec3 side = normalize(cross(a, vec3(0.0, 1.0, 0.0)));
+      float arc = atan(dot(d, cross(side, a)), dot(d, side));
+      float brush = noise(vec2(arc * 34.0, ang * 1.6)) * 0.6 + noise(vec2(arc * 90.0, ang * 5.0)) * 0.4;
+      vec4 c = bow((ang - 40.0 + (brush - 0.5) * 0.5) / 4.6);
+      vec4 c2 = bow(1.0 - (ang - 50.5) / 5.0);
+      c2.a *= 0.3;
+      vec4 col = c.a >= c2.a ? c : c2;
+      float ends = smoothstep(-0.01, 0.22, d.y) * (0.75 + 0.25 * sin(arc * 2.0 + 1.3));
+      float alpha = col.a * mix(0.6, 1.0, brush) * ends * uFade * 0.9;
+      gl_FragColor = vec4(col.rgb, alpha);
+      #include <colorspace_fragment>
+    }
+  `,
+  side: THREE.BackSide,
+  transparent: true,
+  depthWrite: false,
+  fog: false
 });
-rainbow.position.set(0, 0.4, 14.5);
+const rainbow = new THREE.Mesh(new THREE.SphereGeometry(110, 48, 24), rainbowMat);
+rainbow.name = "rainbow";
+rainbow.frustumCulled = false;
+rainbow.renderOrder = 5;
 rainbow.visible = false;
 scene.add(rainbow);
 
-const ground = sculptTerrain(THREE, 58, makeGroundTex(THREE, "#4d6b38", "#5b7d42", "#415c30", false), 1.35);
-scene.add(ground);
-scene.fog = new THREE.Fog(0x141d24, 22, 54);
-const grass = matteGrass();
-for (let i = 0; i < 28; i++) {
-  const a = (i / 28) * Math.PI * 2;
-  const r = 7.4 + (i % 4) * 0.75;
-  const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.42 + (i % 3) * 0.12, 5), grass);
-  tuft.position.set(Math.cos(a) * r, 0.18, Math.sin(a) * r);
-  tuft.rotation.z = (i % 2 === 0 ? 0.2 : -0.15);
-  scene.add(tuft);
-}
-function matteGrass() {
-  return new THREE.MeshStandardMaterial({ color: 0x3d6a32, roughness: 0.9 });
-}
-const hemi = new THREE.HemisphereLight(0x9cb4d6, 0x2c3b20, 0.88);
+const hemi = new THREE.HemisphereLight(0x9cb4e8, 0x6f4a2a, 0.88);
 scene.add(hemi);
-scene.add(new THREE.AmbientLight(0x283440, 0.36));
-const moon = new THREE.DirectionalLight(0xd8e4f5, 0.74);
-moon.position.set(-7, 13, -5);
-scene.add(moon);
+const sun = new THREE.DirectionalLight(0xffddb0, 1.5);
+scene.add(sun, sun.target);
+const overhead = new THREE.DirectionalLight(0xffe2b8, 2.0);
+overhead.castShadow = true;
+overhead.shadow.mapSize.set(1024, 1024);
+overhead.shadow.camera.left = -12;
+overhead.shadow.camera.right = 12;
+overhead.shadow.camera.top = 12;
+overhead.shadow.camera.bottom = -12;
+overhead.shadow.camera.near = 1;
+overhead.shadow.camera.far = 60;
+overhead.shadow.bias = -0.00035;
+overhead.shadow.normalBias = 0.045;
+overhead.shadow.radius = 3;
+scene.add(overhead, overhead.target);
+const rim = new THREE.DirectionalLight(0x7fa0ff, 0.6);
+rim.position.set(-14, 9, 16);
+scene.add(rim);
+const postFloodSun = new THREE.Vector3(-0.1, 0.44, -0.89).normalize();
+const MOODS = {
+  dusk: { top: "#2c3a6a", mid: "#9a6a78", horizon: "#f0a868", ground: "#5a4438", cloudLit: "#ffc890", cloudDark: "#3c3448", sunColor: "#ffc27a", sun: 1, storm: 0, fog: 0x8e8076, fogDensity: LEVEL.fogDensity, hemi: 0.6, key: 2.0, keyColor: 0xffddb0, sunDir: SUN_DIR, hills: { near: "#66683a", far: "#7a6c7e", top: "#a88a5c" } },
+  gather: { top: "#1e2440", mid: "#4e4658", horizon: "#9a7462", ground: "#3a3030", cloudLit: "#c89a80", cloudDark: "#282434", sunColor: "#e0a070", sun: 0.45, storm: 0.6, fog: 0x5e5458, fogDensity: LEVEL.fogDensity, hemi: 0.56, key: 1.2, keyColor: 0xe8c0a0, sunDir: SUN_DIR, hills: { near: "#4a4e32", far: "#56505e", top: "#6e6450" } },
+  storm: { top: "#141a28", mid: "#2a3242", horizon: "#4c5662", ground: "#24282e", cloudLit: "#6a7484", cloudDark: "#1a1e28", sunColor: "#8090a0", sun: 0, storm: 1, fog: 0x3a424c, fogDensity: LEVEL.fogDensity, hemi: 0.72, key: 0.5, keyColor: 0xb0c0d8, sunDir: SUN_DIR, hills: { near: "#343a34", far: "#3e4450", top: "#4a4c4a" } },
+  clearing: { top: "#3e5a80", mid: "#a49c9e", horizon: "#f2bc80", ground: "#4a4636", cloudLit: "#ffcc94", cloudDark: "#3a4058", sunColor: "#ffc880", sun: 0.9, storm: 0.42, stormU: 0.75, paint: 0.85, fog: 0x9c9ca6, fogDensity: 0.009, hemi: 0.98, key: 2.1, keyColor: 0xffdcae, sunDir: postFloodSun, hills: { near: "#4a6420", far: "#56749c", top: "#d0a650" } },
+  rainbow: { top: "#4a6488", mid: "#b8a898", horizon: "#f6c88c", ground: "#4c5638", cloudLit: "#ffd6a0", cloudDark: "#aea8b4", sunColor: "#ffd496", sun: 1, storm: 0.26, stormU: 0.75, paint: 1, fog: 0xa2acb8, fogDensity: 0.0075, hemi: 1.06, key: 2.25, keyColor: 0xffe2b8, sunDir: postFloodSun, hills: { near: "#507024", far: "#5a7ca4", top: "#d8b058" } }
+};
+const sunAim = new THREE.Vector3().copy(SUN_DIR);
+function setMood(name) {
+  const m = MOODS[name];
+  yard.sky.set(m);
+  yard.hills.set(m.hills);
+  sunAim.copy(m.sunDir).normalize();
+  rainbowMat.uniforms.uAnti.value.copy(sunAim).negate();
+  scene.fog.color.setHex(m.fog);
+  scene.fog.density = m.fogDensity;
+  renderer.setClearColor(m.fog, 1);
+  hemi.intensity = m.hemi;
+  sun.intensity = m.key;
+  sun.color.setHex(m.keyColor);
+}
+setMood("dusk");
+const castCheck = { at: -1 };
+const scenery = new Set([yard.root, ark, yard.far, yard.ground, yard.land, yard.sky.dome, floodWater, rainGroup, rainbow]);
+function castShadows(t) {
+  if (t - castCheck.at < 0.5) return;
+  castCheck.at = t;
+  scene.traverse((obj) => {
+    if (!obj.isMesh && !obj.isSkinnedMesh) return;
+    if (obj.userData.shadowSet) return;
+    if (obj.isInstancedMesh) return;
+    let p = obj;
+    while (p && p !== scene && !scenery.has(p) && !/wisp|spirit/.test(p.name)) p = p.parent;
+    if (scenery.has(p)) return;
+    obj.userData.shadowSet = true;
+    if (p && /wisp|spirit/.test(p.name)) {
+      obj.castShadow = false;
+      return;
+    }
+    if (obj.material && obj.material.transparent) return;
+    obj.castShadow = true;
+  });
+}
+function aimSun(cx, cz) {
+  sun.target.position.set(cx, 0, cz);
+  sun.position.set(cx + sunAim.x * 30, sunAim.y * 30, cz + sunAim.z * 30);
+  overhead.target.position.set(cx, 0, cz);
+  overhead.position.set(cx + 7, 11, cz + 1);
+}
+const feetList = [];
+function placeFeet() {
+  feetList.length = 0;
+  for (const sp of melee.spirits) if (sp.alive && sp.skin.ready) feetList.push({ x: sp.pos.x, z: sp.pos.z, r: 0.45 + (sp.radius || 0) * 0.4 });
+  for (const w of wisps) if (w.alive) feetList.push({ x: w.pos.x, z: w.pos.z, r: 0.38 });
+  if (archer.visible && archerUp && archerSkin.ready) feetList.push({ x: archer.position.x, z: archer.position.z, r: 0.5 });
+  yard.feet(feetList);
+}
 
 const archerMat = new THREE.MeshStandardMaterial({ color: 0x140c18, emissive: 0x120818, roughness: 1, emissiveIntensity: 1 });
 const archer = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 0), archerMat);
@@ -471,17 +675,44 @@ const attackOrigin = new THREE.Vector3();
 const bow = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, 4, 8, Math.PI), new THREE.MeshBasicMaterial({ color: 0x2a2030 }));
 bow.rotation.z = Math.PI / 2;
 scene.add(bow);
+const RIM_GLSL = "#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1.0, 0.16, 0.1) * pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.4) * 1.5;";
+function addRim(shader) { shader.fragmentShader = shader.fragmentShader.replace("#include <emissivemap_fragment>", RIM_GLSL); }
+function crimsonRim(root) {
+  root.traverse((o) => {
+    for (const m of [].concat(o.material || [])) {
+      if (!m.isMeshStandardMaterial || m.onBeforeCompile === addRim) continue;
+      m.onBeforeCompile = addRim;
+      m.needsUpdate = true;
+    }
+  });
+  return true;
+}
+const archerSkin = mountEnemy(THREE, "shadow_archer");
+const meleeWarm = ["sword_spirit", "spear_spirit", "club_spirit"].map((key) => mountEnemy(THREE, key));
+function foesReady() { return archerSkin.ready && meleeWarm.every((skin) => skin.ready); }
+archerSkin.loaded.then(() => crimsonRim(archerSkin.model));
+archerSkin.model.visible = false;
+archerSkin.model.scale.setScalar(1.28);
+scene.add(archerSkin.model);
+archer.userData.actor = archerSkin;
 const aimPositions = new Float32Array(6);
 const aimGeo = new THREE.BufferGeometry();
 aimGeo.setAttribute("position", new THREE.BufferAttribute(aimPositions, 3));
-const aimLine = new THREE.Line(aimGeo, new THREE.LineBasicMaterial({ color: 0xff2233 }));
+const aimLine = new THREE.Line(aimGeo, new THREE.LineBasicMaterial({ color: 0xff3a32 }));
+const aimBand = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.11, 0.11, 1, 8),
+  new THREE.MeshBasicMaterial({ color: 0xff4a38, transparent: true, opacity: 0.92, depthWrite: false })
+);
+aimBand.visible = false;
+aimBand.frustumCulled = false;
+scene.add(aimBand);
 aimLine.visible = false;
 aimLine.frustumCulled = false;
 scene.add(aimLine);
 let arrowsFired = 0;
 let arrowsLanded = 0;
 let arrowsDeflected = 0;
-let archerUp = true;
+let archerUp = false;
 let windup = null;
 const windupLog = [];
 const archerLog = [];
@@ -492,32 +723,63 @@ const coreGeo = new THREE.IcosahedronGeometry(0.2, 0);
 const eyeGeo = new THREE.SphereGeometry(0.05, 6, 5);
 const arrowGeo = new THREE.CylinderGeometry(0.06, 0.06, 1.05, 5);
 const arrowMat = new THREE.MeshBasicMaterial({ color: 0xf0d7a4 });
+const wispPool = [];
+for (let i = 0; i < 8; i++) {
+  const mat = new THREE.MeshStandardMaterial({ color: 0x140c0c, emissive: 0x0a0404, roughness: 0.85, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
+  const coreMat = new THREE.MeshStandardMaterial({ color: 0x8a0c0c, emissive: 0x4a0c08, roughness: 0.45, transparent: true, opacity: 0.75 });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffb24a, transparent: true, opacity: 0.92 });
+  const mesh = makeWispRig(THREE, mat, coreMat, eyeMat);
+  mesh.userData.wisp.skin.loaded.then(() => crimsonRim(mesh));
+  wispPool.push({ mesh, mat, coreMat, eyeMat, busy: false });
+}
+const arrowPool = [];
+for (let i = 0; i < 6; i++) arrowPool.push(mountArrow(THREE, new THREE.Mesh(arrowGeo, arrowMat)));
+function freeCombatPools() {
+  for (const slot of wispPool) {
+    if (!slot.busy) continue;
+    if (wisps.some((w) => w.mesh === slot.mesh)) continue;
+    slot.busy = false;
+    slot.mesh.scale.setScalar(1);
+    slot.mesh.rotation.set(0, 0, 0);
+  }
+}
 const up = new THREE.Vector3(0, 1, 0);
 const proj = new THREE.Vector3();
-const arkBox = { minX: -4.15, maxX: 4.25, minZ: 1.22, maxZ: 3.45 };
 const noahHome = new THREE.Vector3(1.7, 0, 0.95);
+const workBench = YARD.find((row) => row.work);
+const workYaw = Math.atan2(noahHome.x - workBench.x, noahHome.z - workBench.z);
+const noahKneel = new THREE.Vector3(1.2, 0, -0.65);
 
 const pub = {
   ready: false, screen: "open", hp: 100, progress: 0, wave: 1, wavesCleared: 0,
   enemies: [], win: null, slashes: 0
 };
 window.game = pub;
+pub.colliders = { solids, boxes, yardSolids, yardBoxes, body: BODY };
+pub.animals = animals;
 
 let seed = 1;
 let elapsed = 0;
 let hp = 100;
 let progress = 0;
 let yaw = 0;
-let camYaw = 0;
 let velX = 0;
 let velZ = 0;
-let camX = 0;
-let camZ = -11;
+let hitStop = 0;
+let hitSeen = 0;
+const CAM_PITCH = 50 * Math.PI / 180;
+const CAM_NEAR = 18;
+const CAM_FAR = 30;
+const camFocus = new THREE.Vector3(0.85, 0, -1.2);
+const fitProbe = new THREE.Vector3();
+const fitBand = { mid: 0, half: 0.9 };
+let camDist = CAM_NEAR;
 let screen = "open";
 let cineT = 0;
 let wave = 1;
 let waveElapsed = 0;
 let breathLeft = 0;
+let waveLive = false;
 let spawned = 0;
 const spawnMarks = [];
 let arkHp = 100;
@@ -558,11 +820,13 @@ function holdPointer(el, e) {
   if (e.isTrusted) el.setPointerCapture(e.pointerId);
 }
 function syncHud() {
-  noahBar.set(hp);
-  arkBar.set(arkHp);
-  buildBar.set(progress);
-  waveLabel.textContent = "Wave " + wave;
-  waveLabel.style.opacity = elapsed < labelUntil ? "1" : "0";
+  hpText.textContent = String(Math.max(0, Math.round(hp)));
+  hpFill.style.width = Math.max(0, hp) + "%";
+  arkText.textContent = String(Math.max(0, Math.round(arkHp)));
+  buildText.textContent = Math.round(progress) + "%";
+  const holding = !waveLive && wave === 1;
+  waveLabel.textContent = holding ? "Ready" : "Wave " + wave;
+  waveLabel.style.opacity = holding || breathLeft > 0 || elapsed < labelUntil ? "1" : "0";
 }
 function clearInputs() {
   stick.id = null;
@@ -586,8 +850,11 @@ function inFront(pos, reach, arc) {
   if (Math.hypot(dx, dz) > reach) return false;
   return Math.abs(angDiff(Math.atan2(dx, dz), yaw)) <= arc;
 }
+function swordReaches(pos) {
+  return inSwordCone(knightPos.x, knightPos.z, yaw, pos.x, pos.z, 1.85, SWORD_CONE);
+}
 function blockActive() {
-  return blocking && elapsed < blockUntil;
+  return blocking && (shieldIds.size || elapsed < blockUntil);
 }
 function beginBlock() {
   if (screen !== "fight") return;
@@ -606,15 +873,15 @@ function shieldBlocks(pos) {
 function project(pos) {
   proj.set(pos.x, pos.y, pos.z).project(camera);
   return {
-    sx: (proj.x * 0.5 + 0.5) * window.innerWidth,
-    sy: (-proj.y * 0.5 + 0.5) * window.innerHeight,
+    sx: (proj.x * 0.5 + 0.5) * viewW,
+    sy: (-proj.y * 0.5 + 0.5) * viewH,
     behind: proj.z > 1
   };
 }
 function fellInFront() {
   for (const wisp of wisps) {
     if (!wisp.alive) continue;
-    if (!inFront(wisp.pos, REACH, 1.05)) continue;
+    if (!swordReaches(wisp.pos)) continue;
     wisp.alive = false;
     landHit();
   }
@@ -622,14 +889,15 @@ function fellInFront() {
 function swordSlash() {
   if (screen !== "fight") return;
   knight.userData.swingingUntil = performance.now() + 480;
-  swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36, reach: REACH });
+  swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.3, span: 0.3, reach: 1.85, arc: SWORD_CONE / 2, width: 1.45 });
   fxSys.burst(knightPos.x + Math.sin(yaw) * 1.15, 1.05, knightPos.z + Math.cos(yaw) * 1.15, 0xffe49e, 6, 3.2, -5.5);
   pub.slashes += 1;
   fellInFront();
-  melee.cut(inFront);
-  if (archerUp && inFront(archer.position, REACH, 1.05)) {
+  melee.cut();
+  if (archerUp && swordReaches(archer.position)) {
     archerUp = false; landHit();
-    fxSys.burst(archer.position.x, 1.1, archer.position.z, 0xd888ff, 12, 3.6, -4.5);
+    archerSkin.play("defeat");
+    fxSys.burst(archer.position.x, 1.1, archer.position.z, 0xd01810, 12, 3.6, -4.5);
     clearWindup();
   }
 }
@@ -647,20 +915,33 @@ function clampKnight() {
   const box = LEVEL.bounds;
   knightPos.x = Math.max(box.minX, Math.min(box.maxX, knightPos.x));
   knightPos.z = Math.max(box.minZ, Math.min(box.maxZ, knightPos.z));
-  pushBox(knightPos, arkBox, 0.08);
-  for (const body of solids) pushCircle(knightPos, body.x, body.z, body.r);
+  for (let pass = 0; pass < 4; pass++) {
+    for (const b of boxes) pushBox(knightPos, b, 0.08);
+    for (const body of solids) pushCircle(knightPos, body.x, body.z, body.r);
+  }
+}
+function spiritPad(spirit) {
+  return Math.max(0.12, 0.7 * (spirit.radius || 0) - BODY);
 }
 function shoveSpirits() {
-  resolveBodies(knightPos, melee.spirits, solids, [arkBox]);
-  const box = LEVEL.bounds;
-  knightPos.x = Math.max(box.minX, Math.min(box.maxX, knightPos.x));
-  knightPos.z = Math.max(box.minZ, Math.min(box.maxZ, knightPos.z));
+  resolveBodies(knightPos, melee.spirits, solids, boxes);
+  for (const sp of melee.spirits) {
+    if (!sp.alive) continue;
+    const pad = spiritPad(sp);
+    let moved = false;
+    for (const body of yardSolids) moved = pushCircle(sp.pos, body.x, body.z, body.r + pad) || moved;
+    for (const b of yardBoxes) moved = pushBox(sp.pos, b, pad) || moved;
+    if (!moved) continue;
+    sp.mesh.position.copy(sp.pos);
+    if (sp.skin) sp.skin.model.position.set(sp.pos.x, sp.skin.model.position.y, sp.pos.z);
+  }
+  clampKnight();
 }
 function protectedPoints() {
   const list = [{ x: noah.position.x, z: noah.position.z, r: 0.85, kind: "noah" }];
   list.push({ x: 0, z: 2.35, r: 1.15, kind: "ark" });
   for (const a of animals) {
-    list.push({ x: a.group.position.x, z: a.group.position.z, r: a.kind === "bird" ? 0.7 : 0.95, kind: a.kind, animal: a });
+    list.push({ x: a.group.position.x, z: a.group.position.z, r: 0.95, kind: a.kind, animal: a });
   }
   return list;
 }
@@ -713,23 +994,24 @@ function targetPoint(name) {
   if (name === "ark") return { name, x: ARK_AIM.x, z: ARK_AIM.z, y: 1.3, r: 1.55 };
   return { name: "noah", x: noah.position.x, z: noah.position.z, y: 0.9, r: 0.75 };
 }
+const ARCHER_STANDS = [[3.35, -2.15], [-2.45, -2.55], [3.55, -3.15]];
 function placeArcher(w) {
-  const angle = waveDirection(w);
-  let dist = LEVEL.archerMinDistance;
-  let x = noah.position.x;
-  let z = noah.position.z;
-  for (let i = 0; i < 12; i++) {
-    x = noah.position.x + Math.sin(angle) * dist;
-    z = noah.position.z + Math.cos(angle) * dist;
-    const dNoah = Math.hypot(x - noah.position.x, z - noah.position.z);
-    const dArk = Math.hypot(x - ARK_AIM.x, z - ARK_AIM.z);
-    if (dNoah >= LEVEL.archerMinDistance - 0.05 && dArk >= LEVEL.archerMinDistance - 0.05) break;
-    dist += 1;
+  let x = ARCHER_STANDS[0][0];
+  let z = ARCHER_STANDS[0][1];
+  for (let i = 0; i < ARCHER_STANDS.length; i++) {
+    const stand = ARCHER_STANDS[(w - 1 + i) % ARCHER_STANDS.length];
+    if (occupied(stand[0], stand[1], 0.7)) continue;
+    if (animals.some((a) => Math.hypot(stand[0] - a.group.position.x, stand[1] - a.group.position.z) < 1.35)) continue;
+    x = stand[0];
+    z = stand[1];
+    break;
   }
+  const angle = Math.atan2(x - noah.position.x, z - noah.position.z);
   archer.position.set(x, 0, z);
   attackOrigin.set(x - Math.sin(angle) * 0.55, 1.2, z - Math.cos(angle) * 0.55);
   bow.position.set(attackOrigin.x, 1.2, attackOrigin.z);
   archerUp = true;
+  archerSkin.reset();
   clearWindup();
   archerLog.push({
     wave: w,
@@ -743,6 +1025,7 @@ function placeArcher(w) {
 function clearWindup() {
   windup = null;
   aimLine.visible = false;
+  aimBand.visible = false;
   archerMat.emissive.setHex(0x120818);
   archerMat.emissiveIntensity = 1;
 }
@@ -778,19 +1061,26 @@ function spawnAngle(slot, count) {
 }
 function spawnWisp() {
   if (wisps.filter((w) => w.alive).length >= (duration <= 12 ? 4 : 5)) return;
-  const angle = spawnAngle(spawned, waveBudget());
+  let angle = spawnAngle(spawned, waveBudget());
   const radius = ringRadius();
-  const x = noah.position.x + Math.sin(angle) * radius;
-  const z = noah.position.z + Math.cos(angle) * radius;
+  let x = noah.position.x + Math.sin(angle) * radius;
+  let z = noah.position.z + Math.cos(angle) * radius;
+  if (z < -2.2) {
+    angle += Math.PI;
+    x = noah.position.x + Math.sin(angle) * radius;
+    z = noah.position.z + Math.cos(angle) * radius;
+  }
+  const slot = wispPool.find((s) => !s.busy);
+  if (!slot) return;
+  slot.busy = true;
   const pos = new THREE.Vector3(x, 0.78, z);
-  const mat = new THREE.MeshStandardMaterial({ color: 0x241630, emissive: 0x160a24, roughness: 0.85, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
-  const coreMat = new THREE.MeshStandardMaterial({ color: 0x7b42a6, emissive: 0x4b1f78, roughness: 0.45, transparent: true, opacity: 0.75 });
-  const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffb24a, transparent: true, opacity: 0.92 });
-  const mesh = makeWispRig(THREE, mat, coreMat, eyeMat);
+  const mesh = slot.mesh;
   mesh.position.copy(pos);
+  mesh.scale.setScalar(1);
+  mesh.rotation.set(0, 0, 0);
   scene.add(mesh);
   const id = nextId++;
-  wisps.push({ id, alive: true, pos, mesh, mat, coreMat, eyeMat, lit: 0, angle, seed: rand() * 6.28 });
+  wisps.push({ id, alive: true, pos, mesh, mat: slot.mat, coreMat: slot.coreMat, eyeMat: slot.eyeMat, lit: 0, angle, seed: rand() * 6.28 });
   spawnMarks.push({
     id,
     kind: "wisp",
@@ -811,6 +1101,7 @@ function startWindup() {
   windup = { left: LEVEL.archerWindupSec, target: name, aim: point, started: elapsed };
   windupLog.push({ start: elapsed, release: null, target: name });
   aimLine.visible = true;
+  aimBand.visible = true;
   archerMat.emissive.setHex(0xff3344);
   archerMat.emissiveIntensity = 1.4;
 }
@@ -826,6 +1117,11 @@ function tickWindup(dt) {
   aimPositions[4] = to.y;
   aimPositions[5] = to.z;
   aimGeo.attributes.position.needsUpdate = true;
+  const dx = to.x - from.x, dy = to.y - 1.25, dz = to.z - from.z;
+  const len = Math.hypot(dx, dy, dz) || 1;
+  aimBand.position.set((from.x + to.x) / 2, (1.25 + to.y) / 2, (from.z + to.z) / 2);
+  aimBand.scale.set(1, len, 1);
+  aimBand.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(dx / len, dy / len, dz / len));
   if (windup.left > 0) return;
   releaseArrow();
 }
@@ -833,6 +1129,7 @@ function releaseArrow() {
   const shot = windup;
   windup = null;
   aimLine.visible = false;
+  aimBand.visible = false;
   archerMat.emissive.setHex(0x120818);
   archerMat.emissiveIntensity = 1;
   if (!shot || !archerUp || screen !== "fight") return;
@@ -841,9 +1138,11 @@ function releaseArrow() {
   const origin = attackOrigin.clone();
   const aim = new THREE.Vector3(shot.aim.x, shot.aim.y, shot.aim.z).sub(origin);
   if (aim.length() < 0.2) return;
+  archerSkin.play("release");
   const vel = aim.normalize().multiplyScalar(duration <= 12 ? 2.1 : 2.6);
-  const mesh = new THREE.Mesh(arrowGeo, arrowMat);
+  const mesh = arrowPool.find((m) => !arrows.some((a) => a.mesh === m)) || arrowPool.at(0);
   mesh.position.copy(origin);
+  mesh.visible = true;
   scene.add(mesh);
   arrows.push({ id: nextId++, pos: origin.clone(), vel, mesh, target: shot.target });
   arrowsFired += 1;
@@ -859,14 +1158,16 @@ function moveKnight(dt) {
     const axes = groundAxes();
     const mx = axes.fx * screenUp + axes.rx * screenRight;
     const mz = axes.fz * screenUp + axes.rz * screenRight;
-    const along = Math.abs(screenUp);
-    const lateral = Math.abs(screenRight);
-    const speedScale = (along + lateral * 0.75) / (along + lateral || 1);
-    tx = mx * speed * stick.thrust * speedScale;
-    tz = mz * speed * stick.thrust * speedScale;
-    const face = Math.atan2(mx, mz);
-    yaw += angDiff(face, yaw) * (1 - Math.exp(-dt * 5.6));
+    tx = mx * speed * stick.thrust;
+    tz = mz * speed * stick.thrust;
+    if (strikeAim === null) yaw += angDiff(Math.atan2(mx, mz), yaw) * (1 - Math.exp(-dt * 14));
   }
+  if (strikeAim !== null) yaw += angDiff(strikeAim, yaw) * (1 - Math.exp(-dt * 20));
+  strikeLeft = Math.max(0, strikeLeft - dt);
+  if (strikeLeft <= 0) strikeAim = null;
+  const pace = strikeLeft > 0 ? 0.55 : 1;
+  tx *= pace;
+  tz *= pace;
   const rate = stick.thrust > 0 ? 17.8 : 21;
   const blend = 1 - Math.exp(-dt * rate);
   velX += (tx - velX) * blend;
@@ -880,7 +1181,7 @@ function moveKnight(dt) {
   clampKnight();
 }
 function moveWisps(dt) {
-  const speed = duration <= 12 ? 1.25 : 1.35 + wave * 0.12;
+  const speed = duration <= 12 ? 1.25 : (wave === 1 ? 0.92 : 1.12 + wave * 0.1);
   for (const wisp of wisps) {
     if (!wisp.alive) continue;
     const near = nearestGuard(wisp.pos);
@@ -894,8 +1195,11 @@ function moveWisps(dt) {
       wisp.pos.x += (ax / ad) * 3.2 * dt;
       wisp.pos.z += (az / ad) * 3.2 * dt;
     } else {
-      wisp.pos.x += (tx / dist) * speed * dt;
-      wisp.pos.z += (tz / dist) * speed * dt;
+      const walk = steer(wisp.pos, tx / dist, tz / dist, yardSolids, boxes, { pad: WISP_PAD, target: near.guard });
+      wisp.pos.x += walk.x * speed * dt;
+      wisp.pos.z += walk.z * speed * dt;
+      for (const body of yardSolids) pushCircle(wisp.pos, body.x, body.z, body.r + WISP_PAD);
+      for (const b of boxes) pushBox(wisp.pos, b, WISP_PAD);
       if (near.gap < 0.15) {
         wisp.alive = false;
         startle(wisp.pos);
@@ -906,24 +1210,37 @@ function moveWisps(dt) {
     stepWispRig(wisp.mesh, elapsed, wisp.seed || 0, near.guard.x, near.guard.z);
     const lit = litAmount(wisp.pos);
     wisp.lit = lit;
-    wisp.mat.opacity = 0.52 + 0.46 * lit;
-    wisp.mat.color.setRGB(0.18 + 0.42 * lit, 0.1 + 0.12 * lit, 0.24 + 0.38 * lit);
-    wisp.mat.emissive.setRGB(0.08 + 0.42 * lit, 0.03 + 0.1 * lit, 0.14 + 0.48 * lit);
-    wisp.coreMat.opacity = 0.45 + 0.55 * lit;
-    wisp.coreMat.emissive.setRGB(0.18 + 0.35 * lit, 0.05 + 0.1 * lit, 0.28 + 0.5 * lit);
+    wisp.mat.opacity = 0.84 + 0.14 * lit;
+    wisp.mat.color.setRGB(0.28 + 0.42 * lit, 0.05 + 0.05 * lit, 0.04 + 0.04 * lit);
+    wisp.mat.emissive.setRGB(0.38 + 0.4 * lit, 0.04 + 0.04 * lit, 0.03 + 0.02 * lit);
+    wisp.coreMat.opacity = 0.8 + 0.2 * lit;
+    wisp.coreMat.emissive.setRGB(0.32 + 0.3 * lit, 0.03 + 0.02 * lit, 0.02 + 0.02 * lit);
     const glow = 0.45 + 0.55 * lit;
-    wisp.eyeMat.color.setRGB(glow, 0.52 * glow, 0.16 * glow);
+    wisp.eyeMat.color.setRGB(glow, 0.23 * glow, 0.14 * glow);
     wisp.eyeMat.opacity = 0.65 + 0.35 * lit;
   }
   sinkDead(wisps, dt, scene, fxSys);
+  freeCombatPools();
 }
 function moveArrows(dt) {
   for (let i = arrows.length - 1; i >= 0; i--) {
     const arrow = arrows[i];
+    if (arrow.spent) arrow.vel.y -= 9.8 * dt;
     arrow.pos.addScaledVector(arrow.vel, dt);
+    if (arrow.spent && arrow.pos.y <= 0.05) {
+      arrow.pos.y = 0.05;
+      arrow.vel.y = 0;
+      if (arrow.vel.lengthSq() > 0) arrow.mesh.quaternion.setFromUnitVectors(up, arrow.vel.normalize());
+      arrow.vel.set(0, 0, 0);
+      arrow.rest = (arrow.rest || 0) + dt;
+    }
     arrow.mesh.position.copy(arrow.pos);
-    arrow.mesh.quaternion.setFromUnitVectors(up, arrow.vel.clone().normalize());
-    const blocked = shieldBlocks(arrow.pos);
+    if (arrow.vel.lengthSq() > 0) arrow.mesh.quaternion.setFromUnitVectors(up, arrow.vel.clone().normalize());
+    if (arrow.spent) {
+      if (arrow.rest > 1.2) { scene.remove(arrow.mesh); arrows.splice(i, 1); }
+      continue;
+    }
+    const blocked = blockActive() && inFront(arrow.pos, 0.95, SHIELD_ARC);
     const aim = targetPoint(arrow.target || "noah");
     const hit = Math.hypot(arrow.pos.x - aim.x, arrow.pos.z - aim.z) < aim.r;
     const far = arrow.pos.length() > LEVEL.arenaRadius + 4;
@@ -932,6 +1249,12 @@ function moveArrows(dt) {
       if (blocked && damage === 0) {
         arrowsDeflected += 1;
         fxSys.burst(arrow.pos.x, arrow.pos.y, arrow.pos.z, 0x99d8ff, 8, 3.0, -5);
+        const nx = arrow.pos.x - knightPos.x;
+        const nz = arrow.pos.z - knightPos.z;
+        const nl = Math.hypot(nx, nz) || 1;
+        const into = (arrow.vel.x * nx + arrow.vel.z * nz) / nl;
+        arrow.vel.set((arrow.vel.x - 2 * into * nx / nl) * 0.3, 2.6, (arrow.vel.z - 2 * into * nz / nl) * 0.3);
+        arrow.spent = true;
       }
       if (damage > 0) {
         arrowsLanded += 1;
@@ -945,6 +1268,7 @@ function moveArrows(dt) {
         noah: Math.max(0, Math.round(hp)),
         ark: Math.max(0, Math.round(arkHp))
       });
+      if (arrow.spent) continue;
       scene.remove(arrow.mesh);
       arrows.splice(i, 1);
     }
@@ -954,50 +1278,50 @@ function idleWorld(dt, now) {
   const t = params.get("shot") === "1" && params.get("ph") != null ? Number(params.get("ph")) : now * 0.001;
   hammer.rotation.z = -0.5 + Math.sin(t * 7) * (noahScare > 0.2 ? 0.15 : 0.85);
   noahScare = Math.max(0, noahScare - dt * 1.6);
-  noah.position.z = noahHome.z - noahScare * 0.28;
-  noah.rotation.z = noahScare * 0.15;
-  for (const cf of campfires) stepCampfire(cf, t, fxSys);
+  noah.rotation.z = noahSkin.ready ? 0 : noahScare * 0.15;
+  yard.tick(t);
+  aimSun(knightPos.x, knightPos.z + 2);
+  castShadows(t);
+  placeFeet();
   fxSys.tick(dt);
   for (const a of animals) {
     a.scare = Math.max(0, a.scare - dt * 1.3);
-    const bob = Math.sin(t * 2.2 + a.phase) * (a.kind === "bird" ? 0.12 : 0.035);
+    const bob = a.sculpt ? 0 : Math.sin(t * 2.2 + a.phase) * 0.035;
     a.group.position.x = a.hx + a.awayX * a.scare * 0.85;
     a.group.position.z = a.hz + a.awayZ * a.scare * 0.85;
     a.group.position.y = a.hy + bob + a.scare * 0.18;
-    if (a.kind === "elephant" && a.group.userData.trunk) a.group.userData.trunk.rotation.z = 0.7 + Math.sin(t * 1.6 + a.phase) * 0.25;
-    if (a.kind === "giraffe") a.group.rotation.z = Math.sin(t * 1.2 + a.phase) * 0.03;
-    if (a.kind === "bird" && a.group.userData.wings) {
-      const flap = Math.sin(t * 9 + a.phase) * 0.7;
-      a.group.userData.wings[0].rotation.z = flap;
-      a.group.userData.wings[1].rotation.z = -flap;
-    }
-    if (a.kind === "sheep") a.group.position.y += Math.abs(Math.sin(t * 3 + a.phase)) * 0.04;
-    if (a.actor) {
-      const clip = a.kind === "bird" ? "walk" : (a.scare > 0.2 ? "run" : "idle");
+    if (a.sculpt) a.sculpt.userData.step(t, a.scare, a.phase);
+    else if (a.actor) {
+      const clip = a.scare > 0.2 ? "run" : "idle";
       a.actor.play(clip, 0.2);
       a.actor.tick(dt);
     } else stepQuadruped(a.group, t, a.phase);
   }
-  if (noah.userData.actor) {
-    if (noah.userData.actor.mallet) noah.userData.actor.mallet.rotation.x = -0.35 + Math.sin(t * 6.5) * 0.65;
-    noah.userData.actor.play(noahScare > 0.2 ? "Hit_A" : "Idle", 0.2);
-    noah.userData.actor.tick(dt);
+  if (noahSkin.ready) {
+    noahSkin.play("idle");
+    if (noahScare > 0.2) noahSkin.play("hit");
+    noahSkin.tick(dt);
+    workMallet(noahScare > 0.2 ? "rest" : "hammer", t, dt);
   } else stepPerson(noah, t, 0.4);
+  stageFamily("fight", t, dt, false);
   if (archer.userData.actor) {
-    archer.userData.actor.model.visible = archerUp && screen === "fight";
+    bow.visible = archerUp && !archerSkin.ready;
+    archer.userData.actor.model.visible = archerSkin.ready && (archerUp || archerSkin.role === "defeat") && screen === "fight";
     archer.userData.actor.model.position.set(archer.position.x, 0, archer.position.z);
     archer.userData.actor.model.rotation.y = Math.atan2(noah.position.x - archer.position.x, noah.position.z - archer.position.z);
-    archer.userData.actor.play(windup ? "1H_Ranged_Aiming" : "Idle", 0.15);
+    archer.userData.actor.play(windup ? "draw" : "idle", 0.15);
     archer.userData.actor.tick(dt);
   }
 }
-let spiritPack = null;
-const spiritsDress = makeSpiritDress(THREE, () => spiritPack);
 const melee = attachShadowMelee(THREE, scene, LEVEL, {
   origin: () => ({ x: noah.position.x, z: noah.position.z }),
   knight: () => ({ x: knightPos.x, z: knightPos.z, yaw }),
-  blocks: (pos) => shieldBlocks(pos),
-  dressSpirit: (mesh, kind) => spiritsDress.dress(mesh, kind),
+  blocks: (pos) => {
+    if (!shieldBlocks(pos)) return false;
+    fxSys.burst((knightPos.x * 2 + pos.x) / 3, 1.1, (knightPos.z * 2 + pos.z) / 3, 0x99d8ff, 10, 3.0, -5);
+    return true;
+  },
+  steer: (spirit, dx, dz, target) => steer(spirit.pos, dx, dz, yardSolids, yardBoxes, { pad: spiritPad(spirit), target }),
   onLanded: () => {
     if (knightHp.wound(LEVEL.meleeSwingDamage)) showLose();
   }
@@ -1009,6 +1333,19 @@ function updateFight(dt, now) {
   progress = Math.min(100, (elapsed / duration) * 100);
   if (breathLeft > 0) {
     breathLeft -= dt;
+  } else if (!waveLive) {
+    if (foesReady()) {
+      placeArcher(wave);
+      melee.spawn(wave);
+      for (const s of melee.spirits) {
+        if (s.pos.z < -2.2) {
+          s.pos.z = -1.4;
+          s.mesh.position.z = -1.4;
+          s.skin.model.position.z = -1.4;
+        }
+      }
+      waveLive = true;
+    }
   } else {
     waveElapsed += dt;
     const budget = waveBudget();
@@ -1035,26 +1372,44 @@ function updateFight(dt, now) {
         screen = "victory";
         skipBtn.hidden = true;
         cineT = 0;
-        document.body.className = "cine";
+        document.body.className = "cine victory";
         clearInputs();
         endEl.hidden = true;
         return;
       }
       wavesCleared = wave;
       wave += 1;
-      placeArcher(wave);
-      melee.spawn(wave);
+      melee.clear();
+      archerUp = false;
+      waveLive = false;
       breathLeft = breathDur;
       waveElapsed = 0;
       spawned = 0;
       labelUntil = elapsed + breathDur + 0.6;
     }
   }
-  if (blocking && elapsed >= blockUntil) endBlock();
+  if (blocking && !blockActive()) endBlock();
+  const contact = swordGrp.userData.contact ? swordGrp.userData.swingId : 0;
+  if (contact && contact !== hitSeen) { hitSeen = contact; hitStop = 0.048; }
+  const foeDt = hitStop > 0 ? 0 : dt;
+  hitStop = Math.max(0, hitStop - dt);
   moveKnight(dt);
-  moveWisps(dt);
-  moveArrows(dt);
-  melee.update(dt);
+  if (breathLeft <= 0 && waveLive) {
+    moveWisps(foeDt);
+    moveArrows(foeDt);
+    melee.update(foeDt);
+  }
+  for (const s of melee.spirits) {
+    if (!s.skin.ready) {
+      s.body.visible = false;
+      s.mesh.visible = false;
+      s.skin.model.visible = false;
+    } else {
+      s.mesh.visible = true;
+      s.skin.model.visible = true;
+    }
+    if (!s.rimmed && s.skin.ready) s.rimmed = crimsonRim(s.skin.model);
+  }
   shoveSpirits();
   knightHp.tick(dt);
   idleWorld(dt, now);
@@ -1073,6 +1428,7 @@ function resetRound() {
   for (const arrow of arrows) scene.remove(arrow.mesh);
   wisps.length = 0;
   arrows.length = 0;
+  freeCombatPools();
   swings.length = 0;
   seed = 7;
   elapsed = 0;
@@ -1080,18 +1436,24 @@ function resetRound() {
   arkHp = 100;
   progress = 0;
   yaw = 0;
-  camYaw = 0;
+  camFocus.set(0.85, 0, -1.2);
+  camDist = CAM_NEAR;
+  strikeAim = null;
+  strikeLeft = 0;
+  hitStop = 0;
   velX = 0;
   velZ = 0;
   wave = 1;
   waveElapsed = 0;
-  breathLeft = 0;
+  breathLeft = breathDur;
+  waveLive = false;
   spawned = 0;
   wavesCleared = 0;
   shotIn = 2.4;
   arrowsFired = 0;
   arrowsLanded = 0;
-  archerUp = true;
+  archerUp = false;
+  archerSkin.reset();
   spawnMarks.length = 0;
   windupLog.length = 0;
   archerLog.length = 0;
@@ -1104,9 +1466,8 @@ function resetRound() {
   pub.slashes = 0;
   knightPos.set(0, 0, -3.3);
   noah.position.copy(noahHome);
-  placeArcher(1);
+  noahSkin.model.rotation.y = workYaw;
   melee.clear();
-  melee.spawn(1);
   knightHp.reset();
   for (const a of animals) {
     a.scare = 0;
@@ -1119,19 +1480,34 @@ function resetRound() {
   clearInputs();
   syncHud();
 }
+function fightPoints() {
+  const pts = [knightPos, noah.position];
+  for (const s of melee.spirits) if (s.alive) pts.push(s.pos);
+  for (const w of wisps) if (w.alive) pts.push(w.pos);
+  if (archerUp) pts.push(archer.position);
+  return pts;
+}
 function placeCamera(dt) {
-  camYaw += angDiff(yaw, camYaw) * (1 - Math.exp(-dt * 1.55));
-  const back = LEVEL.cameraBack;
-  const height = LEVEL.cameraHeight;
-  const fx = Math.sin(camYaw);
-  const fz = Math.cos(camYaw);
-  const tx = knightPos.x - fx * back;
-  const tz = knightPos.z - fz * back;
-  const follow = 1 - Math.exp(-dt * 6);
-  camX += (tx - camX) * follow;
-  camZ += (tz - camZ) * follow;
-  camera.position.set(camX, height, camZ);
-  camera.lookAt(knightPos.x + fx * LEVEL.cameraLookAhead, 0.7, knightPos.z + fz * LEVEL.cameraLookAhead);
+  const pts = fightPoints();
+  let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+  for (const p of pts) {
+    minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
+    minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z);
+  }
+  camera.updateMatrixWorld();
+  let need = 0;
+  for (const p of pts) {
+    for (const y of [0.1, 1.9]) {
+      const v = fitProbe.set(p.x, y, p.z).project(camera);
+      need = Math.max(need, Math.abs(v.x) / 0.8, Math.abs(v.y - fitBand.mid) / fitBand.half);
+    }
+  }
+  const ease = 1 - Math.exp(-dt * (need > 1 ? 9 : 3.6));
+  camFocus.x += ((minX + maxX) / 2 - camFocus.x) * ease;
+  camFocus.z += ((minZ + maxZ) / 2 - camFocus.z) * ease;
+  camDist += (Math.max(CAM_NEAR, Math.min(CAM_FAR, camDist * need)) - camDist) * ease;
+  camera.position.set(camFocus.x, 0.7 + Math.sin(CAM_PITCH) * camDist, camFocus.z - Math.cos(CAM_PITCH) * camDist);
+  camera.lookAt(camFocus.x, 0.7, camFocus.z);
   if (params.get("shot") === "1" && params.get("pose") === "cast") {
     camera.position.set(5.4, 2.6, 6.2);
     camera.lookAt(0.2, 0.9, 2.4);
@@ -1145,6 +1521,8 @@ function placeCamera(dt) {
   if (params.get("shot") === "1" && params.get("pose") === "herd") {
     camera.position.set(-1.15, 1.05, 0.55);
     camera.lookAt(-2.7, 0.95, 0.5);
+    if (params.get("eye")) camera.position.set(...params.get("eye").split(",").map(Number));
+    if (params.get("look")) camera.lookAt(...params.get("look").split(",").map(Number));
     return;
   }
   if (params.get("shot") === "1" && params.get("cam") !== "game") {
@@ -1171,7 +1549,7 @@ function drawFx() {
   pen.lineWidth = 8;
   pen.lineCap = "round";
   pen.lineJoin = "round";
-  paintSwings(pen, project, swings, swordSwing.phase, swordGrp);
+  paintSwings(pen, project, swings, swordSwing.phase, null);
 }
 function steerFrom(clientX, clientY) {
   const r = stickEl.getBoundingClientRect();
@@ -1223,7 +1601,7 @@ function onShieldDown(e) {
 function onShieldUp(e) {
   if (!shieldIds.has(e.pointerId)) return;
   shieldIds.delete(e.pointerId);
-  shieldBtn.classList.toggle("up", shieldIds.size > 0);
+  if (!shieldIds.size) endBlock();
 }
 function onLookDown(e) {
   if (screen !== "fight" || lookPtr.id !== null) return;
@@ -1249,14 +1627,21 @@ function onLookUp(e) {
   lookPtr.pts = [];
 }
 
+let viewW = 0;
+let viewH = 0;
 function resize() {
+  viewW = view.clientWidth;
+  viewH = view.clientHeight;
   const w = window.innerWidth;
   const h = window.innerHeight;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(dpr);
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
+  renderer.setSize(viewW, viewH, false);
+  camera.aspect = viewW / viewH;
+  const hudPx = screen === "fight" ? Math.max(0, hud.getBoundingClientRect().bottom - view.getBoundingClientRect().top) : 0;
+  camera.setViewOffset(viewW, viewH, 0, -hudPx / 2, viewW, viewH);
+  fitBand.mid = -hudPx / Math.max(1, viewH);
+  fitBand.half = (1 + fitBand.mid) * 0.9;
   fx.width = Math.round(w * dpr);
   fx.height = Math.round(h * dpr);
   pen.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1273,7 +1658,7 @@ function publish() {
   pub.wave = wave;
   pub.wavesCleared = wavesCleared;
   pub.enemies = wisps.filter((w) => w.alive).map((w) => ({ id: w.id, x: w.pos.x, y: w.pos.y, z: w.pos.z, lit: w.lit }));
-  pub.arrows = arrows.map((a) => ({ id: a.id, x: a.pos.x, z: a.pos.z, target: a.target }));
+  pub.arrows = arrows.filter((a) => !a.spent).map((a) => ({ id: a.id, x: a.pos.x, z: a.pos.z, target: a.target }));
   pub.x = knightPos.x;
   pub.z = knightPos.z;
   pub.yaw = yaw;
@@ -1281,7 +1666,7 @@ function publish() {
   const nz = noah.position.z;
   const box = LEVEL.bounds;
   pub.level = {
-    arenaRadius: ground.geometry.parameters.radius,
+    arenaRadius: Math.max(-LEVEL.bounds.minX, LEVEL.bounds.maxX),
     archerMinDistance: LEVEL.archerMinDistance,
     minX: box.minX,
     maxX: box.maxX,
@@ -1335,6 +1720,18 @@ pub.seek = (x, z) => {
 };
 pub.slash = swordSlash;
 pub.face = (x, z) => { yaw = Math.atan2(x - knightPos.x, z - knightPos.z); };
+pub.warp = (x, z) => {
+  knightPos.set(x, 0, z);
+  velX = 0;
+  velZ = 0;
+  clampKnight();
+};
+pub.calm = () => {
+  melee.clear();
+  for (const w of wisps) w.alive = false;
+  archerUp = false;
+  clearWindup();
+};
 pub.chase = (x, z) => {
   if (screen !== "fight") return;
   const dx = x - knightPos.x;
@@ -1372,18 +1769,19 @@ function words(cues, t) {
 }
 
 const openCam = [
-  [0, -4.6, 4.4, -7.8, 0.2, 1.5, 1.4],
-  [7, 4.8, 4.0, -5.8, 0.4, 1.5, 1.6],
-  [14, -1.8, 3.6, -5.2, 0.6, 1.35, 1.2],
-  [19, 0.4, 2.8, -6.8, 0, 1.25, -1.8],
-  [24, 0, 3.1, -6.4, 0, 1.2, -1.2]
+  [0, -11, 6.2, -9.5, 0.4, 1.6, 1.6],
+  [7, 5.5, 3.6, -7.8, 0.8, 1.4, 1.2],
+  [14, -3.4, 3.1, -5.6, 1.35, 1.25, 1.05],
+  [19, 0.6, 4.2, -9.6, 0.4, 1.0, -0.8],
+  [24, 0.4, 4.6, -10.4, 0.4, 1.0, -0.4]
 ];
 const vicCam = [
-  [0, -3.6, 4.0, -6.6, 0, 1.6, 1.6],
-  [7, 4.6, 5.2, -7.8, 0, 2.2, 2.0],
-  [13, 0.6, 5.6, -9.4, 0, 2.5, 2.4],
-  [18, 0.2, 4.6, -9.8, 0, 2.6, 2.6],
-  [26, 0.4, 3.6, -8.4, 0, 1.8, 1.2]
+  [0, -6.5, 3.8, -8.6, 1.2, 1.4, 1.2],
+  [7, 7.5, 7.4, -12, 0, 4.4, 2.4],
+  [13, 0.5, 8.2, -15, 0, 4.6, 3],
+  [18, 0.0, 3.8, -12.6, 0.0, 2.4, 1.4],
+  [23, -0.15, 3.35, -12.8, -0.15, 2.15, 1.05],
+  [26, -0.15, 3.35, -12.8, -0.15, 2.15, 1.05]
 ];
 const knightOpen = [
   [0, -2.2, -8.2, 0.2, "Walking_A"],
@@ -1393,8 +1791,13 @@ const knightOpen = [
 ];
 const knightVic = [
   [0, 0, -3.3, 0, "Idle"],
-  [17, 0.4, -3.8, 0.15, "Idle"],
-  [22, 0.4, -3.8, 0.15, "Cheer"]
+  [1.2, 0, -3.3, 0.4, "Walking_A"],
+  [3.6, -2.4, 1.15, 0.9, "Walking_A"],
+  [4.8, -0.2, 2.35, 0, "Idle"],
+  [15.6, -0.2, 2.35, 0, "Idle"],
+  [16.4, -1.85, -0.72, Math.PI, "Walking_A"],
+  [17.4, -1.85, -0.72, Math.PI, "Idle"],
+  [22, -1.85, -0.72, Math.PI, "Cheer"]
 ];
 function clearCine() {
   c2.clearRect(0, 0, cine.width, cine.height);
@@ -1402,9 +1805,18 @@ function clearCine() {
 function parkStory() {
   ark.position.set(0, 0, 2.35);
   ark.rotation.set(0, 0, 0);
+  ark.visible = true;
+  finishedArk.visible = false;
+  finishedArk.position.copy(ark.position);
+  finishedArk.rotation.set(0, 0, 0);
+  knight.position.y = 0;
+  knight.rotation.z = 0;
   noah.position.copy(noahHome);
   noah.rotation.set(0, Math.PI, 0);
   noah.visible = true;
+  noahSkin.model.rotation.y = 0;
+  noahSkin.reset();
+  noahBeat = "";
   for (const a of animals) {
     a.group.visible = true;
     a.group.position.set(a.hx, a.hy, a.hz);
@@ -1414,9 +1826,39 @@ function parkStory() {
   rainGroup.visible = false;
   dove.visible = false;
   rainbow.visible = false;
-  skyDome.setMood("#0b1628", "#1b2e46", "#364642", 0.85);
-  hemi.intensity = 0.88;
-  moon.intensity = 0.74;
+  yard.root.visible = true;
+  setMood("dusk");
+}
+const noahPray = [11.2, 14.8];
+function noahBeatAt(t, victory, walkEnd) {
+  if (victory) return t >= KNEEL_AT ? "pray" : "idle";
+  if (t >= noahWalkAt && t < walkEnd) return "walk";
+  if (t >= noahPray[0] && t < noahPray[1]) return "pray";
+  return t >= noahPray[1] ? "stand" : "idle";
+}
+function stepNoahStory(t, victory, dt) {
+  if (!noahSkin.ready) return;
+  const walkEnd = noahWalkAt + noahStart.distanceTo(noahHome) / noahSkin.speed;
+  const heading = Math.atan2(noahHome.x - noahStart.x, noahHome.z - noahStart.z) - Math.PI;
+  const u = victory ? 1 : Math.min(1, Math.max(0, (t - noahWalkAt) / (walkEnd - noahWalkAt)));
+  noah.position.lerpVectors(noahStart, victory ? noahKneel : noahHome, u);
+  noah.rotation.z = 0;
+  noahSkin.model.rotation.y = victory ? 0 : lerp(heading, workYaw, span(t, walkEnd, walkEnd + noahTurnTime));
+  const beat = noahBeatAt(t, victory, walkEnd);
+  if (beat !== noahBeat) {
+    noahBeat = beat;
+    if (beat === "walk") noahSkin.play("move", 0.3);
+    else if (beat === "pray") {
+      noahSkin.play("kneel_pray", 0.3);
+      noahSkin.play("pray_loop", 0.3);
+    } else if (beat === "stand") {
+      noahSkin.play("stand_up", 0.3);
+      noahSkin.play("idle", 0.3);
+    } else noahSkin.play("idle", 0.3);
+  }
+  noahSkin.tick(dt);
+  const atBench = !victory && t >= walkEnd + noahTurnTime && ((beat === "idle" && t < noahPray[0] - CYCLE) || (beat === "stand" && t >= 16.3));
+  workMallet(atBench ? "hammer" : "finish", t, dt);
 }
 function renderStory(t, victory, dt) {
   clearCine();
@@ -1434,36 +1876,74 @@ function renderStory(t, victory, dt) {
     hp: knightHp.hp,
     downed: false
   });
-  for (const cf of campfires) stepCampfire(cf, t, fxSys);
-  if (noah.userData.actor) {
-    if (noah.userData.actor.mallet) noah.userData.actor.mallet.rotation.x = -0.35 + Math.sin(t * 6.5) * 0.65;
-    drive(noah.userData.actor, "Idle", dt, 0.2);
+  knightLife(t, knightRig.actor.weight("idle"));
+  yard.tick(t);
+  aimSun(0, 1);
+  castShadows(t);
+  stepNoahStory(t, victory, dt);
+  const inside = victory && t >= 3.7 && t < 15.8;
+  stageFamily(victory ? "vic" : "open", t, dt, inside);
+  if (victory && t >= 2.35 && t < 3.7) {
+    const u = span(t, 2.35, 3.7);
+    for (const f of family) {
+      f.group.position.x = lerp(f.spec.vic[0], -1.55, u);
+      f.group.position.z = lerp(f.spec.vic[1], 1.08, u);
+      f.group.rotation.y = Math.atan2(-1.55 - f.group.position.x, 1.08 - f.group.position.z);
+    }
   }
   for (const a of animals) {
-    if (a.actor) {
-      a.actor.play(a.kind === "bird" ? "walk" : "idle", 0.2);
+    if (a.sculpt) a.sculpt.userData.step(t, 0, a.phase);
+    else if (a.actor) {
+      a.actor.play(victory && t >= 2.35 && t < 3.7 ? "run" : "idle", 0.2);
       a.actor.tick(dt);
+      a.life(t);
     } else stepQuadruped(a.group, t, a.phase);
+  }
+  if (victory) {
+    const boarding = t >= 2.35 && t < 3.7;
+    const u = span(t, 2.35, 3.7);
+    let sheep = 0;
+    animals.forEach((a, i) => {
+      if (t < 2.35) a.group.position.set(a.hx, a.hy, a.hz);
+      else if (boarding) {
+        a.group.position.x = lerp(a.hx, -1.85 + (i % 4) * 0.38, u);
+        a.group.position.z = lerp(a.hz, 1.02 + Math.floor(i / 4) * 0.22, u);
+      } else if (t >= 15.8) {
+        if (a.kind === "sheep") {
+          const spot = sheep++ ? [3.85, 0.42] : [3.25, -0.72];
+          a.group.position.set(spot[0], a.hy, spot[1]);
+        } else a.group.position.set(a.hx, a.hy, a.hz);
+      }
+      a.group.visible = !inside;
+    });
+    if (boarding && noahSkin.ready) {
+      noah.position.x = lerp(1.2, -1.35, u);
+      noah.position.z = lerp(-0.65, 1.05, u);
+      noahSkin.model.rotation.y = Math.atan2(-1.35 - noah.position.x, 1.05 - noah.position.z);
+      noahSkin.play("move", 0.2);
+    }
+    noah.visible = !inside;
   }
   if (!victory) {
     floodWater.visible = false;
     rainGroup.visible = false;
     dove.visible = false;
     rainbow.visible = false;
-    if (t >= 11.2 && t <= 14.8) skyDome.setMood("#192642", "#405264", "#8a7048", 0.55);
-    else if (t >= 18.5) skyDome.setMood("#1a2b4a", "#4a5c6c", "#a4824a", 0.45);
-    else skyDome.setMood("#0b1628", "#1b2e46", "#364642", 0.85);
-    hemi.intensity = 0.92;
-    moon.intensity = 0.78;
+    setMood(t >= 11.2 && t <= 14.8 ? "gather" : "dusk");
   } else {
     const floodRise = span(t, 6.2, 10.6) * (1 - span(t, 12.2, 15.8));
     floodWater.visible = floodRise > 0.01;
     floodWater.position.y = -0.25 + floodRise * 1.95;
     ark.position.y = floodRise * 1.8 + (floodRise > 0.05 ? Math.sin(t * 2.4) * 0.14 : 0);
     ark.rotation.z = floodRise > 0.05 ? Math.sin(t * 1.8) * 0.045 : 0;
-    const hideOutside = floodRise > 0.28;
-    noah.visible = !hideOutside;
-    for (const a of animals) a.group.visible = !hideOutside;
+    ark.visible = false;
+    finishedArk.visible = true;
+    finishedArk.position.copy(ark.position);
+    finishedArk.rotation.copy(ark.rotation);
+    const aboard = t >= 4.8 && t < 16.4;
+    knight.position.y = aboard ? ark.position.y + 4.36 : 0;
+    knight.rotation.z = aboard ? ark.rotation.z : 0;
+    yard.root.visible = floodRise <= 0.28;
     rainGroup.visible = t >= 5.2 && t <= 12.4;
     if (rainGroup.visible) {
       for (const drop of rainDrops) {
@@ -1473,30 +1953,22 @@ function renderStory(t, victory, dt) {
     }
     dove.visible = t >= 14.2 && t <= 19.2;
     if (dove.visible) {
-      const f = span(t, 14.2, 18.4);
-      dove.position.set(lerp(-7.5, 0.8, f), lerp(6.8, 3.6, f) + Math.sin(t * 5) * 0.25, lerp(-4.5, 1.4, f));
+      const f = span(t, 14.2, 17.2);
+      const away = span(t, 17.6, 19.2);
+      dove.position.set(lerp(-7.5, 0.8, f) + away * 9, lerp(6.8, 3.6, f) + away * 6 + Math.sin(t * 5) * 0.25, lerp(-4.5, 1.4, f) + away * 3);
       dove.rotation.y = Math.atan2(8.3, 5.9);
       const flap = Math.sin(t * 14) * 0.55;
       doveWings[0].rotation.z = flap;
       doveWings[1].rotation.z = -flap;
     }
     rainbow.visible = t >= 17.6;
-    if (t < 6.0) {
-      skyDome.setMood("#192942", "#354d62", "#62726a", 0.35);
-      hemi.intensity = 0.95;
-    } else if (t < 13.5) {
-      skyDome.setMood("#182230", "#2f3d4c", "#4c5b66", 0);
-      hemi.intensity = 0.78;
-    } else if (t < 17.6) {
-      skyDome.setMood("#2e5a88", "#6d9fc2", "#cbd9c4", 0);
-      hemi.intensity = 1.12;
-    } else {
-      skyDome.setMood("#3d7ec2", "#8ec4e6", "#f2ecc2", 0);
-      hemi.intensity = 1.28;
-      moon.intensity = 1.1;
-    }
+    rainbowMat.uniforms.uFade.value = span(t, 17.6, 21.0);
+    rainbow.position.copy(camera.position);
+    setMood(t < 6.0 ? "gather" : t < 13.5 ? "storm" : t < 17.6 ? "clearing" : "rainbow");
   }
+  placeFeet();
   fxSys.tick(dt);
+  renderer.shadowMap.needsUpdate = (renderer.info.render.frame & 1) === 0;
   renderer.render(scene, camera);
 }
 
@@ -1520,6 +1992,7 @@ function publishView(dt) {
 let last = performance.now();
 let shotStart = 0;
 function frame(now) {
+  if (view.clientWidth !== viewW || view.clientHeight !== viewH) resize();
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   if (params.get("shot") === "1" && screen === "fight") {
@@ -1537,7 +2010,7 @@ function frame(now) {
     }
   }
   if (screen === "open") {
-    cineT += dt;
+    if (castLive) cineT += dt;
     renderStory(cineT, false, dt);
     words(openCues, cineT);
     if (cineT >= OPEN_END) resetRound();
@@ -1563,9 +2036,11 @@ function frame(now) {
   if (screen === "fight" || screen === "lose") {
     publishView(dt);
     placeCamera(dt);
+    renderer.shadowMap.needsUpdate = (renderer.info.render.frame & 1) === 0;
     renderer.render(scene, camera);
     drawFx();
   }
+  view.classList.toggle("live", castLive || screen !== "open");
   publish();
   const until = Number(params.get("until") || 1100);
   const shotT = shotStart ? now - shotStart : 0;
@@ -1607,80 +2082,69 @@ skipBtn.addEventListener("click", (e) => {
   e.preventDefault();
   if (screen === "open") resetRound();
 });
-async function dressWorld() {
-  const gltf = await loadPack(["barbarian", "hood", "lion", "elephant", "giraffe", "parrot", "skeleton", "skeleton-mage", "barrel", "torch", "rockA", "rockC", "rockE", "treeA", "treeB"]);
-  // Dress Noah as a white-bearded timber builder with mallet (zero axe/hat)
-  graft(THREE, noah, gltf.barbarian, 0.54, 0, { tint: 0xd9c29c, beard: 0xf4f0e6, headcloth: 0xeae0c8, mallet: true });
-  // Dress hooded enemy archer with dark spectral tint and hide during cutscenes
-  const raider = createActor(THREE, gltf.hood, { scale: 0.58, y: 0 });
-  raider.model.traverse((obj) => {
-    if (obj.name && (obj.name.includes("Knife") || obj.name === "2H_Crossbow" || obj.name === "Throwable")) obj.visible = false;
-    if (obj.isMesh && obj.material && !Array.isArray(obj.material)) {
-      const m = obj.material.clone();
-      m.color.setHex(0x3a2654);
-      m.emissive.setHex(0x281040);
-      m.emissiveIntensity = 0.45;
-      obj.material = m;
+function storybookActor(actor) {
+  actor.model.traverse((obj) => {
+    if (!obj.isMesh || !obj.material || Array.isArray(obj.material)) return;
+    const mat = obj.material.clone();
+    mat.roughness = STORYBOOK.roughness;
+    mat.metalness = STORYBOOK.metalness;
+    if (mat.map) {
+      mat.map.colorSpace = THREE.SRGBColorSpace;
+      mat.emissiveMap = mat.map;
     }
+    mat.emissive.setScalar(STORYBOOK.emissiveLift);
+    mat.emissiveIntensity = 1;
+    obj.material = mat;
   });
-  raider.play("Idle", 0);
-  raider.tick(0.016);
-  raider.model.visible = screen === "fight";
-  scene.add(raider.model);
-  archer.userData.actor = raider;
-  archer.visible = false;
-  bow.visible = false;
-  // Dress animal pairs (keep woolly procedural sheep; distinct male/female lions!)
-  const animalKey = { lion: "lion", elephant: "elephant", giraffe: "giraffe", bird: "parrot" };
-  const animalScale = { lion: 0.72, elephant: 0.94, giraffe: 1.12, bird: 0.24 };
-  let lionIdx = 0;
+}
+const HIDES = {
+  elephant: { kind: "elephant", base: "#7a7268", lift: 0.06 },
+  giraffe: { kind: "giraffe", base: "#d8b87e", patch: "#8e5426", line: "#ecdcb4", lift: 0.08, scale: 0.75 },
+  sheep: { kind: "plain", base: "#efe4cf", lift: 0.07, auxLift: 0.012 }
+};
+function sculptHerd() {
   for (const animal of animals) {
-    if (animal.kind === "sheep") continue;
+    if (animal.kind === "lion") continue;
     animal.group.traverse((obj) => { if (obj.isMesh) obj.visible = false; });
-    const sc = animal.kind === "lion" ? (lionIdx === 0 ? 0.74 : 0.62) : animalScale[animal.kind];
-    const actor = createActor(THREE, gltf[animalKey[animal.kind]], { scale: sc, yaw: Math.PI / 2 });
-    if (animal.kind === "lion") {
-      tintActor(actor, lionIdx === 0 ? 0xc88a50 : 0xf0ca86, null, 0);
-      lionIdx += 1;
-    } else if (animal.kind === "bird") {
-      tintActor(actor, 0xf8f6f0, 0x38342a, 0.25, true);
-    }
-    actor.play(animal.kind === "bird" ? "walk" : "idle", 0);
+    animal.sculpt = sculptAnimal(THREE, animal.kind, HIDES[animal.kind]);
+    animal.sculpt.userData.step(0, 0, animal.phase);
+    animal.group.add(animal.sculpt);
+  }
+}
+async function dressWorld() {
+  const lions = animals.filter((a) => a.kind === "lion");
+  for (const animal of lions) animal.group.traverse((obj) => { if (obj.isMesh) obj.visible = false; });
+  const glbs = await Promise.all([
+    loadGltf("../assets/den3d/models/lion_v4.glb"),
+    loadGltf("../assets/den3d/models/lioness_v4.glb")
+  ]);
+  lions.forEach((animal, i) => {
+    const actor = createActor(THREE, glbs[i], { scale: METER, yaw: Math.PI / 2 });
+    storybookActor(actor);
+    actor.play("idle", 0);
     actor.tick(0.016);
     animal.group.add(actor.model);
     animal.actor = actor;
-  }
-  const props = [
-    ["treeA", -9.2, 0, -3.6, 3.8, 0.4],
-    ["treeB", 8.6, 0, -5.4, 3.6, 1.2],
-    ["treeA", -7.4, 0, 8.2, 3.6, 0.2],
-    ["treeB", 9.4, 0, 5.8, 4.0, 2.1],
-    ["treeA", -11.2, 0, 3.2, 4.2, 0.8],
-    ["treeB", 11.0, 0, -0.8, 3.8, 1.9],
-    ["treeA", 0.6, 0, 10.6, 3.8, 0.6],
-    ["treeB", -4.2, 0, 10.8, 3.5, 2.4],
-    ["rockA", -5.8, 0, -2.6, 5.2, 0.5],
-    ["rockC", 5.8, 0, -3.2, 5.6, 1.1],
-    ["rockE", 7.0, 0, 3.6, 4.8, 0.3],
-    ["rockA", -7.8, 0, 2.8, 4.4, 1.7],
-    ["barrel", -3.4, 0, 1.0, 0.45, 0.5],
-    ["barrel", 3.4, 0, 1.2, 0.45, 1.2],
-    ["torch", -2.2, 0, 0.9, 1.15, 0],
-    ["torch", 2.6, 0, 0.9, 1.15, 0]
-  ];
-  for (const [key, x, y, z, scale, yaw] of props) place(gltf[key], scene, x, y, z, scale, yaw);
-  solid(-5.8, -2.6, 0.9);
-  solid(5.8, -3.2, 0.95);
-  solid(7.0, 3.6, 0.85);
-  solid(-7.8, 2.8, 0.85);
-  solid(-3.4, 1.0, 0.48);
-  solid(3.4, 1.2, 0.48);
-  spiritPack = { skeleton: gltf.skeleton, "skeleton-mage": gltf["skeleton-mage"] };
-  spiritsDress.flush();
+    animal.life = createIdleLife(THREE, actor.model, 1.3 + i * 2.1);
+  });
 }
-window.addEventListener("resize", resize);
 resize();
-dressWorld();
+const castIn = Promise.all([dressWorld(), knightRig.actor.loaded, noahSkin.loaded, ...family.map((f) => f.skin.loaded)]);
+sculptHerd();
+let castLive = skipOpen;
+knightRig.actor.loaded.then(() => {
+  knight.traverse((obj) => {
+    if (!obj.isMesh || !obj.material) return;
+    for (const mat of [].concat(obj.material)) {
+      mat.polygonOffset = true;
+      mat.polygonOffsetFactor = 1;
+      mat.polygonOffsetUnits = 1;
+    }
+    obj.receiveShadow = true;
+    obj.castShadow = true;
+  });
+});
+castIn.then(() => renderer.compileAsync(scene, camera)).finally(() => { castLive = true; });
 if (skipOpen) resetRound();
 else {
   document.body.className = "cine";

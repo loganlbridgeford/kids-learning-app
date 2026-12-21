@@ -1,11 +1,11 @@
 import { MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry } from "./vendor/three.min.js";
 import { SPIRIT, WISP } from "../den/config.js";
-import { DEFAULT_MAT_OPTS } from "./characters-glb.js";
 import { createClipPlayer, instantiateModel, pulseMaterials } from "./model-loader.js";
 import { paintContactShadow } from "./paint.js";
 import { TAU, dampAngle } from "./rig-utils.js";
 
-export const SHADOW_WISP_URL = "./assets/den3d/models/shadow_wisp_v5.glb";
+export const SHADOW_WISP_URL = "./assets/enemies/shadow_wisp.glb";
+export const HIT_GLOW = [0.9, 0.14, 0.08];
 export const isShadowWisp = (foe) => foe.kind === "sword" || foe.kind === "wisp";
 
 const ATTACK_RATE = 0.8;
@@ -44,7 +44,7 @@ export function createShadowWisps(asset, scene, scale) {
   let tick = 0;
 
   function build() {
-    const { root, materials, baseEmissives } = instantiateModel(asset, { scale: scale * SHADOW_SIZE, cloneMaterials: true, materialOpts: DEFAULT_MAT_OPTS });
+    const { root, materials, baseEmissives } = instantiateModel(asset, { scale: scale * SHADOW_SIZE, cloneMaterials: true });
     const mats = new Set();
     root.traverse((node) => {
       if (!node.isMesh) return;
@@ -140,7 +140,7 @@ export function createShadowWisps(asset, scene, scale) {
     a.root.rotation.y = a.yaw;
     a.player.update(dt);
     a.kick = Math.max(0, a.kick - dt * 3.2);
-    pulseMaterials(a.materials, a.baseEmissives, a.kick, 0.5, 0.32, 0.9);
+    pulseMaterials(a.materials, a.baseEmissives, a.kick, ...HIT_GLOW);
     setOpacity(a, MathUtils.smoothstep(a.age, 0, SPAWN_FADE));
   }
 
@@ -152,7 +152,7 @@ export function createShadowWisps(asset, scene, scale) {
     }
     a.player.update(dt);
     a.kick = Math.max(0, a.kick - dt * 3.2);
-    pulseMaterials(a.materials, a.baseEmissives, a.kick, 0.5, 0.32, 0.9);
+    pulseMaterials(a.materials, a.baseEmissives, a.kick, ...HIT_GLOW);
     setOpacity(a, MathUtils.smoothstep(a.rootBone.scale.x, 0.02, 1) * MathUtils.smoothstep(a.age, 0, SPAWN_FADE));
     return a.player.isDone();
   }
