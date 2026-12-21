@@ -1022,6 +1022,11 @@ export function sculptAnimal(THREE, kind, hide) {
   root.add(mesh);
   root.userData.tris = b.tris;
   root.userData.bodyTris = b.counts.body;
-  root.userData.step = (t, scare, phase) => b.spec.step(byName, t, scare, phase);
+  // The legs follow the root, so swelling the body bone breathes the barrel without moving a hoof.
+  root.userData.step = (t, scare, phase) => {
+    b.spec.step(byName, t, scare, phase);
+    const breath = 1 + 0.016 * Math.sin(t * (1.6 + scare * 2.4) + phase * 2.1);
+    byName.body.scale.set(1, breath, breath);
+  };
   return root;
 }

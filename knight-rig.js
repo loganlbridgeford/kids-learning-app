@@ -715,6 +715,7 @@ export function mountKnightRig(THREE, knight, model = KNIGHT) {
     skin,
     gold,
     rig,
+    actor: glb,
     update
   };
 }

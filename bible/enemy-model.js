@@ -134,6 +134,7 @@ export function enemyKit(THREE, load, clone) {
       strike: BOUNDS[key]?.clips[clipName(key, "attack")]?.strike ?? 0,
       get role() { return shot || base; },
       has: (role) => actions.has(role),
+      weight: (role) => (actions.get(role)?.isRunning() ? actions.get(role).getEffectiveWeight() : 0),
       play,
       rate,
       scrub,

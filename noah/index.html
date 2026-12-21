@@ -169,6 +169,7 @@ import {
 } from "../stage.js";
 import { createYard, SUN_DIR } from "./yard.js";
 import { createHammerArm, lineRobe, smoothCloth } from "./hammer.js";
+import { createIdleLife } from "./idle-life.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"], swordRange: SWORD_REACH, swordCone: SWORD_CONE, meleeWeapons: [{ kind: "sword", reach: 2.1 }, { kind: "spear", reach: 2.3 }, { kind: "club", reach: 1.9 }], bounds: { minX: -5.2, maxX: 8.6, minZ: -5.95, maxZ: 7.85 }, archerMinDistance: 6.5, waveStartDeg: -115, waveRotateDeg: -65, waveArcDeg: 80, fogDensity: 0.016, cameraFar: 260 });
 
@@ -266,6 +267,7 @@ knightRig.beltLight.visible = false;
 knightRig.blob.visible = false;
 camera.layers.enable(1);
 const swordSwing = createSwordSwing(swordGrp);
+const knightLife = createIdleLife(THREE, knightRig.actor.model, 2.9);
 let strikeAim = null;
 let strikeLeft = 0;
 const strikeBuffer = createStrikeBuffer(() => {
@@ -421,7 +423,7 @@ const family = FAMILY.map((spec, i) => {
   scene.add(group);
   solid(spec.fight[0], spec.fight[1], 0.28 + BODY);
   skin.loaded.then(() => skin.tick(i * 0.43));
-  return { spec, skin, group, beat: "" };
+  return { spec, skin, group, beat: "", life: createIdleLife(THREE, skin.model, 0.4 + i * 1.7) };
 });
 function stageFamily(where, t, dt, hidden) {
   for (const f of family) {
@@ -438,6 +440,7 @@ function stageFamily(where, t, dt, hidden) {
       } else f.skin.play("idle");
     }
     f.skin.tick(dt);
+    f.life(t, f.skin.weight("idle"));
   }
 }
 const boxes = [arkBox, ...yardBoxes];
@@ -1757,6 +1760,7 @@ function renderStory(t, victory, dt) {
     hp: knightHp.hp,
     downed: false
   });
+  knightLife(t, knightRig.actor.weight("idle"));
   yard.tick(t);
   aimSun(0, 1);
   castShadows(t);
