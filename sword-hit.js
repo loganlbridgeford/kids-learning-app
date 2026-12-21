@@ -16,3 +16,13 @@ export function arcHitsBody(kx, kz, yaw, px, pz, reach, bodyR = BODY_RADIUS, arc
   const pad = Math.asin(Math.min(1, bodyR / Math.max(dist, 0.001)));
   return diff <= arc + pad;
 }
+
+export const SWORD_REACH = 2.2;
+export const SWORD_CONE = 1.05;
+
+export function inSwordCone(kx, kz, yaw, px, pz, reach = SWORD_REACH, cone = SWORD_CONE) {
+  const dx = px - kx;
+  const dz = pz - kz;
+  if (Math.hypot(dx, dz) > reach) return false;
+  return Math.abs(angDiff(Math.atan2(dx, dz), yaw)) <= cone / 2;
+}

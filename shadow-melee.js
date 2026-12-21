@@ -1,4 +1,4 @@
-import { arcHitsBody, SWORD_HITS } from "./sword-hit.js";
+import { arcHitsBody, inSwordCone, SWORD_HITS } from "./sword-hit.js";
 import { landHit } from "./strike-feel.js";
 import { mountEnemy } from "./pack.js";
 import { MELEE_SKINS, BOSS_SKIN } from "./bible/enemy-registry.js";
@@ -455,7 +455,10 @@ export function attachShadowMelee(THREE, scene, level, hooks) {
     for (const spirit of spirits) {
       if (!spirit.alive) continue;
       const body = 0.62 * (spirit.grow > 1.2 ? 1.4 : 1);
-      if (!arcHitsBody(knight.x, knight.z, yaw, spirit.pos.x, spirit.pos.z, level.swordRange, body, 1.05)) continue;
+      const struck = level.swordCone
+        ? inSwordCone(knight.x, knight.z, yaw, spirit.pos.x, spirit.pos.z, level.swordRange, level.swordCone)
+        : arcHitsBody(knight.x, knight.z, yaw, spirit.pos.x, spirit.pos.z, level.swordRange, body, 1.05);
+      if (!struck) continue;
       landHit();
       spirit.hits -= 1;
       syncPips(spirit);

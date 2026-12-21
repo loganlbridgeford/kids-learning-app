@@ -87,6 +87,32 @@ function strokeArc(pen, project, swing, open, width, style, y) {
   pen.stroke();
 }
 
+export function slashPoint(swing, u, radius = swing.reach) {
+  const ang = swing.yaw - swing.arc + 2 * swing.arc * u;
+  return { x: swing.x + Math.sin(ang) * radius, z: swing.z + Math.cos(ang) * radius };
+}
+
+function fillCrescent(pen, project, swing, open, width, style) {
+  const steps = 22;
+  const edge = [];
+  for (const side of [1, -1]) {
+    for (let i = 0; i <= steps; i++) {
+      const u = (side > 0 ? i : steps - i) / steps;
+      const half = width * Math.pow(Math.sin(Math.PI * u), 0.8) * (0.35 + 0.65 * u) * 0.5;
+      const p = slashPoint(swing, u * open, swing.reach + side * half);
+      const s = project({ x: p.x, y: 1.05 + side * half * 0.25, z: p.z });
+      if (!s || s.behind) return;
+      edge.push(s);
+    }
+  }
+  pen.fillStyle = style;
+  pen.beginPath();
+  pen.moveTo(edge[0].sx, edge[0].sy);
+  for (const s of edge) pen.lineTo(s.sx, s.sy);
+  pen.closePath();
+  pen.fill();
+}
+
 function openOf(swing, phase, newest) {
   if (swing.shown) return 1;
   if (!(newest && phase >= IMPACT_U)) return phase <= WIND_U ? 0 : Math.min(1, (phase - WIND_U) / (IMPACT_U - WIND_U));
@@ -137,6 +163,12 @@ export function paintSwings(pen, project, swings, phase, sword) {
     const open = openOf(swing, i === last ? phase : 1, i === last);
     if (open <= 0.02) continue;
     const fade = Math.max(0, Math.min(1, swing.life / 0.36)) * (0.35 + 0.65 * open);
+    if (swing.arc) {
+      fillCrescent(pen, project, swing, open, 0.62, "rgba(255, 178, 60, " + (0.42 * fade) + ")");
+      fillCrescent(pen, project, swing, open, 0.3, "rgba(255, 238, 190, " + (0.9 * fade) + ")");
+      fillCrescent(pen, project, swing, open, 0.11, "rgba(255, 255, 248, " + fade + ")");
+      continue;
+    }
     strokeArc(pen, project, swing, open, 22, "rgba(255, 176, 64, " + (0.28 * fade) + ")", 1.02);
     strokeArc(pen, project, swing, open, 8, "rgba(255, 236, 186, " + (0.55 * fade) + ")", 1.08);
     strokeArc(pen, project, swing, open, 3, "rgba(255, 252, 236, " + fade + ")", 1.08);

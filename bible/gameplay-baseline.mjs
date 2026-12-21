@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { LEVEL_DEFAULTS } from "../level-defaults.js";
-import { SWING_ARC, BODY_RADIUS, SWORD_HITS } from "../sword-hit.js";
+import { SWING_ARC, BODY_RADIUS, SWORD_HITS, SWORD_REACH, SWORD_CONE } from "../sword-hit.js";
 import { ARMOR_TIERS, ACTIVE_ARMOR_TIER } from "../armor-tiers.js";
 
 const root = new URL("../", import.meta.url);
@@ -34,7 +34,7 @@ const PROBES = [
   ["speeds.knight", /const speed = ([^;]+);/g, "moveKnight"],
   ["speeds.knight", /^const SPEED = ([^;]+);/gm],
   ["speeds.wisp", /const speed = ([^;]+);/g, "moveWisps"],
-  ["sword.hitChecks", /(?<!function )\b(?:arcHitsBody|inFront)\(((?:[^()]|\([^()]*\))*)\)/g],
+  ["sword.hitChecks", /(?<!function )\b(?:arcHitsBody|inFront|inSwordCone|swordReaches)\(((?:[^()]|\([^()]*\))*)\)/g],
   ["strikes.otherSpirits", /kind === "sword" \? SWORD_HITS : (\d+)/g],
   ["strikes.boss", /const (\w+) = \{\s*hp: (\d+)/g],
   ["colliders.solids", /(?<!function )\bsolid\(([^;]*)\);/g],
@@ -123,7 +123,7 @@ function levelOf(src) {
   const m = /const LEVEL = Object\.assign\(\{\}, LEVEL_DEFAULTS, /.exec(src);
   if (!m) return { ...LEVEL_DEFAULTS };
   const open = m.index + m[0].length;
-  return { ...LEVEL_DEFAULTS, ...evaluate(src.slice(open, closeBrace(src, open) + 1), {}) };
+  return { ...LEVEL_DEFAULTS, ...evaluate(src.slice(open, closeBrace(src, open) + 1), { SWORD_REACH, SWORD_CONE }) };
 }
 
 function constants(src, LEVEL) {

@@ -277,6 +277,9 @@
           0.35,
           1,
           0.001
+        ],
+        "inSwordCone": [
+          2
         ]
       }
     }
@@ -301,9 +304,10 @@
       },
       "sword": {
         "hitChecks": [
+          "knightPos.x, knightPos.z, yaw, pos.x, pos.z",
           "pos, SHIELD_REACH, SHIELD_ARC",
-          "wisp.pos, REACH, 1.05",
-          "archer.position, REACH, 1.05"
+          "wisp.pos",
+          "archer.position"
         ]
       },
       "colliders": {
@@ -339,7 +343,7 @@
         "cameraLookAhead": 2.4,
         "cameraTilt": 55,
         "cameraHeight": 13.6,
-        "swordRange": 3.6,
+        "swordRange": 2.2,
         "shieldReach": 2.2,
         "shieldArc": 1.05,
         "waveArcDeg": 105,
@@ -354,15 +358,15 @@
         "meleeWeapons": [
           {
             "kind": "sword",
-            "reach": 2.6
+            "reach": 2.1
           },
           {
             "kind": "spear",
-            "reach": 3.2
+            "reach": 2.3
           },
           {
             "kind": "club",
-            "reach": 2.3
+            "reach": 1.9
           }
         ],
         "knightMaxHp": 100,
@@ -373,10 +377,10 @@
           "noah",
           "ark"
         ],
+        "swordCone": 1.05,
         "fogDensity": 0.016
       },
       "constants": {
-        "REACH": "LEVEL.swordRange",
         "SHIELD_REACH": 2.6,
         "SHIELD_ARC": 1.25,
         "TILT": 0.9599310885968813,
@@ -401,13 +405,11 @@
           12,
           3
         ],
-        "fellInFront": [
-          1.05
-        ],
         "swordSlash": [
           0.36,
-          1,
-          1.05
+          1.55,
+          2,
+          1
         ],
         "litAmount": [
           0.05,

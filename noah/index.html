@@ -12,9 +12,9 @@
   #view, #fx, #look, #cine { position: fixed; inset: 0; }
   #view { z-index: 1; display: block; width: 100%; height: 100%; }
   body.fight #view { height: calc(100% - var(--tray)); }
-  #fx { z-index: 2; pointer-events: none; }
+  #fx { z-index: 2; pointer-events: none; width: 100%; height: 100%; }
   #look { z-index: 3; bottom: var(--tray); }
-  #cine { z-index: 4; pointer-events: none; }
+  #cine { z-index: 4; pointer-events: none; width: 100%; height: 100%; }
   #hud {
     position: fixed; top: 0; left: 0; right: 0; z-index: 5;
     padding: max(10px, env(safe-area-inset-top)) 12px 12px; pointer-events: none; color: #fff;
@@ -157,6 +157,7 @@ import { attachShadowMelee } from "../shadow-melee.js";
 import { createStrikeBuffer, createSwordSwing, bindStrikePress } from "../knight-strike.js";
 import { deferHit, landHit } from "../strike-feel.js";
 import { paintSwings } from "../slash-fx.js";
+import { inSwordCone, SWORD_REACH, SWORD_CONE } from "../sword-hit.js";
 import { mountKnightRig } from "../knight-rig.js";
 import { makePerson, makeLion as buildLion, makeElephant as buildElephant, makeGiraffe as buildGiraffe, makeSheep as buildSheep, stepPerson, stepQuadruped, woodMaterial } from "../cast.js";
 import { createActor, mountEnemy, mountArrow, loadGltf } from "../pack.js";
@@ -168,7 +169,7 @@ import {
 } from "../stage.js";
 import { createYard, SUN_DIR } from "./yard.js";
 
-const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"], cameraBack: 11.2, cameraHeight: 13.6, cameraLookAhead: 2.4, fogDensity: 0.016, cameraFar: 260 });
+const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"], swordRange: SWORD_REACH, swordCone: SWORD_CONE, meleeWeapons: [{ kind: "sword", reach: 2.1 }, { kind: "spear", reach: 2.3 }, { kind: "club", reach: 1.9 }], cameraBack: 11.2, cameraHeight: 13.6, cameraLookAhead: 2.4, fogDensity: 0.016, cameraFar: 260 });
 
 const view = document.getElementById("view");
 const fx = document.getElementById("fx");
@@ -197,7 +198,6 @@ const lineEl = document.getElementById("line");
 const refEl = document.getElementById("ref");
 const skipBtn = document.getElementById("skip");
 
-const REACH = LEVEL.swordRange;
 const SHIELD_REACH = 2.6;
 const SHIELD_ARC = 1.25;
 const TILT = 55 * Math.PI / 180;
@@ -704,6 +704,9 @@ function inFront(pos, reach, arc) {
   if (Math.hypot(dx, dz) > reach) return false;
   return Math.abs(angDiff(Math.atan2(dx, dz), yaw)) <= arc;
 }
+function swordReaches(pos) {
+  return inSwordCone(knightPos.x, knightPos.z, yaw, pos.x, pos.z);
+}
 function blockActive() {
   return blocking && elapsed < blockUntil;
 }
@@ -732,7 +735,7 @@ function project(pos) {
 function fellInFront() {
   for (const wisp of wisps) {
     if (!wisp.alive) continue;
-    if (!inFront(wisp.pos, REACH, 1.05)) continue;
+    if (!swordReaches(wisp.pos)) continue;
     wisp.alive = false;
     landHit();
   }
@@ -740,12 +743,12 @@ function fellInFront() {
 function swordSlash() {
   if (screen !== "fight") return;
   knight.userData.swingingUntil = performance.now() + 480;
-  swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36, reach: REACH });
+  swings.push({ x: knightPos.x, z: knightPos.z, yaw, life: 0.36, reach: 1.55, arc: SWORD_CONE / 2 });
   fxSys.burst(knightPos.x + Math.sin(yaw) * 1.15, 1.05, knightPos.z + Math.cos(yaw) * 1.15, 0xffe49e, 6, 3.2, -5.5);
   pub.slashes += 1;
   fellInFront();
-  melee.cut(inFront);
-  if (archerUp && inFront(archer.position, REACH, 1.05)) {
+  melee.cut();
+  if (archerUp && swordReaches(archer.position)) {
     archerUp = false; landHit();
     archerSkin.play("defeat");
     fxSys.burst(archer.position.x, 1.1, archer.position.z, 0xd01810, 12, 3.6, -4.5);
