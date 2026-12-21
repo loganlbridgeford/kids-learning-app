@@ -5,47 +5,49 @@ import {
   seeded
 } from "../storybook-paint.js";
 import {
-  makeBedouinTent,
-  makeCampfire,
-  stepCampfire,
   addSkyDome,
   makeStoneHouse
 } from "../stage.js";
 
 function paintCampGround(THREE) {
-  const size = 1024;
+  const size = 2048;
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
   const g = canvas.getContext("2d");
   const rand = seeded(21);
   const world = 116;
   const toPx = (x, z) => [((x + world / 2) / world) * size, ((z + world / 2) / world) * size];
-  g.fillStyle = "#5c432c";
-  g.fillRect(0, 0, size, size);
-  for (let i = 0; i < 420; i++) {
-    const x = rand() * size;
-    const y = rand() * size;
-    const r = 12 + rand() * 70;
-    g.fillStyle = i % 4 === 0 ? "rgba(78, 56, 34, 0.46)" : i % 4 === 1 ? "rgba(154, 116, 72, 0.34)" : i % 4 === 2 ? "rgba(62, 46, 30, 0.4)" : "rgba(176, 138, 88, 0.26)";
-    g.beginPath();
-    g.ellipse(x, y, r, r * (0.55 + rand() * 0.4), rand() * 3, 0, Math.PI * 2);
-    g.fill();
+  const img = g.createImageData(size, size);
+  const data = img.data;
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const n = rand();
+      const grain = (n - 0.5) * 34;
+      const ripple = Math.sin(x * 0.055 + y * 0.018) * 9 + Math.sin(y * 0.041 + x * 0.01) * 6;
+      const pack = Math.sin(x * 0.011 + y * 0.007) * Math.cos(y * 0.009 - x * 0.006) * 10;
+      const i = (y * size + x) * 4;
+      data[i] = 168 + grain + ripple + pack;
+      data[i + 1] = 128 + grain * 0.78 + ripple * 0.72 + pack * 0.7;
+      data[i + 2] = 78 + grain * 0.42 + ripple * 0.32 + pack * 0.35;
+      data[i + 3] = 255;
+    }
   }
-  for (let i = 0; i < 36; i++) {
-    const x = rand() * size;
+  g.putImageData(img, 0, 0);
+  g.strokeStyle = "rgba(150, 112, 70, 0.16)";
+  g.lineWidth = 1.2;
+  for (let i = 0; i < 180; i++) {
     const y = rand() * size;
-    g.fillStyle = "rgba(168, 142, 104, 0.2)";
     g.beginPath();
-    g.ellipse(x, y, 16 + rand() * 28, 10 + rand() * 16, rand() * 2, 0, Math.PI * 2);
-    g.fill();
+    g.moveTo(0, y);
+    g.bezierCurveTo(size * 0.3, y + (rand() - 0.5) * 18, size * 0.7, y + (rand() - 0.5) * 18, size, y + (rand() - 0.5) * 10);
+    g.stroke();
   }
   const path = g.createLinearGradient(...toPx(0, -8), ...toPx(0.4, 8));
-  path.addColorStop(0, "rgba(92, 70, 46, 0)");
-  path.addColorStop(0.35, "rgba(108, 82, 52, 0.5)");
-  path.addColorStop(0.7, "rgba(98, 74, 48, 0.38)");
-  path.addColorStop(1, "rgba(82, 62, 42, 0)");
+  path.addColorStop(0, "rgba(108, 82, 52, 0)");
+  path.addColorStop(0.4, "rgba(118, 90, 56, 0.28)");
+  path.addColorStop(1, "rgba(108, 82, 52, 0)");
   g.strokeStyle = path;
-  g.lineWidth = 78;
+  g.lineWidth = 92;
   g.lineCap = "round";
   g.beginPath();
   const [px0, py0] = toPx(0, -7.5);
@@ -54,130 +56,155 @@ function paintCampGround(THREE) {
   g.moveTo(px0, py0);
   g.quadraticCurveTo(px1, py1, px2, py2);
   g.stroke();
-  for (const [fx, fz] of [[-1.6, 0.3], [-4.8, 1.6], [4.6, 1.4], [0.2, 0.6]]) {
-    const [cx, cy] = toPx(fx, fz);
-    const glow = g.createRadialGradient(cx, cy, 8, cx, cy, 92);
-    glow.addColorStop(0, "rgba(232, 168, 86, 0.5)");
-    glow.addColorStop(0.45, "rgba(186, 118, 58, 0.22)");
-    glow.addColorStop(1, "rgba(186, 118, 58, 0)");
-    g.fillStyle = glow;
+  for (let i = 0; i < 1400; i++) {
+    const x = rand() * size;
+    const y = rand() * size;
+    const r = 1.4 + rand() * 4.8;
+    g.fillStyle = i % 3 === 0 ? "rgba(78, 60, 42, 0.78)" : i % 3 === 1 ? "rgba(186, 154, 108, 0.62)" : "rgba(58, 44, 30, 0.7)";
     g.beginPath();
-    g.arc(cx, cy, 92, 0, Math.PI * 2);
+    g.ellipse(x, y, r, r * (0.45 + rand() * 0.45), rand() * 3, 0, Math.PI * 2);
     g.fill();
   }
-  g.fillStyle = "rgba(36, 24, 16, 0.42)";
-  for (let i = 0; i < 2800; i++) {
-    g.beginPath();
-    g.arc(rand() * size, rand() * size, 0.5 + rand() * 1.8, 0, Math.PI * 2);
-    g.fill();
-  }
-  g.fillStyle = "rgba(198, 168, 118, 0.4)";
-  for (let i = 0; i < 520; i++) {
-    g.beginPath();
-    g.ellipse(rand() * size, rand() * size, 1.1 + rand() * 3.2, 0.7 + rand() * 2.0, rand() * 3, 0, Math.PI * 2);
-    g.fill();
-  }
-  g.strokeStyle = "rgba(48, 34, 22, 0.28)";
-  g.lineWidth = 1.4;
-  for (let i = 0; i < 90; i++) {
+  g.strokeStyle = "rgba(72, 88, 42, 0.72)";
+  g.lineWidth = 2.1;
+  for (let i = 0; i < 720; i++) {
     const x = rand() * size;
     const y = rand() * size;
     g.beginPath();
     g.moveTo(x, y);
-    g.quadraticCurveTo(x + 8 + rand() * 16, y + (rand() - 0.5) * 10, x + 18 + rand() * 22, y + (rand() - 0.5) * 8);
+    g.lineTo(x + (rand() - 0.5) * 7, y - 7 - rand() * 11);
     g.stroke();
   }
-  g.strokeStyle = "rgba(72, 58, 36, 0.35)";
-  g.lineWidth = 1.2;
-  for (let i = 0; i < 180; i++) {
-    const x = rand() * size;
-    const y = rand() * size;
-    g.beginPath();
-    g.moveTo(x, y);
-    g.lineTo(x + (rand() - 0.5) * 7, y - 4 - rand() * 6);
-    g.stroke();
-  }
-  g.fillStyle = "rgba(92, 78, 58, 0.45)";
-  for (let i = 0; i < 90; i++) {
-    g.beginPath();
-    g.ellipse(rand() * size, rand() * size, 1.4 + rand() * 2.4, 1.1 + rand() * 1.6, rand() * 3, 0, Math.PI * 2);
-    g.fill();
+  g.fillStyle = "rgba(48, 34, 22, 0.35)";
+  for (let i = 0; i < 9000; i++) {
+    g.fillRect(rand() * size, rand() * size, 1, 1);
   }
   const tex = canvasTex(THREE, canvas);
   tex.wrapS = THREE.ClampToEdgeWrapping;
   tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.anisotropy = 8;
   return new THREE.MeshStandardMaterial({
     map: tex,
-    roughness: 0.94,
+    roughness: 0.96,
     metalness: 0.01,
-    emissive: 0x3a2a1c,
+    emissive: 0x3a2818,
     emissiveMap: tex,
-    emissiveIntensity: 0.12
+    emissiveIntensity: 0.04
   });
+}
+
+function rugTexture(THREE, a, b) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 160;
+  const g = canvas.getContext("2d");
+  g.fillStyle = a;
+  g.fillRect(0, 0, 256, 160);
+  g.fillStyle = b;
+  g.fillRect(0, 0, 256, 14);
+  g.fillRect(0, 146, 256, 14);
+  g.fillRect(0, 0, 14, 160);
+  g.fillRect(242, 0, 14, 160);
+  for (let y = 28; y < 140; y += 16) {
+    g.fillStyle = y % 32 === 28 ? "rgba(232, 206, 150, 0.35)" : "rgba(40, 18, 12, 0.22)";
+    g.fillRect(22, y, 212, 6);
+  }
+  for (let x = 36; x < 220; x += 28) {
+    g.fillStyle = "rgba(212, 168, 88, 0.28)";
+    g.fillRect(x, 24, 8, 112);
+  }
+  return canvasTex(THREE, canvas);
 }
 
 function dressCamp(THREE, scene, solid, plantSceneryShadow) {
   const dressing = [];
-  const rockMat = new THREE.MeshStandardMaterial({ color: 0x6d5c4c, roughness: 0.96 });
-  const rockDark = new THREE.MeshStandardMaterial({ color: 0x4e4338, roughness: 0.97 });
-  for (const [x, z, s, dark] of [
-    [-9.4, 6.2, 1.15, 0], [8.8, 6.6, 0.95, 1], [-11.2, -1.4, 1.35, 1], [10.6, -1.8, 1.2, 0],
-    [-8.2, -8.4, 0.85, 0], [9.4, -8.1, 1.05, 1], [-13.5, 3.2, 1.5, 0], [13.2, 2.6, 1.4, 1]
+  const rockMats = [
+    new THREE.MeshStandardMaterial({ color: 0x8a6a4c, roughness: 0.94 }),
+    new THREE.MeshStandardMaterial({ color: 0x6e5340, roughness: 0.95 }),
+    new THREE.MeshStandardMaterial({ color: 0xa07a56, roughness: 0.93 })
+  ];
+  for (const [x, z, s] of [
+    [-9.4, 6.2, 1.15], [8.8, 6.6, 0.95], [-11.2, -1.4, 1.35], [10.6, -1.8, 1.2],
+    [-8.2, -8.4, 0.85], [9.4, -8.1, 1.05], [-13.5, 3.2, 1.5], [13.2, 2.6, 1.4]
   ]) {
-    const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), dark ? rockDark : rockMat);
-    rock.position.set(x, s * 0.38, z);
-    rock.scale.set(1.15, 0.62, 0.95);
-    rock.rotation.y = x * 0.2;
-    rock.castShadow = true;
-    rock.receiveShadow = true;
-    scene.add(rock);
-    dressing.push(rock);
+    const outcrop = new THREE.Group();
+    for (let i = 0; i < 6; i++) {
+      const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(s * (0.42 - i * 0.03), 0), rockMats[i % 3]);
+      rock.scale.set(1.15, 0.62 + (i % 3) * 0.08, 0.9);
+      rock.position.set((i - 2.5) * s * 0.26, s * (0.18 + (i % 3) * 0.16), ((i % 2) - 0.5) * s * 0.28);
+      rock.rotation.set(i * 0.2, x * 0.12 + i * 0.4, (i % 2 ? 0.12 : -0.1));
+      rock.castShadow = true;
+      rock.receiveShadow = true;
+      outcrop.add(rock);
+    }
+    outcrop.position.set(x, 0, z);
+    scene.add(outcrop);
+    dressing.push(outcrop);
     solid(x, z, s * 0.7);
-    plantSceneryShadow(x, z, s * 0.85);
+    plantSceneryShadow(x, z, s * 0.9);
   }
   const pebbleMat = new THREE.MeshStandardMaterial({ color: 0x8a7358, roughness: 0.95 });
-  const pebbleDark = new THREE.MeshStandardMaterial({ color: 0x5c4a38, roughness: 0.96 });
-  for (const [x, z, s, dark] of [
-    [-1.1, -3.4, 0.09, 0], [1.6, -3.1, 0.07, 1], [-0.4, 0.8, 0.08, 1], [2.2, 0.4, 0.06, 0],
-    [-2.8, -1.6, 0.1, 0], [3.4, -1.8, 0.08, 1], [0.9, 2.4, 0.07, 0], [-3.2, 0.2, 0.09, 1],
-    [4.1, 0.6, 0.08, 0], [-4.4, -0.6, 0.07, 1], [1.1, -4.6, 0.1, 1], [-1.8, 3.1, 0.08, 0]
+  for (const [x, z, s] of [
+    [-1.1, -3.4, 0.09], [1.6, -3.1, 0.07], [-0.4, 0.8, 0.08], [2.2, 0.4, 0.06],
+    [-2.8, -1.6, 0.1], [3.4, -1.8, 0.08], [0.9, 2.4, 0.07], [-3.2, 0.2, 0.09]
   ]) {
-    const pebble = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), dark ? pebbleDark : pebbleMat);
-    pebble.position.set(x, s * 0.35, z);
-    pebble.scale.set(1.3, 0.45, 1.05);
-    pebble.rotation.y = x;
+    const pebble = new THREE.Mesh(new THREE.SphereGeometry(s, 7, 5), pebbleMat);
+    pebble.position.set(x, s * 0.28, z);
+    pebble.scale.set(1.35, 0.42, 1.1);
     pebble.receiveShadow = true;
     scene.add(pebble);
     dressing.push(pebble);
   }
   const scrubMat = new THREE.MeshStandardMaterial({ color: 0x6a6238, roughness: 0.9 });
+  const palmTrunk = new THREE.MeshStandardMaterial({ color: 0x6a4a2c, roughness: 0.88 });
+  const palmLeaf = new THREE.MeshStandardMaterial({ color: 0x4f6a38, roughness: 0.82, side: THREE.DoubleSide });
   for (const [x, z] of [[-7.2, 5.4], [7.6, 5.1], [-8.8, 0.6], [8.4, 0.2], [-3.4, -7.2], [4.2, -7.4], [-10.4, -5.2], [11.1, -4.6]]) {
     const tuft = new THREE.Group();
-    for (let i = 0; i < 5; i++) {
-      const blade = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.42 + (i % 3) * 0.08, 4), scrubMat);
-      blade.position.set((i - 2) * 0.08, 0.2, ((i % 2) - 0.5) * 0.1);
-      blade.rotation.z = (i - 2) * 0.12;
+    for (let i = 0; i < 6; i++) {
+      const blade = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.38 + (i % 3) * 0.08, 4), scrubMat);
+      blade.position.set((i - 2.5) * 0.07, 0.18, ((i % 2) - 0.5) * 0.08);
+      blade.rotation.z = (i - 2.5) * 0.14;
       tuft.add(blade);
     }
     tuft.position.set(x, 0, z);
     scene.add(tuft);
     dressing.push(tuft);
   }
-  const rugMat = new THREE.MeshStandardMaterial({ color: 0x7a3a32, roughness: 0.88 });
-  const rugTrim = new THREE.MeshStandardMaterial({ color: 0xc4a46a, roughness: 0.8 });
-  for (const [x, z, yaw] of [[-3.3, -3.6, 0.3], [3.5, -3.4, -0.25]]) {
-    const rug = new THREE.Mesh(new THREE.CircleGeometry(0.85, 18), rugMat);
+  for (const [x, z, h] of [[-12.4, 7.8, 3.4], [16.4, 4.2, 3.1], [-14.2, -6.8, 2.8], [16.8, -5.2, 3.0], [-9.6, 9.4, 2.6], [16.2, 13.4, 2.7], [-4.8, -8.8, 2.9], [5.2, -9.1, 3.0]]) {
+    const palm = makePalm(THREE, palmTrunk, palmLeaf, h);
+    palm.position.set(x, 0, z);
+    scene.add(palm);
+    dressing.push(palm);
+    solid(x, z, 0.35);
+    plantSceneryShadow(x, z, 0.7);
+  }
+  for (const [x, z] of [[-5.6, -4.8], [5.8, -4.6], [-4.6, -2.2], [4.8, -1.6], [-1.6, 2.8], [2.1, 3.1], [-5.2, 0.4], [5.4, 0.8], [6.4, -3.2], [-3.6, 3.6]]) {
+    const tuft = new THREE.Group();
+    for (let i = 0; i < 7; i++) {
+      const blade = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.42 + (i % 3) * 0.1, 4), scrubMat);
+      blade.position.set((i - 3) * 0.06, 0.2, ((i % 2) - 0.5) * 0.07);
+      blade.rotation.z = (i - 3) * 0.16;
+      tuft.add(blade);
+    }
+    tuft.position.set(x, 0, z);
+    scene.add(tuft);
+    dressing.push(tuft);
+  }
+  const rugs = [
+    [-3.3, -3.6, 0.3, "#7a342c", "#d4b06a"],
+    [3.5, -3.4, -0.25, "#6a3a28", "#c8a45e"]
+  ];
+  for (const [x, z, yaw, a, b] of rugs) {
+    const rug = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.7, 1.05),
+      new THREE.MeshStandardMaterial({ map: rugTexture(THREE, a, b), roughness: 0.9 })
+    );
     rug.rotation.x = -Math.PI / 2;
     rug.rotation.z = yaw;
-    rug.position.set(x, 0.025, z);
+    rug.position.set(x, 0.02, z);
     rug.receiveShadow = true;
     scene.add(rug);
     dressing.push(rug);
-    const trim = new THREE.Mesh(new THREE.RingGeometry(0.72, 0.85, 18), rugTrim);
-    trim.rotation.x = -Math.PI / 2;
-    trim.position.set(x, 0.03, z);
-    scene.add(trim);
-    dressing.push(trim);
   }
   const clay = new THREE.MeshStandardMaterial({ color: 0x8a5436, roughness: 0.72 });
   const clayDark = new THREE.MeshStandardMaterial({ color: 0x5c3824, roughness: 0.78 });
@@ -212,72 +239,299 @@ function dressCamp(THREE, scene, solid, plantSceneryShadow) {
   return dressing;
 }
 
-function stakeTents(THREE, scene, tents) {
-  const ropeMat = new THREE.MeshStandardMaterial({ color: 0xcbb892, roughness: 0.8 });
-  const stakeMat = new THREE.MeshStandardMaterial({ color: 0x4a301c, roughness: 0.9 });
-  const extras = [];
-  for (const tent of tents) {
-    for (const side of [-1, 1]) {
-      const stake = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.28, 5), stakeMat);
-      const sx = tent.position.x + Math.cos(tent.rotation.y) * side * 1.7;
-      const sz = tent.position.z - Math.sin(tent.rotation.y) * side * 1.7;
-      stake.position.set(sx, 0.12, sz);
-      scene.add(stake);
-      extras.push(stake);
-      const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.55, 4), ropeMat);
-      rope.position.set((tent.position.x + sx) / 2, 0.72, (tent.position.z + sz) / 2);
-      rope.lookAt(sx, 0.08, sz);
-      rope.rotateX(Math.PI / 2);
-      scene.add(rope);
-      extras.push(rope);
-    }
-    const spill = new THREE.PointLight(0xffc078, 3.2, 5.5, 2);
-    spill.position.set(tent.position.x, 1.1, tent.position.z);
-    scene.add(spill);
-    extras.push(spill);
+function makePavilion(THREE, cloth, trim) {
+  const g = new THREE.Group();
+  const clothMat = new THREE.MeshStandardMaterial({ color: cloth, roughness: 0.9, side: THREE.DoubleSide });
+  const trimMat = new THREE.MeshStandardMaterial({ color: trim, roughness: 0.78, side: THREE.DoubleSide });
+  const poleMat = new THREE.MeshStandardMaterial({ color: 0x5a3a22, roughness: 0.86 });
+  const ropeMat = new THREE.MeshStandardMaterial({ color: 0xd8c49a, roughness: 0.74 });
+  const roofL = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.07, 2.95), clothMat);
+  roofL.position.set(-0.62, 1.78, 0);
+  roofL.rotation.z = 0.72;
+  roofL.castShadow = true;
+  g.add(roofL);
+  const roofR = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.07, 2.95), clothMat);
+  roofR.position.set(0.62, 1.78, 0);
+  roofR.rotation.z = -0.72;
+  roofR.castShadow = true;
+  g.add(roofR);
+  const eaveL = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.05, 0.16), trimMat);
+  eaveL.position.set(-0.7, 1.22, 1.42);
+  eaveL.rotation.z = 0.72;
+  g.add(eaveL);
+  const eaveR = eaveL.clone();
+  eaveR.position.x = 0.7;
+  eaveR.rotation.z = -0.72;
+  g.add(eaveR);
+  const valance = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.22, 0.05), trimMat);
+  valance.position.set(0, 1.28, 1.46);
+  g.add(valance);
+  const interior = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.05, 1.15),
+    new THREE.MeshStandardMaterial({ color: 0x2a1810, roughness: 1, emissive: 0x8a4a1c, emissiveIntensity: 0.7 })
+  );
+  interior.position.set(0, 0.68, 1.2);
+  g.add(interior);
+  const doorwayGlow = new THREE.Mesh(
+    new THREE.SphereGeometry(0.13, 8, 6),
+    new THREE.MeshBasicMaterial({ color: 0xffc878 })
+  );
+  doorwayGlow.position.set(0, 0.92, 1.28);
+  g.add(doorwayGlow);
+  const wallL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.22, 2.45), clothMat);
+  wallL.position.set(-1.22, 0.64, 0);
+  wallL.castShadow = true;
+  g.add(wallL);
+  const wallR = wallL.clone();
+  wallR.position.x = 1.22;
+  g.add(wallR);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.22, 0.06), clothMat);
+  back.position.set(0, 0.64, -1.28);
+  g.add(back);
+  const flapL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.18, 0.7), trimMat);
+  flapL.position.set(-0.52, 0.64, 1.34);
+  flapL.rotation.y = 0.62;
+  g.add(flapL);
+  const flapR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.18, 0.7), trimMat);
+  flapR.position.set(0.52, 0.64, 1.34);
+  flapR.rotation.y = -0.62;
+  g.add(flapR);
+  const ridge = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 3.15, 7), poleMat);
+  ridge.rotation.x = Math.PI / 2;
+  ridge.position.y = 2.38;
+  ridge.castShadow = true;
+  g.add(ridge);
+  const band = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.08, 0.06), trimMat);
+  band.position.set(0, 1.16, 1.3);
+  g.add(band);
+  for (const [x, z, h] of [[0, 1.22, 2.42], [0, -1.22, 2.42], [-1.22, 1.22, 1.28], [1.22, 1.22, 1.28], [-1.22, -1.22, 1.22], [1.22, -1.22, 1.22]]) {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.052, h, 7), poleMat);
+    pole.position.set(x, h / 2, z);
+    pole.castShadow = true;
+    g.add(pole);
   }
-  return extras;
+  for (const [x, z] of [[-1.95, 1.82], [1.95, 1.82], [-1.95, -1.78], [1.95, -1.78]]) {
+    const stake = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.038, 0.38, 6), poleMat);
+    stake.position.set(x, 0.14, z);
+    stake.rotation.z = x > 0 ? -0.18 : 0.18;
+    g.add(stake);
+    const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 1.72, 5), ropeMat);
+    rope.position.set((x + Math.sign(x) * 1.22) * 0.5, 0.78, (z + Math.sign(z) * 1.22) * 0.5);
+    rope.lookAt(new THREE.Vector3(x, 0.08, z));
+    rope.rotateX(Math.PI / 2);
+    g.add(rope);
+  }
+  const lantern = new THREE.PointLight(0xffc078, 4.2, 6.2, 2);
+  lantern.position.set(0, 1.2, 0.15);
+  g.add(lantern);
+  const glow = new THREE.Mesh(
+    new THREE.SphereGeometry(0.11, 8, 6),
+    new THREE.MeshBasicMaterial({ color: 0xffd090 })
+  );
+  glow.position.set(0, 1.08, 0.2);
+  g.add(glow);
+  return g;
 }
 
-function emberFire(THREE, fire, haloMap) {
+function makePalm(THREE, trunkMat, leafMat, h) {
+  const palm = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.16, h, 8), trunkMat);
+  trunk.position.y = h / 2;
+  trunk.rotation.z = 0.06;
+  trunk.castShadow = true;
+  palm.add(trunk);
+  for (let i = 0; i < 8; i++) {
+    const yaw = (i / 8) * Math.PI * 2;
+    for (const twist of [0, Math.PI / 2]) {
+      const frond = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 1.55), leafMat);
+      frond.position.set(Math.sin(yaw) * 0.28, h - 0.02, Math.cos(yaw) * 0.28);
+      frond.rotation.y = yaw + twist;
+      frond.rotation.x = 0.95;
+      frond.castShadow = true;
+      palm.add(frond);
+    }
+  }
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), leafMat);
+  crown.position.y = h + 0.02;
+  palm.add(crown);
+  return palm;
+}
+
+function brickTexture(THREE, base, mortar) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 256;
+  const g = canvas.getContext("2d");
+  g.fillStyle = base;
+  g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = mortar;
+  g.lineWidth = 4;
+  for (let y = 0; y <= 256; y += 32) {
+    g.beginPath();
+    g.moveTo(0, y);
+    g.lineTo(256, y);
+    g.stroke();
+    const off = ((y / 32) % 2) * 28;
+    for (let x = off; x < 256; x += 56) {
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x, y + 32);
+      g.stroke();
+    }
+  }
+  const tex = canvasTex(THREE, canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2.4, 1.2);
+  return tex;
+}
+
+function makeStoneFire(THREE, x, z, haloMap) {
+  const fire = new THREE.Group();
+  fire.position.set(x, 0, z);
+  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x6a5a4c, roughness: 0.95 });
+  const stoneDark = new THREE.MeshStandardMaterial({ color: 0x4a3e34, roughness: 0.96 });
+  const logMat = new THREE.MeshStandardMaterial({ color: 0x1a120e, roughness: 0.94 });
+  const emberMat = new THREE.MeshStandardMaterial({ color: 0xff6a22, emissive: 0xff4a10, emissiveIntensity: 0.85, roughness: 0.7 });
+  const stoneSpec = [
+    [0.46, 0.04, 0.14, 0.1], [-0.38, 0.18, 0.12, 0.16], [0.12, 0.44, 0.16, 0.11],
+    [-0.2, -0.42, 0.13, 0.15], [0.4, -0.28, 0.11, 0.12], [-0.46, -0.08, 0.15, 0.1],
+    [0.22, -0.46, 0.1, 0.14], [-0.08, 0.4, 0.12, 0.09]
+  ];
+  for (let i = 0; i < stoneSpec.length; i++) {
+    const [sx, sz, sw, sd] = stoneSpec[i];
+    const stone = new THREE.Mesh(new THREE.DodecahedronGeometry(0.18, 0), i % 2 ? stoneDark : stoneMat);
+    stone.scale.set(sw / 0.09, 0.78, sd / 0.09);
+    stone.position.set(sx * 1.2, 0.12, sz * 1.2);
+    stone.rotation.y = i * 0.7;
+    stone.castShadow = true;
+    fire.add(stone);
+  }
+  for (const [yaw, y, len] of [[0.35, 0.1, 0.42], [-0.85, 0.12, 0.38], [1.55, 0.09, 0.36], [2.4, 0.11, 0.34]]) {
+    const log = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.058, len, 6), logMat);
+    log.rotation.z = Math.PI / 2;
+    log.rotation.y = yaw;
+    log.position.y = y;
+    log.castShadow = true;
+    fire.add(log);
+  }
+  const ember = new THREE.Mesh(new THREE.CircleGeometry(0.2, 10), emberMat);
+  ember.rotation.x = -Math.PI / 2;
+  ember.position.y = 0.045;
+  fire.add(ember);
   const flames = [];
-  fire.userData.fire.outer.visible = false;
-  fire.userData.fire.inner.visible = false;
-  for (const [y, s, color] of [[0.38, 0.95, 0xff6a1e], [0.62, 0.72, 0xff9a32], [0.88, 0.5, 0xffd078], [1.12, 0.32, 0xfff3c8]]) {
+  for (const [y, s, color] of [[0.42, 0.52, 0xff6a1e], [0.72, 0.38, 0xff9a32], [1.02, 0.26, 0xffd078], [1.28, 0.16, 0xfff3c8]]) {
     const wisp = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: haloMap, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.9
+      map: haloMap, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.92
     }));
     wisp.position.y = y;
-    wisp.scale.set(s, s * 1.55, 1);
+    wisp.scale.set(s * 0.78, s * 1.85, 1);
     fire.add(wisp);
     flames.push(wisp);
   }
+  const light = new THREE.PointLight(0xff9a42, 10, 9, 1.7);
+  light.position.y = 0.7;
+  fire.add(light);
   fire.userData.embers = flames;
-  return flames;
+  fire.userData.light = light;
+  return fire;
 }
 
 function desertHills(THREE, scene) {
   const hills = [];
-  const mat = new THREE.MeshStandardMaterial({ color: 0x8a6a52, roughness: 1, emissive: 0x3a2a20, emissiveIntensity: 0.35 });
-  const far = new THREE.MeshStandardMaterial({ color: 0x6a584c, roughness: 1, emissive: 0x2a2420, emissiveIntensity: 0.28 });
-  const near = new THREE.MeshStandardMaterial({ color: 0x7a5c46, roughness: 1, emissive: 0x34261c, emissiveIntensity: 0.3 });
+  const mat = new THREE.MeshStandardMaterial({ color: 0x9a7458, roughness: 1, emissive: 0x4a3224, emissiveIntensity: 0.28 });
+  const far = new THREE.MeshStandardMaterial({ color: 0x7a624e, roughness: 1, emissive: 0x3a2c24, emissiveIntensity: 0.22 });
+  const near = new THREE.MeshStandardMaterial({ color: 0x8a684c, roughness: 1, emissive: 0x3e2c20, emissiveIntensity: 0.24 });
   for (const [x, z, sx, sy, kind] of [
-    [-10, -13.5, 6.2, 2.6, 2], [0.4, -14.8, 7.4, 3.1, 2], [9.2, -13.2, 5.6, 2.4, 2],
-    [-16, -20, 9, 3.2, 0], [2, -24, 12, 4.1, 1], [18, -19, 8, 2.8, 0]
+    [-14, -24, 6.8, 1.55, 2], [1.4, -25.2, 7.6, 1.7, 2], [13.2, -23.6, 6.2, 1.45, 2],
+    [-18, -31, 8.5, 2.2, 0], [2, -33, 11, 2.6, 1], [20, -30, 8, 2.0, 0]
   ]) {
-    const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), kind === 1 ? far : kind === 2 ? near : mat);
+    const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), kind === 1 ? far : kind === 2 ? near : mat);
     hill.scale.set(sx, sy, sx * 0.7);
-    hill.position.set(x, sy * 0.22, z);
+    hill.position.set(x, sy * 0.18, z);
     scene.add(hill);
     hills.push(hill);
   }
   return hills;
 }
 
+function makeBabel(THREE) {
+  const babel = new THREE.Group();
+  babel.position.set(12.2, 0, 10.6);
+  const mud = new THREE.MeshStandardMaterial({ map: brickTexture(THREE, "#c4784a", "rgba(92, 48, 28, 0.55)"), roughness: 0.9 });
+  const sand = new THREE.MeshStandardMaterial({ map: brickTexture(THREE, "#d4a06a", "rgba(120, 72, 40, 0.5)"), roughness: 0.88 });
+  const trim = new THREE.MeshStandardMaterial({ color: 0xa05a38, roughness: 0.92 });
+  for (let tier = 0; tier < 5; tier++) {
+    const sz = 5.6 - tier * 0.82;
+    const h = 1.15;
+    const blk = new THREE.Mesh(new THREE.BoxGeometry(sz, h, sz), tier % 2 ? sand : mud);
+    blk.position.y = tier * h + h / 2;
+    blk.castShadow = true;
+    blk.receiveShadow = true;
+    babel.add(blk);
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(sz + 0.22, 0.14, sz + 0.22), trim);
+    lip.position.y = tier * h + h;
+    babel.add(lip);
+    if (tier < 4) {
+      const slit = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.42, 0.08), trim);
+      slit.position.set(0, tier * h + 0.62, sz / 2 + 0.02);
+      babel.add(slit);
+    }
+  }
+  for (let step = 0; step < 12; step++) {
+    const stair = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.2, 0.58), sand);
+    stair.position.set(0, 0.1 + step * 0.42, -3.35 + step * 0.26);
+    stair.castShadow = true;
+    babel.add(stair);
+  }
+  const crown = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.55, 1.5), sand);
+  crown.position.y = 5 * 1.15 + 0.28;
+  crown.castShadow = true;
+  babel.add(crown);
+  for (const [x, z] of [[-2.5, -2.5], [2.5, -2.5], [-2.5, 2.5], [2.5, 2.5]]) {
+    const buttress = new THREE.Mesh(new THREE.BoxGeometry(0.42, 2.4, 0.42), trim);
+    buttress.position.set(x, 1.2, z);
+    buttress.castShadow = true;
+    babel.add(buttress);
+  }
+  return babel;
+}
+
+function makeOffering(THREE) {
+  const g = new THREE.Group();
+  const wood = new THREE.MeshStandardMaterial({ color: 0x6a4528, roughness: 0.84 });
+  const bread = new THREE.MeshStandardMaterial({ color: 0xd8b06a, roughness: 0.78 });
+  const gold = new THREE.MeshStandardMaterial({ color: 0xe0b84a, roughness: 0.32, metalness: 0.55, emissive: 0x8a6418, emissiveIntensity: 0.18 });
+  const table = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.08, 0.62), wood);
+  table.position.y = 0.42;
+  table.castShadow = true;
+  g.add(table);
+  for (const x of [-0.46, 0.46]) {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.4, 0.08), wood);
+    leg.position.set(x, 0.2, 0);
+    g.add(leg);
+  }
+  for (const [x, z] of [[-0.28, 0.08], [-0.08, -0.1], [0.12, 0.06]]) {
+    const loaf = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6), bread);
+    loaf.scale.set(1.25, 0.55, 0.85);
+    loaf.position.set(x, 0.52, z);
+    g.add(loaf);
+  }
+  const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.055, 0.16, 10), gold);
+  cup.position.set(0.34, 0.54, 0.02);
+  g.add(cup);
+  const pitcher = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.22, 10), gold);
+  pitcher.position.set(0.42, 0.57, -0.14);
+  g.add(pitcher);
+  g.scale.setScalar(1.45);
+  g.visible = false;
+  return g;
+}
+
 function contactBlob(THREE, map, r) {
   const mesh = new THREE.Mesh(
     new THREE.CircleGeometry(r, 18),
-    new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, opacity: 0.92 })
+    new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, opacity: 0.4 })
   );
   mesh.rotation.x = -Math.PI / 2;
   mesh.position.y = 0.03;
@@ -312,8 +566,8 @@ function makeTorch(THREE, haloMap) {
   core.position.y = 1.92;
   core.scale.set(0.22, 0.38, 1);
   g.add(core);
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloMap, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-  halo.scale.set(1.4, 1.4, 1);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloMap, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.55 }));
+  halo.scale.set(0.72, 0.72, 1);
   halo.position.y = 1.82;
   g.add(halo);
   const light = new THREE.PointLight(0xff9a42, 8, 11, 1.8);
@@ -333,9 +587,9 @@ export function buildCamp(THREE, scene) {
   scene.add(ground);
 
   const skyDome = addSkyDome(THREE, scene, {
-    top: "#070b16",
-    mid: "#152038",
-    horizon: "#3a2a22",
+    top: "#1a2438",
+    mid: "#6a4a48",
+    horizon: "#c48458",
     moonColor: 0xf4e8c8,
     moonX: -24,
     moonY: 32,
@@ -353,47 +607,24 @@ export function buildCamp(THREE, scene) {
     return blob;
   }
   function plantSceneryShadow(x, z, r) {
-    const blob = plantShadow(x, z, r);
+    const blob = plantShadow(x, z, Math.min(r, 0.28));
+    blob.material.opacity = 0.12;
     sceneryBlobs.push(blob);
     return blob;
   }
 
   const tents = [];
   const tentSpecs = [
-    [-4.9, 3.8, 0.4, "#925734", "#d9b47a"],
-    [5.1, 3.4, -0.5, "#6b4735", "#c8a16b"],
-    [-6.4, -4.6, 1.1, "#4e5c78", "#d8c08c"],
-    [6.5, -4.8, 0.3, "#8a4834", "#dec08e"]
+    [-5.8, 4.6, 0.4 + Math.PI, "#925734", "#d9b47a"],
+    [6.0, 4.2, -0.5 + Math.PI, "#6b4735", "#c8a16b"],
+    [-7.2, -5.4, 1.1 + Math.PI, "#4e5c78", "#d8c08c"],
+    [12.6, -9.4, 0.3 + Math.PI, "#8a4834", "#dec08e"]
   ];
   for (const [tx, tz, rot, c1, c2] of tentSpecs) {
-    const tg = makeBedouinTent(THREE, c1, c2);
+    const tg = makePavilion(THREE, c1, c2);
     tg.position.set(tx, 0, tz);
     tg.rotation.y = rot;
-    const weave = document.createElement("canvas");
-    weave.width = weave.height = 128;
-    const wg = weave.getContext("2d");
-    wg.fillStyle = c1;
-    wg.fillRect(0, 0, 128, 128);
-    for (let y = 0; y < 128; y += 3) {
-      wg.fillStyle = y % 6 === 0 ? "rgba(255, 230, 190, 0.16)" : "rgba(40, 22, 12, 0.14)";
-      wg.fillRect(0, y, 128, 1);
-    }
-    for (let x = 0; x < 128; x += 4) {
-      wg.fillStyle = "rgba(30, 16, 8, 0.1)";
-      wg.fillRect(x, 0, 1, 128);
-    }
-    const weaveTex = new THREE.CanvasTexture(weave);
-    weaveTex.colorSpace = THREE.SRGBColorSpace;
-    weaveTex.wrapS = THREE.RepeatWrapping;
-    weaveTex.wrapT = THREE.RepeatWrapping;
-    tg.traverse((obj) => {
-      if (!obj.isMesh || !obj.material || !obj.material.map) return;
-      obj.castShadow = true;
-      obj.receiveShadow = true;
-      obj.material.map = weaveTex;
-      obj.material.roughness = 0.96;
-      obj.material.needsUpdate = true;
-    });
+    tg.scale.setScalar(1.16);
     scene.add(tg);
     tents.push(tg);
     solid(tx, tz, 1.25);
@@ -402,9 +633,8 @@ export function buildCamp(THREE, scene) {
 
   const campfires = [];
   const haloMap = paintGlowHalo(THREE);
-  for (const [fx, fz] of [[-1.6, 0.3], [-3.6, 1.8], [3.7, 1.6]]) {
-    const cf = makeCampfire(THREE, fx, fz);
-    emberFire(THREE, cf, haloMap);
+  for (const [fx, fz] of [[-3.8, 1.4], [-2.2, 2.8], [3.9, 1.8]]) {
+    const cf = makeStoneFire(THREE, fx, fz, haloMap);
     scene.add(cf);
     campfires.push(cf);
     solid(fx, fz, 0.55);
@@ -413,8 +643,8 @@ export function buildCamp(THREE, scene) {
 
   const houses = [];
   for (const [hx, hz, hw, hh, hd, col, yaw] of [
-    [-14.2, 11.6, 4.4, 3.8, 3.8, 0x7a654f, 0.5],
-    [14.0, 11.2, 4.2, 3.6, 3.6, 0x705b46, -0.45]
+    [-17.4, 13.2, 4.4, 3.8, 3.8, 0x7a654f, 0.5],
+    [18.2, 13.6, 4.2, 3.6, 3.6, 0x705b46, -0.45]
   ]) {
     const sh = makeStoneHouse(THREE, hw, hh, hd, { color: col, trim: 0x4d3c2e });
     sh.position.set(hx, 0, hz);
@@ -425,7 +655,7 @@ export function buildCamp(THREE, scene) {
   }
 
   const torches = [];
-  for (const [tx, tz] of [[-2.8, -0.8], [3.1, -0.6], [-5.4, 1.6], [5.5, 1.4]]) {
+  for (const [tx, tz] of [[-4.4, 0.6], [3.6, 0.8], [-5.4, 1.6], [5.5, 1.4]]) {
     const torch = makeTorch(THREE, haloMap);
     torch.position.set(tx, 0, tz);
     scene.add(torch);
@@ -434,38 +664,54 @@ export function buildCamp(THREE, scene) {
     plantSceneryShadow(tx, tz, 0.28);
   }
 
-  const babel = new THREE.Group();
-  babel.position.set(12.2, 0, 10.6);
-  const bStone = new THREE.MeshStandardMaterial({ color: 0x8a7052, roughness: 0.9 });
-  const bTrim = new THREE.MeshStandardMaterial({ color: 0x624d38, roughness: 0.92 });
-  for (let tier = 0; tier < 4; tier++) {
-    const sz = 4.4 - tier * 0.92;
-    const h = 1.45;
-    const blk = new THREE.Mesh(new THREE.BoxGeometry(sz, h, sz), tier % 2 ? bTrim : bStone);
-    blk.position.y = tier * h + h / 2;
-    blk.castShadow = true;
-    babel.add(blk);
-  }
+  const babel = makeBabel(THREE);
   const babelBeam = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.45, 1.85, 18, 14, 1, true),
-    new THREE.MeshBasicMaterial({ color: 0xffdf96, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false })
+    new THREE.CylinderGeometry(0.2, 0.2, 0.2, 6),
+    new THREE.MeshBasicMaterial({ color: 0xffdf96, transparent: true, opacity: 0, depthWrite: false })
   );
-  babelBeam.position.y = 14;
   babelBeam.visible = false;
   babel.add(babelBeam);
   scene.add(babel);
 
   const dressing = dressCamp(THREE, scene, solid, plantSceneryShadow);
-  const tentGear = stakeTents(THREE, scene, tents);
+  const tentGear = [];
   const hills = desertHills(THREE, scene);
+  const offering = makeOffering(THREE);
+  offering.position.set(0.05, 0, -1.58);
+  scene.add(offering);
 
-  const hemi = new THREE.HemisphereLight(0x8aa0c8, 0x3a2a20, 0.78);
+  const victorySet = [];
+  const victoryTent = makePavilion(THREE, "#8a4a32", "#e0c088");
+  victoryTent.position.set(0.1, 0, 4.55);
+  victoryTent.rotation.y = Math.PI;
+  victoryTent.scale.setScalar(1.05);
+  scene.add(victoryTent);
+  victorySet.push(victoryTent);
+  const palmTrunk = new THREE.MeshStandardMaterial({ color: 0x6a4a2c, roughness: 0.88 });
+  const palmLeaf = new THREE.MeshStandardMaterial({ color: 0x3f6a34, roughness: 0.82, side: THREE.DoubleSide });
+  for (const [x, z, h] of [[-2.7, 3.5, 3.2], [2.9, 3.7, 3.0]]) {
+    const palm = makePalm(THREE, palmTrunk, palmLeaf, h);
+    palm.position.set(x, 0, z);
+    scene.add(palm);
+    victorySet.push(palm);
+  }
+  const victoryHill = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 16, 12),
+    new THREE.MeshStandardMaterial({ color: 0xc49262, roughness: 1, emissive: 0x6a4428, emissiveIntensity: 0.2 })
+  );
+  victoryHill.scale.set(9, 2.2, 5);
+  victoryHill.position.set(0.4, 0.4, 11.5);
+  scene.add(victoryHill);
+  victorySet.push(victoryHill);
+  for (const obj of victorySet) obj.visible = false;
+
+  const hemi = new THREE.HemisphereLight(0xc8b090, 0x4a3424, 0.86);
   scene.add(hemi);
-  scene.add(new THREE.AmbientLight(0x2a2430, 0.28));
-  const fill = new THREE.DirectionalLight(0xffc898, 0.38);
+  scene.add(new THREE.AmbientLight(0x3a2c28, 0.32));
+  const fill = new THREE.DirectionalLight(0xffc898, 0.42);
   fill.position.set(3, 9, 7);
   scene.add(fill);
-  const campGlow = new THREE.PointLight(0xffb060, 22, 18, 1.6);
+  const campGlow = new THREE.PointLight(0xffb060, 18, 18, 1.6);
   campGlow.position.set(0, 2.4, 0.4);
   scene.add(campGlow);
   const moon = new THREE.DirectionalLight(0xc8d4ee, 1.08);
@@ -484,14 +730,18 @@ export function buildCamp(THREE, scene) {
   scene.add(moon);
   scene.add(moon.target);
 
+  function showCamp(on) {
+    for (const obj of [...tents, ...campfires, ...houses, ...torches, ...sceneryBlobs, ...dressing, ...tentGear]) obj.visible = on;
+  }
+
   function tick(t, fxSys) {
     for (const cf of campfires) {
-      stepCampfire(cf, t, fxSys);
       const flick = Math.sin(t * 12 + cf.position.x) * 0.12;
       for (const wisp of cf.userData.embers || []) {
         wisp.material.opacity = 0.62 + flick;
         wisp.scale.y = wisp.scale.x * (1.25 + flick);
       }
+      if (cf.userData.light) cf.userData.light.intensity = 9.2 + flick * 4;
     }
     for (const torch of torches) {
       const flick = Math.sin(t * 11 + torch.userData.torch.phase) * 0.18;
@@ -503,11 +753,14 @@ export function buildCamp(THREE, scene) {
   }
 
   function setNight() {
-    skyDome.setMood("#0b1220", "#1c2a40", "#4a3428", 0.85);
-    hemi.intensity = 0.72;
-    moon.intensity = 1.02;
+    skyDome.setMood("#243656", "#c47858", "#f0b070", 0.18);
+    hemi.intensity = 1.02;
+    moon.intensity = 1.05;
     babel.visible = true;
-    for (const obj of [...tents, ...campfires, ...houses, ...torches, ...sceneryBlobs, ...dressing, ...tentGear, ...hills]) obj.visible = true;
+    offering.visible = false;
+    showCamp(true);
+    for (const hill of hills) hill.visible = true;
+    for (const obj of victorySet) obj.visible = false;
   }
 
   function setFight() {
@@ -516,18 +769,22 @@ export function buildCamp(THREE, scene) {
     moon.intensity = 1.02;
     babel.visible = false;
     babelBeam.visible = false;
-    for (const obj of [...tents, ...campfires, ...houses, ...torches, ...sceneryBlobs, ...dressing, ...tentGear]) obj.visible = true;
+    offering.visible = false;
+    showCamp(true);
     for (const hill of hills) hill.visible = false;
+    for (const obj of victorySet) obj.visible = false;
   }
 
   function setVictory() {
-    skyDome.setMood("#243656", "#8a6a52", "#e0b070", 0.08);
-    hemi.intensity = 1.05;
-    moon.intensity = 1.15;
+    skyDome.setMood("#4e78b0", "#f0c078", "#ffe0a0", 0.02);
+    hemi.intensity = 1.12;
+    moon.intensity = 1.2;
     babel.visible = false;
     babelBeam.visible = false;
-    for (const obj of [...tents, ...campfires, ...houses, ...torches, ...sceneryBlobs, ...dressing, ...tentGear]) obj.visible = false;
+    offering.visible = true;
+    showCamp(true);
     for (const hill of hills) hill.visible = true;
+    for (const obj of victorySet) obj.visible = true;
   }
 
   return {
@@ -539,6 +796,7 @@ export function buildCamp(THREE, scene) {
     torches,
     babel,
     babelBeam,
+    offering,
     hemi,
     moon,
     solids,
