@@ -24,11 +24,11 @@ export function hammerStruck(prev, t) {
 
 const POSES = {
   hammer(lift) {
-    const hand = lerp(-0.96, 1.5, lift);
+    const hand = lerp(-0.96, 0.85, lift);
     return {
-      wrist: [PLANE_X, lerp(1.124, 1.5, lift), lerp(0.29, 0.06, lift) + 0.12 * Math.sin(Math.PI * lift)],
+      wrist: [PLANE_X, lerp(1.124, 1.3, lift), lerp(0.29, 0.2, lift) + 0.05 * Math.sin(Math.PI * lift)],
       hand,
-      handle: hand + lerp(0.75, 1.05, lift),
+      handle: hand + lerp(0.75, 0.95, lift),
       pole: [-1, -0.5, -0.3],
       lean: 0.08 + 0.12 * (1 - lift)
     };
