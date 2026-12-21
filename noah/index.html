@@ -168,6 +168,7 @@ import {
   resolveBodies, pushBox, pushCircle, steer, sinkDead, aimRig, mixKeys, moveRig
 } from "../stage.js";
 import { createYard, SUN_DIR } from "./yard.js";
+import { createHammerArm, hammerStruck } from "./hammer.js";
 
 const LEVEL = Object.assign({}, LEVEL_DEFAULTS, { arrowTargets: ["noah", "ark"], swordRange: SWORD_REACH, swordCone: SWORD_CONE, meleeWeapons: [{ kind: "sword", reach: 2.1 }, { kind: "spear", reach: 2.3 }, { kind: "club", reach: 1.9 }], cameraBack: 11.2, cameraHeight: 13.6, cameraLookAhead: 2.4, fogDensity: 0.016, cameraFar: 260 });
 
@@ -294,7 +295,22 @@ noah.rotation.y = Math.PI;
 const noahBody = [...noah.children];
 const noahSkin = mountEnemy(THREE, "noah_v3_1_sculpted");
 noah.add(noahSkin.model);
-noahSkin.loaded.then(() => { for (const part of noahBody) part.visible = !noahSkin.ready; });
+let noahArm = null;
+noahSkin.loaded.then(() => {
+  for (const part of noahBody) part.visible = !noahSkin.ready;
+  if (noahSkin.ready) noahArm = createHammerArm(THREE, noahSkin.model);
+});
+let hammerClock = 0;
+const chipAt = new THREE.Vector3();
+function workMallet(mode, t, dt) {
+  if (!noahArm) return;
+  noahArm.pose(mode, t, dt);
+  if (mode === "hammer" && hammerStruck(hammerClock, t)) {
+    noahArm.strikePoint(chipAt);
+    fxSys.burst(chipAt.x, chipAt.y, chipAt.z, 0xe2bd84, 5, 1.7, -7);
+  }
+  hammerClock = t;
+}
 const noahStart = new THREE.Vector3(0.1, 0, 0.55);
 const noahWalkAt = 0.8;
 const noahTurnTime = 0.6;
@@ -344,6 +360,7 @@ const YARD = [
   { kind: "barrels", x: 6.1, z: -0.9, r: 0.72 },
   { kind: "lumber", x: -7.0, z: -0.7, w: 2.6, d: 0.9, box: [1.4, 0.48] },
   { kind: "sawhorses", x: -4.0, z: -2.8, w: 1.6, box: [0.96, 0.4] },
+  { kind: "bench", x: 2.0, z: 0.15, yaw: Math.PI / 2, w: 0.9, d: 0.45, box: [0.47, 0.24] },
   { kind: "bench", x: 7.2, z: -4.0, w: 1.6, d: 0.6, box: [0.82, 0.32] },
   { kind: "bench", x: -7.2, z: -4.4, yaw: Math.PI, w: 1.6, d: 0.6, box: [0.82, 0.32] },
   { kind: "rope", x: -9.6, z: 0.6, r: 0.3 },
@@ -1094,7 +1111,6 @@ function idleWorld(dt, now) {
   const t = params.get("shot") === "1" && params.get("ph") != null ? Number(params.get("ph")) : now * 0.001;
   hammer.rotation.z = -0.5 + Math.sin(t * 7) * (noahScare > 0.2 ? 0.15 : 0.85);
   noahScare = Math.max(0, noahScare - dt * 1.6);
-  noah.position.z = noahHome.z - noahScare * 0.28;
   noah.rotation.z = noahSkin.ready ? 0 : noahScare * 0.15;
   yard.tick(t);
   aimSun(knightPos.x, knightPos.z + 2);
@@ -1118,6 +1134,7 @@ function idleWorld(dt, now) {
     noahSkin.play("idle");
     if (noahScare > 0.2) noahSkin.play("hit");
     noahSkin.tick(dt);
+    workMallet(noahScare > 0.2 ? "carry" : "hammer", t, dt);
   } else stepPerson(noah, t, 0.4);
   if (archer.userData.actor) {
     bow.visible = !archerSkin.ready;
@@ -1605,6 +1622,8 @@ function stepNoahStory(t, victory, dt) {
     } else noahSkin.play("idle");
   }
   noahSkin.tick(dt);
+  const atBench = !victory && t >= walkEnd + noahTurnTime && (beat === "idle" || (beat === "stand" && t >= 16.3));
+  workMallet(beat === "pray" ? "ground" : atBench ? "hammer" : "carry", t, dt);
 }
 function renderStory(t, victory, dt) {
   clearCine();
