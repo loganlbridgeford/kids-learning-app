@@ -358,6 +358,186 @@
       }
     }
   },
+  "noah_wife_v3_1_sculpted": {
+    "md5": "3ad1edb505204fef8c6e21e1146a45ad",
+    "clips": {
+      "hit": {
+        "minY": 0.0074,
+        "maxY": 1.5609,
+        "duration": 0.667
+      },
+      "idle": {
+        "minY": 0.0087,
+        "maxY": 1.5611,
+        "duration": 2
+      },
+      "kneel_pray": {
+        "minY": 0.0037,
+        "maxY": 1.5614,
+        "duration": 1.333
+      },
+      "pray_loop": {
+        "minY": 0.0097,
+        "maxY": 1.0045,
+        "duration": 3
+      },
+      "stand_up": {
+        "minY": 0.0037,
+        "maxY": 1.5614,
+        "duration": 1.333
+      },
+      "turn_left": {
+        "minY": 0.0067,
+        "maxY": 1.5601,
+        "duration": 0.792
+      },
+      "turn_right": {
+        "minY": 0.007,
+        "maxY": 1.5601,
+        "duration": 0.792
+      },
+      "walk": {
+        "minY": 0.0061,
+        "maxY": 1.544,
+        "duration": 1
+      }
+    }
+  },
+  "shem_v3_1_sculpted": {
+    "md5": "9c576f1461f7db024911a85ea1eda06f",
+    "clips": {
+      "hit": {
+        "minY": 0.007,
+        "maxY": 1.6591,
+        "duration": 0.667
+      },
+      "idle": {
+        "minY": 0.0083,
+        "maxY": 1.659,
+        "duration": 2
+      },
+      "kneel_pray": {
+        "minY": 0.003,
+        "maxY": 1.6595,
+        "duration": 1.333
+      },
+      "pray_loop": {
+        "minY": 0.0094,
+        "maxY": 1.0692,
+        "duration": 3
+      },
+      "stand_up": {
+        "minY": 0.003,
+        "maxY": 1.6595,
+        "duration": 1.333
+      },
+      "turn_left": {
+        "minY": 0.0062,
+        "maxY": 1.6583,
+        "duration": 0.792
+      },
+      "turn_right": {
+        "minY": 0.0065,
+        "maxY": 1.6583,
+        "duration": 0.792
+      },
+      "walk": {
+        "minY": 0.0055,
+        "maxY": 1.641,
+        "duration": 1
+      }
+    }
+  },
+  "ham_v3_1_sculpted": {
+    "md5": "2a536c65960c9cfdc77c45421e0be918",
+    "clips": {
+      "hit": {
+        "minY": 0.007,
+        "maxY": 1.6629,
+        "duration": 0.667
+      },
+      "idle": {
+        "minY": 0.0083,
+        "maxY": 1.6626,
+        "duration": 2
+      },
+      "kneel_pray": {
+        "minY": 0.003,
+        "maxY": 1.6631,
+        "duration": 1.333
+      },
+      "pray_loop": {
+        "minY": 0.0094,
+        "maxY": 1.071,
+        "duration": 3
+      },
+      "stand_up": {
+        "minY": 0.003,
+        "maxY": 1.6631,
+        "duration": 1.333
+      },
+      "turn_left": {
+        "minY": 0.0062,
+        "maxY": 1.6618,
+        "duration": 0.792
+      },
+      "turn_right": {
+        "minY": 0.0065,
+        "maxY": 1.6618,
+        "duration": 0.792
+      },
+      "walk": {
+        "minY": 0.0055,
+        "maxY": 1.6446,
+        "duration": 1
+      }
+    }
+  },
+  "japheth_v3_1_sculpted": {
+    "md5": "f445c1143599cf9602df4487cbcf9892",
+    "clips": {
+      "hit": {
+        "minY": 0.007,
+        "maxY": 1.653,
+        "duration": 0.667
+      },
+      "idle": {
+        "minY": 0.0083,
+        "maxY": 1.6534,
+        "duration": 2
+      },
+      "kneel_pray": {
+        "minY": 0.003,
+        "maxY": 1.6537,
+        "duration": 1.333
+      },
+      "pray_loop": {
+        "minY": 0.0094,
+        "maxY": 1.0637,
+        "duration": 3
+      },
+      "stand_up": {
+        "minY": 0.003,
+        "maxY": 1.6537,
+        "duration": 1.333
+      },
+      "turn_left": {
+        "minY": 0.0062,
+        "maxY": 1.6523,
+        "duration": 0.792
+      },
+      "turn_right": {
+        "minY": 0.0065,
+        "maxY": 1.6523,
+        "duration": 0.792
+      },
+      "walk": {
+        "minY": 0.0055,
+        "maxY": 1.6352,
+        "duration": 1
+      }
+    }
+  },
   "knight_v5g": {
     "md5": "c9a913f98122d98ec58949c8f2a322cd",
     "clips": {
@@ -405,6 +585,57 @@
       "walk": {
         "minY": -0.0106,
         "maxY": 1.7584,
+        "duration": 0.917
+      }
+    }
+  },
+  "knight_v5k_sculpted": {
+    "md5": "297c8a8e54712757f837a182b0988349",
+    "clips": {
+      "attack": {
+        "minY": 0.0052,
+        "maxY": 2.2677,
+        "strike": 0.646,
+        "duration": 1.167
+      },
+      "block": {
+        "minY": 0.0052,
+        "maxY": 1.7579,
+        "duration": 1
+      },
+      "hit": {
+        "minY": 0.0052,
+        "maxY": 1.7585,
+        "duration": 0.667
+      },
+      "idle": {
+        "minY": 0.0058,
+        "maxY": 1.7582,
+        "duration": 2
+      },
+      "kneel_rise": {
+        "minY": 0.0052,
+        "maxY": 1.7579,
+        "duration": 2.667
+      },
+      "run": {
+        "minY": 0.002,
+        "maxY": 1.692,
+        "duration": 0.667
+      },
+      "turn_left": {
+        "minY": 0.005,
+        "maxY": 1.7384,
+        "duration": 0.792
+      },
+      "turn_right": {
+        "minY": 0.005,
+        "maxY": 1.7384,
+        "duration": 0.792
+      },
+      "walk": {
+        "minY": 0.0039,
+        "maxY": 1.7358,
         "duration": 0.917
       }
     }

@@ -255,7 +255,7 @@ const camera = new THREE.PerspectiveCamera(42, 1, 0.3, LEVEL.cameraFar);
 const knightPos = new THREE.Vector3(0, 0, -3.3);
 const knight = new THREE.Group();
 scene.add(knight);
-const knightRig = mountKnightRig(THREE, knight);
+const knightRig = mountKnightRig(THREE, knight, "knight_v5k_sculpted");
 const swordGrp = knightRig.swordGrp;
 const shieldMesh = knightRig.shieldMesh;
 const skin = knightRig.skin;

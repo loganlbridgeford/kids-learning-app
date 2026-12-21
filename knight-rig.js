@@ -269,7 +269,7 @@ function buildLeg(THREE, side, leather, steel, steelDark, gold, bootMat) {
   return hip;
 }
 
-export function mountKnightRig(THREE, knight) {
+export function mountKnightRig(THREE, knight, model = KNIGHT) {
   const steel = mat(THREE, 0xd8e1ea, 0.34, 0.62, 0x5c6d80, 0.18);
   const steelDark = mat(THREE, 0xadb8c4, 0.42, 0.54, 0x485664, 0.14);
   const gold = mat(THREE, 0xe4b84e, 0.3, 0.7, 0x996e16, 0.24);
@@ -504,7 +504,7 @@ export function mountKnightRig(THREE, knight) {
     if (obj.isMesh) obj.layers.enable(1);
   });
 
-  const glb = mountEnemy(THREE, KNIGHT);
+  const glb = mountEnemy(THREE, model);
   glb.model.visible = false;
   visual.add(glb.model);
   glb.loaded.then(() => {
@@ -512,7 +512,7 @@ export function mountKnightRig(THREE, knight) {
     glb.model.traverse((obj) => {
       if (obj.isMesh) obj.layers.enable(1);
     });
-    const tip = bladeTip(THREE, glb.model, CAST[KNIGHT]);
+    const tip = bladeTip(THREE, glb.model, CAST[model]);
     const mark = new THREE.Object3D();
     mark.position.copy(tip.local);
     tip.bone.add(mark);

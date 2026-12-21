@@ -106,6 +106,29 @@ test("the ally knight is den3d's storybook GLB, stands on the floor in every cli
   assert.ok(attack.strike > 0 && attack.strike < attack.duration, "knight strike " + attack.strike);
 });
 
+test("Level 1's locked cast ships the handoff GLBs, grounded in every clip, sized by their idle height", () => {
+  const locked = {
+    knight_v5k_sculpted: "297c8a8e54712757f837a182b0988349",
+    noah_wife_v3_1_sculpted: "3ad1edb505204fef8c6e21e1146a45ad",
+    shem_v3_1_sculpted: "9c576f1461f7db024911a85ea1eda06f",
+    ham_v3_1_sculpted: "2a536c65960c9cfdc77c45421e0be918",
+    japheth_v3_1_sculpted: "f445c1143599cf9602df4487cbcf9892"
+  };
+  for (const [key, md5] of Object.entries(locked)) {
+    assert.equal(enemyUrl(key), "/assets/characters/" + key + ".glb");
+    assert.equal(createHash("md5").update(glb(key)).digest("hex"), md5, key);
+    assert.equal(ALLIES[key].md5, md5);
+    assert.equal(BOUNDS[key].md5, md5);
+    for (const [clip, b] of Object.entries(BOUNDS[key].clips)) {
+      const floor = b.minY + clipLift(key, clip);
+      assert.ok(floor >= 0 && floor <= 0.02, key + " " + clip + " stands at " + floor);
+    }
+    assert.ok(Math.abs(BOUNDS[key].clips.idle.maxY - ALLIES[key].meters) < 0.001, key + " meters");
+  }
+  assert.deepEqual(clipsOf(glb("knight_v5k_sculpted")).sort(), clipsOf(glb("knight_v5g")).sort());
+  assert.equal(BOUNDS.knight_v5k_sculpted.clips.attack.strike, BOUNDS.knight_v5g.clips.attack.strike);
+});
+
 test("every attack clip has a weapon strike frame inside the clip", () => {
   for (const [key, spec] of Object.entries(ENEMIES)) {
     const clip = spec.clips.attack ?? (BOUNDS[key].clips.attack && "attack");

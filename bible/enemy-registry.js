@@ -19,7 +19,12 @@ export const ENEMIES = {
 
 export const ALLIES = {
   noah_v3_1_sculpted: { md5: "3c2cbb93a2abfcfe127a25bdcb3239db", meters: 1.6492, radius: 0.3, dir: CHARACTER_DIR, prop: "noah_mallet", mat: STORYBOOK, stride: 0.702, clips: { move: "walk" } },
-  knight_v5g: { md5: "c9a913f98122d98ec58949c8f2a322cd", meters: 1.78, radius: 0.46, dir: "/assets/den3d/models/", weapon: "Hand.R", blade: "knight_sword", mat: STORYBOOK, stride: 0.93, clips: { move: "walk", attack: "attack" } }
+  noah_wife_v3_1_sculpted: { md5: "3ad1edb505204fef8c6e21e1146a45ad", meters: 1.5611, radius: 0.28, dir: CHARACTER_DIR, mat: STORYBOOK, stride: 0.68, clips: { move: "walk" } },
+  shem_v3_1_sculpted: { md5: "9c576f1461f7db024911a85ea1eda06f", meters: 1.659, radius: 0.3, dir: CHARACTER_DIR, mat: STORYBOOK, stride: 0.702, clips: { move: "walk" } },
+  ham_v3_1_sculpted: { md5: "2a536c65960c9cfdc77c45421e0be918", meters: 1.6626, radius: 0.3, dir: CHARACTER_DIR, mat: STORYBOOK, stride: 0.702, clips: { move: "walk" } },
+  japheth_v3_1_sculpted: { md5: "f445c1143599cf9602df4487cbcf9892", meters: 1.6534, radius: 0.3, dir: CHARACTER_DIR, mat: STORYBOOK, stride: 0.702, clips: { move: "walk" } },
+  knight_v5g: { md5: "c9a913f98122d98ec58949c8f2a322cd", meters: 1.78, radius: 0.46, dir: "/assets/den3d/models/", weapon: "Hand.R", blade: "knight_sword", mat: STORYBOOK, stride: 0.93, clips: { move: "walk", attack: "attack" } },
+  knight_v5k_sculpted: { md5: "297c8a8e54712757f837a182b0988349", meters: 1.7582, radius: 0.46, dir: CHARACTER_DIR, weapon: "Hand.R", blade: "knight_sword", mat: STORYBOOK, stride: 0.93, clips: { move: "walk", attack: "attack" } }
 };
 
 export const CAST = { ...ENEMIES, ...ALLIES };
