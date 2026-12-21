@@ -240,6 +240,53 @@ export function createFx(THREE, scene) {
   return { burst, tick };
 }
 
+export function createPooledFx(THREE, scene, cap = 96) {
+  const geo = new THREE.SphereGeometry(0.08, 6, 5);
+  const pool = [];
+  for (let i = 0; i < cap; i++) {
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false }));
+    m.visible = false;
+    m.frustumCulled = false;
+    scene.add(m);
+    pool.push({ m, life: 0, max: 0.62, vx: 0, vy: 0, vz: 0, g: -7.5 });
+  }
+  let cursor = 0;
+  function burst(x, y, z, color, count, speed, gravity) {
+    const n = count || 8;
+    for (let i = 0; i < n; i++) {
+      const p = pool[cursor];
+      cursor = (cursor + 1) % cap;
+      p.m.visible = true;
+      p.m.position.set(x, y, z);
+      p.m.material.color.setHex(color);
+      p.m.material.opacity = 0.95;
+      const a = (i / n) * Math.PI * 2;
+      const spd = (speed || 2.8) * (0.55 + (i % 3) * 0.2);
+      p.vx = Math.cos(a) * spd;
+      p.vy = 1.2 + (i % 4) * 0.5;
+      p.vz = Math.sin(a) * spd;
+      p.g = gravity == null ? -7.5 : gravity;
+      p.life = 0.42 + (i % 3) * 0.08;
+      p.max = 0.62;
+    }
+  }
+  function tick(dt) {
+    for (const p of pool) {
+      if (p.life <= 0) continue;
+      p.life -= dt;
+      p.vy += p.g * dt;
+      p.m.position.x += p.vx * dt;
+      p.m.position.y = Math.max(0.04, p.m.position.y + p.vy * dt);
+      p.m.position.z += p.vz * dt;
+      const k = Math.max(0, p.life / p.max);
+      p.m.scale.setScalar(0.35 + k * 0.9);
+      p.m.material.opacity = k;
+      if (p.life <= 0) p.m.visible = false;
+    }
+  }
+  return { burst, tick };
+}
+
 export function addSkyDome(THREE, scene, opts) {
   const o = opts || {};
   const canvas = document.createElement("canvas");
