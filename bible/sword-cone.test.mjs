@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { inSwordCone, SWORD_REACH, SWORD_CONE } from "../sword-hit.js";
-import { slashPoint, CRESCENT_GLOW } from "../slash-fx.js";
+import { slashPoint, BLADE_RADIUS } from "../slash-fx.js";
 
 const knight = { x: 1.5, z: -3.3 };
 const yaws = [0, 0.9, Math.PI / 2, 2.4, Math.PI, -1.3];
@@ -45,7 +45,7 @@ test("the drawn slash sits in front of the knight and inside the cone", () => {
     const ahead = (mid.x - knight.x) * Math.sin(yaw) + (mid.z - knight.z) * Math.cos(yaw);
     assert.ok(ahead > 0, `yaw ${yaw}`);
     assert.ok(Math.abs(ahead - 1.55) < 1e-9);
-    assert.ok(swing.reach + CRESCENT_GLOW * swing.width / 2 <= SWORD_REACH + 1e-9, "the glow ends at the hit reach");
+    assert.ok(BLADE_RADIUS <= SWORD_REACH, "the ribbon ends inside the hit reach");
     for (const u of [0.01, 0.99]) {
       const end = slashPoint(swing, u);
       assert.ok(inSwordCone(knight.x, knight.z, yaw, end.x, end.z), `yaw ${yaw} u ${u}`);
