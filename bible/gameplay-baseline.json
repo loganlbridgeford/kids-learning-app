@@ -791,7 +791,10 @@
           "lotHome.x, lotHome.z, 0.72"
         ],
         "push": [
-          "pushCircle(knightPos, body.x, body.z, body.r)"
+          "pushCircle(knightPos, body.x, body.z, body.r)",
+          "pushBox(knightPos, box, 0.18)",
+          "pushCircle(wisp.pos, body.x, body.z, body.r + 0.18)",
+          "pushBox(wisp.pos, box, 0.16)"
         ]
       },
       "level": {
@@ -856,15 +859,14 @@
         "AUTO_AFTER": 8,
         "RIM_GLSL": "\"#include <emissivemap_fragment>\\ntotalEmissiveRadiance += vec3(1.0, 0.16, 0.1) * pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.4) * 1.5;\"",
         "CAM_PITCH": 0.8028514559173915,
-        "CAM_NEAR": 6.45,
-        "CAM_ARCHER": 6.45
+        "CAM_NEAR": 20,
+        "CAM_ARCHER": 20
       },
       "rules": {
         "tickBlockSparks": [
           0,
-          5.4,
-          0,
-          0.72
+          8,
+          0
         ],
         "waveBudget": [
           2,
@@ -890,6 +892,9 @@
           0.28,
           9.5,
           2.2
+        ],
+        "clampKnight": [
+          0.18
         ],
         "protectedPoints": [
           0.85
@@ -1007,6 +1012,8 @@
           3.2,
           0.15,
           8,
+          0.18,
+          0.16,
           0
         ],
         "moveArrows": [
@@ -1087,6 +1094,7 @@
         "placeCamera": [
           1,
           8.2,
+          2.2,
           0.92,
           1.12
         ],

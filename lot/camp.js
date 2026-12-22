@@ -157,7 +157,7 @@ function dressCamp(THREE, scene, solid, plantSceneryShadow) {
   }
   const scrubMat = new THREE.MeshStandardMaterial({ color: 0x6a6238, roughness: 0.9 });
   const palmTrunk = new THREE.MeshStandardMaterial({ color: 0x6a4a2c, roughness: 0.88 });
-  const palmLeaf = new THREE.MeshStandardMaterial({ color: 0x4f6a38, roughness: 0.82, side: THREE.DoubleSide });
+  const palmLeaf = new THREE.MeshStandardMaterial({ color: 0x3f7a34, roughness: 0.78, side: THREE.DoubleSide });
   for (const [x, z] of [[-7.2, 5.4], [7.6, 5.1], [-8.8, 0.6], [8.4, 0.2], [-3.4, -7.2], [4.2, -7.4], [-10.4, -5.2], [11.1, -4.6]]) {
     const tuft = new THREE.Group();
     for (let i = 0; i < 6; i++) {
@@ -170,7 +170,7 @@ function dressCamp(THREE, scene, solid, plantSceneryShadow) {
     scene.add(tuft);
     dressing.push(tuft);
   }
-  for (const [x, z, h] of [[-12.4, 7.8, 3.4], [16.4, 4.2, 3.1], [-14.2, -6.8, 2.8], [16.8, -5.2, 3.0], [-9.6, 9.4, 2.6], [16.2, 13.4, 2.7], [-4.8, -8.8, 2.9], [5.2, -9.1, 3.0]]) {
+  for (const [x, z, h] of [[-12.4, 7.8, 3.4], [16.4, 4.2, 3.1], [-14.2, -6.8, 2.8], [16.8, -5.2, 3.0], [-9.6, 9.4, 2.6], [16.2, 13.4, 2.7], [-12.2, -12.4, 2.9], [12.6, -12.6, 3.0]]) {
     const palm = makePalm(THREE, palmTrunk, palmLeaf, h);
     palm.position.set(x, 0, z);
     scene.add(palm);
@@ -333,27 +333,47 @@ function makePavilion(THREE, cloth, trim) {
   return g;
 }
 
+function frondGeometry(THREE) {
+  const seg = 8;
+  const pos = [];
+  const idx = [];
+  for (let i = 0; i <= seg; i++) {
+    const t = i / seg;
+    const z = 0.08 + t * 1.65;
+    const y = 0.34 * Math.sin(t * 1.05) - t * t * 0.95;
+    const w = 0.03 + Math.sin(t * Math.PI) * 0.22;
+    pos.push(-w, y, z, w, y, z);
+  }
+  for (let i = 0; i < seg; i++) {
+    const a = i * 2;
+    idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  return geo;
+}
 function makePalm(THREE, trunkMat, leafMat, h) {
   const palm = new THREE.Group();
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.16, h, 8), trunkMat);
-  trunk.position.y = h / 2;
-  trunk.rotation.z = 0.06;
-  trunk.castShadow = true;
-  palm.add(trunk);
-  for (let i = 0; i < 8; i++) {
-    const yaw = (i / 8) * Math.PI * 2;
-    for (const twist of [0, Math.PI / 2]) {
-      const frond = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 1.55), leafMat);
-      frond.position.set(Math.sin(yaw) * 0.28, h - 0.02, Math.cos(yaw) * 0.28);
-      frond.rotation.y = yaw + twist;
-      frond.rotation.x = 0.95;
-      frond.castShadow = true;
-      palm.add(frond);
-    }
+  const rings = 5;
+  for (let i = 0; i < rings; i++) {
+    const seg = h / rings;
+    const top = Math.max(0.045, 0.15 - (i + 1) * 0.02);
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(top, 0.15 - i * 0.02, seg, 7), trunkMat);
+    trunk.position.set(Math.sin(0.08) * i * 0.04, seg * (i + 0.5), 0);
+    trunk.castShadow = true;
+    palm.add(trunk);
   }
-  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), leafMat);
-  crown.position.y = h + 0.02;
-  palm.add(crown);
+  const frond = frondGeometry(THREE);
+  for (let i = 0; i < 8; i++) {
+    const leaf = new THREE.Mesh(frond, leafMat);
+    leaf.position.y = h - 0.05;
+    leaf.rotation.y = (i / 8) * Math.PI * 2 + 0.15;
+    leaf.rotation.z = i % 2 ? 0.12 : -0.1;
+    leaf.castShadow = true;
+    palm.add(leaf);
+  }
   return palm;
 }
 
@@ -439,16 +459,16 @@ function makeStoneFire(THREE, x, z, haloMap) {
 
 function desertHills(THREE, scene) {
   const hills = [];
-  const mat = new THREE.MeshStandardMaterial({ color: 0x9a7458, roughness: 1, emissive: 0x4a3224, emissiveIntensity: 0.28 });
-  const far = new THREE.MeshStandardMaterial({ color: 0x7a624e, roughness: 1, emissive: 0x3a2c24, emissiveIntensity: 0.22 });
-  const near = new THREE.MeshStandardMaterial({ color: 0x8a684c, roughness: 1, emissive: 0x3e2c20, emissiveIntensity: 0.24 });
+  const dune = new THREE.MeshStandardMaterial({ color: 0xd2b48a, roughness: 1 });
+  const far = new THREE.MeshStandardMaterial({ color: 0xc4a278, roughness: 1 });
+  const geo = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2);
   for (const [x, z, sx, sy, kind] of [
-    [-14, -24, 6.8, 1.55, 2], [1.4, -25.2, 7.6, 1.7, 2], [13.2, -23.6, 6.2, 1.45, 2],
-    [-18, -31, 8.5, 2.2, 0], [2, -33, 11, 2.6, 1], [20, -30, 8, 2.0, 0]
+    [-14, -24, 7.2, 0.7, 0], [1.4, -25.2, 8.4, 0.85, 0], [13.2, -23.6, 6.6, 0.62, 0],
+    [-18, -31, 9.5, 1.15, 1], [2, -33, 12, 1.35, 1], [20, -30, 8.6, 1.05, 1]
   ]) {
-    const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), kind === 1 ? far : kind === 2 ? near : mat);
-    hill.scale.set(sx, sy, sx * 0.7);
-    hill.position.set(x, sy * 0.18, z);
+    const hill = new THREE.Mesh(geo, kind ? far : dune);
+    hill.scale.set(sx, sy, sx * 0.62);
+    hill.position.set(x, 0, z);
     scene.add(hill);
     hills.push(hill);
   }
@@ -461,9 +481,9 @@ function makeBabel(THREE) {
   const mud = new THREE.MeshStandardMaterial({ map: brickTexture(THREE, "#c4784a", "rgba(92, 48, 28, 0.55)"), roughness: 0.9 });
   const sand = new THREE.MeshStandardMaterial({ map: brickTexture(THREE, "#d4a06a", "rgba(120, 72, 40, 0.5)"), roughness: 0.88 });
   const trim = new THREE.MeshStandardMaterial({ color: 0xa05a38, roughness: 0.92 });
+  const h = 1.15;
   for (let tier = 0; tier < 5; tier++) {
     const sz = 5.6 - tier * 0.82;
-    const h = 1.15;
     const blk = new THREE.Mesh(new THREE.BoxGeometry(sz, h, sz), tier % 2 ? sand : mud);
     blk.position.y = tier * h + h / 2;
     blk.castShadow = true;
@@ -472,16 +492,20 @@ function makeBabel(THREE) {
     const lip = new THREE.Mesh(new THREE.BoxGeometry(sz + 0.22, 0.14, sz + 0.22), trim);
     lip.position.y = tier * h + h;
     babel.add(lip);
-    if (tier < 4) {
-      const slit = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.42, 0.08), trim);
-      slit.position.set(0, tier * h + 0.62, sz / 2 + 0.02);
-      babel.add(slit);
-    }
   }
-  for (let step = 0; step < 12; step++) {
-    const stair = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.2, 0.58), sand);
-    stair.position.set(0, 0.1 + step * 0.42, -3.35 + step * 0.26);
+  const rise = 0.32;
+  const run = 0.34;
+  const steps = 18;
+  for (let step = 0; step < steps; step++) {
+    const tier = Math.min(4, Math.floor((step * rise + 0.04) / h));
+    const half = (5.6 - tier * 0.82) / 2;
+    const top = (step + 1) * rise;
+    const back = -half + 0.1;
+    const front = back - 0.42 - (steps - 1 - step) * run;
+    const stair = new THREE.Mesh(new THREE.BoxGeometry(1.72, top, back - front), sand);
+    stair.position.set(0, top / 2, (front + back) / 2);
     stair.castShadow = true;
+    stair.receiveShadow = true;
     babel.add(stair);
   }
   const crown = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.55, 1.5), sand);
@@ -579,7 +603,17 @@ function makeTorch(THREE, haloMap) {
 
 export function buildCamp(THREE, scene) {
   const solids = [];
+  const boxes = [];
   function solid(x, z, r) { solids.push({ x, z, r }); }
+  function tentBox(x, z, rot, scale) {
+    const hx = 1.48 * scale + 0.28;
+    const hz = 1.68 * scale + 0.28;
+    const c = Math.abs(Math.cos(rot));
+    const s = Math.abs(Math.sin(rot));
+    const ex = hx * c + hz * s;
+    const ez = hx * s + hz * c;
+    boxes.push({ minX: x - ex, maxX: x + ex, minZ: z - ez, maxZ: z + ez });
+  }
 
   const groundMat = paintCampGround(THREE);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(116, 116).rotateX(-Math.PI / 2), groundMat);
@@ -627,7 +661,7 @@ export function buildCamp(THREE, scene) {
     tg.scale.setScalar(1.16);
     scene.add(tg);
     tents.push(tg);
-    solid(tx, tz, 1.25);
+    tentBox(tx, tz, rot, 1.16);
     plantSceneryShadow(tx, tz, 1.35);
   }
 
@@ -637,7 +671,7 @@ export function buildCamp(THREE, scene) {
     const cf = makeStoneFire(THREE, fx, fz, haloMap);
     scene.add(cf);
     campfires.push(cf);
-    solid(fx, fz, 0.55);
+    solid(fx, fz, 1.35);
     plantSceneryShadow(fx, fz, 0.62);
   }
 
@@ -688,7 +722,7 @@ export function buildCamp(THREE, scene) {
   scene.add(victoryTent);
   victorySet.push(victoryTent);
   const palmTrunk = new THREE.MeshStandardMaterial({ color: 0x6a4a2c, roughness: 0.88 });
-  const palmLeaf = new THREE.MeshStandardMaterial({ color: 0x3f6a34, roughness: 0.82, side: THREE.DoubleSide });
+  const palmLeaf = new THREE.MeshStandardMaterial({ color: 0x3f7a34, roughness: 0.78, side: THREE.DoubleSide });
   for (const [x, z, h] of [[-2.7, 3.5, 3.2], [2.9, 3.7, 3.0]]) {
     const palm = makePalm(THREE, palmTrunk, palmLeaf, h);
     palm.position.set(x, 0, z);
@@ -800,6 +834,7 @@ export function buildCamp(THREE, scene) {
     hemi,
     moon,
     solids,
+    boxes,
     blobs,
     plantShadow,
     tick,
