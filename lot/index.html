@@ -451,50 +451,90 @@ blockRing.rotation.x = -Math.PI / 2;
 blockRing.position.y = 0.04;
 blockRing.visible = false;
 scene.add(blockRing);
+function dotTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 64;
+  const g = canvas.getContext("2d");
+  const glow = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  glow.addColorStop(0, "rgba(255, 255, 255, 1)");
+  glow.addColorStop(0.5, "rgba(255, 255, 255, 0.55)");
+  glow.addColorStop(1, "rgba(255, 255, 255, 0)");
+  g.fillStyle = glow;
+  g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(canvas);
+}
+const SPARK_N = 72;
+const sparkPos = new Float32Array(SPARK_N * 3);
+const sparkCol = new Float32Array(SPARK_N * 3);
+const sparkSize = new Float32Array(SPARK_N);
+const sparkGeo = new THREE.BufferGeometry();
+sparkGeo.setAttribute("position", new THREE.BufferAttribute(sparkPos, 3));
+sparkGeo.setAttribute("tint", new THREE.BufferAttribute(sparkCol, 3));
+sparkGeo.setAttribute("psize", new THREE.BufferAttribute(sparkSize, 1));
+const sparkCloud = new THREE.Points(sparkGeo, new THREE.ShaderMaterial({
+  uniforms: { map: { value: dotTexture() }, scale: { value: 422 } },
+  vertexShader: "uniform float scale; attribute float psize; attribute vec3 tint; varying vec3 vTint; void main(){ vTint = tint; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = psize * (scale / max(0.001, -mv.z)); gl_Position = projectionMatrix * mv; }",
+  fragmentShader: "uniform sampler2D map; varying vec3 vTint; void main(){ vec4 d = texture2D(map, gl_PointCoord); if (d.a < 0.04) discard; gl_FragColor = vec4(vTint, d.a); }",
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending
+}));
+sparkCloud.frustumCulled = false;
+scene.add(sparkCloud);
 const blockSparks = [];
-for (let i = 0; i < 40; i++) {
-  const spark = new THREE.Mesh(
-    new THREE.OctahedronGeometry(0.085, 0),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })
-  );
-  spark.visible = false;
-  spark.frustumCulled = false;
-  scene.add(spark);
-  blockSparks.push({ m: spark, life: 0, max: 0.28, vx: 0, vy: 0, vz: 0 });
+for (let i = 0; i < SPARK_N; i++) {
+  sparkPos[i * 3 + 1] = -9;
+  blockSparks.push({ life: 0, max: 0.28, vx: 0, vy: 0, vz: 0, x: 0, y: -9, z: 0, size: 0.2, r: 1, g: 0.9, b: 0.55 });
 }
 let sparkCursor = 0;
 function burstBlock(x, y, z, kind) {
   const gold = kind === "hit";
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 14; i++) {
     const p = blockSparks[sparkCursor];
     sparkCursor = (sparkCursor + 1) % blockSparks.length;
-    p.m.visible = true;
-    p.m.position.set(x + (i % 5 - 2) * 0.015, y, z + (i % 3 - 1) * 0.015);
-    p.m.material.color.setHex(gold ? (i % 3 ? 0xffe7b0 : 0xfff6e4) : (i % 2 ? 0x7ec8ff : 0xffd56a));
-    p.m.material.opacity = 1;
-    p.m.scale.setScalar(2.3);
-    const a = (i / 12) * Math.PI * 2;
-    const spd = 2.4 + (i % 4) * 0.45;
+    p.x = x + (i % 5 - 2) * 0.018;
+    p.y = y + (i % 3) * 0.012;
+    p.z = z + (i % 3 - 1) * 0.018;
+    const cool = !gold && i % 2 === 0;
+    p.r = cool ? 0.28 : 1;
+    p.g = cool ? 0.62 : 0.8;
+    p.b = cool ? 1 : (gold ? 0.32 : 0.22);
+    p.size = 0.36 + (i % 5) * 0.05;
+    const a = (i / 14) * Math.PI * 2 + (i % 3) * 0.11;
+    const spd = 2.1 + (i % 4) * 0.48;
     p.vx = Math.cos(a) * spd;
-    p.vy = 1.5 + (i % 5) * 0.4;
+    p.vy = 1.35 + (i % 5) * 0.38;
     p.vz = Math.sin(a) * spd;
-    p.max = gold ? 0.28 : 0.4;
+    p.max = gold ? 0.24 : 0.32;
     p.life = p.max;
   }
 }
 function tickBlockSparks(dt) {
-  for (const p of blockSparks) {
-    if (p.life <= 0) continue;
+  sparkCloud.material.uniforms.scale.value = renderer.domElement.height * 0.5;
+  for (let i = 0; i < SPARK_N; i++) {
+    const p = blockSparks[i];
+    if (p.life <= 0) {
+      sparkPos[i * 3 + 1] = -9;
+      sparkSize[i] = 0;
+      continue;
+    }
     p.life -= dt;
     p.vy -= 8 * dt;
-    p.m.position.x += p.vx * dt;
-    p.m.position.y += p.vy * dt;
-    p.m.position.z += p.vz * dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.z += p.vz * dt;
     const k = Math.max(0, p.life / p.max);
-    p.m.material.opacity = Math.min(1, k * 1.4);
-    p.m.scale.setScalar(1.6 + k * 1.1);
-    if (p.life <= 0) p.m.visible = false;
+    sparkPos[i * 3] = p.x;
+    sparkPos[i * 3 + 1] = p.y;
+    sparkPos[i * 3 + 2] = p.z;
+    sparkCol[i * 3] = p.r * k;
+    sparkCol[i * 3 + 1] = p.g * k;
+    sparkCol[i * 3 + 2] = p.b * k;
+    sparkSize[i] = p.life <= 0 ? 0 : p.size * (0.42 + k * 0.58);
   }
+  sparkGeo.attributes.position.needsUpdate = true;
+  sparkGeo.attributes.tint.needsUpdate = true;
+  sparkGeo.attributes.psize.needsUpdate = true;
 }
 let screen = "open";
 let cineT = 0;
