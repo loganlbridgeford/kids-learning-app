@@ -1721,6 +1721,7 @@ function frame(now) {
     renderer.render(scene, camera);
     drawFx();
   }
+  seatCollar();
   publish();
   requestAnimationFrame(frame);
 }
@@ -1770,11 +1771,54 @@ beginBtn.addEventListener("click", (e) => {
   beginFight();
 });
 let swordMesh = null;
+let collarBody = null;
+let collarRing = null;
+let collarSeated = false;
+function seatCollar() {
+  if (collarSeated || !collarBody?.skeleton || !collarRing?.skeleton) return;
+  collarSeated = true;
+  const body = collarBody;
+  const gorget = collarRing;
+  body.geometry = body.geometry.clone();
+  knight.updateWorldMatrix(true, true);
+  body.skeleton.update();
+  gorget.skeleton.update();
+  const inv = new THREE.Matrix4().copy(knight.matrixWorld).invert();
+  const pos = body.geometry.attributes.position;
+  const tmp = new THREE.Vector3();
+  const skinY = new Float32Array(pos.count);
+  const skinR = new Float32Array(pos.count);
+  for (let i = 0; i < pos.count; i++) {
+    tmp.fromBufferAttribute(pos, i);
+    body.applyBoneTransform(i, tmp);
+    tmp.applyMatrix4(body.matrixWorld).applyMatrix4(inv);
+    skinY[i] = tmp.y;
+    skinR[i] = Math.hypot(tmp.x, tmp.z);
+  }
+  const gpos = gorget.geometry.attributes.position;
+  let gMin = Infinity;
+  let gR = 0;
+  for (let i = 0; i < gpos.count; i++) {
+    tmp.fromBufferAttribute(gpos, i);
+    gorget.applyBoneTransform(i, tmp);
+    tmp.applyMatrix4(gorget.matrixWorld).applyMatrix4(inv);
+    gMin = Math.min(gMin, tmp.y);
+    gR = Math.max(gR, Math.hypot(tmp.x, tmp.z));
+  }
+  const floor = gMin - 0.012;
+  for (let i = 0; i < pos.count; i++) {
+    if (skinY[i] <= floor || skinR[i] > gR + 0.01) continue;
+    pos.setY(i, pos.getY(i) - (skinY[i] - floor));
+  }
+  pos.needsUpdate = true;
+}
 knightRig.actor.loaded.then(() => {
   knight.traverse((obj) => {
     if (!obj.isMesh || !obj.material) return;
     if (/sword/.test(obj.name)) swordMesh = obj;
-    if (obj.name.includes("collar")) obj.visible = false;
+    if (obj.name === "knight_v5h_collar") obj.visible = false;
+    if (obj.name === "knight_1") collarBody = obj;
+    if (obj.name === "knight_v5h_gorget") collarRing = obj;
     for (const mat of [].concat(obj.material)) {
       mat.polygonOffset = true;
       mat.polygonOffsetFactor = 1;
@@ -1783,6 +1827,7 @@ knightRig.actor.loaded.then(() => {
     obj.receiveShadow = true;
     obj.castShadow = true;
   });
+  seatCollar();
   window.__knightReady = true;
 });
 window.addEventListener("resize", resize);
