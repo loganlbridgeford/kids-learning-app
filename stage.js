@@ -527,16 +527,20 @@ export function pushCircle(pos, x, z, r) {
 
 export function pushBox(pos, box, pad) {
   const gap = pad || 0.06;
-  if (pos.x <= box.minX || pos.x >= box.maxX || pos.z <= box.minZ || pos.z >= box.maxZ) return false;
-  const left = pos.x - box.minX;
-  const right = box.maxX - pos.x;
-  const near = pos.z - box.minZ;
-  const far = box.maxZ - pos.z;
+  const minX = box.minX - gap;
+  const maxX = box.maxX + gap;
+  const minZ = box.minZ - gap;
+  const maxZ = box.maxZ + gap;
+  if (pos.x <= minX || pos.x >= maxX || pos.z <= minZ || pos.z >= maxZ) return false;
+  const left = pos.x - minX;
+  const right = maxX - pos.x;
+  const near = pos.z - minZ;
+  const far = maxZ - pos.z;
   const min = Math.min(left, right, near, far);
-  if (min === left) pos.x = box.minX - gap;
-  else if (min === right) pos.x = box.maxX + gap;
-  else if (min === near) pos.z = box.minZ - gap;
-  else pos.z = box.maxZ + gap;
+  if (min === left) pos.x = minX;
+  else if (min === right) pos.x = maxX;
+  else if (min === near) pos.z = minZ;
+  else pos.z = maxZ;
   return true;
 }
 

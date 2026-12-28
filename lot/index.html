@@ -902,9 +902,7 @@ function clampKnight() {
 }
 function shoveSpirits() {
   resolveBodies(knightPos, melee.spirits, solids, boxes);
-  const box = LEVEL.bounds;
-  knightPos.x = Math.max(box.minX, Math.min(box.maxX, knightPos.x));
-  knightPos.z = Math.max(box.minZ, Math.min(box.maxZ, knightPos.z));
+  clampKnight();
 }
 function protectedPoints() {
   return [{ x: lot.position.x, z: lot.position.z, r: 0.85, kind: "lot" }];

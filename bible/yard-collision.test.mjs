@@ -71,3 +71,21 @@ test("with nothing near, steer hands the walk direction back unchanged", () => {
   const dir = steer({ x: 9, z: 9 }, 0.6, 0.8, [barrel], [lumber], { pad: 0.1 });
   assert.ok(Math.abs(dir.x - 0.6) < 1e-12 && Math.abs(dir.z - 0.8) < 1e-12);
 });
+
+test("walking straight into a box stops at the pad and stays there", () => {
+  const pad = 0.18;
+  const pos = { x: 0, z: -2 };
+  const stop = lumber.minZ - pad;
+  for (let i = 0; i < 80; i++) {
+    pos.z += 0.05;
+    pushBox(pos, lumber, pad);
+    assert.ok(boxGap(pos, lumber) >= pad - 1e-9, "entered the pad at step " + i + " z=" + pos.z);
+  }
+  assert.ok(Math.abs(pos.z - stop) < 1e-9, "stopped at " + pos.z + " instead of " + stop);
+  const held = pos.z;
+  for (let i = 0; i < 20; i++) {
+    pos.z += 0.05;
+    pushBox(pos, lumber, pad);
+    assert.equal(pos.z, held);
+  }
+});
