@@ -257,7 +257,7 @@ renderer.shadowMap.autoUpdate = false;
 renderer.setClearColor(0x1a1614, 1);
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0x1c1816, 28, 78);
-const camera = new THREE.PerspectiveCamera(42, 1, 0.3, LEVEL.cameraFar);
+const camera = new THREE.PerspectiveCamera(39, 1, 0.3, LEVEL.cameraFar);
 const fightFov = camera.fov;
 
 const knightPos = new THREE.Vector3(0, 0, -3.3);
@@ -436,12 +436,20 @@ let velX = 0;
 let velZ = 0;
 let camX = 0;
 let camZ = -11;
-const CAM_PITCH = 46 * Math.PI / 180;
-const CAM_NEAR = 20;
-const CAM_ARCHER = 20;
+const CAM_PITCH = 45 * Math.PI / 180;
+const CAM_NEAR = 17.87;
+const CAM_ARCHER = 17.87;
+const CAM_HALF = 3.58;
 const camFocus = new THREE.Vector3(0.2, 0, -0.8);
 const shieldAt = new THREE.Vector3();
+let camNear = CAM_NEAR;
+let camArcher = CAM_ARCHER;
 let camDist = CAM_NEAR;
+function fitCamDist() {
+  const aspect = viewW / Math.max(viewH, 1);
+  const fitWidth = CAM_HALF / (Math.tan(camera.fov * Math.PI / 360) * aspect);
+  return Math.min(19.2, Math.max(11.6, fitWidth));
+}
 const knightShadow = camp.plantShadow(0, -3.3, 0.38);
 const blockRing = new THREE.Mesh(
   new THREE.RingGeometry(0.64, 0.82, 32),
@@ -463,10 +471,10 @@ function dotTexture() {
   g.fillRect(0, 0, 64, 64);
   return new THREE.CanvasTexture(canvas);
 }
-const SPARK_N = 72;
-const sparkPos = new Float32Array(SPARK_N * 3);
-const sparkCol = new Float32Array(SPARK_N * 3);
-const sparkSize = new Float32Array(SPARK_N);
+const sparkCount = 72;
+const sparkPos = new Float32Array(sparkCount * 3);
+const sparkCol = new Float32Array(sparkCount * 3);
+const sparkSize = new Float32Array(sparkCount);
 const sparkGeo = new THREE.BufferGeometry();
 sparkGeo.setAttribute("position", new THREE.BufferAttribute(sparkPos, 3));
 sparkGeo.setAttribute("tint", new THREE.BufferAttribute(sparkCol, 3));
@@ -482,9 +490,9 @@ const sparkCloud = new THREE.Points(sparkGeo, new THREE.ShaderMaterial({
 sparkCloud.frustumCulled = false;
 scene.add(sparkCloud);
 const blockSparks = [];
-for (let i = 0; i < SPARK_N; i++) {
+for (let i = 0; i < sparkCount; i++) {
   sparkPos[i * 3 + 1] = -9;
-  blockSparks.push({ life: 0, max: 0.28, vx: 0, vy: 0, vz: 0, x: 0, y: -9, z: 0, size: 0.2, r: 1, g: 0.9, b: 0.55 });
+  blockSparks.push({ life: 0, max: 0.28, vx: 0, vy: 0, vz: 0, x: 0, y: -9, z: 0, size: 0.2, r: 1, g: 0.9, b: 0.55, k: 0 });
 }
 let sparkCursor = 0;
 function burstBlock(x, y, z, kind) {
@@ -509,32 +517,38 @@ function burstBlock(x, y, z, kind) {
     p.life = p.max;
   }
 }
-function tickBlockSparks(dt) {
-  sparkCloud.material.uniforms.scale.value = renderer.domElement.height * 0.5;
-  for (let i = 0; i < SPARK_N; i++) {
+function paintSparks() {
+  for (let i = 0; i < sparkCount; i++) {
     const p = blockSparks[i];
     if (p.life <= 0) {
       sparkPos[i * 3 + 1] = -9;
       sparkSize[i] = 0;
       continue;
     }
+    sparkPos[i * 3] = p.x;
+    sparkPos[i * 3 + 1] = p.y;
+    sparkPos[i * 3 + 2] = p.z;
+    sparkCol[i * 3] = p.r * p.k;
+    sparkCol[i * 3 + 1] = p.g * p.k;
+    sparkCol[i * 3 + 2] = p.b * p.k;
+    sparkSize[i] = p.size * (0.42 + p.k * 0.58);
+  }
+  sparkGeo.attributes.position.needsUpdate = true;
+  sparkGeo.attributes.tint.needsUpdate = true;
+  sparkGeo.attributes.psize.needsUpdate = true;
+}
+function tickBlockSparks(dt) {
+  sparkCloud.material.uniforms.scale.value = renderer.domElement.height * 0.5;
+  for (const p of blockSparks) {
+    if (p.life <= 0) continue;
     p.life -= dt;
     p.vy -= 8 * dt;
     p.x += p.vx * dt;
     p.y += p.vy * dt;
     p.z += p.vz * dt;
-    const k = Math.max(0, p.life / p.max);
-    sparkPos[i * 3] = p.x;
-    sparkPos[i * 3 + 1] = p.y;
-    sparkPos[i * 3 + 2] = p.z;
-    sparkCol[i * 3] = p.r * k;
-    sparkCol[i * 3 + 1] = p.g * k;
-    sparkCol[i * 3 + 2] = p.b * k;
-    sparkSize[i] = p.life <= 0 ? 0 : p.size * (0.42 + k * 0.58);
+    p.k = Math.max(0, p.life / p.max);
   }
-  sparkGeo.attributes.position.needsUpdate = true;
-  sparkGeo.attributes.tint.needsUpdate = true;
-  sparkGeo.attributes.psize.needsUpdate = true;
+  paintSparks();
 }
 function slashTrailTexture() {
   const canvas = document.createElement("canvas");
@@ -1264,7 +1278,7 @@ function updateFight(dt, now) {
       placeArcher(wave);
       melee.spawn(wave);
       waveLive = true;
-      camDist = CAM_NEAR;
+      camDist = camNear;
       camFocus.set(knightPos.x, 0, knightPos.z);
     }
   } else {
@@ -1348,7 +1362,7 @@ function resetRound() {
   progress = 0;
   yaw = 0;
   camYaw = 0;
-  camDist = CAM_NEAR;
+  camDist = camNear;
   camFocus.set(knightPos.x, 0, knightPos.z);
   velX = 0;
   velZ = 0;
@@ -1387,7 +1401,7 @@ function resetRound() {
 }
 function placeCamera(dt) {
   const ease = 1 - Math.exp(-dt * 8.2);
-  const want = archerUp && windup ? CAM_ARCHER : CAM_NEAR;
+  const want = archerUp && windup ? camArcher : camNear;
   camFocus.x += (knightPos.x - 2.2 - camFocus.x) * ease;
   camFocus.z += (knightPos.z - camFocus.z) * ease;
   camDist += (want - camDist) * ease;
@@ -1535,6 +1549,8 @@ function resize() {
   const hudPx = screen === "fight" ? Math.max(0, hud.getBoundingClientRect().bottom - view.getBoundingClientRect().top) : 0;
   camera.setViewOffset(viewW, viewH, 0, -hudPx * 0.72, viewW, viewH);
   camera.updateProjectionMatrix();
+  camNear = fitCamDist();
+  camArcher = camNear;
   fx.width = Math.round(w * dpr);
   fx.height = Math.round(h * dpr);
   pen.setTransform(dpr, 0, 0, dpr, 0, 0);
