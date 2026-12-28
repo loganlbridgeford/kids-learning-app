@@ -536,6 +536,223 @@ function tickBlockSparks(dt) {
   sparkGeo.attributes.tint.needsUpdate = true;
   sparkGeo.attributes.psize.needsUpdate = true;
 }
+function slashTrailTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 64;
+  const g = canvas.getContext("2d");
+  const gradX = g.createLinearGradient(0, 0, 256, 0);
+  gradX.addColorStop(0, "rgba(255, 255, 240, 1)");
+  gradX.addColorStop(0.14, "rgba(255, 232, 150, 0.95)");
+  gradX.addColorStop(0.45, "rgba(255, 182, 68, 0.58)");
+  gradX.addColorStop(0.78, "rgba(240, 130, 36, 0.18)");
+  gradX.addColorStop(1, "rgba(220, 90, 20, 0)");
+  g.fillStyle = gradX;
+  g.fillRect(0, 0, 256, 64);
+  g.globalCompositeOperation = "destination-in";
+  const maskY = g.createLinearGradient(0, 0, 0, 64);
+  maskY.addColorStop(0, "rgba(255, 255, 255, 0)");
+  maskY.addColorStop(0.18, "rgba(255, 255, 255, 0.95)");
+  maskY.addColorStop(0.55, "rgba(255, 255, 255, 0.48)");
+  maskY.addColorStop(1, "rgba(255, 255, 255, 0)");
+  g.fillStyle = maskY;
+  g.fillRect(0, 0, 256, 64);
+  g.globalCompositeOperation = "lighter";
+  const tipLine = g.createLinearGradient(0, 0, 220, 0);
+  tipLine.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+  tipLine.addColorStop(0.35, "rgba(255, 240, 185, 0.65)");
+  tipLine.addColorStop(1, "rgba(255, 210, 110, 0)");
+  g.fillStyle = tipLine;
+  g.fillRect(0, 6, 220, 11);
+  return new THREE.CanvasTexture(canvas);
+}
+const slashFit = 1.45;
+const slashThick = 1.05;
+const trailSamples = 18;
+const trailMaxAge = 0.21;
+const trailPos = new Float32Array(trailSamples * 2 * 3);
+const trailUv = new Float32Array(trailSamples * 2 * 2);
+const trailIdx = [];
+for (let i = 0; i < trailSamples; i++) {
+  const u = i / (trailSamples - 1);
+  trailUv[i * 4] = u;
+  trailUv[i * 4 + 1] = 0;
+  trailUv[i * 4 + 2] = u;
+  trailUv[i * 4 + 3] = 1;
+  if (i < trailSamples - 1) {
+    const a = i * 2;
+    trailIdx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+  }
+}
+const trailGeo = new THREE.BufferGeometry();
+trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPos, 3));
+trailGeo.setAttribute("uv", new THREE.BufferAttribute(trailUv, 2));
+trailGeo.setIndex(trailIdx);
+const trailTex = slashTrailTexture();
+const trailMat = new THREE.MeshBasicMaterial({
+  map: trailTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide
+});
+const trailMesh = new THREE.Mesh(trailGeo, trailMat);
+trailMesh.frustumCulled = false;
+trailMesh.visible = false;
+scene.add(trailMesh);
+const arcSegs = 24;
+const arcPos = new Float32Array((arcSegs + 1) * 2 * 3);
+const arcUv = new Float32Array((arcSegs + 1) * 2 * 2);
+const arcIdx = [];
+for (let i = 0; i <= arcSegs; i++) {
+  const u = i / arcSegs;
+  const ang = -1.05 + 2.1 * u;
+  const taper = Math.sin(Math.min(1, u * 3.5) * (Math.PI / 2)) * (1 - u * 0.45);
+  const outerR = 1.28 * slashFit;
+  const innerR = outerR - (0.58 * taper + 0.08) * slashThick;
+  const tiltY = (-0.18 + 0.42 * u) * slashFit;
+  arcPos[i * 6] = Math.cos(ang) * innerR;
+  arcPos[i * 6 + 1] = tiltY * 0.65;
+  arcPos[i * 6 + 2] = Math.sin(ang) * innerR;
+  arcPos[i * 6 + 3] = Math.cos(ang) * outerR;
+  arcPos[i * 6 + 4] = tiltY;
+  arcPos[i * 6 + 5] = Math.sin(ang) * outerR;
+  arcUv[i * 4] = u;
+  arcUv[i * 4 + 1] = 0;
+  arcUv[i * 4 + 2] = u;
+  arcUv[i * 4 + 3] = 1;
+  if (i < arcSegs) {
+    const a = i * 2;
+    arcIdx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+  }
+}
+const arcGeo = new THREE.BufferGeometry();
+arcGeo.setAttribute("position", new THREE.BufferAttribute(arcPos, 3));
+arcGeo.setAttribute("uv", new THREE.BufferAttribute(arcUv, 2));
+arcGeo.setIndex(arcIdx);
+const arcMat = new THREE.MeshBasicMaterial({
+  map: trailTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide
+});
+const arcMesh = new THREE.Mesh(arcGeo, arcMat);
+arcMesh.frustumCulled = false;
+arcMesh.visible = false;
+scene.add(arcMesh);
+const trailHistory = Array.from({ length: trailSamples }, () => ({
+  base: new THREE.Vector3(), tip: new THREE.Vector3(), age: 99
+}));
+let trailCount = 0;
+let trailLive = false;
+let slashArmed = false;
+let arcAge = 99;
+let arcAim = 0;
+let arcX = 0;
+let arcZ = 0;
+const slashBase = new THREE.Vector3();
+const slashTip = new THREE.Vector3();
+const slashDir = new THREE.Vector3();
+const slashPrev = new THREE.Vector3();
+const slashMidBase = new THREE.Vector3();
+const slashMidTip = new THREE.Vector3();
+function paintTrailSample(base, tip) {
+  const last = trailHistory[trailSamples - 1];
+  for (let i = trailSamples - 1; i > 0; i--) trailHistory[i] = trailHistory[i - 1];
+  last.base.copy(base);
+  last.tip.copy(tip);
+  last.age = 0;
+  trailHistory[0] = last;
+  if (trailCount < trailSamples) trailCount++;
+}
+function startSlashArc() {
+  arcAge = -0.1;
+  arcAim = Math.PI / 2 - yaw;
+  arcX = knightPos.x;
+  arcZ = knightPos.z;
+}
+function tickSlashFx(dt) {
+  if (swordSwing.active) {
+    if (!slashArmed) {
+      slashArmed = true;
+      startSlashArc();
+    }
+  } else {
+    slashArmed = false;
+  }
+  if (arcAge < 0.28) {
+    arcAge += dt;
+    if (arcAge >= 0 && arcAge < 0.26) {
+      if (arcAge < dt * 1.5) {
+        arcAim = Math.PI / 2 - yaw;
+        arcX = knightPos.x;
+        arcZ = knightPos.z;
+      }
+      const u = Math.min(1, Math.max(0, arcAge / 0.26));
+      const sweepT = Math.min(1, u / 0.55);
+      const sweep = sweepT * sweepT * (3 - 2 * sweepT);
+      const fadeInT = Math.min(1, u / 0.14);
+      const fadeIn = fadeInT * fadeInT * (3 - 2 * fadeInT);
+      const fadeOutT = Math.min(1, Math.max(0, (u - 0.42) / 0.58));
+      const fadeOut = 1 - fadeOutT * fadeOutT * (3 - 2 * fadeOutT);
+      arcMesh.visible = true;
+      arcMesh.position.set(arcX, 0.93, arcZ);
+      arcMesh.rotation.y = -arcAim - (-0.95 + 1.67 * sweep);
+      const sc = 0.72 + sweep * 0.36;
+      arcMesh.scale.set(sc, 1, sc);
+      arcMat.opacity = fadeIn * fadeOut * 0.92;
+    } else {
+      arcMesh.visible = false;
+    }
+  } else {
+    arcMesh.visible = false;
+  }
+  const phase = swordSwing.phase;
+  const slashing = swordSwing.active && phase >= 0.16 && phase <= 0.92 && drawBladeTip();
+  if (slashing) {
+    slashDir.subVectors(bladeTip, hiltAt);
+    const bladeLen = slashDir.length() || 0.5;
+    slashDir.normalize();
+    slashBase.copy(hiltAt).addScaledVector(slashDir, -0.06);
+    slashTip.copy(bladeTip).addScaledVector(slashDir, Math.min(0.26, bladeLen * 0.38));
+    if (!trailLive) {
+      trailCount = 0;
+      trailLive = true;
+      slashPrev.copy(slashTip);
+    } else if (trailCount > 0) {
+      const dist = slashTip.distanceTo(slashPrev);
+      const steps = Math.min(5, Math.floor(dist / 0.11));
+      for (let s = 1; s <= steps; s++) {
+        const frac = s / (steps + 1);
+        slashMidBase.lerpVectors(trailHistory[0].base, slashBase, frac);
+        slashMidTip.lerpVectors(trailHistory[0].tip, slashTip, frac);
+        paintTrailSample(slashMidBase, slashMidTip);
+      }
+    }
+    paintTrailSample(slashBase, slashTip);
+    slashPrev.copy(slashTip);
+  } else {
+    trailLive = false;
+  }
+  let alive = 0;
+  for (let i = 0; i < trailCount; i++) {
+    trailHistory[i].age += dt;
+    if (trailHistory[i].age < trailMaxAge) alive = i + 1;
+  }
+  if ((!slashing && alive === 0) || trailCount < 2) {
+    if (!slashing && alive === 0) trailCount = 0;
+    trailMesh.visible = false;
+    return;
+  }
+  const fade = 1 - Math.min(1, Math.max(0, trailHistory[0].age / trailMaxAge));
+  trailMat.opacity = Math.min(0.95, fade * 1.15);
+  trailMesh.visible = trailMat.opacity > 0.02;
+  if (!trailMesh.visible) return;
+  for (let i = 0; i < trailSamples; i++) {
+    const s = trailHistory[Math.min(i, trailCount - 1)];
+    const vi = i * 6;
+    trailPos[vi] = s.base.x;
+    trailPos[vi + 1] = s.base.y;
+    trailPos[vi + 2] = s.base.z;
+    trailPos[vi + 3] = s.tip.x;
+    trailPos[vi + 4] = s.tip.y;
+    trailPos[vi + 5] = s.tip.z;
+  }
+  trailGeo.attributes.position.needsUpdate = true;
+}
 let screen = "open";
 let cineT = 0;
 let wave = 1;
@@ -1187,88 +1404,44 @@ function groundAxes() {
 }
 const bladeTip = new THREE.Vector3();
 const hiltAt = new THREE.Vector3();
-const swordBox = new THREE.Box3();
-const swordCorner = new THREE.Vector3();
+const bladeSample = new THREE.Vector3();
+const handAt = new THREE.Vector3();
+let bladeTipIdx = -1;
+let bladeBaseIdx = -1;
 function drawBladeTip() {
-  swordGrp.updateWorldMatrix(true, true);
-  swordGrp.getWorldPosition(hiltAt);
-  const mark = swordGrp.userData.bladeTip;
-  if (mark) {
-    mark.getWorldPosition(bladeTip);
-    return true;
-  }
   if (!swordMesh) return false;
-  swordBox.setFromObject(swordMesh);
-  let best = -1;
-  for (const x of [swordBox.min.x, swordBox.max.x]) {
-    for (const y of [swordBox.min.y, swordBox.max.y]) {
-      for (const z of [swordBox.min.z, swordBox.max.z]) {
-        swordCorner.set(x, y, z);
-        const d = swordCorner.distanceToSquared(hiltAt);
-        if (d > best) { best = d; bladeTip.copy(swordCorner); }
-      }
+  swordMesh.updateWorldMatrix(true, false);
+  swordGrp.getWorldPosition(handAt);
+  const pos = swordMesh.geometry.attributes.position;
+  if (bladeTipIdx < 0) {
+    let maxD = -1;
+    for (let i = 0; i < pos.count; i++) {
+      bladeSample.fromBufferAttribute(pos, i);
+      if (swordMesh.isSkinnedMesh) swordMesh.applyBoneTransform(i, bladeSample);
+      bladeSample.applyMatrix4(swordMesh.matrixWorld);
+      const d = bladeSample.distanceToSquared(handAt);
+      if (d > maxD) { maxD = d; bladeTipIdx = i; }
+    }
+    const targetD = Math.sqrt(Math.max(maxD, 1e-6)) * 0.34;
+    let bestErr = Infinity;
+    for (let i = 0; i < pos.count; i++) {
+      bladeSample.fromBufferAttribute(pos, i);
+      if (swordMesh.isSkinnedMesh) swordMesh.applyBoneTransform(i, bladeSample);
+      bladeSample.applyMatrix4(swordMesh.matrixWorld);
+      const err = Math.abs(bladeSample.distanceTo(handAt) - targetD);
+      if (err < bestErr) { bestErr = err; bladeBaseIdx = i; }
     }
   }
-  return best > 0.01;
-}
-function bladePoints(swing) {
-  const open = Math.min(1, (swing.span - swing.life) / 0.16);
-  const pts = [];
-  const steps = 16;
-  const anchored = drawBladeTip();
-  for (let i = 0; i <= steps; i++) {
-    const t = (i / steps) * open;
-    const ang = swing.yaw - swing.arc + swing.arc * 2 * t;
-    const reach = 0.12 + t * swing.reach * 0.8;
-    pts.push({
-      x: swing.x + Math.sin(ang) * reach,
-      y: 0.8 + Math.sin(t * Math.PI) * 0.42,
-      z: swing.z + Math.cos(ang) * reach
-    });
-  }
-  if (anchored && pts.length > 1) {
-    const a = pts[0];
-    const b = pts[pts.length - 1];
-    const ox = hiltAt.x - a.x;
-    const oy = hiltAt.y - a.y;
-    const oz = hiltAt.z - a.z;
-    const dx = bladeTip.x - b.x;
-    const dy = bladeTip.y - b.y;
-    const dz = bladeTip.z - b.z;
-    for (let i = 0; i < pts.length; i++) {
-      const w = i / (pts.length - 1);
-      pts[i].x += ox * (1 - w) + dx * w;
-      pts[i].y += oy * (1 - w) + dy * w;
-      pts[i].z += oz * (1 - w) + dz * w;
-    }
-  }
-  return pts;
-}
-function strokeBlade(pts) {
-  let moved = false;
-  pen.beginPath();
-  for (const p of pts) {
-    const s = project(p);
-    if (!s || s.behind) { moved = false; continue; }
-    if (!moved) { pen.moveTo(s.sx, s.sy); moved = true; }
-    else pen.lineTo(s.sx, s.sy);
-  }
-  pen.stroke();
+  bladeTip.fromBufferAttribute(pos, bladeTipIdx);
+  if (swordMesh.isSkinnedMesh) swordMesh.applyBoneTransform(bladeTipIdx, bladeTip);
+  bladeTip.applyMatrix4(swordMesh.matrixWorld);
+  hiltAt.fromBufferAttribute(pos, bladeBaseIdx);
+  if (swordMesh.isSkinnedMesh) swordMesh.applyBoneTransform(bladeBaseIdx, hiltAt);
+  hiltAt.applyMatrix4(swordMesh.matrixWorld);
+  return true;
 }
 function drawFx() {
   pen.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  pen.lineCap = "round";
-  pen.lineJoin = "round";
-  for (const swing of swings) {
-    const fade = Math.min(1, swing.life / 0.28);
-    const pts = bladePoints(swing);
-    pen.strokeStyle = "rgba(255, 214, 140, " + (0.55 * fade) + ")";
-    pen.lineWidth = 7;
-    strokeBlade(pts);
-    pen.strokeStyle = "rgba(255, 248, 230, " + (0.95 * fade) + ")";
-    pen.lineWidth = 2.2;
-    strokeBlade(pts);
-  }
 }
 function steerFrom(clientX, clientY) {
   const r = stickEl.getBoundingClientRect();
@@ -1757,6 +1930,7 @@ function frame(now) {
   if (screen === "fight" || screen === "lose") {
     publishView(dt);
     placeCamera(dt);
+    tickSlashFx(dt);
     renderer.shadowMap.needsUpdate = (renderer.info.render.frame & 1) === 0;
     renderer.render(scene, camera);
     drawFx();
@@ -1855,7 +2029,7 @@ function seatCollar() {
 knightRig.actor.loaded.then(() => {
   knight.traverse((obj) => {
     if (!obj.isMesh || !obj.material) return;
-    if (/sword/.test(obj.name)) swordMesh = obj;
+    if (obj.name === "knight_sword") swordMesh = obj;
     if (obj.name === "knight_v5h_collar") obj.visible = false;
     if (obj.name === "knight_1") collarBody = obj;
     if (obj.name === "knight_v5h_gorget") collarRing = obj;
