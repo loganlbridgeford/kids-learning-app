@@ -2024,7 +2024,7 @@ function seatCollar() {
     gMin = Math.min(gMin, collarTmp.y);
     gR = Math.max(gR, Math.hypot(collarTmp.x, collarTmp.z));
   }
-  const floor = gMin - 0.012;
+  const floor = gMin - 0.045;
   const reach = gR + 0.03;
   const pos = body.geometry.attributes.position;
   const band = new Uint8Array(pos.count);
@@ -2048,7 +2048,6 @@ knightRig.actor.loaded.then(() => {
   knight.traverse((obj) => {
     if (!obj.isMesh || !obj.material) return;
     if (obj.name === "knight_sword") swordMesh = obj;
-    if (obj.name === "knight_v5h_collar") obj.visible = false;
     if (obj.name === "knight_1") collarBody = obj;
     if (obj.name === "knight_v5h_gorget") collarRing = obj;
     for (const mat of [].concat(obj.material)) {
