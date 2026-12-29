@@ -2006,6 +2006,8 @@ function seatCollar() {
   if (collarCut || !collarBody?.skeleton || !collarRing?.skeleton) return;
   const body = collarBody;
   const gorget = collarRing;
+  const map = body.material.map?.image;
+  if (!map || !body.geometry.attributes.uv) return;
   body.geometry = body.geometry.clone();
   knight.updateWorldMatrix(true, true);
   body.skeleton.update();
@@ -2024,13 +2026,32 @@ function seatCollar() {
     gMin = Math.min(gMin, collarTmp.y);
     gR = Math.max(gR, Math.hypot(collarTmp.x, collarTmp.z));
   }
-  const floor = gMin - 0.045;
-  const reach = gR + 0.03;
+  const canvas = document.createElement("canvas");
+  canvas.width = map.width;
+  canvas.height = map.height;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(map, 0, 0);
+  const pix = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  const uv = body.geometry.attributes.uv;
   const pos = body.geometry.attributes.position;
-  const band = new Uint8Array(pos.count);
+  const navy = new Uint8Array(pos.count);
+  const flipY = body.material.map.flipY;
+  for (let i = 0; i < pos.count; i++) {
+    const u = ((uv.getX(i) % 1) + 1) % 1;
+    const v = ((uv.getY(i) % 1) + 1) % 1;
+    const x = Math.min(canvas.width - 1, Math.floor(u * canvas.width));
+    const y = Math.min(canvas.height - 1, Math.floor((flipY ? 1 - v : v) * canvas.height));
+    const o = (y * canvas.width + x) * 4;
+    navy[i] = pix[o + 2] > pix[o] + 8 && pix[o + 2] >= pix[o + 1] - 4 ? 1 : 0;
+  }
+  const floor = gMin - 0.1;
+  const reach = gR + 0.1;
+  const yOf = new Float32Array(pos.count);
+  const rOf = new Float32Array(pos.count);
   for (let i = 0; i < pos.count; i++) {
     skin(body, i);
-    band[i] = collarTmp.y > floor && Math.hypot(collarTmp.x, collarTmp.z) <= reach ? 1 : 0;
+    yOf[i] = collarTmp.y;
+    rOf[i] = Math.hypot(collarTmp.x, collarTmp.z);
   }
   const idx = body.geometry.index;
   const keep = [];
@@ -2038,7 +2059,7 @@ function seatCollar() {
     const a = idx.getX(t);
     const b = idx.getX(t + 1);
     const c = idx.getX(t + 2);
-    if (band[a] || band[b] || band[c]) continue;
+    if ((navy[a] || navy[b] || navy[c]) && Math.max(yOf[a], yOf[b], yOf[c]) > floor && Math.min(rOf[a], rOf[b], rOf[c]) < reach) continue;
     keep.push(a, b, c);
   }
   body.geometry.setIndex(keep);
@@ -2048,6 +2069,7 @@ knightRig.actor.loaded.then(() => {
   knight.traverse((obj) => {
     if (!obj.isMesh || !obj.material) return;
     if (obj.name === "knight_sword") swordMesh = obj;
+    if (obj.name === "knight_v5h_collar") obj.visible = false;
     if (obj.name === "knight_1") collarBody = obj;
     if (obj.name === "knight_v5h_gorget") collarRing = obj;
     for (const mat of [].concat(obj.material)) {
