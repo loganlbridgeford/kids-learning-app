@@ -1910,6 +1910,7 @@ function renderStory(t, victory, dt) {
   camp.tick(t, fxSys);
   fxSys.tick(dt);
   renderer.shadowMap.needsUpdate = (renderer.info.render.frame & 1) === 0;
+  syncCollarBand();
   renderer.render(scene, camera);
 }
 function frame(now) {
@@ -1946,6 +1947,7 @@ function frame(now) {
     placeCamera(dt);
     tickSlashFx(dt);
     renderer.shadowMap.needsUpdate = (renderer.info.render.frame & 1) === 0;
+    syncCollarBand();
     renderer.render(scene, camera);
     drawFx();
   }
@@ -2000,76 +2002,69 @@ beginBtn.addEventListener("click", (e) => {
 let swordMesh = null;
 let collarBody = null;
 let collarRing = null;
+let collarScarf = null;
 let collarCut = false;
 const collarTmp = new THREE.Vector3();
-function seatCollar() {
-  if (collarCut || !collarBody?.skeleton || !collarRing?.skeleton) return;
-  const body = collarBody;
-  const gorget = collarRing;
-  const map = body.material.map?.image;
-  if (!map || !body.geometry.attributes.uv) return;
-  body.geometry = body.geometry.clone();
+const collarInv = new THREE.Matrix4();
+let collarShader = null;
+function syncCollarBand() {
+  if (!collarShader || !collarBody?.skeleton || !collarRing?.skeleton) return;
   knight.updateWorldMatrix(true, true);
-  body.skeleton.update();
-  gorget.skeleton.update();
-  const inv = new THREE.Matrix4().copy(knight.matrixWorld).invert();
-  function skin(mesh, i) {
-    collarTmp.fromBufferAttribute(mesh.geometry.attributes.position, i);
-    mesh.applyBoneTransform(i, collarTmp);
-    return collarTmp.applyMatrix4(mesh.matrixWorld).applyMatrix4(inv);
-  }
+  collarBody.skeleton.update();
+  collarRing.skeleton.update();
+  collarInv.copy(knight.matrixWorld).invert();
   let gMin = Infinity;
   let gR = 0;
-  const gpos = gorget.geometry.attributes.position;
+  const gpos = collarRing.geometry.attributes.position;
   for (let i = 0; i < gpos.count; i++) {
-    skin(gorget, i);
+    collarTmp.fromBufferAttribute(gpos, i);
+    collarRing.applyBoneTransform(i, collarTmp);
+    collarTmp.applyMatrix4(collarRing.matrixWorld).applyMatrix4(collarInv);
     gMin = Math.min(gMin, collarTmp.y);
     gR = Math.max(gR, Math.hypot(collarTmp.x, collarTmp.z));
   }
-  const canvas = document.createElement("canvas");
-  canvas.width = map.width;
-  canvas.height = map.height;
-  const ctx = canvas.getContext("2d");
-  ctx.drawImage(map, 0, 0);
-  const pix = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-  const uv = body.geometry.attributes.uv;
-  const pos = body.geometry.attributes.position;
-  const navy = new Uint8Array(pos.count);
-  const flipY = body.material.map.flipY;
-  for (let i = 0; i < pos.count; i++) {
-    const u = ((uv.getX(i) % 1) + 1) % 1;
-    const v = ((uv.getY(i) % 1) + 1) % 1;
-    const x = Math.min(canvas.width - 1, Math.floor(u * canvas.width));
-    const y = Math.min(canvas.height - 1, Math.floor((flipY ? 1 - v : v) * canvas.height));
-    const o = (y * canvas.width + x) * 4;
-    navy[i] = pix[o + 2] > pix[o] + 8 && pix[o + 2] >= pix[o + 1] - 4 ? 1 : 0;
-  }
-  const floor = gMin - 0.1;
-  const reach = gR + 0.1;
-  const yOf = new Float32Array(pos.count);
-  const rOf = new Float32Array(pos.count);
-  for (let i = 0; i < pos.count; i++) {
-    skin(body, i);
-    yOf[i] = collarTmp.y;
-    rOf[i] = Math.hypot(collarTmp.x, collarTmp.z);
-  }
-  const idx = body.geometry.index;
-  const keep = [];
-  for (let t = 0; t < idx.count; t += 3) {
-    const a = idx.getX(t);
-    const b = idx.getX(t + 1);
-    const c = idx.getX(t + 2);
-    if ((navy[a] || navy[b] || navy[c]) && Math.max(yOf[a], yOf[b], yOf[c]) > floor && Math.min(rOf[a], rOf[b], rOf[c]) < reach) continue;
-    keep.push(a, b, c);
-  }
-  body.geometry.setIndex(keep);
+  collarShader.uniforms.uGMin.value = gMin;
+  collarShader.uniforms.uGR.value = gR;
+  collarShader.uniforms.uInvKnight.value.copy(collarInv);
+}
+function seatCollar() {
+  if (collarCut || !collarBody?.skeleton || !collarRing?.skeleton || !collarScarf) return;
+  collarScarf.visible = true;
+  collarScarf.material = collarRing.material.clone();
+  const mat = collarBody.material.clone();
+  mat.customProgramCacheKey = () => "lot-collar-navy-cream";
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uGMin = { value: 0 };
+    shader.uniforms.uGR = { value: 0 };
+    shader.uniforms.uInvKnight = { value: new THREE.Matrix4() };
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vCollarLocal;\nuniform mat4 uInvKnight;")
+      .replace("#include <project_vertex>", "#include <project_vertex>\nvCollarLocal = (uInvKnight * modelMatrix * vec4(transformed, 1.0)).xyz;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vCollarLocal;\nuniform float uGMin;\nuniform float uGR;")
+      .replace("#include <map_fragment>", `#include <map_fragment>
+        #ifdef USE_MAP
+          bool collarNavy = sampledDiffuseColor.b > sampledDiffuseColor.r + 0.03 && sampledDiffuseColor.b >= sampledDiffuseColor.g - 0.02;
+        #else
+          bool collarNavy = diffuseColor.b > diffuseColor.r + 0.03 && diffuseColor.b >= diffuseColor.g - 0.02;
+        #endif
+        if (collarNavy && length(vCollarLocal.xz) < uGR + 0.08 && vCollarLocal.y > uGMin - 0.10) {
+          diffuseColor.rgb = vec3(0.84, 0.75, 0.60);
+        }
+      `);
+    collarShader = shader;
+  };
+  mat.needsUpdate = true;
+  collarBody.material = mat;
   collarCut = true;
+  renderer.compile(scene, camera);
+  syncCollarBand();
 }
 knightRig.actor.loaded.then(() => {
   knight.traverse((obj) => {
     if (!obj.isMesh || !obj.material) return;
     if (obj.name === "knight_sword") swordMesh = obj;
-    if (obj.name === "knight_v5h_collar") obj.visible = false;
+    if (obj.name === "knight_v5h_collar") collarScarf = obj;
     if (obj.name === "knight_1") collarBody = obj;
     if (obj.name === "knight_v5h_gorget") collarRing = obj;
     for (const mat of [].concat(obj.material)) {
