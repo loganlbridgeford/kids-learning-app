@@ -2001,41 +2001,70 @@ beginBtn.addEventListener("click", (e) => {
 let swordMesh = null;
 let collarBody = null;
 let collarRing = null;
-let collarSeated = false;
+let collarRest = null;
+let collarCream = null;
+const collarInv = new THREE.Matrix4();
+const collarTmp = new THREE.Vector3();
 function seatCollar() {
-  if (collarSeated || !collarBody?.skeleton || !collarRing?.skeleton) return;
-  collarSeated = true;
+  if (!collarBody?.skeleton || !collarRing?.skeleton) return;
   const body = collarBody;
   const gorget = collarRing;
-  body.geometry = body.geometry.clone();
+  if (!collarRest) {
+    body.geometry = body.geometry.clone();
+    const src = body.geometry.attributes.position;
+    const uv = body.geometry.attributes.uv;
+    const map = body.material.map?.image;
+    if (!map) return;
+    collarRest = new Float32Array(src.count);
+    collarCream = new Uint8Array(src.count);
+    const c = document.createElement("canvas");
+    c.width = map.width;
+    c.height = map.height;
+    const ctx = c.getContext("2d");
+    ctx.drawImage(map, 0, 0);
+    const pix = ctx.getImageData(0, 0, c.width, c.height).data;
+    for (let i = 0; i < src.count; i++) {
+      collarRest[i] = src.getY(i);
+      const u = ((uv.getX(i) % 1) + 1) % 1;
+      const v = ((uv.getY(i) % 1) + 1) % 1;
+      const x = Math.min(c.width - 1, Math.floor(u * c.width));
+      const y = Math.min(c.height - 1, Math.floor((1 - v) * c.height));
+      const o = (y * c.width + x) * 4;
+      const r = pix[o];
+      const g = pix[o + 1];
+      const b = pix[o + 2];
+      collarCream[i] = r > 150 && g > 120 && r > b ? 1 : 0;
+    }
+  }
+  const pos = body.geometry.attributes.position;
+  for (let i = 0; i < pos.count; i++) pos.setY(i, collarRest[i]);
   knight.updateWorldMatrix(true, true);
   body.skeleton.update();
   gorget.skeleton.update();
-  const inv = new THREE.Matrix4().copy(knight.matrixWorld).invert();
-  const pos = body.geometry.attributes.position;
-  const tmp = new THREE.Vector3();
+  collarInv.copy(knight.matrixWorld).invert();
   const skinY = new Float32Array(pos.count);
   const skinR = new Float32Array(pos.count);
   for (let i = 0; i < pos.count; i++) {
-    tmp.fromBufferAttribute(pos, i);
-    body.applyBoneTransform(i, tmp);
-    tmp.applyMatrix4(body.matrixWorld).applyMatrix4(inv);
-    skinY[i] = tmp.y;
-    skinR[i] = Math.hypot(tmp.x, tmp.z);
+    collarTmp.fromBufferAttribute(pos, i);
+    body.applyBoneTransform(i, collarTmp);
+    collarTmp.applyMatrix4(body.matrixWorld).applyMatrix4(collarInv);
+    skinY[i] = collarTmp.y;
+    skinR[i] = Math.hypot(collarTmp.x, collarTmp.z);
   }
-  const gpos = gorget.geometry.attributes.position;
   let gMin = Infinity;
   let gR = 0;
+  const gpos = gorget.geometry.attributes.position;
   for (let i = 0; i < gpos.count; i++) {
-    tmp.fromBufferAttribute(gpos, i);
-    gorget.applyBoneTransform(i, tmp);
-    tmp.applyMatrix4(gorget.matrixWorld).applyMatrix4(inv);
-    gMin = Math.min(gMin, tmp.y);
-    gR = Math.max(gR, Math.hypot(tmp.x, tmp.z));
+    collarTmp.fromBufferAttribute(gpos, i);
+    gorget.applyBoneTransform(i, collarTmp);
+    collarTmp.applyMatrix4(gorget.matrixWorld).applyMatrix4(collarInv);
+    gMin = Math.min(gMin, collarTmp.y);
+    gR = Math.max(gR, Math.hypot(collarTmp.x, collarTmp.z));
   }
   const floor = gMin - 0.012;
+  const reach = gR + 0.03;
   for (let i = 0; i < pos.count; i++) {
-    if (skinY[i] <= floor || skinR[i] > gR + 0.01) continue;
+    if (collarCream[i] || skinY[i] <= floor || skinR[i] > reach) continue;
     pos.setY(i, pos.getY(i) - (skinY[i] - floor));
   }
   pos.needsUpdate = true;
