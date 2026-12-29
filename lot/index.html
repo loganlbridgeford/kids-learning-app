@@ -2033,12 +2033,12 @@ function seatCollar() {
   collarScarf.visible = true;
   collarScarf.material = collarRing.material.clone();
   const mat = collarBody.material.clone();
-  mat.customProgramCacheKey = () => "lot-collar-r16-discard";
+  mat.customProgramCacheKey = () => "lot-collar-r10-discard";
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uInvKnight = { value: new THREE.Matrix4() };
     shader.uniforms.uY0 = { value: 0 };
     shader.uniforms.uY1 = { value: 0 };
-    shader.uniforms.uRMin = { value: 0.16 };
+    shader.uniforms.uRMin = { value: 0.10 };
     shader.uniforms.uRMax = { value: 0.40 };
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vCollarLocal;\nuniform mat4 uInvKnight;")
