@@ -2008,23 +2008,24 @@ const collarTmp = new THREE.Vector3();
 const collarInv = new THREE.Matrix4();
 let collarShader = null;
 function syncCollarBand() {
-  if (!collarShader || !collarBody?.skeleton || !collarRing?.skeleton) return;
+  if (!collarShader || !collarBody?.skeleton || !collarRing?.skeleton || !collarScarf) return;
   knight.updateWorldMatrix(true, true);
   collarBody.skeleton.update();
   collarRing.skeleton.update();
+  collarScarf.skeleton?.update();
   collarInv.copy(knight.matrixWorld).invert();
-  let gMin = Infinity;
-  let gR = 0;
-  const gpos = collarRing.geometry.attributes.position;
-  for (let i = 0; i < gpos.count; i++) {
-    collarTmp.fromBufferAttribute(gpos, i);
-    collarRing.applyBoneTransform(i, collarTmp);
-    collarTmp.applyMatrix4(collarRing.matrixWorld).applyMatrix4(collarInv);
-    gMin = Math.min(gMin, collarTmp.y);
-    gR = Math.max(gR, Math.hypot(collarTmp.x, collarTmp.z));
+  let scarfMin = Infinity;
+  let scarfMax = -Infinity;
+  const spos = collarScarf.geometry.attributes.position;
+  for (let i = 0; i < spos.count; i++) {
+    collarTmp.fromBufferAttribute(spos, i);
+    if (collarScarf.isSkinnedMesh) collarScarf.applyBoneTransform(i, collarTmp);
+    collarTmp.applyMatrix4(collarScarf.matrixWorld).applyMatrix4(collarInv);
+    scarfMin = Math.min(scarfMin, collarTmp.y);
+    scarfMax = Math.max(scarfMax, collarTmp.y);
   }
-  collarShader.uniforms.uGMin.value = gMin;
-  collarShader.uniforms.uGR.value = gR;
+  collarShader.uniforms.uY0.value = scarfMin - 0.01;
+  collarShader.uniforms.uY1.value = scarfMax + 0.02;
   collarShader.uniforms.uInvKnight.value.copy(collarInv);
 }
 function seatCollar() {
@@ -2032,25 +2033,21 @@ function seatCollar() {
   collarScarf.visible = true;
   collarScarf.material = collarRing.material.clone();
   const mat = collarBody.material.clone();
-  mat.customProgramCacheKey = () => "lot-collar-navy-cream";
+  mat.customProgramCacheKey = () => "lot-collar-r16-discard";
   mat.onBeforeCompile = (shader) => {
-    shader.uniforms.uGMin = { value: 0 };
-    shader.uniforms.uGR = { value: 0 };
     shader.uniforms.uInvKnight = { value: new THREE.Matrix4() };
+    shader.uniforms.uY0 = { value: 0 };
+    shader.uniforms.uY1 = { value: 0 };
+    shader.uniforms.uRMin = { value: 0.16 };
+    shader.uniforms.uRMax = { value: 0.40 };
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vCollarLocal;\nuniform mat4 uInvKnight;")
       .replace("#include <project_vertex>", "#include <project_vertex>\nvCollarLocal = (uInvKnight * modelMatrix * vec4(transformed, 1.0)).xyz;");
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vCollarLocal;\nuniform float uGMin;\nuniform float uGR;")
+      .replace("#include <common>", "#include <common>\nvarying vec3 vCollarLocal;\nuniform float uY0;\nuniform float uY1;\nuniform float uRMin;\nuniform float uRMax;")
       .replace("#include <map_fragment>", `#include <map_fragment>
-        #ifdef USE_MAP
-          bool collarNavy = sampledDiffuseColor.b > sampledDiffuseColor.r + 0.03 && sampledDiffuseColor.b >= sampledDiffuseColor.g - 0.02;
-        #else
-          bool collarNavy = diffuseColor.b > diffuseColor.r + 0.03 && diffuseColor.b >= diffuseColor.g - 0.02;
-        #endif
-        if (collarNavy && length(vCollarLocal.xz) < uGR + 0.08 && vCollarLocal.y > uGMin - 0.10) {
-          diffuseColor.rgb = vec3(0.84, 0.75, 0.60);
-        }
+        float collarR = length(vCollarLocal.xz);
+        if (vCollarLocal.y > uY0 && vCollarLocal.y < uY1 && collarR > uRMin && collarR < uRMax) discard;
       `);
     collarShader = shader;
   };
